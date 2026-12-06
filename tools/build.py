@@ -145,7 +145,7 @@ def page(lang):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B2233">
 <link rel="icon" href="{SITE}icons/favicon.ico" sizes="48x48">
-<link rel="icon" href="{SITE}icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{SITE}icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{SITE}icons/apple-touch-icon.png">
 <link rel="manifest" href="{SITE}site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="{e(d["h"]["site"])}">
@@ -236,7 +236,7 @@ self.addEventListener('fetch', (e) => {
   }
 });
 """
-files = [f"app.js?v={ver}", "dc-runtime.js", "site.webmanifest", "icons/icon.svg", "icons/favicon.ico",
+files = [f"app.js?v={ver}", "dc-runtime.js", "site.webmanifest", "icons/icon.svg", "icons/favicon.svg", "icons/favicon.ico",
          "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"]
 pages = ["./"] + [f"{l}/" for l in langs if l != "en"]
 (ROOT / "sw.js").write_text(SW % {"ver": hashlib.sha1((app + "".join(page(l) for l in langs) + "".join((ROOT / f).read_text(encoding="utf-8") for f in ("dc-runtime.js", "site.webmanifest"))).encode("utf-8")).hexdigest()[:10],
