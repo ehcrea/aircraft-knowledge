@@ -240,7 +240,7 @@ python3 tools/drawings/<script>.py                    # writes into the source
 python3 tools/drawings/hull3d.py                      # if the 3D models changed
 python3 tools/build.py                                # pages, app.js, sw.js, sitemap
 node tools/seo_content.mjs design/project/Main.dc.html >/dev/null   # catches syntax errors in the data
-python3 -m http.server 8765 --bind 127.0.0.1          # then open http://127.0.0.1:8765/#<id>
+python3 -m http.server 8766 --bind 127.0.0.1          # then open http://127.0.0.1:8766/#<id>
 ```
 
 Before each commit:
