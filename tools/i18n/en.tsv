@@ -493,6 +493,24 @@ xfcsio	Heading is where the nose points; track is the path the aircraft really m
 wctulg	Cabin altitude
 zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
 thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
+1ymwgma	Double-deck
+n44sbg	An airliner with two passenger decks, one above the other, joined by stairs. It carries far more people from the same length of runway and the same parking space at the gate.
+lch88m	Wake turbulence
+sqnh67	The two swirls of air that trail behind an aircraft's wingtips. Behind a very heavy aircraft they are so strong that the next aircraft has to wait longer before taking off or landing.
+l8agaq	Piston engine
+1r3zs7r	An engine in which burning fuel pushes pistons up and down in cylinders, turning a crankshaft, as in a car. It powers most small aircraft and turns their propeller directly.
+2lrgrw	Strut-braced wing
+1aomp78	A wing held up partly by a slanting bar, the strut, from the wing to the fuselage. It makes the wing lighter and simpler, at the cost of a little drag.
+1k6xjay	Tricycle landing gear
+1y3dedz	Landing gear with two main wheels and a nose wheel, like a tricycle. The aircraft sits level on the ground and is easy to steer; older aircraft had a tail wheel instead.
+hfykb6	Walk-around
+1e85wgm	The check a pilot makes walking round the aircraft before every flight: fuel, oil, tyres, control surfaces, lights and the pitot tube, following a written checklist.
+ka8w31	Rear-mounted engines
+1dos200	Engines fixed to the sides of the rear fuselage instead of under the wings. The wing stays clean and the cabin is quieter at the front, but the tail must be strong and the horizontal stabiliser goes on top of the fin.
+dkufpd	Deep stall
+9dozaz	A dangerous kind of stall that a T-tail aircraft with engines at the back can get into: the stalled wing blankets the high tail, so the elevators no longer work. A stick pusher pushes the nose down before it can happen.
+jq4v4c	Hub
+17ek082	A big airport where an airline gathers its flights, so passengers can change planes there. Regional jets fly people from smaller cities to the hubs and back.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -654,3 +672,106 @@ snmz4a	Seen from the front, the wing sits on top of the fuselage, a high wing. T
 12iwbk5	Seen from the front, the fuselage is narrow, under 3 m across: just room for four seats and an aisle, with a low ceiling.
 7i10bz	From behind you see the exhaust of each engine under the wing. The gas leaves fairly slowly; the propeller in front gives nearly all the thrust.
 7uqztp	From behind, the fuselage narrows to a cone ending in the white tail light. There is no APU in the tail: on the ground the right engine can run with its propeller held still by a brake, giving power and air conditioning.
+# ship jumbo
+1mqn12e	Double-deck airliner
+ss56ke	The largest airliner of all: four engines and two passenger decks, one above the other, along the whole fuselage. It carries about 500 passengers, and up to 850 with economy seats only, between the busiest airports in the world on flights of up to about 16 hours.
+pu8ao8	about 70 to 76 m
+14lhnhc	about 68 to 80 m
+16l0zsm	about 19 to 24 m
+1n3rz92	about 400 to 850
+ua8qvn	four turbofans
+1a10x09	about 13,000 to 15,000 km
+oefuh4	about 400 to 575 t
+167g9bb	Airbus A380, Boeing 747
+19gkmzb	Where the two pilots sit, between the two decks rather than on top: the nose is shaped so that they look out low over it. Their seats are about 8 m above the ground, as high as a second-floor window.
+1dfd7vs	Upper deck
+157o8ev	A second passenger cabin above the main one, along the whole length of the fuselage. It usually holds the business and first class seats, or more economy seats, eight in a row with two aisles.
+1jzi1ht	Main deck
+ufmui3	The lower of the two passenger decks, with ten seats in a row and two aisles. Together the two decks have about half as much floor again as the biggest twin-engine wide-bodies.
+fo3tm2	Stairs between the decks
+1pjktae	Wide stairs at the front, and a narrower one at the back, link the main deck with the upper deck, so passengers and crew can move between them in flight.
+h9z3we	Five doors on each side of the main deck and three on each side of the upper deck, sixteen in all, so that up to 850 people can get out within 90 seconds. The upper-deck slides are as long as a bus, because the doorsill is about 8 m above the ground.
+1xdodb4	The body of the aircraft, about 7 m wide and more than 8 m tall: taller than it is wide, to fit the two decks. Its oval shape is harder to build than a round tube, and the frames are made especially strong to hold it under pressure.
+58vrgp	A huge wing, nearly 80 m from tip to tip and with about the area of two tennis courts. It holds most of the fuel and carries all four engines; at take-off it lifts well over 500 tonnes.
+1vxhgbe	Wingtip fence
+1xk5pm8	Small fins at the very tip of the wing, pointing both up and down. Like a winglet, they weaken the swirl of air that spills round the tip, saving a little fuel.
+hkt6a9	Engines (four turbofans)
+120tu5r	Four turbofans, two under each wing. With four engines the aircraft can be very heavy and still climb safely if one stops; but four engines also burn more fuel than two big ones, which is why few are built today.
+468wl	Four legs: two under the wings and two under the body. With twenty main wheels, spread on bogies of four and six, the weight of more than 500 tonnes is light enough for the runway and taxiways.
+xq6y0	The sealed wings are the tanks, about 250 tonnes of fuel in all: enough for some 15,000 km. Pumps move fuel from tank to tank in flight to keep the aircraft balanced.
+1rt6d4f	Seen from the front, the wing rises gently from the root to the tip, the dihedral; this keeps the aircraft steady in roll.
+t9tx76	From ahead you see all four engines, two under each wing. The inner ones hang lower, because the wing rises towards the tips.
+9unct9	Seen from the front, the fuselage is an upright oval, taller than it is wide: the upper deck sits on top of the main deck, with the cargo hold underneath.
+# ship trainer
+12tb663	Light training aircraft
+1csytjz	The aircraft most pilots learn on: two seats side by side, one piston engine turning a propeller, a high wing held up by struts and wheels that stay down. It is slow, forgiving and cheap to fly, and it takes off and lands on short runways at small airfields.
+12cgf2q	about 7 to 8.5 m
+190zf85	about 10 to 11 m
+1sxnotd	about 2.5 to 2.8 m
+13srswx	Seats
+1dswsju	two, side by side
+1ovbg4b	Engine
+odrnas	one piston engine, about 80 to 130 kW
+1hjijfd	about 180 to 220 km/h
+1nentj5	about 700 to 1,000 km
+ng0rs7	about 750 to 1,100 kg
+fj1o0b	Cessna 152, Cessna 172
+jcjb07	Two blades, each a small twisted wing, bolted straight to the engine. Their angle is fixed, so the propeller is a compromise: good enough for take-off, climb and cruise, but best at none of them.
+ep0ig6	Spinner
+1ehvs7e	The rounded cap over the middle of the propeller. It smooths the air flowing into the cowling and covers the bolts that hold the propeller on.
+d5344g	Engine cowling
+a9zfpx	The metal or plastic cover around the engine. Air comes in through the openings beside the propeller, flows over the cylinders to cool them and leaves at the bottom.
+1j1min9	An engine like a car's, with four or six cylinders lying flat, two rows facing each other. It turns the propeller directly and burns aviation petrol (avgas); a typical trainer engine gives about 80 to 130 kW.
+1985e1f	Exhaust pipe
+1h8u3it	Takes the burnt gas from the cylinders out under the cowling. A box around it uses its heat to warm air for the cabin and to stop ice forming in the carburettor.
+1lbbaxd	Firewall
+1n63cru	A steel wall between the engine and the cabin. If the engine catches fire, it keeps the flames away from the pilots for as long as possible.
+1nhukbi	Instrument panel
+m89uy6	The dashboard in front of the pilots: the speed, height and heading instruments, the radios and the engine gauges. Many trainers now have two screens instead of round dials.
+184pnkb	Windscreen
+1gmbd0	The large curved front window, made of strong plastic. Pilots of light aircraft fly mostly by looking outside, so the view matters more than on an airliner.
+1a3mrbm	Cockpit
+1g30400	Two seats side by side, one for the student and one for the instructor. Both have a control yoke or stick and rudder pedals, linked together, so the instructor can take over at any moment.
+m8ksve	Cabin door
+v26oq2	A door on each side under the wing, with a window. Pilots climb in from the ground over a small step; there is no need for stairs.
+t6lzv0	The body of the aircraft, made of thin aluminium sheet riveted over frames, or of composite. It is not pressurised, so a light aircraft usually flies below about 3,000 m, where the air is still good to breathe.
+8gzxzx	A straight wing on top of the fuselage, a high wing. It gives good lift at low speed, keeps the aircraft steady and leaves the view down clear, which helps while learning to land.
+5psbqw	Wing strut
+5djll7	A slanting bar from each wing to the bottom of the fuselage. It carries part of the wing's load, so the wing itself can be light and simple.
+1f7rbrb	One tank in each wing, between the spars, filled through a cap on top. The fuel flows down to the engine by gravity, without a pump; pilots check it for water before every flight.
+ni3zfk	A small tube under the left wing, pointing into the airflow. The air rammed into it drives the airspeed indicator. Pilots check that it is clear before every flight, because an insect nest inside it gives a false speed.
+1ovhye5	Stall warning
+b4apnw	A small opening or vane on the leading edge of the wing. Near the stall the airflow there reverses and sets off a horn in the cockpit, warning the pilot to lower the nose.
+1tmwx7h	Nose wheel
+kc554p	A single wheel under the engine, on a leg with a shock absorber. It is linked to the rudder pedals, so the pilot steers on the ground with the feet.
+jyxp3w	Two wheels on springy steel legs that bend a little to soak up the landing. The gear is fixed: it does not fold away in flight, which makes it simple and cheap but adds some drag.
+1g10aca	The small wing at the tail. It keeps the nose from pitching up and down by itself, so the aircraft flies steadily.
+bcxaaa	Trim tab
+iglvjl	A small hinged strip on the elevator, moved with a wheel in the cockpit. It holds the elevator in place, so the pilot does not have to keep pushing or pulling on the controls.
+4ukaul	The hinged back part of the fin, moved with pedals. It swings the nose left or right (yaw). On a propeller aircraft it is needed a lot, to keep the nose straight on take-off and in the climb.
+sl5hr8	Anti-collision beacon
+bfwba2	A flashing red light on top of the fin, switched on before the engine starts and kept on in flight. Many trainers also have white strobe lights on the wingtips.
+4h6y2c	A blade for the radio on the roof behind the wing, a wire or rod for the navigation receiver, and a small one under the belly for the transponder, which answers the radar of air traffic control.
+8f6q77	From above, the struts are hidden under the wing: each runs from the bottom of the fuselage out to the middle of the wing.
+chobq1	The main wheels stand under the wing, out to each side, which makes the aircraft hard to tip over on the ground.
+tomya4	Seen from behind, the propeller turns in front of the fuselage, a blur wider than the cabin.
+# ship regionaljet
+1s7e8w7	Regional jet
+rl88j8	A small jet airliner for short routes between smaller cities and the big hubs: about 70 to 100 seats, four in a row, and two engines on the tail instead of under the wings. It is faster than a turboprop, so it suits flights of one to three hours.
+128plke	about 32 to 36 m
+pq9e87	about 23 to 28 m
+1osfilx	about 70 to 100
+wuuhn8	two turbofans, at the back
+1x782uj	about 2,500 to 3,000 km
+ep10cd	about 33 to 46 t
+tc8mte	Bombardier CRJ700 and CRJ900, Fokker 100
+1v97r0d	The main door, at the front on the left side. On many regional jets the steps are built into the door itself, an airstair, so passengers can board at small airports with no jet bridge.
+unwzxa	About 70 to 100 seats, four in a row with one aisle, two on each side. The cabin is narrow and the overhead bins small, so bigger bags often go in the hold at the aircraft door.
+1p83qy4	The long tube that is the body of the aircraft, only about 2.7 m wide: just room for four seats in a row. In flight it is pressurised, like a balloon, so that the passengers can breathe at cruising height.
+1j71kvw	A swept wing low on the fuselage, smaller than an airliner's, with nothing hanging under it. Because the engines are at the back, the wing is clean, which helps it give lift.
+1jdakg2	Engines (rear-mounted)
+1s1u37o	Two turbofans on the sides of the rear fuselage instead of under the wings. They are high above the ground, safe from stones, and if one stops the other is close to the middle, so the aircraft hardly swings round.
+1t7wm3k	The short stub that holds each engine to the side of the rear fuselage. It carries the engine's weight and thrust into strong frames in the tail.
+6pts0v	On this aircraft the horizontal stabiliser sits on top of the fin, a T-tail. With the engines at the back there is no room for it lower down, and up there it is out of the hot jets from the engines.
+12sd6c1	From above you see the two engines side by side at the back, close to the fuselage. The wing in front of them is left clean.
+1o2vjf7	Seen from the front, the fuselage is a small circle, about 2.7 m across: a round tube holds the cabin pressure best, and it is just wide enough for four seats in a row.
