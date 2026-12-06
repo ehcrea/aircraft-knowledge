@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Aircraft Knowledge</title>
+  <!-- The app icon simplified for 16 to 48 pixels: bigger shapes, thicker wings, fewer details. -->
+  <rect width="512" height="512" rx="96" fill="#0B2233"/>
+  <path d="M232 220 L244 40 L268 40 L280 220 Z" fill="#E0703A"/>
+  <path d="M220 312 L20 220 L20 262 L220 368 Z M292 312 L492 220 L492 262 L292 368 Z" fill="#C9D3DA"/>
+  <circle cx="122" cy="372" r="62" fill="#C9D3DA"/>
+  <circle cx="122" cy="372" r="40" fill="#1C3A4F"/>
+  <circle cx="390" cy="372" r="62" fill="#C9D3DA"/>
+  <circle cx="390" cy="372" r="40" fill="#1C3A4F"/>
+  <circle cx="256" cy="290" r="112" fill="#F3F0E8"/>
+  <path d="M184 238 L328 238 L338 274 L174 274 Z" fill="#0B2233"/>
+</svg>

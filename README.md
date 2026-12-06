@@ -19,8 +19,8 @@ its learnings, and the plan for this site (part 6).
 | `tools/drawings/balloons.js`, `nudge.js` | Balloon spacing check and suggested moves |
 | `reference/ship-Main.dc.html` | The whole ship design file: template, CSS, logic and data. The starting point for `design/project/Main.dc.html` |
 | `reference/ship-README.md`, `ship-drawings-README.md` | The ship site's READMEs |
-| `site.webmanifest` | App name, colours and icons for "Add to Home Screen" (icons still to be made) |
-| `icons/ship-icon.svg` | The ship icon, to redraw as an aircraft icon (then run `tools/make_icons.py`) |
+| `site.webmanifest` | App name, colours and icons for "Add to Home Screen" |
+| `icons/icon.svg`, `icons/favicon.svg` | The app icon (an airliner seen from the front) and a bolder version for browser tabs. After changing either, run `tools/make_icons.py` (needs `pymupdf` and `pillow`) to render `favicon.ico`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. `ship-icon.svg` is the ship site's icon, kept for reference |
 | `.claude/launch.json` | Local preview server on port 8766 |
 
 ## Next steps

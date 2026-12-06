@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Aircraft Knowledge</title>
+  <!-- Front (nose-on) view of a generic twin-engine airliner on solid navy, the sister of the ship icon. -->
+  <rect width="512" height="512" fill="#0B2233"/>
+  <!-- tail fin and horizontal stabiliser, behind the fuselage -->
+  <path d="M243 240 L250 84 L262 84 L269 240 Z" fill="#B8441A"/>
+  <path d="M256 222 L152 206 L152 218 L256 238 Z M256 222 L360 206 L360 218 L256 238 Z" fill="#8E9CA5"/>
+  <!-- wings with dihedral and small winglets -->
+  <path d="M214 300 L52 246 L52 262 L214 330 Z M298 300 L460 246 L460 262 L298 330 Z" fill="#C9D3DA"/>
+  <path d="M52 250 L40 200 L50 200 L60 250 Z M460 250 L472 200 L462 200 L452 250 Z" fill="#C9D3DA"/>
+  <!-- pylons and engines with their fans -->
+  <rect x="140" y="296" width="18" height="22" fill="#8E9CA5"/>
+  <rect x="354" y="296" width="18" height="22" fill="#8E9CA5"/>
+  <circle cx="149" cy="352" r="44" fill="#C9D3DA"/>
+  <circle cx="149" cy="352" r="33" fill="#1C3A4F"/>
+  <circle cx="149" cy="352" r="10" fill="#F3F0E8"/>
+  <circle cx="363" cy="352" r="44" fill="#C9D3DA"/>
+  <circle cx="363" cy="352" r="33" fill="#1C3A4F"/>
+  <circle cx="363" cy="352" r="10" fill="#F3F0E8"/>
+  <!-- fuselage, radome and flight deck windows -->
+  <circle cx="256" cy="292" r="76" fill="#F3F0E8"/>
+  <ellipse cx="256" cy="316" rx="44" ry="40" fill="#DDE3E6"/>
+  <path d="M227 248 L251 248 L251 266 L223 268 Z M261 248 L285 248 L289 268 L261 266 Z" fill="#0B2233"/>
+  <path d="M204 254 L219 250 L217 268 L199 272 Z M308 254 L293 250 L295 268 L313 272 Z" fill="#0B2233"/>
+  <!-- landing gear -->
+  <rect x="251" y="366" width="10" height="34" fill="#8E9CA5"/>
+  <rect x="236" y="396" width="16" height="36" rx="5" fill="#F3F0E8"/>
+  <rect x="260" y="396" width="16" height="36" rx="5" fill="#F3F0E8"/>
+  <!-- navigation lights: seen from ahead, the green right wingtip is on the left -->
+  <circle cx="52" cy="256" r="9" fill="#3FA36B"/>
+  <circle cx="460" cy="256" r="9" fill="#D0453A"/>
+</svg>
