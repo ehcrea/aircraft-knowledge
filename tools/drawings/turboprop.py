@@ -174,12 +174,14 @@ def wing_y(x):
     return 186 - dx / 432 * 14, 198 - dx / 432 * 18
 
 
-def prop(cx, cy):
+def prop(cx, cy, ccw=False):
+    """Both propellers turn clockwise seen from behind, as on the ATR 72 and Dash 8-400: so seen from ahead they turn
+    counter-clockwise (ccw)."""
     blades = ''.join(path(f'M{f(cx + 8 * math.cos(a - .12))} {f(cy + 8 * math.sin(a - .12))} L{f(cx + 60 * math.cos(a - .04))} {f(cy + 60 * math.sin(a - .04))} '
                           f'L{f(cx + 61 * math.cos(a + .03))} {f(cy + 61 * math.sin(a + .03))} L{f(cx + 8 * math.cos(a + .14))} {f(cy + 8 * math.sin(a + .14))}',
                           DARK, 'none', 0) for a in (i * math.pi / 3 + .3 for i in range(6)))
     return (f'<circle cx="{cx}" cy="{cy}" r="63" fill="#8E9CA5" fill-opacity=".18"></circle>'
-            f'<g class="sk-prop" style="transform-origin: {cx}px {cy}px">{blades}</g>' + circ(cx, cy, 9, '#E2E6E3', N, 1))
+            f'<g class="sk-prop{" ccw" if ccw else ""}" style="transform-origin: {cx}px {cy}px">{blades}</g>' + circ(cx, cy, 9, '#E2E6E3', N, 1))
 
 
 def end(rear):
@@ -229,7 +231,7 @@ def end(rear):
         else:
             o.append(f'<ellipse cx="{cx}" cy="232" rx="9" ry="5" fill="{DARK}"></ellipse>')
     if not rear:
-        o += [prop(369, 206), prop(631, 206)]
+        o += [prop(369, 206, True), prop(631, 206, True)]
     o += [light(68, 176, RED if rear else GREEN), light(932, 176, GREEN if rear else RED),
           sides(300, 700, rear),
           badge('REAR VIEW', 'from behind, looking forward', 'rear') if rear else badge('FRONT VIEW', 'from ahead, looking aft', 'front'), '</svg>']
