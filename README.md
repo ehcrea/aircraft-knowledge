@@ -21,7 +21,7 @@ its learnings, and the plan for this site (part 6).
 | `reference/ship-README.md`, `ship-drawings-README.md` | The ship site's READMEs |
 | `site.webmanifest` | App name, colours and icons for "Add to Home Screen" (icons still to be made) |
 | `icons/ship-icon.svg` | The ship icon, to redraw as an aircraft icon (then run `tools/make_icons.py`) |
-| `.claude/launch.json` | Local preview server on port 8765 |
+| `.claude/launch.json` | Local preview server on port 8766 |
 
 ## Next steps
 
