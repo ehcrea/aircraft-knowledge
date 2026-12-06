@@ -556,3 +556,96 @@ nhu0bl	Kanat profili
 10wsul9	Uçağın bütün ağırlığının etki ettiği düşünülen nokta. Belirli sınırlar içinde kalması gerekir; bu yüzden yolcular, kargo ve yakıt özenle yüklenir: fazla önde ya da arkada olursa uçağı kontrol etmek zorlaşır.
 192q8xj	Yatış açısı
 ga0ygu	Dönmek için kanatları bir yana eğmek. Yatışta kanatların kaldırma kuvveti dönüşün içine eğilir ve uçağı döndürür. Yolcu uçakları genellikle yaklaşık 25 derece yatar; o kadar yumuşak ki dolu bir kahve fincanı bile yerinde kalır.
+ao1huc	Kapıdan kapıya
+1p8ut31	Piste taksi
+7tstbh	Kapıdan geri itildikten sonra motorlar çalışır ve uçak, yer kontrolörlerinin talimatlarıyla taksi yollarından piste taksi yapar. Flaplar yolda kalkış için ayarlanır.
+1gbv44a	Kalkış izni gelince pilotlar kalkış gücünü verir ve uçak pistte hızlanır. Saatte yaklaşık 250 ila 300 kilometrede pilot burnu kaldırır ve uçak yerden kesilir. İniş takımı saniyeler sonra toplanır.
+1sp3vhm	Tırmanış
+xzaadz	Uçak yüksek güçle tırmanır, hızlandıkça flapları toplar. 10 ila 12 kilometredeki seyir irtifasına ulaşmak yaklaşık 20 dakika sürer.
+oe4mma	Seyir
+1qv2q3x	Seyirde uçak ince ve soğuk havada saatte yaklaşık 900 kilometreyle düz uçar; mesafe başına en az yakıtı burada yakar. Uzun bir uçuşun büyük kısmı burada geçer.
+xmh0s4	Alçalma ve yaklaşma
+5mkaca	Havalimanına yaklaşık 150 ila 200 kilometre kala güç azaltılır ve uzun alçalma başlar. Havalimanı yakınında kontrolörler uçağı piste hizalar; son yaklaşma için flaplar ve iniş takımı açılır.
+17g2pyi	İniş ve kapıya taksi
+uxnp29	Uçak saatte yaklaşık 250 kilometreyle piste teker koyar. Spoilerlar, ters itme ve frenler onu yavaşlatır; sonra yolcu köprüsü ya da merdivenlerin beklediği kapıya taksi yapar.
+1i0yyze	Yolu bulmak
+8695u3	Yol noktaları
+jjlr1e	Yolcu uçakları yol noktalarından oluşan rotalarda uçar: haritada adı olan noktalar, noktaları birleştirme oyunundaki gibi düz bacaklarla bağlanır. Pilotlar rotayı uçuş bilgisayarına yükler, o da uçağı bir noktadan diğerine yönlendirir.
+1cnnfwv	Uçuş başı ve iz
+11r05bj	Yan rüzgârda uçak, hattan sürüklenmemek için burnunu biraz rüzgâra çevirir. Bu durumda uçuş başı, yani burnun gösterdiği yön, izden, yani yerde gerçekten izlediği çizgiden farklı olur.
+1fzcgye	Neredeyim?
+s5lhzm	Uçak konumunu birkaç metre hassasiyetle uydulardan (GPS) ve ataletsel seyrüsefer sisteminden bilir: her hareketi hisseden ve hiçbir dış yardıma ihtiyaç duymayan jiroskoplar ve ivmeölçerler. Biri diğerini kontrol eder.
+1o0ooxy	ILS
+hs1p5v	Bulutta ya da siste aletli iniş sistemi uçağı aşağı indirir. Bir radyo hüzmesi, lokalizer, onu piste hizalar; diğeri, süzülüş yolu, yaklaşık 3 derece eğimli bir yolda tutar. Pek çok yolcu uçağı bu şekilde kendi kendine bile inebilir.
+ve6dmp	Bir jet motorunun içi
+19v708b	Emme
+1m84ri6	Bir jet motoru dört zamanda çalışır: emme, sıkıştırma, yanma, egzoz. Önce öndeki büyük fan muazzam miktarda hava çeker; büyük bir motorda kalkışta saniyede bir tondan fazla.
+1nncv0n	Sıkıştırma
+1gsgkda	Fanın arkasında havanın küçük bir kısmı çekirdeğe girer. Dönen kompresör kanatçığı sıraları onu gittikçe daralan bir alana sıkıştırır, basıncını yaklaşık 40 katına çıkarır. Sıkıştırmak havayı ısıtır da.
+15qv0lv	Yanma
+3h7h0s	Yanma odasında yakıt sıkıştırılmış havaya püskürtülür ve durmadan yaklaşık 1.500 °C'de yanar: çevresindeki metalin akıllıca bir soğutma olmadan dayanamayacağı kadar sıcak.
+1ntoc3l	Egzoz
+1woy2zg	Sıcak gaz türbinden hızla geçerek onu döndürür. Bir şaft türbini kompresöre ve fana bağlar, böylece motor kendi kendini döndürmeye devam eder. Gaz hızlı ve sıcak bir jet olarak çıkar.
+11ucv9w	Bypass
+17wgugy	Fanın ittiği havanın çoğu çekirdeğe hiç girmez: bypass kanalından çekirdeğin etrafından akar, çekirdekten geçenin on katına kadar. Bu daha serin ve yavaş hava itmenin çoğunu üretir; daha sessizdir ve yakıt tasarrufu sağlar.
+1unea5t	Turboprop
+1t0burt	Bir turbopropun çekirdeği benzerdir, ama türbini fan yerine, devri düşüren bir dişli kutusu üzerinden bir pervaneyi döndürür. Pervaneler kısa bölgesel uçuşların daha düşük hız ve irtifalarında çok verimli çalışır.
+13vmqai	Yüksekte solunacak hava
+p99jpu	İnce hava
+fxowak	11 kilometrelik seyir yüksekliğinde hava ince ve soğuktur: deniz seviyesindeki basıncın yaklaşık dörtte biri ve yaklaşık −55 °C. En yüksek dağlardan da yüksektir; uzun süre solumak için fazlasıyla incedir.
+10d84p4	İçeri hava basmak
+11yhgzu	Bu yüzden kabin hava ile doldurulur. Hava motorlardan, bazı uçaklarda elektrikli kompresörlerden gelir; klima paketleri onu soğutup temizler, sonra koltukların üstündeki çıkışlardan içeri akar. Kabindeki havanın tamamı birkaç dakikada bir yenilenir.
+1f0rdp6	Basınç tahliye valfi
+1hc1tzb	Kuyruğa yakın bir valf sürekli hava dışarı bırakır. Sistem onu açıp kapatarak kabini deniz seviyesinde değil, yaklaşık 2.400 metre yükseklikteki bir kasabanın basıncında tutar; bu da gövdedeki yükü hafifletir. Tırmanırken ve alçalırken kulaklarının tıkanmasının nedeni budur.
+dskado	Metal bir balon
+14iyuro	İçerideki basınç dışarıdakinden fazla olduğu için gövde bir balon gibi dışarı itilir; kaplamanın her metrekaresine yaklaşık 5 ton. Yuvarlak şekil, postalar ve arkadaki basınç perdesi bunu her uçuşta taşıyacak şekilde yapılır.
+12cjmkm	Basınç kaybolursa
+27njuc	Kabin basıncını kaybederse koltukların üstünden oksijen maskeleri düşer: başkalarına yardım etmeden önce kendininkini tak. Pilotlar kendi maskelerini takar ve havanın solunabilecek kadar yoğun olduğu yaklaşık 3 kilometreye hızla alçalır.
+148ke6h	Taksi
+1nify6t	Alçalma
+zug6d5	Kapıdan piste: birkaç dakika
+aftm15	Yaklaşık 280 km/sa'te yerden kesilme
+kmrjt6	Tepeye yaklaşık 20 dakika
+phmc9c	10 ila 12 km yükseklik, yaklaşık 900 km/sa
+1572ugo	Alçalma yaklaşık 200 km önce başlar
+accuk6	Yaklaşık 250 km/sa'te teker koyma
+1h2fbwa	Düz bacaklarla bağlanan yol noktaları
+1frgkab	Uçuş başı: burnun gösterdiği yön
+zmg5jl	İz: gerçekten gittiği yol
+154vjmv	Rüzgâr
+7ti2ay	Uydular: GPS konumu
+1i6rk3n	Ataletsel sistem: jiroskoplar her hareketi hisseder
+12sxtvs	Lokalizer: sol ve sağ
+1lgcoic	Süzülüş yolu: yaklaşık 3 derece
+3715hu	Fan
+czbvr0	Kompresör
+ozcb88	Yanma odası
+115tv5g	Türbin
+ar9mg3	Sıcak jet
+17ljv5l	Bypass havası
+qgbcwp	Emme: fan havayı içeri çeker
+1lljh5k	Sıkıştırma: kompresör havayı sıkıştırır
+f393qb	Yanma: yakıt sıkışmış havada yanar
+1baz9e1	Egzoz: sıcak gaz türbini döndürür
+1o0zkc	Havanın çoğu çekirdeğin etrafından geçer
+1bcw6o8	Turboprop: türbin bir pervaneyi döndürür
+2gorxn	Dişli kutusu
+za0ugw	En yüksek dağlar: yaklaşık 8,8 km
+g11s5z	11 km: hava basıncının dörtte biri
+1xkinw	Dışarıda yaklaşık −55 °C
+1hk232h	Klima paketleri
+odq562	Soğutulmuş temiz hava içeri akar
+7esnx1	Basınç tahliye valfi
+1apqi3v	Kabin yaklaşık 2.400 m'de tutulur
+120bzyc	Her metrekareye yaklaşık 5 ton
+regom3	Maskeler düşer, pilotlar hızla alçalır
+1qtlnip	Seyir irtifası
+4qchkh	Bir yolcu uçağının yolculuğun çoğunda uçtuğu yükseklik, genellikle 10 ila 12 km. Orada hava incedir; sürükleme azdır ve motorlar mesafe başına daha az yakıt yakar. Ayrıca hava olaylarının çoğunun üstündedir.
+1gk617e	Yol noktası
+11mzh0o	Haritada adı olan, çoğu zaman uydurma bir kelime gibi beş harfli bir nokta; rotalar bunlardan oluşur. Uçuş bilgisayarı uçağı bir yol noktasından diğerine uçurur.
+xfcsio	Uçuş başı burnun gösterdiği yöndür; iz ise uçağın yerde gerçekten çizdiği yoldur. Yan rüzgârda ikisi farklıdır ve uçak rüzgâra doğru biraz yan uçar.
+1frccuh	Aletli iniş sistemi (ILS)
+1m6a9c5	Pistten yayılan ve bulutta ya da siste uçağı aşağı yönlendiren radyo hüzmeleri. Lokalizer pist merkez hattının solunu ve sağını, süzülüş yolu ise yaklaşık 3 derece eğimli bir yolun üstünü ya da altını gösterir.
+wctulg	Kabin irtifası
+zo3ea6	Uçuşta kabinin tutulduğu hava basıncına karşılık gelen yükseklik; genellikle yaklaşık 2.400 m (8.000 ft), yeni uçaklarda daha düşük. Deniz seviyesi basıncının altında tutmak gövdedeki yükü hafifletir.
+thhkln	Kuyruğa yakın, kabin havasını sürekli dışarı bırakan bir valf. Kabin basıncı onu açıp kapatarak kontrol edilir; inişten sonra tamamen açılır.

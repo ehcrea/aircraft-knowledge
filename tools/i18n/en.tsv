@@ -49,6 +49,51 @@ tyqarg	Landing
 1s8e8m7	For landing the slats and flaps run out fully and the flaps droop steeply. The wing makes the most lift at low speed, and the extra drag lets the aircraft come down slowly and steeply. Air rushing through the gaps keeps the flow on the wing and puts off the stall.
 1he6i4e	Spoilers
 3edb7t	The moment the wheels touch down, the spoilers spring up. They spoil the airflow over the wing and dump the lift, so the weight presses on the wheels and the brakes can grip. In flight, raised a little, they work as speed brakes.
+ao1huc	From gate to gate
+1p8ut31	Taxi out
+7tstbh	After pushback from the gate the engines start, and the aircraft taxis along the taxiways to the runway, following the ground controllers. The flaps are set for take-off on the way.
+1gbv44a	Cleared for take-off, the pilots set take-off thrust and the aircraft speeds down the runway. At about 250 to 300 km/h the pilot raises the nose and it lifts off. The landing gear comes up seconds later.
+1sp3vhm	Climb
+xzaadz	The aircraft climbs at high thrust, tucking the flaps away as it speeds up. Reaching the cruising altitude, 10 to 12 km up, takes about 20 minutes.
+oe4mma	Cruise
+1qv2q3x	In cruise the aircraft flies level at about 900 km/h through thin, cold air, where it burns the least fuel for the distance. Most of a long flight is spent here.
+xmh0s4	Descent and approach
+5mkaca	About 150 to 200 km from the airport the thrust comes back and the long descent begins. Near the airport, controllers line the aircraft up with the runway, and the flaps and the landing gear come down for the final approach.
+17g2pyi	Landing and taxi in
+uxnp29	The aircraft touches down at about 250 km/h. Spoilers, reverse thrust and brakes slow it down, then it taxis to the gate, where a jet bridge or stairs are waiting.
+1i0yyze	Finding the way
+8695u3	Waypoints
+jjlr1e	Airliners fly along routes made of waypoints: named points on the map, joined by straight legs like a dot-to-dot. The pilots load the route into the flight computer, which then steers the aircraft from one to the next.
+1cnnfwv	Heading and track
+11r05bj	In a crosswind the aircraft points a little into the wind, so it does not drift off the line. Its heading, where the nose points, then differs from its track, the line it really follows over the ground.
+1fzcgye	Where am I?
+s5lhzm	The aircraft knows its position from satellites (GPS), to within a few metres, and from its inertial system: gyros and accelerometers that feel every movement and need no outside help at all. Each one checks the other.
+1o0ooxy	The ILS
+hs1p5v	In cloud or fog, an instrument landing system guides the aircraft down. One radio beam, the localizer, lines it up with the runway; another, the glide slope, keeps it on a path about 3 degrees steep. Many airliners can even land themselves this way.
+ve6dmp	Inside a jet engine
+19v708b	Suck
+1m84ri6	A jet engine works in four strokes: suck, squeeze, bang, blow. First the big fan at the front draws in a huge amount of air, more than a tonne every second on a large engine at take-off.
+1nncv0n	Squeeze
+1gsgkda	Behind the fan, a small part of the air goes into the core. Rows of spinning compressor blades squeeze it into a smaller and smaller space, to around 40 times its pressure. Squeezing makes it hot too.
+15qv0lv	Bang
+3h7h0s	In the combustion chamber, fuel is sprayed into the squeezed air and burns without stopping, at around 1,500 °C: hotter than the metal around it could take without clever cooling.
+1ntoc3l	Blow
+1woy2zg	The hot gas rushes out through the turbine and spins it. A shaft joins the turbine to the compressor and the fan, so the engine keeps itself turning. The gas leaves as a fast, hot jet.
+11ucv9w	The bypass
+17wgugy	Most of the air the fan moves never enters the core: it flows around it through the bypass duct, up to ten times as much as goes through the core. This cooler, slower air makes most of the thrust, and it is quieter and saves fuel.
+1unea5t	The turboprop
+1t0burt	A turboprop has the same kind of core, but its turbine turns a propeller instead of a fan, through a gearbox that slows it down. Propellers work very well at the lower speeds and heights of short regional flights.
+13vmqai	Air to breathe up high
+p99jpu	Thin air
+fxowak	At a cruising height of 11 km the air is thin and cold: about a quarter of the pressure at sea level and around −55 °C. Higher than the tallest mountains, it is far too thin to breathe for long.
+10d84p4	Pumping air in
+11yhgzu	So the cabin is filled with air. It comes from the engines, or from electric compressors on some aircraft, and the packs cool and clean it before it flows in through outlets above the seats. All the air in the cabin is changed every few minutes.
+1f0rdp6	The outflow valve
+1hc1tzb	A valve near the tail lets air out all the time. By opening and closing it, the system holds the cabin at the pressure of a town about 2,400 m up rather than at sea level, which eases the load on the fuselage. That is why your ears pop on the way up and down.
+dskado	A metal balloon
+14iyuro	With more pressure inside than out, the fuselage is pushed outwards like a balloon, with about 5 tonnes on every square metre of skin. The round shape, the frames and the pressure bulkhead at the back are built to take this on every flight.
+12cjmkm	If the pressure is lost
+27njuc	If the cabin loses its pressure, oxygen masks drop from above the seats: put yours on before helping others. The pilots put on their own masks and descend quickly to about 3 km, where the air is thick enough to breathe.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -84,6 +129,45 @@ tang1l	Spoiler
 v8bxr7	Landing: most lift, lots of drag
 3qq74	Air through the gaps keeps the flow on the wing
 lntj8u	Spoilers up: lift dumped, the brakes grip
+148ke6h	Taxi
+1nify6t	Descent
+zug6d5	Gate to runway: a few minutes
+aftm15	Lift-off at about 280 km/h
+kmrjt6	About 20 minutes to the top
+phmc9c	10 to 12 km up, about 900 km/h
+1572ugo	The descent starts about 200 km out
+accuk6	Touchdown at about 250 km/h
+1h2fbwa	Waypoints joined by straight legs
+1frgkab	Heading: where the nose points
+zmg5jl	Track: where it really goes
+154vjmv	Wind
+7ti2ay	Satellites: GPS position
+1i6rk3n	Inertial: gyros feel every move
+12sxtvs	Localizer: left and right
+1lgcoic	Glide slope: about 3 degrees
+3715hu	Fan
+czbvr0	Compressor
+ozcb88	Combustion chamber
+115tv5g	Turbine
+ar9mg3	Hot jet
+17ljv5l	Bypass air
+qgbcwp	Suck: the fan draws air in
+1lljh5k	Squeeze: the compressor packs it tight
+f393qb	Bang: fuel burns in the squeezed air
+1baz9e1	Blow: the hot gas spins the turbine
+1o0zkc	Most of the air goes round the core
+1bcw6o8	Turboprop: the turbine turns a propeller
+2hov98	Propeller
+2gorxn	Gearbox
+za0ugw	Highest mountains: about 8.8 km
+g11s5z	11 km: a quarter of the air pressure
+1xkinw	About −55 °C outside
+1hk232h	Packs
+odq562	Cooled, clean air flows in
+7esnx1	Outflow valve
+1apqi3v	Cabin kept at about 2,400 m
+120bzyc	About 5 tonnes on every square metre
+regom3	Masks drop, the pilots descend fast
 1lzxsaj	The {craft} is about as long as a football pitch ({len}).
 fezy7u	The {craft} is about {n} football pitches long ({len}).
 f18jao	The {craft} is about as long as a bus ({len}).
@@ -399,6 +483,16 @@ nhu0bl	Airfoil
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 192q8xj	Bank
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
+1qtlnip	Cruising altitude
+4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
+1gk617e	Waypoint
+11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
+xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
+1frccuh	Instrument landing system (ILS)
+1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
+wctulg	Cabin altitude
+zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
+thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -541,7 +635,6 @@ agbsuu	De-icing boots
 gkwgfj	Black rubber strips along the leading edges of the wings and the tail. In icing conditions they are blown up with air and let down again in turns, cracking off the ice before it can spoil the shape of the wing.
 1wucxbz	Engine (turboprop)
 1jz0y3o	A gas turbine that turns the propeller through a gearbox instead of blowing a fast jet. At the speeds of regional flights it burns much less fuel than a jet engine, which is why it suits short hops of an hour or two.
-2hov98	Propeller
 1nup74t	Six blades, each a small twisted wing, that pull the aircraft forward. The angle of the blades, their pitch, changes all the time: fine for take-off, coarse for cruise, reversed after landing to help brake, and feathered, edge-on, if the engine stops.
 1mle1kh	Engine exhaust
 15e6kfm	Where the hot gas leaves the engine after it has driven the turbines. It comes out fairly slowly and gives only a little thrust: the propeller does nearly all the work.
