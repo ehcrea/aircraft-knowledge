@@ -24,7 +24,7 @@ for (const [lang] of K.LANGS) {
   const t = K.t;
   out[lang] = {
     seo: K.seoText(),
-    h: { ships: t('Ships'), learn: t('How it works'), gloss: t('Glossary'), quiz: t('Quiz'), site: t('Ship Knowledge') },
+    h: { ships: t('Aircraft'), learn: t('How it works'), gloss: t('Glossary'), quiz: t('Quiz'), site: t('Aircraft Knowledge') },
     ships: K.SHIPS.map((s) => ({ id: s.id, title: t(s.title), intro: t(s.intro), parts: (s.list || []).map((p) => t(p)) })),
     lessons: K.lessonsData().map((l) => ({ id: l.id, title: l.title, steps: l.steps.map(([h, p]) => [h, p]) })),
     gloss: K.GLOSS.map((g) => ({ id: g.id, cat: t(g.cat), term: t(g.term), def: t(g.def) })),
