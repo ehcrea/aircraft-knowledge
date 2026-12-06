@@ -1673,28 +1673,27 @@ const H3D = (() => {
       22: [0, 34, 0], 23: (c) => [sgn(c) * 70, 0, 0], 24: (c) => [sgn(c) * 80, 0, 110] });
     const { A, prism, bx, done } = K;
     const PANEL = '#4A5864', SCREEN = '#0E1A22', BROW = '#2F3C45', SEATC = '#33414B', SEAT2 = '#3F4A52', LINING = '#6C7A84', LIGHT = '#E9ECEE';
-    // the window band: depth by distance from the centre line, and the top and bottom of the glass
-    const pw = (tb, d) => { let i = 1; while (i < tb.length - 1 && tb[i][0] < d) i++; const a = tb[i - 1], b = tb[i]; return lerp(a[1], b[1], Math.max(0, Math.min(1, (d - a[0]) / (b[0] - a[0])))); };
-    const ZW = [[0, -178], [134, -168], [274, -108], [400, -40]], YT = [[0, 44], [122, 36], [136, 38], [264, 52], [276, 56], [390, 74], [400, 76]], YB = [[0, 110], [148, 110], [274, 118], [400, 136]];
-    const zw = (x) => pw(ZW, Math.abs(x - CX));
-    const GL = { co: '#9DBBD0', a: 0.5, tag: 1, nl: true };
-    const win = (pts, n) => { for (const q of [pts, pts.map(([x, y]) => [1000 - x, y])]) A(q.map(([x, y]) => [x, y, zw(x)]), Object.assign({ n }, GL)); };
-    win([[378, 36], [496, 44], [496, 110], [366, 110]], 1);
-    win([[236, 52], [364, 38], [352, 110], [226, 118]], 2); win([[110, 74], [224, 56], [214, 122], [100, 136]], 2);
-    // the cab: posts and frames as one strip around the glass, roof, the walls and the nose under the windshield
-    const CAB = { n: 0, co: SKIN, ci: LINING, tag: 1, nl: true, ref: [CX, 200, -40] }, xs = []; for (let x = 100; x <= 900; x += 25) xs.push(x);
-    for (let i = 1; i < xs.length; i++) {
-      const a = xs[i - 1], b = xs[i], ta = pw(YT, Math.abs(a - CX)), tb = pw(YT, Math.abs(b - CX)), ba = pw(YB, Math.abs(a - CX)), bb = pw(YB, Math.abs(b - CX));
-      A([[a, ta - 8, zw(a)], [b, tb - 8, zw(b)], [b, tb - 60, 90], [a, ta - 60, 90]], CAB);
-      A([[a, ta, zw(a)], [b, tb, zw(b)], [b, tb - 8, zw(b)], [a, ta - 8, zw(a)]], Object.assign({}, CAB, { co: '#D5DCE0' }));
-      A([[a, ba, zw(a)], [b, bb, zw(b)], [b, 340, zw(b) - 70], [a, 340, zw(a) - 70]], CAB);
+    // the nose around the flight deck: a rounded, boxy section (a superellipse) at each station [z, half-width, top, bottom],
+    // narrowing to the tip. a is the angle round the section in degrees, 0 on top, positive to the right.
+    const ST = [[90, 470, -40, 420], [-60, 470, -40, 420], [-120, 450, -20, 415], [-170, 400, 30, 405], [-220, 330, 90, 390], [-270, 230, 150, 370], [-310, 120, 210, 340], [-332, 40, 255, 300]];
+    const stAt = (z) => { let i = 1; while (i < ST.length - 1 && ST[i][0] > z) i++; const a = ST[i - 1], b = ST[i], u = Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0]))); return [1, 2, 3].map((j) => lerp(a[j], b[j], u)); };
+    const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.77);
+    const NP = (z, a, k) => { const [hw, yt, yb] = stAt(z), yc = (yt + yb) / 2, b = (yb - yt) / 2, r = a * PI / 180; k = k || 1; return [CX + hw * k * sp(Math.sin(r)), yc - b * k * sp(Math.cos(r)), z]; };
+    // windows in the grid of the skin: [z front, z back, angle from, angle to] on the right, mirrored on the left
+    const WINS = [[1, -212, -160, 7.5, 37.5], [2, -150, -100, 45, 75], [2, -90, -45, 52.5, 75]];
+    const zs = [...new Set(ST.map((s) => s[0]).concat(WINS.flatMap((w) => [w[1], w[2]])).concat(Array.from({ length: 29 }, (_, i) => 90 - 15 * i)))].filter((z) => z >= -332).sort((a, b) => b - a);
+    const glassAt = (zm, am) => { for (const [n, z0, z1, a0, a1] of WINS) if (zm > z0 && zm < z1 && Math.abs(am) > a0 && Math.abs(am) < a1) return n; return 0; };
+    const SKIN0 = { n: 0, co: SKIN, ci: LINING, tag: 1, nl: true };
+    for (let i = 1; i < zs.length; i++) for (let j = 0; j < 48; j++) {
+      const z0 = zs[i - 1], z1 = zs[i], a0 = -180 + j * 7.5, a1 = a0 + 7.5, g = glassAt((z0 + z1) / 2, (a0 + a1) / 2);
+      const o = g ? { n: g, co: '#9DBBD0', a: 0.5, tag: 1, nl: true } : SKIN0;
+      A([NP(z0, a0), NP(z1, a0), NP(z1, a1), NP(z0, a1)], Object.assign({ ref: [CX, (stAt((z0 + z1) / 2)[1] + stAt((z0 + z1) / 2)[2]) / 2, (z0 + z1) / 2] }, o));
     }
-    for (const x of [100, 900]) A([[x, pw(YT, 400) - 8, -40], [x, pw(YT, 400) - 60, 90], [x, 340, 90], [x, 340, -110], [x, pw(YB, 400), -40]], CAB);
-    for (const [x, z0] of [[496, -180], [496, -178]]) bx(x, 44, x + 8, 110, z0, z0 + 3, { n: 0, co: '#22323D', tag: 1 });
-    A([[100, 340, -110], [900, 340, -110], [900, 340, 90], [100, 340, 90]], { n: 0, co: '#3A4650', ref: [500, 300, 0] });
-    // wipers outside the windshield, the standby compass on the centre post
-    for (const s of [1, -1]) { const x0 = s > 0 ? 448 : 552, x1 = s > 0 ? 476 : 524; A([[x0 - 1, 108, zw(x0) - 2], [x1 - 1, 62, zw(x1) - 2], [x1 + 1, 62, zw(x1) - 2], [x0 + 1, 108, zw(x0) - 2]], { n: 3, co: DARK, nl: true, tag: 1 }); }
-    bx(489, 48, 511, 64, -176, -169, { n: 5, co: BROW, tag: 1 }); A([[495, 52, -168.8], [505, 52, -168.8], [505, 60, -168.8], [495, 60, -168.8]], { n: 5, co: '#E8E2D0', nl: true, tag: 1 });
+    { const r = []; for (let j = 0; j < 48; j++) r.push(NP(-332, -180 + j * 7.5)); A(r, { n: 0, co: '#D9DEE1', tag: 1, nl: true, ref: [CX, 277, 0] }); }
+    // the floor, wipers on the windshield, the standby compass on the inside of the centre post
+    A([[60, 340, -110], [940, 340, -110], [940, 340, 90], [60, 340, 90]], { n: 0, co: '#3A4650', ref: [500, 300, 0] });
+    for (const s of [1, -1]) { const p = (z, k) => NP(z, s * 22, k), q0 = p(-164, 1.01), q1 = p(-206, 1.01); A([[q0[0] - 1.5, q0[1], q0[2]], [q1[0] - 1.5, q1[1], q1[2]], [q1[0] + 1.5, q1[1], q1[2]], [q0[0] + 1.5, q0[1], q0[2]]], { n: 3, co: DARK, nl: true, tag: 1 }); }
+    { const c = NP(-188, 0, 0.97); bx(c[0] - 11, c[1] + 2, c[0] + 11, c[1] + 18, c[2] - 3, c[2] + 4, { n: 5, co: BROW, tag: 1 }); A([[c[0] - 5, c[1] + 6, c[2] + 4.2], [c[0] + 5, c[1] + 6, c[2] + 4.2], [c[0] + 5, c[1] + 14, c[2] + 4.2], [c[0] - 5, c[1] + 14, c[2] + 4.2]], { n: 5, co: '#E8E2D0', nl: true, tag: 1 }); }
     // overhead panel, sloping up towards the back, with rows of switches
     const oy = (z) => lerp(34, -10, (z + 150) / 160), ox = (z) => lerp(130, 148, (z + 150) / 160);
     A([[CX - ox(-150), oy(-150), -150], [CX + ox(-150), oy(-150), -150], [CX + ox(10), oy(10), 10], [CX - ox(10), oy(10), 10]], { n: 4, co: PANEL, ref: [CX, -60, -70] });
@@ -1750,11 +1749,11 @@ const H3D = (() => {
       bx(Math.min(m(132), m(184)), 172, Math.max(m(132), m(184)), 210, -62, -57, { n: 23, co: '#22323D' });
       A([[m(136), 176, -56.7], [m(180), 176, -56.7], [m(180), 206, -56.7], [m(136), 206, -56.7]], { n: 23, co: '#DCE6EA', nl: true });
     }
-    return done({ 1: [430, 75, -170], 2: [300, 84, -138], 3: [538, 86, -178], 4: [560, 10, -60], 5: [500, 56, -168], 6: [380, 112, -125], 7: [500, 122, -100],
+    return done({ 1: NP(-186, -22, 1.02), 2: NP(-125, -60, 1.02), 3: NP(-198, 22, 1.03), 4: [560, 10, -60], 5: NP(-188, 0, 0.9), 6: [380, 112, -125], 7: [500, 122, -100],
       8: [310, 122, -100], 9: [308, 170, -108], 10: [378, 170, -108], 11: [500, 170, -108], 12: [431, 159, -108], 13: [567, 184, -92], 14: [330, 210, -60],
       15: [330, 302, -97], 16: [570, 300, -20], 17: [500, 206, -81], 18: [452, 208, -86], 19: [548, 208, -82], 20: [471, 241, -40], 21: [500, 253, 10],
       22: [200, 245, -20], 23: [158, 191, -56], 24: [670, 236, 74] },
-      { home: { yaw: -0.42, pitch: 0.16 }, D: 2600, fw: 860, fh: 470, narrow: { yaw: -0.3, pitch: 0.2, fw: 900, fh: 760 } }, [0, 40, -40]);
+      { home: { yaw: -0.5, pitch: 0.2 }, D: 2600, fw: 1080, fh: 600, narrow: { yaw: -0.4, pitch: 0.22, fw: 1050, fh: 900 } }, [0, 20, -100]);
   }
 
   // ---------------- drawing: WebGL with a depth buffer, numbers and the part name on a 2D canvas above it
