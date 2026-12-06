@@ -420,3 +420,60 @@ a594nh	Her biri iki çift hâlinde dört tekerlekli bir bojiyle biten iki bacak.
 1ev5ckm	Ram hava türbini (RAT)
 1t6icx0	Gövdenin altına gizlenmiş küçük bir pervane. Bütün motorlar ve APU durursa hava akımına doğru açılır; onu döndüren hava, uçuş kumandaları ve ana göstergeler için yeterli gücü üretir.
 1ip8r3i	Önden bakınca gövde yuvarlaktır ve yaklaşık 6 m genişliğindedir: ana güvertede dokuz ya da on koltuk ve iki koridor, alt güvertede iki sıra kargo konteyneri için yer vardır.
+wbg5a4	T-kuyruk
+lrnh7n	Yatay stabilizenin dikey stabilizenin tepesinde durduğu kuyruk; arkadan bakınca T harfine benzer. Stabilizeyi pervanelerin ya da motorların geriye üflediği havadan uzak tutar.
+g1nim0	Yüksek kanat
+1xmh896	Gövdenin üstüne takılmış kanat. Motorları ve pervaneleri yerden uzak tutar ve kabinden aşağıya bakışı açık bırakır; turboproplerin ve kargo uçaklarının çoğunda bulunur.
+1qbq4ba	Turboprop
+1n89u60	Bir dişli kutusu üzerinden pervaneyi döndüren gaz türbini. Yaklaşık 600 km/sa'e kadar jet motorundan daha ekonomiktir; bu yüzden bölgesel uçakların çoğunda kullanılır.
+1y7wl0a	Pervane hatvesi
+pcazwb	Palaların açısı. İnce hatve kalkış için havadan küçük lokmalar alır; kaba hatve seyir için büyük lokmalar alır; ters hatve inişten sonra fren yapmak için havayı öne iter.
+52hlxc	Palaları rüzgâra verme (feathering)
+1gbuu8k	Duran bir motorun palalarını hava akımına kenarlarından gelecek şekilde çevirmek; böylece pervane rüzgârla dönmez ve uçağı geri tutmaz.
+1120wmz	Buzlanma
+n7ma9p	Donma noktası civarındaki sıcaklıklarda bulut ya da yağmur içinden uçan bir uçağın üzerinde biriken buz. Kanadın şeklini bozar; bu yüzden uçaklar onu sıcak havayla eritir ya da botlarla kırar, yerde ise üzerlerine buz çözücü sıvı püskürtülür.
+1r5ofek	Dahili merdiven
+1pasr8u	Uçağın kapısına yerleştirilmiş basamaklar; yolcular körük ya da merdiven aracı olmayan yerlerde de binebilir.
+16z0d0r	Apron
+1pca1mv	Havalimanında uçakların yolcu almak, bagaj yüklemek ve yakıt almak için park ettiği kaplamalı alan. Küçük havalimanlarında yolcular uçağa bu alanın üzerinden yürür.
+1cxt3pi	Bölgesel uçak
+1ex0zu7	Yaklaşık 30 ile 100 koltuklu, küçük şehirleri birbirine ve büyük aktarma havalimanlarına bir iki saatlik uçuşlarla bağlayan küçük yolcu uçağı.
+8nf98t	Bölgesel turboprop
+13w9f3n	Kısa bölgesel hatların emekçisi: iki pervaneli motoru ve sırada dörder olmak üzere yaklaşık 70 koltuğu olan yüksek kanatlı bir uçak. Küçük havalimanlarını büyük aktarma merkezlerine bir iki saatlik uçuşlarla bağlar ve bu kadar kısa yolculuklarda bir jetten çok daha az yakıt yakar.
+1gpdupf	yaklaşık 27 ile 33 m
+18fa6nv	yaklaşık 27 ile 28 m
+1l762bh	yaklaşık 7,5 ile 8,5 m
+fxl68t	yaklaşık 50 ile 90
+q42xgt	iki turboprop
+faw064	yaklaşık 510 ile 660 km/sa
+qise9z	yaklaşık 1.500 ile 2.000 km
+1l27jpx	yaklaşık 23 ile 30 t
+xwym5s	ATR 72, De Havilland Dash 8-400
+1dzt85i	Ön kargo kapısı
+1bxmdf7	Sol tarafta, kokpitin hemen arkasında, öndeki bagaj bölmesine açılan büyük kapı. Bu tür uçaklarda bagajlar önden yüklenir, yolcular arkadan biner; böylece ikisi aynı anda yapılabilir.
+1iljeff	Yaklaşık 70 koltuk, ortada tek koridorla sırada dörder. Kabin dar ve tavanı alçaktır; pencereler kanadın altında kaldığı için çoğu koltuktan pervanelerin yanından dışarı bakılır.
+1in8fhw	Gövdenin üstünde düz bir kanat, yani yüksek kanat. Motorları ve pervaneleri yerden yüksekte, kısa ya da bozuk pistlerdeki taşlardan uzak tutar. Geriye ok açılı değildir: yaklaşık 500 km/sa hızda buna gerek yoktur ve düz kanat düşük hızda daha çok kaldırma kuvveti üretir.
+agbsuu	Buz çözücü botlar
+gkwgfj	Kanatların ve kuyruğun hücum kenarları boyunca uzanan siyah kauçuk şeritler. Buzlanma koşullarında sırayla havayla şişirilip indirilirler ve buz kanadın şeklini bozmadan önce onu kırıp atarlar.
+1wucxbz	Motor (turboprop)
+1jz0y3o	Hızlı bir jet üflemek yerine bir dişli kutusu üzerinden pervaneyi döndüren gaz türbini. Bölgesel uçuşların hızlarında jet motorundan çok daha az yakıt yakar; bu yüzden bir iki saatlik kısa uçuşlara uygundur.
+2hov98	Pervane
+1nup74t	Her biri küçük, burulmuş bir kanat olan ve uçağı öne çeken altı pala. Palaların açısı, yani hatvesi, sürekli değişir: kalkışta ince, seyirde kaba, inişten sonra frene yardım için ters, motor durursa kenarı rüzgâra verilmiş (feathering).
+1mle1kh	Motor egzozu
+15e6kfm	Türbinleri döndürdükten sonra sıcak gazın motordan çıktığı yer. Gaz oldukça yavaş çıkar ve yalnızca biraz itki verir: işin neredeyse tamamını pervane yapar.
+18ft6kg	Gövdenin yanlarındaki kaportalara katlanan, her birinde iki tekerlek bulunan iki bacak. Gövde alçakta durduğu için iniş takımı kısadır; böylece yolcular ve bagajlar körük ya da büyük bir yükleyici olmadan yüklenebilir.
+8iwms5	İniş takımı kaportası
+2bfx0k	Alt gövdenin her iki yanında, katlandığında ana iniş takımını barındıran aerodinamik çıkıntı. İniş takımını, yere ulaşmak için çok uzun bacaklara ihtiyaç duyacak yüksek kanattan uzak tutar.
+6h5ezz	Arkadan, motorların iki yanında firar kenarının iç kısmı boyunca uzanan flapları görürsün. Kanadın içine gizlenmiş raylar üzerinde geriye ve aşağıya kayarlar.
+1ak5jyk	Yakıt kanatlarda taşınır: kirişler arasındaki sızdırmaz boşluk depodur. Yaklaşık 5 ton, 1.500 km kadar yol için yeterlidir.
+121jrxc	Arkada, sol taraftaki ana kapı. İçinden basamaklar açılır, yani dahili merdiven; böylece yolcular körük ya da merdiven aracı olmayan küçük havalimanlarında da binebilir.
+10aahh1	Arka bagaj bölmesi
+foja9	Kabinin arkasında daha fazla bagaj ve yük için ikinci bir bölme; sağ taraftaki bir kapıdan elle yüklenir.
+fnfvoj	Yatay stabilize (T-kuyruk)
+8052pz	Bu uçakta yatay stabilize dikey stabilizenin tepesinde durur: T-kuyruk. Yukarıda, pervanelerin geriye üflediği hava akımının dışında kalır ve dikey stabilize tepesinde bir plaka olunca daha iyi çalışır.
+12qc8e2	Önden bakınca doğrudan pervanenin dönen diskine bakarsın. Her pala küçük, burulmuş bir kanat gibi şekillenmiştir: öne doğru kaldırma kuvveti üretir ve bu da uçağı çeker.
+snmz4a	Önden bakınca kanat gövdenin üstünde durur: yüksek kanat. Motorlar onun altında asılıdır; böylece pervaneler yerden iyice uzak kalır.
+102lco6	Önden bakınca hücum kenarlarını görürsün; buz çözücü botlar bütün kanat ve kuyruk boyunca uzanır.
+12iwbk5	Önden bakınca gövde dardır, 3 m'den az genişliktedir: alçak bir tavanla dört koltuk ve bir koridora ancak yer vardır.
+7i10bz	Arkadan, kanadın altında her motorun egzozunu görürsün. Gaz oldukça yavaş çıkar; itkinin neredeyse tamamını öndeki pervane verir.
+7uqztp	Arkadan bakınca gövde, beyaz kuyruk lambasıyla biten bir koniye doğru daralır. Kuyrukta APU yoktur: yerde sağ motor, pervanesi bir frenle sabit tutularak çalışabilir ve elektrik ile klima sağlar.
