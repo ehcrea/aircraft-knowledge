@@ -356,8 +356,222 @@ const H3D = (() => {
     });
   }
 
+  // ---------------- structure pages. A slice of the aircraft drawn in the units of its drawing (tools/drawings/<id>.py):
+  // drawing x across, drawing y down, z towards whoever looks at the drawing. Plain world axes: [x - cx, cy - y, z].
+  function kit(cx, cy, ex) {
+    const exOf = (o, c) => { const e = ex[o.host || o.n]; return !e ? [0, 0, 0] : typeof e === 'function' ? e(c) : e; };
+    const { polys, add } = builder(exOf);
+    const W = (p) => [p[0] - cx, cy - p[1], p[2]];
+    const A = (pts, o) => add(pts.map(W), Object.assign({}, o, { ref: o.ref ? W(o.ref) : null }));
+    // a polygon of the drawing pushed out from z0 to z1
+    function prism(pts, z0, z1, o, skip) {
+      const c = [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length, (z0 + z1) / 2];
+      if (!(skip || '').includes('f')) A(pts.map(([x, y]) => [x, y, z1]), Object.assign({ ref: c }, o));
+      if (!(skip || '').includes('b')) A(pts.map(([x, y]) => [x, y, z0]), Object.assign({ ref: c }, o));
+      if (!(skip || '').includes('s')) for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; A([[p[0], p[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [p[0], p[1], z1]], Object.assign({ ref: c }, o)); }
+    }
+    const rectp = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    const bx = (x0, y0, x1, y1, z0, z1, o, skip) => prism(rectp(x0, y0, x1, y1), z0, z1, o, skip);
+    // a point at radius r and angle a (degrees, the drawing's y down) around (ox, oy)
+    const at = (ox, oy, r, a) => [ox + r * Math.cos(a * PI / 180), oy + r * Math.sin(a * PI / 180)];
+    // part of a cylinder along z, seen from inside or out (ref on its axis)
+    function tube(ox, oy, r, a0, a1, z0, z1, m, o, ry) {
+      for (let i = 0; i < m; i++) {
+        const b0 = a0 + (a1 - a0) * i / m, b1 = a0 + (a1 - a0) * (i + 1) / m, p = (a) => { const q = at(0, 0, 1, a); return [ox + r * q[0], oy + (ry || r) * q[1]]; };
+        const [u0, u1] = [p(b0), p(b1)];
+        A([[u0[0], u0[1], z0], [u1[0], u1[1], z0], [u1[0], u1[1], z1], [u0[0], u0[1], z1]], Object.assign({ ref: [ox, oy, (z0 + z1) / 2], nl: true }, o));
+      }
+    }
+    // a rod along z with closed ends
+    function rod(ox, oy, r, z0, z1, o, ry) {
+      tube(ox, oy, r, 0, 360, z0, z1, 12, o, ry);
+      const ring = []; for (let i = 0; i < 12; i++) { const q = at(0, 0, 1, i * 30); ring.push([ox + r * q[0], oy + (ry || r) * q[1]]); }
+      prism(ring, z0, z1, Object.assign({ nl: true }, o), 's');
+    }
+    // a flat ring facing along z
+    function ring(ox, oy, r0, r1, z, m, o) {
+      for (let i = 0; i < m; i++) { const a0 = i * 360 / m, a1 = (i + 1) * 360 / m; A([[...at(ox, oy, r0, a0), z], [...at(ox, oy, r1, a0), z], [...at(ox, oy, r1, a1), z], [...at(ox, oy, r0, a1), z]], Object.assign({ nl: true }, o)); }
+    }
+    function done(anchors, cam, T) {
+      const anch = {}; for (const k in anchors) { const w = W(anchors[k]); anch[k] = [w, exOf({ n: +k }, w)]; }
+      const TAG = {}, open = {}, low = {};
+      for (const q of polys) { if (q.cap) continue; if (!q.tag) open[q.n0] = 1; else low[q.n0] = Math.min(low[q.n0] || 99, q.tag); }
+      for (const k in low) if (!open[k]) TAG[k] = low[k];
+      return Object.assign({ polys, anch, tag: TAG, maxPeel: 1, T: T || [0, 0, 0], sp: 0.3 }, cam);
+    }
+    return { A, prism, bx, at, tube, rod, ring, done };
+  }
+
+  // the fuselage section of a wide-body (tools/drawings/wbsection.py): a slice 200 units (about 4.4 m) long, frames every 25
+  function wbsection() {
+    const CX = 500, CY = 170, Z0 = -100, Z1 = 100, mir = (pts) => pts.map(([x, y]) => [1000 - x, y]);
+    const back = (k) => [0, 0, -k], up = (k) => [0, k, 0], out = (k, dy) => (c) => [Math.sign(c[0]) * k, dy || 0, 0];
+    const K = kit(CX, CY, { 1: back(330), 4: back(330), 5: back(240), 3: back(150), 2: back(70), 6: [0, 0, 110], 20: [0, 0, 110],
+      10: up(80), 11: up(95), 9: up(55), 8: up(35), 7: out(22, 32), 12: out(16, 18), 13: up(16), 16: up(5), 24: up(5), 14: up(3),
+      17: up(-12), 18: up(-12), 19: out(26, -12), 21: up(-30), 22: up(-46), 23: up(-62) });
+    const { A, prism, bx, at, tube, rod, ring } = K;
+    const PANEL = '#F5F3EE', BIN = '#E9ECEE', INSUL = '#E2CF8F', LAMP = '#F2C14E', PIPE = '#3A6E8F', WIRE = '#3A4650', ULD = '#C9D3DA';
+    const frames = []; for (let z = Z0 + 12.5; z < Z1; z += 25) frames.push(z);
+    // the shell: skin (peels away with the windows, blankets, sidewalls and liner), frames, stringers
+    tube(CX, CY, 140, 0, 360, Z0, Z1, 48, { n: 1, co: SKIN, ci: IN, tag: 1 });
+    for (const [a0, a1] of [[184.1, 195.7], [344.3, 355.9]]) for (const z of frames.slice(0, -1).map((f) => f + 12.5)) {
+      const p = (r, a, dz) => [...at(CX, CY, r, a), z + dz];
+      A([p(140.6, a0, -6), p(140.6, a1, -6), p(140.6, a1, 6), p(140.6, a0, 6)], { n: 4, co: GLASS, nl: true, tag: 1, ref: [CX, CY, z] });
+      A([p(115.4, a0 + 0.5, -5), p(115.4, a1 - 0.5, -5), p(115.4, a1 - 0.5, 5), p(115.4, a0 + 0.5, 5)], { n: 4, co: '#9FBCCB', nl: true, tag: 1, ref: [CX, CY, z] });
+    }
+    tube(CX, CY, 124.5, 0, 360, Z0, Z1, 40, { n: 5, co: INSUL, ci: INSUL, tag: 1 });
+    for (const z of frames) {
+      ring(CX, CY, 127, 137, z - 1.5, 40, { n: 2, co: '#A7B4BC' }); ring(CX, CY, 127, 137, z + 1.5, 40, { n: 2, co: '#A7B4BC' });
+      tube(CX, CY, 127, 0, 360, z - 1.5, z + 1.5, 40, { n: 2, co: '#8E9CA5' });
+    }
+    for (let a = 5; a < 360; a += 10) {
+      if ((a > 182 && a < 198) || (a > 342 && a < 358)) continue;
+      A([[...at(CX, CY, 132.5, a), Z0], [...at(CX, CY, 137, a), Z0], [...at(CX, CY, 137, a), Z1], [...at(CX, CY, 132.5, a), Z1]], { n: 3, co: '#55636D', nl: true });
+    }
+    tube(CX, CY, 118, 165.4, 218, Z0, Z1, 10, { n: 6, co: PANEL, tag: 1 }); tube(CX, CY, 118, 322, 374.6, Z0, Z1, 10, { n: 6, co: PANEL, tag: 1 });
+    tube(CX, CY, 121, 21.3, 158.7, Z0, Z1, 16, { n: 20, co: '#EFEBDF', tag: 1 });
+    // crown: ceiling, air ducts, wiring
+    const ceil = []; for (let i = 0; i <= 8; i++) { const u = i / 8; ceil.push([(1 - u) * (1 - u) * 410 + 2 * u * (1 - u) * 430 + u * u * 470, (1 - u) * (1 - u) * 98 + 2 * u * (1 - u) * 82 + u * u * 80]); }
+    const cl = ceil.concat(mir(ceil).reverse());
+    for (let i = 1; i < cl.length; i++) A([[...cl[i - 1], Z0], [...cl[i], Z0], [...cl[i], Z1], [...cl[i - 1], Z1]], { n: 9, co: PANEL, ref: [500, 140, 0] });
+    for (const x of [472, 528]) rod(x, 64, 15, Z0, Z1, { n: 10, co: '#C9D3DA' }, 9);
+    for (const [x, y] of [[500, 46], [444, 76], [556, 76]]) rod(x, y, 5, Z0, Z1, { n: 11, co: WIRE });
+    // bins and service units
+    const sb = [[410, 98], [452, 98], [452, 122], [446, 128], [392, 128]];
+    for (const pts of [sb, mir(sb)]) prism(pts, Z0, Z1, { n: 7, co: BIN });
+    bx(470, 84, 530, 120, Z0, Z1, { n: 8, co: BIN });
+    for (const x0 of [398, 554]) bx(x0, 128, x0 + 48, 133, Z0, Z1, { n: 12, co: '#DDE3E6' });
+    // floor, beams, stanchions, tracks, lights, seats
+    bx(382, 200, 618, 204, Z0, Z1, { n: 15, co: FLOOR });
+    for (const x of [448, 530]) bx(x + 3, 198.8, x + 19, 200, Z0, Z1, { n: 14, co: '#6C7A84', nl: true });
+    for (const x of [448, 467, 530, 549]) bx(x, 197.5, x + 3, 200, Z0, Z1, { n: 24, co: LAMP, nl: true });
+    for (const z of frames) { bx(382, 204, 618, 214, z - 1.5, z + 1.5, { n: 17, co: '#AEBBC3' }); for (const x of [402, 594]) bx(x, 214, x + 4, 250, z - 1.5, z + 1.5, { n: 18, co: '#8E9CA5' }); }
+    for (const b of [388, 470, 552]) {
+      for (const x of [b + 10, b + 50]) bx(x - 3, 197, x + 3, 200, Z0, Z1, { n: 16, co: DARK, nl: true });
+      for (let zr = -84; zr < Z1; zr += 36) {
+        for (let i = 0; i < 3; i++) {
+          const x0 = b + 20 * i;
+          bx(x0 + 2, 154, x0 + 18, 182, zr + 2, zr + 7, { n: 13, co: SEAT });
+          bx(x0 + 2, 144, x0 + 18, 154, zr + 2, zr + 7, { n: 13, co: '#DDE3E6' });
+          bx(x0 + 1, 180, x0 + 19, 185, zr - 14, zr + 2, { n: 13, co: SEATB });
+        }
+        for (let i = 0; i < 4; i++) bx(b + 20 * i - 1.2, 170, b + 20 * i + 1.2, 173, zr - 12, zr + 2, { n: 13, co: '#55636D', nl: true });
+        for (const x of [b + 10, b + 50]) for (const dz of [-10, 0]) bx(x - 1, 185, x + 1, 197, zr + dz - 1, zr + dz + 1, { n: 13, co: DARK, nl: true });
+      }
+    }
+    // the cheeks, the hold, its floor and the bilge
+    for (const [x, y] of [[392, 224], [399, 222], [395, 230]]) for (const xx of [x, 1000 - x]) rod(xx, y, 3, Z0, Z1, { n: 19, co: PIPE });
+    const lc = [[498, 272], [442, 272], [424, 246], [424, 218], [498, 218]];
+    for (const pts of [lc, mir(lc)]) for (const [z0, z1] of [[-92, -24], [-20, 48]]) prism(pts, z0, z1, { n: 21, co: ULD });
+    const xc = (y) => Math.sqrt(121 * 121 - (y - CY) * (y - CY));
+    bx(CX - xc(272), 272, CX + xc(272), 278, Z0, Z1, { n: 22, co: FLOOR });
+    for (const x of [452, 476, 524, 548]) bx(x - 1.5, 271.4, x + 1.5, 272, Z0, Z1, { n: 22, co: '#55636D', nl: true });
+    const bl = [[CX - xc(278), 278]]; for (let a = 180 - Math.asin(108 / 121) * 180 / PI; a >= Math.asin(108 / 121) * 180 / PI; a -= 8) bl.push(at(CX, CY, 121, a));
+    bl.push([CX + xc(278), 278]);
+    prism(bl.reverse(), Z0, Z1, { n: 23, co: '#B9C3C8' });
+    return K.done({ 1: [...at(CX, CY, 140, 222), 20], 2: [...at(CX, CY, 132, 160), 87.5], 3: [...at(CX, CY, 135, 240), 100], 4: [...at(CX, CY, 141, 190), 75],
+      5: [...at(CX, CY, 124.5, 204), 100], 6: [384, 186, 40], 7: [430, 113, 100], 8: [500, 102, 100], 9: [570, 86, 100], 10: [472, 64, 100], 11: [556, 76, 100],
+      12: [584, 131, 100], 13: [500, 160, 67], 14: [459, 199, 80], 15: [420, 202, 100], 16: [602, 198, 100], 17: [560, 209, 87.5], 18: [404, 232, 87.5],
+      19: [395, 227, 100], 20: [425, 265, 100], 21: [462, 245, 48], 22: [550, 275, 100], 23: [500, 286, 100], 24: [549, 198, 100] },
+      { home: { yaw: -0.55, pitch: 0.22 }, D: 2600, fw: 560, fh: 400, narrow: { yaw: -0.5, pitch: 0.25, fw: 360, fh: 440 } });
+  }
+
+  // the flight deck of a wide-body (tools/drawings/wbcockpit.py): the drawing's x and y, z from the seats (about +60)
+  // forward to the windshield (about -175). The cab around it (roof, walls, nose and glass) peels away.
+  function wbcockpit() {
+    const CX = 500, CY = 200, sgn = (c) => (c[0] < 0 ? -1 : 1);
+    const K = kit(CX, CY, { 1: [0, 0, -110], 3: [0, 0, -150], 2: (c) => [sgn(c) * 110, 0, -30], 5: [0, 30, -70], 4: [0, 110, 0], 6: [0, 34, 0],
+      7: [0, 34, 36], 8: [0, 34, 36], 9: [0, 0, 46], 10: [0, 0, 46], 11: [0, 0, 46], 12: [0, 0, 46], 13: [0, 0, 70], 14: [0, 16, 90],
+      15: [0, -40, 0], 16: [0, -28, 0], 17: [0, 46, 0], 18: [0, 46, 0], 19: [0, 46, 0], 20: [0, 22, 0], 21: [0, 10, 0],
+      22: [0, 34, 0], 23: (c) => [sgn(c) * 70, 0, 0], 24: (c) => [sgn(c) * 80, 0, 110] });
+    const { A, prism, bx, done } = K;
+    const PANEL = '#4A5864', SCREEN = '#0E1A22', BROW = '#2F3C45', SEATC = '#33414B', SEAT2 = '#3F4A52', LINING = '#6C7A84', LIGHT = '#E9ECEE';
+    // the window band: depth by distance from the centre line, and the top and bottom of the glass
+    const pw = (tb, d) => { let i = 1; while (i < tb.length - 1 && tb[i][0] < d) i++; const a = tb[i - 1], b = tb[i]; return lerp(a[1], b[1], Math.max(0, Math.min(1, (d - a[0]) / (b[0] - a[0])))); };
+    const ZW = [[0, -178], [134, -168], [274, -108], [400, -40]], YT = [[0, 44], [122, 36], [136, 38], [264, 52], [276, 56], [390, 74], [400, 76]], YB = [[0, 110], [148, 110], [274, 118], [400, 136]];
+    const zw = (x) => pw(ZW, Math.abs(x - CX));
+    const GL = { co: '#9DBBD0', a: 0.5, tag: 1, nl: true };
+    const win = (pts, n) => { for (const q of [pts, pts.map(([x, y]) => [1000 - x, y])]) A(q.map(([x, y]) => [x, y, zw(x)]), Object.assign({ n }, GL)); };
+    win([[378, 36], [496, 44], [496, 110], [366, 110]], 1);
+    win([[236, 52], [364, 38], [352, 110], [226, 118]], 2); win([[110, 74], [224, 56], [214, 122], [100, 136]], 2);
+    // the cab: posts and frames as one strip around the glass, roof, the walls and the nose under the windshield
+    const CAB = { n: 0, co: SKIN, ci: LINING, tag: 1, nl: true, ref: [CX, 200, -40] }, xs = []; for (let x = 100; x <= 900; x += 25) xs.push(x);
+    for (let i = 1; i < xs.length; i++) {
+      const a = xs[i - 1], b = xs[i], ta = pw(YT, Math.abs(a - CX)), tb = pw(YT, Math.abs(b - CX)), ba = pw(YB, Math.abs(a - CX)), bb = pw(YB, Math.abs(b - CX));
+      A([[a, ta - 8, zw(a)], [b, tb - 8, zw(b)], [b, tb - 60, 90], [a, ta - 60, 90]], CAB);
+      A([[a, ta, zw(a)], [b, tb, zw(b)], [b, tb - 8, zw(b)], [a, ta - 8, zw(a)]], Object.assign({}, CAB, { co: '#D5DCE0' }));
+      A([[a, ba, zw(a)], [b, bb, zw(b)], [b, 340, zw(b) - 70], [a, 340, zw(a) - 70]], CAB);
+    }
+    for (const x of [100, 900]) A([[x, pw(YT, 400) - 8, -40], [x, pw(YT, 400) - 60, 90], [x, 340, 90], [x, 340, -110], [x, pw(YB, 400), -40]], CAB);
+    for (const [x, z0] of [[496, -180], [496, -178]]) bx(x, 44, x + 8, 110, z0, z0 + 3, { n: 0, co: '#22323D', tag: 1 });
+    A([[100, 340, -110], [900, 340, -110], [900, 340, 90], [100, 340, 90]], { n: 0, co: '#3A4650', ref: [500, 300, 0] });
+    // wipers outside the windshield, the standby compass on the centre post
+    for (const s of [1, -1]) { const x0 = s > 0 ? 448 : 552, x1 = s > 0 ? 476 : 524; A([[x0 - 1, 108, zw(x0) - 2], [x1 - 1, 62, zw(x1) - 2], [x1 + 1, 62, zw(x1) - 2], [x0 + 1, 108, zw(x0) - 2]], { n: 3, co: DARK, nl: true, tag: 1 }); }
+    bx(489, 48, 511, 64, -176, -169, { n: 5, co: BROW, tag: 1 }); A([[495, 52, -168.8], [505, 52, -168.8], [505, 60, -168.8], [495, 60, -168.8]], { n: 5, co: '#E8E2D0', nl: true, tag: 1 });
+    // overhead panel, sloping up towards the back, with rows of switches
+    const oy = (z) => lerp(34, -10, (z + 150) / 160), ox = (z) => lerp(130, 148, (z + 150) / 160);
+    A([[CX - ox(-150), oy(-150), -150], [CX + ox(-150), oy(-150), -150], [CX + ox(10), oy(10), 10], [CX - ox(10), oy(10), 10]], { n: 4, co: PANEL, ref: [CX, -60, -70] });
+    for (let z = -136; z < 0; z += 26) for (let x = CX - ox(z) + 12, i = 0; x < CX + ox(z) - 12; x += 16, i++) {
+      const y = oy(z) + 0.6; A([[x, y, z], [x + 7, y, z], [x + 7, y, z + 5], [x, y, z + 5]], { n: 4, co: i % 5 ? '#C9D3DA' : i % 2 ? GREEN : '#F2C14E', nl: true, ref: [x, y - 10, z] });
+    }
+    // glareshield, the autopilot and EFIS panels on its face, the instrument panel and its screens
+    bx(240, 110, 760, 136, -176, -104, { n: 6, co: BROW });
+    bx(410, 115, 590, 130, -104, -101, { n: 7, co: '#22323D' });
+    for (const x of [418, 461, 504, 547]) { A([[x, 118, -100.8], [x + 18, 118, -100.8], [x + 18, 126, -100.8], [x, 126, -100.8]], { n: 7, co: '#E07B2A', nl: true }); bx(x + 22, 119, x + 29, 126, -101, -97, { n: 7, co: '#8E9CA5', nl: true }); }
+    for (const x0 of [270, 650]) { bx(x0, 115, x0 + 80, 130, -104, -101, { n: 8, co: '#22323D' }); for (const dx of [10, 62]) bx(x0 + dx, 119, x0 + dx + 8, 126, -101, -97, { n: 8, co: '#8E9CA5', nl: true }); }
+    prism([[256, 136], [744, 136], [734, 206], [266, 206]], -114, -110, { n: 0, co: PANEL });
+    prism([[266, 206], [734, 206], [740, 340], [260, 340]], -116, -112, { n: 0, co: '#3A4650' });
+    const face = (x0, y0, x1, y1, z, o) => A([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], Object.assign({ nl: true }, o));
+    for (const [n, x] of [[9, 276], [10, 346], [11, 468], [10, 590], [9, 660]]) {
+      bx(x, 141, x + 64, 199, -110, -108.5, { n, co: SCREEN });
+      if (n === 9) { face(x + 14, 149, x + 50, 170, -108.3, { n, co: '#3B7CC4' }); face(x + 14, 170, x + 50, 191, -108.3, { n, co: '#8A5A2B' }); }
+      if (n === 10) { face(x + 30, 160, x + 34, 190, -108.3, { n, co: '#D04FD0' }); face(x + 12, 166, x + 22, 172, -108.3, { n, co: GREEN }); }
+      if (n === 11) for (let i = 0; i < 4; i++) face(x + 8, 173 + 5 * i, x + 8 + [34, 26, 40, 22][i], 175.4 + 5 * i, -108.3, { n, co: i ? (i === 3 ? GREEN : WHITE) : '#F2C14E' });
+    }
+    bx(420, 148, 442, 170, -110, -108.5, { n: 12, co: SCREEN }); face(424, 152, 438, 159, -108.3, { n: 12, co: '#3B7CC4' }); face(424, 159, 438, 166, -108.3, { n: 12, co: '#8A5A2B' });
+    bx(556, 144, 578, 196, -110, -108.5, { n: 13, co: '#3A4650' }); bx(565, 156, 569, 180, -108.5, -100, { n: 13, co: '#C9D3DA' }); bx(560, 178, 574, 190, -100, -94, { n: 13, co: LIGHT });
+    // the pedestal, sloping up towards the seats, and what sits on it
+    const ys = (z) => 226 + 0.25 * (z + 104), PX0 = 432, PX1 = 568;
+    A([[PX0, ys(-104), -104], [PX1, ys(-104), -104], [PX1, ys(40), 40], [PX0, ys(40), 40]], { n: 16, co: PANEL, ref: [CX, 300, -30] });
+    for (const x of [PX0, PX1]) A([[x, ys(-104), -104], [x, ys(40), 40], [x, 340, 40], [x, 340, -104]], { n: 16, co: PANEL, ref: [CX, 300, -30] });
+    A([[PX0, ys(40), 40], [PX1, ys(40), 40], [PX1, 340, 40], [PX0, 340, 40]], { n: 16, co: PANEL, ref: [CX, 300, -30] });
+    const lever = (n, x, z, y1, hx0, hx1, co) => { bx(x - 1.5, y1, x + 1.5, ys(z), z - 1.5, z + 1.5, { n, co: '#8E9CA5', nl: true }); bx(hx0, y1 - 6, hx1, y1, z - 5, z + 5, { n, co }); };
+    lever(17, 486, -80, 212, 477, 495, '#C9D3DA'); lever(17, 514, -80, 212, 505, 523, '#C9D3DA');
+    lever(18, 452, -86, 216, 445, 459, LIGHT); lever(19, 548, -82, 217, 541, 555, LIGHT);
+    const onTop = (x0, x1, z0, z1, o, lift) => A([[x0, ys(z0) - lift, z0], [x1, ys(z0) - lift, z0], [x1, ys(z1) - lift, z1], [x0, ys(z1) - lift, z1]], Object.assign({ ref: [x0, 340, z0] }, o));
+    for (const x0 of [446, 504]) { onTop(x0, x0 + 50, -64, -20, { n: 20, co: '#2F3C45' }, 0.6); onTop(x0 + 4, x0 + 46, -60, -46, { n: 20, co: SCREEN, nl: true }, 0.9); }
+    onTop(440, 560, -12, 30, { n: 21, co: '#2F3C45' }, 0.6);
+    for (const x of [448, 476, 504, 532]) onTop(x, x + 20, -6, 4, { n: 21, co: x < 500 ? GREEN : ORANGE, nl: true }, 0.9);
+    // yokes on their columns, rudder pedals, seats
+    for (const c of [330, 670]) {
+      bx(c - 4, 214, c + 4, 336, -72, -64, { n: 14, co: '#22323D' });
+      prism([[c - 46, 206], [c + 46, 206], [c + 46, 224], [c + 34, 226], [c + 31, 214], [c - 31, 214], [c - 34, 226], [c - 46, 224]], -66, -60, { n: 14, co: '#22323D' });
+      for (const dx of [-20, 6]) prism([[c + dx, 300], [c + dx + 14, 300], [c + dx + 14, 330], [c + dx, 330]], -104, -98, { n: 15, co: '#3A4650' });
+      bx(c - 30, 318, c + 30, 340, 10, 58, { n: 24, co: '#22323D' });
+      bx(c - 54, 296, c + 54, 318, 0, 64, { n: 24, co: SEATC });
+      bx(c - 54, 254, c + 54, 300, 60, 74, { n: 24, co: SEATC });
+      bx(c - 26, 230, c + 26, 256, 61, 72, { n: 24, co: SEAT2 });
+      for (const x of [c - 68, c + 56]) bx(x, 280, x + 12, 288, 8, 64, { n: 24, co: SEAT2 });
+    }
+    // side consoles with the tillers, tablets on the side walls
+    for (const s of [1, -1]) {
+      const m = (x) => (s > 0 ? x : 1000 - x);
+      bx(Math.min(m(100), m(236)), 250, Math.max(m(100), m(236)), 340, -100, 60, { n: 0, co: PANEL });
+      const ring = []; for (let i = 0; i < 12; i++) ring.push([m(200) + 12 * Math.cos(i * PI / 6), 249, -20 + 12 * Math.sin(i * PI / 6)]);
+      A(ring, { n: 22, co: '#22323D', ref: [m(200), 300, -20] }); bx(m(200) + 5 * s - 2, 241, m(200) + 5 * s + 2, 249, -29, -25, { n: 22, co: LIGHT });
+      bx(Math.min(m(156), m(160)), 210, Math.max(m(156), m(160)), 250, -62, -58, { n: 23, co: '#22323D' });
+      bx(Math.min(m(132), m(184)), 172, Math.max(m(132), m(184)), 210, -62, -57, { n: 23, co: '#22323D' });
+      A([[m(136), 176, -56.7], [m(180), 176, -56.7], [m(180), 206, -56.7], [m(136), 206, -56.7]], { n: 23, co: '#DCE6EA', nl: true });
+    }
+    return done({ 1: [430, 75, -170], 2: [300, 84, -138], 3: [538, 86, -178], 4: [560, 10, -60], 5: [500, 56, -168], 6: [380, 112, -125], 7: [500, 122, -100],
+      8: [310, 122, -100], 9: [308, 170, -108], 10: [378, 170, -108], 11: [500, 170, -108], 12: [431, 159, -108], 13: [567, 184, -92], 14: [330, 210, -60],
+      15: [330, 302, -97], 16: [570, 300, -20], 17: [500, 206, -81], 18: [452, 208, -86], 19: [548, 208, -82], 20: [471, 241, -40], 21: [500, 253, 10],
+      22: [200, 245, -20], 23: [158, 191, -56], 24: [670, 236, 74] },
+      { home: { yaw: -0.42, pitch: 0.16 }, D: 2600, fw: 860, fh: 470, narrow: { yaw: -0.3, pitch: 0.2, fw: 900, fh: 760 } }, [0, 40, -40]);
+  }
+
   // ---------------- drawing: WebGL with a depth buffer, numbers and the part name on a 2D canvas above it
-  const MODELS = { narrowbody, widebody, turboprop }, BUILT = {};
+  const MODELS = { narrowbody, widebody, turboprop, wbsection, wbcockpit }, BUILT = {};
   const model = (id) => BUILT[id] || (BUILT[id] = MODELS[id]());
   const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {} };
   const hidden = (n) => V.M.tag[n] && V.M.tag[n] <= V.peel;

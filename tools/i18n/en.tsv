@@ -356,6 +356,8 @@ f9y4tl	from above, nose to the right
 4i5yls	LEFT
 7nmbnp	RIGHT
 19e5lwz	dashed: hidden from view
+i3mylo	FUSELAGE SECTION
+uspbr0	FLIGHT DECK
 # glossary
 1gjwkfv	Directions
 8g3003	Nose and tail
@@ -511,6 +513,16 @@ dkufpd	Deep stall
 9dozaz	A dangerous kind of stall that a T-tail aircraft with engines at the back can get into: the stalled wing blankets the high tail, so the elevators no longer work. A stick pusher pushes the nose down before it can happen.
 jq4v4c	Hub
 17ek082	A big airport where an airline gathers its flights, so passengers can change planes there. Regional jets fly people from smaller cities to the hubs and back.
+1osmm9j	Lower deck
+nhk4r9	The space under the cabin floor of an airliner, where the cargo holds are. On a wide-body it is high enough for standard containers.
+9o25d7	Honeycomb panel
+1djnt15	A light, stiff panel with a core of tiny six-sided cells, like a honeycomb, between two thin skins. The floors, bins and walls of a cabin are made of it.
+1q856ie	Glass cockpit
+1oh991y	A flight deck where screens show the flight instruments instead of rows of round dials. The screens can show only what matters at each moment.
+3ib3kk	Autopilot
+1y5ezj3	A system that flies the aircraft by itself, holding or changing the heading, altitude and speed the pilots set. The pilots watch it and can take over at any moment.
+qu43z3	Flight management system
+10zohv5	The flight computer that holds the route and the aircraft's performance. It works out the best speeds and heights and steers the autopilot along the route.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -775,3 +787,124 @@ unwzxa	About 70 to 100 seats, four in a row with one aisle, two on each side. Th
 6pts0v	On this aircraft the horizontal stabiliser sits on top of the fin, a T-tail. With the engines at the back there is no room for it lower down, and up there it is out of the hot jets from the engines.
 12sd6c1	From above you see the two engines side by side at the back, close to the fuselage. The wing in front of them is left clean.
 1o2vjf7	Seen from the front, the fuselage is a small circle, about 2.7 m across: a round tube holds the cabin pressure best, and it is just wide enough for four seats in a row.
+# ship wbsection
+14irfho	Fuselage section
+1409nkf	Fuselage section: a slice through a wide-body
+1pvrz8a	A slice through the middle of a wide-body airliner, seen from behind, looking forward. Above the floor is the cabin, with nine seats in a row and two aisles; below it is the hold, with two rows of containers. All around runs the thin, round shell that holds the cabin pressure, stiffened by frames and stringers.
+fs7trz	Fuselage width
+tly52r	about 6 m
+14k3ig2	Cabin width
+1lchfn	about 5.6 to 5.9 m
+cnjb6v	Seats in a row
+atizox	9 or 10 in economy
+4c0k6n	Frame spacing
+xdxp6m	about 50 to 60 cm
+1gj3dmi	two containers side by side
+1dtwee0	Skin
+ft5ugn	aluminium or carbon composite
+4xv59b	The thin outer shell of the fuselage: only about 2 mm of aluminium, or a few millimetres of carbon composite on the newest wide-bodies. In flight the cabin pressure pushes it outwards like the skin of a balloon, so it is pulled tight in every direction.
+q7q9fq	Frame
+zmuwph	The rings that give the fuselage its round shape, one about every half metre along its length. Each is a curved beam about 15 cm deep on the inside of the skin, and the floor beams are fixed to them.
+1n9o7h0	Stringers
+12vr87m	Thin stiffeners that run the length of the fuselage, about 20 cm apart, fixed to the inside of the skin. They pass through small cut-outs in the frames and stop the skin from buckling when the fuselage bends.
+1bfgmyy	Cabin window
+7dlwhg	Two panes of acrylic and a thin inner pane against scratches, set in a strong ring that makes up for the hole in the skin. The outer pane carries the pressure; a tiny hole in the middle one stops them from misting up. The corners are round, so no crack can start there.
+7uzoq1	Insulation blankets
+7s3m7l	Soft blankets of glass fibre wrapped in foil, packed all around the inside of the shell. Outside it can be −55 °C; they keep the cabin warm and quiet and stop moisture from freezing on the cold skin.
+6wqt88	Sidewall panel
+e4icx8	The light, curved plastic panel beside the seats, with the window opening in it. Behind it run the insulation, air ducts and wires. It carries no load, so it comes off in minutes for an inspection.
+a37twd	Overhead bins
+1241e1b	Lockers for hand luggage above the side seats. They hang on strong brackets from the frames, because a full bin can weigh as much as a passenger and must stay shut in turbulence.
+1sfsru8	Centre overhead bins
+5lke0z	On a wide-body there is room for a third row of bins in the middle, above the centre seats. Their doors swing down, so they are easy to reach from both aisles.
+1x9n93b	Ceiling panels
+16onh22	Curved panels between the bins that close off the top of the fuselage. Light strips along their edges light the cabin and can change colour, to help passengers sleep and wake on long flights.
+x9ohj6	Air ducts
+1fisx0v	Large pipes above the ceiling that carry the conditioned air from the packs along the cabin. It flows down from outlets above the windows and leaves near the floor, so it crosses the cabin instead of running along it, and all the air is changed every two to three minutes.
+meybkm	Wiring bundles
+1xvkt88	Bundles of electric wires and data cables, run above the ceiling and along the sides, away from water. A wide-body has well over a hundred kilometres of wire. Important systems are routed along different paths, so one fire or leak cannot cut all of them.
+vtoeqn	Passenger service units
+1jro0uk	The panel above each row, under the bins, with the reading lights, the air nozzles, the call button and the seat-belt signs. Behind it hang the oxygen masks, which drop out if the cabin loses pressure.
+sh8s99	Passenger seats
+1jxcfz4	Nine seats in a row in economy, three on each side and three in the middle, sometimes ten. Each seat must hold its passenger in a crash at 16 times their weight, and its legs lock into the seat tracks.
+1ywyw7w	Aisles
+1aj679g	Two aisles, so no passenger is more than two seats from one. They are what makes this a wide-body: the trolleys get through quicker, and in an emergency everyone reaches an exit sooner.
+31rgp4	Cabin floor
+1d8rks9	Light honeycomb panels between two thin skins, laid over the floor beams and covered with carpet. They carry the people and the seats but add very little weight.
+1710qx0	Seat tracks
+1kuhq3x	Rails along the floor with holes every inch (2.5 cm), into which the seat legs lock. The airline can move the seats closer together or further apart, or change the whole cabin, without drilling a hole.
+tvf395	Floor beams
+ray097	Beams across the fuselage, one at each frame, that carry the cabin floor. They also tie the two sides of the fuselage together, and they are the ceiling of the hold below.
+6ng0cp	Stanchions
+1cwnx0h	Posts under the outer ends of the floor beams that carry part of the floor down to the lower frames, so the floor beams can be lighter.
+1ggg3i1	Hydraulic lines
+1dwe2tx	Steel and titanium pipes that carry hydraulic fluid at high pressure to the flight controls, the landing gear and the brakes. The separate systems run along different parts of the fuselage, so a single leak cannot take them all out.
+1j41z6o	Cargo hold liner
+2zm690	Tough panels of glass-fibre laminate that line the hold. They protect the structure from the containers and keep a fire shut in the hold, where the fire bottles can put it out.
+14et21r	Cargo containers (ULD)
+i0xvsr	Standard containers shaped to fit the curve of the lower deck, two side by side. Bags, mail and freight are packed into them in the terminal, so the hold is loaded in minutes instead of one bag at a time.
+1khpu2l	Cargo floor
+1wq7xds	The floor of the hold, fitted with rollers and ball mats, so one person can push a container weighing more than a tonne. Locks in the floor hold the containers so they cannot slide in flight.
+1u9tni0	Bilge
+uos53k	The lowest part of the fuselage, under the cargo floor. Water that condenses on the cold skin runs down here and drains out through small valves in the belly, so it cannot collect and cause corrosion.
+lx2ohg	Floor path lighting
+x57xcb	Strips of small lights along the edges of the aisles. If smoke fills the cabin, passengers can still follow them to an exit, even crawling low on the floor.
+# ship wbcockpit
+1q3mjb0	Flight deck: the cockpit of a wide-body
+1obeqlv	The flight deck of a wide-body airliner, seen from behind the pilots’ seats, looking forward. Almost everything the two pilots need is within reach without getting up: the screens in front, the systems overhead, and the engine controls and the flight computer between them.
+634tco	Crew
+1go7nwc	two pilots
+1mft0st	Main screens
+1a6rgy	five or six
+ixlb5f	Flight controls
+wp74fb	yokes or sidesticks
+926t38	two, plus one or two for observers
+sj2lmf	Boeing 777, Airbus A350
+19i1iae	Windshield
+1j6inct	The two big front windows, made of layers of glass and plastic several centimetres thick. They are heated from inside, so no ice can form and the glass stays tough enough to stop a large bird at full speed.
+1c9nqbj	Side windows
+1cw86f6	Windows to the side and further back, for a wide view when taxiing and turning. On many airliners the window next to each pilot slides open on the ground, and in an emergency the pilots can climb out through it on a rope.
+t6f1ja	Windshield wipers
+5zzaqm	Like a car's, but stronger, to sweep heavy rain off the windshield at take-off and landing speed. They are only used low down: above the clouds there is no rain to wipe.
+19u0rg7	Overhead panel
+z0dgso	The panel above the pilots' heads, full of switches for the aircraft's systems: fuel pumps, electrics, hydraulics, air conditioning, pressurisation, anti-ice and lights. The switches are laid out like a map of each system, and when all is well no warning light is on.
+iu3yqu	Standby compass
+1aa3e31	A small magnetic compass on the centre window post, like a hiker's compass. It needs no power at all, so it still shows the heading if every screen goes dark.
+rv0e3l	Glareshield
+1o5psan	The brow above the instrument panel. It shades the screens from the sun, so they stay easy to read, and it carries the autopilot controls and the warning lights, right in front of the pilots' eyes.
+u95y3	Autopilot control panel
+oir228	The panel in the middle of the glareshield where the pilots set what the autopilot should do: the speed, heading, altitude and rate of climb. Turn a knob here, and the aircraft smoothly follows the new value.
+i5s9f6	EFIS control panels
+1vfdcb8	One panel in front of each pilot to set up their own screens: the range of the map, what it shows, such as weather, airports or other traffic, and the air pressure for the altimeter.
+1asespv	Primary flight display
+n3qrm0	The most important screen, right in front of each pilot. In the middle is the artificial horizon, which shows how the aircraft is pitched and banked; around it are the speed, altitude, heading and rate of climb or descent. It replaced half a dozen round dials.
+1te6opd	Navigation display
+wz5y43	The moving map next to each primary flight display. It shows the planned route in magenta, the waypoints, the weather radar picture and other aircraft nearby, all seen from above, with the aircraft at the bottom.
+1je2p0k	Engine and warning display
+c1njnp	The screen in the middle, shared by both pilots. It shows how hard each engine is working, its temperatures and the fuel, and lists any warnings and cautions, in red and amber, with the steps to deal with them.
+1jhqv2b	Standby instrument
+44u5u5	A small screen with its own battery that shows the attitude, speed and altitude. If the main screens fail, the pilots can still fly the aircraft safely with it.
+168fdoz	Landing gear lever
+1gx3qki	The lever that raises and lowers the landing gear. Its handle is shaped like a little wheel, so the pilots know it by touch alone. Three green lights next to it show that every leg is down and locked.
+15xwz97	Control yokes
+18d9n74	Each pilot has one: pull back to raise the nose, push to lower it, turn it like a wheel to roll. The two are linked, so each pilot feels what the other does. Some airliners have a small sidestick at the side instead.
+4j060	Rudder pedals
+14qzb3z	Two pedals at each pilot's feet, hidden here behind the seats. They move the rudder, and on the ground they also steer the nose wheels a little. Pressing the top of a pedal works the brakes on that side.
+1nnkhvo	Centre pedestal
+r92h7k	The console between the pilots, within reach of both. It holds the engine and flight controls they share, the keypads of the flight computer and the radios.
+9etqjo	Thrust levers
+3r80bx	One lever for each engine. Forward for more thrust, back for idle; after landing, small levers on them open the thrust reversers. On many airliners they move by themselves when the autothrottle is on.
+otbhcv	Speed brake lever
+12283cw	Raises the spoilers on top of the wings, to slow down or to come down faster. Armed before landing, it raises them by itself as soon as the wheels touch the runway, so the wings stop lifting and the brakes can grip.
+c8i5wy	Flap lever
+1giie6p	Sets the flaps and slats, one step at a time, for take-off and landing. The lever moves in a gate with notches, so each setting has its own place and none can be skipped by mistake.
+1uaze2j	Flight management keypads
+9c9mjv	Two keypads with small screens, one for each pilot, to set up the flight management system: the route, the weights and the speeds for take-off. With that, the aircraft can find its own way across the world.
+1vcp9zf	Radio panels
+ds5ij1	Panels to tune the radios and the transponder. The pilots talk to air traffic control on one frequency and keep the next one ready on standby.
+1p5mv0r	Nosewheel tiller
+1nzcwrs	A small handwheel on the side console next to each pilot. While taxiing it turns the nose wheels much further than the pedals can, so the aircraft can turn tightly on the ground.
+1ukoehh	Electronic flight bag
+1s19cff	A tablet on the side wall instead of a heavy bag of paper: airport maps, charts, manuals and the sums for take-off and landing.
+ots24b	Pilot seats
+1jgsnbv	The captain sits on the left, the first officer on the right. The seats slide and rise electrically until each pilot's eyes are at the same fixed point, from which they see both the instruments and the runway.
