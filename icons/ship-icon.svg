@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Ship Knowledge</title>
+  <!-- Front (bow-on) view of a multi-purpose ship on solid navy. -->
+  <rect width="512" height="512" fill="#0B2233"/>
+  <!-- funnel -->
+  <path d="M222 116 L232 62 L280 62 L290 116 Z" fill="#F3F0E8"/>
+  <rect x="229" y="76" width="54" height="16" fill="#B8441A"/>
+  <!-- superstructure with bridge wings -->
+  <rect x="170" y="128" width="172" height="124" fill="#C9D3DA"/>
+  <rect x="120" y="112" width="272" height="22" rx="3" fill="#F3F0E8"/>
+  <rect x="182" y="146" width="148" height="30" fill="#0B2233"/>
+  <!-- deck cranes -->
+  <g stroke="#E2B13C" stroke-linecap="round" fill="none">
+    <path d="M150 214 L84 96" stroke-width="24"/>
+    <path d="M362 214 L428 96" stroke-width="24"/>
+  </g>
+  <g fill="#E2B13C">
+    <rect x="128" y="196" width="46" height="34" rx="4"/>
+    <rect x="338" y="196" width="46" height="34" rx="4"/>
+  </g>
+  <g fill="#8E9CA5"><rect x="140" y="230" width="22" height="24"/><rect x="350" y="230" width="22" height="24"/></g>
+  <!-- hull, bow-on: topsides, boot-top, red underwater part, bulbous bow -->
+  <path d="M88 248 L424 248 L396 372 L116 372 Z" fill="#F3F0E8"/>
+  <path d="M116 372 L396 372 L394 382 L118 382 Z" fill="#1C3A4F"/>
+  <path d="M118 382 L394 382 Q382 432 326 446 L186 446 Q130 432 118 382 Z" fill="#B8441A"/>
+  <ellipse cx="256" cy="440" rx="42" ry="30" fill="#9A3815"/>
+  <!-- anchors in their hawse pipes -->
+  <circle cx="182" cy="294" r="16" fill="#1C3A4F"/>
+  <circle cx="330" cy="294" r="16" fill="#1C3A4F"/>
+</svg>

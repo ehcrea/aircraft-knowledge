@@ -1,0 +1,34 @@
+# Aircraft Knowledge — Interactive Guide (starting point)
+
+A sister site to [Ship Knowledge](https://ehcrea.github.io/ship-knowledge/): aircraft drawn four ways with numbered parts,
+structure pages with 3D models, animated lessons, a glossary, a quiz, four languages, offline use.
+
+**Read first:** [docs/LEARNINGS_AND_SPEC.md](docs/LEARNINGS_AND_SPEC.md) — how the ship site is built, its content rules,
+its learnings, and the plan for this site (part 6).
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| `dc-runtime.js` | The small renderer for the design template (unchanged from the ship site) |
+| `tools/build.py` | Builds the pages, `app.js`, `sw.js` and `sitemap.xml` from `design/project/Main.dc.html`. `SITE` is set to `https://ehcrea.github.io/aircraft-knowledge/` and the offline cache prefix to `ak-` |
+| `tools/seo_content.mjs` | Reads the entries, lessons and glossary out of the design file for `build.py` |
+| `tools/i18n/` | Translation scripts: `extract.py`, `missing.py`, `add.py`, `embed.py` (no `.tsv` files yet) |
+| `tools/models/model3d.js`, `model3d.py` | The WebGL 3D renderer, still holding the ship models (`hull`, `bulk`, `bridge`, `engineroom`, `cargohold`) as worked examples; replace them with aircraft models |
+| `tools/drawings/examples/` | Ship generator scripts to copy from: `cargo_hold.py`, `engine_room.py`, `bridge_plan.py` (one page with parts, glossary terms and drawing words), `lessonkit.py`, `topkit.py`, `endkit.py` |
+| `tools/drawings/balloons.js`, `nudge.js` | Balloon spacing check and suggested moves |
+| `reference/ship-Main.dc.html` | The whole ship design file: template, CSS, logic and data. The starting point for `design/project/Main.dc.html` |
+| `reference/ship-README.md`, `ship-drawings-README.md` | The ship site's READMEs |
+| `site.webmanifest` | App name, colours and icons for "Add to Home Screen" (icons still to be made) |
+| `icons/ship-icon.svg` | The ship icon, to redraw as an aircraft icon (then run `tools/make_icons.py`) |
+| `.claude/launch.json` | Local preview server on port 8765 |
+
+## Next steps
+
+1. Make `design/project/Main.dc.html` from `reference/ship-Main.dc.html`: keep the template, CSS, `Component` class and
+   helpers; empty the data (`SHIPS`, `GLOSS`, lessons, `KICK`, `NOUN`, `LEN`, `SVGT`, `I18N`); rename ship words in the UI.
+2. Build one complete aircraft (four views, parts, glossary terms, quiz, all languages), then the rest in batches.
+3. Create the GitHub repository `aircraft-knowledge`, push, and turn on GitHub Pages (main, root).
+
+All drawings are original schematics. Reference books such as the PDF in this folder are for reading only:
+nothing is traced or copied from them, and `.gitignore` keeps them out of the repository.

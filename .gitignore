@@ -1,0 +1,5 @@
+# Reference books and other material we do not own: keep them local, never publish them
+*.pdf
+.DS_Store
+out/
+__pycache__/
