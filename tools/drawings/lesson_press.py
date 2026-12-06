@@ -1,0 +1,107 @@
+"""How it works: pressurisation (an-press). On the left, the air thinning with height up to cruising altitude; on the
+right, a cross-section of the cabin: air pumped in through the packs, let out through the outflow valve, the fuselage
+pushed outwards like a balloon, and the oxygen masks if the pressure is lost.
+
+    python3 tools/drawings/lesson_press.py
+"""
+import math
+import random
+
+from lessonkit import N, SKIN, WING, FIN, AIR, BLUE, RUST, YELLOW, GROUND, GREY, sky, labels, keep, step_css, side_plane, arrow, wrap_svg, install
+
+KM = lambda km: 410 - km * 29          # height scale of the left column
+CX, CY, R = 650, 226, 170               # the cabin cross-section
+FLOOR = 270
+SEATS = [540, 576, 612, 688, 724, 760]
+
+
+def dots(seed, n, inside, p=lambda x, y: 1.0, r=2.2, col=AIR):
+    rnd = random.Random(seed)
+    out = []
+    while len(out) < n:
+        x, y = rnd.uniform(0, 1000), rnd.uniform(0, 440)
+        if inside(x, y) and rnd.random() < p(x, y):
+            out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{col}"></circle>')
+    return ''.join(out)
+
+
+def in_cabin(x, y):
+    return math.hypot(x - CX, y - CY) < R - 12 and y < FLOOR - 4
+
+
+def outside(x, y):
+    return x > 320 and math.hypot(x - CX, y - CY) > R + 12 and y < 430
+
+
+def svg():
+    a = math.radians(35)
+    vx, vy = CX + R * math.cos(a), CY + R * math.sin(a)
+    o = [sky(),
+         f'<rect x="0" y="410" width="310" height="30" fill="{GROUND}"></rect>',
+         f'<path d="M30,410 L105,250 L150,{KM(8.8):.0f} L196,262 L270,410 Z" fill="#B7C2BC" stroke="{N}" stroke-width="1.6"></path>'
+         f'<path d="M134,190 L150,{KM(8.8):.0f} L166,192 L156,184 L146,194 Z" fill="#FFFFFF"></path>',
+         dots(1, 120, lambda x, y: 8 < x < 302 and 40 < y < 406, lambda x, y: math.exp(-(410 - y) / 29 / 7)),
+         ''.join(f'<path d="M300,{KM(k):.0f} H310" stroke="{N}" stroke-width="1.4"></path><text x="296" y="{KM(k) + 5:.0f}" text-anchor="end" class="sm">{k} km</text>' for k in (0, 4, 8, 12)),
+         f'<g class="pr-plane">{side_plane(s=.9)}</g>',
+         '<path d="M318,20 V430" stroke="#FFFFFF" stroke-width="2" opacity=".8"></path>',
+         dots(2, 34, outside),
+         # the cabin
+         f'<g class="pr-skin"><circle cx="{CX}" cy="{CY}" r="{R}" fill="{SKIN}" stroke="{N}" stroke-width="8"></circle>',
+         ''.join(f'<rect x="{x - 5}" y="{CY - 22}" width="10" height="26" rx="5" fill="{WING}" stroke="{N}" stroke-width="1.4"></rect>' for x in (CX - R + 16, CX + R - 26)),
+         f'<path d="M{CX - 164},{FLOOR} H{CX + 164}" stroke="{N}" stroke-width="4"></path>',
+         f'<path d="M{CX - 120},{FLOOR + 20} H{CX + 120} V{FLOOR + 76} H{CX - 120} Z" fill="#E6E2D6" stroke="{GREY}" stroke-width="1.4"></path>',
+         f'<path d="M512,128 C530,108 560,100 604,98 V146 H520 Z M788,128 C770,108 740,100 696,98 V146 H780 Z" fill="{WING}" stroke="{N}" stroke-width="1.6"></path>',
+         f'<g class="pr-air">{dots(3, 70, in_cabin)}</g>',
+         ''.join(f'<circle cx="{x}" cy="212" r="10" fill="{GREY}"></circle><rect x="{x - 15}" y="226" width="30" height="40" rx="5" fill="{FIN}" opacity=".85"></rect>' for x in SEATS),
+         '</g>',
+         # step 2: air from the packs
+         f'<g class="k2"><rect x="{CX - 46}" y="{FLOOR + 30}" width="92" height="36" rx="6" fill="{BLUE}" fill-opacity=".25" stroke="{BLUE}" stroke-width="2"></rect>'
+         f'<path class="flow" d="M330,{FLOOR + 48} H{CX - 46}" stroke="{BLUE}" stroke-width="3" fill="none"></path>'
+         + ''.join(f'<path class="flow" d="M{CX + s * 40},{FLOOR + 30} C{CX + s * 110},{FLOOR + 30} {CX + s * 146},{FLOOR - 40} {CX + s * 136},{140}" stroke="{BLUE}" stroke-width="3" fill="none"></path>' for s in (-1, 1))
+         + ''.join(f'<g class="pr-in">{arrow(x, 150, x, 186, color=BLUE, w=2.6, head=8)}</g>' for x in (560, 740)) + '</g>',
+         # step 3: the outflow valve
+         f'<g class="k3"><g class="pr-valve" style="transform-origin: {vx:.0f}px {vy:.0f}px"><path d="M{vx - 16:.0f},{vy - 2:.0f} L{vx + 14:.0f},{vy + 4:.0f}" stroke="{RUST}" stroke-width="7" stroke-linecap="round"></path></g>'
+         f'<path class="flow" d="M{vx - 60:.0f},{vy - 40:.0f} L{vx + 70:.0f},{vy + 50:.0f}" stroke="{BLUE}" stroke-width="3" fill="none"></path></g>',
+         # step 4: pushing outwards
+         '<g class="k4">' + ''.join(arrow(CX + 120 * math.cos(math.radians(d)), CY + 120 * math.sin(math.radians(d)),
+                                          CX + 196 * math.cos(math.radians(d)), CY + 196 * math.sin(math.radians(d)), color=RUST, w=3.4, head=11)
+                                    for d in (-150, -115, -65, -30, 0, 180, 30, 150)) + '</g>',
+         # step 5: oxygen masks
+         '<g class="pr-masks">' + ''.join(f'<path d="M{x},146 V190" stroke="{N}" stroke-width="1.2"></path><path d="M{x - 8},190 H{x + 8} L{x + 6},202 H{x - 6} Z" fill="{YELLOW}" stroke="{N}" stroke-width="1.2"></path>' for x in SEATS) + '</g>',
+         keep('pr', 150, 138, 'middle', 1, 'mtn', 'sm'), keep('pr', CX, FLOOR + 98, 'middle', 2, 'packs'), keep('pr', 992, vy + 66, 'end', 3, 'valve')]
+    L = [(150, 30, 'middle', 1, .6, 'thin'), (150, 54, 'middle', 1, 1.6, 'cold'), (CX, 32, 'middle', 2, 1.4, 'in'),
+         (CX, 32, 'middle', 3, 1.4, 'cab'), (CX, 32, 'middle', 4, 1, 'push'), (CX, 32, 'middle', 5, 1.2, 'masks')]
+    o.append(labels('pr', L))
+    return wrap_svg(''.join(o))
+
+
+S = '.an.an-press'
+CSS = ''.join([
+    step_css(S, 5),
+    f'{S} .pr-plane{{transform-box:view-box;transform-origin:0 0;transform:translate(150px,{KM(11):.0f}px);transition:transform 3s ease-in-out}}',
+    f'{S}.r5 .pr-plane{{transform:translate(256px,{KM(3):.0f}px) rotate(14deg)}}{S}.r5 .k4{{opacity:0;transition:opacity 1s}}',
+    f'{S} .pr-in{{animation:pr-in 1.4s ease-in infinite}}@keyframes pr-in{{from{{transform:translateY(-10px);opacity:0}}40%{{opacity:1}}to{{transform:translateY(12px);opacity:0}}}}',
+    f'{S} .pr-valve{{transform-box:view-box;animation:pr-valve 3s ease-in-out infinite}}@keyframes pr-valve{{0%,100%{{transform:rotate(10deg)}}50%{{transform:rotate(-28deg)}}}}',
+    f'{S} .pr-skin{{transform-box:view-box;transform-origin:{CX}px {CY}px}}{S}.c4 .pr-skin{{animation:pr-skin 2.4s ease-in-out infinite}}@keyframes pr-skin{{50%{{transform:scale(1.02)}}}}',
+    f'{S} .pr-air{{transition:opacity 1.5s}}{S}.r5 .pr-air{{opacity:.2}}',
+    f'{S} .pr-masks{{opacity:0}}{S}.r5 .pr-masks{{opacity:1}}{S}.c5 .pr-masks{{animation:pr-masks 1s .6s ease-out both}}@keyframes pr-masks{{from{{transform:translateY(-40px);opacity:0}}to{{transform:none;opacity:1}}}}',
+])
+
+ENTRY = """{ id: 'press', cls: 'an-press', ms: 9000, words: ['pressurisation', 'packs', 'cabin-altitude', 'outflow-valve', 'bulkhead'], title: t('Air to breathe up high'), steps: [
+      [t('Thin air'), t('At a cruising height of 11 km the air is thin and cold: about a quarter of the pressure at sea level and around −55 °C. Higher than the tallest mountains, it is far too thin to breathe for long.')],
+      [t('Pumping air in'), t('So the cabin is filled with air. It comes from the engines, or from electric compressors on some aircraft, and the packs cool and clean it before it flows in through outlets above the seats. All the air in the cabin is changed every few minutes.')],
+      [t('The outflow valve'), t('A valve near the tail lets air out all the time. By opening and closing it, the system holds the cabin at the pressure of a town about 2,400 m up rather than at sea level, which eases the load on the fuselage. That is why your ears pop on the way up and down.')],
+      [t('A metal balloon'), t('With more pressure inside than out, the fuselage is pushed outwards like a balloon, with about 5 tonnes on every square metre of skin. The round shape, the frames and the pressure bulkhead at the back are built to take this on every flight.')],
+      [t('If the pressure is lost'), t('If the cabin loses its pressure, oxygen masks drop from above the seats: put yours on before helping others. The pilots put on their own masks and descend quickly to about 3 km, where the air is thick enough to breathe.')]] },"""
+
+LABELS = ("pr_mtn: t('Highest mountains: about 8.8 km'), pr_thin: t('11 km: a quarter of the air pressure'), pr_cold: t('About −55 °C outside'), "
+          "pr_packs: t('Packs'), pr_in: t('Cooled, clean air flows in'), pr_valve: t('Outflow valve'), pr_cab: t('Cabin kept at about 2,400 m'), "
+          "pr_push: t('About 5 tonnes on every square metre'), pr_masks: t('Masks drop, the pilots descend fast')")
+
+TERMS = [
+    ('cabin-altitude', 'Systems', 'Cabin altitude', 'The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.', None, ['cabin altitude']),
+    ('outflow-valve', 'Systems', 'Outflow valve', 'A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.', None, ['outflow valve']),
+]
+
+if __name__ == '__main__':
+    install('press', svg(), CSS, ENTRY, LABELS, 5, TERMS)

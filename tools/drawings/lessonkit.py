@@ -19,7 +19,7 @@ sys.path.insert(0, _HERE)
 from narrowbody import gloss_line  # noqa: E402
 
 P = os.path.join(_HERE, '..', '..', 'design', 'project', 'Main.dc.html')
-ORDER = ['lift', 'forces', 'axes', 'flaps']
+ORDER = ['lift', 'forces', 'axes', 'flaps', 'phases', 'nav', 'engines', 'press']
 
 N = '#0B2233'
 SKY, SKY2, CLOUD, GROUND = '#EEF3F5', '#BFD3DF', '#FFFFFF', '#C3CACC'
@@ -58,6 +58,25 @@ def step_css(sel, n):
     """Labels and other .oN elements: hidden, faded in while step N is current."""
     return (','.join(f'{sel} .o{k}' for k in range(1, n + 1)) + '{opacity:0}'
             + ''.join(f'{sel}.c{k} .o{k}{{animation:an-fade .9s ease-out var(--d,0s) both}}' for k in range(1, n + 1)))
+
+
+def k_css(sel, a, b):
+    """The page's own CSS covers .k1 to .k5; this adds the same rules for steps a to b of one lesson."""
+    return ''.join(f'{sel} .k{k}{{opacity:0}}{sel}.r{k} .k{k}{{opacity:1}}{sel}.c{k} .k{k}{{animation:an-fade .9s ease-out both}}{sel}.c{k} text.k{k}{{fill:{RUST}}}'
+                   f'{sel}.r{k} .rope.k{k}{{stroke-dashoffset:0}}{sel}.c{k} .rope.k{k}{{animation:an-draw 1.8s ease-out both;stroke:{ORANGE}}}' for k in range(a, b + 1))
+
+
+def side_plane(fill=SKIN, s=1.0):
+    """A small airliner from the side, nose right, centred on (0, 0), about 60 long."""
+    return (f'<g transform="scale({s})"><path d="M-30,-4 L-36,-18 L-29,-18 L-20,-5 Z" fill="{FIN}"></path>'
+            f'<path d="M-32,-3 C-28,-6 -20,-6 -12,-6 L22,-6 C28,-6 32,-3 33,0 C32,3 28,5 22,5 L-18,5 C-26,5 -30,2 -32,-1 Z" fill="{fill}" stroke="{N}" stroke-width="1.6"></path>'
+            f'<path d="M-6,2 L10,2 L4,6 L-10,6 Z" fill="{WING}" stroke="{N}" stroke-width="1.2"></path></g>')
+
+
+def top_plane(fill=SKIN, s=1.0):
+    """A small airliner from above, nose up, centred on (0, 0), about 60 long."""
+    return (f'<g transform="scale({s})"><path d="M-3,-6 L-30,8 L-30,12 L-3,6 Z M3,-6 L30,8 L30,12 L3,6 Z M-2,20 L-12,26 L-12,28 L-2,26 Z M2,20 L12,26 L12,28 L2,26 Z" fill="{WING}" stroke="{N}" stroke-width="1.2"></path>'
+            f'<path d="M0,-30 C3,-30 4,-26 4,-22 L4,22 C4,26 2,29 0,30 C-2,29 -4,26 -4,22 L-4,-22 C-4,-26 -3,-30 0,-30 Z" fill="{fill}" stroke="{N}" stroke-width="1.6"></path></g>')
 
 
 def arrow(x1, y1, x2, y2, cls='', color=N, w=2.2, head=8):
