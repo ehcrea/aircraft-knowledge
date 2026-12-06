@@ -279,6 +279,26 @@ e6zx3e	Wingspan
 1jx62t1	The distance from one wingtip to the other. It decides which gates and taxiways an aircraft can use.
 ff9jki	MTOW
 14n6hza	Maximum take-off weight: the most the aircraft may weigh at take-off, with passengers, cargo and fuel.
+1if44d1	Wide-body
+1klo8dm	An airliner with two aisles in the cabin and seven to ten seats in a row. Its fuselage is about 5 to 6.5 m across, with room for cargo containers side by side under the floor.
+1xuzxw4	Composite
+q5us7c	Carbon fibres set in a hard resin. For the same strength it is lighter than aluminium and does not corrode, so the newest airliners build much of the fuselage and wings from it.
+199joj4	Raked wingtip
+rnbxuq	A wingtip that sweeps back more steeply than the rest of the wing instead of turning up. Like a winglet it weakens the wingtip vortex; it suits long flights, where the wing spends most of its time cruising.
+jo3ssp	Bogie
+1d6k2se	A frame at the bottom of a landing gear leg that carries four or six wheels in pairs. Spreading the weight over many tyres keeps a heavy aircraft from damaging the runway.
+e5wafk	Ram air turbine
+irgymb	A small propeller that swings out into the airflow if all the engines and the APU stop. The passing air turns it, and it makes enough electric and hydraulic power to keep the aircraft under control.
+1tpi5di	Crew rest
+81fdjc	Bunks hidden above the ceiling or under the floor, where the pilots and the cabin crew sleep in turns on long flights.
+6cmphi	Fly-by-wire
+17wiqvx	Control through computers: the pilot's stick or yoke sends electrical signals to flight computers, which move the control surfaces and keep the aircraft within safe limits.
+1jydyog	ULD
+jk6k5d	Unit load device: a standard container or pallet shaped to fit the curved lower deck. Bags and freight are packed into them in the terminal, so loading the aircraft takes minutes.
+1s1rie0	ETOPS
+2w4gpx	Rules that let twin-engine airliners fly long routes far from any airport, over oceans or deserts, as long as they stay within a set flying time, such as three hours, of an airport where they could land on one engine.
+127fnac	Long-haul
+14kxh4m	A flight of more than about six hours, often across an ocean. Wide-bodies fly most long-haul routes; short flights of an hour or two use narrow-bodies.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -376,3 +396,31 @@ dqrak	From the front you can see that the wings slope up from the root to the ti
 dya461	From behind you see two rings: the wide outer one blows out the cool air from the fan, the inner one the hot gas from the core, round the exhaust plug.
 114aqna	From behind you look at the trailing edge of the fin, which is the rudder. When it swings to one side, the tail is pushed the other way and the nose yaws.
 15gl1e3	From behind, the fuselage narrows into the tail cone. Its tip holds the exhaust of the APU and the white tail light.
+# ship widebody
+42ca3f	Wide-body airliner
+q40uqx	The long-haul airliner: a big twin-engine jet with two aisles in the cabin. It carries about 250 to 400 passengers, their bags and many tonnes of freight non-stop across oceans, on flights of up to about 17 hours.
+t8l9d1	about 57 to 74 m
+vdpff5	about 60 to 65 m
+13ajmhw	about 17 to 19 m
+1vpon7i	about 250 to 400
+6gnqqc	two large turbofans
+hsbowd	about 900 km/h (Mach 0.85)
+hlzpnc	about 12,000 to 15,000 km
+g980hz	about 220 to 350 t
+17bp91r	Airbus A350, Boeing 787, Boeing 777
+1ncy6gm	Crew rest compartment
+17ehlha	A small room with bunks above the ceiling, behind the flight deck, reached through a locked door and a narrow stair. On flights of 12 hours or more the pilots take turns to sleep there; the cabin crew have their own bunks further back.
+okt7ua	Seats for about 250 to 400 passengers, usually nine or ten in a row with two aisles. The two aisles are what make this a wide-body airliner, and they let the crew serve and the passengers get out faster.
+roaxo2	Passenger doors
+19xbos6	Four doors on each side, spread along the cabin, so that everyone can get out within 90 seconds in an emergency, the test every airliner has to pass. Each has an escape slide; here the slides are long, because the doorsill is about 5 m above the ground.
+1uwya8z	The lower deck ahead of the wing, wide enough for two rows of standard containers side by side. Bags, mail and freight are packed into them in the terminal and rolled in on rollers through a big door on the right side.
+rvu1na	Bulk cargo hold
+19vci8p	A small hold at the very back of the lower deck for loose items that do not fit in a container: late bags, pushchairs, animals in their boxes. It is heated and loaded by hand.
+11hl0gz	The long tube that is the body of the aircraft, about 6 m across. On the newest wide-bodies much of it is made of composite, carbon fibre set in resin, which is lighter than aluminium and does not corrode. In flight it is pressurised, like a balloon.
+1js3bgc	A long, slender wing that holds well over 100 tonnes of fuel. It is swept back for fast cruising, and it is flexible: in flight the tips bend up by several metres, which is normal and planned for.
+1nfi92e	Instead of turning up like a winglet, the end of the wing sweeps back more steeply. It also weakens the wingtip vortex, and on long flights, where most of the time is spent cruising, it saves fuel.
+1me2hnl	One of the largest jet engines in service: its fan alone is about 3 m across, almost as wide as the fuselage of a small airliner. Most of its air flows round the core, which makes it quiet and thrifty enough for flights of 15 hours.
+a594nh	Two legs, each ending in a bogie with four wheels in two pairs. Eight main wheels spread a weight of more than 250 tonnes, so the runway is not damaged; after take-off each leg folds sideways into the belly.
+1ev5ckm	Ram air turbine (RAT)
+1t6icx0	A small propeller hidden in the belly. If every engine and the APU stop, it drops out into the airflow, and the air spinning it makes enough power for the flight controls and the main instruments.
+1ip8r3i	Seen from the front, the fuselage is round and about 6 m wide: room for nine or ten seats and two aisles on the main deck, and two rows of cargo containers on the lower deck.
