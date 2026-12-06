@@ -13,8 +13,9 @@ its learnings, and the plan for this site (part 6).
 | `dc-runtime.js` | The small renderer for the design template (unchanged from the ship site) |
 | `tools/build.py` | Builds the pages, `app.js`, `sw.js` and `sitemap.xml` from `design/project/Main.dc.html`. `SITE` is set to `https://ehcrea.github.io/aircraft-knowledge/` and the offline cache prefix to `ak-` |
 | `tools/seo_content.mjs` | Reads the entries, lessons and glossary out of the design file for `build.py` |
-| `tools/i18n/` | Translation scripts: `extract.py`, `missing.py`, `add.py`, `embed.py` (no `.tsv` files yet) |
+| `tools/i18n/` | Translation scripts: `extract.py`, `missing.py`, `add.py`, `embed.py` with the `tr`, `nl` and `de` tables |
 | `tools/models/model3d.js`, `model3d.py` | The WebGL 3D renderer and the 3D models of the aircraft (`narrowbody`, `widebody`, `turboprop`). Each is a short spec in the units of its side view, built by `aircraft()`, so part numbers match the drawings. Run `python3 tools/models/model3d.py` after a change |
+| `tools/drawings/lessonkit.py`, `lesson_lift.py`, `lesson_forces.py`, `lesson_axes.py`, `lesson_flaps.py` | The How it works lessons: how a wing makes lift, the four forces, pitch, roll and yaw, and flaps, slats and spoilers. Each script writes its drawing, CSS, steps, labels and glossary terms into the design file between `/*L:id*/` markers; `lessonkit.py` keeps them in order. Run the script, then translate and rebuild |
 | `tools/drawings/examples/` | Ship generator scripts to copy from: `cargo_hold.py`, `engine_room.py`, `bridge_plan.py` (one page with parts, glossary terms and drawing words), `lessonkit.py`, `topkit.py`, `endkit.py` |
 | `tools/drawings/balloons.js`, `nudge.js` | Balloon spacing check and suggested moves |
 | `reference/ship-Main.dc.html` | The whole ship design file: template, CSS, logic and data. The starting point for `design/project/Main.dc.html` |

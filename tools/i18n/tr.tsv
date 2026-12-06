@@ -477,3 +477,82 @@ snmz4a	Önden bakınca kanat gövdenin üstünde durur: yüksek kanat. Motorlar 
 12iwbk5	Önden bakınca gövde dardır, 3 m'den az genişliktedir: alçak bir tavanla dört koltuk ve bir koridora ancak yer vardır.
 7i10bz	Arkadan, kanadın altında her motorun egzozunu görürsün. Gaz oldukça yavaş çıkar; itkinin neredeyse tamamını öndeki pervane verir.
 7uqztp	Arkadan bakınca gövde, beyaz kuyruk lambasıyla biten bir koniye doğru daralır. Kuyrukta APU yoktur: yerde sağ motor, pervanesi bir frenle sabit tutularak çalışabilir ve elektrik ile klima sağlar.
+bvazy7	Kanat nasıl kaldırma kuvveti üretir
+1mjfh6a	Kanat profili
+1v9ybe2	Bir kanadı enine kessen profilini görürsün: önü yuvarlak, arkası ince ve keskin, üstü altından daha kavisli. Uçak ilerledikçe hava profilin üstünden ve altından akar.
+1cfvnd6	Üstte daha hızlı, daha düşük basınç
+19kosbc	Kavisli üst yüzeyden geçen hava hızlanır ve hızlı hava daha az bastırır: kanadın üstündeki basınç düşer. Altta hava daha yavaştır ve biraz daha fazla bastırır. Aradaki fark kanadı yukarı iter.
+1j0715	Havayı aşağı itmek
+82az2v	Kanat arkasındaki hava akışını da aşağı doğru büker. Bütün o havayı aşağı itmek kanadı yukarı iter: etki ve tepki. İkisi de aynı kuvveti, kaldırma kuvvetini anlatmanın yollarıdır.
+qe1b43	Hücum açısı
+119hmbi	Kanadı hava akışına biraz daha fazla eğmek, yani daha büyük bir hücum açısı, daha fazla kaldırma kuvveti üretir. Pilotlar tırmanmak için burnu kaldırır; yavaş uçan bir uçak da ağırlığını taşımak için daha büyük bir açıya ihtiyaç duyar.
+5uqf7a	Stall (perdövites)
+17434y2	Kanadı fazla eğersen, yaklaşık 15 derece ya da daha fazla, hava kavisli üst yüzeyi artık izleyemez. Girdaplar hâlinde kopar, kaldırma kuvveti birden düşer ve kanat stall olur. Kurtarmak için pilot burnu indirir, böylece hava yeniden düzgün akar.
+1w6fq6g	Dört kuvvet
+16i5exl	Ağırlık
+15hgy0w	Yerçekimi uçağı aşağı çeker. Yolcular, kargo ve yakıt dahil bütün ağırlığının tek bir noktada etki ettiği düşünülebilir: ağırlık merkezi.
+1avp6rp	Kanatlar ağırlığa karşı yukarı iten kaldırma kuvvetini üretir. Uçak ne kadar hızlı uçarsa kanatları o kadar fazla kaldırma kuvveti üretir.
+ceb3io	İtme ve sürükleme
+1jglyet	Motorlar uçağı ileri çeken itme kuvvetini üretir. Uçağa sürtünen ve onu iten hava ise sürüklemeyi üretir ve onu geri tutar.
+1y3xqlq	Denge
+qhxltb	Düz seyirde kuvvetler dengededir: kaldırma ağırlığa, itme sürüklemeye eşittir. Uçak saatte 800 kilometrenin üzerinde bile aynı hızı ve yüksekliği korur.
+1v9xa8m	Tırmanış
+l1yzzm	Tırmanmak için pilotlar itmeyi artırır ve burnu kaldırır. Uçağı yukarı taşıyan bu fazladan itmedir; bu yüzden tırmanış seyirden çok daha fazla yakıt harcar.
+1ne9cgr	Alçalma
+nylj26	Alçalmak için pilotlar itmeyi, çoğu zaman rölantiye kadar, azaltır ve burnu biraz indirir. Artık ağırlık uçağı ileri ve aşağı çekmeye yardım eder: havalimanına doğru uzun ve yumuşak bir süzülüş.
+9u1bqs	Yunuslama, yatış ve sapma
+1bssmll	Üç eksen
+1m043iv	Bir uçak, hepsi ağırlık merkezinden geçen üç eksen etrafında dönebilir. Buradaki her pano bunlardan birinin tam boyunca bakar: yunuslama yandan, yatış önden, sapma yukarıdan.
+xe6ekx	Yunuslama
+lbwheg	Kuyruktaki irtifa dümenleri yukarı ya da aşağı hareket eder. Pilot lövyeyi geri çekince yükselirler: kuyruk aşağı itilir ve burun kalkar. İleri itince burun düşer.
+15xzubi	Yatış
+5hk2qo	Kanat uçlarına yakın kanatçıklar zıt yönlere hareket eder: bir kanatta yukarı, diğerinde aşağı. Kanatçığı aşağı inen kanat daha fazla kaldırma kuvveti üretip yükselir, böylece uçak yatar.
+1jekutk	Sapma
+g22z0i	Dikey stabilizedeki istikamet dümeni, bir teknenin dümeni gibi burnu sola ya da sağa çevirir. Pilotlar onu pedallarla kullanır; çoğunlukla pistte, yan rüzgârda ve bir motor arızalanırsa.
+ckee9q	Dönüş yapmak
+8fnugv	Dönmek için pilot uçağı yatırır. Kanatların kaldırma kuvveti artık dönüşün içine eğilir ve uçağı döndürür; burnun biraz kalkması da yükseklik kaybını önler. Yolcu uçakları nadiren 25 dereceden fazla yatar.
+12gb2dm	Flaplar, slatlar ve spoilerlar
+xo28fc	Temiz kanat
+17mj279	Seyirde kanat temizdir: öndeki slatlar, arkadaki flaplar ve üstteki spoilerlar yüzeyle aynı hizadadır. İnce ve kaygan hâliyle yüksek hıza uygundur, ama tek başına çok hızlı bir kalkış ve iniş gerektirirdi.
+54a3dy	Kalkış
+1eh1r7f	Kalkış için slatlar öne kayar ve flaplar biraz dışarı çıkar. Kanat büyür ve kavisi artar; böylece çok fazla ek sürükleme olmadan daha düşük hızda yeterli kaldırma kuvveti üretir.
+tyqarg	İniş
+1s8e8m7	İniş için slatlar ve flaplar tamamen açılır, flaplar da dik bir açıyla aşağı sarkar. Kanat düşük hızda en fazla kaldırma kuvvetini üretir; fazladan sürükleme de uçağın yavaş ve dik alçalmasını sağlar. Aradaki boşluklardan hızla geçen hava akışı kanat üzerinde tutar ve stall'u geciktirir.
+3edb7t	Tekerlekler piste değdiği anda spoilerlar yukarı fırlar. Kanadın üstündeki hava akışını bozarak kaldırma kuvvetini yok ederler; böylece ağırlık tekerleklere biner ve frenler tutar. Uçuşta biraz kaldırılınca hava freni olarak çalışırlar.
+1aeulxy	Hücum kenarı
+1i8a3e2	Firar kenarı
+14m65bd	Kanadın yanından akan hava
+p67bf	Üstte daha hızlı hava: daha düşük basınç
+l3rqo6	Altta daha yavaş hava: daha yüksek basınç
+17s0lm0	Aşağı itilen hava
+zwy1zp	Daha fazla kaldırma
+1k1v4wt	Çok dik: hava kopuyor
+wux1c2	Kaldırma kayboluyor
+1yi2y9l	Ağırlık merkezi
+1rnsajc	Kaldırma = ağırlık, itme = sürükleme: düz uçuş
+11vbtyr	Daha fazla itme, burun yukarı: tırmanış
+99bym7	Daha az itme, burun aşağı: alçalma
+1tl2yn9	Yanal eksen
+1p7hiae	Boylamsal eksen
+x6byow	Dikey eksen
+1ke5fno	Burun yukarı, burun aşağı
+1s7ox5j	İrtifa dümeni
+7lk8hv	Bir kanat yukarı, biri aşağı
+bstdv6	Burun sola, burun sağa
+ojiq2s	Burun biraz yukarı
+1d9xke	Yatış: kaldırma kuvveti eğilir
+162udsp	Burun yönü döner
+1734fvs	Temiz kanat: hızlı seyir
+1p9njbz	Slat
+ku1wmm	Flap
+tang1l	Spoiler
+906dl2	Kalkış: daha fazla kaldırma, biraz daha fazla sürükleme
+v8bxr7	İniş: en fazla kaldırma, bol sürükleme
+3qq74	Boşluklardan geçen hava akışı kanat üzerinde tutar
+lntj8u	Spoilerlar yukarı: kaldırma yok olur, frenler tutar
+nhu0bl	Kanat profili
+12h7rkn	Bir kanadın enine kesitteki şekli: hücum kenarında yuvarlak, firar kenarında keskin ve genellikle üstte daha kavisli. Pervane palalarının ve kuyruk yüzeylerinin de profilleri vardır.
+7c83iu	Kanat ile ona doğru akan hava arasındaki açı. Daha büyük açı daha fazla kaldırma kuvveti üretir; ta ki hava akışı kanadın üstünden koptuğu stall anına kadar.
+10wsul9	Uçağın bütün ağırlığının etki ettiği düşünülen nokta. Belirli sınırlar içinde kalması gerekir; bu yüzden yolcular, kargo ve yakıt özenle yüklenir: fazla önde ya da arkada olursa uçağı kontrol etmek zorlaşır.
+192q8xj	Yatış açısı
+ga0ygu	Dönmek için kanatları bir yana eğmek. Yatışta kanatların kaldırma kuvveti dönüşün içine eğilir ve uçağı döndürür. Yolcu uçakları genellikle yaklaşık 25 derece yatar; o kadar yumuşak ki dolu bir kahve fincanı bile yerinde kalır.

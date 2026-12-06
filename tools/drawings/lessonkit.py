@@ -1,0 +1,167 @@
+"""Shared helpers for the How it works lessons written by tools/drawings/lesson_*.py.
+
+A lesson script calls install(...) with its drawing, its CSS, the lessonsData() entry and its labels. Everything it
+writes into Main.dc.html sits between /*L:id*/ markers (<!--L:id--> for the drawing), so running a script again
+replaces it. Lessons are kept in the order of ORDER, whichever script runs first.
+
+Step classes on the svg: rN = step N reached, cN = step N current (see the app's lessonsData()). Elements with class
+kN show from step N on and fade in while it is current (the page's own CSS); labels made with labels() show only while
+their own step is current, fading in after a delay.
+"""
+import json
+import math
+import os
+import re
+import sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _HERE)
+from narrowbody import gloss_line  # noqa: E402
+
+P = os.path.join(_HERE, '..', '..', 'design', 'project', 'Main.dc.html')
+ORDER = ['lift', 'forces', 'axes', 'flaps']
+
+N = '#0B2233'
+SKY, SKY2, CLOUD, GROUND = '#EEF3F5', '#BFD3DF', '#FFFFFF', '#C3CACC'
+SKIN, WING, SURF, NAC, FIN = '#F7F5EF', '#C9D3DA', '#AEBBC3', '#D5DCE0', '#1C3A4F'
+RUST, ORANGE, YELLOW, GREEN, BLUE, RED, GREY = '#B8441A', '#D9601E', '#E2B13C', '#3F8A5E', '#3B78A8', '#C2412F', '#8E9CA5'
+AIR = '#7FA3B6'
+
+
+def sky(h=440, w=1000):
+    return (f'<defs><linearGradient id="ansky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{SKY2}"></stop>'
+            f'<stop offset="1" stop-color="{SKY}"></stop></linearGradient></defs><rect x="0" y="0" width="{w}" height="{h}" fill="url(#ansky)"></rect>')
+
+
+def cloud(x, y, s=1.0, cls=''):
+    c = f' class="{cls}"' if cls else ''
+    return (f'<g{c}><path d="M{x},{y} c{-6 * s:.1f},{-14 * s:.1f} {12 * s:.1f},{-22 * s:.1f} {22 * s:.1f},{-12 * s:.1f} c{6 * s:.1f},{-16 * s:.1f} {32 * s:.1f},{-16 * s:.1f} {36 * s:.1f},{-2 * s:.1f} '
+            f'c{14 * s:.1f},{-6 * s:.1f} {26 * s:.1f},{6 * s:.1f} {20 * s:.1f},{14 * s:.1f} Z" fill="{CLOUD}" fill-opacity=".85"></path></g>')
+
+
+def labels(pfx, L, cls=None):
+    """L: (x, y, anchor, step, delay, key). Text is {{an.l.<pfx>_<key>}}. cls: {key: 'extra classes'}."""
+    cls = cls or {}
+    out = []
+    for x, y, a, st, d, k in L:
+        extra = (' ' + cls[k]) if k in cls else ''
+        out.append(f'<text x="{x}" y="{y}" text-anchor="{a}" class="o{st}{extra}" style="--d: {d}s">{{{{an.l.{pfx}_{k}}}}}</text>')
+    return ''.join(out)
+
+
+def keep(pfx, x, y, a, step, key, cls=''):
+    """A label that appears at its step and stays (class kN)."""
+    return f'<text x="{x}" y="{y}" text-anchor="{a}" class="k{step}{(" " + cls) if cls else ""}">{{{{an.l.{pfx}_{key}}}}}</text>'
+
+
+def step_css(sel, n):
+    """Labels and other .oN elements: hidden, faded in while step N is current."""
+    return (','.join(f'{sel} .o{k}' for k in range(1, n + 1)) + '{opacity:0}'
+            + ''.join(f'{sel}.c{k} .o{k}{{animation:an-fade .9s ease-out var(--d,0s) both}}' for k in range(1, n + 1)))
+
+
+def arrow(x1, y1, x2, y2, cls='', color=N, w=2.2, head=8):
+    """A straight arrow from (x1,y1) to (x2,y2)."""
+    a = math.atan2(y2 - y1, x2 - x1)
+    hx1, hy1 = x2 - head * math.cos(a - 0.45), y2 - head * math.sin(a - 0.45)
+    hx2, hy2 = x2 - head * math.cos(a + 0.45), y2 - head * math.sin(a + 0.45)
+    c = f' class="{cls}"' if cls else ''
+    return (f'<g{c}><path d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}" stroke="{color}" stroke-width="{w}" fill="none" stroke-linecap="round"></path>'
+            f'<path d="M{hx1:.1f},{hy1:.1f} L{x2:.1f},{y2:.1f} L{hx2:.1f},{hy2:.1f}" stroke="{color}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g>')
+
+
+def force(x1, y1, x2, y2, color, cls=''):
+    """A thick force arrow with a solid head."""
+    a = math.atan2(y2 - y1, x2 - x1)
+    L = math.hypot(x2 - x1, y2 - y1)
+    hx, hy = x2 - 20 * math.cos(a), y2 - 20 * math.sin(a)
+    px, py = -math.sin(a), math.cos(a)
+    c = f' class="{cls}"' if cls else ''
+    return (f'<g{c}><path d="M{x1:.1f},{y1:.1f} L{hx:.1f},{hy:.1f}" stroke="{color}" stroke-width="9" stroke-linecap="round"></path>'
+            f'<path d="M{hx + 13 * px:.1f},{hy + 13 * py:.1f} L{x2:.1f},{y2:.1f} L{hx - 13 * px:.1f},{hy - 13 * py:.1f} Z" fill="{color}"></path></g>') if L > 1 else ''
+
+
+def naca(x0, y0, c, m=0.04, p=0.4, t=0.13, n=40):
+    """A NACA 4-digit airfoil, nose at (x0, y0), chord c to the right: returns (x/c, upper (x, y), lower (x, y)) lists."""
+    out = []
+    for i in range(n + 1):
+        b = i / n * math.pi
+        x = (1 - math.cos(b)) / 2
+        yt = 5 * t * (0.2969 * math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4)
+        if x < p:
+            yc, dy = m / p ** 2 * (2 * p * x - x * x), 2 * m / p ** 2 * (p - x)
+        else:
+            yc, dy = m / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x * x), 2 * m / (1 - p) ** 2 * (p - x)
+        th = math.atan(dy)
+        out.append((x, (x0 + c * (x - yt * math.sin(th)), y0 - c * (yc + yt * math.cos(th))), (x0 + c * (x + yt * math.sin(th)), y0 - c * (yc - yt * math.cos(th)))))
+    return out
+
+
+def airfoil_path(af, a=0.0, b=1.0):
+    """The closed outline of the part of an airfoil between chord fractions a and b."""
+    up = [u for x, u, l in af if a - 1e-9 <= x <= b + 1e-9]
+    lo = [l for x, u, l in af if a - 1e-9 <= x <= b + 1e-9]
+    pts = list(reversed(up)) + lo[1:] if a == 0 else list(reversed(up)) + lo
+    return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + ' Z'
+
+
+def wrap_svg(inner, h=440):
+    return (f'<svg class="{{{{an.cls}}}}" viewBox="0 0 1000 {h}" role="img" aria-label="{{{{an.title}}}}" style="display: block; width: 100%; height: auto">'
+            + inner + '</svg>')
+
+
+def _place(s, start, end, lid, block, mark):
+    """Put block for lesson lid between start and end, before the next lesson of ORDER that is already there."""
+    for nxt in ORDER[ORDER.index(lid) + 1:]:
+        k = s.find(mark(nxt), start, end)
+        if k >= 0:
+            return s[:k] + block + s[k:]
+    return s[:end] + block + s[end:]
+
+
+def install(lid, svg, css, entry, labels_js, n, terms=()):
+    """Write lesson `lid` into Main.dc.html: drawing, CSS, lessonsData() entry, labels, step count, glossary terms."""
+    s = open(P, encoding='utf-8').read()
+    # drawing
+    s = re.sub(r'<!--L:%s-->.*?<!--end L:%s-->\n' % (lid, lid), '', s, flags=re.S)
+    a, e = s.index('<!--lessons-->'), s.index('<!--end lessons-->')
+    s = _place(s, a, e, lid, f'<!--L:{lid}--><sc-if value="{{{{an.is.{lid}}}}}" hint-placeholder-val="{{{{ false }}}}">\n{svg}\n</sc-if><!--end L:{lid}-->\n', lambda x: f'<!--L:{x}-->')
+    # CSS
+    s = re.sub(r'/\*L:%s\*/.*?/\*end L:%s\*/' % (lid, lid), '', s, flags=re.S)
+    i = s.index('<style id="sklearn">')
+    j = s.index('</style>', i)
+    s = s[:j] + f'/*L:{lid}*/' + css + f'/*end L:{lid}*/' + s[j:]
+    # lessonsData entry and labels
+    if not entry.strip().endswith(','):
+        raise ValueError('entry must end with a comma')
+    for begin, stop, body in (('    /*lessons*/', '    /*end lessons*/', entry.strip()), ('    /*labels*/', '    /*end labels*/', labels_js.strip().rstrip(',') + ',')):
+        a = s.index(begin)
+        e = s.index(stop, a)
+        seg = re.sub(r'    /\*L:%s\*/.*?/\*end L:%s\*/\n' % (lid, lid), '', s[a:e], flags=re.S)
+        s = s[:a] + seg + s[e:]
+        a = s.index(begin)
+        e = s.index(stop, a)
+        s = _place(s, a, e, lid, f'    /*L:{lid}*/{body}/*end L:{lid}*/\n', lambda x: f'    /*L:{x}*/')
+    # step count
+    m = re.search(r'const LESSON_N = \{(.*?)\};', s)
+    have = dict(re.findall(r'(\w+): (\d+)', m.group(1)))
+    have[lid] = str(n)
+    s = s[:m.start()] + 'const LESSON_N = { ' + ', '.join(f'{k}: {have[k]}' for k in ORDER if k in have) + ' };' + s[m.end():]
+    # glossary terms the lesson brings
+    s = re.sub(r'  /\*G:L%s\*/.*?/\*end G:L%s\*/\n' % (lid, lid), '', s, flags=re.S)
+    if terms:
+        used = set(re.findall(r'\{ id: "([^"]+)", cat:', s))
+        for t in terms:
+            assert t[0] not in used, 'glossary id already used: ' + t[0]
+        i = s.index('  /*end gloss*/')
+        s = s[:i] + f'  /*G:L{lid}*/\n' + '\n'.join(gloss_line(t) for t in terms) + f'\n  /*end G:L{lid}*/\n' + s[i:]
+    open(P, 'w', encoding='utf-8').write(s)
+    print(lid, 'lesson written,', n, 'steps')
+
+
+def check_words(entry):
+    """Every glossary id a lesson lists must exist."""
+    s = open(P, encoding='utf-8').read()
+    ids = set(re.findall(r'\{ id: "([^"]+)", cat:', s))
+    words = json.loads(re.search(r"words: (\[[^\]]*\])", entry).group(1).replace("'", '"'))
+    return [w for w in words if w not in ids]

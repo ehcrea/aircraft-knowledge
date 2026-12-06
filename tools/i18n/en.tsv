@@ -5,6 +5,85 @@ nh69mu	Interactive guide to aircraft parts: {craft} aircraft in labelled drawing
 1bknvid	Hover over the numbered parts of each aircraft in side, top, front and rear views, find out what the wings, engines, landing gear and control surfaces do, look up the words in the glossary, then test yourself with a quiz.
 cegybp	Parts
 19g1wuo	Turn on JavaScript to see the interactive drawings and animations.
+bvazy7	How a wing makes lift
+1mjfh6a	The airfoil
+1v9ybe2	Cut through a wing and you see its airfoil: rounded at the front, thin and sharp at the back, and more curved on top than underneath. As the aircraft moves, air flows past it, above and below.
+1cfvnd6	Faster on top, lower pressure
+19kosbc	The air going over the curved top speeds up, and faster air presses less: the pressure above the wing drops. Underneath, the air is slower and presses a little harder. The difference pushes the wing up.
+1j0715	Pushing air down
+82az2v	The wing also bends the airflow downwards behind it. Pushing all that air down pushes the wing up: action and reaction. Both are ways of describing the same force, lift.
+qe1b43	Angle of attack
+119hmbi	Tilting the wing a little more into the airflow, a higher angle of attack, makes more lift. Pilots raise the nose to climb, and an aircraft flying slowly needs a higher angle to carry its weight.
+5uqf7a	The stall
+17434y2	Tilt the wing too far, about 15 degrees or more, and the air can no longer follow the curved top. It breaks away in swirls, the lift drops suddenly and the wing stalls. To recover, the pilot lowers the nose so the air flows smoothly again.
+1w6fq6g	The four forces
+16i5exl	Weight
+15hgy0w	Gravity pulls the aircraft down. Its whole weight, passengers, cargo and fuel included, can be thought of as acting at one point: the centre of gravity.
+x08joc	Lift
+1avp6rp	The wings make lift, pushing up against the weight. The faster the aircraft flies, the more lift its wings make.
+ceb3io	Thrust and drag
+1jglyet	The engines make thrust, pulling the aircraft forward. The air rubbing and pushing against it makes drag, holding it back.
+1y3xqlq	In balance
+qhxltb	In steady cruise the forces balance: lift equals weight and thrust equals drag. The aircraft keeps the same speed and height, even at more than 800 km/h.
+1v9xa8m	Climbing
+l1yzzm	To climb, the pilots add thrust and raise the nose. The extra thrust is what carries the aircraft upwards, so a climb needs a lot more fuel than cruise.
+1ne9cgr	Descending
+nylj26	To descend, the pilots bring the thrust back, often to idle, and lower the nose a little. Weight now helps pull the aircraft forward and down, a long and gentle glide towards the airport.
+9u1bqs	Pitch, roll and yaw
+1bssmll	The three axes
+1m043iv	An aircraft can turn about three axes, all running through its centre of gravity. Each panel here looks straight along one of them: pitch from the side, roll from the front and yaw from above.
+xe6ekx	Pitch
+lbwheg	The elevators on the tail move up or down. When the pilot pulls back, they rise: the tail is pushed down and the nose comes up. Push forward and the nose drops.
+15xzubi	Roll
+5hk2qo	The ailerons near the wingtips move opposite ways: up on one wing, down on the other. The wing with the lowered aileron makes more lift and rises, so the aircraft rolls.
+1jekutk	Yaw
+g22z0i	The rudder on the fin swings the nose left or right, like the rudder of a boat. Pilots work it with pedals, mostly on the runway, in a crosswind and if an engine fails.
+ckee9q	Making a turn
+8fnugv	To turn, the pilot rolls into a bank. The lift of the wings now leans into the turn and pulls the aircraft round, while a little nose up keeps it from losing height. Airliners rarely bank more than about 25 degrees.
+12gb2dm	Flaps, slats and spoilers
+xo28fc	A clean wing
+17mj279	In cruise the wing is clean: the slats at the front, the flaps at the back and the spoilers on top all lie flush. Slim and slippery, it suits high speed, but on its own it would need a very fast take-off and landing.
+54a3dy	Take-off
+1eh1r7f	For take-off the slats slide forward and the flaps run out a little. The wing gets bigger and more curved, so it makes enough lift at a lower speed, without too much extra drag.
+tyqarg	Landing
+1s8e8m7	For landing the slats and flaps run out fully and the flaps droop steeply. The wing makes the most lift at low speed, and the extra drag lets the aircraft come down slowly and steeply. Air rushing through the gaps keeps the flow on the wing and puts off the stall.
+1he6i4e	Spoilers
+3edb7t	The moment the wheels touch down, the spoilers spring up. They spoil the airflow over the wing and dump the lift, so the weight presses on the wheels and the brakes can grip. In flight, raised a little, they work as speed brakes.
+1aeulxy	Leading edge
+1i8a3e2	Trailing edge
+14m65bd	Air flowing past the wing
+p67bf	Faster air above: lower pressure
+l3rqo6	Slower air below: higher pressure
+17s0lm0	Air pushed down
+zwy1zp	More lift
+1k1v4wt	Too steep: the air breaks away
+wux1c2	Lift is lost
+68cifn	Thrust
+8pwtpf	Drag
+1yi2y9l	Centre of gravity
+1rnsajc	Lift = weight, thrust = drag: steady flight
+11vbtyr	More thrust, nose up: climbing
+99bym7	Less thrust, nose down: descending
+1tl2yn9	Lateral axis
+1p7hiae	Longitudinal axis
+x6byow	Vertical axis
+1ke5fno	Nose up, nose down
+1s7ox5j	Elevator
+7lk8hv	One wing up, one down
+1t61zso	Ailerons
+bstdv6	Nose left, nose right
+1ffbu7j	Rudder
+ojiq2s	A little nose up
+1d9xke	Bank: the lift leans over
+162udsp	The heading swings round
+1734fvs	Clean wing: fast cruise
+1p9njbz	Slat
+ku1wmm	Flap
+tang1l	Spoiler
+906dl2	Take-off: more lift, a little more drag
+v8bxr7	Landing: most lift, lots of drag
+3qq74	Air through the gaps keeps the flow on the wing
+lntj8u	Spoilers up: lift dumped, the brakes grip
 1lzxsaj	The {craft} is about as long as a football pitch ({len}).
 fezy7u	The {craft} is about {n} football pitches long ({len}).
 f18jao	The {craft} is about as long as a bus ({len}).
@@ -215,9 +294,7 @@ b2mo05	The strong core of the wing: a front and a rear spar joined by ribs and b
 sjn8ok	Pressure bulkhead
 krm7k1	A wall across the fuselage that closes off the pressurised part. The one at the back is dome-shaped, so it can carry the pressure with thin material.
 10r2bww	Wings and controls
-x08joc	Lift
 vkfjdq	The upward force made by the wings as air flows over them. More speed, a bigger wing or a steeper angle gives more lift, until the wing stalls.
-8pwtpf	Drag
 ixaupc	The force of the air holding the aircraft back. The thrust of the engines has to overcome it.
 1xx7a1	Stall
 1bs618f	When the wing meets the air at too steep an angle, the airflow breaks away from its top and the lift suddenly drops. It has nothing to do with the engines stopping.
@@ -240,7 +317,6 @@ d2y4ms	Turbofan
 1no0o59	A jet engine with a large fan in front, driven by a turbine at the back. Almost every airliner uses them.
 13bqzeq	Bypass ratio
 i0imbz	How much of the air from the fan flows round the core of a turbofan for every part that goes through it. The newest airliner engines have a ratio of 10 to 12: quieter and thriftier.
-68cifn	Thrust
 879xpw	The push of the engines. A jet engine throws a large mass of air backwards, and the reaction pushes the aircraft forward.
 456b2z	Nacelle
 1ynq0z8	The streamlined casing round an engine. Its panels, the cowlings, open like doors for maintenance.
@@ -317,6 +393,12 @@ n7ma9p	Ice building up on an aircraft that flies through cloud or rain at temper
 1pca1mv	The paved area of an airport where aircraft park to board passengers, load bags and take on fuel. At small airports passengers walk across it to the aircraft.
 1cxt3pi	Regional aircraft
 1ex0zu7	A small airliner, with about 30 to 100 seats, that links smaller cities with each other and with the big hub airports on flights of an hour or two.
+nhu0bl	Airfoil
+12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
+7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
+10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
+192q8xj	Bank
+ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -379,10 +461,8 @@ bb44dl	Two legs, each with two wheels and strong brakes, that carry most of the 
 mtpaxz	Flaps
 1i0egom	Large panels on the back edge of the wing that slide back and down. They make the wing bigger and more curved, so it gives more lift at low speed. Fully out for landing, they also add drag.
 k2ewe1	From behind you see the flaps along the inner part of the trailing edge. The bulges under the wing, called canoes, cover the tracks that the flaps slide out on.
-1t61zso	Ailerons
 4yq7ib	Hinged surfaces near the wingtips that move in opposite directions, one up and one down. That tilts the wings, so the aircraft rolls into a turn.
 30b3b9	Near the wingtips, the ailerons. When one goes up the other goes down, so one wing loses lift, the other gains it, and the aircraft rolls.
-1he6i4e	Spoilers
 11jvkpb	Panels on top of the wing that rise into the airflow. In flight they spoil some of the lift, to slow down or to help the ailerons roll the aircraft. On the runway they all go up, so the weight presses on the wheels and the brakes work better.
 y0e5co	Fuel tanks
 20h6yf	The fuel is not kept in separate containers: the sealed wing box itself is the tank, with a centre tank under the cabin floor. Pumps feed the fuel to the engines.
@@ -393,7 +473,6 @@ daatcs	The small wing at the tail. It keeps the nose from pitching up and down b
 p3jzb0	From behind you see the elevators along the back edge of the horizontal stabiliser. Raised, they push the tail down and the nose up.
 1d4o8uz	Vertical stabiliser (fin)
 pi7op8	The tall fin at the tail. Like the feathers on an arrow, it keeps the aircraft pointing into the airflow, so it does not swing from side to side.
-1ffbu7j	Rudder
 a3w30k	The hinged back part of the fin, moved with pedals. It swings the nose left or right (yaw). Pilots need it most when landing in a crosswind, or if an engine fails.
 1yjgsa7	Auxiliary power unit (APU)
 xp5ln7	A small jet engine in the tail cone. On the ground it makes electricity and compressed air for the air conditioning, and it starts the main engines. Its exhaust leaves at the very tip of the tail.
