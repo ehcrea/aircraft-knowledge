@@ -767,3 +767,134 @@ unwzxa	Sırada dört, iki yanda ikişer ve tek koridorla yaklaşık 70 ila 100 k
 6pts0v	Bu uçakta yatay stabilize dikey stabilizenin tepesinde durur, buna T kuyruk denir. Motorlar arkada olduğu için aşağıda ona yer yoktur; yukarıda da motorların sıcak jetlerinden uzak kalır.
 12sd6c1	Yukarıdan, arkada gövdeye yakın, yan yana iki motoru görürsün. Önlerindeki kanat temiz kalır.
 1o2vjf7	Önden bakınca gövde yaklaşık 2,7 m çapında küçük bir dairedir: kabin basıncını en iyi yuvarlak bir tüp taşır ve sırada dört koltuğa ancak yetecek kadar geniştir.
+i3mylo	GÖVDE KESİTİ
+uspbr0	KOKPİT
+1osmm9j	Alt güverte
+nhk4r9	Bir yolcu uçağının kabin tabanının altındaki, kargo ambarlarının bulunduğu alan. Geniş gövdeli bir uçakta standart konteynerler sığacak kadar yüksektir.
+9o25d7	Bal peteği panel
+1djnt15	İki ince yüzey arasında, bal peteği gibi minik altıgen hücrelerden oluşan bir çekirdeği olan hafif ve sağlam bir panel. Kabinin tabanı, dolapları ve duvarları bundan yapılır.
+1q856ie	Cam kokpit
+1oh991y	Uçuş göstergelerinin sıra sıra yuvarlak saatler yerine ekranlarda gösterildiği kokpit. Ekranlar her an yalnızca önemli olanı gösterebilir.
+3ib3kk	Otopilot
+1y5ezj3	Uçağı kendi kendine uçuran, pilotların belirlediği yönü, irtifayı ve hızı koruyan ya da değiştiren sistem. Pilotlar onu izler ve her an kumandayı devralabilir.
+qu43z3	Uçuş Yönetim Sistemi
+10zohv5	Rotayı ve uçağın performansını bilen uçuş bilgisayarı. En iyi hızları ve yükseklikleri hesaplar ve otopilotu rota boyunca yönlendirir.
+14irfho	Gövde kesiti
+1409nkf	Gövde kesiti: geniş gövdeli bir uçaktan bir dilim
+1pvrz8a	Geniş gövdeli bir yolcu uçağının ortasından bir dilim, arkadan öne doğru bakarak. Tabanın üstünde sırada dokuz koltuk ve iki koridorla kabin var; altında iki sıra konteynerle ambar. Her yanı, kabin basıncını taşıyan ve postalar ile stringerlerle güçlendirilmiş ince, yuvarlak kabuk sarar.
+fs7trz	Gövde genişliği
+tly52r	yaklaşık 6 m
+14k3ig2	Kabin genişliği
+1lchfn	yaklaşık 5,6 ila 5,9 m
+cnjb6v	Sıradaki koltuk sayısı
+atizox	ekonomide 9 veya 10
+4c0k6n	Posta aralığı
+xdxp6m	yaklaşık 50 ila 60 cm
+1gj3dmi	yan yana iki konteyner
+1dtwee0	Kaplama
+ft5ugn	alüminyum veya karbon kompozit
+4xv59b	Gövdenin ince dış kabuğu: yalnızca yaklaşık 2 mm alüminyum, en yeni geniş gövdelilerde ise birkaç milimetre karbon kompozit. Uçuşta kabin basıncı onu bir balonun zarı gibi dışarı iter, böylece her yöne gergin çekilir.
+q7q9fq	Posta
+zmuwph	Gövdeye yuvarlak şeklini veren halkalar, boyunca yaklaşık her yarım metrede bir. Her biri kaplamanın iç yüzünde yaklaşık 15 cm derinliğinde kavisli bir kiriştir ve taban kirişleri bunlara bağlanır.
+1n9o7h0	Stringerler
+12vr87m	Gövde boyunca uzanan, yaklaşık 20 cm arayla kaplamanın iç yüzüne bağlı ince takviyeler. Postalardaki küçük oyuklardan geçerler ve gövde eğildiğinde kaplamanın buruşmasını önlerler.
+1bfgmyy	Kabin penceresi
+7dlwhg	İki akrilik cam ve çizilmelere karşı ince bir iç cam; kaplamadaki deliği telafi eden sağlam bir halkaya oturtulmuştur. Basıncı dış cam taşır; ortadakindeki minik bir delik camların buğulanmasını önler. Köşeler yuvarlaktır, böylece oradan çatlak başlayamaz.
+7uzoq1	Yalıtım battaniyeleri
+7s3m7l	Folyoya sarılmış, kabuğun iç yüzüne baştan sona yerleştirilmiş yumuşak cam yünü battaniyeler. Dışarıda −55 °C olabilir; kabini sıcak ve sessiz tutar, nemin soğuk kaplamada donmasını önlerler.
+6wqt88	Yan duvar paneli
+e4icx8	Koltukların yanındaki, pencere açıklığı olan hafif, kavisli plastik panel. Arkasından yalıtım, hava kanalları ve kablolar geçer. Yük taşımaz, bu yüzden muayene için dakikalar içinde sökülür.
+a37twd	Baş üstü dolapları
+1241e1b	Yan koltukların üstünde el bagajı için dolaplar. Postalara sağlam braketlerle asılırlar, çünkü dolu bir dolap bir yolcu kadar ağır olabilir ve türbülansta kapalı kalmalıdır.
+1sfsru8	Orta baş üstü dolapları
+5lke0z	Geniş gövdeli bir uçakta ortada, orta koltukların üstünde üçüncü bir sıra dolaba yer vardır. Kapakları aşağı doğru açılır, böylece her iki koridordan kolayca uzanılır.
+1x9n93b	Tavan panelleri
+16onh22	Dolapların arasında gövdenin üst kısmını kapatan kavisli paneller. Kenarlarındaki ışık şeritleri kabini aydınlatır ve renk değiştirebilir; uzun uçuşlarda yolcuların uyumasına ve uyanmasına yardım eder.
+x9ohj6	Hava kanalları
+1fisx0v	Tavanın üstünde, klima paketlerinden gelen şartlandırılmış havayı kabin boyunca taşıyan büyük borular. Hava pencerelerin üstündeki çıkışlardan aşağı akar ve tabana yakın yerden ayrılır; böylece kabin boyunca değil kabini enine geçer ve tüm hava iki üç dakikada bir değişir.
+meybkm	Kablo demetleri
+1xvkt88	Tavanın üstünde ve yanlarda, sudan uzak döşenmiş elektrik ve veri kabloları demetleri. Geniş gövdeli bir uçakta yüz kilometreyi epey aşan kablo vardır. Önemli sistemler farklı yollardan geçirilir, böylece tek bir yangın ya da sızıntı hepsini birden kesemez.
+vtoeqn	Yolcu servis üniteleri
+1jro0uk	Her sıranın üstünde, dolapların altında; okuma lambaları, hava üfleçleri, çağrı düğmesi ve emniyet kemeri işaretlerinin bulunduğu panel. Arkasında oksijen maskeleri durur; kabin basıncı düşerse aşağı düşerler.
+sh8s99	Yolcu koltukları
+1jxcfz4	Ekonomide sırada dokuz koltuk: her yanda üçer ve ortada üç, bazen on. Her koltuk bir kazada yolcusunu ağırlığının 16 katında tutabilmelidir ve ayakları koltuk raylarına kilitlenir.
+1ywyw7w	Koridorlar
+1aj679g	İki koridor; böylece hiçbir yolcu bir koridordan iki koltuktan uzakta değildir. Bu uçağı geniş gövdeli yapan budur: servis arabaları daha çabuk geçer ve acil bir durumda herkes çıkışa daha çabuk ulaşır.
+31rgp4	Kabin tabanı
+1d8rks9	İki ince yüzey arasında hafif bal peteği paneller; taban kirişlerinin üstüne döşenir ve halıyla kaplanır. İnsanları ve koltukları taşırlar ama çok az ağırlık eklerler.
+1710qx0	Koltuk rayları
+1kuhq3x	Taban boyunca uzanan, her inçte (2,5 cm) bir deliği olan raylar; koltuk ayakları bunlara kilitlenir. Havayolu, tek bir delik açmadan koltukları birbirine yaklaştırabilir, uzaklaştırabilir ya da tüm kabini değiştirebilir.
+tvf395	Taban kirişleri
+ray097	Gövdeyi enine geçen, her postada bir tane olan ve kabin tabanını taşıyan kirişler. Gövdenin iki yanını da birbirine bağlarlar ve alttaki ambarın tavanını oluştururlar.
+6ng0cp	Dikmeler
+1cwnx0h	Taban kirişlerinin dış uçlarının altındaki, tabanın bir kısmını alt postalara aktaran direkler; böylece taban kirişleri daha hafif olabilir.
+1ggg3i1	Hidrolik hatlar
+1dwe2tx	Hidrolik sıvıyı yüksek basınçla uçuş kumandalarına, iniş takımına ve frenlere taşıyan çelik ve titanyum borular. Ayrı sistemler gövdenin farklı kısımlarından geçer, böylece tek bir sızıntı hepsini birden devre dışı bırakamaz.
+1j41z6o	Kargo ambarı kaplaması
+2zm690	Ambarı kaplayan, cam elyaf laminattan sağlam paneller. Yapıyı konteynerlere karşı korurlar ve bir yangını ambarın içinde tutarlar; orada yangın tüpleri onu söndürebilir.
+14et21r	Kargo konteynerleri (ULD)
+i0xvsr	Alt güvertenin kavisine uyacak şekilde yapılmış, yan yana iki standart konteyner. Bavullar, posta ve yük terminalde bunlara yüklenir; böylece ambar tek tek bavulla değil dakikalar içinde doldurulur.
+1khpu2l	Kargo tabanı
+1wq7xds	Ambarın tabanı; makaralar ve bilyeli yüzeylerle donatılmıştır, böylece tek bir kişi bir tondan ağır bir konteyneri itebilir. Tabandaki kilitler konteynerleri tutar, uçuşta kaymazlar.
+1u9tni0	Sintine
+uos53k	Gövdenin en alçak kısmı, kargo tabanının altında. Soğuk kaplamada yoğuşan su buraya akar ve karındaki küçük valflerden dışarı boşalır; böylece birikip korozyona yol açamaz.
+lx2ohg	Taban yol aydınlatması
+x57xcb	Koridorların kenarları boyunca küçük ışık şeritleri. Kabini duman kaplarsa yolcular yerde emeklerken bile onları takip ederek bir çıkışa ulaşabilir.
+1q3mjb0	Kokpit: geniş gövdeli bir uçağın kokpiti
+1obeqlv	Geniş gövdeli bir yolcu uçağının kokpiti, pilot koltuklarının arkasından öne doğru bakarak. İki pilotun ihtiyaç duyduğu hemen her şeye kalkmadan uzanılabilir: önde ekranlar, yukarıda sistemler, aralarında da motor kumandaları ve uçuş bilgisayarı.
+634tco	Mürettebat
+1go7nwc	iki pilot
+1mft0st	Ana ekranlar
+1a6rgy	beş veya altı
+ixlb5f	Uçuş kumandaları
+wp74fb	kumanda simidi veya yan kumanda kolu
+926t38	iki, artı gözlemciler için bir ya da iki
+sj2lmf	Boeing 777, Airbus A350
+19i1iae	Ön camlar
+1j6inct	Birkaç santimetre kalınlığında, cam ve plastik katmanlardan yapılmış iki büyük ön pencere. İçeriden ısıtılırlar, böylece buz tutmaz ve cam, tam hızda büyük bir kuşu durduracak kadar sağlam kalır.
+1c9nqbj	Yan camlar
+1cw86f6	Yanlarda ve daha geride, taksi ve dönüşlerde geniş görüş sağlayan pencereler. Birçok yolcu uçağında her pilotun yanındaki pencere yerdeyken kayarak açılır ve acil bir durumda pilotlar ondan bir halatla dışarı inebilir.
+t6f1ja	Silecekler
+5zzaqm	Bir arabanınkiler gibi ama daha güçlü; kalkış ve iniş hızında şiddetli yağmuru ön camdan süpürmek için. Yalnızca alçakta kullanılırlar: bulutların üstünde silinecek yağmur yoktur.
+19u0rg7	Üst panel
+z0dgso	Pilotların başlarının üstündeki, uçağın sistemlerine ait anahtarlarla dolu panel: yakıt pompaları, elektrik, hidrolik, klima, basınçlandırma, buzlanma önleme ve ışıklar. Anahtarlar her sistemin bir haritası gibi dizilmiştir ve her şey yolundayken hiçbir uyarı ışığı yanmaz.
+iu3yqu	Yedek pusula
+1aa3e31	Ortadaki pencere direğinde, bir yürüyüşçü pusulası gibi küçük bir manyetik pusula. Hiç elektrik gerektirmez, bu yüzden bütün ekranlar kararsa bile yönü göstermeye devam eder.
+rv0e3l	Güneşlik paneli (glareshield)
+1o5psan	Gösterge panelinin üstündeki saçak. Ekranları güneşten korur, böylece kolay okunurlar; otopilot kumandalarını ve uyarı ışıklarını da tam pilotların gözlerinin önünde taşır.
+u95y3	Otopilot kontrol paneli
+oir228	Güneşlik panelinin ortasında, pilotların otopilotun ne yapacağını ayarladığı panel: hız, yön, irtifa ve tırmanma hızı. Buradaki bir düğmeyi çevirirsen uçak yeni değeri yumuşakça izler.
+i5s9f6	EFIS kontrol panelleri
+1vfdcb8	Her pilotun önünde, kendi ekranlarını ayarlaması için bir panel: haritanın ölçeği, hava durumu, havalimanları ya da diğer trafik gibi neler gösterdiği ve altimetre için hava basıncı.
+1asespv	Birincil uçuş göstergesi
+n3qrm0	Her pilotun tam önündeki en önemli ekran. Ortasında uçağın burun açısını ve yatışını gösteren yapay ufuk vardır; çevresinde hız, irtifa, yön ve tırmanma ya da alçalma hızı. Yarım düzine yuvarlak göstergenin yerini almıştır.
+1te6opd	Seyrüsefer göstergesi
+wz5y43	Her birincil uçuş göstergesinin yanındaki hareketli harita. Planlanan rotayı eflatun renkte, yol noktalarını, hava radarı görüntüsünü ve yakındaki diğer uçakları, hepsini yukarıdan ve uçak altta olacak şekilde gösterir.
+1je2p0k	Motor ve uyarı ekranı
+c1njnp	Ortadaki, iki pilotun paylaştığı ekran. Her motorun ne kadar çalıştığını, sıcaklıklarını ve yakıtı gösterir; varsa uyarıları ve ikazları kırmızı ve sarı renkte, onlarla başa çıkma adımlarıyla birlikte listeler.
+1jhqv2b	Yedek gösterge
+44u5u5	Kendi pili olan, duruşu, hızı ve irtifayı gösteren küçük bir ekran. Ana ekranlar arızalanırsa pilotlar uçağı onunla hâlâ güvenle uçurabilir.
+168fdoz	İniş takımı kolu
+1gx3qki	İniş takımını kaldıran ve indiren kol. Sapı küçük bir tekerlek şeklindedir, böylece pilotlar onu yalnızca dokunarak tanır. Yanındaki üç yeşil ışık her bacağın inmiş ve kilitlenmiş olduğunu gösterir.
+15xwz97	Kumanda simitleri
+18d9n74	Her pilotun bir tane var: burnu kaldırmak için geri çek, indirmek için it, yatış için direksiyon gibi çevir. İkisi birbirine bağlıdır, böylece her pilot diğerinin yaptığını hisseder. Bazı yolcu uçaklarında bunun yerine yanda küçük bir yan kumanda kolu (sidestick) vardır.
+4j060	İstikamet dümeni pedalları
+14qzb3z	Her pilotun ayaklarında iki pedal; burada koltukların arkasında gizli kalıyor. İstikamet dümenini hareket ettirirler, yerde burun tekerleklerini de biraz döndürürler. Bir pedalın üst kısmına basmak o taraftaki frenleri çalıştırır.
+1nnkhvo	Orta konsol
+r92h7k	Pilotların arasında, ikisinin de uzanabileceği konsol. Paylaştıkları motor ve uçuş kumandalarını, uçuş bilgisayarının tuş takımlarını ve telsizleri taşır.
+9etqjo	Gaz kolları
+3r80bx	Her motor için bir kol. Daha fazla itki için ileri, rölanti için geri; inişten sonra üzerlerindeki küçük kollar itki ters çeviricileri açar. Birçok yolcu uçağında otomatik gaz açıkken kendi kendilerine hareket ederler.
+otbhcv	Hava freni kolu
+12283cw	Kanatların üstündeki spoilerları kaldırır; yavaşlamak ya da daha hızlı alçalmak için. İnişten önce kurulursa, tekerlekler piste değer değmez onları kendiliğinden kaldırır; böylece kanatlar kaldırma üretmeyi bırakır ve frenler tutunabilir.
+c8i5wy	Flap kolu
+1giie6p	Kalkış ve iniş için flapları ve slatları adım adım ayarlar. Kol çentikli bir kılavuzda hareket eder, böylece her ayarın kendi yeri vardır ve hiçbiri yanlışlıkla atlanamaz.
+1uaze2j	Uçuş yönetim tuş takımları
+9c9mjv	Her pilot için bir tane olmak üzere küçük ekranlı iki tuş takımı; uçuş yönetim sistemini ayarlamak için: rota, ağırlıklar ve kalkış hızları. Bununla uçak dünyanın öbür ucuna kendi yolunu bulabilir.
+1vcp9zf	Telsiz panelleri
+ds5ij1	Telsizleri ve transponderi ayarlamaya yarayan paneller. Pilotlar hava trafik kontrolüyle bir frekanstan konuşur ve bir sonrakini beklemede hazır tutar.
+1p5mv0r	Burun tekerleği direksiyonu (tiller)
+1nzcwrs	Her pilotun yanındaki yan konsolda küçük bir el çarkı. Taksi sırasında burun tekerleklerini pedalların yapabildiğinden çok daha fazla çevirir, böylece uçak yerde dar dönüşler yapabilir.
+1ukoehh	Elektronik Uçuş Çantası
+1s19cff	Ağır bir kâğıt çantası yerine yan duvarda bir tablet: havalimanı haritaları, kartlar, el kitapları ve kalkış ile iniş hesapları.
+ots24b	Pilot koltukları
+1jgsnbv	Kaptan solda, ikinci pilot sağda oturur. Koltuklar, her pilotun gözleri aynı sabit noktaya gelene kadar elektrikle kayar ve yükselir; o noktadan hem göstergeleri hem de pisti görürler.

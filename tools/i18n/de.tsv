@@ -767,3 +767,134 @@ unwzxa	Etwa 70 bis 100 Sitze, vier in einer Reihe mit einem Gang, zwei auf jeder
 6pts0v	Bei diesem Flugzeug sitzt das Höhenleitwerk oben auf der Seitenflosse, ein T-Leitwerk. Mit den Triebwerken hinten ist weiter unten kein Platz dafür, und oben ist es aus den heißen Abgasstrahlen der Triebwerke heraus.
 12sd6c1	Von oben siehst du die beiden Triebwerke nebeneinander hinten, dicht am Rumpf. Der Flügel davor bleibt frei.
 1o2vjf7	Von vorn gesehen ist der Rumpf ein kleiner Kreis von etwa 2,7 m Durchmesser: Eine runde Röhre hält den Kabinendruck am besten, und sie ist gerade breit genug für vier Sitze in einer Reihe.
+i3mylo	RUMPFQUERSCHNITT
+uspbr0	COCKPIT
+1osmm9j	Unterdeck
+nhk4r9	Der Raum unter dem Kabinenboden eines Verkehrsflugzeugs, in dem die Frachträume liegen. Bei einem Großraumflugzeug ist er hoch genug für Standardcontainer.
+9o25d7	Wabenplatte
+1djnt15	Eine leichte, steife Platte mit einem Kern aus winzigen sechseckigen Zellen, wie eine Bienenwabe, zwischen zwei dünnen Deckschichten. Böden, Gepäckfächer und Wände einer Kabine bestehen daraus.
+1q856ie	Glascockpit
+1oh991y	Ein Cockpit, in dem Bildschirme die Fluginstrumente zeigen statt Reihen runder Rundinstrumente. Die Bildschirme können jederzeit nur das zeigen, was gerade zählt.
+3ib3kk	Autopilot
+1y5ezj3	Ein System, das das Flugzeug selbst fliegt und den Kurs, die Höhe und die Geschwindigkeit hält oder ändert, die die Piloten einstellen. Die Piloten überwachen es und können jederzeit übernehmen.
+qu43z3	Flugmanagementsystem
+10zohv5	Der Flugrechner, der die Route und die Leistungsdaten des Flugzeugs kennt. Er berechnet die besten Geschwindigkeiten und Höhen und führt den Autopiloten die Route entlang.
+14irfho	Rumpfquerschnitt
+1409nkf	Rumpfquerschnitt: eine Scheibe aus einem Großraumflugzeug
+1pvrz8a	Eine Scheibe aus der Mitte eines Großraumflugzeugs, von hinten gesehen, nach vorn blickend. Über dem Boden liegt die Kabine mit neun Sitzen in einer Reihe und zwei Gängen, darunter der Frachtraum mit zwei Reihen Containern. Rundherum läuft die dünne, runde Schale, die den Kabinendruck hält, versteift durch Spanten und Stringer.
+fs7trz	Rumpfbreite
+tly52r	etwa 6 m
+14k3ig2	Kabinenbreite
+1lchfn	etwa 5,6 bis 5,9 m
+cnjb6v	Sitze pro Reihe
+atizox	9 oder 10 in der Economy
+4c0k6n	Spantabstand
+xdxp6m	etwa 50 bis 60 cm
+1gj3dmi	zwei Container nebeneinander
+1dtwee0	Außenhaut
+ft5ugn	Aluminium oder Kohlefaserverbund
+4xv59b	Die dünne äußere Schale des Rumpfs: nur etwa 2 mm Aluminium oder bei den neuesten Großraumflugzeugen ein paar Millimeter Kohlefaserverbund. Im Flug drückt der Kabinendruck sie nach außen wie die Haut eines Ballons, sodass sie in alle Richtungen straff gespannt ist.
+q7q9fq	Spant
+zmuwph	Die Ringe, die dem Rumpf seine runde Form geben, etwa alle halben Meter über die ganze Länge. Jeder ist ein gebogener, etwa 15 cm tiefer Träger an der Innenseite der Außenhaut, und die Bodenträger sind an ihnen befestigt.
+1n9o7h0	Stringer
+12vr87m	Dünne Versteifungen, die in Längsrichtung durch den Rumpf laufen, etwa 20 cm voneinander entfernt, innen an der Außenhaut befestigt. Sie führen durch kleine Aussparungen in den Spanten und verhindern, dass die Haut einknickt, wenn sich der Rumpf biegt.
+1bfgmyy	Kabinenfenster
+7dlwhg	Zwei Scheiben aus Acryl und eine dünne innere Scheibe gegen Kratzer, eingesetzt in einen starken Ring, der das Loch in der Außenhaut ausgleicht. Die äußere Scheibe trägt den Druck; ein winziges Loch in der mittleren verhindert, dass sie beschlagen. Die Ecken sind rund, damit dort kein Riss beginnen kann.
+7uzoq1	Isoliermatten
+7s3m7l	Weiche Matten aus Glaswolle in Folie, rundherum an der Innenseite der Schale. Draußen können es −55 °C sein; sie halten die Kabine warm und leise und verhindern, dass Feuchtigkeit an der kalten Außenhaut gefriert.
+6wqt88	Seitenwandverkleidung
+e4icx8	Die leichte, gebogene Kunststoffplatte neben den Sitzen, mit der Fensteröffnung darin. Dahinter verlaufen Isolierung, Luftkanäle und Kabel. Sie trägt keine Last und ist für eine Inspektion in wenigen Minuten abgenommen.
+a37twd	Gepäckfächer
+1241e1b	Fächer für Handgepäck über den Sitzen an den Seiten. Sie hängen an kräftigen Halterungen an den Spanten, denn ein volles Fach kann so schwer sein wie ein Passagier und muss bei Turbulenzen geschlossen bleiben.
+1sfsru8	Mittlere Gepäckfächer
+5lke0z	In einem Großraumflugzeug ist in der Mitte Platz für eine dritte Reihe Fächer über den mittleren Sitzen. Ihre Klappen schwingen nach unten, sodass du sie von beiden Gängen aus leicht erreichst.
+1x9n93b	Deckenverkleidung
+16onh22	Gebogene Platten zwischen den Gepäckfächern, die den oberen Teil des Rumpfs abschließen. Lichtleisten an ihren Rändern beleuchten die Kabine und können die Farbe wechseln, damit Passagiere auf langen Flügen besser schlafen und aufwachen.
+x9ohj6	Luftkanäle
+1fisx0v	Große Rohre über der Decke, die die aufbereitete Luft aus den Packs durch die Kabine leiten. Sie strömt aus Auslässen über den Fenstern nach unten und verlässt die Kabine am Boden, sodass sie quer durch die Kabine strömt statt längs, und die ganze Luft wird alle zwei bis drei Minuten ausgetauscht.
+meybkm	Kabelbäume
+1xvkt88	Bündel aus Stromleitungen und Datenkabeln, über der Decke und an den Seiten verlegt, fern von Wasser. Ein Großraumflugzeug hat weit über hundert Kilometer Kabel. Wichtige Systeme laufen auf getrennten Wegen, damit ein einzelner Brand oder ein Leck nicht alle auf einmal trennen kann.
+vtoeqn	Passagierservice-Einheiten
+1jro0uk	Die Leiste über jeder Reihe unter den Gepäckfächern, mit Leselampen, Luftdüsen, Rufknopf und Anschnallzeichen. Dahinter hängen die Sauerstoffmasken, die herausfallen, wenn die Kabine Druck verliert.
+sh8s99	Passagiersitze
+1jxcfz4	Neun Sitze in einer Reihe in der Economy, drei auf jeder Seite und drei in der Mitte, manchmal zehn. Jeder Sitz muss seinen Passagier bei einem Unfall mit dem 16-fachen seines Gewichts halten, und seine Beine rasten in die Sitzschienen ein.
+1ywyw7w	Gänge
+1aj679g	Zwei Gänge, sodass kein Passagier mehr als zwei Sitze von einem Gang entfernt sitzt. Das macht dieses Flugzeug zum Großraumflugzeug: Die Trolleys kommen schneller durch, und im Notfall erreicht jeder schneller einen Ausgang.
+31rgp4	Kabinenboden
+1d8rks9	Leichte Wabenplatten zwischen zwei dünnen Deckschichten, auf die Bodenträger gelegt und mit Teppich bedeckt. Sie tragen die Menschen und die Sitze, wiegen aber sehr wenig.
+1710qx0	Sitzschienen
+1kuhq3x	Schienen im Boden mit einem Loch alle Zoll (2,5 cm), in die die Sitzbeine einrasten. Die Fluggesellschaft kann die Sitze enger oder weiter stellen oder die ganze Kabine umbauen, ohne ein Loch zu bohren.
+tvf395	Bodenträger
+ray097	Träger quer durch den Rumpf, einer an jedem Spant, die den Kabinenboden tragen. Sie verbinden auch die beiden Seiten des Rumpfs miteinander und bilden die Decke des Frachtraums darunter.
+6ng0cp	Stützen
+1cwnx0h	Pfosten unter den äußeren Enden der Bodenträger, die einen Teil des Bodens auf die unteren Spanten ableiten, damit die Bodenträger leichter sein können.
+1ggg3i1	Hydraulikleitungen
+1dwe2tx	Leitungen aus Stahl und Titan, die Hydraulikflüssigkeit unter hohem Druck zu den Flugsteuerungen, zum Fahrwerk und zu den Bremsen bringen. Die getrennten Systeme laufen durch verschiedene Teile des Rumpfs, damit ein einzelnes Leck nicht alle ausschalten kann.
+1j41z6o	Frachtraumverkleidung
+2zm690	Robuste Platten aus Glasfaserlaminat, die den Frachtraum auskleiden. Sie schützen die Struktur vor den Containern und halten ein Feuer im Frachtraum eingeschlossen, wo die Löschflaschen es löschen können.
+14et21r	Frachtcontainer (ULD)
+i0xvsr	Standardcontainer, die in die Rundung des Unterdecks passen, zwei nebeneinander. Koffer, Post und Fracht werden im Terminal hineingepackt, sodass der Frachtraum in Minuten beladen ist statt Koffer für Koffer.
+1khpu2l	Frachtraumboden
+1wq7xds	Der Boden des Frachtraums, mit Rollen und Kugelmatten, sodass eine einzige Person einen Container von über einer Tonne schieben kann. Verriegelungen im Boden halten die Container fest, damit sie im Flug nicht rutschen.
+1u9tni0	Bilge
+uos53k	Der tiefste Teil des Rumpfs unter dem Frachtraumboden. Wasser, das an der kalten Außenhaut kondensiert, läuft hierher und fließt durch kleine Ventile im Rumpfboden ab, damit es sich nicht sammeln und keine Korrosion verursachen kann.
+lx2ohg	Fußbodenmarkierung
+x57xcb	Leisten mit kleinen Lichtern an den Rändern der Gänge. Wenn Rauch die Kabine füllt, können Passagiere ihnen trotzdem zu einem Ausgang folgen, sogar tief am Boden kriechend.
+1q3mjb0	Cockpit: das Cockpit eines Großraumflugzeugs
+1obeqlv	Das Cockpit eines Großraumflugzeugs, von hinter den Pilotensitzen gesehen, nach vorn blickend. Fast alles, was die beiden Piloten brauchen, erreichen sie, ohne aufzustehen: die Bildschirme vorn, die Systeme oben, und die Triebwerkshebel und den Flugrechner zwischen ihnen.
+634tco	Besatzung
+1go7nwc	zwei Piloten
+1mft0st	Hauptbildschirme
+1a6rgy	fünf oder sechs
+ixlb5f	Flugsteuerung
+wp74fb	Steuerhörner oder Sidesticks
+926t38	zwei, dazu ein oder zwei für Beobachter
+sj2lmf	Boeing 777, Airbus A350
+19i1iae	Frontscheiben
+1j6inct	Die beiden großen Frontscheiben aus Schichten von Glas und Kunststoff, zusammen mehrere Zentimeter dick. Sie werden von innen beheizt, damit sich kein Eis bildet und das Glas stark genug bleibt, einen großen Vogel bei voller Geschwindigkeit aufzuhalten.
+1c9nqbj	Seitenfenster
+1cw86f6	Fenster an der Seite und weiter hinten, für eine weite Sicht beim Rollen und Kurven. Bei vielen Verkehrsflugzeugen lässt sich das Fenster neben jedem Piloten am Boden aufschieben, und im Notfall können die Piloten an einem Seil hinausklettern.
+t6f1ja	Scheibenwischer
+5zzaqm	Wie die eines Autos, aber stärker, um starken Regen bei Start- und Landegeschwindigkeit von der Frontscheibe zu wischen. Sie werden nur in geringer Höhe gebraucht: Über den Wolken gibt es keinen Regen zum Wischen.
+19u0rg7	Overhead-Panel
+z0dgso	Das Panel über den Köpfen der Piloten, voller Schalter für die Systeme des Flugzeugs: Kraftstoffpumpen, Elektrik, Hydraulik, Klimaanlage, Druckregelung, Enteisung und Beleuchtung. Die Schalter sind wie eine Karte jedes Systems angeordnet, und wenn alles in Ordnung ist, leuchtet keine Warnlampe.
+iu3yqu	Notkompass
+1aa3e31	Ein kleiner Magnetkompass am mittleren Fensterpfosten, wie ein Wanderkompass. Er braucht überhaupt keinen Strom und zeigt den Kurs also noch an, wenn alle Bildschirme schwarz werden.
+rv0e3l	Blendschutz
+1o5psan	Die Kante über dem Instrumentenbrett. Sie schirmt die Bildschirme gegen die Sonne ab, damit sie gut lesbar bleiben, und trägt die Bedienung des Autopiloten und die Warnlampen, direkt vor den Augen der Piloten.
+u95y3	Autopilot-Bedienteil
+oir228	Das Panel in der Mitte des Blendschutzes, an dem die Piloten einstellen, was der Autopilot tun soll: Geschwindigkeit, Kurs, Höhe und Steigrate. Dreh hier an einem Knopf, und das Flugzeug folgt sanft dem neuen Wert.
+i5s9f6	EFIS-Bedienteile
+1vfdcb8	Ein Panel vor jedem Piloten, um die eigenen Bildschirme einzustellen: den Maßstab der Karte, was sie zeigt, etwa Wetter, Flughäfen oder anderen Verkehr, und den Luftdruck für den Höhenmesser.
+1asespv	Primäres Fluginstrument
+n3qrm0	Der wichtigste Bildschirm, direkt vor jedem Piloten. In der Mitte ist der künstliche Horizont, der zeigt, wie das Flugzeug geneigt und gerollt ist; darum herum stehen Geschwindigkeit, Höhe, Kurs und Steig- oder Sinkrate. Er ersetzte ein halbes Dutzend Rundinstrumente.
+1te6opd	Navigationsdisplay
+wz5y43	Die bewegte Karte neben jedem primären Fluginstrument. Sie zeigt die geplante Route in Magenta, die Wegpunkte, das Bild des Wetterradars und andere Flugzeuge in der Nähe, alles von oben gesehen, mit dem Flugzeug unten.
+1je2p0k	Triebwerks- und Warnanzeige
+c1njnp	Der Bildschirm in der Mitte, den beide Piloten teilen. Er zeigt, wie stark jedes Triebwerk arbeitet, seine Temperaturen und den Kraftstoff, und listet Warnungen und Hinweise in Rot und Gelb auf, mit den Schritten, um sie abzuarbeiten.
+1jhqv2b	Standby-Instrument
+44u5u5	Ein kleiner Bildschirm mit eigener Batterie, der Fluglage, Geschwindigkeit und Höhe zeigt. Fallen die Hauptbildschirme aus, können die Piloten das Flugzeug damit immer noch sicher fliegen.
+168fdoz	Fahrwerkshebel
+1gx3qki	Der Hebel, der das Fahrwerk ein- und ausfährt. Sein Griff hat die Form eines kleinen Rads, damit die Piloten ihn allein durch Tasten erkennen. Drei grüne Lampen daneben zeigen, dass jedes Bein ausgefahren und verriegelt ist.
+15xwz97	Steuerhörner
+18d9n74	Jeder Pilot hat eins: Zieh es zurück, um die Nase zu heben, drück es, um sie zu senken, dreh es wie ein Lenkrad, um zu rollen. Die beiden sind verbunden, sodass jeder Pilot spürt, was der andere tut. Manche Verkehrsflugzeuge haben stattdessen einen kleinen Sidestick an der Seite.
+4j060	Seitenruderpedale
+14qzb3z	Zwei Pedale an den Füßen jedes Piloten, hier hinter den Sitzen verborgen. Sie bewegen das Seitenruder und lenken am Boden auch die Bugräder ein wenig. Ein Druck auf die Oberseite eines Pedals bremst auf dieser Seite.
+1nnkhvo	Mittelkonsole
+r92h7k	Die Konsole zwischen den Piloten, für beide in Reichweite. Sie trägt die Triebwerks- und Flugbedienelemente, die sie sich teilen, die Tastaturen des Flugrechners und die Funkgeräte.
+9etqjo	Schubhebel
+3r80bx	Ein Hebel für jedes Triebwerk. Nach vorn für mehr Schub, zurück für Leerlauf; nach der Landung öffnen kleine Hebel daran die Schubumkehr. Bei vielen Verkehrsflugzeugen bewegen sie sich von selbst, wenn die automatische Schubregelung an ist.
+otbhcv	Bremsklappenhebel
+12283cw	Stellt die Spoiler auf den Flügeln auf, um langsamer zu werden oder schneller zu sinken. Vor der Landung scharf geschaltet, stellt er sie von selbst auf, sobald die Räder die Bahn berühren, damit die Flügel keinen Auftrieb mehr erzeugen und die Bremsen greifen.
+c8i5wy	Klappenhebel
+1giie6p	Stellt die Landeklappen und Vorflügel Schritt für Schritt für Start und Landung. Der Hebel läuft in einer Kulisse mit Rasten, sodass jede Stellung ihren festen Platz hat und keine aus Versehen übersprungen wird.
+1uaze2j	FMS-Tastaturen
+9c9mjv	Zwei Tastaturen mit kleinen Bildschirmen, eine für jeden Piloten, um das Flugmanagementsystem einzurichten: die Route, die Gewichte und die Geschwindigkeiten für den Start. Damit findet das Flugzeug selbst seinen Weg um die Welt.
+1vcp9zf	Funkbedienteile
+ds5ij1	Bedienteile, um die Funkgeräte und den Transponder einzustellen. Die Piloten sprechen auf einer Frequenz mit der Flugsicherung und halten die nächste auf Standby bereit.
+1p5mv0r	Bugradsteuerung
+1nzcwrs	Ein kleines Handrad auf der Seitenkonsole neben jedem Piloten. Beim Rollen dreht es die Bugräder viel weiter, als es die Pedale können, sodass das Flugzeug am Boden eng wenden kann.
+1ukoehh	Electronic Flight Bag
+1s19cff	Ein Tablet an der Seitenwand statt einer schweren Tasche voller Papier: Flughafenpläne, Karten, Handbücher und die Berechnungen für Start und Landung.
+ots24b	Pilotensitze
+1jgsnbv	Der Kapitän sitzt links, der Erste Offizier rechts. Die Sitze fahren elektrisch vor und hoch, bis die Augen jedes Piloten an demselben festen Punkt sind, von dem aus sie die Instrumente und die Bahn sehen.
