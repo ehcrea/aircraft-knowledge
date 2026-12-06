@@ -70,17 +70,18 @@ def plain(lang, d):
          + '</nav></header>',
          '<main><h1>' + e(s["title"].split(" — ")[0]) + '</h1><p class="sk-s-lead">' + e(s["desc"]) + '</p>',
          '<div class="sk-s-more"><p>' + e(s["lead"]) + '</p><noscript><p><strong>' + e(s["noJs"]) + '</strong></p></noscript>',
-         '<nav class="sk-s-toc"><a href="#sk-ships">' + e(h["ships"]) + '</a> · <a href="#sk-learn">' + e(h["learn"]) + '</a> · <a href="#sk-gloss">'
+         '<nav class="sk-s-toc"><a href="#sk-ships">' + e(h["ships"]) + '</a> · '
+         + ('<a href="#sk-learn">' + e(h["learn"]) + '</a> · ' if d["lessons"] else '') + '<a href="#sk-gloss">'
          + e(h["gloss"]) + '</a></nav>',
          '<section id="sk-ships"><h2>' + e(h["ships"]) + '</h2>']
     for sh in d["ships"]:
         o.append(f'<article><h3><a href="#{e(sh["id"])}">{e(sh["title"])}</a></h3><p>{e(sh["intro"])}</p>'
                  + (f'<p><strong>{e(s["partsH"])}:</strong> {e(", ".join(sh["parts"]))}</p>' if sh["parts"] else '') + '</article>')
-    o.append('</section><section id="sk-learn"><h2>' + e(h["learn"]) + '</h2>')
+    o.append('</section>' + ('<section id="sk-learn"><h2>' + e(h["learn"]) + '</h2>' if d["lessons"] else ''))
     for les in d["lessons"]:
         o.append(f'<article><h3><a href="#learn/{e(les["id"])}">{e(les["title"])}</a></h3><ol>'
                  + "".join(f'<li><strong>{e(a)}.</strong> {e(b)}</li>' for a, b in les["steps"]) + '</ol></article>')
-    o.append('</section><section id="sk-gloss"><h2>' + e(h["gloss"]) + '</h2><dl>')
+    o.append(('</section>' if d["lessons"] else '') + '<section id="sk-gloss"><h2>' + e(h["gloss"]) + '</h2><dl>')
     for g in d["gloss"]:
         o.append(f'<dt><a href="#glossary/{e(g["id"])}">{e(g["term"])}</a></dt><dd>{e(g["def"])}</dd>')
     o.append('</dl></section><p><a href="#quiz">' + e(h["quiz"]) + '</a></p></div></main></div>')
@@ -138,7 +139,7 @@ def page(lang):
 <meta property="og:image" content="{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(d["ships"][1]["title"])}">
+<meta property="og:image:alt" content="{e(d["ships"][0]["title"] if d["ships"] else d["h"]["site"])}">
 <meta property="og:locale" content="{LOCALE[lang]}">
 {og_alt}
 <meta name="twitter:card" content="summary_large_image">

@@ -1,0 +1,378 @@
+# ui
+vl78al	Aircraft Parts and How Aircraft Work — Aircraft Knowledge
+nh69mu	Interactive guide to aircraft parts: {craft} aircraft in labelled drawings, {lessons} animated lessons on how aircraft fly, a glossary and a quiz.
+1n3u13d	Interactive guide to aircraft parts: {craft} aircraft in labelled drawings from the side, from above, from the front and from behind, a glossary and a quiz.
+1bknvid	Hover over the numbered parts of each aircraft in side, top, front and rear views, find out what the wings, engines, landing gear and control surfaces do, look up the words in the glossary, then test yourself with a quiz.
+cegybp	Parts
+19g1wuo	Turn on JavaScript to see the interactive drawings and animations.
+1lzxsaj	The {craft} is about as long as a football pitch ({len}).
+fezy7u	The {craft} is about {n} football pitches long ({len}).
+f18jao	The {craft} is about as long as a bus ({len}).
+1dzaal5	The {craft} is about {n} buses long ({len}).
+1mc44zd	This aircraft
+1iq85am	Football pitch
+1nox89l	Tennis court
+5cycm0	City bus
+1i84mn4	Person
+1ol0c1m	Length of this aircraft.
+1oeau3z	Typical length for this type of aircraft. The drawings are not to scale.
+1omqhoh	{i} of {n}
+1x6r6o2	Part {n} on the {craft}
+mbtrw5	Glossary
+cjza8h	Correct
+978jqg	Your answer
+1478gr2	{p} correct · streak {s} · best {b}
+e7q2qk	1 missed question will come back.
+1kmmdku	{n} missed questions will come back.
+laeovc	Second try
+1975d4i	Easy mode: 2 choices
+1eah51l	Easy mode: off
+1fii6jc	Mixed
+122bklr	Name it
+1pkraxv	Find it
+x4rnxl	Which aircraft?
+t19wic	From above
+wrxa2m	Front or rear?
+1tb0hlc	Correct!
+lhrdqo	Not quite
+1yc5wfx	Which aircraft is this, seen from above?
+164uj03	Which aircraft has this outline?
+je25kx	It’s the {x}.
+1vllf1f	Are you looking at the front or the rear of the {craft}?
+11mssb2	Front (nose)
+1hq34vk	Rear (tail)
+1i2d6xy	It’s the front, seen from ahead.
+1m9fgse	It’s the rear, seen from behind.
+j8ades	At the front you see the nose, the flight deck windows and the fans of the engines. From ahead, the right wing (green light) is on your left.
+1cxs0jp	At the rear you see the tail cone, the engine exhausts and the trailing edges of the wings. From behind, the right wing (green light) is on your right.
+1ar26	Name the part
+r2rtwi	Find the part
+8513lb	Which part is highlighted on the {craft}?
+1ssoa12	Find the {part}.
+1w5vdlg	Area {n}
+15f0651	That’s the {x}.
+1msjqgg	You picked the {a}. The {b} is now highlighted.
+1mm1nn7	Side view
+glzmj1	Top view
+1bo1g3t	Front view
+oervz8	Rear view
+1en6mjy	An aircraft drawn from the side, from above, and from the front and rear. Tap any part to see what it is and what it does, then test yourself in the quiz.
+1m0iuq7	{n} aircraft drawn from the side, from above, and from the front and rear. Tap any part to see what it is and what it does, then test yourself in the quiz.
+x2tdd7	An aircraft drawn from the side, from above, and from the front and rear. Hover over any part to see what it is and what it does, then test yourself in the quiz.
+c499ck	{n} aircraft drawn from the side, from above, and from the front and rear. Hover over any part to see what it is and what it does, then test yourself in the quiz.
+1kpdcfp	Length
+1j0itop	Search
+onrqou	About
+1lrzbkg	How it works
+1m6nthw	Quiz
+1l15fpe	Explore aircraft
+nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
+1j9p8k1	What this site is, who made it, and where to find more.
+1crrafh	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the button takes you there.
+xj94f5	Name parts, find them on the drawing, recognise aircraft from their outline and from above, and tell the nose from the tail.
+1t6oozh	Scroll the menu back
+191kstc	Show more of the menu
+11kkp8c	Scroll the views back
+1uc4t9f	Show more views
+1unt64g	Everything
+rnzi9f	Choose an aircraft
+wo8bj0	Hide the aircraft list
+1qh0yad	Aircraft list
+1if4kgh	Aircraft details
+1l0xxoj	Close
+1f6ps99	Previous part
+wa6i6l	Next part
+1egp6e9	Open in the glossary
+r953rm	Zoom
+19blqjd	Zoom in
+110wpq2	Zoom out
+1g8wpm7	Back to 100%
+1i847u7	Interactive guide
+e7hy47	Aircraft Knowledge
+16binjc	Search all parts
+11qt5n	e.g. flaps, winglet, landing gear
+13ulfuc	{n} results for “{q}”
+ozrfba	Clear search
+d8bual	Answer options
+1ql9y3r	Question type
+s36fud	Size comparison
+1keh1vx	Sections
+q5w460	View
+1r2xdf8	Part
+6ikx1	Question
+ns6pt0	Next question
+khd7f0	Your score
+1h99ke	Restart score
+183ypxb	How big is it?
+1yjodl0	Words to know:
+e9bumu	Drawings are simplified schematics, not to scale.
+1onprzi	Turn the aircraft one way
+1lunaeb	Turn the aircraft the other way
+16us7mj	Language
+16ng01e	Aircraft anatomy
+1vqtjrz	Step {n} of {m}
+84odjq	Lessons
+1e75gtp	Show earlier lessons
+19b81dc	Show more lessons
+1mxszis	Steps
+1xwuz9h	Words in this lesson:
+nf59k0	The animations are simplified to show the idea. They are not to scale, and they are no substitute for proper training.
+1mot8sa	Previous step
+1bhqoze	Next step
+1ywsgdu	Replay
+j4z771	Pause
+bk85tv	Play
+popbel	About this site
+15hxgmu	Author
+1lprbci	Follow ehcrea.studio
+s1tolz	ehcrea.studio on Instagram (opens in a new tab)
+1gfkpsb	ehcrea.studio on Facebook (opens in a new tab)
+1pzdr75	Aircraft Knowledge is a free, interactive guide to the anatomy of aircraft. It shows aircraft as drawings you can explore part by part: from the side, from above, from the front and from behind. It is the sister site of Ship Knowledge.
+1c3kx31	A glossary explains the words pilots and aircraft engineers use, and a quiz helps you remember them: name the parts, find them on the drawing, tell the front from the rear. The site is in English, Turkish, Dutch and German.
+gz1f0w	It is made for students, people starting out in aviation, curious passengers and anyone who wants to know how an aircraft is put together. It runs entirely in your browser, with no account and no tracking; the only thing it remembers is your choice of language.
+rgxuoa	More from the author
+1c3bk3e	Other free tools, such as the Precision Engineering Calculators, are listed at
+fsdtk4	License
+10vm76w	Open source under the MIT License: you may use, copy, modify and share it freely, as long as the copyright and license notice are kept.
+yfcdep	Read the license
+6homid	Source code on GitHub
+xl4dw2	Disclaimer
+1114cqu	The drawings are simplified schematics made for learning, drawn for this site and not copied from any manufacturer. They show where the main parts are and what they do, not the exact design of a particular aircraft, and they carry no airline colours or logos. Do not use this site for flying, maintenance, design or safety decisions.
+klio9l	See it on the {craft}
+jqwucl	See it on the {craft} ({view})
+foo2qb	Link copied
+867cs4	Copy link to this part
+1uoq5jn	Aircraft
+doa0b6	Airliners
+1x7s54l	Regional and business aircraft
+1sso8u1	Cargo and military aircraft
+5bek7t	Helicopters
+1b2sgbg	Light aircraft and gliders
+1sie38q	Aircraft structure
+wiwy1x	Drawing
+156lxlv	3D model
+icvydn	Peel away
+rcgk2q	Complete
+q2ulrh	Skin off
+1e7890v	Structure off
+23m22i	Inside opened
+dikzww	Put together
+14mysx4	Spread apart
+156eqq9	Reset view
+1ev4ek1	3D model. Drag to turn it, and pick a part to learn about it.
+145syda	Drag to turn the model, pinch to zoom, and tap a part to learn about it.
+w48c59	Drag to turn the model, pinch or Ctrl + scroll to zoom, and click a part to learn about it.
+v79wi9	Swipe sideways to see the whole drawing. Swipe on at either end to turn the aircraft.
+tnxce2	Swipe sideways to see the whole drawing.
+1113r7c	Pinch to zoom in on the details.
+1sktsvc	Mystery aircraft
+1503tw0	Look closely at the outline, then pick its name below the drawing.
+1sh5ewm	Look at it from above, then pick its name below the drawing.
+12f7luy	all aircraft
+tm4xy5	this one only
+10ebeod	{n} parts to explore
+11nqtq6	The number of engines, the shape of the wings and the tail are the clues.
+1g9jrg4	The shape of the wings, the engines and the tail are the clues.
+1tfgwhc	Windows and engine fans are at the front; the tail cone and the exhausts at the rear.
+1odmqdo	Tap the part on the drawing.
+j8ttib	Click the part on the drawing.
+39yxox	Look at the highlighted part and pick its name.
+1ccwot9	Tap any part to see its name and what it does.
+19rxguv	Hover over any part to see its name and what it does. Click it to pin it below.
+za6jxo	Parts on this drawing
+1jeawsu	Full parts list
+13wndei	{title} · {n} items
+1gq1ozj	Hide numbers
+1jn8gki	Show numbers
+1mucpah	FRONT VIEW
+5r5wp0	REAR VIEW
+1sii26l	TOP VIEW
+e02o6g	from ahead, looking aft
+omopeh	from behind, looking forward
+f9y4tl	from above, nose to the right
+4i5yls	LEFT
+7nmbnp	RIGHT
+19e5lwz	dashed: hidden from view
+# glossary
+1gjwkfv	Directions
+8g3003	Nose and tail
+x01u1v	The front end of an aircraft is the nose; the back end, with the fin and the horizontal stabiliser, is the tail.
+1dp6f6n	Left and right
+1o9b9q4	Always as seen by the pilots, facing forward. The left wingtip shows a red light and the right one a green light; some pilots say port and starboard, like sailors.
+saig8l	Leading and trailing edge
+3x2292	The front edge of a wing, which meets the air first, is the leading edge; the back edge is the trailing edge. The same words are used for the tail surfaces.
+s8vk7w	Airframe
+5ixjnr	Fuselage
+1o0ogbb	The body of the aircraft: the long tube that carries the crew, the passengers and the cargo. The wings and the tail are joined to it.
+1nbi8bp	Narrow-body
+1xvmrh4	An airliner with one aisle in the cabin, usually with up to six seats in a row. A wide-body airliner has two aisles and up to ten seats in a row.
+gguuk9	Frames and stringers
+nffo5r	The skeleton of the fuselage: ring-shaped frames about half a metre apart, and stringers running along its length. Together they stop the thin skin from buckling.
+17s30kv	Empennage
+szz46n	The tail unit: the fin with the rudder and the horizontal stabiliser with the elevators. The word comes from the French for the feathers on an arrow.
+sl4vm3	Wing box
+b2mo05	The strong core of the wing: a front and a rear spar joined by ribs and by the upper and lower skins. Sealed, it also serves as the fuel tank.
+sjn8ok	Pressure bulkhead
+krm7k1	A wall across the fuselage that closes off the pressurised part. The one at the back is dome-shaped, so it can carry the pressure with thin material.
+10r2bww	Wings and controls
+x08joc	Lift
+vkfjdq	The upward force made by the wings as air flows over them. More speed, a bigger wing or a steeper angle gives more lift, until the wing stalls.
+8pwtpf	Drag
+ixaupc	The force of the air holding the aircraft back. The thrust of the engines has to overcome it.
+1xx7a1	Stall
+1bs618f	When the wing meets the air at too steep an angle, the airflow breaks away from its top and the lift suddenly drops. It has nothing to do with the engines stopping.
+1xag8lf	Sweep
+19ch3e0	Wings angled back from root to tip. Sweep delays the shock waves that form when the air over the wing nears the speed of sound, so the aircraft can cruise faster.
+zj64v2	Dihedral
+5eo3bb	The upward angle of the wings from root to tip, seen from the front. It helps the aircraft roll back level by itself.
+tewkct	Slats and flaps
+1jalt9l	Panels that change the shape of the wing for take-off and landing: slats at the front edge, flaps at the back. With them the wing gives enough lift at low speed.
+k5pbdi	Roll, pitch and yaw
+eihcrf	The three ways an aircraft turns: roll tilts the wings, pitch raises or lowers the nose, yaw swings the nose left or right. Ailerons, elevators and rudder control them.
+hsxszi	Control surfaces
+1gnmvhp	The hinged parts the pilots move to steer the aircraft: the ailerons, the elevators and the rudder.
+1w6qynd	Trim
+13e8liv	Setting the aircraft so it flies steadily by itself, without the pilot holding the controls. Airliners trim by slowly tilting the whole horizontal stabiliser.
+12etk6b	Winglet
+18pyovq	An upturned wingtip that weakens the wingtip vortex and so saves fuel. Large curved ones are also called sharklets or blended winglets.
+100tu60	Engines
+d2y4ms	Turbofan
+1no0o59	A jet engine with a large fan in front, driven by a turbine at the back. Almost every airliner uses them.
+13bqzeq	Bypass ratio
+i0imbz	How much of the air from the fan flows round the core of a turbofan for every part that goes through it. The newest airliner engines have a ratio of 10 to 12: quieter and thriftier.
+68cifn	Thrust
+879xpw	The push of the engines. A jet engine throws a large mass of air backwards, and the reaction pushes the aircraft forward.
+456b2z	Nacelle
+1ynq0z8	The streamlined casing round an engine. Its panels, the cowlings, open like doors for maintenance.
+q9g34j	APU
+f4w0ko	Auxiliary power unit: a small gas turbine in the tail that powers the aircraft on the ground and starts the main engines.
+g2vowt	Systems
+80dwzb	Landing gear
+saj72v	The wheels, legs, brakes and shock absorbers that the aircraft stands on. After take-off it folds into bays in the belly to cut drag.
+39w5t8	Pressurisation
+bfxmrv	Air is pumped into the cabin so the pressure inside stays like on a mountain about 2,400 m high, while at 11,000 m the air outside is far too thin to breathe.
+e4v1jn	Air-conditioning packs
+duup6f	Units that cool the hot compressed air taken from the engines or the APU and send it into the cabin. They also keep the cabin pressurised.
+1tqzw75	Avionics
+kfy529	All the electronics of an aircraft: flight computers, autopilot, radios, navigation and displays. The word comes from aviation electronics.
+1lzspnl	Pitot tube
+1aqha66	A tube facing into the airflow. Together with small static ports on the side of the fuselage, it measures the air pressure from which the instruments work out the airspeed and the altitude.
+1fy6eqs	Flight recorders
+m5rqmb	The "black boxes": a flight data recorder and a cockpit voice recorder, built to survive a crash so investigators can find out what happened.
+qolq4p	Transponder
+1d0xnh8	A radio that answers the radar of air traffic control with the aircraft's code and altitude, so its label appears on the controller's screen.
+1s0bm0f	Collision avoidance (TCAS)
+1ljbjjd	A system that listens to the transponders of nearby aircraft. If one comes too close, it tells the pilots to climb or descend.
+z9ntkv	Weather radar
+328qc0	A radar in the nose that shows storms and heavy rain ahead, so the pilots can fly round them.
+1y0f13h	Airport and safety
+x2gqhz	Escape slide
+ts4zog	An inflatable slide packed in each door. In an emergency it unfolds in a few seconds; some also serve as rafts on water.
+zrincp	Jet bridge
+1am3zlb	A movable, covered walkway from the terminal to the door of the aircraft.
+bab95j	Taxiing
+aghymp	Moving the aircraft on the ground under its own power, between the stand and the runway.
+1eugp7u	Size and speed
+whclht	Mach number
+jzrejb	Speed as a share of the speed of sound. Airliners cruise at about Mach 0.78 to 0.85, some 830 to 900 km/h at cruising height.
+e6zx3e	Wingspan
+1jx62t1	The distance from one wingtip to the other. It decides which gates and taxiways an aircraft can use.
+ff9jki	MTOW
+14n6hza	Maximum take-off weight: the most the aircraft may weigh at take-off, with passengers, cargo and fuel.
+# ship narrowbody
+1vox4p7	Narrow-body airliner
+132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
+1m8eq5z	about 33 to 45 m
+mzav6s	about 34 to 36 m
+7puwki	Height
+1rzckyq	about 12 m
+7gnwg	Passengers
+1v6l9kr	about 150 to 240
+1stg7vj	two turbofans
+1hy2ugp	Cruise speed
+10ldudx	about 830 km/h (Mach 0.78)
+198uyr6	Range
+1tmwtw9	about 5,000 to 7,000 km
+i7ttrv	about 70 to 90 t
+uy0v5i	Examples
+hnv2g	Airbus A320 family, Boeing 737
+1sy0e87	Radome
+1313pml	The nose cone. It is made of a material that radio waves pass through, because the weather radar sits behind it and looks ahead for storms.
+13cc4po	Flight deck
+jwf2gb	Where the two pilots sit; on small aircraft it is called the cockpit. The big windows give a view ahead and to the sides, and the screens in front of the pilots show the instruments, the route and the engines.
+172p6fq	Pitot tubes
+jr4tsh	Small tubes pointing into the airflow. The air rammed into them tells the instruments how fast the aircraft is moving through the air. They are heated, so ice cannot block them.
+wlk5gt	Avionics bay
+wrb641	A room under the flight deck full of electronics: the flight computers, radios and navigation units. Engineers reach it through a hatch in the belly.
+1dyvwc	Nose landing gear
+f3xh0o	Two small wheels under the nose. The pilots steer them with a small handwheel, the tiller, while taxiing. After take-off the leg folds forward into a bay and doors close over it.
+1mavmgu	Forward passenger door
+7kl3q1	The main door, on the left side, where passengers board from a jet bridge or stairs. It is a plug door: the cabin pressure pushes it into its frame, so it cannot be opened in flight. An escape slide is packed inside it.
+1iiwo2e	Passenger cabin
+16qo3x9	Seats for about 150 to 240 passengers, usually six in a row with one aisle down the middle. That single aisle is what makes this a narrow-body airliner.
+r5i1ff	Galley
+d4xxvk	The aircraft's kitchen, where the cabin crew heat the meals and keep the trolleys, drinks and ice. The toilets are next to the galleys, at the front and at the back of the cabin.
+1lqp1kc	Overwing emergency exits
+kgtupt	Small doors above the wing. In an emergency the passengers climb out onto the wing and slide down to the ground. Whoever sits next to them must be able to open them.
+ujx2a9	Rear passenger door
+15raapb	The door at the back of the cabin. Passengers can board through it at the same time as through the front door, and the caterers use the doors on the right side to load the galleys.
+7p7s5v	Forward cargo hold
+12f1tig	The baggage hold under the cabin floor, ahead of the wing. Bags are loaded loose or in containers through a door on the right side.
+yv713b	Aft cargo hold
+j3hqhw	A second hold behind the wing, for more bags, mail and freight. It is heated and pressurised, so animals can travel there too.
+1ht1ewt	The long tube that is the body of the aircraft. Its thin skin of aluminium alloy is held in shape by ring-shaped frames and by stringers along its length. In flight it is pressurised, like a balloon.
+15ev5bu	Wing
+z09m08	Makes the lift that holds the aircraft up: its shape speeds up the air flowing over the top, which lowers the pressure there. It is swept back, so the aircraft can fly fast without the air over the wing reaching the speed of sound.
+6vvepv	The upturned tip of the wing. It weakens the swirl of air that spills round the tip, the wingtip vortex, which cuts drag and saves a few percent of the fuel.
+xn7rpp	Engine (turbofan)
+1q2rsch	A jet engine with a big fan at the front. Most of the air the fan pushes flows round the core of the engine, not through it: it gives most of the thrust, and makes the engine quieter and thriftier.
+wu4whr	Engine pylon
+m4zva9	The strut that hangs the engine under the wing. It carries the engine's weight and thrust into the wing, and the fuel pipes, wires and air ducts run through it.
+bjadmx	Thrust reverser
+1fl8e7m	After landing, part of the cowling slides back and blocker doors turn the air from the fan forward. The reversed air helps the brakes slow the aircraft down on the runway.
+ok5apf	Exhaust nozzle
+idaoj	Where the hot gas from the core of the engine leaves at high speed, inside the ring of cooler air from the fan. The cone in the middle, the exhaust plug, smooths the flow.
+hck282	Main landing gear
+bb44dl	Two legs, each with two wheels and strong brakes, that carry most of the weight on the ground. Shock absorbers in the legs soften the landing, and after take-off the legs fold sideways into the belly.
+1gpanp5	Wing-to-body fairing
+1ttqx0q	A smooth cover where the wings meet the fuselage. It cuts drag, and behind it sit the air-conditioning packs and the bays of the main landing gear.
+1ip52pi	Leading-edge slats
+50cxq1	Panels on the front edge of the wing that slide forward and down for take-off and landing. They let the wing fly slower without stalling.
+mtpaxz	Flaps
+1i0egom	Large panels on the back edge of the wing that slide back and down. They make the wing bigger and more curved, so it gives more lift at low speed. Fully out for landing, they also add drag.
+k2ewe1	From behind you see the flaps along the inner part of the trailing edge. The bulges under the wing, called canoes, cover the tracks that the flaps slide out on.
+1t61zso	Ailerons
+4yq7ib	Hinged surfaces near the wingtips that move in opposite directions, one up and one down. That tilts the wings, so the aircraft rolls into a turn.
+30b3b9	Near the wingtips, the ailerons. When one goes up the other goes down, so one wing loses lift, the other gains it, and the aircraft rolls.
+1he6i4e	Spoilers
+11jvkpb	Panels on top of the wing that rise into the airflow. In flight they spoil some of the lift, to slow down or to help the ailerons roll the aircraft. On the runway they all go up, so the weight presses on the wheels and the brakes work better.
+y0e5co	Fuel tanks
+20h6yf	The fuel is not kept in separate containers: the sealed wing box itself is the tank, with a centre tank under the cabin floor. Pumps feed the fuel to the engines.
+z2xhwx	Horizontal stabiliser
+daatcs	The small wing at the tail. It keeps the nose from pitching up and down by itself. The whole stabiliser can be tilted slowly to trim the aircraft, so the pilots do not have to keep pushing or pulling.
+1wd44rw	Elevators
+16rac10	Hinged surfaces on the back of the horizontal stabiliser. When the pilot pulls back, they go up, the tail goes down and the nose rises: the aircraft pitches up.
+p3jzb0	From behind you see the elevators along the back edge of the horizontal stabiliser. Raised, they push the tail down and the nose up.
+1d4o8uz	Vertical stabiliser (fin)
+pi7op8	The tall fin at the tail. Like the feathers on an arrow, it keeps the aircraft pointing into the airflow, so it does not swing from side to side.
+1ffbu7j	Rudder
+a3w30k	The hinged back part of the fin, moved with pedals. It swings the nose left or right (yaw). Pilots need it most when landing in a crosswind, or if an engine fails.
+1yjgsa7	Auxiliary power unit (APU)
+xp5ln7	A small jet engine in the tail cone. On the ground it makes electricity and compressed air for the air conditioning, and it starts the main engines. Its exhaust leaves at the very tip of the tail.
+1x1sr85	Aft pressure bulkhead
+16avm81	A dome-shaped wall that closes the back of the pressurised cabin. Behind it, the tail is not pressurised.
+7juitc	The two "black boxes", which are bright orange so they can be found: one records the flight data, the other the voices and sounds on the flight deck. They sit in the tail, which usually suffers least in a crash.
+11x9zw5	Anti-collision beacons
+17n9udd	Flashing red lights on top of and under the fuselage. They are switched on just before the engines start, to warn the ground crew, and stay on for the whole flight.
+ujb4cw	Navigation lights
+1kpg27g	From above, the red light is on the left wingtip and the green one on the right; a white light shines from the tail. At night they show other pilots which way the aircraft is heading.
+1vylyea	From ahead, the green light on the right wingtip is on your left, and the red light on the left wingtip is on your right. Seeing red and green together means the aircraft is coming towards you.
+mbb1jt	From behind, the red light on the left wingtip is on your left and the green one on your right, with the white tail light in the middle. Seeing only a white light means the aircraft is flying away from you.
+ymbo55	Antennas
+lahppb	Blade-shaped antennas on top of and under the fuselage, for the radios, the transponder that answers the radar of air traffic control, satellite navigation and the collision avoidance system.
+dqrak	From the front you can see that the wings slope up from the root to the tip. This upward angle, the dihedral, makes the aircraft roll back level by itself when a gust tips it.
+1wm8u8s	From the front the big fan fills the mouth of the engine. Its wide blades suck in a huge amount of air; most of it flows round the core, and the rest is squeezed, burnt with fuel and blown out through the turbines.
+3vv3wp	Seen from the front, the fuselage is almost round: a circle is the best shape to hold the cabin pressure. It is about 4 metres wide, just enough for six seats and an aisle.
+dya461	From behind you see two rings: the wide outer one blows out the cool air from the fan, the inner one the hot gas from the core, round the exhaust plug.
+114aqna	From behind you look at the trailing edge of the fin, which is the rudder. When it swings to one side, the tail is pushed the other way and the nose yaws.
+15gl1e3	From behind, the fuselage narrows into the tail cone. Its tip holds the exhaust of the APU and the white tail light.
