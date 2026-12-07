@@ -547,6 +547,23 @@ jx16vm	How far an aircraft glides forward for each metre of height it loses, wit
 1kczz8r	The two usual ways to launch a glider. In an aerotow a small aeroplane pulls it up on a rope to about 600 m; with a winch a long cable is wound in fast and the glider climbs steeply, like a kite, to about 400 m.
 iy3md3	Variometer
 e91flo	An instrument that shows how fast an aircraft is climbing or sinking, usually with a sound that rises in pitch as it climbs. It is how glider pilots find rising air.
+x5yx62	Business aviation
+i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
+1j7d4s3	Service ceiling
+13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
+yc5k8s	Stairs built into the aircraft, often into the door itself, so passengers can get on and off without stairs or a jet bridge from the airport.
+153ew2c	Amphibian
+170btgt	An aircraft that can take off and land both on water and on a runway: it floats on a hull or floats and has wheels that fold away.
+75kncl	Scooping
+1k7sba4	Filling a water bomber's tanks without stopping: it skims a lake at about 130 km/h with scoops lowered, takes on about 6 t of water in some 12 seconds and climbs away.
+5uh5xc	Hull step
+1y6gwer	A notch across the bottom of a hull or float. Behind it the water breaks away, so the aircraft can ride on the front part, "on the step", and reach take-off speed.
+l86vqd	Float
+ca8h8c	A long, hollow, boat-shaped pontoon that an aircraft rests on instead of wheels, so it can take off and land on water. Most floatplanes have two.
+117jpr6	Water rudder
+1k39kpj	A small rudder at the back of a float, worked by the rudder pedals, for steering on the water at low speed. It is raised for take-off and landing.
+kpwu7	Step taxiing
+j46co6	Moving fast across the water with the aircraft riding on the front part of its floats, ahead of the step, like a speedboat. It is how a floatplane speeds up for take-off, and a quick way to cross a lake.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -1087,3 +1104,110 @@ qmo6v	Tanks or bags inside the wings that can be filled with up to about 200 lit
 176vjgi	From above you see how long and slender the wings are: their span is more than twice the length of the fuselage, and they are narrow, less than 1 m at the root.
 qgkn4z	Seen from ahead, the total energy probe is a small tube at the front of the fin, just under the tail.
 1qt0clb	From behind you see the small tail wheel; the main wheel is hidden behind it, under the cockpit.
+# ship bizjet
+1luhco8	Business jet
+wqc473	A small, fast jet for a few passengers, flown on their own timetable. It cruises higher than airliners, close to the speed of sound, and the largest can fly non-stop between continents, about 14,000 km. Inside it is more like a lounge than a cabin.
+lk48ul	about 8 m
+xbjza2	8 to 19 passengers, 2 or 3 crew
+1mdqkyp	about Mach 0.85 (900 km/h)
+z64y5m	about 11,000 to 14,000 km
+oy1ty0	about 15,500 m
+1qft4ft	about 45 t
+1b4hviz	Bombardier Global 7500, Gulfstream G650
+xq6ssc	Airstair door
+2i93mt	The main door, at the front on the left side. It folds down and its inside is the stairs, with a handrail, so passengers can board at any airport without steps or a jet bridge.
+mlb3cr	Cabin windows
+lnuxeu	Large oval windows, bigger than an airliner's and fewer, one beside each seat. On some business jets they are almost twice the size, to make the narrow cabin feel open.
+2waqn1	A private cabin for 8 to 19 people, laid out like a small lounge: wide leather seats in facing pairs, a table between them, a sofa that turns into a bed, and often a separate room at the back.
+1248c6c	A small kitchen near the door, with an oven, a coffee maker and a fridge. On long flights a cabin attendant cooks and serves meals there.
+1tpzsiw	Toilet
+11cwdip	A washroom at the back of the cabin; the largest business jets even have a shower.
+1y6035d	Baggage compartment
+160zv5p	Behind the cabin, inside the pressurised and heated part of the fuselage, so passengers can reach their bags during the flight. A small outside door lets the crew load it.
+1j0sk47	Overwing emergency exit
+1odi3dk	One small exit on each side over the wing. In an emergency, passengers climb out onto the wing and slide down from its back edge.
+nblxrw	A narrow tube, about 2.5 m wide, made for few people and for comfort. It flies higher than airliners, so it is built to hold a higher pressure inside, which keeps the cabin air like that at about 1,000 to 1,800 m.
+10y4v25	A thin, swept wing low on the fuselage, with nothing hanging under it. It is made for fast cruise high up, close to the speed of sound, and still lets the jet land at short runways.
+1ny3y6q	Blades on the fuselage for the radios and the transponder, and a dome on top of the tail for the satellite antenna, which gives the cabin internet and phone calls anywhere in the world.
+9i1onz	From above you see the two engines side by side at the back, close to the fuselage, and the wing in front of them clean.
+1en84xf	From ahead, the satellite antenna is the round dome on top of the tail.
+1hweldm	From behind you see the round exhausts of the two engines high on the sides of the tail, well clear of the ground.
+# ship waterbomber
+1lc3kxj	Water bomber
+185pvi3	Firefighting water bomber
+1lmwl3t	An aircraft built to fight forest fires from the air. It skims a lake or the sea to fill its tanks in seconds, flies a few minutes to the fire, drops the water and goes back for more, many times an hour. Its boat hull lets it land on water; it also has wheels for runways.
+1fihym7	about 20 m
+1h3c4gc	about 29 m
+1frwuiq	about 9 m
+ufw06k	Water load
+135olki	about 6 t (6,000 litres)
+1m89r3a	Scoop run
+1o3i594	about 12 s
+1g4sigz	about 330 km/h
+q9ozc9	Canadair CL-415, De Havilland DHC-515
+1fk5gei	Boat hull
+153jlgv	The lower fuselage is shaped like the bottom of a speedboat, with a sharp V under the nose to cut through waves. The aircraft floats on it, takes off and lands on it, and skims across the water on it to fill its tanks.
+1pma77h	A sudden notch in the bottom of the hull, behind the middle. It lets air in under the back of the hull, which breaks the suction of the water, so the aircraft can rise onto the front of the hull and speed up to take off.
+1re5vf	Spray rails
+li2ehp	Strips along the sides of the bow that throw the spray outward and down, away from the propellers, the engines and the windscreen.
+1jsjadq	Wingtip floats
+1tunyiy	A small float under each wingtip. On the water the aircraft rests on the hull and one of the floats, which stops a wingtip from dipping into the water and keeps it upright in a turn.
+cw3otp	Water scoops
+1dxhytw	Two small hinged scoops under the hull, just behind the step. Skimming the lake at about 130 km/h, the pilot lowers them, and the speed rams water up into the tanks.
+xdw6ex	Water tanks
+12rqcd3	Tanks in the middle of the hull that hold about 6,000 litres, 6 t of water. A filling takes about 12 seconds on the water, so one lake near a fire can be used again and again, a drop every ten minutes or so.
+5rfuq5	Drop doors
+1ac4e87	Doors under the tanks that open in a fraction of a second over the fire. The pilot chooses to drop all the water at once on a hot spot, or in turn to lay a long line ahead of the flames.
+culwuc	Foam tank
+k5v6pn	A small tank of foam concentrate. A little is mixed into the water in the tanks after each filling, so it sticks to plants and soaks into them better.
+6chix5	Two wheels that fold up into the bow, behind watertight doors. With the wheels down the aircraft can land on a runway; with them up it lands on water.
+q7tijn	Legs that fold up into wells in the sides of the hull. For a water landing they must be up: a wheel touching the water would flip the aircraft over, so the pilots check them carefully.
+10a6e6l	Bow hatch and mooring point
+1953at	A hatch on top of the nose and a ring at the bow. On the water, a crew member climbs out through the hatch to tie the aircraft to a buoy or a jetty, like a boat.
+1d42ym2	Two pilots side by side, with big windows. They fly low over hills and water in smoke and turbulence, so the view matters a lot; the drop is aimed by eye.
+pcboy1	A straight wing on a pylon above the hull, a high wing. Up there it keeps the engines, propellers and flaps clear of the spray.
+1un36jx	Large propellers with six blades, mounted high, where little spray reaches them. Their tips are tough, as spray wears them away like sandpaper.
+1huhtkw	The small wing at the tail, set halfway up the fin, a cruciform tail. It stays high above the spray thrown up by the hull.
+w6nlv9	From above, the floats are hidden under the wingtips, far out, where they best stop the wing from tipping into the water.
+1wzc9ln	From ahead you see the V-shaped bottom of the hull, which cuts into the water like the bow of a boat.
+1xjni38	From behind you see the round engine exhausts under the wing, with the propellers turning in front of them.
+# ship floatplane
+eipxkl	Floatplane
+6tvfc0	Floatplane (bush plane on floats)
+x5f73i	A sturdy high-wing aircraft standing on two floats instead of wheels, so it takes off and lands on lakes, rivers and calm sea. It carries people and supplies to places with no road and no runway, from the lakes of Canada to the islands of the Maldives.
+1cn94xb	about 9 to 11 m
+1bq6qic	about 14 to 16 m
+l92ylu	6 to 10, with the pilot
+3s7ys1	one piston or turboprop engine, about 330 to 500 kW
+16qmwnn	Take-off run
+un92ne	about 300 to 500 m on water
+1gtl9g3	about 200 km/h
+j4fw87	about 700 to 1,200 km
+10zu9s	de Havilland Canada Beaver and Otter, Cessna Caravan on floats
+1iuk57m	Floats
+912hof	Two long, hollow, boat-shaped floats instead of wheels, each longer than the fuselage. Together they hold up the aircraft, its load and its fuel with plenty to spare, so it rides high on the water.
+1if72x9	Float step
+ubxy0t	A notch across the bottom of each float, near the middle. Speeding up, the plane rises onto the front part of the floats, "on the step"; behind the step the water breaks away, so there is far less drag and it can reach take-off speed.
+1z0v3qz	Float compartments and pump-out cups
+szl0u9	Each float is split inside into several watertight rooms, so one leak cannot sink it. A small cup on top of each room is opened before every flight to pump out any water that has seeped in.
+svy9c5	Spreader bars
+12ohyae	Bars across between the two floats that keep them apart and parallel, so the whole frame is stiff when the floats hit waves.
+1ug4qsc	Float struts
+pf8l5k	A frame of steel tubes joining the floats to the fuselage. It carries the whole weight of the aircraft on the water and the blows of a landing on rough water.
+1b5yc9f	Water rudders and their cable
+14lfhet	A small blade at the back of each float, linked by cables to the rudder pedals. The pilot lowers them to steer on the water at low speed and raises them for take-off and landing.
+epiqh	Cleats
+1bx5d6z	Small fittings on top of the floats for the ropes that tie the plane to a dock or a buoy, the same as on a boat.
+1lgzg8w	A straight, high wing on top of the fuselage, with a big area for its size. It lifts a heavy load at low speed, so the plane can take off from a short lake, and keeps it clear of waves and docks.
+xqcc41	Wing struts
+14polev	A powerful piston engine, often a radial with its cylinders in a ring, or a turboprop on newer aircraft. It needs a lot of power to pull the heavy floats out of the water.
+10knpfr	A large propeller, about 2.6 m across, turning slowly to give a strong pull at low speed. On the water the pilot keeps its tips out of the spray, which would wear them down.
+1fb6bpe	Room for the pilot and five to nine passengers, or for cargo instead: the seats fold or come out. It carries people, mail, food and tools to lakes and coasts with no road.
+10tok63	Cabin doors
+1fw3zsx	Doors on both sides at the front, for the pilot and a passenger. Pilots step out onto the floats to dock, so there is a step and a handle.
+1vz7ocp	Cargo door
+1imxirx	A wide door at the back of the cabin, large enough for a canoe, barrels of fuel or a stretcher, loaded from the float or the dock.
+1rlyqzi	From above you see both floats side by side under the fuselage, longer than the fuselage itself and reaching ahead of the propeller.
+1u7c7ex	Seen from ahead, the round cowling shows the engine's cylinders set in a ring, a radial engine, cooled by the air flowing past them.
+1tn86i5	From ahead the floats are narrow and pointed underneath, like the hull of a boat, so they cut through the water.
+179saey	From behind you see the water rudders under the back of the floats, lowered for steering on the water.
