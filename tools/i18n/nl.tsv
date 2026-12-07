@@ -1078,7 +1078,6 @@ x5yx62	Zakenluchtvaart
 i9rycn	Mensen vervoeren met privé- of bedrijfsvliegtuigen, op hun eigen schema, vaak naar kleinere vliegvelden dicht bij waar ze moeten zijn. Het heeft eigen terminals, FBO's genoemd, waar passagiers in een paar minuten aan boord gaan.
 1j7d4s3	Dienstplafond
 13dt4zw	De grootste hoogte die een vliegtuig kan bereiken terwijl het nog een beetje kan blijven klimmen. Zakenjets halen zo'n 13 tot 15,5 km, boven verkeersvliegtuigen, waar de lucht rustiger is en er minder verkeer is.
-yc5k8s	Een trap die in het vliegtuig is ingebouwd, vaak in de deur zelf, zodat passagiers kunnen in- en uitstappen zonder trap of slurf van het vliegveld.
 1luhco8	Zakenjet
 wqc473	Een kleine, snelle jet voor een paar passagiers, die vliegt wanneer zij willen. Hij kruist hoger dan verkeersvliegtuigen, dicht bij de geluidssnelheid, en de grootste vliegen non-stop tussen continenten, zo'n 14.000 km. Binnen lijkt hij meer op een lounge dan op een cabine.
 lk48ul	ongeveer 8 m
@@ -1195,3 +1194,175 @@ xqcc41	Vleugelstijlen
 1u7c7ex	Van voren laat de ronde motorkap de cilinders van de motor in een ring zien, een stermotor, gekoeld door de lucht die erlangs stroomt.
 1tn86i5	Van voren zijn de drijvers smal en aan de onderkant puntig, als de romp van een boot, zodat ze door het water snijden.
 179saey	Van achteren zie je de waterroeren onder het achtereinde van de drijvers, neergelaten om op het water te sturen.
+18klpzy	Kantelrotor
+13iefbb	Een luchtvaartuig met rotors op kantelende motorgondels aan de vleugeltips. Het stijgt op en landt als een helikopter, kantelt dan zijn rotors naar voren en vliegt als een vliegtuig, ongeveer twee keer zo snel.
+qse9b9	Transitie
+52ugm0	De overgang van helikoptervlucht naar vliegtuigvlucht en terug. De gondels kantelen stap voor stap naar voren terwijl het toestel versnelt, tot de vleugel het gewicht draagt.
+eyl9bw	VTOL
+1akbs3q	Verticaal opstijgen en landen: recht omhoog en recht naar beneden, zonder baan. Helikopters en kantelrotors kunnen het, en ook een paar jets.
+s179rv	Pallet
+ya0333	Een vlakke aluminium plaat waarop vracht wordt gestapeld en met een net vastgezet, zodat een hele lading in één stuk een vliegtuig in en uit kan rollen. Net als containers passen pallets in de vloervergrendelingen van het ruim.
+d42m70	Het dek van de romp boven de vloer van de ruimen. Op een verkeersvliegtuig zitten daar de passagiers; op een vrachtvliegtuig is het één lange ruimte voor vrachtpallets.
+1743prm	Neusdeur
+q7qn4p	Een neus die omhoog zwaait om de voorkant van een vrachtvliegtuig te openen, zodat lange ladingen recht over het hoofddek naar binnen kunnen worden geschoven. De piloten zitten erboven, in de bult.
+7jlfgr	Naverbrander
+zqx2ns	Een deel achter een straalmotor waar extra brandstof in de uitlaatgassen wordt verbrand. Het geeft voor korte tijd veel meer stuwkracht, voor het opstijgen of om sneller dan het geluid te vliegen, maar verbruikt brandstof een paar keer zo snel.
+p0mpx5	Schietstoel
+1weqtca	Een stoel met een raket eronder die de piloot wegschiet uit een neerstortend vliegtuig. Daarna gaat vanzelf een parachute open.
+1xxzx1s	g-kracht
+1tum9fn	Hoeveel keer je eigen gewicht je voelt. Als je stilzit voel je 1 g; in een krappe bocht voelt een gevechtspiloot tot 9 g, negen keer het eigen gewicht, en draagt een speciaal pak om bij bewustzijn te blijven.
+cjxz2g	Supersonisch
+cqk93z	Sneller dan het geluid, boven Mach 1: ongeveer 1.200 km/u vlak bij de grond en ongeveer 1.060 km/u hoog in de lucht. De lucht ervoor kan niet op tijd opzij, dus hoopt zich op tot een schokgolf, die op de grond als een knal te horen is.
+1r6howd	Half helikopter, half vliegtuig. Zijn twee grote rotors zitten op gondels aan de vleugeltips: omhoog gericht laten ze het recht op en neer opstijgen en landen als een helikopter; naar voren gekanteld trekken ze het voort als propellers, zodat het ongeveer twee keer zo snel kruist als een helikopter.
+gcbdgs	ongeveer 17,5 m
+1cdae4a	Breedte met rotors
+2lpvpe	ongeveer 25,8 m
+1mjnx4z	ongeveer 11,6 m
+tdzgvo	ongeveer 6,7 m
+m9f82u	Bemanning en passagiers
+16jtkje	2 piloten, ongeveer 24 passagiers
+6wrrhy	ongeveer 450 tot 500 km/u
+2ow8o9	ongeveer 1.600 km
+li6dng	ongeveer 24 tot 27 t
+ufe4hi	Bell Boeing V-22 Osprey, Leonardo AW609
+gg7qg5	Proprotors
+ufr26h	Twee enorme rotors met drie bladen, ongeveer 11,6 m doorsnee. Omhoog gericht tillen ze het toestel op als de rotor van een helikopter; naar voren gekanteld trekken ze het voort als propellers. Ze draaien in tegengestelde richting, dus er is geen staartrotor nodig.
+vsco4o	Rotornaven
+28x41d	Boven in elke gondel brengt een tandwielkast het snelle draaien van de motor terug naar het toerental van de rotor, en de naaf verstelt de spoed van de bladen, net als bij een helikopter, om te sturen en de lift te regelen.
+10x4k2v	Kantelende gondels
+ugtu1p	De gondels aan de vleugeltips met de motoren en rotors. Ze draaien als geheel, van recht omhoog voor opstijgen en landen tot recht vooruit voor de kruisvlucht, in ongeveer 12 seconden. Gestippeld: de gondel naar voren gekanteld, in vliegtuigstand.
+cwt5l2	Motoren (twee turboshafts)
+6gtbc1	Een turboshaftmotor in elke gondel, die meekantelt. Hij laat een as draaien in plaats van stuwkracht te maken met zijn uitlaat, zoals de motor van een helikopter.
+d7vcma	Dwarsas
+bmp7wo	Gestippeld: de dwarsas loopt door de hele vleugel, van de ene gondel naar de andere.
+1egi2ro	Gestippeld: de dwarsas loopt door de vleugel en verbindt de twee rotortandwielkasten.
+isdq3w	Een korte, dikke, rechte vleugel boven op de romp. In vliegtuigstand draagt hij het gewicht; om op een schip te parkeren kan hij, met de rotors ingeklapt, ronddraaien tot hij langs de romp ligt.
+182yot1	Flaperons
+1splecl	Van boven zie je de flaperons langs de achterrand van de vleugel, twee aan elke kant.
+d0szj8	Scharnierende vlakken langs de achterrand van de vleugel. In helikopterstand klappen ze helemaal omlaag, uit de weg van de neerwaartse luchtstroom van de rotors, die op de vleugel drukt; in vliegtuigstand werken ze als flaps en rolroeren.
+1vzfhkr	Twee piloten naast elkaar. Ze vliegen het als een helikopter bij lage snelheid en als een vliegtuig in kruisvlucht; vluchtcomputers regelen de overgang van het ene naar het andere.
+6fgy9l	Een lange vaste buis naast de neus. Het toestel kan in de lucht brandstof tanken van een tankvliegtuig, net als een gevechtsvliegtuig, iets wat weinig helikopters kunnen.
+176u108	Ruimte voor ongeveer 24 zittende passagiers op klapstoelen langs de wanden, of voor vracht, of voor brancards. Omdat het zo snel vliegt als een vliegtuig, vervoert het ze twee keer zo snel als een helikopter.
+rwyonq	Zijdeur
+v59vp1	Een deur voor in de cabine, in tweeën gedeeld: de bovenhelft zwaait omhoog en de onderhelft klapt naar beneden, met ingebouwde treden.
+1vdsj8h	De onderkant van de staart is een klep die tot op de grond zakt, om vracht en een klein voertuig te laden en om mensen snel in en uit te laten stappen.
+mv70y2	Sponsons
+gp0dyy	Uitstulpingen laag aan elke kant van de romp. Ze bevatten het ingeklapte hoofdlandingsgestel en de brandstoftanks.
+gqe5r1	Twee poten, elk met twee wielen, die naar voren in de sponsons klappen. Ze zijn gemaakt voor een harde landing recht naar beneden, zoals een helikopter die soms moet maken.
+yud4zu	Twee wielen onder de neus die op de grond sturen en naar achteren in de romp klappen.
+1tqhidq	Tanks in de sponsons en in de vleugel. Vliegen als een vliegtuig kost veel minder brandstof dan hoveren, dus het kan ongeveer 1.600 km ver vliegen.
+1s5jcdn	De kleine vleugel aan de staart, met aan elk uiteinde een kielvlak. Hij voorkomt in vliegtuigstand dat de neus vanzelf op en neer gaat.
+840lhb	Dubbele kielvlakken
+9lx8pj	Twee kielvlakken, één aan elk uiteinde van het stabilo, die van achteren gezien een H vormen. Ze houden het toestel in snelle vlucht met de neus in de luchtstroom.
+18m67o4	Richtingsroeren
+t3cnv5	Een richtingsroer op elk kielvlak. Ze sturen in vliegtuigstand; in helikopterstand draait het toestel door zijn twee rotors in tegengestelde richting te kantelen.
+mmtfzg	Langs de achterkant van het stabilo laten de hoogteroeren in vliegtuigstand de neus omhoog of omlaag gaan.
+4m8xi2	Kleine sprietjes boven op en onder de romp voor de radio's, de transponder en navigatie.
+jasz8r	Een romp met vlakke zijkanten, ongeveer 17,5 m lang, met de cockpit in de neus, de cabine in het midden en de laadklep onder de staart.
+vqrkme	Motoruitlaten
+okaiap	Aan het achtereinde van elke gondel. In helikopterstand wijzen ze omlaag, zodat het hete gas weg van het dek of de grond eronder wordt geblazen.
+1jbb9tx	Van boven, in vliegtuigstand, zie je elke proprotor van opzij: een dunne lijn voor aan zijn gondel.
+ykfb5b	Van boven, in vliegtuigstand, wijzen de gondels aan de vleugeltips naar voren, met de rotors aan hun voorkant.
+mnhpz5	Van boven zie je de twee kielvlakken aan de uiteinden van het stabilo.
+t2mqhu	Van voren, in helikopterstand, draaien beide rotors plat, naast elkaar boven de gondels.
+9q5dz5	Van voren zie je beide gondels rechtop aan de vleugeltips, in helikopterstand.
+fg37zy	Van voren staan de twee kielvlakken achter de romp, één aan elk uiteinde van het stabilo.
+csesyr	Van achteren beslaat de laadklep het grootste deel van de achterkant van de romp, onder de staart.
+f8zci9	Van achteren zie je de richtingsroeren op de twee kielvlakken.
+g3u2or	Vrachtvliegtuig
+gj2aad	Widebody-vrachtvliegtuig met neusdeur
+v594ln	Een grote viermotorige jet zonder passagiers en zonder ramen: zijn hoofddek is één lange ruimte voor vrachtpallets. Zijn neus zwaait omhoog, zodat lange ladingen er recht in kunnen schuiven, en hij vliegt vracht zoals telefoons, medicijnen, verse bloemen en machines 's nachts tussen continenten.
+15mwz1o	ongeveer 76 m
+137to4j	ongeveer 68 m
+1qu9we7	ongeveer 19 m
+2cwyx7	ongeveer 120 tot 140 t
+ggsezf	ongeveer 8.000 km volgeladen
+1kxwr4z	ongeveer 450 t
+1bpuzp4	Boeing 747-8F
+tcw1u1	Waar de twee piloten zitten, boven in de bult boven het hoofddek in plaats van in de neus. Zo kan de neus open, en kan het hoofddek over de hele lengte van voren worden geladen.
+bhct1y	Neusvrachtdeur
+1wb49k1	De hele neus, radar en al, zwaait omhoog als een vizier en laat de voorkant van het hoofddek open. Lange ladingen, zoals buizen, vliegtuigmotoren of een raceboot, schuiven recht over de vloer naar binnen.
+v67g8u	Scharnieren van de neusdeur
+l3wa7y	Stevige scharnieren boven aan de neusdeur, net onder de cockpit. Elektromotoren tillen de deur er in een paar minuten op en vergrendelen hem voor het opstijgen rondom met sluitingen.
+93rv14	Het korte dek in de bult achter de cockpit. Op een vrachtvliegtuig is het alleen voor mensen: de bemanning en een paar begeleiders die met de vracht meereizen, zoals verzorgers met renpaarden.
+l5b99f	Stoelen voor begeleiders en bemanningskooien
+1dl8gns	Een paar vliegtuigstoelen, kooien waarin de bemanning op lange vluchten slaapt, een kleine keuken en een toilet. Piloten wisselen elkaar af achter de knoppen, dus op een lange vlucht rust er een hier uit.
+5mcl9m	Het grote dek waar op een verkeersvliegtuig de passagiers zitten, hier zonder stoelen en zonder ramen. Het is één lange, lege ruimte voor vracht, van de neus tot de staart, ongeveer 6 m breed.
+557l7c	Vrachtpallets
+yr7s7q	Vlakke aluminium platen van ongeveer 2,4 bij 3 m. In het magazijn wordt de vracht erop gestapeld, in de vorm van de romp, vastgezet met een net en dan in één stuk aan boord gerold.
+1efvzfl	Rollen en aandrijfeenheden
+fl3glh	De vloer ligt vol rollen en kogels, zodat een pallet van een paar ton met de hand te duwen is. Kleine gemotoriseerde wielen, de aandrijfeenheden, komen door de vloer omhoog en rijden de pallets op hun plaats.
+1qa2y8p	9g-vangnet
+frajiu	Een sterk net, of een wand, dwars voor in het hoofddek, tussen de vracht en de bemanning. Als het vliegtuig heel plotseling stopte, zou het de vracht tegenhouden, die bij zo'n schok negen keer zo zwaar is.
+186qzmy	Zijvrachtdeur
+1fbxqqy	Een grote deur achter de vleugel aan de linkerkant, meer dan 3 m hoog en breed. Ladingen die te hoog zijn voor de neusdeur gaan hier naar binnen, en neus- en zijdeur kunnen tegelijk worden gebruikt.
+bb5gcy	Het lichaam van het vliegtuig, een ronde buis van ongeveer 6,5 m breed met een bult erop voor de cockpit. Een vrachtvliegtuig heeft een sterkere vloer en sterkere spanten dan een verkeersvliegtuig, om zware pallets te dragen.
+7sfhfi	Een grote gepijlde vleugel van ongeveer 68 m van tip tot tip. Hij bevat de meeste brandstof en draagt alle vier de motoren; bij het opstijgen tilt hij zo'n 450 ton, vliegtuig, brandstof en vracht samen.
+oov3gi	Ruimen in het benedendek
+1xpkkzc	Onder het hoofddek liggen ruimen voor en achter de vleugel, net als op een verkeersvliegtuig. Hier vervoeren ze containers met vracht en post in plaats van bagage.
+1a870ur	Vier poten, twee onder de vleugels en twee onder de romp, elk met vier wielen. Zestien hoofdwielen verdelen het gewicht van tot zo'n 450 ton, zodat de baan en de taxibanen het kunnen dragen.
+dya1sq	De vleugels en het midden van de romp ertussen zijn de tanks, samen ongeveer 190 ton brandstof. Met een volle lading vracht is dat genoeg voor ongeveer 8.000 km.
+ytdluo	Van boven zit de zijvrachtdeur aan de linkerkant van de romp, achter de vleugel.
+i9oh4r	Van voren loopt er een dunne naad rond de neus: de hele neus, radar en al, zwaait omhoog aan scharnieren aan de bovenkant.
+bi7dyp	Van voren gezien is de romp rond, met de kleinere bult van het bovendek erop.
+y4tepp	Van voren zie je de cockpitramen hoog in de bult, ver boven de neusdeur.
+fmyx9h	Gevechtsvliegtuig
+1lmd1w2	Tweemotorig gevechtsvliegtuig
+13n1ekv	Een kleine, heel snelle militaire jet, gebouwd om hoog te vliegen, scherp te draaien en snel te klimmen, sneller dan het geluid als het moet. Twee motoren met naverbranders zitten naast elkaar in de staart, één piloot zit onder een doorzichtige bolle kap, en de hele jet is zo lang als anderhalve stadsbus.
+1ixr8jp	ongeveer 11 tot 14 m
+1eibza6	ongeveer 5 m
+1n7lqf2	één of twee
+8gwcf8	twee turbofans met naverbrander
+10tffzz	Topsnelheid
+6bzk40	ongeveer Mach 1,8 tot 2,5
+19e6ho7	ongeveer 2.000 tot 3.000 km met extra tanks
+1obffa2	Boeing F/A-18, Boeing F-15
+kyilkr	Radar
+6igjtb	Een krachtige radar in de neus die andere vliegtuigen ver vooruit vindt, zelfs door wolken en 's nachts, en ze aan de piloot laat zien. Moderne radars sturen hun bundel elektronisch, zonder te bewegen.
+1jrz1yf	Een dunne buis helemaal voor aan de neus, vóór de verstoorde lucht, die de luchtsnelheid meet. Testvliegtuigen hebben een lange; veel gevechtsvliegtuigen hebben kleine aan de zijkanten van de neus.
+1pr5gu3	De doorzichtige bol over de cockpit, van dik, sterk acryl dat een vogel bij hoge snelheid kan tegenhouden. Hij geeft de piloot zicht rondom en zelfs naar achteren, wat in een gevechtsvliegtuig heel belangrijk is.
+ip68dk	Een stoel met een raket eronder. Als het vliegtuig niet te redden is, trekt de piloot aan een hendel: de kap wordt weggeblazen, de stoel schiet de piloot weg en een parachute gaat vanzelf open, zelfs vanaf de grond.
+1ptaxp1	Head-up display
+ajvyju	Een klein glasplaatje voor de ogen van de piloot. Snelheid, hoogte en koers worden erop geprojecteerd, zodat de piloot ze kan lezen terwijl hij of zij gewoon naar buiten blijft kijken.
+rmf2c8	Ruimte voor één piloot, of twee achter elkaar. De piloot vliegt met een stuurknuppel rechts en de gashendels links, met de meest gebruikte knoppen erop, zodat de handen ze nooit los hoeven te laten.
+jy91a5	Een buis die naast de neus naar buiten zwaait. De piloot vliegt hem in een korf aan het eind van een slang die achter een tankvliegtuig hangt, en tankt in de lucht, zodat de jet uren in de lucht kan blijven.
+134f2l6	Twee openingen onder de vleugelwortels die lucht naar de twee motoren voeren. Hun vorm remt de lucht af voordat die bij de motoren komt, zelfs als de jet sneller vliegt dan het geluid.
+mrc9sl	Voorrandverlengingen
+10afmjw	Lange, dunne stroken die van de vleugelwortels naar voren langs de romp lopen. Bij grote invalshoeken maken ze sterke wervels boven de vleugel, die hem laten blijven dragen waar een gewone vleugel zou overtrekken.
+10gqs0s	Motoren (twee turbofans met naverbrander)
+r93i7h	Twee kleine, heel krachtige turbofans naast elkaar achter in de romp, die elk ongeveer zo hard duwen als het gewicht van een grote auto. Met twee motoren kan de jet thuiskomen als er een uitvalt.
+1iua0dk	Naverbranders
+jp46lc	Lange pijpen achter de motoren waar extra brandstof in de hete uitlaatgassen wordt gespoten en verbrand. Dat geeft ongeveer de helft meer stuwkracht, voor het opstijgen of om sneller dan het geluid te gaan, maar het verbruikt brandstof heel snel.
+o8m874	Uitlaatmondstukken
+jl4d37	Ringen van overlappende kleppen achter aan elke motor. Ze gaan wijd open als de naverbrander aan is en knijpen dicht bij normaal vermogen, om de meeste duw uit het gas te halen.
+13eyry	Een korte, dunne, naar achteren gepijlde vleugel met een kleine spanwijdte voor zijn gewicht. Hij is gemaakt voor snelheid en scherpe bochten, niet voor lange, rustige vluchten; er zit een paar ton brandstof in.
+t1gu41	Voorrandkleppen
+lol28s	Van boven lopen de voorrandkleppen langs de hele voorrand van de vleugel.
+17fqh5n	Van boven zie je de flaperons langs de achterrand van de vleugel, van de wortel tot bijna aan de tip.
+8iykt9	Scharnierende vlakken langs de achterrand van de vleugel die twee dingen doen: ze gaan samen omlaag als flaps voor opstijgen en landen, en bewegen tegengesteld als rolroeren om de jet te laten rollen.
+1a41qt	Volledig beweegbaar stabilo
+3kifjl	Elke helft van het stabilo draait als één geheel, zonder apart hoogteroer. Dat geeft veel controle bij heel hoge snelheid; tegengesteld bewogen helpen ze ook de jet te laten rollen.
+1r5xctg	Twee kielvlakken, naar buiten gekanteld. Een gevechtsvliegtuig vliegt vaak met de neus hoog, waarbij de romp een enkel kielvlak uit de luchtstroom houdt; twee kielvlakken uit elkaar houden het toch stabiel.
+1q3i64q	Een richtingsroer op elk kielvlak, samen bewogen met de pedalen. Bij het opstijgen kunnen ze ook samen naar binnen draaien om de neus te helpen optillen.
+19hodkq	Luchtrem
+1czscgo	Een groot paneel boven op de romp, achter de cockpit, dat omhoog in de luchtstroom komt om de jet snel af te remmen, bijvoorbeeld voor de landing of om achter een ander vliegtuig te blijven.
+tc3dmw	Vanghaak
+c03lto	Een sterke haak onder de staart. Op een vliegdekschip pakt hij een kabel dwars over het dek en stopt de jet binnen zo'n 100 m; op land wordt hij in een noodgeval gebruikt, als de remmen falen.
+9r4e2a	Externe brandstoftank
+75xoj9	Een extra tank die onder de romp of de vleugels hangt, gevormd voor weinig weerstand. Hij kan leeg in de lucht worden afgeworpen, zodat de jet verder kan vliegen.
+1qcsghc	Pylonen
+5kuvvf	Bevestigingspunten onder de vleugels en de romp die brandstoftanks en andere lasten dragen. Elk heeft een vergrendeling die de last vasthoudt en in de lucht kan loslaten.
+mz4ai2	Een sterke neuspoot die op de grond stuurt. Een vliegdekschipversie heeft er ook een stang aan die in de katapult haakt, die de jet in twee seconden van 0 naar ongeveer 250 km/u gooit.
+iwlkfg	Twee poten, één onder elke kant van de romp, elk met één wiel. Ze zijn kort en heel sterk, gemaakt voor harde landingen, en klappen naar voren of opzij de romp in.
+1w02eci	Tanks in de vleugels en in de romp achter de cockpit bevatten zo'n 5 tot 7 t brandstof. De motoren verbranden die heel snel, dus de meeste vluchten hebben externe tanks of een tankvliegtuig nodig.
+1pmcyaj	Kleine sprietjes boven op en onder de romp voor de radio's, de transponder en navigatie. Ze zijn klein en plat gehouden om zo min mogelijk weerstand te geven.
+fp2v7v	De romp van de jet is kort en propvol: de radar in de neus, de cockpit, brandstoftanks en achterin de twee motoren, die het grootste deel van de lengte innemen.
+fpl0tv	Van boven is de middelste brandstoftank verborgen onder de romp.
+19misph	Van boven zie je dat de twee kielvlakken naar buiten hellen, van elkaar af.
+gbgrba	Van boven zie je achteraan de twee mondstukken naast elkaar, één voor elke motor.
+ney5eo	Van boven zijn de luchtinlaten verborgen onder de voorrandverlengingen, één aan elke kant.
+jkq8e3	Van voren hellen de twee kielvlakken naar buiten, als een V.
+kvelx4	Van voren kijk je in de twee luchtinlaten, één aan elke kant onder de vleugelwortels.
+n7qqu0	Van achteren zie je de richtingsroeren aan de achterranden van beide kielvlakken.
+zvbmrm	Van achteren kijk je in de twee ronde mondstukken, naast elkaar.
+143qj5f	Van achteren zitten diep in de mondstukken de naverbranders. Als ze aan zijn, zie je een felle ring van vlammen.

@@ -291,7 +291,6 @@ VIEWS = {'top': TOP, 'front': FRONT, 'rear': REAR}
 TERMS = [
     ('business-aviation', 'Airport and safety', 'Business aviation', 'Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.', None, ['business aviation', 'business jet', 'private jet']),
     ('service-ceiling', 'Size and speed', 'Service ceiling', 'The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.', [KEY, 'side', 10], ['service ceiling', 'ceiling']),
-    ('airstair', 'Airframe', 'Airstair', 'Stairs built into the aircraft, often into the door itself, so passengers can get on and off without stairs or a jet bridge from the airport.', [KEY, 'side', 3], ['airstair', 'airstairs']),
 ]
 
 
@@ -306,7 +305,7 @@ def entry():
 
 
 def hc_entry(key, group, label, title, kicker, intro, facts, parts, views_, desc):
-    """The SHIPS entry; shared by bizjet.py, waterbomber.py and floatplane.py."""
+    """The SHIPS entry; shared by bizjet.py and the aircraft after it (waterbomber, floatplane, freighter, fighter, tiltrotor)."""
     spots = []
     for n, name, p, sp in parts:
         if sp:
