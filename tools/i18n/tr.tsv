@@ -898,3 +898,179 @@ ds5ij1	Telsizleri ve transponderi ayarlamaya yarayan paneller. Pilotlar hava tra
 1s19cff	Ağır bir kâğıt çantası yerine yan duvarda bir tablet: havalimanı haritaları, kartlar, el kitapları ve kalkış ile iniş hesapları.
 ots24b	Pilot koltukları
 1jgsnbv	Kaptan solda, ikinci pilot sağda oturur. Koltuklar, her pilotun gözleri aynı sabit noktaya gelene kadar elektrikle kayar ve yükselir; o noktadan hem göstergeleri hem de pisti görürler.
+l0du4n	Eğik plaka
+9az0xv	Helikopterin rotor milinin çevresindeki, pilotun kumanda hareketlerini dönen palalara ileten iki halka. Her palanın açısını dönerken değiştirir.
+1h5nczg	Otorotasyon
+nmoyts	Motorları durursa bir helikopterin güvenle inmesi: pilot pala açısını düşürür ve rotordan yukarı akan hava, bir akçaağaç tohumu gibi rotoru döndürmeye devam eder. Yere yaklaşınca biriken dönüş, yavaşlamak için kullanılır.
+wvoosj	Tork
+14gzqhh	Döndüren bir kuvvet. Motorlar ana rotoru bir yöne çevirdiğinde gövde ters yöne dönmeye çalışır; kuyruk rotoru buna karşı iter.
+6xw79p	Havada asılı kalma
+161fibg	Havada bir noktanın üzerinde kıpırdamadan durmak: helikopter yapabilir, uçak yapamaz. Uçuşun en çok güç isteyen hâlidir.
+i1act1	Arka rampa
+2kavte	Kuyruğun alt tarafında yere kadar açılan bir kapı: araçlar ambara girebilir, yük içeri ve dışarı yuvarlanabilir. Askeri nakliye uçaklarında ve bazı kargo uçaklarında bulunur.
+1884sz1	Kısa mesafede kalkış ve iniş (STOL)
+yg7h91	Kısa bir mesafede, çoğu zaman çim ya da çakıl üzerinde kalkıp inebilmek. Düşük hızda iyi taşıyan bir kanat, güçlü motorlar ve sağlam, yumuşak bir iniş takımı gerekir.
+2svee7	Yük sorumlusu (loadmaster)
+1llcv8n	Yükten sorumlu ekip üyesi: uçak dengede kalsın diye her yükün nereye konacağı, nasıl bağlanacağı ve havadan atma için rampanın açılması.
+ndlpf2	Havadan atma
+1fgdg4t	Uçuştaki bir uçaktan malzeme ya da insanları paraşütle indirmek; genellikle açık arka rampadan ya da yan kapılardan, pist olmayan yerlere.
+7ucr4w	Termik
+1lgnx3y	Güneşin ısıttığı bir tarla ya da kasaba gibi bir yerden yükselen sıcak hava sütunu. Planörler tırmanmak için içinde daire çizer, çoğu zaman saniyede birkaç metre yükselir, sonra bir sonrakine süzülür.
+152c8rx	Süzülme oranı
+jx16vm	Bir hava aracının motorsuz, kaybettiği her metre irtifa için ne kadar ileri süzüldüğü. İyi bir planör 40 ile 60 arasındadır, yani 1 km yükseklikten 40 km ya da daha fazla süzülebilir; bir yolcu uçağı yaklaşık 17'dir.
+1glgoel	Uçak çekişi ve vinçle kalkış
+1kczz8r	Bir planörü havalandırmanın iki yaygın yolu. Uçak çekişinde küçük bir uçak onu bir halatla yaklaşık 600 m'ye çeker; vinçle kalkışta uzun bir kablo hızla sarılır ve planör bir uçurtma gibi dik tırmanarak yaklaşık 400 m'ye çıkar.
+iy3md3	Variometre
+e91flo	Bir hava aracının ne hızla tırmandığını ya da alçaldığını gösteren alet; genellikle tırmanırken tizleşen bir ses çıkarır. Planör pilotları yükselen havayı onunla bulur.
+t2q3ft	Çift motorlu helikopter
+agn05z	Helikopter sabit kanatlar yerine dönen rotor palalarıyla uçar. Dikine kalkar, bir noktanın üzerinde havada asılı kalır ve bir çatıya, gemiye ya da dağ yamacına iner. Bu helikopterin iki motoru, iki pilotu ve on kişiye kadar yeri var: kurtarma, polis, ambulans ya da açık deniz uçuşları için.
+ss7ia8	rotorlar dönerken yaklaşık 13 m
+12ga8k6	Rotor çapı
+y7do5z	yaklaşık 11 m
+t66nt5	yaklaşık 4 m
+1quas09	iki pilot ve 10 yolcuya kadar
+14l5kao	iki turboşaft
+mrohyn	yaklaşık 240 km/sa
+1906bg7	yaklaşık 650 km
+12azxxr	yaklaşık 3,5 ile 4 t
+1c55cnx	Airbus H145, Bell 429
+1s0vbfz	Ana rotor palaları
+1q7rvfg	Kabinin üzerinde dönen dört uzun, ince kanat; her biri yaklaşık 5,5 m. Dönerken uçuşun her yönünde taşıma kuvveti üretirler, böylece helikopter dikine tırmanabilir, havada asılı kalabilir ve ileri, geri ya da yana uçabilir.
+14jiru6	Rotor göbeği ve mili
+1q77dse	Mil, dişli kutusundan çıkıp rotoru döndüren sağlam şafttır; üstündeki göbek palaları tutar. Göbekteki menteşeler ya da esnek parçalar, her palanın dönerken aşağı yukarı çırpmasına ve açısını değiştirmesine izin verir.
+18wnczq	Milin çevresinde iki halka: biri rotorla birlikte döner, diğeri dönmez. Pilotun kumandaları alttaki halkayı eğer ve kaldırır; çubuklar bu hareketi her palaya taşır ve palanın açısını dönerken değiştirir.
+13ka9cs	Ana dişli kutusu
+1a942vw	Motorların dakikada binlerce devirlik hızlı dönüşünü rotorun birkaç yüz devirlik yavaş dönüşüne düşürür. Kuyruk rotoru şaftını da döndürür. Helikopterin kalbidir: arızalanırsa rotor durur.
+16yc2m3	Motorlar (turboşaft)
+1fquvjo	Çatıdaki iki küçük gaz türbini. Jet motorunun aksine neredeyse hiç itki üretmezler: tüm güçleri dişli kutusunu çeviren bir şaftı döndürür. Biri arızalanırsa diğeri tek başına helikopteri uçurabilir.
+1wzt4si	Hava girişleri
+1o6o92k	Motor kaportasının önündeki, motorların nefes aldığı açıklıklar. Elekler ya da filtreler kumu, kuşları ve karı dışarıda tutar; tarlalara ve çatılara inen bir makinede bu önemlidir.
+1sr1gi	Egzozlar
+itge5b	Motorlardan çıkan sıcak gaz, kaportanın arkasındaki iki kısa borudan yana ve yukarı doğru çıkar; böylece kuyruk konisine üflenmez.
+dubog0	Önde yan yana iki pilot koltuğu; çevrede ve aşağıda büyük camlar var, böylece pilotlar havada asılı kalırken ve inerken yeri görür. Birçok helikopter tek pilotla da uçurulabilir.
+1tcdedj	Pilotların ayaklarının altına kadar inen büyük, kavisli ön camlar. Yere yakın havada asılı kalırken aşağıyı ve yanları görmek, ileriyi görmek kadar önemlidir.
+1mph0xh	Siklik ve kolektif
+r7s49r	İki ana kumanda. Siklik, dizlerin arasındaki bir çubuktur ve ileri, geri ya da yana uçmak için rotor diskini eğer. Kolektif, sol eldeki bir koldur ve tırmanmak ya da alçalmak için bütün palaların açısını birden değiştirir.
+h2l2cy	Kabin
+15hk2ef	Pilotların arkasındaki bölüm; on kişiye kadar koltuk var ve bir sedye ya da yük taşımak için sökülebilir. Düz taban alçaktadır, böylece insanlar yerden binebilir.
+4b943	Sürgülü kapı
+12cc4e5	Her yanda, gövde boyunca geriye kayan büyük bir kapı. Uçuşta vinçle kurtarma için ya da rotor dönerken yükleme için açılabilir.
+5tszlb	Kabin tabanının altında, sert bir inişte en güvende oldukları yerde. Depolar sızdırmadan yırtılacak şekilde yapılır; bu, bir kazadan sonra yangını önlemeye yardım eder.
+n4fyqe	Kuyruk konisi
+2rfabc	Kuyruk rotorunu çok geride taşıyan uzun, ince kol; orada küçük bir yan itme büyük bir döndürme etkisi yapar. Çoğunlukla boştur: üstünde tahrik şaftı olan bir borudur.
+1nzd7z3	Kuyruk rotoru tahrik şaftı
+tr4xa2	Kuyruk konisinin üstü boyunca uzanan, ana dişli kutusunun döndürdüğü uzun bir şaft. Motorlar dursa bile, ana rotor döndükçe kuyruk rotorunu döndürür.
+1jxa9j	Kuyruk rotoru
+flcl8i	Kuyruğun yanında yana doğru üfleyen küçük bir rotor. Helikopterin ana rotorun ters yönünde dönmesini önler. Pilot pedallarla pala açısını değiştirerek burnu sola ya da sağa çevirir.
+v9qs67	Kuyruk dişli kutusu
+rb799m	Dikey stabilizenin tepesindeki küçük bir dişli kutusu; kuyruk rotorunu çevirebilmek için şafttan gelen hareketin yönünü değiştirir.
+b3p2xq	Dikey stabilize
+mire3d	Kuyruk konisinin ucundaki dikey yüzey. Kuyruk rotorunu taşır ve hızlı ileri uçuşta kendisi de yana itecek şekilde biçimlendirilmiştir; böylece kuyruk rotorunun işi azalır.
+1pp2vjx	Kuyruk konisine çapraz takılı küçük, sabit bir kanat. İleri uçuşta gövdeyi düz tutar; helikopter hızlandıkça burnun aşağı düşmesini önler.
+1pb8b30	İniş kızakları
+hm7f9h	Tekerlek yerine iki uzun boru; gövdeye, sert bir inişi yumuşatmak için biraz esneyen kavisli çapraz borularla bağlanır. Kızaklar hafif ve basittir, çimde, karda ya da bir çatıda işe yarar; yerde ilerlemek için helikopter havada asılı kalarak gider.
+105p58q	Yük kancası
+1vwvn2p	Karnın altında, rotorun tam altında, kabloya asılı yükler için bir kanca: inşaat malzemesi, yangın söndürme için su kovası. Pilot yükü bir düğmeyle bırakabilir.
+1wjfy0f	Kurtarma vinci
+1ae06z5	Kapının üstünde bir kol üzerindeki vinç. Çelik kablosu bir kurtarıcıyı indirir ve helikopter üstlerinde havada asılı dururken insanları denizden, dağdan ya da selden yukarı çeker.
+1qy69zi	Tel kesiciler
+11955xl	Burnun üstünde ve altında keskin bıçaklar. Alçak uçan bir helikopter hiç görmediği elektrik hatlarına çarpabilir; kesiciler teli, rotora takılmadan önce onu kesen bir bıçağa yönlendirir.
+8c0ksx	Kuyruk konisinde ve gövdenin altında küçük kanatçık antenler: telsizler, hava trafik kontrol radarına cevap veren transponder ve uydu navigasyon alıcısı için.
+jgd3p0	Işıklar
+6g7014	Üstte ve altta, rotor döndükçe yanan kırmızı yanıp sönen birer ikaz ışığı ve stabilizenin uçlarında kırmızı ve yeşil seyrüsefer ışıkları. Burnun altındaki bir projektör geceleri yeri aydınlatır.
+gcuici	Yukarıdan bakınca dönen palalar neredeyse helikopterin tamamı kadar uzun, yaklaşık 11 m çapında bir disk oluşturur. Yerdeki herkes ondan uzak durur.
+xntdxg	Yukarıdan bakınca kuyruk rotoru, dikey stabilizenin sol yanında ince bir bulanıklıktır.
+wq5wn7	Kızaklar birbirinden uzak durur; bu, helikopteri eğimli ya da yumuşak zeminde sabit tutar.
+5ekv4u	Arkadan bakınca kuyruk konisi küçük, yuvarlak bir borudur; gövde ve motorları çok daha geniştir.
+1n14iuf	Askeri nakliye uçağı
+133rl1u	Askeri nakliye uçağı (airlifter)
+1tjcy6a	Araçları, malzemeyi ve insanları düzgün bir havalimanı olmayan yerlere taşımak için yapılmış büyük, dayanıklı bir nakliye uçağı. Yüksek kanadı, dört turboprop motoru ve yumuşak lastikleri sayesinde yaklaşık 1 km'lik çim ya da çakıl bir pist ona yeter; kuyruğundaki rampadan kamyonlar doğrudan içeri girer. Afet bölgelerine yardım malzemesi de taşır.
+1xt9dtm	yaklaşık 30 m
+1f3fwed	yaklaşık 40 m
+88ptda	yaklaşık 11,5 m
+1erocr8	iki pilot ve bir yük sorumlusu
+1o034up	dört turboprop
+18i2xc5	Faydalı yük
+1lw8tkk	yaklaşık 20 t
+qmqe2h	yaklaşık 550 ile 650 km/sa
+9h2lx4	20 t ile yaklaşık 4.000 km
+66x4ma	yaklaşık 70 ile 80 t
+w9d5ub	Lockheed C-130 Hercules, Airbus A400M
+ej1yd2	İki pilot önde, ambarın çok üstünde oturur. Ayaklarının yanında, aşağıdaki ek camlar burnun hemen altındaki yeri gösterir; bu, kısa ve bozuk bir piste inerken işe yarar.
+zajulm	Yakıt ikmal probu
+12rae58	Burnun üstünde uzun bir boru. Uçuşta uçak onu bir tanker uçağın arkasından sarkan bir hortuma sokar, yakıt alır ve inmeden uçmaya devam eder.
+2ootfc	Ekip kapısı
+1vbi7nt	Uçuş güvertesinin arkasında, sol yanda ekip için bir kapı. Birçok nakliye uçağında aşağı doğru açılır ve basamakları içine yapılmıştır.
+10fd2u0	Kargo ambarı
+7r0acr	İçinde sabit koltuk olmayan tek, uzun bir oda: yaklaşık 3 m eninde, o kadar da yüksek ve bir şehir otobüsü kadar uzun. Araç, palet, duvarlar boyunca katlanır koltuklarda yaklaşık 90 asker ya da yaralılar için sedye taşıyabilir.
+zm9214	Kargo tabanı
+16jszfd	Çok sağlam bir taban: paletler kolayca kaysın diye ters çevrilebilen sıra sıra makaralar ve yükü bağlamak için her yarım metrede bir halka. Yerden yalnızca yaklaşık 1 m yüksektedir, bir kamyon kasası kadar.
+192siq7	Araç
+zqyql7	Kamyonlar, ambulanslar ve diğer araçlar rampadan doğrudan içeri girer ve uçak fren yaptığında ya da döndüğünde kaymasınlar diye tabana zincirlenir.
+1wdmia8	Ambarın arkası yere kadar açılır ve bir rampa olur; araçlar girip çıkar, yükler yuvarlanarak iner. Uçuşta da, tabanla aynı hizada açılarak yükleri paraşütle atmak için kullanılabilir.
+86dua3	Üst rampa kapısı
+78uuau	Rampanın üstündeki kapı. Büyük araçlar ve paraşütle çıkan yükler için açıklığı yeterince yüksek yapmak üzere yukarı, kuyruğun içine doğru açılır.
+1tmxue8	Paraşütçü kapıları
+o0ua8z	Ambarın arkasında, rampanın hemen önünde her yanda bir kapı. Paraşütçüler sıra hâlinde, yaklaşık saniyede bir, buradan atlar; kapının önündeki bir saptırıcı onları hava akımından korur.
+1zfopt	Gövdenin üstünde düz bir kanat, yüksek kanat. Motorları ve pervaneleri bozuk pistlerdeki taşların ve tozun çok üstünde tutar ve altındaki ambarı uzun, alçak tek bir tüp olarak bırakır.
+1voeyys	Motorlar (turboprop)
+ldgdth	Her biri bir dişli kutusuyla bir pervane döndüren dört gaz türbini. Turboproplar düşük hızda güçlü çeker; bu, ağır bir uçağın kısa bir pistten kalkmasını sağlar ve yolda jetlerden daha az yakıt yakarlar.
+vix7q5	Pervaneler
+pyl4ji	Her motorda kompozitten altı ile sekiz kavisli pala. Açıları uçuşta motoru en iyi devrinde tutacak şekilde değişir; inişte ters dönerek uçağı kısa mesafede durdururlar.
+1rd48un	Her yanda, biri ötekinin arkasında iki sıra büyük, yumuşak lastik. Ağırlığı yayarlar; böylece uçak çime, kuma ya da çakıla batmadan inebilir.
+654boa	İniş takımı yan gövdeleri
+30m2zc	Gövdenin alt yanlarında, ana iniş takımı katlandığında onu barındıran şişkinlikler. Takımı ambarın dışında tutmak tabanı düz ve alçak bırakır.
+xez8rh	Uçuş güvertesinin altında, kokpitten yönlendirilen iki tekerlek. Ana takım gibi, inişli çıkışlı, asfaltsız pistlere dayanacak kadar sağlam yapılmıştır.
+13cltqj	Dikey stabilizenin pedallarla hareket ettirilen menteşeli arka kısmı. Burnu sola ya da sağa çevirir. Dört motorlu pervaneli bir uçakta büyüktür; dıştaki bir motor durursa uçağı düz tutmak için.
+qhm3m7	Bu uçakta yatay stabilize dikey stabilizenin tepesinde durur: T-kuyruk. Orada kanattan ve pervanelerden gelen çalkantılı havadan, açık rampadan ve ambardan çıkan yüklerden uzaktır.
+14e0b1a	Sol yan gövdenin önünde küçük bir türbin. Yerde elektrik ve hava verir, motorları çalıştırır, yer desteği olmayan havaalanlarında rampayı ve kargo sistemlerini çalıştırır.
+9u1pr3	Sol kanat ucunda kırmızı, sağda yeşil ve kuyrukta beyaz bir ışık: bir gemidekiyle aynı renkler. Geceleri diğer pilotlara uçağın hangi yöne gittiğini gösterir.
+1wf54lc	Uçağın gövdesi: araçlar sığsın diye içi neredeyse kare, tabanı alçak, arkası rampaya yer açmak için yukarı kalkık. Basınçlandırılmıştır, ama ambar çoğu zaman bir yolcu kabininden daha serin ve gürültülüdür.
+rnzrkm	Yukarıdan bakınca yan gövdeler, kanadın altında, gövdenin her iki yanından biraz dışarı taşar.
+1m1dokr	Önden bakınca dört pervane, gövdenin yüksekliğinden daha geniş dönen pala diskleridir. İç ve dış çiftler hiçbir zaman üst üste gelmez.
+n8acxf	Önden bakınca yakıt ikmal probu, uçuş güvertesinin üstünde, sol yanda kısa bir borudur.
+1by6udr	Arkadan bakınca kapalı rampayı ve üstündeki üst kapıyı görürsün. İkisi birlikte ambarın arka duvarıdır ve havadan atma için uçuşta ikisi de açılır.
+1crijk	Planör
+skfmis	Planör
+xwbeoy	Motoru olmayan bir hava aracı. Bir uçak ya da vinç onu havaya çeker; sonra yavaşça alçalarak süzülür ve yükselen sıcak havada daire çizerek yeniden tırmanır. Hava iyiyse planörler bir günde, yalnızca güneş ışığıyla yüzlerce kilometre uçar.
+kuq9at	yaklaşık 15 ile 18 m
+u29l03	bir ya da iki, arka arkaya
+1c6lasb	yok
+ew7p4j	yaklaşık 40 ile 60
+1pbfr0o	yaklaşık 300 ile 600 kg
+1u8lzbh	yaklaşık 90 ile 150 km/sa
+16ov2g0	Schempp-Hirth Discus, Schleicher ASK 21
+1y1igvg	Uçtan uca 15 ile 18 m, planörün boyunun iki katından uzun, çok uzun ve ince kanatlar. Uzun, ince kanatlar en az enerji kaybeder; böylece planör durgun havada saniyede yalnızca yaklaşık yarım metre alçalır.
+1qokbxn	Hava frenleri
+1jwxulg	Pilot mavi bir kolu çektiğinde her kanadın üstünden ve altından yükselen metal paletler. Taşıma kuvvetini bozar ve sürüklemeyi artırırlar; böylece planör dik alçalıp kısa bir tarlaya inebilir. Burada açık çizildi.
+8q35qw	Her kanadın dış arka kenarında, planörü bir dönüşe yatırmak için zıt yönlerde hareket eden uzun menteşeli şeritler. Planörler yükselen havada daire çizerek çok döner.
+1nm1w89	Kanopi
+q0pe0r	Tüm kokpitin üstünde, yandan ya da önden menteşeli, tek büyük şeffaf bir fanus. Pilota neredeyse her yönü gösterir; aynı yükselen havada birçok planör birlikte daire çizerken bu önemlidir.
+1ytigjq	Arka arkaya bir ya da iki koltuk; gövde ince kalsın diye pilotlar yarı uzanarak oturur. Eğitimde kullanılan iki kişilik bir planörde öğretmen arkada oturur ve ikinci bir kumanda takımı vardır.
+1mzeh6r	Gösterge paneli ve variometre
+nfxl1v	Birkaç gösterge: hız, irtifa, pusula, bir telsiz ve en önemlisi, planörün yükselip yükselmediğini gösteren ve tırmanırken daha hızlı bipleyen variometre. Birçok planörde rota için küçük bir bilgisayar da vardır.
+w4zm7w	Çekme kancaları
+mewnlt	Kalkış kablosu için kancalar: burunda uçak çekişi için bir tane, karın altında vinç için bir tane. Pilot bırakmak için sarı bir topuzu çeker; çekiş arkadan gelirse kanca kendiliğinden açılır.
+et8xmf	Ana tekerlek
+cf0jok	Gövdenin ortasının altında, çoğu zaman uçuşta katlanan, freni olan tek bir tekerlek. Yerde planör, bir kanat ucu aşağıda, onun üzerinde durur.
+19x81t4	Kuyruk tekerleği
+1o1gnjf	Kuyruğun altında küçük bir tekerlek ya da yalnızca bir kızak. Yerde ve planör elle ya da bir arabanın arkasında çekilirken gövdeyi korur.
+4635nv	Kanat ucu kızakları
+1kdo449	Her kanat ucunun altında küçük kızaklar ya da tekerlekler. Planörün tek ana tekerleği vardır, bu yüzden hep bir kanat ucunun üzerinde durur; kalkışın başında bir yardımcı kanadı düz tutarak yanında koşar.
+1k40ozn	İnce kuyruk konisinin ucundaki dikey yüzey. Bir okun tüyleri gibi planörün hava akımına dönük kalmasını sağlar.
+10mmlby	Dikey stabilizenin pedallarla hareket ettirilen menteşeli arka kısmı. Dönüşte pilot onu kanatçıklarla birlikte kullanır; böylece planör yana kaymadan düzgün döner.
+n48241	Dikey stabilizenin tepesindeki küçük kanat: T-kuyruk. Orada bir tarla inişinde çimden ve ekinlerden uzak kalır.
+yb8fya	Yatay stabilizenin çubukla hareket ettirilen menteşeli arka kısmı. Burnu ve onunla birlikte hızı kaldırır ya da indirir: daha hızlı uçmak için burun aşağı, daha yavaş uçmak için burun yukarı.
+kthnkt	Toplam enerji sondası
+h0hu4j	Dikey stabilizeden ileri doğru uzanan, variometreye bağlı ince bir boru. Variometrenin yalnızca gerçek yükselen ya da alçalan havayı göstermesini sağlar; pilotun burnu kaldırıp yavaşlayarak elde ettiği tırmanışı göstermez.
+1m8m5aq	Su safrası depoları
+qmo6v	Kanatların içinde, yaklaşık 200 litreye kadar suyla doldurulabilen depolar ya da torbalar. Daha ağır bir planör aynı süzülme açısıyla daha hızlı uçar; bu, güçlü termik günlerinde işe yarar. Su inişten önce boşaltılır.
+2xygsh	Yaw ipi
+1i34whh	Pilotun önünde, kanopiye yapıştırılmış kısa bir yün parçası. Dümdüz geriye uçuşuyorsa planör hava akımına tam karşı uçuyordur; yana dönükse pilot istikamet dümeni verir. Var olan en basit göstergedir.
+15m8ro6	Çubuğun yanında, irtifa dümeni kumandalarına bir yay ayarlayan küçük bir kol. Pilot planörü istediği hıza trimler; böylece planör o hızda elleri bırakılmış uçar.
+4gypvg	Paraşüt
+170bghy	Planör pilotları paraşütü koltuğun sırt yastığı olarak takar. Başka bir planörle çarpışma gibi nadir acil durumlar içindir.
+1gjkqm	Pilotlar için ince bir gövde ve ince bir kuyruk konisi; cam ya da karbon elyaftan yapılır ve pürüzsüz parlatılır, çünkü her parça sürükleme irtifaya mal olur.
+176vjgi	Yukarıdan kanatların ne kadar uzun ve ince olduğunu görürsün: açıklıkları gövde boyunun iki katından fazladır ve dardırlar, kökte 1 m'den az.
+qgkn4z	Önden bakınca toplam enerji sondası, dikey stabilizenin önünde, kuyruğun hemen altında küçük bir borudur.
+1qt0clb	Arkadan küçük kuyruk tekerleğini görürsün; ana tekerlek onun arkasında, kokpitin altında gizlidir.
