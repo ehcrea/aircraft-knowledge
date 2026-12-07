@@ -963,10 +963,11 @@ const TOUCH = typeof matchMedia === 'function' && matchMedia('(hover: none)').ma
 // Group headings for entries without a kicker of their own.
 const KICK = { };
 /*H3D*/
-// Aircraft in 3D, drawn with WebGL and no library: narrowbody(), widebody() and turboprop() each build a whole aircraft
-// from a short spec in the units of its side view (tools/drawings/<id>.py), so part numbers match the drawings. The skin
-// on the near side of the fuselage and over the left wing's fuel tank peels away; Spread apart pulls the parts away from
-// each other. Drag turns a model, pinch or Ctrl + wheel zooms, a tap or click picks a part. Installed by model3d.py.
+// Aircraft in 3D, drawn with WebGL and no library: narrowbody(), widebody(), turboprop(), jumbo(), regionaljet() and
+// trainer() each build a whole aircraft from a short spec in the units of its side view (tools/drawings/<id>.py), so
+// part numbers match the drawings. The skin on the near side of the fuselage and over the left wing's fuel tank peels
+// away; Spread apart pulls the parts away from each other. Drag turns a model, pinch or Ctrl + wheel zooms, a tap or
+// click picks a part. Installed by model3d.py.
 const H3D = (() => {
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -1086,8 +1087,8 @@ const H3D = (() => {
     // fuselage: radome, the skin (its near half peels away), the end caps
     const F = S.fus.map(([x, t, b]) => [x, t, b, Math.min(S.hw, (b - t) / 2)]), p = S.p;
     loft(F, 0, 28, (x, a) => {
-      if (x > S.radome) return { n: p.radome, co: '#D9DEE1', ci: IN, nl: true };
       const near = Math.cos(a) > 0.05 && x > S.cut[0] && x < S.cut[1];
+      if (x > S.radome) return { n: p.radome, co: '#D9DEE1', ci: IN, nl: true, tag: near ? 1 : 0, cut: near };
       return { n: p.fus, co: Math.sin(a) < -0.45 ? SKIN2 : SKIN, ci: IN, tag: near ? 1 : 0, cut: near, nl: true };
     });
     disc(F[0][0], F[0].slice(1), 0, 14, { n: p.apu || p.fus, co: DARK });
@@ -1095,34 +1096,34 @@ const H3D = (() => {
     for (const f of S.fair || []) loft(f.st, f.z, 18, (x, a) => ({ n: f.n, co: f.co || '#E2E6E3', ci: IN, tag: f.peel && Math.cos(a) > 0.05 ? 1 : 0, cut: !!f.peel, nl: true }));
     // windows, doors and the flight deck windows, on both sides
     const nearTag = (sg) => (sg > 0 ? 1 : 0);
-    for (const x of S.win.xs) for (const sg of [1, -1])
-      decal(F, 0, [[x, S.win.y0], [x + S.win.w, S.win.y0], [x + S.win.w, S.win.y1], [x, S.win.y1]], sg, { n: p.cabin, co: GLASS, nl: true, tag: nearTag(sg) });
+    for (const w of [].concat(S.win || [])) for (const x of w.xs) for (const sg of [1, -1])
+      decal(F, 0, [[x, w.y0], [x + w.w, w.y0], [x + w.w, w.y1], [x, w.y1]], sg, { n: w.n || p.cabin, co: GLASS, nl: true, tag: nearTag(sg) });
     for (const [n, x0, x1, y0, y1, sides] of S.doors) for (const sg of sides === 'l' ? [1] : [1, -1]) {
       decal(F, 0, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], sg, { n, co: '#E4E9EB', tag: nearTag(sg) });
       const xm = (x0 + x1) / 2, dw = Math.min(4, (x1 - x0) / 4);
       A([[xm - dw, y0 + 7, 0], [xm + dw, y0 + 7, 0], [xm + dw, y0 + 15, 0], [xm - dw, y0 + 15, 0]].map(([x, y]) => onLoft(F, 0, x, y, sg, 0.9)), { n, co: GLASS, nl: true, tag: nearTag(sg), ref: [xm, (sec(F, xm)[0] + sec(F, xm)[1]) / 2, 0] });
     }
-    {
+    if (S.ck) {
       const ck = S.ck, pane = (x0, x1, a0, a1) => { const s0 = sec(F, x0), s1 = sec(F, x1); A([rp(x0, s0, a0, 0, 1.008), rp(x1, s1, a0, 0, 1.008), rp(x1, s1, a1, 0, 1.008), rp(x0, s0, a1, 0, 1.008)], { n: p.deck, co: GLASS, nl: true, ref: [x0, (s0[0] + s0[1]) / 2, 0] }); };
       pane(ck[0], ck[1], 0.45, 0.8); pane(ck[0], ck[1], PI - 0.8, PI - 0.45);
       for (const [a0, a1] of [[-0.78, -0.3], [-0.24, 0.24], [0.3, 0.78]]) pane(ck[1] + 2, ck[2], PI / 2 + a0, PI / 2 + a1);
     }
     // inside: the cabin floor, seats, holds, galleys and bays, the flight deck, the pressure bulkhead
-    {
-      const fl = S.floor, xs = []; for (let x = fl.x0; x < fl.x1; x += 30) xs.push(x); xs.push(fl.x1);
+    for (const dk of S.decks || [{ floor: S.floor, seats: S.seats }]) {
+      const fl = dk.floor, cn = dk.n || p.cabin, xs = []; for (let x = fl.x0; x < fl.x1; x += 30) xs.push(x); xs.push(fl.x1);
       const half = (x) => { const s = sec(F, x), yc = (s[0] + s[1]) / 2, ry = (s[1] - s[0]) / 2; return s[2] * Math.cos(Math.asin(Math.max(-1, Math.min(1, (yc - fl.y) / ry)))) - 1; };
-      for (let i = 1; i < xs.length; i++) { const a = xs[i - 1], b = xs[i]; A([[a, fl.y, -half(a)], [b, fl.y, -half(b)], [b, fl.y, half(b)], [a, fl.y, half(a)]], { n: p.cabin, co: FLOOR, ci: IN, ref: [a, fl.y + 10, 0], nl: true }); }
-      const se = S.seats;
+      for (let i = 1; i < xs.length; i++) { const a = xs[i - 1], b = xs[i]; A([[a, fl.y, -half(a)], [b, fl.y, -half(b)], [b, fl.y, half(b)], [a, fl.y, half(a)]], { n: cn, co: FLOOR, ci: IN, ref: [a, fl.y + 10, 0], nl: true }); }
+      const se = dk.seats;
       for (let x = se.x0; x <= se.x1; x += se.pitch) {
         if ((se.skip || []).some(([a, b]) => x > a && x < b)) continue;
         for (const [z0, z1] of se.blocks) {
-          box(x, x + se.pitch * 0.5, fl.y - se.h * 0.4, fl.y, z0, z1, { n: p.cabin, co: SEAT, nl: true }, 'bot');
-          box(x - 1.5, x + 2, fl.y - se.h, fl.y - se.h * 0.4, z0, z1, { n: p.cabin, co: SEATB, nl: true }, 'bot');
+          box(x, x + se.pitch * 0.5, fl.y - se.h * 0.4, fl.y, z0, z1, { n: cn, co: SEAT, nl: true }, 'bot');
+          box(x - 1.5, x + 2, fl.y - se.h, fl.y - se.h * 0.4, z0, z1, { n: cn, co: SEATB, nl: true }, 'bot');
         }
       }
     }
     for (const [n, x0, x1, y0, y1, z0, z1, co] of S.boxes) box(x0, x1, y0, y1, z0, z1, { n, co });
-    disc(S.bh.x, sec(F, S.bh.x), 0, 20, { n: S.bh.n, co: '#A7B8C2' }, 0.97);
+    if (S.bh) disc(S.bh.x, sec(F, S.bh.x), 0, 20, { n: S.bh.n, co: '#A7B8C2' }, 0.97);
     // wings, with the fuel tank inside the left one
     const wat = surf(S.wing);
     if (S.winglet) for (const sg of [1, -1]) plate(S.winglet.pts, S.winglet.z * sg, 2.5, { n: S.winglet.n, co: WINGC });
@@ -1136,18 +1137,23 @@ const H3D = (() => {
       annulus(e.body[0][0], e.y, z, e.noz[e.noz.length - 1][1], e.body[0][1], { n: p.rev, co: DARK });
       disc(e.body[e.body.length - 1][0] - 6, [e.y - e.fan, e.y + e.fan, e.fan], z, 20, { n: p.eng, co: DARK });
       loft(round(e.spin, e.y), z, 12, () => ({ n: p.eng, co: '#E2E6E3', nl: true }));
-      plate(e.pylon, z, 4, { n: p.pylon, co: '#B9C3C9' });
+      // a pylon under a wing is a plate; one on the side of the rear fuselage is a box [x0, x1, y0, y1, z0, z1]
+      if (e.pbox) { const [x0, x1, y0, y1, z0, z1] = e.pbox; box(x0, x1, y0, y1, Math.min(z0 * sg, z1 * sg), Math.max(z0 * sg, z1 * sg), { n: p.pylon, co: '#B9C3C9' }); }
+      else plate(e.pylon, z, 4, { n: p.pylon, co: '#B9C3C9' });
     }
-    for (const e of S.props || []) for (const sg of [1, -1]) {
-      const z = e.z * sg;
-      loft(e.st, z, 20, () => ({ n: p.eng, co: NAC, ci: LIP, nl: true }));
-      disc(e.st[e.st.length - 1][0], e.st[e.st.length - 1].slice(1), z, 16, { n: p.eng, co: NAC });
-      decal(e.st, z, e.exh, sg, { n: p.exh, co: DARK, nl: true });
-      loft(round(e.spin, e.y), z, 14, () => ({ n: p.prop, co: '#E2E6E3', nl: true }));
-      for (let i = 0; i < 6; i++) {
-        const th = i * PI / 3 + 0.3 * sg, ca = Math.cos(th), sa = Math.sin(th);
+    // propellers: in a nacelle on each wing, or one on the nose (z = 0, no nacelle); bl blades, c the half chord at the root
+    for (const e of S.props || []) for (const sg of e.z ? [1, -1] : [1]) {
+      const z = e.z * sg, nb = e.bl || 6, c0 = e.c || 5, r0 = e.r0 || 9;
+      if (e.st) {
+        loft(e.st, z, 20, () => ({ n: p.eng, co: NAC, ci: LIP, nl: true }));
+        disc(e.st[e.st.length - 1][0], e.st[e.st.length - 1].slice(1), z, 16, { n: p.eng, co: NAC });
+        decal(e.st, z, e.exh, sg, { n: p.exh, co: DARK, nl: true });
+      }
+      loft(round(e.spin, e.y), z, 14, () => ({ n: p.spin || p.prop, co: '#E2E6E3', nl: true }));
+      for (let i = 0; i < nb; i++) {
+        const th = i * 2 * PI / nb + 0.3 * sg, ca = Math.cos(th), sa = Math.sin(th);
         const pt = (r, c) => [e.x + c * 0.55, e.y - r * ca + c * 0.83 * sa, z + r * sa + c * 0.83 * ca];
-        A([pt(9, -5), pt(e.r, -2.5), pt(e.r, 2.5), pt(9, 5)], { n: p.prop, co: DARK });
+        A([pt(r0, -c0), pt(e.r, -c0 / 2), pt(e.r, c0 / 2), pt(r0, c0)], { n: p.prop, co: DARK });
       }
     }
     // tail
@@ -1157,16 +1163,15 @@ const H3D = (() => {
     surf(S.stab);
     // landing gear
     for (const g of S.gear) for (const sg of g.mirror ? [1, -1] : [1]) {
-      const [x0, x1, y0, y1, z] = g.strut;
-      box(x0, x1, y0, y1, z * sg - 2, z * sg + 2, { n: g.n, co: LIP });
-      if (g.beam) box(g.beam[0], g.beam[1], g.beam[2], g.beam[3], z * sg - 2, z * sg + 2, { n: g.n, co: LIP });
+      if (g.strut) { const [x0, x1, y0, y1, z] = g.strut; box(x0, x1, y0, y1, z * sg - 2, z * sg + 2, { n: g.n, co: LIP }); }
+      if (g.beam) box(g.beam[0], g.beam[1], g.beam[2], g.beam[3], g.strut[4] * sg - 2, g.strut[4] * sg + 2, { n: g.n, co: LIP });
       for (const x of g.x) for (const wz of g.zs) wheel(x, g.y, wz * sg, g.r, g.w, { n: g.n, co: DARK });
     }
     // lights, antennas, pitot tubes, extras
     for (const [n, x, y, z, co, host] of S.lights) box(x - 2.5, x + 2.5, y - 2.5, y + 2.5, z - 2.5, z + 2.5, { n, co, host, nl: true });
     for (const pts of S.ant) plate(pts, 0, 1.2, { n: p.ant, co: LIP });
-    { const [x0, x1, y] = S.pitot; for (const sg of [1, -1]) { const z = onLoft(F, 0, x0 + 4, y, sg, 0)[2]; box(x0, x1, y - 1, y + 1, Math.min(z, z + 3 * sg), Math.max(z, z + 3 * sg), { n: p.pitot, co: DARK, nl: true }); } }
-    if (S.extra) S.extra({ A, box, plate });
+    if (S.pitot) { const [x0, x1, y] = S.pitot; for (const sg of [1, -1]) { const z = onLoft(F, 0, x0 + 4, y, sg, 0)[2]; box(x0, x1, y - 1, y + 1, Math.min(z, z + 3 * sg), Math.max(z, z + 3 * sg), { n: p.pitot, co: DARK, nl: true }); } }
+    if (S.extra) S.extra({ A, box, plate, decal, F, sec, rp, onLoft, wheel });
 
     const anch = {}; for (const k in S.anch) { const w = W(S.anch[k]); anch[k] = [w, exOf({ n: +k }, w)]; }
     const TAG = {}, open = {}, low = {};
@@ -1318,6 +1323,199 @@ const H3D = (() => {
       ex: { 1: [70, 0, 0], 5: [0, -40, 0], 6: [0, 0, 30], 19: [0, 0, 30], 9: W1, 10: W1, 16: W1, 17: W1, 18: W1, 28: W1, 11: [0, -20, 110], 12: [60, -20, 110], 13: [0, -20, 110],
         14: [0, -45, 40], 15: [0, -25, 30], 22: [-40, 60, 0], 23: [-70, 60, 0], 24: T1, 25: [-70, 40, 60], 29: [0, 25, 0] },
       T: [505, 210, 0], cam: { home: { yaw: -0.62, pitch: 0.36 }, D: 2600, fw: 1080, fh: 600, narrow: { yaw: -1.2, pitch: 0.45, fw: 660, fh: 700 } },
+    });
+  }
+
+  function jumbo() {
+    const LE = (d) => 560 - (d - 14) * 0.65, TE = (d) => 492 - (d - 14) * 0.295, conv = (x) => 899 - (642 - x) * 3.07, k = 3.07, Z = (d) => d * k;
+    const MAIN = [856, 742, 560, 410, 236], UP = [800, 560, 330], xs = [], ux = [];
+    for (let x = 232; x < 846; x += 11) if (!MAIN.some((d) => Math.abs(x - d) < 16)) xs.push(x);
+    for (let x = 300; x < 830; x += 11) if (!UP.some((d) => Math.abs(x - d) < 16)) ux.push(x);
+    const W1 = [0, 10, 110], T1 = [-60, 0, 70];
+    // the wide-body's engine, moved back or forward by dx and hung with its centre at y
+    const eng = (dx, y, z) => { const dy = y - 279, b = (l) => l.map(([x, r]) => [x + dx, r]);
+      return { y, z, body: b([[504, 17], [520, 19], [548, 22], [590, 23], [600, 23]]), rev: 548 + dx, noz: b([[486, 6], [504, 9]]), plug: b([[470, 0.5], [486, 4]]), fan: 21,
+        spin: b([[594, 6], [602, 0.5]]), pylon: [[598, 254], [574, 244], [518, 246], [536, 256]].map(([x, yy]) => [x + dx, yy + dy]) }; };
+    return aircraft({
+      p: { radome: 1, deck: 2, pitot: 3, cabin: 7, fus: 13, eng: 16, pylon: 17, rev: 18, noz: 19, fin: 29, rud: 30, apu: 31, ant: 36 },
+      fus: [[60, 209.6, 224.5], [70, 203.8, 226.2], [85, 196.7, 228.9], [110, 187.4, 234.1], [150, 177, 243.4], [200, 170.6, 255.6], [260, 170, 269.2], [320, 170, 278.5],
+        [345, 170, 280], [840, 170, 280], [870, 172.1, 280], [900, 179.2, 279.2], [920, 188.5, 276], [935, 199.9, 270.8], [945, 211.9, 264.6], [952, 228.5, 253.7], [953.5, 236, 246]],
+      hw: 44.4, radome: 934, cut: [62, 934],
+      // two rows of windows and doors: the main deck and the upper deck
+      win: [{ xs, y0: 216, y1: 224, w: 4.5, n: 7 }, { xs: ux, y0: 182, y1: 190, w: 4.5, n: 6 }],
+      doors: MAIN.map((d) => [9, d - 8, d + 8, 210, 238, 'b']).concat(UP.map((d) => [9, d - 8, d + 8, 176, 202, 'b'])),
+      ck: [880, 904, 926],
+      decks: [{ n: 7, floor: { x0: 204, x1: 874, y: 242 }, seats: { x0: 238, x1: 800, pitch: 11, h: 15, blocks: [[-11, 11], [17, 37], [-37, -17]], skip: MAIN.map((d) => [d - 12, d + 10]).concat([[804, 850]]) } },
+        { n: 6, floor: { x0: 270, x1: 850, y: 206 }, seats: { x0: 302, x1: 826, pitch: 11, h: 15, blocks: [[-8, 8], [14, 30], [-30, -14]], skip: UP.map((d) => [d - 12, d + 10]) } }],
+      boxes: [[10, 640, 820, 248, 274, -20, 20, HOLDC], [11, 296, 420, 248, 274, -20, 20, HOLDC], [12, 246, 292, 250, 270, -18, 18, HOLDC],
+        ...[0, 1, 2, 3, 4].map((i) => [10, 646 + i * 34, 674 + i * 34, 252, 273, -16, 16, '#E4DCC6']), ...[0, 1, 2].map((i) => [11, 302 + i * 38, 332 + i * 38, 252, 272, -16, 16, '#E4DCC6']),
+        ...[0, 1, 2, 3].map((i) => [8, 812 + i * 8, 820 + i * 8, 232 - i * 8, 242, 20, 36, FLOOR]),
+        [4, 882, 922, 246, 270, -20, 20, RACK], [33, 168, 188, 232, 241, -5, 5, ORANGE], [31, 62, 90, 214, 222, -5, 5, '#6C7A84'],
+        [2, 876, 918, 226, 229, -26, 26, FLOOR], [2, 918, 926, 210, 226, -24, 24, DARK], [2, 894, 908, 212, 226, 5, 21, SEAT], [2, 894, 908, 212, 226, -21, -5, SEAT]],
+      bh: { x: 196, n: 32 },
+      fair: [{ n: 21, z: 0, peel: true, st: [[420, 262, 276, 30], [440, 262, 288, 52], [480, 262, 293, 62], [620, 262, 293, 62], [656, 262, 288, 52], [672, 262, 276, 30]] }],
+      wing: { st: planform([10, 160], LE, TE, conv, k, [44, 491, 262, 220], [16, 5]), br: [16, 20, 22, 44, 56, 104, 108, 140, 156].map(Z), tank: { z0: Z(16), z1: Z(140), n: 26 }, tip: { n: 14, co: WINGC },
+        part: (z, u, up, sg) => {
+          if (u < 0.12) return span(Z(20), Z(44), z) || span(Z(56), Z(156), z) ? { n: 22, co: SURF } : { n: 14, co: WINGC };
+          if (u > 0.76) return span(Z(16), Z(104), z) ? { n: 23, co: SURF } : span(Z(108), Z(156), z) ? { n: 24, co: SURF } : { n: 14, co: up ? WINGC : WINGL };
+          if (up && u > 0.6 && span(Z(22), Z(104), z)) return { n: 25, co: SURF2 };
+          return { n: 14, co: up ? WINGC : WINGL, tag: up && sg > 0 && u > 0.12 && u < 0.6 && span(Z(16), Z(140), z) ? 1 : 0 };
+        } },
+      // the fence at the wingtip, up and down
+      winglet: { n: 15, z: 491, pts: [[364, 221], [348, 203], [339, 203], [333, 222], [337, 232], [356, 231]] },
+      fans: [eng(22, 283, 147), eng(-50, 271, 270)],
+      fin: { fin: [[264, 172], [134, 36], [124, 37], [138, 199]], rud: [[124, 37], [98, 36], [108, 202], [138, 199]], hw: 6, co: '#1C3A4F', rco: '#2C5068' },
+      stab: { st: [[0, 214, 126, 214, 6], [24, 210, 124, 213, 6], [184, 112, 84, 200, 2]], tip: { n: 27, co: WINGC }, part: (z, u, up) => (u > 0.68 ? { n: 28, co: SURF } : { n: 27, co: up ? WINGC : WINGL }) },
+      // a body gear and a wing gear on each side, six wheels each, and the nose gear
+      gear: [{ n: 20, mirror: true, x: [458, 480, 502], y: 304, r: 10, w: 7, zs: [32, 50], strut: [477, 483, 278, 300, 41], beam: [452, 508, 295, 299] },
+        { n: 20, mirror: true, x: [538, 560, 582], y: 304, r: 10, w: 7, zs: [100, 118], strut: [557, 563, 258, 300, 109], beam: [532, 588, 295, 299] },
+        { n: 5, x: [873], y: 306, r: 9, w: 6, zs: [-5, 5], strut: [870, 876, 276, 306, 0] }],
+      lights: [[34, 520, 165, 0, RED], [34, 700, 283, 0, RED], [35, 352, 221, 494, RED, 14], [35, 352, 221, -494, GREEN, 14], [35, 58, 217, 0, WHITE, 13]],
+      ant: [[[632, 171], [640, 154], [646, 154], [642, 171]], [[756, 171], [761, 160], [765, 160], [763, 171]], [[786, 279], [791, 289], [795, 289], [793, 279]]],
+      pitot: [920, 936, 242],
+      anch: { 1: [950, 240, 14], 2: [900, 204, 32], 3: [930, 242, 40], 4: [902, 258, 0], 5: [873, 296, 10], 6: [690, 192, 0], 7: [650, 228, 0], 8: [828, 222, 28],
+        9: [742, 224, 46], 10: [730, 262, 0], 11: [358, 262, 0], 12: [269, 262, 0], 13: [540, 180, 40], 14: [372, 224, 420], 15: [346, 208, 491], 16: [612, 283, 170],
+        17: [575, 258, 147], 18: [545, 283, 170], 19: [492, 283, 154], 20: [560, 304, 120], 21: [650, 290, 40], 22: [522, 243, 230], 23: [412, 252, 150], 24: [345, 228, 400],
+        25: [440, 241, 200], 26: [439, 234, 300], 27: [160, 208, 100], 28: [110, 204, 110], 29: [200, 110, 0], 30: [112, 110, 0], 31: [70, 218, 0], 32: [196, 220, 0],
+        33: [178, 236, 0], 34: [520, 161, 0], 35: [352, 221, 494], 36: [640, 158, 0] },
+      ex: { 1: [70, 0, 0], 5: [0, -40, 0], 6: [0, 0, 0], 9: [0, 0, 30], 14: W1, 15: W1, 22: W1, 23: W1, 24: W1, 25: W1, 26: W1, 35: W1,
+        16: [40, -40, 110], 18: [0, -40, 110], 19: [-40, -40, 110], 17: [0, -15, 110], 20: [0, -45, 40], 21: [0, -30, 0], 27: T1, 28: [-80, 0, 70], 29: [-40, 70, 0], 30: [-70, 70, 0],
+        31: [-60, 0, 0], 36: [0, 25, 0] },
+      T: [505, 228, 0], cam: { home: { yaw: -0.62, pitch: 0.36 }, D: 2600, fw: 1150, fh: 640, narrow: { yaw: -1.2, pitch: 0.45, fw: 700, fh: 760 } },
+    });
+  }
+
+  function regionaljet() {
+    const LE = (d) => 560 - (d - 15) * 0.5, TE = (d) => 505 - (d - 15) * 0.22, k = 2.227, conv = (x) => 924 - (700 - x) * k, Z = (d) => d * k;
+    const EX = [520, 548], xs = []; for (let x = 412; x < 830; x += 14) if (Math.abs(x - 840) >= 16 && !EX.some((d) => Math.abs(x - d) < 9)) xs.push(x);
+    const W1 = [0, 10, 90];
+    return aircraft({
+      p: { radome: 1, deck: 2, pitot: 3, cabin: 7, fus: 11, eng: 14, pylon: 15, rev: 16, noz: 17, fin: 27, rud: 28, apu: 29, ant: 34 },
+      fus: [[66, 219, 230.4], [75, 216.9, 231.6], [90, 214.1, 233.7], [120, 210.4, 238.6], [160, 207.5, 246], [220, 206, 257.4], [280, 206, 267.5], [330, 206, 272],
+        [850, 206, 272], [880, 207.7, 272], [905, 213.1, 271.8], [925, 221.7, 270.3], [940, 233.4, 267], [947, 242.9, 261.7], [948.5, 249, 255]],
+      hw: 33, radome: 932, cut: [68, 932],
+      win: { xs, y0: 224, y1: 233, w: 5 },
+      // the forward door, on the left only, and the two overwing exits on each side
+      doors: [[6, 831, 849, 214, 250, 'l'], [8, 514, 526, 220, 238, 'b'], [8, 542, 554, 220, 238, 'b']],
+      ck: [880, 902, 926],
+      floor: { x0: 232, x1: 900, y: 247 },
+      seats: { x0: 412, x1: 826, pitch: 14, h: 20, blocks: [[5, 27], [-27, -5]], skip: [[506, 560]] },
+      boxes: [[9, 640, 810, 251, 268, -18, 18, HOLDC], [10, 348, 432, 251, 268, -18, 18, HOLDC], [4, 880, 916, 250, 266, -16, 16, RACK],
+        [31, 196, 216, 238, 246, -5, 5, ORANGE], [29, 70, 96, 220, 227, -5, 5, '#6C7A84'],
+        [2, 914, 922, 230, 242, -18, 18, DARK], [2, 892, 904, 233, 247, 4, 16, SEAT], [2, 892, 904, 233, 247, -16, -4, SEAT]],
+      bh: { x: 226, n: 30 },
+      fair: [{ n: 19, z: 0, peel: true, st: [[440, 258, 266, 24], [460, 258, 278, 38], [490, 258, 283, 42], [580, 258, 283, 42], [606, 258, 278, 38], [612, 258, 266, 24]] }],
+      wing: { st: planform([12, 137], LE, TE, conv, k, [33, 305, 260, 240], [10, 4]), br: [17, 30, 36, 80, 84, 120, 132].map(Z), tank: { z0: Z(17), z1: Z(120), n: 24 }, tip: { n: 12, co: WINGC },
+        part: (z, u, up, sg) => {
+          if (u < 0.12) return span(Z(30), Z(132), z) ? { n: 20, co: SURF } : { n: 12, co: WINGC };
+          if (u > 0.76) return span(Z(17), Z(80), z) ? { n: 21, co: SURF } : span(Z(84), Z(132), z) ? { n: 22, co: SURF } : { n: 12, co: up ? WINGC : WINGL };
+          if (up && u > 0.6 && span(Z(36), Z(80), z)) return { n: 23, co: SURF2 };
+          return { n: 12, co: up ? WINGC : WINGL, tag: up && sg > 0 && u > 0.12 && u < 0.6 && span(Z(17), Z(120), z) ? 1 : 0 };
+        } },
+      winglet: { n: 13, z: 305, pts: [[478, 241], [446, 214], [436, 214], [432, 241]] },
+      // the two engines on the sides of the rear fuselage, each on a short stub pylon
+      fans: [{ y: 210, z: 56, body: [[258, 6], [268, 12], [290, 16], [340, 17.5], [384, 18], [390, 18]], rev: 340, noz: [[242, 3.5], [258, 6]], plug: [[230, 0.5], [242, 2.5]], fan: 15.5,
+        spin: [[386, 5], [393, 0.5]], pbox: [304, 352, 207, 216, 14, 42] }],
+      fin: { fin: [[250, 208], [156, 96], [132, 96], [126, 212]], rud: [[132, 96], [118, 96], [98, 214], [126, 212]], hw: 4, co: '#1C3A4F', rco: '#2C5068' },
+      // the T-tail on top of the fin
+      stab: { st: [[0, 176, 104, 93, 4], [104, 110, 80, 90, 2]], tip: { n: 25, co: WINGC }, part: (z, u, up) => (u > 0.68 ? { n: 26, co: SURF } : { n: 25, co: up ? WINGC : WINGL }) },
+      gear: [{ n: 18, mirror: true, x: [520], y: 302, r: 13, w: 7, zs: [43, 55], strut: [517, 523, 255, 302, 49] }, { n: 5, x: [881], y: 303, r: 9, w: 6, zs: [-5, 5], strut: [878, 884, 270, 303, 0] }],
+      lights: [[32, 560, 201, 0, RED], [32, 700, 275, 0, RED], [33, 476, 240, 308, RED, 12], [33, 476, 240, -308, GREEN, 12], [33, 64, 225, 0, WHITE, 11]],
+      ant: [[[620, 207], [626, 192], [631, 192], [628, 207]], [[760, 207], [764, 198], [768, 198], [766, 207]], [[780, 271], [785, 281], [789, 281], [787, 271]]],
+      pitot: [916, 932, 251],
+      anch: { 1: [946, 252, 12], 2: [900, 224, 26], 3: [926, 251, 32], 4: [898, 258, 0], 5: [881, 294, 8], 6: [840, 232, 34], 7: [700, 236, 0], 8: [534, 229, 34],
+        9: [725, 259, 0], 10: [390, 259, 0], 11: [470, 211, 28], 12: [470, 241, 262], 13: [440, 224, 305], 14: [380, 210, 74], 15: [328, 212, 30], 16: [320, 210, 74],
+        17: [246, 210, 64], 18: [520, 295, 60], 19: [596, 276, 32], 20: [526, 243, 200], 21: [485, 252, 120], 22: [454, 244, 240], 23: [499, 248, 130], 24: [502, 244, 200],
+        25: [150, 90, 60], 26: [92, 90, 70], 27: [186, 150, 0], 28: [112, 150, 0], 29: [80, 224, 0], 30: [226, 240, 0], 31: [206, 242, 0], 32: [560, 198, 0],
+        33: [476, 240, 308], 34: [626, 196, 0] },
+      ex: { 1: [60, 0, 0], 5: [0, -40, 0], 6: [0, 0, 30], 8: [0, 0, 30], 12: W1, 13: W1, 20: W1, 21: W1, 22: W1, 23: W1, 24: W1, 33: W1,
+        14: [0, 0, 70], 16: [0, 0, 70], 17: [-30, 0, 70], 15: [0, 0, 35], 18: [0, -45, 40], 19: [0, -30, 0], 25: [-30, 60, 50], 26: [-50, 60, 50], 27: [-40, 40, 0], 28: [-70, 40, 0],
+        29: [-60, 0, 0], 34: [0, 25, 0] },
+      T: [505, 230, 0], cam: { home: { yaw: -0.62, pitch: 0.36 }, D: 2600, fw: 1020, fh: 560, narrow: { yaw: -1.2, pitch: 0.45, fw: 640, fh: 680 } },
+    });
+  }
+
+  function trainer() {
+    const W1 = [0, 60, 50], wy = (z) => 118 - 16 * Math.min(1, z / 548);
+    return aircraft({
+      p: { radome: 3, deck: 9, cabin: 9, fus: 11, eng: 4, prop: 1, spin: 2, fin: 24, rud: 25, ant: 28 },
+      fus: [[113, 181.3, 200.2], [150, 175.8, 205], [250, 164.1, 218.8], [350, 151.1, 233.1], [450, 137.5, 247.1], [520, 128.4, 256], [560, 123.7, 260.5], [580, 120, 262.5],
+        [600, 114, 264.4], [640, 114, 265.9], [700, 114, 263.7], [736, 114, 261.1], [760, 129.1, 258.9], [780, 145.6, 256.7], [798, 162.5, 254.4], [820, 164.8, 252.5],
+        [860, 166.4, 249.3], [900, 167.9, 246.1], [920, 174.1, 236], [930, 181.5, 224.7], [936, 189.5, 213.4]],
+      // the engine cowling takes the place of a radome, and peels away with the skin to show the engine
+      hw: 57, radome: 798, cut: [118, 937],
+      doors: [], decks: [],
+      boxes: [[4, 812, 890, 186, 232, -30, 30, '#6C7A84'], ...[0, 1, 2, 3].map((i) => [4, 820 + i * 18, 832 + i * 18, 178, 190, -36, 36, '#8E9CA5']),
+        [5, 846, 858, 250, 262, 16, 24, '#6C7A84'], [7, 756, 774, 166, 196, -46, 46, DARK],
+        [9, 600, 790, 238, 242, -42, 42, FLOOR], [9, 668, 720, 224, 238, 6, 40, SEAT], [9, 668, 720, 224, 238, -40, -6, SEAT], [9, 664, 676, 176, 224, 6, 40, SEATB], [9, 664, 676, 176, 224, -40, -6, SEATB],
+        [3, 934, 937.5, 176, 186, 10, 26, DARK], [3, 934, 937.5, 176, 186, -26, -10, DARK],
+        [17, 722, 750, 130, 133, 353, 357, DARK], [17, 721, 724, 118, 131, 354, 356, DARK], [18, 742, 747, 113, 119, 218, 226, DARK]],
+      bh: { x: 792, n: 6 },
+      // the high, straight wing on the roof: flaps inboard, ailerons outboard, a tank in each wing
+      wing: { st: [[0, 744, 596, 118, 20], [296, 744, 596, wy(296), 20], [548, 734, 621, wy(548), 14]], br: [59, 67, 229, 289, 311, 525], tank: { z0: 67, z1: 229, n: 14 }, tip: { n: 12, co: WINGC },
+        part: (z, u, up, sg) => {
+          if (u > 0.76) return span(59, 289, z) ? { n: 15, co: SURF } : span(311, 525, z) ? { n: 16, co: SURF } : { n: 12, co: up ? WINGC : WINGL };
+          return { n: 12, co: up ? WINGC : WINGL, tag: up && sg > 0 && u > 0.12 && u < 0.6 && span(67, 229, z) ? 1 : 0 };
+        } },
+      // the propeller and spinner on the nose
+      props: [{ z: 0, y: 203, x: 944, r: 96, bl: 2, c: 7, r0: 14, spin: [[936, 17], [950, 13], [966, 0.5]] }],
+      // the fin with its dorsal fillet; drawn from the foot of the rudder hinge, so the fan of triangles stays inside it
+      fin: { fin: [[146, 184], [136, 51], [158, 52], [232, 160], [270, 152], [330, 159], [244, 172]], rud: [[136, 51], [118, 50], [112, 190], [146, 184]], hw: 3, co: '#D8DFE3', rco: '#C9D3DA' },
+      stab: { st: [[0, 250, 104, 194, 5], [170, 200, 100, 192, 3]], br: [44, 89], tip: { n: 21, co: WINGC },
+        part: (z, u, up, sg) => (u > 0.68 ? (sg < 0 && span(44, 89, z) ? { n: 23, co: SURF2 } : { n: 22, co: SURF }) : { n: 21, co: up ? WINGC : WINGL }) },
+      gear: [{ n: 20, mirror: true, x: [630], y: 300, r: 16, w: 12, zs: [148] }, { n: 19, x: [870], y: 302, r: 14, w: 10, zs: [0], strut: [866, 873, 248, 300, 0] }],
+      lights: [[26, 140, 47, 0, RED], [27, 736, 104, 551, RED, 12], [27, 736, 104, -551, GREEN, 12], [27, 110, 192, 0, WHITE, 11]],
+      ant: [[[520, 129], [530, 108], [535, 108], [530, 129]], [[520, 256], [525, 266], [529, 266], [527, 256]]],
+      extra: ({ A, decal, F, sec, rp, onLoft }) => {
+        // a bar between two points, w wide along x and t thick
+        const bar = (p0, p1, w, t, o) => {
+          const d = [0, p1[1] - p0[1], p1[2] - p0[2]], l = Math.hypot(d[1], d[2]), nv = [0, d[2] / l * t / 2, -d[1] / l * t / 2];
+          const c = (p, sx, sn) => [p[0] + sx * w / 2, p[1] + sn * nv[1], p[2] + sn * nv[2]], m = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2];
+          for (const [a, b] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]])
+            A([c(p0, ...a), c(p1, ...a), c(p1, ...b), c(p0, ...b)], Object.assign({ ref: m }, o));
+        };
+        for (const sg of [1, -1]) {
+          const tag = sg > 0 ? 1 : 0;
+          // a window or door high on the curved side, cut into bands 4 units tall so that it lies on the skin
+          const band = (pts, out, o) => {
+            const ys = pts.map((q) => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys), m = Math.ceil((y1 - y0) / 4);
+            const span = (y) => { const xs = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) xs.push(a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])); } return [Math.min(...xs), Math.max(...xs)]; };
+            for (let i = 0; i < m; i++) {
+              const ya = y0 + (y1 - y0) * i / m + 0.01, yb = y0 + (y1 - y0) * (i + 1) / m - 0.01, [xa0, xa1] = span(ya), [xb0, xb1] = span(yb), s = sec(F, xa0);
+              A([[xa0, ya], [xa1, ya], [xb1, yb], [xb0, yb]].map(([x, y]) => onLoft(F, 0, x, y, sg, out)), Object.assign({ ref: [xa0, (s[0] + s[1]) / 2, 0] }, o));
+            }
+          };
+          // the wing strut, and the spring-steel leg of the main gear
+          bar([664, 256, 44 * sg], [694, 125, 262 * sg], 8, 3, { n: 13, co: WINGC });
+          bar([651, 262, 40 * sg], [632, 298, 142 * sg], 10, 3, { n: 20, co: LIP });
+          // the cabin door with its window, the rear side window, and the painted stripe
+          band([[660, 122], [748, 122], [748, 252], [660, 252]], 0.6, { n: 10, co: '#E4E9EB', nl: true, tag });
+          band([[664, 128], [716, 128], [744, 164], [744, 172], [664, 172]], 0.9, { n: 10, co: GLASS, nl: true, tag });
+          band([[590, 130], [652, 128], [652, 172], [600, 172]], 0.9, { n: 9, co: GLASS, nl: true, tag });
+          const bz = (u) => { const v = 1 - u; return [100 * v * v * v + 900 * v * v * u + 1560 * v * u * u + 940 * u * u * u, 206 * v * v * v + 690 * v * v * u + 750 * v * u * u + 214 * u * u * u]; };
+          for (let i = 1; i < 30; i++) {
+            const [x0, y0] = bz(i / 30), [x1, y1] = bz((i + 1) / 30);
+            // not over the door, and not where the stripe runs off the bottom of the slim tail cone
+            if (x0 > 650 && x1 < 760 || x1 > 935 || y0 > sec(F, x0)[1] - 6 || y1 > sec(F, x1)[1] - 6) continue;
+            decal(F, 0, [[x0, y0 - 3.5], [x1, y1 - 3.5], [x1, y1 + 3.5], [x0, y0 + 3.5]], sg, { n: 11, co: '#C4472D', nl: true, tag });
+          }
+        }
+        // the windscreen, curved over the top of the nose
+        for (let i = 0; i < 6; i++) {
+          const x0 = 740 + i * 8.5, x1 = x0 + 8.5, s0 = sec(F, x0), s1 = sec(F, x1);
+          for (let j = 0; j < 10; j++) {
+            const a0 = PI / 2 - 1.05 + j * 0.21, a1 = a0 + 0.21;
+            A([rp(x0, s0, a0, 0, 1.01), rp(x1, s1, a0, 0, 1.01), rp(x1, s1, a1, 0, 1.01), rp(x0, s0, a1, 0, 1.01)], { n: 8, co: GLASS, nl: true, ref: [x0, (s0[0] + s0[1]) / 2, 0] });
+          }
+        }
+      },
+      anch: { 1: [944, 120, 10], 2: [962, 203, 8], 3: [880, 180, 50], 4: [850, 205, 0], 5: [852, 258, 20], 6: [792, 220, 0], 7: [766, 180, 0], 8: [765, 140, 30],
+        9: [630, 190, 0], 10: [704, 200, 58], 11: [420, 190, 35], 12: [690, 100, 440], 13: [680, 190, 160], 14: [685, 98, 150], 15: [614, 114, 180], 16: [622, 108, 420],
+        17: [735, 132, 355], 18: [745, 116, 222], 19: [870, 302, 10], 20: [630, 300, 150], 21: [180, 192, 100], 22: [104, 192, 120], 23: [100, 192, -66], 24: [190, 120, 0],
+        25: [128, 110, 0], 26: [140, 47, 0], 27: [736, 104, 551], 28: [526, 112, 0] },
+      ex: { 1: [60, 0, 0], 2: [90, 0, 0], 3: [50, 0, 0], 8: [0, 40, 0], 10: [0, 0, 40], 12: W1, 14: W1, 15: W1, 16: W1, 17: W1, 18: W1, 27: W1, 13: [0, 20, 60],
+        19: [0, -40, 0], 20: [0, -40, 40], 21: [-60, 0, 60], 22: [-80, 0, 60], 23: [-80, 0, 60], 24: [-40, 60, 0], 25: [-70, 60, 0], 26: [-40, 70, 0], 28: [0, 25, 0] },
+      T: [540, 190, 0], cam: { home: { yaw: -0.62, pitch: 0.36 }, D: 2600, fw: 1180, fh: 660, narrow: { yaw: -1.2, pitch: 0.45, fw: 720, fh: 780 } },
     });
   }
 
@@ -1535,7 +1733,7 @@ const H3D = (() => {
   }
 
   // ---------------- drawing: WebGL with a depth buffer, numbers and the part name on a 2D canvas above it
-  const MODELS = { narrowbody, widebody, turboprop, wbsection, wbcockpit }, BUILT = {};
+  const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, trainer, wbsection, wbcockpit }, BUILT = {};
   const model = (id) => BUILT[id] || (BUILT[id] = MODELS[id]());
   const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {} };
   const hidden = (n) => V.M.tag[n] && V.M.tag[n] <= V.peel;
