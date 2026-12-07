@@ -1078,7 +1078,6 @@ x5yx62	Geschäftsluftfahrt
 i9rycn	Menschen mit privaten oder Firmenflugzeugen befördern, nach ihrem eigenen Zeitplan, oft zu kleineren Flughäfen nah am Ziel. Sie hat eigene Terminals, FBOs genannt, wo Passagiere in wenigen Minuten an Bord gehen.
 1j7d4s3	Dienstgipfelhöhe
 13dt4zw	Die größte Höhe, die ein Flugzeug erreichen kann und dabei noch ein wenig weiter steigt. Geschäftsreiseflugzeuge kommen auf etwa 13 bis 15,5 km, über die Verkehrsflugzeuge, wo die Luft ruhiger ist und weniger Verkehr herrscht.
-yc5k8s	Eine ins Flugzeug eingebaute Treppe, oft in der Tür selbst, damit Passagiere ohne Treppe oder Fluggastbrücke des Flughafens ein- und aussteigen können.
 1luhco8	Business-Jet
 wqc473	Ein kleiner, schneller Jet für wenige Passagiere, der nach ihrem eigenen Zeitplan fliegt. Er reist höher als Verkehrsflugzeuge, nahe der Schallgeschwindigkeit, und die größten fliegen nonstop zwischen Kontinenten, etwa 14.000 km. Innen gleicht er eher einer Lounge als einer Kabine.
 lk48ul	etwa 8 m
@@ -1195,3 +1194,175 @@ xqcc41	Flügelstreben
 1u7c7ex	Von vorn zeigt die runde Motorhaube die ringförmig angeordneten Zylinder des Motors, einen Sternmotor, gekühlt von der vorbeiströmenden Luft.
 1tn86i5	Von vorn sind die Schwimmer schmal und unten spitz, wie ein Bootsrumpf, sodass sie durch das Wasser schneiden.
 179saey	Von hinten siehst du die Wasserruder unter dem hinteren Ende der Schwimmer, abgesenkt zum Steuern auf dem Wasser.
+18klpzy	Kipprotor
+13iefbb	Ein Luftfahrzeug mit Rotoren auf schwenkbaren Gondeln an den Flügelspitzen. Es startet und landet wie ein Hubschrauber, kippt dann die Rotoren nach vorn und fliegt wie ein Flugzeug, etwa doppelt so schnell.
+qse9b9	Transition
+52ugm0	Der Wechsel vom Hubschrauberflug zum Flugzeugflug und zurück. Die Gondeln kippen nach und nach nach vorn, während das Luftfahrzeug schneller wird, bis der Flügel das Gewicht trägt.
+eyl9bw	VTOL
+1akbs3q	Senkrechtstart und -landung: gerade nach oben steigen und gerade herunterkommen, ohne Piste. Hubschrauber und Kipprotoren können das, und auch ein paar Jets.
+s179rv	Palette
+ya0333	Eine flache Aluminiumplatte, auf der Fracht gestapelt und mit einem Netz festgezurrt wird, sodass eine ganze Ladung in einem Stück ins Flugzeug und wieder heraus gerollt werden kann. Wie Container passen Paletten in die Bodenverriegelungen des Laderaums.
+d42m70	Das Deck des Rumpfes über dem Boden der Frachträume. Im Verkehrsflugzeug sitzen dort die Passagiere; im Frachtflugzeug ist es ein einziger langer Raum für Frachtpaletten.
+1743prm	Bugtor
+q7qn4p	Eine Nase, die nach oben schwenkt und die Front eines Frachtflugzeugs öffnet, sodass lange Ladung gerade über das Hauptdeck hineingeschoben werden kann. Die Piloten sitzen darüber, im Buckel.
+7jlfgr	Nachbrenner
+zqx2ns	Ein Teil hinter einem Strahltriebwerk, in dem zusätzlicher Treibstoff im Abgas verbrannt wird. Er liefert für kurze Zeit viel mehr Schub, zum Start oder um schneller als der Schall zu fliegen, verbraucht den Treibstoff aber um ein Mehrfaches schneller.
+p0mpx5	Schleudersitz
+1weqtca	Ein Sitz mit einer Rakete darunter, der den Piloten aus einem abstürzenden Flugzeug schleudert. Dann öffnet sich von selbst ein Fallschirm.
+1xxzx1s	g-Kraft
+1tum9fn	Wie viele Male dein eigenes Gewicht du spürst. Im Sitzen spürst du 1 g; in einer engen Kurve spürt ein Kampfpilot bis zu 9 g, das Neunfache des eigenen Gewichts, und trägt einen besonderen Anzug, um bei Bewusstsein zu bleiben.
+cjxz2g	Überschall
+cqk93z	Schneller als der Schall, über Mach 1: etwa 1.200 km/h in Bodennähe und etwa 1.060 km/h in großer Höhe. Die Luft davor kann nicht rechtzeitig ausweichen und staut sich zu einer Stoßwelle, die am Boden als Überschallknall zu hören ist.
+1r6howd	Halb Hubschrauber, halb Flugzeug. Seine zwei großen Rotoren sitzen auf Gondeln an den Flügelspitzen: Nach oben gerichtet lassen sie es senkrecht starten und landen wie einen Hubschrauber; nach vorn gekippt ziehen sie es wie Propeller, sodass es etwa doppelt so schnell reist wie ein Hubschrauber.
+gcbdgs	etwa 17,5 m
+1cdae4a	Breite mit Rotoren
+2lpvpe	etwa 25,8 m
+1mjnx4z	etwa 11,6 m
+tdzgvo	etwa 6,7 m
+m9f82u	Besatzung und Passagiere
+16jtkje	2 Piloten, etwa 24 Passagiere
+6wrrhy	etwa 450 bis 500 km/h
+2ow8o9	etwa 1.600 km
+li6dng	etwa 24 bis 27 t
+ufe4hi	Bell Boeing V-22 Osprey, Leonardo AW609
+gg7qg5	Proprotoren
+ufr26h	Zwei riesige Dreiblattrotoren, etwa 11,6 m Durchmesser. Nach oben gerichtet heben sie das Luftfahrzeug wie ein Hubschrauberrotor; nach vorn gekippt ziehen sie es wie Propeller. Die beiden drehen gegenläufig, daher braucht es keinen Heckrotor.
+vsco4o	Rotornaben
+28x41d	Oben in jeder Gondel setzt ein Getriebe die schnelle Drehung des Triebwerks auf die Drehzahl des Rotors herab, und die Nabe verstellt wie beim Hubschrauber die Blattanstellung, um zu steuern und den Auftrieb einzustellen.
+10x4k2v	Schwenkbare Gondeln
+ugtu1p	Die Gondeln an den Flügelspitzen mit den Triebwerken und Rotoren. Sie schwenken als Ganzes, von senkrecht nach oben für Start und Landung bis geradeaus für den Reiseflug, in etwa 12 Sekunden. Gestrichelt: die nach vorn gekippte Gondel im Flugzeugmodus.
+cwt5l2	Triebwerke (zwei Wellenturbinen)
+6gtbc1	Eine Wellenturbine in jeder Gondel, die mitschwenkt. Sie dreht eine Welle, statt mit ihrem Abgas Schub zu erzeugen, wie das Triebwerk eines Hubschraubers.
+d7vcma	Querwelle
+bmp7wo	Gestrichelt: Die Querwelle läuft durch den ganzen Flügel, von einer Gondel zur anderen.
+1egi2ro	Gestrichelt: Die Querwelle läuft durch den Flügel und verbindet die beiden Rotorgetriebe.
+isdq3w	Ein kurzer, dicker, gerader Flügel oben auf dem Rumpf. Im Flugzeugmodus trägt er das Gewicht; zum Abstellen auf einem Schiff kann er, mit eingeklappten Rotoren, längs über den Rumpf geschwenkt werden.
+182yot1	Flaperons
+1splecl	Von oben siehst du die Flaperons an der Hinterkante des Flügels, zwei auf jeder Seite.
+d0szj8	Bewegliche Flächen an der Hinterkante des Flügels. Im Hubschraubermodus klappen sie ganz nach unten, aus dem Weg des Rotorabwinds, der auf den Flügel drückt; im Flugzeugmodus arbeiten sie als Landeklappen und Querruder.
+1vzfhkr	Zwei Piloten nebeneinander. Sie fliegen ihn bei geringer Geschwindigkeit wie einen Hubschrauber und im Reiseflug wie ein Flugzeug; Flugcomputer kümmern sich um den Wechsel zwischen beidem.
+6fgy9l	Ein langes festes Rohr neben der Nase. Das Luftfahrzeug kann im Flug von einem Tankflugzeug Treibstoff aufnehmen, wie ein Kampfflugzeug, was nur wenige Hubschrauber können.
+176u108	Platz für etwa 24 sitzende Passagiere auf Klappsitzen an den Wänden, oder für Fracht oder Tragen. Weil er so schnell fliegt wie ein Flugzeug, befördert er sie doppelt so schnell wie ein Hubschrauber.
+rwyonq	Seitentür
+v59vp1	Eine Tür vorn in der Kabine, zweigeteilt: Die obere Hälfte schwenkt nach oben und die untere klappt nach unten, mit eingebauten Stufen.
+1vdsj8h	Die Unterseite des Hecks ist eine Rampe, die sich bis zum Boden absenkt, um Fracht und ein kleines Fahrzeug zu laden und damit Menschen schnell ein- und aussteigen können.
+mv70y2	Rumpfgondeln (Sponsons)
+gp0dyy	Ausbuchtungen unten an jeder Seite des Rumpfes. Sie nehmen das eingefahrene Hauptfahrwerk und die Treibstofftanks auf.
+gqe5r1	Zwei Beine mit je zwei Rädern, die nach vorn in die Sponsons einfahren. Sie sind für eine harte Landung senkrecht nach unten gebaut, wie sie ein Hubschrauber manchmal machen muss.
+yud4zu	Zwei Räder unter der Nase, die am Boden lenken und nach hinten in den Rumpf einfahren.
+1tqhidq	Tanks in den Sponsons und im Flügel. Fliegen wie ein Flugzeug verbraucht viel weniger Treibstoff als Schweben, daher kann er etwa 1.600 km weit fliegen.
+1s5jcdn	Der kleine Flügel am Heck, mit einer Seitenflosse an jedem Ende. Er verhindert im Flugzeugmodus, dass die Nase von selbst auf und ab nickt.
+840lhb	Doppelseitenleitwerk
+9lx8pj	Zwei Seitenflossen, eine an jedem Ende des Höhenleitwerks, die von hinten gesehen ein H bilden. Sie halten das Luftfahrzeug im schnellen Flug in den Fahrtwind ausgerichtet.
+18m67o4	Seitenruder
+t3cnv5	Ein Seitenruder an jeder Flosse. Sie steuern im Flugzeugmodus; im Hubschraubermodus dreht sich das Luftfahrzeug, indem es seine beiden Rotoren gegensinnig kippt.
+mmtfzg	An der Hinterkante des Höhenleitwerks neigen die Höhenruder im Flugzeugmodus die Nase nach oben oder unten.
+4m8xi2	Kleine Stabantennen oben auf und unter dem Rumpf für die Funkgeräte, den Transponder und die Navigation.
+jasz8r	Ein kantiger Rumpf, etwa 17,5 m lang, mit dem Cockpit in der Nase, der Kabine in der Mitte und der Rampe unter dem Heck.
+vqrkme	Triebwerksauslässe
+okaiap	Am hinteren Ende jeder Gondel. Im Hubschraubermodus zeigen sie nach unten, sodass das heiße Gas vom Deck oder vom Boden darunter weggelenkt wird.
+1jbb9tx	Von oben, im Flugzeugmodus, siehst du jeden Proprotor von der Kante: eine dünne Linie vorn an seiner Gondel.
+ykfb5b	Von oben, im Flugzeugmodus, zeigen die Gondeln an den Flügelspitzen nach vorn, mit den Rotoren an ihren Vorderenden.
+mnhpz5	Von oben siehst du die beiden Seitenflossen an den Enden des Höhenleitwerks.
+t2mqhu	Von vorn, im Hubschraubermodus, drehen sich beide Rotoren flach nebeneinander über den Gondeln.
+9q5dz5	Von vorn siehst du beide Gondeln aufrecht an den Flügelspitzen, im Hubschraubermodus.
+fg37zy	Von vorn stehen die beiden Seitenflossen hinter dem Rumpf, eine an jedem Ende des Höhenleitwerks.
+csesyr	Von hinten nimmt die Rampe den größten Teil der Rumpfrückseite unter dem Heck ein.
+f8zci9	Von hinten siehst du die Seitenruder an den beiden Flossen.
+g3u2or	Frachtflugzeug
+gj2aad	Großraum-Frachtflugzeug mit Bugtor
+v594ln	Ein großer vierstrahliger Jet ohne Passagiere und ohne Fenster: Sein Hauptdeck ist ein einziger langer Raum für Frachtpaletten. Seine Nase schwenkt nach oben, sodass lange Ladung gerade hineingleiten kann, und er fliegt Fracht wie Handys, Medikamente, frische Blumen und Maschinen über Nacht zwischen Kontinenten.
+15mwz1o	etwa 76 m
+137to4j	etwa 68 m
+1qu9we7	etwa 19 m
+2cwyx7	etwa 120 bis 140 t
+ggsezf	etwa 8.000 km voll beladen
+1kxwr4z	etwa 450 t
+1bpuzp4	Boeing 747-8F
+tcw1u1	Wo die beiden Piloten sitzen, oben im Buckel über dem Hauptdeck statt in der Nase. So bleibt die Nase frei zum Öffnen, und das Hauptdeck kann auf ganzer Länge von vorn beladen werden.
+bhct1y	Bug-Frachttor
+1wb49k1	Die ganze Nase samt Radar schwenkt wie ein Visier nach oben und gibt die Front des Hauptdecks frei. Lange Ladung wie Rohre, Flugzeugtriebwerke oder eine Rennyacht gleitet gerade über den Boden hinein.
+v67g8u	Scharniere des Bugtors
+l3wa7y	Kräftige Scharniere oben am Bugtor, direkt unter dem Cockpit. Elektromotoren heben das Tor daran in wenigen Minuten an und verriegeln es vor dem Start rundum mit Verschlüssen.
+93rv14	Das kurze Deck im Buckel hinter dem Cockpit. Im Frachtflugzeug ist es nur für Menschen: die Besatzung und ein paar Begleiter, die mit der Fracht reisen, etwa Pfleger mit Rennpferden.
+l5b99f	Begleitersitze und Crew-Kojen
+1dl8gns	Ein paar Flugzeugsitze, Kojen, in denen die Besatzung auf langen Flügen schläft, eine kleine Bordküche und eine Toilette. Die Piloten wechseln sich am Steuer ab, daher ruht sich auf langen Flügen einer hier aus.
+5mcl9m	Das große Deck, auf dem im Verkehrsflugzeug die Passagiere sitzen, hier ohne Sitze und ohne Fenster. Es ist ein einziger langer, leerer Raum für Fracht, von der Nase bis zum Heck, etwa 6 m breit.
+557l7c	Frachtpaletten
+yr7s7q	Flache Aluminiumplatten von etwa 2,4 mal 3 m. Im Lager wird die Fracht darauf gestapelt, passend zur Rundung des Rumpfes geformt, mit einem Netz gesichert und dann in einem Stück an Bord gerollt.
+1efvzfl	Rollen und Antriebseinheiten
+fl3glh	Der Boden ist mit Rollen und Kugeln bedeckt, sodass eine Palette von mehreren Tonnen von Hand geschoben werden kann. Kleine motorisierte Räder, die Antriebseinheiten, kommen durch den Boden hoch und fahren die Paletten an ihren Platz.
+1qa2y8p	9-g-Sperrnetz
+frajiu	Ein starkes Netz oder eine Wand quer vorn im Hauptdeck, zwischen Fracht und Besatzung. Würde das Flugzeug sehr plötzlich anhalten, hielte es die Fracht zurück, die bei so einem Ruck neunmal so schwer ist.
+186qzmy	Seitliches Frachttor
+1fbxqqy	Ein großes Tor hinter dem Flügel auf der linken Seite, mehr als 3 m hoch und breit. Ladung, die für das Bugtor zu hoch ist, kommt hier hinein, und Bug- und Seitentor können gleichzeitig benutzt werden.
+bb5gcy	Der Körper des Flugzeugs, eine runde Röhre von etwa 6,5 m Breite mit einem Buckel obendrauf für das Cockpit. Ein Frachtflugzeug hat einen stärkeren Boden und stärkere Spanten als ein Verkehrsflugzeug, um schwere Paletten zu tragen.
+7sfhfi	Ein großer gepfeilter Flügel von etwa 68 m Spannweite. Er enthält den größten Teil des Treibstoffs und trägt alle vier Triebwerke; beim Start hebt er etwa 450 Tonnen, Flugzeug, Treibstoff und Fracht zusammen.
+oov3gi	Frachträume im Unterdeck
+1xpkkzc	Unter dem Hauptdeck liegen Frachträume vor und hinter dem Flügel, wie beim Verkehrsflugzeug. Hier befördern sie Container mit Fracht und Post statt Gepäck.
+1a870ur	Vier Beine, zwei unter den Flügeln und zwei unter dem Rumpf, jedes mit vier Rädern. Sechzehn Haupträder verteilen das Gewicht von bis zu etwa 450 Tonnen, sodass Piste und Rollwege es tragen können.
+dya1sq	Die Flügel und die Rumpfmitte dazwischen sind die Tanks, insgesamt etwa 190 Tonnen Treibstoff. Mit voller Frachtladung reicht das für etwa 8.000 km.
+ytdluo	Von oben liegt das seitliche Frachttor auf der linken Rumpfseite, hinter dem Flügel.
+i9oh4r	Von vorn läuft eine dünne Fuge rund um die Nase: Die ganze Nase samt Radar schwenkt an Scharnieren an ihrer Oberkante nach oben.
+bi7dyp	Von vorn gesehen ist der Rumpf rund, mit dem kleineren Buckel des Oberdecks obendrauf.
+y4tepp	Von vorn siehst du die Cockpitfenster hoch oben im Buckel, weit über dem Bugtor.
+fmyx9h	Kampfjet
+1lmd1w2	Zweistrahliger Kampfjet
+13n1ekv	Ein kleiner, sehr schneller Militärjet, gebaut um hoch zu fliegen, eng zu kurven und schnell zu steigen, wenn nötig schneller als der Schall. Zwei Triebwerke mit Nachbrennern sitzen nebeneinander im Heck, ein Pilot sitzt unter einer klaren Kuppelhaube, und der ganze Jet ist so lang wie anderthalb Stadtbusse.
+1ixr8jp	etwa 11 bis 14 m
+1eibza6	etwa 5 m
+1n7lqf2	einer oder zwei
+8gwcf8	zwei Turbofans mit Nachbrenner
+10tffzz	Höchstgeschwindigkeit
+6bzk40	etwa Mach 1,8 bis 2,5
+19e6ho7	etwa 2.000 bis 3.000 km mit Zusatztanks
+1obffa2	Boeing F/A-18, Boeing F-15
+kyilkr	Radar
+6igjtb	Ein starkes Radar in der Nase, das andere Flugzeuge weit voraus findet, sogar durch Wolken und nachts, und sie dem Piloten zeigt. Moderne Geräte lenken ihren Strahl elektronisch, ohne sich zu bewegen.
+1jrz1yf	Ein dünnes Rohr ganz vorn an der Nase, vor der gestörten Luft, das die Fluggeschwindigkeit misst. Testflugzeuge tragen ein langes; viele Kampfjets haben kleine an den Seiten der Nase.
+1pr5gu3	Die klare Kuppel über dem Cockpit, aus dickem, festem Acryl, das einen Vogel bei hoher Geschwindigkeit aufhalten kann. Sie gibt dem Piloten Sicht rundum und sogar nach hinten, was in einem Kampfjet sehr wichtig ist.
+ip68dk	Ein Sitz mit einer Rakete darunter. Ist das Flugzeug nicht zu retten, zieht der Pilot an einem Griff: Die Haube wird abgesprengt, der Sitz schießt den Piloten hinaus und ein Fallschirm öffnet sich von selbst, sogar vom Boden aus.
+1ptaxp1	Head-up-Display
+ajvyju	Eine kleine Glasscheibe vor den Augen des Piloten. Geschwindigkeit, Höhe und Kurs werden darauf projiziert, sodass der Pilot sie ablesen kann, während er weiter nach vorn hinausschaut.
+rmf2c8	Platz für einen Piloten oder zwei hintereinander. Der Pilot fliegt mit einem Steuerknüppel rechts und den Leistungshebeln links, mit den meistgebrauchten Schaltern darauf, sodass die Hände sie nie loslassen müssen.
+jy91a5	Ein Rohr, das neben der Nase ausschwenkt. Der Pilot fliegt es in einen Korb am Ende eines Schlauchs, den ein Tankflugzeug hinter sich herzieht, und tankt im Flug, sodass der Jet stundenlang in der Luft bleiben kann.
+134f2l6	Zwei Öffnungen unter den Flügelwurzeln, die den beiden Triebwerken Luft zuführen. Ihre Form bremst die Luft ab, bevor sie die Triebwerke erreicht, selbst wenn der Jet schneller als der Schall fliegt.
+mrc9sl	Vorderkantenerweiterungen
+10afmjw	Lange, schmale Streifen, die von den Flügelwurzeln nach vorn am Rumpf entlanglaufen. Bei hohen Anstellwinkeln erzeugen sie starke Wirbel über dem Flügel, die ihn weiter tragen lassen, wo ein gewöhnlicher Flügel überziehen würde.
+10gqs0s	Triebwerke (zwei Turbofans mit Nachbrenner)
+r93i7h	Zwei kleine, sehr starke Turbofans nebeneinander hinten im Rumpf, die jeweils etwa so stark drücken wie das Gewicht eines großen Autos. Mit zwei Triebwerken kommt der Jet nach Hause, wenn eines ausfällt.
+1iua0dk	Nachbrenner
+jp46lc	Lange Rohre hinter den Triebwerken, in denen mehr Treibstoff ins heiße Abgas gesprüht und verbrannt wird. Das gibt etwa die Hälfte mehr Schub, für den Start oder um schneller als der Schall zu fliegen, verbraucht aber sehr schnell Treibstoff.
+o8m874	Schubdüsen
+jl4d37	Ringe aus überlappenden Klappen hinten an jedem Triebwerk. Sie öffnen sich weit, wenn der Nachbrenner brennt, und schließen sich bei normaler Leistung, um den meisten Schub aus dem Gas zu holen.
+13eyry	Ein kurzer, dünner, nach hinten gepfeilter Flügel mit kleiner Spannweite für sein Gewicht. Er ist für Geschwindigkeit und enge Kurven gemacht, nicht für lange, ruhige Flüge; er enthält mehrere Tonnen Treibstoff.
+t1gu41	Vorderkantenklappen
+lol28s	Von oben laufen die Vorderkantenklappen an der ganzen Vorderkante des Flügels entlang.
+17fqh5n	Von oben siehst du die Flaperons an der Hinterkante des Flügels, von der Wurzel fast bis zur Spitze.
+8iykt9	Bewegliche Flächen an der Hinterkante des Flügels mit zwei Aufgaben: Sie gehen zusammen als Landeklappen für Start und Landung nach unten und bewegen sich gegensinnig als Querruder, um den Jet zu rollen.
+1a41qt	Pendelhöhenleitwerk
+3kifjl	Jede Hälfte des Höhenleitwerks dreht sich als Ganzes, ohne eigenes Höhenruder. Das gibt bei sehr hoher Geschwindigkeit viel Kontrolle; gegensinnig bewegt helfen sie auch beim Rollen des Jets.
+1r5xctg	Zwei Seitenflossen, nach außen geneigt. Ein Kampfjet fliegt oft mit hoher Nase, wobei der Rumpf eine einzelne Flosse vom Luftstrom abschirmt; zwei auseinanderstehende Flossen halten ihn trotzdem stabil.
+1q3i64q	Ein Seitenruder an jeder Flosse, zusammen mit den Pedalen bewegt. Beim Start können sie sich auch gemeinsam nach innen drehen, um die Nase anheben zu helfen.
+19hodkq	Luftbremse
+1czscgo	Eine große Klappe oben auf dem Rumpf, hinter dem Cockpit, die sich in den Luftstrom hebt, um den Jet schnell abzubremsen, etwa vor der Landung oder um hinter einem anderen Flugzeug zu bleiben.
+tc3dmw	Fanghaken
+c03lto	Ein starker Haken unter dem Heck. Auf einem Flugzeugträger fängt er ein Seil quer über dem Deck und stoppt den Jet auf etwa 100 m; an Land wird er im Notfall benutzt, wenn die Bremsen versagen.
+9r4e2a	Außentank
+75xoj9	Ein zusätzlicher Tank, der unter dem Rumpf oder den Flügeln hängt, geformt für wenig Widerstand. Leer kann er im Flug abgeworfen werden, damit der Jet weiter fliegen kann.
+1qcsghc	Außenlaststationen
+5kuvvf	Aufhängungen unter den Flügeln und dem Rumpf, die Treibstofftanks und andere Lasten tragen. Jede hat ein Schloss, das die Last hält und sie im Flug freigeben kann.
+mz4ai2	Ein starkes Bugbein, das am Boden lenkt. Eine Trägerversion hat daran auch eine Stange, die in das Katapult greift, das den Jet in zwei Sekunden von 0 auf etwa 250 km/h schleudert.
+iwlkfg	Zwei Beine, eines unter jeder Rumpfseite, mit je einem Rad. Sie sind kurz und sehr stark, für harte Landungen gebaut, und fahren nach vorn oder seitlich in den Rumpf ein.
+1w02eci	Tanks in den Flügeln und im Rumpf hinter dem Cockpit fassen etwa 5 bis 7 t Treibstoff. Die Triebwerke verbrennen ihn sehr schnell, daher brauchen die meisten Einsätze Außentanks oder ein Tankflugzeug.
+1pmcyaj	Kleine Stabantennen oben auf und unter dem Rumpf für die Funkgeräte, den Transponder und die Navigation. Sie sind klein und flach, um so wenig Widerstand wie möglich zu erzeugen.
+fp2v7v	Der Rumpf des Jets ist kurz und randvoll: das Radar in der Nase, das Cockpit, Treibstofftanks und hinten die beiden Triebwerke, die den größten Teil seiner Länge einnehmen.
+fpl0tv	Von oben ist der mittlere Treibstofftank unter dem Rumpf verborgen.
+19misph	Von oben siehst du, dass die beiden Seitenflossen nach außen geneigt sind, voneinander weg.
+gbgrba	Von oben siehst du hinten die beiden Düsen nebeneinander, eine für jedes Triebwerk.
+ney5eo	Von oben sind die Lufteinlässe unter den Vorderkantenerweiterungen verborgen, einer auf jeder Seite.
+jkq8e3	Von vorn neigen sich die beiden Seitenflossen nach außen, wie ein V.
+kvelx4	Von vorn schaust du in die beiden Lufteinlässe, einen auf jeder Seite unter den Flügelwurzeln.
+n7qqu0	Von hinten siehst du die Seitenruder an den Hinterkanten beider Flossen.
+zvbmrm	Von hinten schaust du in die beiden runden Düsen nebeneinander.
+143qj5f	Von hinten liegen tief in den Düsen die Nachbrenner. Wenn sie brennen, siehst du einen hellen Flammenring.

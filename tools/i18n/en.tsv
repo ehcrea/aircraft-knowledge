@@ -547,11 +547,6 @@ jx16vm	How far an aircraft glides forward for each metre of height it loses, wit
 1kczz8r	The two usual ways to launch a glider. In an aerotow a small aeroplane pulls it up on a rope to about 600 m; with a winch a long cable is wound in fast and the glider climbs steeply, like a kite, to about 400 m.
 iy3md3	Variometer
 e91flo	An instrument that shows how fast an aircraft is climbing or sinking, usually with a sound that rises in pitch as it climbs. It is how glider pilots find rising air.
-x5yx62	Business aviation
-i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
-1j7d4s3	Service ceiling
-13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
-yc5k8s	Stairs built into the aircraft, often into the door itself, so passengers can get on and off without stairs or a jet bridge from the airport.
 153ew2c	Amphibian
 170btgt	An aircraft that can take off and land both on water and on a runway: it floats on a hull or floats and has wheels that fold away.
 75kncl	Scooping
@@ -564,6 +559,30 @@ ca8h8c	A long, hollow, boat-shaped pontoon that an aircraft rests on instead of 
 1k39kpj	A small rudder at the back of a float, worked by the rudder pedals, for steering on the water at low speed. It is raised for take-off and landing.
 kpwu7	Step taxiing
 j46co6	Moving fast across the water with the aircraft riding on the front part of its floats, ahead of the step, like a speedboat. It is how a floatplane speeds up for take-off, and a quick way to cross a lake.
+18klpzy	Tiltrotor
+13iefbb	An aircraft with rotors on tilting nacelles at its wingtips. It takes off and lands like a helicopter, then tilts its rotors forward and flies like an aeroplane, about twice as fast.
+qse9b9	Conversion
+52ugm0	The change from helicopter flight to aeroplane flight and back. The nacelles tilt forward bit by bit as the aircraft speeds up, until the wing carries the weight.
+eyl9bw	VTOL
+1akbs3q	Vertical take-off and landing: rising straight up and coming straight down, with no runway. Helicopters and tiltrotors do it, and so do a few jets.
+s179rv	Pallet
+ya0333	A flat aluminium plate that freight is stacked on and strapped down with a net, so a whole load can be rolled on and off an aircraft in one piece. Like containers, pallets fit the floor locks of the hold.
+1jzi1ht	Main deck
+d42m70	The deck of the fuselage above the floor of the holds. On an airliner the passengers sit there; on a freighter it is one long room for cargo pallets.
+1743prm	Nose door
+q7qn4p	A nose that swings up to open the front of a freighter, so long loads can be pushed straight in along the main deck. The pilots sit above it, in the hump.
+7jlfgr	Afterburner
+zqx2ns	A part behind a jet engine where extra fuel is burned in the exhaust. It gives a lot more thrust for a short time, for take-off or to fly faster than sound, but burns fuel several times as fast.
+p0mpx5	Ejection seat
+1weqtca	A seat with a rocket under it that throws the pilot clear of a crashing aircraft. A parachute then opens by itself.
+1xxzx1s	g-force
+1tum9fn	How many times your own weight you feel. Sitting still you feel 1 g; in a tight turn a fighter pilot feels up to 9 g, nine times their weight, and wears a special suit to stay awake.
+cjxz2g	Supersonic
+cqk93z	Faster than sound, above Mach 1, about 1,200 km/h near the ground and about 1,060 km/h high up. The air in front cannot get out of the way in time, so it piles up into a shock wave, which is heard on the ground as a sonic boom.
+x5yx62	Business aviation
+i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
+1j7d4s3	Service ceiling
+13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -739,7 +758,6 @@ oefuh4	about 400 to 575 t
 19gkmzb	Where the two pilots sit, between the two decks rather than on top: the nose is shaped so that they look out low over it. Their seats are about 8 m above the ground, as high as a second-floor window.
 1dfd7vs	Upper deck
 157o8ev	A second passenger cabin above the main one, along the whole length of the fuselage. It usually holds the business and first class seats, or more economy seats, eight in a row with two aisles.
-1jzi1ht	Main deck
 ufmui3	The lower of the two passenger decks, with ten seats in a row and two aisles. Together the two decks have about half as much floor again as the biggest twin-engine wide-bodies.
 fo3tm2	Stairs between the decks
 1pjktae	Wide stairs at the front, and a narrower one at the back, link the main deck with the upper deck, so passengers and crew can move between them in flight.
@@ -1104,34 +1122,6 @@ qmo6v	Tanks or bags inside the wings that can be filled with up to about 200 lit
 176vjgi	From above you see how long and slender the wings are: their span is more than twice the length of the fuselage, and they are narrow, less than 1 m at the root.
 qgkn4z	Seen from ahead, the total energy probe is a small tube at the front of the fin, just under the tail.
 1qt0clb	From behind you see the small tail wheel; the main wheel is hidden behind it, under the cockpit.
-# ship bizjet
-1luhco8	Business jet
-wqc473	A small, fast jet for a few passengers, flown on their own timetable. It cruises higher than airliners, close to the speed of sound, and the largest can fly non-stop between continents, about 14,000 km. Inside it is more like a lounge than a cabin.
-lk48ul	about 8 m
-xbjza2	8 to 19 passengers, 2 or 3 crew
-1mdqkyp	about Mach 0.85 (900 km/h)
-z64y5m	about 11,000 to 14,000 km
-oy1ty0	about 15,500 m
-1qft4ft	about 45 t
-1b4hviz	Bombardier Global 7500, Gulfstream G650
-xq6ssc	Airstair door
-2i93mt	The main door, at the front on the left side. It folds down and its inside is the stairs, with a handrail, so passengers can board at any airport without steps or a jet bridge.
-mlb3cr	Cabin windows
-lnuxeu	Large oval windows, bigger than an airliner's and fewer, one beside each seat. On some business jets they are almost twice the size, to make the narrow cabin feel open.
-2waqn1	A private cabin for 8 to 19 people, laid out like a small lounge: wide leather seats in facing pairs, a table between them, a sofa that turns into a bed, and often a separate room at the back.
-1248c6c	A small kitchen near the door, with an oven, a coffee maker and a fridge. On long flights a cabin attendant cooks and serves meals there.
-1tpzsiw	Toilet
-11cwdip	A washroom at the back of the cabin; the largest business jets even have a shower.
-1y6035d	Baggage compartment
-160zv5p	Behind the cabin, inside the pressurised and heated part of the fuselage, so passengers can reach their bags during the flight. A small outside door lets the crew load it.
-1j0sk47	Overwing emergency exit
-1odi3dk	One small exit on each side over the wing. In an emergency, passengers climb out onto the wing and slide down from its back edge.
-nblxrw	A narrow tube, about 2.5 m wide, made for few people and for comfort. It flies higher than airliners, so it is built to hold a higher pressure inside, which keeps the cabin air like that at about 1,000 to 1,800 m.
-10y4v25	A thin, swept wing low on the fuselage, with nothing hanging under it. It is made for fast cruise high up, close to the speed of sound, and still lets the jet land at short runways.
-1ny3y6q	Blades on the fuselage for the radios and the transponder, and a dome on top of the tail for the satellite antenna, which gives the cabin internet and phone calls anywhere in the world.
-9i1onz	From above you see the two engines side by side at the back, close to the fuselage, and the wing in front of them clean.
-1en84xf	From ahead, the satellite antenna is the round dome on top of the tail.
-1hweldm	From behind you see the round exhausts of the two engines high on the sides of the tail, well clear of the ground.
 # ship waterbomber
 1lc3kxj	Water bomber
 185pvi3	Firefighting water bomber
@@ -1211,3 +1201,187 @@ xqcc41	Wing struts
 1u7c7ex	Seen from ahead, the round cowling shows the engine's cylinders set in a ring, a radial engine, cooled by the air flowing past them.
 1tn86i5	From ahead the floats are narrow and pointed underneath, like the hull of a boat, so they cut through the water.
 179saey	From behind you see the water rudders under the back of the floats, lowered for steering on the water.
+# ship tiltrotor
+1r6howd	Half helicopter, half aeroplane. Its two big rotors sit on nacelles at the wingtips: pointing up, they let it take off and land straight up and down like a helicopter; tilted forward, they pull it along like propellers, so it cruises about twice as fast as a helicopter.
+gcbdgs	about 17.5 m
+1cdae4a	Width with rotors
+2lpvpe	about 25.8 m
+1mjnx4z	about 11.6 m
+tdzgvo	about 6.7 m
+m9f82u	Crew and passengers
+16jtkje	2 pilots, about 24 passengers
+6wrrhy	about 450 to 500 km/h
+2ow8o9	about 1,600 km
+li6dng	about 24 to 27 t
+ufe4hi	Bell Boeing V-22 Osprey, Leonardo AW609
+gg7qg5	Proprotors
+ufr26h	Two huge three-bladed rotors, about 11.6 m across. Facing up they lift the aircraft like a helicopter's rotor; tilted forward they pull it along like propellers. The two turn in opposite directions, so no tail rotor is needed.
+vsco4o	Proprotor hubs
+28x41d	At the top of each nacelle, a gearbox slows the engine's fast turning down to the rotor's speed, and the hub changes the pitch of the blades, as on a helicopter, to steer and to set the lift.
+10x4k2v	Tilting nacelles
+ugtu1p	The pods at the wingtips that hold the engines and rotors. They turn as a whole, from straight up for take-off and landing to straight ahead for cruise, in about 12 seconds. Dashed: the nacelle tilted forward, in aeroplane mode.
+cwt5l2	Engines (two turboshafts)
+6gtbc1	A turboshaft engine in each nacelle, tilting with it. It turns a shaft rather than making thrust from its exhaust, like a helicopter's engine.
+d7vcma	Cross-shaft
+bmp7wo	Dashed: the cross-shaft runs through the whole wing, from one nacelle to the other.
+1egi2ro	Dashed: the cross-shaft runs through the wing and joins the two rotor gearboxes.
+isdq3w	A short, thick, straight wing on top of the fuselage. In aeroplane mode it carries the weight; for parking on a ship it can swing round to lie along the fuselage, with the rotors folded.
+182yot1	Flaperons
+1splecl	From above you see the flaperons along the back edge of the wing, two on each side.
+d0szj8	Hinged surfaces along the back of the wing. In helicopter mode they drop right down, out of the way of the rotors' downwash, which presses on the wing; in aeroplane mode they work as flaps and ailerons.
+1vzfhkr	Two pilots side by side. They fly it like a helicopter at low speed and like an aeroplane in cruise; flight computers look after the change from one to the other.
+6fgy9l	A long fixed pipe beside the nose. The aircraft can take on fuel in flight from a tanker, like a fighter, which is something few helicopters can do.
+176u108	Room for about 24 seated passengers on fold-down seats along the walls, or for cargo, or for stretchers. Because it flies as fast as an aeroplane, it carries them twice as fast as a helicopter.
+rwyonq	Side door
+v59vp1	A door at the front of the cabin, split in two: the upper half swings up and the lower half folds down with steps built in.
+1vdsj8h	The underside of the tail is a ramp that lowers to the ground, for loading cargo and a small vehicle and for people to get on and off quickly.
+mv70y2	Sponsons
+gp0dyy	Bulges low on each side of the fuselage. They hold the main landing gear when it is folded up and the fuel tanks.
+gqe5r1	Two legs, each with two wheels, that fold forward into the sponsons. They are made to take a hard landing straight down, as a helicopter sometimes has to.
+yud4zu	Two wheels under the nose that steer on the ground and fold back into the fuselage.
+1tqhidq	Tanks in the sponsons and in the wing. Flying like an aeroplane uses much less fuel than hovering, so it can fly about 1,600 km.
+1s5jcdn	The small wing at the tail, with a fin at each end. It keeps the nose from pitching up and down by itself in aeroplane mode.
+840lhb	Twin fins
+9lx8pj	Two fins, one on each end of the stabiliser, making an H when seen from behind. They keep the aircraft pointing into the airflow in fast flight.
+18m67o4	Rudders
+t3cnv5	A rudder on each fin. They steer in aeroplane mode; in helicopter mode the aircraft turns by tilting its two rotors in opposite directions.
+mmtfzg	Along the back of the stabiliser, the elevators tilt the nose up or down in aeroplane mode.
+4m8xi2	Small blades on top of and under the fuselage for the radios, the transponder and navigation.
+jasz8r	A square-sided body about 17.5 m long, with the cockpit in the nose, the cabin in the middle and the ramp under the tail.
+vqrkme	Engine exhausts
+okaiap	At the back end of each nacelle. In helicopter mode they point down, so the hot gas is aimed away from the deck or the ground below.
+1jbb9tx	From above, in aeroplane mode, each proprotor is seen edge-on: a thin line across the front of its nacelle.
+ykfb5b	From above, in aeroplane mode, the nacelles point forward at the wingtips, with the rotors at their front ends.
+mnhpz5	From above you see the two fins at the tips of the stabiliser.
+t2mqhu	From ahead, in helicopter mode, both rotors spin flat, side by side above the nacelles.
+9q5dz5	From ahead you see both nacelles standing up at the wingtips, in helicopter mode.
+fg37zy	From ahead, the two fins stand up behind the fuselage, one at each end of the stabiliser.
+csesyr	From behind, the ramp fills most of the back of the fuselage, under the tail.
+f8zci9	From behind you see the rudders on the two fins.
+# ship freighter
+g3u2or	Freighter
+gj2aad	Wide-body freighter with a nose door
+v594ln	A big four-engine jet with no passengers and no windows: its main deck is one long room for cargo pallets. Its nose swings up, so long loads can slide straight in, and it flies freight such as phones, medicines, fresh flowers and machines between continents overnight.
+15mwz1o	about 76 m
+137to4j	about 68 m
+1qu9we7	about 19 m
+2cwyx7	about 120 to 140 t
+ggsezf	about 8,000 km fully loaded
+1kxwr4z	about 450 t
+1bpuzp4	Boeing 747-8F
+tcw1u1	Where the two pilots sit, up in the hump above the main deck rather than in the nose. That leaves the nose free to open, so the whole length of the main deck can be loaded from the front.
+bhct1y	Nose cargo door
+1wb49k1	The whole nose, radar and all, swings up like a visor and leaves the front of the main deck open. Long loads, such as pipes, aircraft engines or a racing yacht, slide straight in along the floor.
+v67g8u	Nose door hinges
+l3wa7y	Strong hinges at the top of the nose door, just below the flight deck. Electric motors lift the door on them in a few minutes and lock it shut with latches all round before take-off.
+93rv14	The short deck in the hump behind the flight deck. On a freighter it is for people only: the crew and a few couriers who travel with the cargo, such as grooms with racehorses.
+l5b99f	Courier seats and crew bunks
+1dl8gns	A few airline seats, bunks for the crew to sleep in on long flights, a small galley and a toilet. Pilots swap turns at the controls, so on a long flight one of them rests here.
+5mcl9m	The big deck where passengers sit on an airliner, here with no seats and no windows. It is one long, empty room for cargo, from the nose to the tail, about 6 m wide.
+557l7c	Cargo pallets
+yr7s7q	Flat aluminium plates about 2.4 by 3 m. Freight is stacked on them in the warehouse, shaped to fit the curve of the fuselage and held down with a net, then rolled aboard in one piece.
+1efvzfl	Rollers and power drive units
+fl3glh	The floor is covered with rollers and balls, so a pallet of several tonnes can be pushed by hand. Small motorised wheels, the power drive units, pop up through the floor and drive the pallets into place.
+1qa2y8p	9 g barrier net
+frajiu	A strong net, or a wall, across the front of the main deck, between the cargo and the crew. If the aircraft stopped very suddenly, it would hold back the cargo, nine times as heavy in such a jolt.
+186qzmy	Side cargo door
+1fbxqqy	A big door behind the wing on the left side, more than 3 m tall and wide. Loads too tall for the nose door come in here, and the nose and side doors can be used at the same time.
+bb5gcy	The body of the aircraft, a round tube about 6.5 m wide with a hump on top for the flight deck. A freighter has a stronger floor and frames than an airliner, to carry heavy pallets.
+7sfhfi	A large swept wing about 68 m from tip to tip. It holds most of the fuel and carries all four engines; at take-off it lifts about 450 tonnes, aircraft, fuel and cargo together.
+oov3gi	Lower-deck holds
+1xpkkzc	Under the main deck there are holds ahead of and behind the wing, as on an airliner. Here they carry containers of freight and mail instead of bags.
+1a870ur	Four legs, two under the wings and two under the body, each with four wheels. Sixteen main wheels spread the weight of up to about 450 tonnes, so the runway and taxiways can carry it.
+dya1sq	The wings and the centre of the fuselage between them are the tanks, about 190 tonnes of fuel in all. With a full load of cargo that is enough for about 8,000 km.
+ytdluo	From above, the side cargo door is on the left side of the fuselage, behind the wing.
+i9oh4r	From ahead, a thin seam runs round the nose: the whole nose, radar and all, swings up on hinges at the top of it.
+bi7dyp	Seen from the front, the fuselage is round, with the smaller hump of the upper deck on top.
+y4tepp	From ahead you see the flight deck windows high up in the hump, well above the nose door.
+# ship fighter
+fmyx9h	Fighter jet
+1lmd1w2	Twin-engine fighter jet
+13n1ekv	A small, very fast military jet built to fly high, turn hard and climb quickly, faster than sound if it has to. Two engines with afterburners sit side by side in the tail, one pilot sits under a clear bubble canopy, and the whole jet is about as long as a city bus and a half.
+1ixr8jp	about 11 to 14 m
+1eibza6	about 5 m
+1n7lqf2	one or two
+8gwcf8	two afterburning turbofans
+10tffzz	Top speed
+6bzk40	about Mach 1.8 to 2.5
+19e6ho7	about 2,000 to 3,000 km with extra tanks
+1obffa2	Boeing F/A-18, Boeing F-15
+kyilkr	Radar
+6igjtb	A powerful radar in the nose that finds other aircraft far ahead, even through cloud and at night, and shows them to the pilot. Modern ones steer their beam electronically, without moving.
+1jrz1yf	A thin tube at the very tip of the nose, ahead of the disturbed air, that measures the airspeed. Test aircraft carry a long one; many fighters have small ones on the sides of the nose.
+1pr5gu3	The clear bubble over the cockpit, made of thick, strong acrylic that can stop a bird at high speed. It gives the pilot a view all round and even behind, which matters a great deal in a fighter.
+ip68dk	A seat with a rocket under it. If the aircraft cannot be saved, the pilot pulls a handle: the canopy is blown away, the seat fires the pilot clear and a parachute opens by itself, even from the ground.
+1ptaxp1	Head-up display
+ajvyju	A small sheet of glass in front of the pilot's eyes. Speed, height and heading are projected on it, so the pilot can read them while still looking out ahead.
+rmf2c8	Room for one pilot, or two one behind the other. The pilot flies with a stick on the right and the throttles on the left, with the most-used switches on them, so the hands never have to leave them.
+jy91a5	A pipe that swings out beside the nose. The pilot flies it into a basket at the end of a hose trailing from a tanker aircraft and takes on fuel in flight, so the jet can stay up for hours.
+134f2l6	Two openings under the wing roots that feed air to the two engines. Their shape slows the air down before it reaches the engines, even when the jet flies faster than sound.
+mrc9sl	Leading-edge extensions
+10afmjw	Long, thin strips that run forward from the wing roots along the fuselage. At high angles of attack they make strong swirls of air over the wing, which keep it lifting when an ordinary wing would stall.
+10gqs0s	Engines (two afterburning turbofans)
+r93i7h	Two small, very powerful turbofans side by side in the back of the fuselage, each pushing about as hard as the weight of a large car. With two engines, the jet can get home if one fails.
+1iua0dk	Afterburners
+jp46lc	Long pipes behind the engines where more fuel is sprayed into the hot exhaust and burned. That gives about half as much thrust again, for take-off or to go faster than sound, but it uses fuel very fast.
+o8m874	Exhaust nozzles
+jl4d37	Rings of overlapping flaps at the back of each engine. They open wide when the afterburner is lit and close down at normal power, to get the most push from the gas.
+13eyry	A short, thin wing, swept back, with a small span for its weight. It is made for speed and for tight turns, not for long, calm flights; it carries several tonnes of fuel inside.
+t1gu41	Leading-edge flaps
+lol28s	From above, the leading-edge flaps run along the whole front edge of the wing.
+17fqh5n	From above you see the flaperons along the back edge of the wing, from the root nearly to the tip.
+8iykt9	Hinged surfaces along the back of the wing that do two jobs: they go down together as flaps for take-off and landing, and move in opposite directions as ailerons to roll the jet.
+1a41qt	All-moving tailplane
+3kifjl	Each half of the tailplane turns as one piece, with no separate elevator. That gives a lot of control at very high speed; moved in opposite directions they also help the jet roll.
+1r5xctg	Two fins, tilted outward. A fighter often flies with its nose high, where the fuselage hides a single fin from the airflow; two fins, set apart, still keep it steady.
+1q3i64q	A rudder on each fin, moved together with the pedals. At take-off they can also turn inward together, to help lift the nose.
+19hodkq	Airbrake
+1czscgo	A large panel on top of the fuselage, behind the cockpit, that rises into the airflow to slow the jet down quickly, for example before landing or to stay behind another aircraft.
+tc3dmw	Arrestor hook
+c03lto	A strong hook under the tail. On an aircraft carrier it catches a cable across the deck and stops the jet in about 100 m; on land it is used in an emergency, if the brakes fail.
+9r4e2a	External fuel tank
+75xoj9	An extra tank that hangs under the fuselage or the wings, shaped to make little drag. It can be dropped in flight when it is empty, so the jet can fly further.
+1qcsghc	Pylons
+5kuvvf	Fittings under the wings and the fuselage that carry fuel tanks and other stores. Each has a lock that holds the load and can release it in flight.
+mz4ai2	A strong nose leg that steers on the ground. A carrier version also has a bar on it that hooks into the catapult, which throws the jet from 0 to about 250 km/h in two seconds.
+iwlkfg	Two legs, one under each side of the fuselage, each with one wheel. They are short and very strong, built for hard landings, and fold forward or sideways into the fuselage.
+1w02eci	Tanks in the wings and in the fuselage behind the cockpit hold about 5 to 7 t of fuel. The engines burn it very fast, so most missions need external tanks or a tanker.
+1pmcyaj	Small blades on top of and under the fuselage for the radios, the transponder and navigation. They are kept small and flat to make as little drag as possible.
+fp2v7v	The body of the jet is short and packed full: the radar in the nose, the cockpit, fuel tanks, and the two engines at the back, which take up most of its length.
+fpl0tv	From above, the centre fuel tank is hidden under the fuselage.
+19misph	From above you see that the two fins lean outward, away from each other.
+gbgrba	From above you see the two nozzles side by side at the back, one for each engine.
+ney5eo	From above, the intakes are hidden under the leading-edge extensions, one on each side.
+jkq8e3	From ahead the two fins lean outward, like a V.
+kvelx4	From ahead you look into the two intakes, one on each side under the wing roots.
+n7qqu0	From behind you see the rudders on the back edges of both fins.
+zvbmrm	From behind you look into the two round nozzles, side by side.
+143qj5f	From behind, deep inside the nozzles, are the afterburners. When they are lit you see a bright ring of flame.
+# ship bizjet
+1luhco8	Business jet
+wqc473	A small, fast jet for a few passengers, flown on their own timetable. It cruises higher than airliners, close to the speed of sound, and the largest can fly non-stop between continents, about 14,000 km. Inside it is more like a lounge than a cabin.
+lk48ul	about 8 m
+xbjza2	8 to 19 passengers, 2 or 3 crew
+1mdqkyp	about Mach 0.85 (900 km/h)
+z64y5m	about 11,000 to 14,000 km
+oy1ty0	about 15,500 m
+1qft4ft	about 45 t
+1b4hviz	Bombardier Global 7500, Gulfstream G650
+xq6ssc	Airstair door
+2i93mt	The main door, at the front on the left side. It folds down and its inside is the stairs, with a handrail, so passengers can board at any airport without steps or a jet bridge.
+mlb3cr	Cabin windows
+lnuxeu	Large oval windows, bigger than an airliner's and fewer, one beside each seat. On some business jets they are almost twice the size, to make the narrow cabin feel open.
+2waqn1	A private cabin for 8 to 19 people, laid out like a small lounge: wide leather seats in facing pairs, a table between them, a sofa that turns into a bed, and often a separate room at the back.
+1248c6c	A small kitchen near the door, with an oven, a coffee maker and a fridge. On long flights a cabin attendant cooks and serves meals there.
+1tpzsiw	Toilet
+11cwdip	A washroom at the back of the cabin; the largest business jets even have a shower.
+1y6035d	Baggage compartment
+160zv5p	Behind the cabin, inside the pressurised and heated part of the fuselage, so passengers can reach their bags during the flight. A small outside door lets the crew load it.
+1j0sk47	Overwing emergency exit
+1odi3dk	One small exit on each side over the wing. In an emergency, passengers climb out onto the wing and slide down from its back edge.
+nblxrw	A narrow tube, about 2.5 m wide, made for few people and for comfort. It flies higher than airliners, so it is built to hold a higher pressure inside, which keeps the cabin air like that at about 1,000 to 1,800 m.
+10y4v25	A thin, swept wing low on the fuselage, with nothing hanging under it. It is made for fast cruise high up, close to the speed of sound, and still lets the jet land at short runways.
+1ny3y6q	Blades on the fuselage for the radios and the transponder, and a dome on top of the tail for the satellite antenna, which gives the cabin internet and phone calls anywhere in the world.
+9i1onz	From above you see the two engines side by side at the back, close to the fuselage, and the wing in front of them clean.
+1en84xf	From ahead, the satellite antenna is the round dome on top of the tail.
+1hweldm	From behind you see the round exhausts of the two engines high on the sides of the tail, well clear of the ground.

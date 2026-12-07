@@ -1078,7 +1078,6 @@ x5yx62	İş havacılığı
 i9rycn	İnsanları kendi programlarına göre özel ya da şirket uçaklarıyla taşımak; çoğu zaman gidecekleri yere yakın, daha küçük havalimanlarına. Kendi terminalleri vardır, FBO denir; yolcular orada birkaç dakikada uçağa biner.
 1j7d4s3	Servis tavanı
 13dt4zw	Bir uçağın tırmanabildiği ve hâlâ biraz tırmanmaya devam edebildiği en büyük yükseklik. İş jetleri yaklaşık 13 ile 15,5 km'ye, yolcu uçaklarının üstüne çıkar; orada hava daha sakin, trafik daha azdır.
-yc5k8s	Uçağa, çoğu zaman kapının kendisine yapılmış merdiven; böylece yolcular havalimanının merdiveni ya da körüğü olmadan inip binebilir.
 1luhco8	İş jeti
 wqc473	Birkaç yolcu için küçük, hızlı bir jet; onların kendi saatlerine göre uçar. Yolcu uçaklarından daha yüksekte, ses hızına yakın seyreder; en büyükleri kıtalar arasında aktarmasız, yaklaşık 14.000 km uçabilir. İçi bir kabinden çok bir salona benzer.
 lk48ul	yaklaşık 8 m
@@ -1195,3 +1194,175 @@ xqcc41	Kanat dikmeleri
 1u7c7ex	Önden bakınca yuvarlak motor kaputu, motorun bir halka hâlinde dizilmiş silindirlerini gösterir; bu bir yıldız motordur ve yanından akan havayla soğur.
 1tn86i5	Önden bakınca şamandıralar dar ve altları sivridir, bir tekne gövdesi gibi; böylece suyu yararlar.
 179saey	Arkadan bakınca şamandıraların arka ucunun altında, suda yön vermek için indirilmiş su dümenlerini görürsün.
+18klpzy	Tiltrotor
+13iefbb	Kanat uçlarındaki döner naseller üzerinde rotorları olan bir hava aracı. Helikopter gibi kalkıp iner, sonra rotorlarını öne yatırır ve uçak gibi, yaklaşık iki kat hızlı uçar.
+qse9b9	Geçiş (dönüşüm)
+52ugm0	Helikopter uçuşundan uçak uçuşuna ve geri geçiş. Hava aracı hızlandıkça naseller yavaş yavaş öne yatar, ta ki ağırlığı kanat taşıyana kadar.
+eyl9bw	VTOL
+1akbs3q	Dikey kalkış ve iniş: pist olmadan dümdüz yükselmek ve dümdüz inmek. Helikopterler ve tiltrotorlar bunu yapar, birkaç jet de.
+s179rv	Palet
+ya0333	Üzerine kargonun istiflenip bir ağla bağlandığı düz bir alüminyum levha; böylece bütün bir yük uçağa tek parça hâlinde yuvarlanarak girip çıkar. Konteynerler gibi paletler de ambarın zemin kilitlerine oturur.
+d42m70	Gövdede ambarların zemininin üstündeki kat. Yolcu uçağında yolcular orada oturur; kargo uçağında ise paletler için uzun tek bir odadır.
+1743prm	Burun kapısı
+q7qn4p	Bir kargo uçağının önünü açmak için yukarı kalkan burun; böylece uzun yükler ana kat boyunca dümdüz içeri itilebilir. Pilotlar onun üstünde, kamburda oturur.
+7jlfgr	Art yakıcı
+zqx2ns	Bir jet motorunun arkasında, egzoza fazladan yakıtın püskürtülüp yakıldığı bölüm. Kısa bir süre için çok daha fazla itki verir, kalkış ya da ses hızını aşmak için; ama yakıtı birkaç kat hızlı harcar.
+p0mpx5	Fırlatma koltuğu
+1weqtca	Altında roket olan, pilotu düşmekte olan bir uçaktan uzağa fırlatan koltuk. Sonra paraşüt kendiliğinden açılır.
+1xxzx1s	g kuvveti
+1tum9fn	Kendi ağırlığının kaç katını hissettiğin. Hareketsiz otururken 1 g hissedersin; keskin bir dönüşte bir savaş pilotu 9 g'ye, ağırlığının dokuz katına kadar hisseder ve bilinçli kalmak için özel bir giysi giyer.
+cjxz2g	Ses üstü
+cqk93z	Sesten hızlı, Mach 1'in üstünde: yere yakın yaklaşık 1.200 km/sa, yüksekte yaklaşık 1.060 km/sa. Öndeki hava zamanında kenara çekilemez, bir şok dalgası hâlinde yığılır; bu yerde ses patlaması olarak duyulur.
+1r6howd	Yarı helikopter, yarı uçak. İki büyük rotoru kanat uçlarındaki nasellerin üstündedir: yukarı baktıklarında helikopter gibi dümdüz kalkıp inmesini sağlarlar; öne yatırıldıklarında pervane gibi çekerler, böylece bir helikopterin yaklaşık iki katı hızla seyreder.
+gcbdgs	yaklaşık 17,5 m
+1cdae4a	Rotorlarla genişlik
+2lpvpe	yaklaşık 25,8 m
+1mjnx4z	yaklaşık 11,6 m
+tdzgvo	yaklaşık 6,7 m
+m9f82u	Mürettebat ve yolcular
+16jtkje	2 pilot, yaklaşık 24 yolcu
+6wrrhy	yaklaşık 450 ile 500 km/sa
+2ow8o9	yaklaşık 1.600 km
+li6dng	yaklaşık 24 ile 27 t
+ufe4hi	Bell Boeing V-22 Osprey, Leonardo AW609
+gg7qg5	Döner rotorlar (proprotorlar)
+ufr26h	Yaklaşık 11,6 m çapında, üç palli iki dev rotor. Yukarı baktıklarında uçağı bir helikopter rotoru gibi kaldırırlar; öne yatırıldıklarında pervane gibi çekerler. İkisi ters yönlerde döner, bu yüzden kuyruk rotoruna gerek yoktur.
+vsco4o	Rotor göbekleri
+28x41d	Her nasellin tepesinde bir dişli kutusu motorun hızlı dönüşünü rotorun hızına düşürür; göbek de bir helikopterdeki gibi palların hatvesini değiştirerek yön verir ve kaldırmayı ayarlar.
+10x4k2v	Döner naseller
+ugtu1p	Kanat uçlarında motorları ve rotorları taşıyan yuvalar. Kalkış ve iniş için dümdüz yukarıdan seyir için dümdüz öne kadar, bütün olarak yaklaşık 12 saniyede dönerler. Kesikli çizgi: uçak modunda öne yatırılmış nasel.
+cwt5l2	Motorlar (iki turboşaft)
+6gtbc1	Her nasellin içinde, onunla birlikte dönen bir turboşaft motor. Egzozuyla itki üretmek yerine bir mili döndürür, bir helikopter motoru gibi.
+d7vcma	Ara tahrik mili
+bmp7wo	Kesikli çizgi: ara tahrik mili bütün kanat boyunca, bir naselden ötekine uzanır.
+1egi2ro	Kesikli çizgi: ara tahrik mili kanadın içinden geçer ve iki rotor dişli kutusunu birbirine bağlar.
+isdq3w	Gövdenin üstünde kısa, kalın, düz bir kanat. Uçak modunda ağırlığı taşır; bir gemide park etmek için rotorlar katlanmış hâlde gövde boyunca uzanacak şekilde dönebilir.
+182yot1	Flaperonlar
+1splecl	Yukarıdan bakınca kanadın arka kenarı boyunca her yanda iki flaperon görürsün.
+d0szj8	Kanadın arka kenarı boyunca menteşeli yüzeyler. Helikopter modunda, kanada bastıran rotor aşağı akımının yolundan çekilmek için iyice aşağı inerler; uçak modunda flap ve kanatçık olarak çalışırlar.
+1vzfhkr	Yan yana iki pilot. Düşük hızda helikopter gibi, seyirde uçak gibi uçarlar; birinden ötekine geçişle uçuş bilgisayarları ilgilenir.
+6fgy9l	Burnun yanında uzun, sabit bir boru. Uçak, bir savaş uçağı gibi bir tanker uçaktan uçuşta yakıt alabilir; bu, pek az helikopterin yapabildiği bir şeydir.
+176u108	Duvarlar boyunca katlanır koltuklarda oturan yaklaşık 24 yolcu, ya da kargo veya sedyeler için yer. Uçak kadar hızlı uçtuğu için onları bir helikopterin iki katı hızla taşır.
+rwyonq	Yan kapı
+v59vp1	Kabinin önünde ikiye bölünmüş bir kapı: üst yarısı yukarı açılır, alt yarısı da içinde basamaklarla aşağı katlanır.
+1vdsj8h	Kuyruğun alt yüzü yere inen bir rampadır; kargo ve küçük bir araç yüklemek ve insanların hızla inip binmesi için.
+mv70y2	Yan çıkıntılar (sponsonlar)
+gp0dyy	Gövdenin her iki yanında alçakta duran şişkinlikler. İçlerinde katlanmış ana iniş takımı ve yakıt tankları bulunur.
+gqe5r1	Her birinde iki tekerlek olan, sponsonlara doğru öne katlanan iki bacak. Bir helikopterin bazen yapmak zorunda kaldığı gibi, dümdüz aşağı sert bir inişe dayanacak şekilde yapılmıştır.
+yud4zu	Burnun altında, yerde yön veren ve gövdeye geriye katlanan iki tekerlek.
+1tqhidq	Sponsonlarda ve kanatta tanklar. Uçak gibi uçmak havada asılı kalmaktan çok daha az yakıt harcar, bu yüzden yaklaşık 1.600 km uçabilir.
+1s5jcdn	Kuyruktaki, her ucunda bir dikey stabilize olan küçük kanat. Uçak modunda burnun kendi kendine aşağı yukarı yalpalamasını önler.
+840lhb	İkiz dikey stabilizeler
+9lx8pj	Yatay stabilizenin her ucunda bir tane olmak üzere iki dikey stabilize; arkadan bakınca bir H oluştururlar. Hızlı uçuşta uçağın hava akımına dönük kalmasını sağlarlar.
+18m67o4	İstikamet dümenleri
+t3cnv5	Her dikey stabilizede bir istikamet dümeni. Uçak modunda yön verirler; helikopter modunda ise uçak iki rotorunu ters yönlere yatırarak döner.
+mmtfzg	Yatay stabilizenin arka kenarında, irtifa dümenleri uçak modunda burnu yukarı ya da aşağı yatırır.
+4m8xi2	Gövdenin üstünde ve altında telsizler, transponder ve seyrüsefer için küçük bıçak antenler.
+jasz8r	Yaklaşık 17,5 m uzunluğunda, kare kesitli bir gövde: kokpit burunda, kabin ortada, rampa kuyruğun altında.
+vqrkme	Motor egzozları
+okaiap	Her nasellin arka ucunda. Helikopter modunda aşağı bakarlar, böylece sıcak gaz güverteden ya da alttaki zeminden uzağa yönelir.
+1jbb9tx	Yukarıdan, uçak modunda her rotor yandan görünür: naselin önünde ince bir çizgi.
+ykfb5b	Yukarıdan, uçak modunda naseller kanat uçlarında öne bakar; rotorlar ön uçlarındadır.
+mnhpz5	Yukarıdan bakınca yatay stabilizenin uçlarındaki iki dikey stabilizeyi görürsün.
+t2mqhu	Önden, helikopter modunda iki rotor da nasellerin üstünde yan yana, yatay döner.
+9q5dz5	Önden bakınca kanat uçlarında, helikopter modunda dik duran iki naseli görürsün.
+fg37zy	Önden bakınca iki dikey stabilize, gövdenin arkasında, yatay stabilizenin iki ucunda dikilir.
+csesyr	Arkadan bakınca rampa, kuyruğun altında gövdenin arkasının çoğunu kaplar.
+f8zci9	Arkadan bakınca iki dikey stabilizedeki istikamet dümenlerini görürsün.
+g3u2or	Kargo uçağı
+gj2aad	Burun kapılı geniş gövdeli kargo uçağı
+v594ln	Yolcusu ve penceresi olmayan, dört motorlu büyük bir jet: ana katı kargo paletleri için uzun tek bir odadır. Burnu yukarı kalkar, böylece uzun yükler dümdüz içeri kayar; telefon, ilaç, taze çiçek ve makine gibi yükleri bir gecede kıtalar arasında taşır.
+15mwz1o	yaklaşık 76 m
+137to4j	yaklaşık 68 m
+1qu9we7	yaklaşık 19 m
+2cwyx7	yaklaşık 120 ile 140 t
+ggsezf	tam yüklü yaklaşık 8.000 km
+1kxwr4z	yaklaşık 450 t
+1bpuzp4	Boeing 747-8F
+tcw1u1	İki pilotun oturduğu yer; burunda değil, ana katın üstündeki kamburda. Bu, burnu açılmak için serbest bırakır, böylece ana katın bütün uzunluğu önden yüklenebilir.
+bhct1y	Burun kargo kapısı
+1wb49k1	Bütün burun, radarıyla birlikte bir siperlik gibi yukarı kalkar ve ana katın önünü açık bırakır. Borular, uçak motorları ya da bir yarış yatı gibi uzun yükler zemin boyunca dümdüz içeri kayar.
+v67g8u	Burun kapısı menteşeleri
+l3wa7y	Burun kapısının tepesinde, kokpitin hemen altında sağlam menteşeler. Elektrik motorları kapıyı onların üstünde birkaç dakikada kaldırır ve kalkıştan önce çepeçevre mandallarla kilitler.
+93rv14	Kokpitin arkasındaki kamburda yer alan kısa kat. Kargo uçağında yalnızca insanlar içindir: mürettebat ve kargoyla birlikte yolculuk eden birkaç refakatçi, örneğin yarış atlarıyla seyisler.
+l5b99f	Refakatçi koltukları ve mürettebat ranzaları
+1dl8gns	Birkaç yolcu koltuğu, uzun uçuşlarda mürettebatın uyuması için ranzalar, küçük bir mutfak ve bir tuvalet. Pilotlar kumandada sırayla nöbetleşir, bu yüzden uzun bir uçuşta biri burada dinlenir.
+5mcl9m	Yolcu uçağında yolcuların oturduğu büyük kat; burada koltuksuz ve penceresiz. Burundan kuyruğa uzanan, yaklaşık 6 m genişliğinde uzun, boş tek bir kargo odasıdır.
+557l7c	Kargo paletleri
+yr7s7q	Yaklaşık 2,4'e 3 m boyutunda düz alüminyum levhalar. Yük depoda bunların üstüne gövdenin kavisine uyacak şekilde istiflenir, bir ağla sabitlenir ve sonra tek parça hâlinde uçağa yuvarlanır.
+1efvzfl	Makaralar ve tahrik üniteleri
+fl3glh	Zemin makaralar ve bilyelerle kaplıdır, böylece birkaç tonluk bir palet elle itilebilir. Tahrik üniteleri denen küçük motorlu tekerlekler zeminden çıkar ve paletleri yerlerine sürer.
+1qa2y8p	9 g bariyer ağı
+frajiu	Ana katın önünde, kargo ile mürettebat arasında enine uzanan sağlam bir ağ ya da duvar. Uçak çok ani dursaydı kargoyu tutardı; böyle bir sarsıntıda kargo dokuz kat ağır gelir.
+186qzmy	Yan kargo kapısı
+1fbxqqy	Kanadın arkasında, sol yanda, 3 m'den yüksek ve geniş büyük bir kapı. Burun kapısına sığmayacak kadar yüksek yükler buradan girer; burun ve yan kapılar aynı anda kullanılabilir.
+bb5gcy	Uçağın gövdesi: yaklaşık 6,5 m genişliğinde yuvarlak bir tüp, üstünde kokpit için bir kambur. Kargo uçağının zemini ve çerçeveleri, ağır paletleri taşımak için yolcu uçağınınkinden daha sağlamdır.
+7sfhfi	Uçtan uca yaklaşık 68 m olan büyük, ok açılı bir kanat. Yakıtın çoğunu taşır ve dört motoru da taşır; kalkışta uçak, yakıt ve kargo hep birlikte yaklaşık 450 tonu kaldırır.
+oov3gi	Alt kat ambarları
+1xpkkzc	Ana katın altında, bir yolcu uçağındaki gibi kanadın önünde ve arkasında ambarlar vardır. Burada bavul yerine kargo ve posta konteynerleri taşırlar.
+1a870ur	İkisi kanatların, ikisi gövdenin altında, her birinde dört tekerlek olan dört bacak. On altı ana tekerlek yaklaşık 450 tona varan ağırlığı yayar, böylece pist ve taksi yolları onu taşıyabilir.
+dya1sq	Kanatlar ve aralarındaki gövde ortası tanktır; toplam yaklaşık 190 ton yakıt. Tam kargo yüküyle bu yaklaşık 8.000 km'ye yeter.
+ytdluo	Yukarıdan bakınca yan kargo kapısı gövdenin sol yanında, kanadın arkasındadır.
+i9oh4r	Önden bakınca burnun çevresinde ince bir ek yeri dolanır: bütün burun, radarıyla birlikte, tepesindeki menteşeler üzerinde yukarı kalkar.
+bi7dyp	Önden bakınca gövde yuvarlaktır, üstünde üst katın daha küçük kamburu vardır.
+y4tepp	Önden bakınca kokpit pencerelerini kamburun yukarısında, burun kapısının çok üstünde görürsün.
+fmyx9h	Savaş uçağı
+1lmd1w2	Çift motorlu savaş uçağı
+13n1ekv	Yükseğe uçmak, sert dönmek ve hızla tırmanmak için yapılmış, gerekirse sesten hızlı giden küçük ve çok hızlı bir askeri jet. Art yakıcılı iki motor kuyrukta yan yana durur, tek pilot şeffaf bir fanus kanopinin altında oturur ve jetin tamamı bir buçuk şehir otobüsü kadar uzundur.
+1ixr8jp	yaklaşık 11 ile 14 m
+1eibza6	yaklaşık 5 m
+1n7lqf2	bir ya da iki
+8gwcf8	art yakıcılı iki turbofan
+10tffzz	Azami hız
+6bzk40	yaklaşık Mach 1,8 ile 2,5
+19e6ho7	ek tanklarla yaklaşık 2.000 ile 3.000 km
+1obffa2	Boeing F/A-18, Boeing F-15
+kyilkr	Radar
+6igjtb	Burunda, diğer uçakları bulut içinde ve gece bile çok uzaktan bulup pilota gösteren güçlü bir radar. Modern olanlar hüzmelerini kıpırdamadan, elektronik olarak yönlendirir.
+1jrz1yf	Burnun tam ucunda, bozulmuş havanın önünde hava hızını ölçen ince bir tüp. Test uçakları uzun bir tane taşır; birçok savaş uçağının burnun yanlarında küçükleri vardır.
+1pr5gu3	Kokpitin üstündeki şeffaf fanus; yüksek hızda bir kuşu durdurabilecek kalın, sağlam akrilikten yapılmıştır. Pilota çepeçevre, hatta arkaya doğru görüş verir; bu bir savaş uçağında çok önemlidir.
+ip68dk	Altında roket olan bir koltuk. Uçak kurtarılamıyorsa pilot bir kolu çeker: kanopi atılır, koltuk pilotu uzağa fırlatır ve paraşüt kendiliğinden açılır; yerdeyken bile.
+1ptaxp1	Head-up gösterge (HUD)
+ajvyju	Pilotun gözlerinin önünde küçük bir cam levha. Hız, irtifa ve yön onun üstüne yansıtılır; böylece pilot dışarıya, ileriye bakarken onları okuyabilir.
+rmf2c8	Bir pilot ya da arka arkaya iki pilot için yer. Pilot sağda bir lövye, solda gaz kollarıyla uçar; en çok kullanılan düğmeler bunların üstündedir, böylece eller onları hiç bırakmak zorunda kalmaz.
+jy91a5	Burnun yanından dışarı açılan bir boru. Pilot onu bir tanker uçaktan sarkan hortumun ucundaki sepete sokar ve uçuşta yakıt alır; böylece jet saatlerce havada kalabilir.
+134f2l6	Kanat köklerinin altında, iki motora hava veren iki ağız. Biçimleri, jet sesten hızlı uçarken bile havayı motorlara ulaşmadan önce yavaşlatır.
+mrc9sl	Hücum kenarı uzantıları
+10afmjw	Kanat köklerinden gövde boyunca öne uzanan uzun, ince şeritler. Yüksek hücum açılarında kanadın üstünde güçlü hava girdapları oluştururlar; bunlar sıradan bir kanadın perdövites olacağı yerde kanadı taşımaya devam ettirir.
+10gqs0s	Motorlar (art yakıcılı iki turbofan)
+r93i7h	Gövdenin arkasında yan yana iki küçük ama çok güçlü turbofan; her biri büyük bir arabanın ağırlığı kadar iter. İki motor olduğu için biri arızalanırsa jet eve dönebilir.
+1iua0dk	Art yakıcılar
+jp46lc	Motorların arkasında, sıcak egzoza daha fazla yakıtın püskürtülüp yakıldığı uzun borular. Bu, kalkış ya da ses hızını aşmak için itkiyi yaklaşık bir buçuk katına çıkarır, ama yakıtı çok hızlı harcar.
+o8m874	Egzoz lüleleri
+jl4d37	Her motorun arkasında üst üste binen kapakçıklardan halkalar. Art yakıcı yanınca geniş açılır, normal güçte daralır; böylece gazdan en çok itki alınır.
+13eyry	Ağırlığına göre kısa açıklıklı, kısa, ince, geriye ok açılı bir kanat. Uzun, sakin uçuşlar için değil, hız ve keskin dönüşler için yapılmıştır; içinde birkaç ton yakıt taşır.
+t1gu41	Hücum kenarı flapları
+lol28s	Yukarıdan bakınca hücum kenarı flapları kanadın bütün ön kenarı boyunca uzanır.
+17fqh5n	Yukarıdan bakınca kanadın arka kenarı boyunca, kökten neredeyse uca kadar flaperonları görürsün.
+8iykt9	Kanadın arka kenarı boyunca iki iş gören menteşeli yüzeyler: kalkış ve iniş için flap olarak birlikte aşağı inerler, jeti yatırmak için de kanatçık olarak ters yönlerde hareket ederler.
+1a41qt	Tam hareketli yatay kuyruk
+3kifjl	Yatay kuyruğun her yarısı, ayrı bir irtifa dümeni olmadan tek parça hâlinde döner. Bu, çok yüksek hızda çok fazla kontrol sağlar; ters yönlerde hareket ettirildiklerinde jetin yatmasına da yardım ederler.
+1r5xctg	Dışa doğru eğik iki dikey stabilize. Savaş uçağı çoğu zaman burnu yukarıda uçar; o zaman gövde tek bir dikey stabilizeyi hava akımından saklar, ama birbirinden uzak iki stabilize jeti yine de dengede tutar.
+1q3i64q	Her dikey stabilizede, pedallarla birlikte hareket eden bir istikamet dümeni. Kalkışta burnu kaldırmaya yardım etmek için birlikte içe de dönebilirler.
+19hodkq	Hava freni
+1czscgo	Gövdenin üstünde, kokpitin arkasında, jeti çabucak yavaşlatmak için hava akımına doğru kalkan büyük bir panel; örneğin inişten önce ya da başka bir uçağın arkasında kalmak için.
+tc3dmw	Durdurma kancası
+c03lto	Kuyruğun altında sağlam bir kanca. Uçak gemisinde güverte boyunca gerili bir kabloyu yakalar ve jeti yaklaşık 100 m'de durdurur; karada frenler arızalanırsa acil durumda kullanılır.
+9r4e2a	Harici yakıt tankı
+75xoj9	Gövdenin ya da kanatların altında asılı, az sürükleme yapacak biçimde ek bir tank. Boşalınca uçuşta bırakılabilir; böylece jet daha uzağa uçabilir.
+1qcsghc	Pilonlar
+5kuvvf	Kanatların ve gövdenin altında yakıt tanklarını ve diğer yükleri taşıyan bağlantı parçaları. Her birinde yükü tutan ve uçuşta bırakabilen bir kilit vardır.
+mz4ai2	Yerde yön veren sağlam bir burun bacağı. Uçak gemisi modelinde, jeti iki saniyede 0'dan yaklaşık 250 km/sa'e fırlatan mancınığa takılan bir çubuk da vardır.
+iwlkfg	Gövdenin her iki yanının altında birer tane, her birinde bir tekerlek olan iki bacak. Kısa ve çok sağlamdırlar, sert inişler için yapılmışlardır ve gövdeye öne ya da yana katlanırlar.
+1w02eci	Kanatlardaki ve kokpitin arkasındaki gövdedeki tanklar yaklaşık 5 ile 7 t yakıt alır. Motorlar onu çok hızlı yakar, bu yüzden çoğu görev harici tanklara ya da bir tankere ihtiyaç duyar.
+1pmcyaj	Gövdenin üstünde ve altında telsizler, transponder ve seyrüsefer için küçük bıçak antenler. Olabildiğince az sürükleme yapmaları için küçük ve yassı tutulurlar.
+fp2v7v	Jetin gövdesi kısa ve tıka basa doludur: burunda radar, kokpit, yakıt tankları ve arkada, boyunun çoğunu kaplayan iki motor.
+fpl0tv	Yukarıdan bakınca orta yakıt tankı gövdenin altında gizlidir.
+19misph	Yukarıdan bakınca iki dikey stabilizenin dışa, birbirinden uzağa eğik olduğunu görürsün.
+gbgrba	Yukarıdan bakınca arkada, her motor için bir tane olmak üzere yan yana iki lüle görürsün.
+ney5eo	Yukarıdan bakınca hava girişleri, her yanda bir tane olmak üzere hücum kenarı uzantılarının altında gizlidir.
+jkq8e3	Önden bakınca iki dikey stabilize bir V gibi dışa doğru eğiktir.
+kvelx4	Önden bakınca kanat köklerinin altında, her yanda bir tane olmak üzere iki hava girişinin içine bakarsın.
+n7qqu0	Arkadan bakınca iki dikey stabilizenin arka kenarlarındaki istikamet dümenlerini görürsün.
+zvbmrm	Arkadan bakınca yan yana iki yuvarlak lülenin içine bakarsın.
+143qj5f	Arkadan bakınca lülelerin derinliklerinde art yakıcılar vardır. Yandıklarında parlak bir alev halkası görürsün.
