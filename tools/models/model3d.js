@@ -25,7 +25,7 @@ const H3D = (() => {
       if (Math.hypot(raw[0], raw[1], raw[2]) < 1e-9) return;
       let n = norm(raw);
       if (o.ref && dot(n, sub(c, o.ref)) < 0) n = n.map((v) => -v);
-      polys.push({ ex: o.ex || exOf(o, c), p: pts, c, n, flip: dot(raw, n) < 0, n0: o.n || 0, co: hex(o.co), ci: hex(o.ci || o.co), tag: o.tag || 0, a: o.a || 1, hw: o.hw, cap: !!o.cap, nl: !!o.nl, cut: !!o.cut, sm: o.sm || 0 });
+      polys.push({ ex: o.ex || exOf(o, c), p: pts, c, n, flip: dot(raw, n) < 0, n0: o.n || 0, co: hex(o.co), ci: hex(o.ci || o.co), tag: o.tag || 0, a: o.a || 1, hw: o.hw, cap: !!o.cap, nl: !!o.nl, cut: !!o.cut, sm: o.sm || 0, rot: o.rot || null });
     }
     // smooth shading: plates of one curved surface (the same sm) share a normal at each corner, the average of theirs,
     // unless the surface bends sharply there
@@ -53,7 +53,8 @@ const H3D = (() => {
     const { polys, add, smooth } = builder(exOf);
     const W = (p) => [p[0] - 500, 310 - p[1], p[2]];
     let smN = 0;
-    const A = (pts, o) => add(pts.map(W), Object.assign({}, o, { ref: o.ref ? W(o.ref) : null }));
+    // turn: [centre, axis] for a blade that spins when the rotors run; the axis is in world units, its length the speed
+    const A = (pts, o) => add(pts.map(W), Object.assign({}, o, { ref: o.ref ? W(o.ref) : null, rot: o.turn ? [...W(o.turn[0]), ...o.turn[1]] : null }));
     // a loft: stations [x, top, bottom, half-width] with x rising; sec() is the section at any x
     const sec = (st, x) => {
       let i = 1; while (i < st.length - 1 && st[i][0] < x) i++;
@@ -178,14 +179,21 @@ const H3D = (() => {
     for (const w of [].concat(S.win || [])) for (const x of w.xs) for (const sg of [1, -1])
       decal(F, 0, [[x, w.y0], [x + w.w, w.y0], [x + w.w, w.y1], [x, w.y1]], sg, { n: w.n || p.cabin, co: GLASS, nl: true, tag: nearTag(sg) });
     for (const [n, x0, x1, y0, y1, sides] of S.doors) for (const sg of sides === 'l' ? [1] : [1, -1]) {
-      decal(F, 0, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], sg, { n, co: '#E4E9EB', tag: nearTag(sg) });
+      band([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], sg, 0.6, { n, co: '#C3CCD2', nl: true, tag: nearTag(sg) });
       const xm = (x0 + x1) / 2, dw = Math.min(4, (x1 - x0) / 4);
       A([[xm - dw, y0 + 7, 0], [xm + dw, y0 + 7, 0], [xm + dw, y0 + 15, 0], [xm - dw, y0 + 15, 0]].map(([x, y]) => onLoft(F, 0, x, y, sg, 0.9)), { n, co: GLASS, nl: true, tag: nearTag(sg), ref: [xm, (sec(F, xm)[0] + sec(F, xm)[1]) / 2, 0] });
     }
     for (const [n, pts, out, co] of S.panels || []) for (const sg of [1, -1]) band(pts, sg, out, { n, co: co || GLASS, nl: true, tag: nearTag(sg) });
     if (S.screen) screen(...S.screen);
     if (S.ck) {
-      const ck = S.ck, pane = (x0, x1, a0, a1) => { const s0 = sec(F, x0), s1 = sec(F, x1); A([rp(x0, s0, a0, 0, 1.008), rp(x1, s1, a0, 0, 1.008), rp(x1, s1, a1, 0, 1.008), rp(x0, s0, a1, 0, 1.008)], { n: p.deck, co: GLASS, nl: true, ref: [x0, (s0[0] + s0[1]) / 2, 0] }); };
+      // each pane cut into small cells so that it follows the curve of the nose instead of sinking under it
+      const ck = S.ck, pane = (x0, x1, a0, a1) => {
+        const m = Math.ceil((x1 - x0) / 6), k = Math.ceil((a1 - a0) / 0.12);
+        for (let i = 0; i < m; i++) for (let j = 0; j < k; j++) {
+          const xa = lerp(x0, x1, i / m), xb = lerp(x0, x1, (i + 1) / m), b0 = lerp(a0, a1, j / k), b1 = lerp(a0, a1, (j + 1) / k), s0 = sec(F, xa), s1 = sec(F, xb);
+          A([rp(xa, s0, b0, 0, 1.012), rp(xb, s1, b0, 0, 1.012), rp(xb, s1, b1, 0, 1.012), rp(xa, s0, b1, 0, 1.012)], { n: p.deck, co: GLASS, nl: true, ref: [xa, (s0[0] + s0[1]) / 2, 0] });
+        }
+      };
       pane(ck[0], ck[1], 0.45, 0.8); pane(ck[0], ck[1], PI - 0.8, PI - 0.45);
       for (const [a0, a1] of [[-0.78, -0.3], [-0.24, 0.24], [0.3, 0.78]]) pane(ck[1] + 2, ck[2], PI / 2 + a0, PI / 2 + a1);
     }
@@ -234,7 +242,7 @@ const H3D = (() => {
       for (let i = 0; i < nb; i++) {
         const th = i * 2 * PI / nb + 0.3 * sg, ca = Math.cos(th), sa = Math.sin(th);
         const pt = (r, c) => [e.x + c * 0.55, e.y - r * ca + c * 0.83 * sa, z + r * sa + c * 0.83 * ca];
-        A([pt(r0, -c0), pt(e.r, -c0 / 2), pt(e.r, c0 / 2), pt(r0, c0)], { n: p.prop, co: DARK });
+        A([pt(r0, -c0), pt(e.r, -c0 / 2), pt(e.r, c0 / 2), pt(r0, c0)], { n: p.prop, co: DARK, turn: [[e.x, e.y, z], [-5, 0, 0]] });
       }
     }
     // tail
@@ -590,11 +598,12 @@ const H3D = (() => {
     });
   }
 
-  // rotor blades: nb flat blades turning about a vertical axis at [x, y, z], from r0 to r out, w half a chord wide
-  const blades = (A, x, y, z, r, nb, w, a0, o) => {
+  // rotor blades: nb flat blades turning about a vertical axis at [x, y, z], from r0 to r out, w half a chord wide;
+  // they spin at sp radians a second when the rotors run
+  const blades = (A, x, y, z, r, nb, w, a0, o, sp) => {
     for (let i = 0; i < nb; i++) {
       const th = a0 + i * 2 * PI / nb, c = Math.cos(th), s = Math.sin(th), pt = (rr, ww) => [x + c * rr - s * ww, y, z + s * rr + c * ww];
-      A([pt(14, -w), pt(r, -w * 0.8), pt(r, w * 0.8), pt(14, w)], Object.assign({ ref: [x, y + 10, z] }, o));
+      A([pt(14, -w), pt(r, -w * 0.8), pt(r, w * 0.8), pt(14, w)], Object.assign({ ref: [x, y + 10, z], turn: [[x, y, z], [0, sp || 2.5, 0]] }, o));
     }
   };
   // a flat panel just under the belly from x0 to x1, for a ramp or a ramp door, half as wide as the fuselage there
@@ -636,7 +645,7 @@ const H3D = (() => {
         blades(A, 661, 95, 0, 320, 4, 7, PI / 4, { n: 1, co: DARK });
         for (const th of [PI / 2, -PI / 2]) {
           const c = Math.cos(th), s = Math.sin(th), pt = (rr, ww) => [200 + c * rr - s * ww, 150 - s * rr - c * ww, 12];
-          A([pt(5, -3), pt(46, -2.4), pt(46, 2.4), pt(5, 3)], { n: 16, co: '#8E9CA5', ref: [200, 150, 0] });
+          A([pt(5, -3), pt(46, -2.4), pt(46, 2.4), pt(5, 3)], { n: 16, co: '#8E9CA5', ref: [200, 150, 0], turn: [[200, 150, 12], [0, 0, 9]] });
         }
         // the tail rotor drive shaft along the top of the boom
         const sh = [[592, 158, 0], [300, 184, 0], [232, 188, 0], [206, 152, 0]];
@@ -757,7 +766,7 @@ const H3D = (() => {
           box(622, 630, 172, 190, z - 6, z + 6, { n: 25, co: DARK });
           box(588, 616, 86, 99, z - 14, z + 14, { n: 2, co: DARK });
           box(590, 614, 78, 86, z - 11, z + 11, { n: 2, co: '#E2E6E3' });
-          blades(A, 602, 81, z, 197, 3, 8, 0.4 * sg, { n: 1, co: DARK });
+          blades(A, 602, 81, z, 197, 3, 8, 0.4 * sg, { n: 1, co: DARK }, 3 * sg);
         }
         // the cross-shaft through the wing, which links the two proprotors if one engine stops
         rod([592, 194, -238], [592, 194, 238], 2.5, { n: 5, co: '#B9C3C8' }, 6);
@@ -989,8 +998,16 @@ const H3D = (() => {
 
   // ---------------- drawing: WebGL with a depth buffer, numbers and the part name on a 2D canvas above it
   const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, trainer, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
-  const model = (id) => BUILT[id] || (BUILT[id] = MODELS[id]());
-  const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {} };
+  const model = (id) => { if (!BUILT[id]) { const M = MODELS[id](); M.turns = M.polys.some((q) => q.rot); BUILT[id] = M; } return BUILT[id]; };
+  const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {}, tm: 0, rotors: true, loop: false, t0: 0 };
+  const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // the propellers and rotors turn slowly while the model is on screen and the page is visible
+  function tick(t) {
+    if (!V.cv || !V.cv.isConnected || !V.M || !V.M.turns || !V.rotors || document.hidden) { V.loop = false; return; }
+    V.tm += Math.min(0.05, Math.max(0, (t - V.t0) / 1000)); V.t0 = t; draw(); requestAnimationFrame(tick);
+  }
+  function turnOn() { if (!V.loop && V.cv && V.M && V.M.turns && V.rotors && !document.hidden) { V.loop = true; V.t0 = performance.now(); requestAnimationFrame(tick); } }
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', turnOn);
   const hidden = (n) => V.M.tag[n] && V.M.tag[n] <= V.peel;
   function cam(w, h) {
     const M = V.M, TT = V.at || M.T, cy = Math.cos(V.yaw), sy = Math.sin(V.yaw), cp = Math.cos(V.pitch), sp = Math.sin(V.pitch);
@@ -1012,9 +1029,10 @@ const H3D = (() => {
     return out;
   }
   // meshes: filled plates (opaque and the see-through cuts), holes, and plate edges
+  const Z6 = [0, 0, 0, 0, 0, 0];
   function meshes(M) {
     const fill = [], caps = [], holes = [], lines = [];
-    const put = (arr, p, q, n) => { n = n || q.n; arr.push(p[0], p[1], p[2], n[0], n[1], n[2], ...q.co, ...q.ci, q.n0, q.tag, ...q.ex); };
+    const put = (arr, p, q, n) => { n = n || q.n; arr.push(p[0], p[1], p[2], n[0], n[1], n[2], ...q.co, ...q.ci, q.n0, q.tag, ...q.ex, ...(q.rot || Z6)); };
     for (const q of M.polys) {
       const ix = q.p.map((v, i) => i); if (q.flip) ix.reverse();
       const arr = q.a < 1 ? caps : fill, P = (i) => q.p[ix[i]], N = (i) => q.vn && q.vn[ix[i]];
@@ -1024,8 +1042,11 @@ const H3D = (() => {
     }
     return { fill, caps, holes, lines };
   }
-  const VS = 'attribute vec3 p,n,co,ci,e;attribute vec2 m;uniform mat4 M;uniform mat3 Rv;uniform float spread,gy,shd;varying vec3 vn,vco,vci;varying vec2 vm;'
-    + 'void main(){vec3 q=p+e*spread;if(shd>.5){float d=max(0.,q.y-gy);q.x-=d*.12;q.z-=d*.18;q.y=gy;}gl_Position=M*vec4(q,1.);vn=Rv*n;vco=co/255.;vci=ci/255.;vm=m;}';
+  // a blade with an axis (ra) turns about its centre (rc) by tm times the axis's length
+  const VS = 'attribute vec3 p,n,co,ci,e,rc,ra;attribute vec2 m;uniform mat4 M;uniform mat3 Rv;uniform float spread,gy,shd,tm;varying vec3 vn,vco,vci;varying vec2 vm;'
+    + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
+    + 'void main(){vec3 pp=p,nr=n;float s=length(ra);if(s>0.){vec3 k=ra/s;pp=rc+rt(p-rc,k,tm*s);nr=rt(n,k,tm*s);}'
+    + 'vec3 q=pp+e*spread;if(shd>.5){float d=max(0.,q.y-gy);q.x-=d*.12;q.z-=d*.18;q.y=gy;}gl_Position=M*vec4(q,1.);vn=Rv*nr;vco=co/255.;vci=ci/255.;vm=m;}';
   const FS = 'precision mediump float;varying vec3 vn,vco,vci;varying vec2 vm;uniform float sel,hov,peel,alpha;uniform vec4 fixc;'
     + 'void main(){if(vm.y>.5&&vm.y<peel+.5)discard;'
     + 'if(fixc.a>0.){gl_FragColor=fixc;return;}'
@@ -1038,8 +1059,8 @@ const H3D = (() => {
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr);
-    const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'm', 'e']) { at[a] = gl.getAttribLocation(pr, a); gl.enableVertexAttribArray(at[a]); }
-    const un = {}; for (const u of ['M', 'Rv', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread', 'gy', 'shd']) un[u] = gl.getUniformLocation(pr, u);
+    const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'm', 'e', 'rc', 'ra']) { at[a] = gl.getAttribLocation(pr, a); gl.enableVertexAttribArray(at[a]); }
+    const un = {}; for (const u of ['M', 'Rv', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread', 'gy', 'shd', 'tm']) un[u] = gl.getUniformLocation(pr, u);
     return { gl, at, un, bufs: new Map() };
   }
   // the model's vertex buffers on this canvas, made the first time it is drawn there
@@ -1047,7 +1068,7 @@ const H3D = (() => {
     let buf = G.bufs.get(M);
     if (!buf) {
       const gl = G.gl, ms = meshes(M); buf = {};
-      for (const k in ms) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(ms[k]), gl.STATIC_DRAW); buf[k] = [b, ms[k].length / 17]; }
+      for (const k in ms) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(ms[k]), gl.STATIC_DRAW); buf[k] = [b, ms[k].length / 23]; }
       G.bufs.set(M, buf);
     }
     return buf;
@@ -1060,12 +1081,12 @@ const H3D = (() => {
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.M, false, mvp(C, w, h));
     const R = C.Rm; gl.uniformMatrix3fv(un.Rv, false, [R[0][0], R[1][0], R[2][0], R[0][1], R[1][1], R[2][1], R[0][2], R[1][2], R[2][2]]);
-    gl.uniform1f(un.sel, V.part || -9); gl.uniform1f(un.hov, V.hover || -9); gl.uniform1f(un.peel, V.peel); gl.uniform1f(un.spread, V.spread);
+    gl.uniform1f(un.sel, V.part || -9); gl.uniform1f(un.hov, V.hover || -9); gl.uniform1f(un.peel, V.peel); gl.uniform1f(un.spread, V.spread); gl.uniform1f(un.tm, V.tm);
     const run = (k, mode) => {
       const [b, n] = buf[k]; if (!n) return;
       gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      const o = [['p', 3, 0], ['n', 3, 3], ['co', 3, 6], ['ci', 3, 9], ['m', 2, 12], ['e', 3, 14]];
-      for (const [a, s, off] of o) gl.vertexAttribPointer(at[a], s, gl.FLOAT, false, 68, off * 4);
+      const o = [['p', 3, 0], ['n', 3, 3], ['co', 3, 6], ['ci', 3, 9], ['m', 2, 12], ['e', 3, 14], ['rc', 3, 17], ['ra', 3, 20]];
+      for (const [a, s, off] of o) gl.vertexAttribPointer(at[a], s, gl.FLOAT, false, 92, off * 4);
       gl.drawArrays(mode, 0, n);
     };
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -1092,14 +1113,37 @@ const H3D = (() => {
     const g = ui.getContext('2d'), dpr = w / (cv.clientWidth || w), r = 11 * dpr;
     g.clearRect(0, 0, ui.width, ui.height);
     V.dots = [];
+    // numbers that would overlap push each other apart, and a thin line leads from a moved number back to its part
+    const L = [];
     if (V.numbers) for (const k in M.anch) {
       const n = +k; if (hidden(n)) continue;
-      const [w0, e] = M.anch[k], p = C.proj([w0[0] + e[0] * V.spread, w0[1] + e[1] * V.spread, w0[2] + e[2] * V.spread]), on = n === V.part;
-      g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fillStyle = on ? '#E07B2A' : '#0B2233'; g.fill();
+      const [w0, e] = M.anch[k], p = C.proj([w0[0] + e[0] * V.spread, w0[1] + e[1] * V.spread, w0[2] + e[2] * V.spread]);
+      L.push({ n, ax: p[0], ay: p[1], x: p[0], y: p[1] });
+    }
+    const gap = 2 * r + 3 * dpr;
+    for (let it = 0; it < 60; it++) {
+      let moved = false;
+      for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+        const a = L[i], b = L[j]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d >= gap) continue;
+        if (d < 0.01) { dx = Math.cos(j); dy = Math.sin(j); d = 1; }
+        const f = (gap - d) / 2 / d; a.x -= dx * f; a.y -= dy * f; b.x += dx * f; b.y += dy * f; moved = true;
+      }
+      if (!moved) break;
+    }
+    g.lineWidth = 1.5 * dpr; g.strokeStyle = 'rgba(11,34,51,.75)'; g.fillStyle = '#0B2233';
+    for (const l of L) if (Math.hypot(l.x - l.ax, l.y - l.ay) > r * 0.6) {
+      g.beginPath(); g.moveTo(l.ax, l.ay); g.lineTo(l.x, l.y); g.stroke();
+      g.beginPath(); g.arc(l.ax, l.ay, 2.5 * dpr, 0, 7); g.fill();
+    }
+    L.sort((a, b) => (a.n === V.part) - (b.n === V.part));
+    for (const l of L) {
+      const on = l.n === V.part;
+      g.beginPath(); g.arc(l.x, l.y, r, 0, 7); g.fillStyle = on ? '#E07B2A' : '#0B2233'; g.fill();
       g.lineWidth = 2 * dpr; g.strokeStyle = '#F3F0E8'; g.stroke();
       g.fillStyle = '#FFFFFF'; g.font = '700 ' + Math.round(11 * dpr) + 'px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(String(n), p[0], p[1] + 0.5 * dpr);
-      V.dots.push([n, p[0], p[1], r * 1.35]);
+      g.fillText(String(l.n), l.x, l.y + 0.5 * dpr);
+      V.dots.push([l.n, l.x, l.y, r * 1.35]);
     }
     const n = V.hover || V.part;
     if (n && !hidden(n)) {
@@ -1192,6 +1236,9 @@ const H3D = (() => {
     get cw() { return V.cw; }, get ch() { return V.ch; },
     has: (id) => !!MODELS[id],
     // the last peel step of a model
+    // whether a model has propellers or rotors that turn, and whether they turn unless the page says otherwise
+    turns: (id) => !!(MODELS[id] && model(id).turns),
+    still: STILL,
     peelMax: (id) => (MODELS[id] ? model(id).maxPeel : 0),
     // After each render: find the canvas, and draw the model (id) the page state asks for.
     sync(st, id, name, pick) {
@@ -1201,6 +1248,7 @@ const H3D = (() => {
       const M = model(id), fresh = cv !== V.cv || M !== V.M;
       if (cv !== V.cv) attach(cv);
       if (M !== V.M) { V.M = M; V.hover = 0; home(); }
+      V.rotors = st.rotors != null ? !!st.rotors : !STILL; turnOn();
       V.part = st.part; V.numbers = st.numbers; V.peel = Math.min(st.peel || 0, M.maxPeel); V.name = name; V.pick = pick;
       const to = st.spread ? 1 : 0;
       if (to !== V.spreadTo) {
