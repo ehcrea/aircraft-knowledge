@@ -25,9 +25,16 @@ const H3D = (() => {
       if (Math.hypot(raw[0], raw[1], raw[2]) < 1e-9) return;
       let n = norm(raw);
       if (o.ref && dot(n, sub(c, o.ref)) < 0) n = n.map((v) => -v);
-      polys.push({ ex: o.ex || exOf(o, c), p: pts, c, n, flip: dot(raw, n) < 0, n0: o.n || 0, co: hex(o.co), ci: hex(o.ci || o.co), tag: o.tag || 0, a: o.a || 1, hw: o.hw, cap: !!o.cap, nl: !!o.nl, cut: !!o.cut });
+      polys.push({ ex: o.ex || exOf(o, c), p: pts, c, n, flip: dot(raw, n) < 0, n0: o.n || 0, co: hex(o.co), ci: hex(o.ci || o.co), tag: o.tag || 0, a: o.a || 1, hw: o.hw, cap: !!o.cap, nl: !!o.nl, cut: !!o.cut, sm: o.sm || 0 });
     }
-    return { polys, add };
+    // smooth shading: plates of one curved surface (the same sm) share a normal at each corner, the average of theirs,
+    // unless the surface bends sharply there
+    function smooth() {
+      const acc = new Map(), key = (q, v) => q.sm + '|' + v.map((a) => Math.round(a * 100)).join(',');
+      for (const q of polys) if (q.sm) for (const v of q.p) { const k = key(q, v), a = acc.get(k) || [0, 0, 0]; acc.set(k, [a[0] + q.n[0], a[1] + q.n[1], a[2] + q.n[2]]); }
+      for (const q of polys) if (q.sm) q.vn = q.p.map((v) => { const a = norm(acc.get(key(q, v))); return dot(a, q.n) > 0.5 ? a : q.n; });
+    }
+    return { polys, add, smooth };
   }
 
 
@@ -43,8 +50,9 @@ const H3D = (() => {
 
   function aircraft(S) {
     const exOf = (o, c) => { const d = S.ex[o.host || o.n] || [0, 0, 0]; return [d[0], d[1], d[2] * (c[2] < -0.01 ? -1 : 1)]; };
-    const { polys, add } = builder(exOf);
+    const { polys, add, smooth } = builder(exOf);
     const W = (p) => [p[0] - 500, 310 - p[1], p[2]];
+    let smN = 0;
     const A = (pts, o) => add(pts.map(W), Object.assign({}, o, { ref: o.ref ? W(o.ref) : null }));
     // a loft: stations [x, top, bottom, half-width] with x rising; sec() is the section at any x
     const sec = (st, x) => {
@@ -55,10 +63,11 @@ const H3D = (() => {
     // a point around a section: a = 0 on the left side, PI / 2 on top
     const rp = (x, s, a, zc, k) => { k = k || 1; const yc = (s[0] + s[1]) / 2, ry = (s[1] - s[0]) / 2; return [x, yc - ry * Math.sin(a) * k, zc + s[2] * Math.cos(a) * k]; };
     function loft(st, zc, m, of) {
+      const sm = ++smN;
       for (let i = 1; i < st.length; i++) for (let k = 0; k < m; k++) {
         const x0 = st[i - 1][0], x1 = st[i][0], s0 = st[i - 1].slice(1), s1 = st[i].slice(1), a0 = k / m * 2 * PI, a1 = (k + 1) / m * 2 * PI;
         const o = of((x0 + x1) / 2, (a0 + a1) / 2); if (!o) continue;
-        A([rp(x0, s0, a0, zc), rp(x1, s1, a0, zc), rp(x1, s1, a1, zc), rp(x0, s0, a1, zc)], Object.assign({ ref: [(x0 + x1) / 2, (s0[0] + s0[1] + s1[0] + s1[1]) / 4, zc] }, o));
+        A([rp(x0, s0, a0, zc), rp(x1, s1, a0, zc), rp(x1, s1, a1, zc), rp(x0, s0, a1, zc)], Object.assign({ ref: [(x0 + x1) / 2, (s0[0] + s0[1] + s1[0] + s1[1]) / 4, zc], sm }, o));
       }
     }
     const disc = (x, s, zc, m, o, k) => { const r = []; for (let i = 0; i < m; i++) r.push(rp(x, s, i / m * 2 * PI, zc, k)); A(r, o); };
@@ -123,7 +132,8 @@ const H3D = (() => {
       m = m || 8; const d = norm(sub(p1, p0)), up = Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], u = norm(cross(d, up)), v = cross(d, u), c = p0.map((q, i) => (q + p1[i]) / 2);
       const ring = (q) => { const out = []; for (let i = 0; i < m; i++) { const a = i / m * 2 * PI; out.push([0, 1, 2].map((j) => q[j] + r * (Math.cos(a) * u[j] + Math.sin(a) * v[j]))); } return out; };
       const r0 = ring(p0), r1 = ring(p1);
-      for (let i = 0; i < m; i++) { const j = (i + 1) % m; A([r0[i], r0[j], r1[j], r1[i]], Object.assign({ ref: c, nl: true }, o)); }
+      const sm = ++smN;
+      for (let i = 0; i < m; i++) { const j = (i + 1) % m; A([r0[i], r0[j], r1[j], r1[i]], Object.assign({ ref: c, nl: true, sm }, o)); }
       if (caps) { A(r0, Object.assign({ ref: c }, o)); A(r1, Object.assign({ ref: c }, o)); }
     }
     // a window, door or panel on the curved side sg of the fuselage, cut into bands 4 units tall so that it lies on the
@@ -251,7 +261,10 @@ const H3D = (() => {
     const TAG = {}, open = {}, low = {};
     for (const q of polys) { if (q.cap) continue; if (!q.tag) open[q.n0] = 1; else low[q.n0] = Math.min(low[q.n0] || 99, q.tag); }
     for (const k in low) if (!open[k]) TAG[k] = low[k];
-    return Object.assign({ polys, anch, tag: TAG, maxPeel: 1, T: W(S.T), sp: 0.3 }, S.cam);
+    smooth();
+    // the ground the shadow lies on: the lowest point of the aircraft, the bottom of its wheels
+    const ground = Math.min(...polys.map((q) => Math.min(...q.p.map((v) => v[1]))));
+    return Object.assign({ polys, anch, tag: TAG, maxPeel: 1, T: W(S.T), sp: 0.3, ground }, S.cam);
   }
 
   // wings: the planform of the top view, converted into side-view units
@@ -1001,32 +1014,32 @@ const H3D = (() => {
   // meshes: filled plates (opaque and the see-through cuts), holes, and plate edges
   function meshes(M) {
     const fill = [], caps = [], holes = [], lines = [];
-    const put = (arr, p, q) => arr.push(p[0], p[1], p[2], q.n[0], q.n[1], q.n[2], ...q.co, ...q.ci, q.n0, q.tag, ...q.ex);
+    const put = (arr, p, q, n) => { n = n || q.n; arr.push(p[0], p[1], p[2], n[0], n[1], n[2], ...q.co, ...q.ci, q.n0, q.tag, ...q.ex); };
     for (const q of M.polys) {
-      const pts = q.flip ? q.p.slice().reverse() : q.p;
-      const arr = q.a < 1 ? caps : fill;
-      for (let i = 1; i < pts.length - 1; i++) { put(arr, pts[0], q); put(arr, pts[i], q); put(arr, pts[i + 1], q); }
+      const ix = q.p.map((v, i) => i); if (q.flip) ix.reverse();
+      const arr = q.a < 1 ? caps : fill, P = (i) => q.p[ix[i]], N = (i) => q.vn && q.vn[ix[i]];
+      for (let i = 1; i < ix.length - 1; i++) { put(arr, P(0), q, N(0)); put(arr, P(i), q, N(i)); put(arr, P(i + 1), q, N(i + 1)); }
       if (!q.nl) for (let i = 0; i < q.p.length; i++) { put(lines, q.p[i], q); put(lines, q.p[(i + 1) % q.p.length], q); }
       if (q.hw) for (const [c, r] of q.hw) for (let i = 1; i < r.length; i++) { put(holes, c, q); put(holes, r[i - 1], q); put(holes, r[i], q); }
     }
     return { fill, caps, holes, lines };
   }
-  const VS = 'attribute vec3 p,n,co,ci,e;attribute vec2 m;uniform mat4 M;uniform mat3 Rv;uniform float spread;varying vec3 vn,vco,vci;varying vec2 vm;'
-    + 'void main(){gl_Position=M*vec4(p+e*spread,1.);vn=Rv*n;vco=co/255.;vci=ci/255.;vm=m;}';
+  const VS = 'attribute vec3 p,n,co,ci,e;attribute vec2 m;uniform mat4 M;uniform mat3 Rv;uniform float spread,gy,shd;varying vec3 vn,vco,vci;varying vec2 vm;'
+    + 'void main(){vec3 q=p+e*spread;if(shd>.5){float d=max(0.,q.y-gy);q.x-=d*.12;q.z-=d*.18;q.y=gy;}gl_Position=M*vec4(q,1.);vn=Rv*n;vco=co/255.;vci=ci/255.;vm=m;}';
   const FS = 'precision mediump float;varying vec3 vn,vco,vci;varying vec2 vm;uniform float sel,hov,peel,alpha;uniform vec4 fixc;'
     + 'void main(){if(vm.y>.5&&vm.y<peel+.5)discard;'
     + 'if(fixc.a>0.){gl_FragColor=fixc;return;}'
     + 'bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn);vec3 c=(f?vco:vci)*(.58+.42*max(0.,dot(nn,normalize(vec3(-.35,.6,.72)))));'
     + 'float h=abs(vm.x-sel)<.5?.6:(abs(vm.x-hov)<.5?.35:0.);gl_FragColor=vec4(mix(c,vec3(.878,.482,.165),h),alpha);}';
   function setup(cv) {
-    const gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: false });
+    const gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: false, stencil: true });
     if (!gl) return null;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr);
     const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'm', 'e']) { at[a] = gl.getAttribLocation(pr, a); gl.enableVertexAttribArray(at[a]); }
-    const un = {}; for (const u of ['M', 'Rv', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread']) un[u] = gl.getUniformLocation(pr, u);
+    const un = {}; for (const u of ['M', 'Rv', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread', 'gy', 'shd']) un[u] = gl.getUniformLocation(pr, u);
     return { gl, at, un, bufs: new Map() };
   }
   // the model's vertex buffers on this canvas, made the first time it is drawn there
@@ -1043,7 +1056,7 @@ const H3D = (() => {
     V.dirty = false;
     const cv = V.cv, G = V.gl, M = V.M; if (!cv || !cv.isConnected || !G || !M) return;
     const { gl, at, un } = G, buf = buffers(G, M), w = cv.width, h = cv.height, C = cam(w, h);
-    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.M, false, mvp(C, w, h));
     const R = C.Rm; gl.uniformMatrix3fv(un.Rv, false, [R[0][0], R[1][0], R[2][0], R[0][1], R[1][1], R[2][1], R[0][2], R[1][2], R[2][2]]);
@@ -1056,6 +1069,15 @@ const H3D = (() => {
       gl.drawArrays(mode, 0, n);
     };
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    // the aircraft's shadow on the ground below it, as in the top views: every plate flattened onto the ground, each
+    // pixel darkened once (the stencil stops overlapping plates darkening it again)
+    gl.uniform1f(un.shd, 0);
+    if (M.ground != null) {
+      gl.uniform1f(un.gy, M.ground - 0.5 - 45 * V.spread); gl.uniform1f(un.shd, 1); gl.uniform1f(un.peel, 0);
+      gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false);
+      gl.uniform4f(un.fixc, 0.043, 0.133, 0.2, 0.13); run('fill', gl.TRIANGLES);
+      gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.uniform1f(un.shd, 0); gl.uniform1f(un.peel, V.peel);
+    }
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 2);
     gl.uniform1f(un.alpha, 1); gl.uniform4f(un.fixc, 0, 0, 0, 0); gl.depthMask(true);
     run('fill', gl.TRIANGLES);
