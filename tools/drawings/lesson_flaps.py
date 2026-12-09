@@ -83,5 +83,35 @@ LABELS = ("fl_lift: t('Lift'), fl_drag: t('Drag'), fl_clean: t('Clean wing: fast
           "fl_spoiler: t('Spoiler'), fl_to: t('Take-off: more lift, a little more drag'), fl_ld: t('Landing: most lift, lots of drag'), "
           "fl_slot: t('Air through the gaps keeps the flow on the wing'), fl_sp: t('Spoilers up: lift dumped, the brakes grip')")
 
+# The Go deeper panel (see the app's deepView()). Worked example checked by tools/tests/deep.test.mjs.
+DEEP = r"""{
+      eqs: [
+        ['V_S = √(2W ÷ (ρ S C_{L,max}))', t('Stall speed'), t('V S equals the square root of two W divided by rho times S times C L max'),
+          t('Set lift equal to weight at the highest lift coefficient the wing can reach, and solve for the speed. Below this speed the wing cannot carry the weight.')],
+        ['V_{flaps} ÷ V_{clean} = √(C_{L,max,clean} ÷ C_{L,max,flaps})', t('What flaps buy'), t('V flaps over V clean equals the square root of C L max clean over C L max flaps'),
+          t('The stall speed falls with the square root of the gain in maximum lift coefficient: nearly doubling it cuts the stall speed by about a quarter.')],
+        ['V_{app} ≈ 1.3 V_S', t('Approach speed'), t('V app is about 1.3 times V S'),
+          t('Pilots fly the final approach at about 1.3 times the stall speed in the landing configuration, a margin for gusts and turns.')]],
+      sym: [['V_S', t('Stall speed'), 'm/s'], ['W', t('Weight: mass × g'), 'N'], ['ρ', t('Air density'), 'kg/m³'], ['S', t('Wing area'), 'm²'],
+        ['C_{L,max}', t('Maximum lift coefficient, just before the stall'), '–'], ['V_{app}', t('Approach speed'), 'm/s']],
+      exH: t('Worked example: an A320-size airliner landing'),
+      ex: [t('The aircraft lands with a mass of 64 t, so W = 64 000 kg × 9.81 m/s² ≈ 628 kN. At sea level ρ = 1.225 kg/m³, and the wing area is S = 122.6 m².'),
+        t('With a clean wing, C_{L,max} ≈ 1.5: V_S = √(2 × 627 840 ÷ (1.225 × 122.6 × 1.5)) ≈ 74.7 m/s, that is 269 km/h or 145 kt.'),
+        t('With slats and flaps fully out, C_{L,max} ≈ 2.8: V_S ≈ 54.6 m/s, that is 197 km/h or 106 kt, 0.73 times the clean stall speed.'),
+        t('The approach speed is then about 1.3 × 54.6 ≈ 71 m/s, 256 km/h or 138 kt, instead of 97 m/s, 349 km/h or 189 kt with a clean wing.'),
+        t('Landing about 90 km/h slower needs a much shorter runway: the energy the brakes must take in goes with the square of the speed.')],
+      calc: { note: t('An A320-size wing of 122.6 m². The maximum lift coefficients are typical values: about 1.5 clean, 2.2 for take-off and 2.8 for landing. Speeds are true airspeeds.'),
+        inputs: [{ k: 'm', label: t('Mass'), min: 40, max: 78, step: 1, val: 64, unit: 't' },
+          { k: 'f', label: t('Slats and flaps'), min: 0, max: 2, step: 1, val: 2, unit: 'list', names: [t('Clean'), t('Take-off'), t('Landing')] },
+          { k: 'h', label: t('Airport height'), min: 0, max: 4000, step: 50, val: 0, unit: 'm' }],
+        run: (x, U) => { const CL = [1.5, 2.2, 2.8], rho = U.P.rho(x.h), W = x.m * 1000 * U.P.g, vs = U.P.vstall(W, rho, 122.6, CL[x.f]), vc = U.P.vstall(W, rho, 122.6, CL[0]);
+          return { rows: [[t('Maximum lift coefficient'), U.nf(CL[x.f], 1)], [t('Stall speed'), U.spd(vs)], [t('Approach speed'), U.spd(1.3 * vs)]],
+            say: x.f ? tf('With a clean wing the stall speed would be {v}.', { v: U.spd(vc) }) + (x.h > 1000 ? ' ' + t('The thin air of a high airport raises every speed.') : '')
+              : t('No aircraft lands like this in normal service: the approach would be far too fast for the runway.'), warn: !x.f }; } },
+      src: [[t('FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak', t('chapter 5, Aerodynamics of Flight, and chapter 6, Flight Controls')],
+        [t('FAA: Airplane Flying Handbook (FAA-H-8083-3)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook', t('the approach at about 1.3 times the stall speed')],
+        [t('NASA Glenn Research Center: The Lift Equation'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/'],
+        [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the sections on stall speed and high-lift devices')]] }"""
+
 if __name__ == '__main__':
-    install('flaps', SVG, CSS, ENTRY, LABELS, 4)
+    install('flaps', SVG, CSS, ENTRY, LABELS, 4, deep=DEEP)

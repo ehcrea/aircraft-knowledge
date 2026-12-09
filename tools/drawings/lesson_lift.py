@@ -98,5 +98,38 @@ TERMS = [
     ('angle-of-attack', 'Wings and controls', 'Angle of attack', 'The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.', None, ['angle of attack']),
 ]
 
+# The Go deeper panel (see the app's deepView()). Worked example checked by tools/tests/deep.test.mjs.
+DEEP = r"""{
+      eqs: [
+        ['L = ½ ρ V^2 S C_L', t('The lift equation'), t('L equals one half times rho times V squared times S times C L'),
+          t('Lift grows with the air density, the wing area and the lift coefficient, and with the square of the speed: twice as fast gives four times the lift.')],
+        ['p + ½ ρ V^2 = constant', t('Bernoulli’s equation'), t('p plus one half rho V squared is constant'),
+          t('Along a streamline, where the air moves faster its pressure is lower. The faster air over the top of the wing has a lower pressure than the slower air below it.')],
+        ['C_L ≈ 2π α', t('Thin airfoil theory'), t('C L is about two pi times alpha'),
+          t('For a thin airfoil at a small angle of attack, with α in radians: about 0.11 more lift coefficient per degree. A real wing gets somewhat less, and past the stall angle the rule no longer holds.')]],
+      sym: [['L', t('Lift'), 'N'], ['ρ', t('Air density'), 'kg/m³'], ['V', t('True airspeed'), 'm/s'], ['S', t('Wing area'), 'm²'],
+        ['C_L', t('Lift coefficient: how hard the wing works, set by its shape and the angle of attack'), '–'], ['p', t('Static pressure'), 'Pa'], ['α', t('Angle of attack'), 'rad']],
+      exH: t('Worked example: an A320-size airliner in cruise'),
+      ex: [t('The aircraft has a mass of 70 t, so its weight is W = 70 000 kg × 9.81 m/s² ≈ 687 kN. In level flight the lift must equal the weight: L = 687 kN.'),
+        t('It cruises at 11 000 m, where the standard atmosphere gives ρ ≈ 0.364 kg/m³, at about 230 m/s (828 km/h, 447 kt). The wing area is S = 122.6 m².'),
+        t('The dynamic pressure is ½ ρ V² = 0.5 × 0.364 × 230² ≈ 9 630 Pa.'),
+        t('So the lift coefficient needed is C_L = L ÷ (½ ρ V² S) = 687 000 ÷ (9 630 × 122.6) ≈ 0.58.'),
+        t('That is well below the about 1.5 at which a clean wing stalls. The thin, cold air high up is made up for by the high speed.')],
+      calc: { note: t('Change one value at a time and see whether the lift still carries the weight. The values start at the worked example.'),
+        inputs: [{ k: 'v', label: t('Speed'), min: 150, max: 1000, step: 2, val: 828, unit: 'kmh' }, { k: 'h', label: t('Height'), min: 0, max: 13000, step: 100, val: 11000, unit: 'm' },
+          { k: 's', label: t('Wing area'), min: 10, max: 850, step: 0.1, val: 122.6, unit: 'm2' }, { k: 'cl', label: t('Lift coefficient'), min: 0.1, max: 2.5, step: 0.01, val: 0.58, unit: '' },
+          { k: 'm', label: t('Mass'), min: 1, max: 600, step: 1, val: 70, unit: 't' }],
+        run: (x, U) => { const rho = U.P.rho(x.h), L = U.P.lift(rho, x.v / 3.6, x.s, x.cl), W = x.m * 1000 * U.P.g, r = L / W;
+          return { rows: [[t('Air density'), U.nf(rho, 3) + ' kg/m³'], [t('Lift'), U.kN(L)], [t('Weight'), U.kN(W)], [t('Lift ÷ weight'), U.nf(r, 2)]], warn: x.cl > 1.5,
+            say: x.cl > 1.5 ? t('A clean wing stalls at a lift coefficient of about 1.5: this much needs flaps and slats.')
+              : r > 1.02 ? t('Lift is more than the weight: the aircraft climbs, or it could carry more.')
+              : r < 0.98 ? t('Lift is less than the weight: the aircraft sinks, unless it flies faster or raises its nose for a higher lift coefficient.')
+              : t('Lift equals the weight: steady level flight.') }; } },
+      src: [[t('NASA Glenn Research Center: The Lift Equation'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/'],
+        [t('NASA Glenn Research Center: Bernoulli’s Equation'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoullis-equation/'],
+        [t('NASA Glenn Research Center: Earth Atmosphere Model'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/earth-atmosphere-equation-metric/', t('the air density at each height, after ICAO Doc 7488, the Manual of the ICAO Standard Atmosphere')],
+        [t('FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak', t('chapter 5, Aerodynamics of Flight')],
+        [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapter on airfoils and wings, for thin airfoil theory')]] }"""
+
 if __name__ == '__main__':
-    install('lift', svg(), CSS, ENTRY, LABELS, 5, TERMS)
+    install('lift', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP)
