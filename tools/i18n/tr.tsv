@@ -1368,3 +1368,79 @@ zvbmrm	Arkadan bakınca yan yana iki yuvarlak lülenin içine bakarsın.
 143qj5f	Arkadan bakınca lülelerin derinliklerinde art yakıcılar vardır. Yandıklarında parlak bir alev halkası görürsün.
 1ad0es1	Palleri durdur
 1xvb220	Palleri döndür
+158puyo	Daha derine in
+3d511b	denklemler, çözümlü bir örnek ve bir hesaplayıcı
+1y7ngjn	Denklemler
+1sv1spy	Semboller
+g3zg1d	Sembol
+1az3v8k	Anlamı
+t3mdrb	Birim
+1c7r8bb	Kendin dene
+195ydw1	Kaynaklar
+ykul4g	Örnekteki değerlere dön
+16xsu2q	km/sa
+adrjnl	Kaldırma kuvveti denklemi
+j4jaw9	L eşittir yarım çarpı ro çarpı V kare çarpı S çarpı C L
+te8rta	Kaldırma kuvveti hava yoğunluğu, kanat alanı ve kaldırma katsayısıyla, hızın ise karesiyle artar: iki kat hız, dört kat kaldırma kuvveti demektir.
+9z30zn	Bernoulli denklemi
+1o2lfcy	p artı yarım ro V kare sabittir
+120p2js	Bir akım çizgisi boyunca, havanın hızlandığı yerde basıncı düşer. Kanadın üstündeki daha hızlı havanın basıncı, altındaki daha yavaş havanınkinden düşüktür.
+1y2q6q5	İnce kanat profili teorisi
+1cjc72u	C L yaklaşık iki pi çarpı alfadır
+10iytxi	Küçük hücum açısındaki ince bir kanat profili için, α radyan cinsinden: derece başına kaldırma katsayısında yaklaşık 0,11 artış. Gerçek bir kanat biraz daha azını verir ve perdövites açısından sonra bu kural artık geçerli olmaz.
+xri5sb	Hava yoğunluğu
+eq5ojg	Gerçek hava hızı
+10p4eyz	Kanat alanı
+6hp684	Kaldırma katsayısı: kanadın ne kadar çalıştığı; biçimine ve hücum açısına bağlıdır
+rx0ybq	Statik basınç
+1vo3ams	Çözümlü örnek: seyir uçuşunda A320 boyutunda bir yolcu uçağı
+1bcrm64	Uçağın kütlesi 70 t, yani ağırlığı W = 70.000 kg × 9,81 m/s² ≈ 687 kN. Düz uçuşta kaldırma kuvveti ağırlığa eşit olmalıdır: L = 687 kN.
+1bdepbv	11.000 m'de, standart atmosferin ρ ≈ 0,364 kg/m³ verdiği yükseklikte, yaklaşık 230 m/s (828 km/sa, 447 kt) hızla seyreder. Kanat alanı S = 122,6 m².
+17ao98d	Dinamik basınç ½ ρ V² = 0,5 × 0,364 × 230² ≈ 9.630 Pa.
+18vcp5c	Gereken kaldırma katsayısı da C_L = L ÷ (½ ρ V² S) = 687.000 ÷ (9.630 × 122,6) ≈ 0,58.
+15cbd9e	Bu, temiz bir kanadın perdövites olduğu yaklaşık 1,5 değerinin çok altındadır. Yükseklerdeki ince, soğuk havayı yüksek hız telafi eder.
+13rxyr7	Her seferinde bir değeri değiştir ve kaldırma kuvvetinin ağırlığı hâlâ taşıyıp taşımadığına bak. Değerler çözümlü örnekle başlar.
+2w2xwg	Hız
+17myhqd	Kaldırma katsayısı
+jinqb5	Kütle
+myxnnb	Kaldırma ÷ ağırlık
+yttn6v	Temiz bir kanat yaklaşık 1,5 kaldırma katsayısında perdövites olur: bu kadarı için flap ve slat gerekir.
+vancgz	Kaldırma kuvveti ağırlıktan fazla: uçak tırmanır ya da daha fazla yük taşıyabilir.
+9o56mj	Kaldırma kuvveti ağırlıktan az: uçak daha hızlı uçmadıkça ya da daha yüksek kaldırma katsayısı için burnunu kaldırmadıkça alçalır.
+1kc13d8	Kaldırma kuvveti ağırlığa eşit: sabit, düz uçuş.
+17xd2jg	NASA Glenn Araştırma Merkezi: The Lift Equation (İngilizce)
+jyxjuw	NASA Glenn Araştırma Merkezi: Bernoulli’s Equation (İngilizce)
+5isusz	NASA Glenn Araştırma Merkezi: Earth Atmosphere Model (İngilizce)
+ewi1i6	her yükseklikteki hava yoğunluğu, ICAO Doc 7488, ICAO Standart Atmosfer El Kitabı’na göre
+1dm73ds	FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25, İngilizce)
+19xtkj7	5. bölüm, Aerodynamics of Flight
+10arv4o	J. D. Anderson: Introduction to Flight (McGraw-Hill, İngilizce)
+xp06zh	ince kanat profili teorisi için kanat profilleri ve kanatlar bölümü
+z1zkme	Perdövites hızı
+c5he3k	V S eşittir iki W bölü ro çarpı S çarpı C L maks’ın karekökü
+1r1p9w	Kanadın ulaşabildiği en yüksek kaldırma katsayısında kaldırma kuvvetini ağırlığa eşitle ve hızı çöz. Bu hızın altında kanat ağırlığı taşıyamaz.
+c44uhf	Flapların kazandırdığı
+rsiw9p	V flaplı bölü V temiz eşittir C L maks temiz bölü C L maks flaplı’nın karekökü
+1a0c1en	Perdövites hızı, azami kaldırma katsayısındaki artışın kareköküyle düşer: katsayıyı neredeyse iki katına çıkarmak perdövites hızını yaklaşık dörtte bir azaltır.
+av9nxi	Yaklaşma hızı
+iswioy	V yaklaşma yaklaşık 1,3 çarpı V S’dir
+gdpvqm	Pilotlar son yaklaşmayı, iniş düzenindeki perdövites hızının yaklaşık 1,3 katıyla uçar; bu, rüzgâr hamleleri ve dönüşler için bir paydır.
+93ycdr	Ağırlık: kütle × g
+a40w91	Azami kaldırma katsayısı, perdövitesten hemen önce
+1v0eky1	Çözümlü örnek: inişte A320 boyutunda bir yolcu uçağı
+dh4sgm	Uçak 64 t kütleyle iner, yani W = 64.000 kg × 9,81 m/s² ≈ 628 kN. Deniz seviyesinde ρ = 1,225 kg/m³ ve kanat alanı S = 122,6 m².
+13c8vbz	Temiz kanatla C_{L,max} ≈ 1,5: V_S = √(2 × 627.840 ÷ (1,225 × 122,6 × 1,5)) ≈ 74,7 m/s, yani 269 km/sa ya da 145 kt.
+1js057y	Slatlar ve flaplar tamamen açıkken C_{L,max} ≈ 2,8: V_S ≈ 54,6 m/s, yani 197 km/sa ya da 106 kt; temiz kanattaki perdövites hızının 0,73 katı.
+ogl9eg	Yaklaşma hızı bu durumda yaklaşık 1,3 × 54,6 ≈ 71 m/s, yani 256 km/sa ya da 138 kt olur; temiz kanatla ise 97 m/s, 349 km/sa ya da 189 kt olurdu.
+g4l4x1	Yaklaşık 90 km/sa daha yavaş inmek çok daha kısa bir pist demektir: frenlerin yutması gereken enerji hızın karesiyle artar.
+164b2vd	122,6 m²’lik, A320 boyutunda bir kanat. Azami kaldırma katsayıları tipik değerlerdir: temizken yaklaşık 1,5, kalkışta 2,2, inişte 2,8. Hızlar gerçek hava hızıdır.
+1wzno4e	Temiz
+h2xiff	Havalimanı yüksekliği
+q525p3	Azami kaldırma katsayısı
+45qzio	Temiz kanatla perdövites hızı {v} olurdu.
+5pv0mj	Yüksek bir havalimanının ince havası bütün hızları artırır.
+1lou3ny	Normal işletmede hiçbir uçak böyle inmez: yaklaşma, pist için fazlasıyla hızlı olurdu.
+1q39gdl	5. bölüm, Aerodynamics of Flight, ve 6. bölüm, Flight Controls
+rsoufm	FAA: Airplane Flying Handbook (FAA-H-8083-3, İngilizce)
+85nudc	perdövites hızının yaklaşık 1,3 katıyla yaklaşma
+b9vk74	perdövites hızı ve yüksek kaldırma düzenleri bölümleri

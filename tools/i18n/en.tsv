@@ -5,6 +5,17 @@ nh69mu	Interactive guide to aircraft parts: {craft} aircraft in labelled drawing
 1bknvid	Hover over the numbered parts of each aircraft in side, top, front and rear views, find out what the wings, engines, landing gear and control surfaces do, look up the words in the glossary, then test yourself with a quiz.
 cegybp	Parts
 19g1wuo	Turn on JavaScript to see the interactive drawings and animations.
+16xsu2q	km/h
+158puyo	Go deeper
+3d511b	equations, a worked example and a calculator
+1y7ngjn	The equations
+1sv1spy	Symbols
+g3zg1d	Symbol
+1az3v8k	Meaning
+t3mdrb	Unit
+1c7r8bb	Try it
+195ydw1	Sources
+ykul4g	Back to the example values
 bvazy7	How a wing makes lift
 1mjfh6a	The airfoil
 1v9ybe2	Cut through a wing and you see its airfoil: rounded at the front, thin and sharp at the back, and more curved on top than underneath. As the aircraft moves, air flows past it, above and below.
@@ -16,10 +27,48 @@ qe1b43	Angle of attack
 119hmbi	Tilting the wing a little more into the airflow, a higher angle of attack, makes more lift. Pilots raise the nose to climb, and an aircraft flying slowly needs a higher angle to carry its weight.
 5uqf7a	The stall
 17434y2	Tilt the wing too far, about 15 degrees or more, and the air can no longer follow the curved top. It breaks away in swirls, the lift drops suddenly and the wing stalls. To recover, the pilot lowers the nose so the air flows smoothly again.
-1w6fq6g	The four forces
-16i5exl	Weight
-15hgy0w	Gravity pulls the aircraft down. Its whole weight, passengers, cargo and fuel included, can be thought of as acting at one point: the centre of gravity.
+adrjnl	The lift equation
+j4jaw9	L equals one half times rho times V squared times S times C L
+te8rta	Lift grows with the air density, the wing area and the lift coefficient, and with the square of the speed: twice as fast gives four times the lift.
+9z30zn	Bernoulli’s equation
+1o2lfcy	p plus one half rho V squared is constant
+120p2js	Along a streamline, where the air moves faster its pressure is lower. The faster air over the top of the wing has a lower pressure than the slower air below it.
+1y2q6q5	Thin airfoil theory
+1cjc72u	C L is about two pi times alpha
+10iytxi	For a thin airfoil at a small angle of attack, with α in radians: about 0.11 more lift coefficient per degree. A real wing gets somewhat less, and past the stall angle the rule no longer holds.
 x08joc	Lift
+xri5sb	Air density
+eq5ojg	True airspeed
+10p4eyz	Wing area
+6hp684	Lift coefficient: how hard the wing works, set by its shape and the angle of attack
+rx0ybq	Static pressure
+1vo3ams	Worked example: an A320-size airliner in cruise
+1bcrm64	The aircraft has a mass of 70 t, so its weight is W = 70 000 kg × 9.81 m/s² ≈ 687 kN. In level flight the lift must equal the weight: L = 687 kN.
+1bdepbv	It cruises at 11 000 m, where the standard atmosphere gives ρ ≈ 0.364 kg/m³, at about 230 m/s (828 km/h, 447 kt). The wing area is S = 122.6 m².
+17ao98d	The dynamic pressure is ½ ρ V² = 0.5 × 0.364 × 230² ≈ 9 630 Pa.
+18vcp5c	So the lift coefficient needed is C_L = L ÷ (½ ρ V² S) = 687 000 ÷ (9 630 × 122.6) ≈ 0.58.
+15cbd9e	That is well below the about 1.5 at which a clean wing stalls. The thin, cold air high up is made up for by the high speed.
+13rxyr7	Change one value at a time and see whether the lift still carries the weight. The values start at the worked example.
+2w2xwg	Speed
+7puwki	Height
+17myhqd	Lift coefficient
+jinqb5	Mass
+16i5exl	Weight
+myxnnb	Lift ÷ weight
+yttn6v	A clean wing stalls at a lift coefficient of about 1.5: this much needs flaps and slats.
+vancgz	Lift is more than the weight: the aircraft climbs, or it could carry more.
+9o56mj	Lift is less than the weight: the aircraft sinks, unless it flies faster or raises its nose for a higher lift coefficient.
+1kc13d8	Lift equals the weight: steady level flight.
+17xd2jg	NASA Glenn Research Center: The Lift Equation
+jyxjuw	NASA Glenn Research Center: Bernoulli’s Equation
+5isusz	NASA Glenn Research Center: Earth Atmosphere Model
+ewi1i6	the air density at each height, after ICAO Doc 7488, the Manual of the ICAO Standard Atmosphere
+1dm73ds	FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)
+19xtkj7	chapter 5, Aerodynamics of Flight
+10arv4o	J. D. Anderson: Introduction to Flight (McGraw-Hill)
+xp06zh	the chapter on airfoils and wings, for thin airfoil theory
+1w6fq6g	The four forces
+15hgy0w	Gravity pulls the aircraft down. Its whole weight, passengers, cargo and fuel included, can be thought of as acting at one point: the centre of gravity.
 1avp6rp	The wings make lift, pushing up against the weight. The faster the aircraft flies, the more lift its wings make.
 ceb3io	Thrust and drag
 1jglyet	The engines make thrust, pulling the aircraft forward. The air rubbing and pushing against it makes drag, holding it back.
@@ -49,6 +98,35 @@ tyqarg	Landing
 1s8e8m7	For landing the slats and flaps run out fully and the flaps droop steeply. The wing makes the most lift at low speed, and the extra drag lets the aircraft come down slowly and steeply. Air rushing through the gaps keeps the flow on the wing and puts off the stall.
 1he6i4e	Spoilers
 3edb7t	The moment the wheels touch down, the spoilers spring up. They spoil the airflow over the wing and dump the lift, so the weight presses on the wheels and the brakes can grip. In flight, raised a little, they work as speed brakes.
+z1zkme	Stall speed
+c5he3k	V S equals the square root of two W divided by rho times S times C L max
+1r1p9w	Set lift equal to weight at the highest lift coefficient the wing can reach, and solve for the speed. Below this speed the wing cannot carry the weight.
+c44uhf	What flaps buy
+rsiw9p	V flaps over V clean equals the square root of C L max clean over C L max flaps
+1a0c1en	The stall speed falls with the square root of the gain in maximum lift coefficient: nearly doubling it cuts the stall speed by about a quarter.
+av9nxi	Approach speed
+iswioy	V app is about 1.3 times V S
+gdpvqm	Pilots fly the final approach at about 1.3 times the stall speed in the landing configuration, a margin for gusts and turns.
+93ycdr	Weight: mass × g
+a40w91	Maximum lift coefficient, just before the stall
+1v0eky1	Worked example: an A320-size airliner landing
+dh4sgm	The aircraft lands with a mass of 64 t, so W = 64 000 kg × 9.81 m/s² ≈ 628 kN. At sea level ρ = 1.225 kg/m³, and the wing area is S = 122.6 m².
+13c8vbz	With a clean wing, C_{L,max} ≈ 1.5: V_S = √(2 × 627 840 ÷ (1.225 × 122.6 × 1.5)) ≈ 74.7 m/s, that is 269 km/h or 145 kt.
+1js057y	With slats and flaps fully out, C_{L,max} ≈ 2.8: V_S ≈ 54.6 m/s, that is 197 km/h or 106 kt, 0.73 times the clean stall speed.
+ogl9eg	The approach speed is then about 1.3 × 54.6 ≈ 71 m/s, 256 km/h or 138 kt, instead of 97 m/s, 349 km/h or 189 kt with a clean wing.
+g4l4x1	Landing about 90 km/h slower needs a much shorter runway: the energy the brakes must take in goes with the square of the speed.
+164b2vd	An A320-size wing of 122.6 m². The maximum lift coefficients are typical values: about 1.5 clean, 2.2 for take-off and 2.8 for landing. Speeds are true airspeeds.
+tewkct	Slats and flaps
+1wzno4e	Clean
+h2xiff	Airport height
+q525p3	Maximum lift coefficient
+45qzio	With a clean wing the stall speed would be {v}.
+5pv0mj	The thin air of a high airport raises every speed.
+1lou3ny	No aircraft lands like this in normal service: the approach would be far too fast for the runway.
+1q39gdl	chapter 5, Aerodynamics of Flight, and chapter 6, Flight Controls
+rsoufm	FAA: Airplane Flying Handbook (FAA-H-8083-3)
+85nudc	the approach at about 1.3 times the stall speed
+b9vk74	the sections on stall speed and high-lift devices
 ao1huc	From gate to gate
 1p8ut31	Taxi out
 7tstbh	After pushback from the gate the engines start, and the aircraft taxis along the taxiways to the runway, following the ground controllers. The flaps are set for take-off on the way.
@@ -390,7 +468,6 @@ ixaupc	The force of the air holding the aircraft back. The thrust of the engines
 19ch3e0	Wings angled back from root to tip. Sweep delays the shock waves that form when the air over the wing nears the speed of sound, so the aircraft can cruise faster.
 zj64v2	Dihedral
 5eo3bb	The upward angle of the wings from root to tip, seen from the front. It helps the aircraft roll back level by itself.
-tewkct	Slats and flaps
 1jalt9l	Panels that change the shape of the wing for take-off and landing: slats at the front edge, flaps at the back. With them the wing gives enough lift at low speed.
 k5pbdi	Roll, pitch and yaw
 eihcrf	The three ways an aircraft turns: roll tilts the wings, pitch raises or lowers the nose, yaw swings the nose left or right. Ailerons, elevators and rudder control them.
@@ -481,9 +558,6 @@ n7ma9p	Ice building up on an aircraft that flies through cloud or rain at temper
 1pca1mv	The paved area of an airport where aircraft park to board passengers, load bags and take on fuel. At small airports passengers walk across it to the aircraft.
 1cxt3pi	Regional aircraft
 1ex0zu7	A small airliner, with about 30 to 100 seats, that links smaller cities with each other and with the big hub airports on flights of an hour or two.
-nhu0bl	Airfoil
-12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
-7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 192q8xj	Bank
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
@@ -585,12 +659,14 @@ x5yx62	Business aviation
 i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
 1j7d4s3	Service ceiling
 13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
+nhu0bl	Airfoil
+12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
+7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
 1m8eq5z	about 33 to 45 m
 mzav6s	about 34 to 36 m
-7puwki	Height
 1rzckyq	about 12 m
 7gnwg	Passengers
 1v6l9kr	about 150 to 240

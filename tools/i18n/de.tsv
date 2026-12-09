@@ -1368,3 +1368,79 @@ zvbmrm	Von hinten schaust du in die beiden runden Düsen nebeneinander.
 143qj5f	Von hinten liegen tief in den Düsen die Nachbrenner. Wenn sie brennen, siehst du einen hellen Flammenring.
 1ad0es1	Blätter anhalten
 1xvb220	Blätter drehen lassen
+158puyo	Tiefer einsteigen
+3d511b	Formeln, ein Rechenbeispiel und ein Rechner
+1y7ngjn	Die Formeln
+1sv1spy	Formelzeichen
+g3zg1d	Zeichen
+1az3v8k	Bedeutung
+t3mdrb	Einheit
+1c7r8bb	Probier es aus
+195ydw1	Quellen
+ykul4g	Zurück zu den Werten aus dem Beispiel
+16xsu2q	km/h
+adrjnl	Die Auftriebsformel
+j4jaw9	L gleich ein halb mal rho mal V Quadrat mal S mal C L
+te8rta	Der Auftrieb wächst mit der Luftdichte, der Flügelfläche und dem Auftriebsbeiwert, und mit dem Quadrat der Geschwindigkeit: doppelt so schnell gibt viermal so viel Auftrieb.
+9z30zn	Die Bernoulli-Gleichung
+1o2lfcy	p plus ein halb rho V Quadrat ist konstant
+120p2js	Entlang einer Stromlinie ist der Druck dort niedriger, wo die Luft schneller strömt. Die schnellere Luft über dem Flügel hat einen niedrigeren Druck als die langsamere Luft darunter.
+1y2q6q5	Theorie der dünnen Profile
+1cjc72u	C L ist etwa zwei pi mal alpha
+10iytxi	Für ein dünnes Profil bei kleinem Anstellwinkel, mit α im Bogenmaß: etwa 0,11 mehr Auftriebsbeiwert pro Grad. Ein echter Flügel schafft etwas weniger, und jenseits des Abrisswinkels gilt die Regel nicht mehr.
+xri5sb	Luftdichte
+eq5ojg	Wahre Fluggeschwindigkeit
+10p4eyz	Flügelfläche
+6hp684	Auftriebsbeiwert: wie stark der Flügel arbeitet, bestimmt durch seine Form und den Anstellwinkel
+rx0ybq	Statischer Druck
+1vo3ams	Rechenbeispiel: ein Verkehrsflugzeug in A320-Größe im Reiseflug
+1bcrm64	Das Flugzeug hat eine Masse von 70 t, also ist sein Gewicht W = 70.000 kg × 9,81 m/s² ≈ 687 kN. Im Horizontalflug muss der Auftrieb gleich dem Gewicht sein: L = 687 kN.
+1bdepbv	Es fliegt in 11.000 m Höhe, wo die Normatmosphäre ρ ≈ 0,364 kg/m³ ergibt, mit etwa 230 m/s (828 km/h, 447 kt). Die Flügelfläche ist S = 122,6 m².
+17ao98d	Der Staudruck ist ½ ρ V² = 0,5 × 0,364 × 230² ≈ 9.630 Pa.
+18vcp5c	Der nötige Auftriebsbeiwert ist also C_L = L ÷ (½ ρ V² S) = 687.000 ÷ (9.630 × 122,6) ≈ 0,58.
+15cbd9e	Das liegt deutlich unter den etwa 1,5, bei denen die Strömung an einem glatten Flügel abreißt. Die hohe Geschwindigkeit gleicht die dünne, kalte Luft in der Höhe aus.
+13rxyr7	Ändere einen Wert nach dem anderen und sieh, ob der Auftrieb das Gewicht noch trägt. Die Werte beginnen beim Rechenbeispiel.
+2w2xwg	Geschwindigkeit
+17myhqd	Auftriebsbeiwert
+jinqb5	Masse
+myxnnb	Auftrieb ÷ Gewicht
+yttn6v	An einem glatten Flügel reißt die Strömung bei einem Auftriebsbeiwert von etwa 1,5 ab: so viel braucht Klappen und Vorflügel.
+vancgz	Der Auftrieb ist größer als das Gewicht: das Flugzeug steigt, oder es könnte mehr tragen.
+9o56mj	Der Auftrieb ist kleiner als das Gewicht: das Flugzeug sinkt, es sei denn, es fliegt schneller oder hebt die Nase für einen höheren Auftriebsbeiwert.
+1kc13d8	Der Auftrieb ist gleich dem Gewicht: gleichförmiger Horizontalflug.
+17xd2jg	NASA Glenn Research Center: The Lift Equation (Englisch)
+jyxjuw	NASA Glenn Research Center: Bernoulli’s Equation (Englisch)
+5isusz	NASA Glenn Research Center: Earth Atmosphere Model (Englisch)
+ewi1i6	die Luftdichte in jeder Höhe, nach ICAO Doc 7488, dem Handbuch der ICAO-Normatmosphäre
+1dm73ds	FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25, Englisch)
+19xtkj7	Kapitel 5, Aerodynamics of Flight
+10arv4o	J. D. Anderson: Introduction to Flight (McGraw-Hill, Englisch)
+xp06zh	das Kapitel über Profile und Flügel, für die Theorie der dünnen Profile
+z1zkme	Abreißgeschwindigkeit
+c5he3k	V S gleich die Wurzel aus zwei W geteilt durch rho mal S mal C L max
+1r1p9w	Setze den Auftrieb beim höchsten Auftriebsbeiwert, den der Flügel erreicht, gleich dem Gewicht und löse nach der Geschwindigkeit auf. Unter dieser Geschwindigkeit kann der Flügel das Gewicht nicht tragen.
+c44uhf	Was Klappen bringen
+rsiw9p	V Klappen durch V glatt gleich die Wurzel aus C L max glatt durch C L max Klappen
+1a0c1en	Die Abreißgeschwindigkeit sinkt mit der Wurzel aus dem Gewinn an größtem Auftriebsbeiwert: ihn fast zu verdoppeln senkt die Abreißgeschwindigkeit um etwa ein Viertel.
+av9nxi	Anfluggeschwindigkeit
+iswioy	V Anflug ist etwa 1,3 mal V S
+gdpvqm	Piloten fliegen den Endanflug mit etwa dem 1,3-Fachen der Abreißgeschwindigkeit in Landekonfiguration, eine Reserve für Böen und Kurven.
+93ycdr	Gewicht: Masse × g
+a40w91	Größter Auftriebsbeiwert, kurz vor dem Strömungsabriss
+1v0eky1	Rechenbeispiel: ein Verkehrsflugzeug in A320-Größe bei der Landung
+dh4sgm	Das Flugzeug landet mit einer Masse von 64 t, also W = 64.000 kg × 9,81 m/s² ≈ 628 kN. Auf Meereshöhe ist ρ = 1,225 kg/m³, und die Flügelfläche ist S = 122,6 m².
+13c8vbz	Mit glattem Flügel ist C_{L,max} ≈ 1,5: V_S = √(2 × 627.840 ÷ (1,225 × 122,6 × 1,5)) ≈ 74,7 m/s, das sind 269 km/h oder 145 kt.
+1js057y	Mit ganz ausgefahrenen Vorflügeln und Klappen ist C_{L,max} ≈ 2,8: V_S ≈ 54,6 m/s, das sind 197 km/h oder 106 kt, das 0,73-Fache der Abreißgeschwindigkeit mit glattem Flügel.
+ogl9eg	Die Anfluggeschwindigkeit ist dann etwa 1,3 × 54,6 ≈ 71 m/s, 256 km/h oder 138 kt, statt 97 m/s, 349 km/h oder 189 kt mit glattem Flügel.
+g4l4x1	Etwa 90 km/h langsamer zu landen braucht eine viel kürzere Bahn: die Energie, die die Bremsen aufnehmen müssen, wächst mit dem Quadrat der Geschwindigkeit.
+164b2vd	Ein Flügel in A320-Größe mit 122,6 m². Die größten Auftriebsbeiwerte sind typische Werte: etwa 1,5 glatt, 2,2 für den Start und 2,8 für die Landung. Die Geschwindigkeiten sind wahre Fluggeschwindigkeiten.
+1wzno4e	Glatt
+h2xiff	Höhe des Flughafens
+q525p3	Größter Auftriebsbeiwert
+45qzio	Mit glattem Flügel läge die Abreißgeschwindigkeit bei {v}.
+5pv0mj	Die dünne Luft eines hoch gelegenen Flughafens erhöht jede Geschwindigkeit.
+1lou3ny	Im normalen Betrieb landet kein Flugzeug so: der Anflug wäre viel zu schnell für die Bahn.
+1q39gdl	Kapitel 5, Aerodynamics of Flight, und Kapitel 6, Flight Controls
+rsoufm	FAA: Airplane Flying Handbook (FAA-H-8083-3, Englisch)
+85nudc	der Anflug mit etwa dem 1,3-Fachen der Abreißgeschwindigkeit
+b9vk74	die Abschnitte über Abreißgeschwindigkeit und Hochauftriebshilfen

@@ -1368,3 +1368,79 @@ zvbmrm	Van achteren kijk je in de twee ronde mondstukken, naast elkaar.
 143qj5f	Van achteren zitten diep in de mondstukken de naverbranders. Als ze aan zijn, zie je een felle ring van vlammen.
 1ad0es1	Bladen stilzetten
 1xvb220	Bladen laten draaien
+158puyo	Verder verdiepen
+3d511b	formules, een uitgewerkt voorbeeld en een rekenhulp
+1y7ngjn	De formules
+1sv1spy	Symbolen
+g3zg1d	Symbool
+1az3v8k	Betekenis
+t3mdrb	Eenheid
+1c7r8bb	Probeer het zelf
+195ydw1	Bronnen
+ykul4g	Terug naar de waarden uit het voorbeeld
+16xsu2q	km/u
+adrjnl	De liftformule
+j4jaw9	L is een half maal rho maal V kwadraat maal S maal C L
+te8rta	De lift groeit met de luchtdichtheid, het vleugeloppervlak en de liftcoëfficiënt, en met het kwadraat van de snelheid: twee keer zo snel geeft vier keer zoveel lift.
+9z30zn	De wet van Bernoulli
+1o2lfcy	p plus een half rho V kwadraat is constant
+120p2js	Langs een stroomlijn is de druk lager waar de lucht sneller stroomt. De snellere lucht boven de vleugel heeft een lagere druk dan de langzamere lucht eronder.
+1y2q6q5	Theorie van het dunne profiel
+1cjc72u	C L is ongeveer twee pi maal alfa
+10iytxi	Voor een dun profiel bij een kleine invalshoek, met α in radialen: ongeveer 0,11 meer liftcoëfficiënt per graad. Een echte vleugel haalt iets minder, en voorbij de overtrekhoek geldt de regel niet meer.
+xri5sb	Luchtdichtheid
+eq5ojg	Ware luchtsnelheid
+10p4eyz	Vleugeloppervlak
+6hp684	Liftcoëfficiënt: hoe hard de vleugel werkt, bepaald door zijn vorm en de invalshoek
+rx0ybq	Statische druk
+1vo3ams	Uitgewerkt voorbeeld: een verkeersvliegtuig zo groot als een A320, op kruishoogte
+1bcrm64	Het vliegtuig heeft een massa van 70 t, dus zijn gewicht is W = 70.000 kg × 9,81 m/s² ≈ 687 kN. In horizontale vlucht moet de lift gelijk zijn aan het gewicht: L = 687 kN.
+1bdepbv	Het vliegt op 11.000 m, waar de standaardatmosfeer ρ ≈ 0,364 kg/m³ geeft, met ongeveer 230 m/s (828 km/u, 447 kt). Het vleugeloppervlak is S = 122,6 m².
+17ao98d	De stuwdruk is ½ ρ V² = 0,5 × 0,364 × 230² ≈ 9.630 Pa.
+18vcp5c	De benodigde liftcoëfficiënt is dus C_L = L ÷ (½ ρ V² S) = 687.000 ÷ (9.630 × 122,6) ≈ 0,58.
+15cbd9e	Dat is ruim onder de ongeveer 1,5 waarbij een schone vleugel overtrekt. De hoge snelheid maakt de dunne, koude lucht op grote hoogte goed.
+13rxyr7	Verander één waarde tegelijk en kijk of de lift het gewicht nog draagt. De waarden beginnen bij het uitgewerkte voorbeeld.
+2w2xwg	Snelheid
+17myhqd	Liftcoëfficiënt
+jinqb5	Massa
+myxnnb	Lift ÷ gewicht
+yttn6v	Een schone vleugel overtrekt bij een liftcoëfficiënt van ongeveer 1,5: zoveel vraagt om flaps en slats.
+vancgz	De lift is groter dan het gewicht: het vliegtuig klimt, of het zou meer kunnen dragen.
+9o56mj	De lift is kleiner dan het gewicht: het vliegtuig zakt, tenzij het sneller vliegt of zijn neus optrekt voor een hogere liftcoëfficiënt.
+1kc13d8	De lift is gelijk aan het gewicht: rechtlijnige horizontale vlucht.
+17xd2jg	NASA Glenn Research Center: The Lift Equation (Engels)
+jyxjuw	NASA Glenn Research Center: Bernoulli’s Equation (Engels)
+5isusz	NASA Glenn Research Center: Earth Atmosphere Model (Engels)
+ewi1i6	de luchtdichtheid op elke hoogte, volgens ICAO Doc 7488, het handboek van de ICAO-standaardatmosfeer
+1dm73ds	FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25, Engels)
+19xtkj7	hoofdstuk 5, Aerodynamics of Flight
+10arv4o	J. D. Anderson: Introduction to Flight (McGraw-Hill, Engels)
+xp06zh	het hoofdstuk over profielen en vleugels, voor de theorie van het dunne profiel
+z1zkme	Overtreksnelheid
+c5he3k	V S is de wortel uit twee W gedeeld door rho maal S maal C L max
+1r1p9w	Stel de lift gelijk aan het gewicht bij de hoogste liftcoëfficiënt die de vleugel haalt, en los de snelheid op. Onder deze snelheid kan de vleugel het gewicht niet dragen.
+c44uhf	Wat flaps opleveren
+rsiw9p	V flaps gedeeld door V schoon is de wortel uit C L max schoon gedeeld door C L max flaps
+1a0c1en	De overtreksnelheid daalt met de wortel uit de winst in maximale liftcoëfficiënt: die bijna verdubbelen verlaagt de overtreksnelheid met ongeveer een kwart.
+av9nxi	Naderingssnelheid
+iswioy	V nadering is ongeveer 1,3 maal V S
+gdpvqm	Piloten vliegen de eindnadering met ongeveer 1,3 keer de overtreksnelheid in landingsconfiguratie, een marge voor windstoten en bochten.
+93ycdr	Gewicht: massa × g
+a40w91	Maximale liftcoëfficiënt, vlak voor de overtrek
+1v0eky1	Uitgewerkt voorbeeld: een verkeersvliegtuig zo groot als een A320, bij de landing
+dh4sgm	Het vliegtuig landt met een massa van 64 t, dus W = 64.000 kg × 9,81 m/s² ≈ 628 kN. Op zeeniveau is ρ = 1,225 kg/m³, en het vleugeloppervlak is S = 122,6 m².
+13c8vbz	Met een schone vleugel is C_{L,max} ≈ 1,5: V_S = √(2 × 627.840 ÷ (1,225 × 122,6 × 1,5)) ≈ 74,7 m/s, dat is 269 km/u of 145 kt.
+1js057y	Met slats en flaps helemaal uit is C_{L,max} ≈ 2,8: V_S ≈ 54,6 m/s, dat is 197 km/u of 106 kt, 0,73 keer de overtreksnelheid met schone vleugel.
+ogl9eg	De naderingssnelheid is dan ongeveer 1,3 × 54,6 ≈ 71 m/s, 256 km/u of 138 kt, in plaats van 97 m/s, 349 km/u of 189 kt met een schone vleugel.
+g4l4x1	Ongeveer 90 km/u langzamer landen vraagt een veel kortere baan: de energie die de remmen moeten opnemen gaat met het kwadraat van de snelheid.
+164b2vd	Een vleugel zo groot als die van een A320, van 122,6 m². De maximale liftcoëfficiënten zijn gangbare waarden: ongeveer 1,5 schoon, 2,2 voor het opstijgen en 2,8 voor de landing. De snelheden zijn ware luchtsnelheden.
+1wzno4e	Schoon
+h2xiff	Hoogte van het vliegveld
+q525p3	Maximale liftcoëfficiënt
+45qzio	Met een schone vleugel zou de overtreksnelheid {v} zijn.
+5pv0mj	De dunne lucht van een hooggelegen vliegveld maakt elke snelheid hoger.
+1lou3ny	Geen vliegtuig landt zo bij normaal gebruik: de nadering zou veel te snel zijn voor de baan.
+1q39gdl	hoofdstuk 5, Aerodynamics of Flight, en hoofdstuk 6, Flight Controls
+rsoufm	FAA: Airplane Flying Handbook (FAA-H-8083-3, Engels)
+85nudc	de nadering met ongeveer 1,3 keer de overtreksnelheid
+b9vk74	de delen over overtreksnelheid en hoogliftsystemen
