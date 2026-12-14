@@ -1,0 +1,441 @@
+// Let's fly!: a small 3D flying game with the two-seat trainer, drawn with WebGL and no library. The plane flies on the
+// lift, drag and stall the lessons teach: a rigid body stepped at a fixed 120 Hz, with simplified pitch, roll and yaw.
+// No scores; the plane is the anatomy viewer's trainer model (H3D.geometry). Installed by fly.py. The physics (FLY.sim)
+// runs in node too, for tools/tests/fly.test.mjs.
+//
+// Axes. World: x east, y up, z south (metres; the runway runs east from the origin). Body: x forward, y up, z right.
+const FLY = ((t) => {
+  // ---------------- small vector and quaternion helpers
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = (a) => Math.hypot(a[0], a[1], a[2]);
+  const norm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const qmul = (a, b) => [a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+    a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]];
+  // body to world, and world to body
+  const rot = (q, v) => { const u = [q[1], q[2], q[3]], w = q[0], c = cross(u, v); return add(v, add(mul(c, 2 * w), mul(cross(u, c), 2))); };
+  const unrot = (q, v) => rot([q[0], -q[1], -q[2], -q[3]], v);
+  const qaxis = (ax, a) => { const s = Math.sin(a / 2); return [Math.cos(a / 2), ax[0] * s, ax[1] * s, ax[2] * s]; };
+
+  // ---------------- the trainer: typical values for a two-seat trainer, not the data of any one type
+  const G = 9.81;
+  const P = {
+    m: 750, S: 15, b: 10.2, e: 0.75, cd0: 0.045, a: 4.8,
+    // per flap setting (up, take-off, landing): C_L at zero angle of attack, stall angle, extra drag
+    cl0: [0.15, 0.32, 0.5], as: [0.262, 0.255, 0.244], cdf: [0, 0.012, 0.045], aneg: -0.2,
+    pow: 53000, ts: 1800, // engine power times propeller efficiency (W), and the most thrust at low speed (N)
+    I: [1000, 1800, 1400], // moments of inertia about the body x (roll), y (yaw) and z (pitch) axes, kg m²
+    a0: 0.067, eUp: 0.30, eDown: 0.22, // hands-off angle of attack, and how far full up or down elevator moves it
+    roll: 1.0, qref: 0.5 * 1.225 * 41.2 * 41.2, // full roll rate (rad/s) at the reference speed of 80 kt
+    // wheels and strike points, body metres from the centre of gravity
+    mains: [[-0.70, -1.18, 1.38], [-0.70, -1.18, -1.38]], nose: [1.54, -1.18, 0], skid: [-5.53, -0.09, 0], k: 40000, c: 3000,
+    strike: [[[-0.14, 0.82, 5.19], 'wing'], [[-0.14, 0.82, -5.19], 'wing'], [[2.23, -1.02, 0], 'prop'], [[0.6, -0.5, 0], 'belly']],
+  };
+  P.W = P.m * G; P.AR = P.b * P.b / P.S; P.k2 = 1 / (Math.PI * P.e * P.AR);
+  // the ICAO standard atmosphere, as in the app's PHYS.rho
+  const rho = (h) => { if (h <= 11000) { const T = 288.15 - 0.0065 * h; return 1.225 * Math.pow(T / 288.15, 4.25588); } return 0.36392 * Math.exp(-(h - 11000) / 6341.62); };
+  const clmax = (f) => P.cl0[f] + P.a * P.as[f];
+  // lift and drag coefficients at angle of attack al (rad) with flap setting f (0, 1, 2; fractions blend)
+  function coef(al, f) {
+    const i = Math.min(1, Math.floor(f)), u = f - i, mix = (arr) => arr[i] + (arr[Math.min(2, i + 1)] - arr[i]) * u;
+    const c0 = mix(P.cl0), as = mix(P.as), cdf = mix(P.cdf), cmax = c0 + P.a * as, cmin = c0 + P.a * P.aneg;
+    let cl;
+    if (al > as) { const post = cmax * (1 - 0.35 * Math.min(1, (al - as) / 0.08)), w = clamp((al - 0.45) / 0.3, 0, 1); cl = post * (1 - w) + 1.8 * Math.sin(al) * Math.cos(al) * w; }
+    else if (al < P.aneg) { const post = cmin * (1 - 0.35 * Math.min(1, (P.aneg - al) / 0.08)), w = clamp((-al - 0.45) / 0.3, 0, 1); cl = post * (1 - w) + 1.8 * Math.sin(al) * Math.cos(al) * w; }
+    else cl = c0 + P.a * al;
+    const cll = clamp(cl, cmin, cmax);
+    const cd = P.cd0 + cdf + P.k2 * cll * cll + 1.2 * Math.max(0, Math.abs(Math.sin(al)) - Math.sin(al > 0 ? as : -P.aneg));
+    return { cl, cd, as, stalled: al > as || al < P.aneg };
+  }
+  const thrust = (thr, v) => thr * Math.min(P.ts, P.pow / Math.max(v, 5));
+  const vstall = (f, h) => Math.sqrt(2 * P.W / (rho(h || 0) * P.S * clmax(f)));
+
+  // ---------------- the ground: the airfield is flat; gentle hills rise around it and fade out far away
+  const FIELD = { x0: -700, x1: 1300, z0: -300, z1: 300 };
+  const smooth = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  function ground(x, z) {
+    const dx = Math.max(FIELD.x0 - x, 0, x - FIELD.x1), dz = Math.max(FIELD.z0 - z, 0, z - FIELD.z1), d = Math.hypot(dx, dz);
+    const r = Math.hypot(x - 300, z), m = smooth((d - 150) / 900) * (1 - smooth((r - 3300) / 600));
+    if (m <= 0) return 0;
+    const hills = 55 + 50 * Math.sin(x / 640 + 1.3) * Math.cos(z / 820 - 0.4) + 32 * Math.sin(x / 300 + z / 410) + 16 * Math.cos(x / 170 - z / 230);
+    return m * Math.max(0, hills);
+  }
+
+  // ---------------- the state, and one fixed step
+  // A state: p (centre of gravity, world), v (velocity, world), q (attitude), w (body rates: roll, yaw left, pitch up),
+  // the control surfaces as they are (el, ai, ru, fl), the throttle, the time; mode 'fly' or 'stopped' with why.
+  function newState(where) {
+    const S = { p: [0, 1.124, 0], v: [0, 0, 0], q: [1, 0, 0, 0], w: [0, 0, 0], el: 0, ai: 0, ru: 0, fl: 0, thr: 0, t: 0, mode: 'fly', why: '', prop: 0,
+      al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0 };
+    if (where === 'air' || where === 'final' || where === 'high') {
+      const h = where === 'final' ? 150 : where === 'high' ? 600 : 300, x = where === 'final' ? -2700 : -1500;
+      const V = where === 'final' ? 33.4 : 41.2, a = trimAlpha(V, where === 'final' ? 2 : 0, h);
+      S.p = [x, h, 0]; S.v = [V * Math.cos(where === 'final' ? -0.05 : 0), V * Math.sin(where === 'final' ? -0.05 : 0), 0];
+      S.q = qaxis([0, 0, 1], a + (where === 'final' ? -0.05 : 0)); S.fl = where === 'final' ? 2 : 0;
+      S.thr = where === 'final' ? 0.45 : trimThrottle(V, 0, h);
+    }
+    return S;
+  }
+  // the angle of attack that carries the weight at speed V, and the throttle that holds that speed level
+  function trimAlpha(V, f, h) {
+    const cl = P.W / (0.5 * rho(h || 0) * V * V * P.S);
+    let lo = P.aneg, hi = P.as[Math.round(f)];
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (coef(m, f).cl < cl) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  function trimThrottle(V, f, h) { const a = trimAlpha(V, f, h), D = 0.5 * rho(h || 0) * V * V * P.S * coef(a, f).cd; return clamp(D / thrust(1, V), 0, 1); }
+
+  const STEP = 1 / 120;
+  // C: the controls, each -1..1 (pitch up, roll right, yaw right) and thr 0..1, flaps 0..2, brake, auto (auto-rudder)
+  function step(S, C) {
+    const dt = STEP;
+    S.t += dt;
+    if (S.mode !== 'fly') return S;
+    // the control surfaces follow the controls quickly but not at once; the flaps take about four seconds
+    const toward = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
+    S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), 6); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), 6);
+    S.fl = toward(S.fl, clamp(C.flaps || 0, 0, 2), 0.5); S.thr = toward(S.thr, clamp(C.thr || 0, 0, 1), 1.5);
+    const vb = unrot(S.q, S.v), V = len(vb), h = S.p[1], r0 = rho(h);
+    const al = V > 2 ? Math.atan2(-vb[1], vb[0]) : 0, be = V > 2 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
+    const qbar = 0.5 * r0 * V * V, qn = Math.min(qbar / P.qref, 2.5), sq = Math.sqrt(qn);
+    // the auto-rudder keeps turns coordinated: it cancels the ailerons' adverse yaw, the yaw damping and any sideslip
+    const rudAuto = C.auto && qn > 0.05 ? 0.27 * S.ai + 4 * be + (2 * sq + 0.3) * -S.w[1] / (1.5 * qn) : 0;
+    S.ru = toward(S.ru, clamp((C.yaw || 0) + rudAuto, -1, 1), 6);
+    // forces in the body frame: lift across the airflow, drag along it, a side force from sideslip, thrust forward
+    const K = coef(al, S.fl);
+    let Fb = [thrust(S.thr, V), 0, 0];
+    if (V > 0.5) {
+      const vh = mul(vb, 1 / V), liftDir = norm(cross([0, 0, 1], vh));
+      Fb = add(Fb, add(mul(liftDir, qbar * P.S * K.cl), mul(vh, -qbar * P.S * K.cd)));
+      Fb = add(Fb, [0, 0, -qbar * P.S * 0.6 * be]);
+    }
+    // turning: the tail turns the nose towards the angle of attack the elevator asks for, the ailerons set a roll rate,
+    // the fin turns the nose into the airflow; each is weaker at low speed. Accelerations in rad/s².
+    const acmd = P.a0 + (S.el > 0 ? P.eUp : P.eDown) * S.el;
+    const accPitch = 20 * qn * (acmd - al) - (6 * sq + 0.5) * S.w[2];
+    const accRoll = (S.ai * P.roll * Math.min(1, Math.pow(qn, 0.7)) - S.w[0]) * 5 * Math.min(1, sq) - 2 * qn * be;
+    const yawR = -S.w[1]; // yaw rate, nose right positive
+    const accYawR = 6 * qn * be + 1.5 * qn * S.ru - 0.4 * qn * S.ai - (2 * sq + 0.3) * yawR;
+    let Mb = [accRoll * P.I[0], -accYawR * P.I[1], accPitch * P.I[2]];
+    // gravity and the wheels, in the world frame
+    let F = add(rot(S.q, Fb), [0, -P.W, 0]);
+    let wheels = 0;
+    const up = [0, 1, 0];
+    const wheel = (r, isNose, isSkid) => {
+      const pw = add(S.p, rot(S.q, r)), hg = ground(pw[0], pw[2]), pen = hg - pw[1];
+      if (pen <= 0) return;
+      const vp = add(S.v, rot(S.q, cross(S.w, r)));
+      if (S.v[1] < -3.2 && !isSkid) { stop(S, 'hard'); return; }
+      if (isSkid) S.tail = S.t;
+      const N = Math.max(0, P.k * pen - P.c * vp[1]);
+      const st = isNose ? 0.35 * S.ru : 0, fb = rot(S.q, [Math.cos(st), 0, Math.sin(st)]);
+      const fw = norm([fb[0], 0, fb[2]]), lw = cross(fw, up);
+      const vl = dot(vp, fw), vs = dot(vp, lw), mu = isSkid ? 0.5 : 0.06 + (!isNose && C.brake ? 0.45 : 0);
+      const Fl = -clamp(vl * 3000, -mu * N, mu * N), Fs = -clamp(vs * 8000, -0.8 * N, 0.8 * N);
+      const Fw = add(mul(up, N), add(mul(fw, Fl), mul(lw, Fs)));
+      F = add(F, Fw); Mb = add(Mb, cross(r, unrot(S.q, Fw))); if (!isSkid) wheels++;
+    };
+    P.mains.forEach((r) => wheel(r, false)); wheel(P.nose, true); wheel(P.skid, false, true);
+    if (S.mode !== 'fly') return S;
+    for (const [r, what] of P.strike) { const pw = add(S.p, rot(S.q, r)); if (pw[1] < ground(pw[0], pw[2])) { stop(S, what); return S; } }
+    // integrate: velocity, then position (semi-implicit Euler); rates, then attitude
+    const acc = mul(F, 1 / P.m);
+    S.v = add(S.v, mul(acc, dt)); S.p = add(S.p, mul(S.v, dt));
+    S.w = [S.w[0] + Mb[0] / P.I[0] * dt, S.w[1] + Mb[1] / P.I[1] * dt, S.w[2] + Mb[2] / P.I[2] * dt];
+    const dq = qmul(S.q, [0, S.w[0], S.w[1], S.w[2]]);
+    S.q = S.q.map((v, i) => v + 0.5 * dq[i] * dt); const ql = Math.hypot(...S.q); S.q = S.q.map((v) => v / ql);
+    S.prop += (S.thr * 55 + (V > 3 ? 6 : 0)) * dt;
+    S.al = al; S.be = be; S.V = V; S.wheels = wheels; S.stall = wheels === 0 && al > K.as - 0.035;
+    S.n = V > 0.5 ? (qbar * P.S * K.cl) / P.W : 1;
+    if (wheels) S.flown = S.flown || false; else S.flown = true;
+    if (wheels && S.flown && V < 1) S.landed = true;
+    return S;
+  }
+  function stop(S, why) { S.mode = 'stopped'; S.why = why; S.v = [0, 0, 0]; S.w = [0, 0, 0]; }
+  // run a frame of any length as whole fixed steps; the rest carries to the next frame
+  function advance(S, C, dt) { S.acc += Math.min(dt, 0.25); while (S.acc >= STEP) { step(S, typeof C === 'function' ? C(S) : C); S.acc -= STEP; } return S; }
+  // what the instruments show
+  function read(S) {
+    const f = rot(S.q, [1, 0, 0]), u = rot(S.q, [0, 1, 0]), rgt = rot(S.q, [0, 0, 1]);
+    const pitch = Math.asin(clamp(f[1], -1, 1)), bank = Math.atan2(-rgt[1], u[1]);
+    const hdg = (Math.atan2(f[0], -f[2]) * 180 / Math.PI + 360) % 360;
+    return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - ground(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0 };
+  }
+  const sim = { P, G, STEP, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+
+  // ---------------- drawing (WebGL, browser only)
+  const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;'
+    + 'varying vec3 vn,vco,vci;varying float vd;'
+    + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
+    + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.5?df.w:pa;'
+    + 'if(ch>.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);}vec4 w=Mo*vec4(q,1.);gl_Position=VP*w;vn=Nm*nr;vco=co/255.;vci=ci/255.;vd=length(w.xyz-eye);}';
+  const FS = 'precision mediump float;varying vec3 vn,vco,vci;varying float vd;uniform vec3 fog,sun;uniform vec4 fixc;'
+    + 'void main(){vec3 c;if(fixc.a>0.){c=fixc.rgb;}else{bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn);c=(f?vco:vci)*(.6+.4*max(0.,dot(nn,sun)));}'
+    + 'float k=1.-exp(-pow(vd/2600.,2.));gl_FragColor=vec4(mix(c,fog,k),fixc.a>0.?fixc.a:1.);}';
+  const NF = 19; // floats a vertex: p, n, co, ci, ch, hp, ha
+  const hex = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+
+  // The trainer from the anatomy viewer, in body metres: its side-view units are about 107 to the metre, its centre of
+  // gravity sits at x 705, y 190, and its z points out of the left wing, so z flips (and each triangle's winding with
+  // it). Each moving part gets a hinge: elevator 1, ailerons 2, rudder 3, flaps 4, propeller 5.
+  const UPM = 107, body = (x, y, z) => [(x - 705) / UPM, (190 - y) / UPM, -z / UPM];
+  function planeMesh(geo) {
+    const out = [], lines = [];
+    const hinge = (n, mz, rc, ra) => {
+      const left = mz > 0, sd = left ? 1 : -1;
+      const two = (a, b, dir) => { const A = body(a[0], a[1], a[2] * sd), B = body(b[0], b[1], b[2] * sd); const ax = norm(dir > 0 ? sub(A, B) : sub(B, A)); return [A, ax]; };
+      if (n === 22 || n === 23) return [1, ...two([150.7, 194, 0], [132, 192, 170], left ? 1 : -1)];
+      if (n === 16) return [2, ...two([632.5, 108.9, 311], [646.6, 102.7, 525], 1)];
+      if (n === 25) { const A = body(146, 184, 0), B = body(136, 51, 0); return [3, A, norm(sub(B, A))]; }
+      if (n === 15) return [4, ...two([631.5, 116.3, 59], [631.5, 109.6, 289], left ? 1 : -1)];
+      if (ra && Math.hypot(...ra) > 0) return [5, body(...rc), norm([ra[0], ra[1], -ra[2]])];
+      return [0, [0, 0, 0], [0, 0, 0]];
+    };
+    const put = (arr, d, i) => {
+      const o = i * 23, x = d[o] + 500, y = 310 - d[o + 1], z = d[o + 2];
+      const rc = [d[o + 17] + 500, 310 - d[o + 18], d[o + 19]], ra = [d[o + 20], d[o + 21], d[o + 22]];
+      const [ch, hp, ha] = hinge(d[o + 12], z, rc, ra);
+      arr.push(...body(x, y, z), d[o + 3], d[o + 4], -d[o + 5], d[o + 6], d[o + 7], d[o + 8], d[o + 9], d[o + 10], d[o + 11], ch, ...hp, ...ha);
+    };
+    for (const d of [geo.fill, geo.caps || []]) for (let i = 0; i + 2 < d.length / 23; i += 3) { put(out, d, i); put(out, d, i + 2); put(out, d, i + 1); }
+    for (let i = 0; i < geo.lines.length / 23; i++) put(lines, geo.lines, i);
+    return { tri: out, lines };
+  }
+
+  // The world: hills with field patches, the grass runway with its markers, a hangar, a windsock, trees and clouds.
+  function worldMesh() {
+    const T = [];
+    const tri = (a, b, c, col, back) => {
+      let n = norm(cross(sub(b, a), sub(c, a))); if (n[1] < 0 && !back) { n = mul(n, -1); [b, c] = [c, b]; }
+      const cc = hex(col); for (const v of [a, b, c]) T.push(...v, ...n, ...cc, ...cc, 0, 0, 0, 0, 0, 0, 0);
+    };
+    const quad = (a, b, c, d, col) => { tri(a, b, c, col); tri(a, c, d, col); };
+    const box = (x0, x1, y0, y1, z0, z1, col, top) => {
+      const P8 = (i) => [i & 1 ? x1 : x0, i & 2 ? y1 : y0, i & 4 ? z1 : z0];
+      for (const [a, b, c, d] of [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]) {
+        const A = P8(a), B = P8(b), C2 = P8(c), D = P8(d), ctr = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+        const n = norm(cross(sub(B, A), sub(C2, A))), out = dot(n, sub(A, ctr)) > 0;
+        const cc = hex(a === 2 && b === 3 && top ? top : col), nn = out ? n : mul(n, -1), vs = out ? [A, B, C2, A, C2, D] : [A, C2, B, A, D, C2];
+        for (const v of vs) T.push(...v, ...nn, ...cc, ...cc, 0, 0, 0, 0, 0, 0, 0);
+      }
+    };
+    // a far flat plain, then the hills on a 125 m grid, flat-shaded in patches of farmland
+    const FAR = 20000; quad([-FAR, -0.6, -FAR], [-FAR, -0.6, FAR], [FAR, -0.6, FAR], [FAR, -0.6, -FAR], '#A9BC8F');
+    const N = 64, X0 = 300 - 4000, Z0 = -4000, D = 8000 / N;
+    const PATCH = ['#A9BE8E', '#9CB383', '#B5C597', '#C9C28E', '#A3B98B', '#B9C79B'];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const x = X0 + i * D, z = Z0 + j * D, P4 = [[x, z], [x + D, z], [x + D, z + D], [x, z + D]].map(([a, b]) => [a, ground(a, b), b]);
+      const pi = Math.floor(i / 3) * 31 + Math.floor(j / 3) * 17, hgt = (P4[0][1] + P4[2][1]) / 2;
+      const col = hgt > 120 ? '#B7C49A' : PATCH[(pi * 7 + (pi >> 2)) % PATCH.length];
+      tri(P4[0], P4[3], P4[2], col); tri(P4[0], P4[2], P4[1], col);
+    }
+    // the runway: 900 m of mown grass, 30 m wide, with white edge markers and threshold bars; it runs east (09)
+    const R = (x0, x1, z0, z1, y, col) => quad([x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0], col);
+    R(-60, 840, -15, 15, 0.04, '#C8D7A4');
+    for (let x = -60; x <= 840; x += 60) for (const z of [-16, 16]) box(x - 1, x + 1, 0, 0.25, z - 0.4, z + 0.4, '#FFFFFF');
+    for (const x0 of [-55, 820]) for (let k = -12; k <= 12; k += 4) R(x0, x0 + 14, k - 1.2, k + 1.2, 0.06, '#FFFFFF');
+    R(-60, 840, -0.6, 0.6, 0.05, '#D6E2B4');
+    // a taxiway and apron with the hangar, and the windsock
+    R(150, 170, -60, -15, 0.04, '#C8D7A4'); R(120, 260, -95, -60, 0.05, '#CFC9B6');
+    box(140, 240, 0, 9, -140, -100, '#E9E2D3');
+    for (const sg of [1, -1]) quad([140, 9, -120 + sg * 22], [240, 9, -120 + sg * 22], [240, 13, -120], [140, 13, -120], '#1C3A4F');
+    box(140.5, 239.5, 0, 7, -100.2, -99.8, '#8E9CA5');
+    box(299.8, 300.2, 0, 6, -40.2, -39.8, '#8E9CA5');
+    for (let k = 0; k < 5; k++) box(300 + k * 0.9, 301 + k * 0.9, 5.2 - k * 0.07, 6 - k * 0.04 + 0.0, -40.4 + k * 0.07, -39.6 - k * 0.07, k % 2 ? '#FFFFFF' : '#E07B2A');
+    // trees: a cone on a trunk, in a fixed, pseudo-random scatter around the field and on the hills
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 260; k++) {
+      const x = 300 + (rnd() - 0.5) * 5200, z = (rnd() - 0.5) * 5200;
+      if (x > -760 && x < 1360 && z > -330 && z < 330) continue;
+      const g0 = ground(x, z), hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, n = 7;
+      box(x - 0.4, x + 0.4, g0 - 1, g0 + 2.5, z - 0.4, z + 0.4, '#7A5E44');
+      for (let s = 0; s < n; s++) {
+        const a0 = s / n * 2 * Math.PI, a1 = (s + 1) / n * 2 * Math.PI;
+        tri([x + rr * Math.cos(a0), g0 + 2, z + rr * Math.sin(a0)], [x, g0 + 2 + hh, z], [x + rr * Math.cos(a1), g0 + 2, z + rr * Math.sin(a1)], s % 2 ? '#5E7F5A' : '#56764F');
+      }
+    }
+    // flat-bottomed clouds
+    for (let k = 0; k < 26; k++) {
+      const x = 300 + (rnd() - 0.5) * 7000, z = (rnd() - 0.5) * 7000, y = 900 + rnd() * 500, rx = 120 + rnd() * 200, rz = 80 + rnd() * 140, n = 10;
+      for (let s = 0; s < n; s++) {
+        const a0 = s / n * 2 * Math.PI, a1 = (s + 1) / n * 2 * Math.PI;
+        tri([x, y, z], [x + rx * Math.cos(a0), y, z + rz * Math.sin(a0)], [x + rx * Math.cos(a1), y, z + rz * Math.sin(a1)], '#F4F7F8', true);
+        tri([x, y + 60, z], [x + rx * Math.cos(a1), y, z + rz * Math.sin(a1)], [x + rx * Math.cos(a0), y, z + rz * Math.sin(a0)], '#FFFFFF');
+      }
+    }
+    return T;
+  }
+
+  // ---------------- matrices (column-major)
+  const persp = (fov, asp, n, f) => { const k = 1 / Math.tan(fov / 2); return [k / asp, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; };
+  const look = (e, c, u) => { const z = norm(sub(e, c)), x = norm(cross(u, z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]; };
+  const mm = (a, b) => { const o = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return o; };
+  const model = (S) => { const X = rot(S.q, [1, 0, 0]), Y = rot(S.q, [0, 1, 0]), Z = rot(S.q, [0, 0, 1]); return { M: [...X, 0, ...Y, 0, ...Z, 0, ...S.p, 1], N: [...X, ...Y, ...Z] }; };
+
+  // ---------------- the running game
+  const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway' };
+  function setup(cv) {
+    const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+    if (!gl) return null;
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'ch', 'hp', 'ha']) { at[a] = gl.getAttribLocation(pr, a); gl.enableVertexAttribArray(at[a]); }
+    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'fog', 'sun', 'fixc']) un[u] = gl.getUniformLocation(pr, u);
+    const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return [b, arr.length / NF]; };
+    const geo = typeof H3D !== 'undefined' && H3D.geometry ? H3D.geometry('trainer') : null;
+    const pm = geo ? planeMesh(geo) : { tri: [], lines: [] };
+    const disc = []; for (let s = 0; s < 16; s++) { const a0 = s / 16 * 2 * Math.PI, a1 = (s + 1) / 16 * 2 * Math.PI; for (const [x, z] of [[0, 0], [Math.cos(a1), Math.sin(a1)], [Math.cos(a0), Math.sin(a0)]]) disc.push(x, 0, z, 0, 1, 0, 11, 34, 51, 11, 34, 51, 0, 0, 0, 0, 0, 0, 0); }
+    return { gl, at, un, world: mk(worldMesh()), plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc) };
+  }
+  function bind(R, b) {
+    const { gl, at } = R; gl.bindBuffer(gl.ARRAY_BUFFER, b[0]); const st = NF * 4;
+    gl.vertexAttribPointer(at.p, 3, gl.FLOAT, false, st, 0); gl.vertexAttribPointer(at.n, 3, gl.FLOAT, false, st, 12);
+    gl.vertexAttribPointer(at.co, 3, gl.FLOAT, false, st, 24); gl.vertexAttribPointer(at.ci, 3, gl.FLOAT, false, st, 36);
+    gl.vertexAttribPointer(at.ch, 1, gl.FLOAT, false, st, 48); gl.vertexAttribPointer(at.hp, 3, gl.FLOAT, false, st, 52); gl.vertexAttribPointer(at.ha, 3, gl.FLOAT, false, st, 64);
+  }
+  const ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], ID3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  function camera(S, dt) {
+    const f = rot(S.q, [1, 0, 0]), fh = norm([f[0], 0, f[2]]), side = cross(fh, [0, 1, 0]);
+    let want, at;
+    if (G0.cam === 1) { want = add(S.p, add(mul(side, -24), [0, 3, 0])); at = add(S.p, mul(fh, 2)); }
+    else if (G0.cam === 2) { want = add(S.p, add(mul(fh, -34), [0, 9, 0])); at = add(S.p, mul(fh, 8)); }
+    else { want = add(S.p, add(mul(fh, -13), [0, 3.6 - f[1] * 4, 0])); at = add(S.p, add(mul(fh, 5), [0, 1, 0])); }
+    const k = G0.eye ? 1 - Math.exp(-dt * (STILL ? 2.5 : 5)) : 1;
+    G0.eye = G0.eye ? add(G0.eye, mul(sub(want, G0.eye), k)) : want;
+    G0.eye[1] = Math.max(G0.eye[1], ground(G0.eye[0], G0.eye[2]) + 1.5);
+    return { eye: G0.eye, at };
+  }
+  function draw(dt) {
+    const cv = G0.cv, R = G0.gl, S = G0.S; if (!cv || !R || !S) return;
+    const { gl, un } = R, dpr = Math.min(2, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
+    const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    const C = camera(S, dt), VP = mm(persp(1.05, w / Math.max(1, h), 1, 9000), look(C.eye, C.at, [0, 1, 0]));
+    gl.uniformMatrix4fv(un.VP, false, VP); gl.uniform3fv(un.eye, C.eye); gl.uniform3fv(un.fog, [0.902, 0.929, 0.941]); gl.uniform3fv(un.sun, norm([0.4, 0.8, 0.3]));
+    gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform1f(un.pa, 0);
+    // the world
+    gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+    bind(R, R.world); gl.drawArrays(gl.TRIANGLES, 0, R.world[1]);
+    // the plane's shadow: a soft disc on the ground under it, fainter the higher it flies
+    const gy = ground(S.p[0], S.p[2]), ht = S.p[1] - gy;
+    if (ht < 150) {
+      const s = 3.4 + ht * 0.02, f = rot(S.q, [1, 0, 0]), ang = Math.atan2(-f[2], f[0]);
+      const c = Math.cos(ang), sn = Math.sin(ang);
+      gl.uniformMatrix4fv(un.Mo, false, [c * s, 0, -sn * s, 0, 0, 1, 0, 0, sn * s * 1.4, 0, c * s * 1.4, 0, S.p[0], gy + 0.12, S.p[2], 1]);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.22 * (1 - ht / 150)]); bind(R, R.disc); gl.drawArrays(gl.TRIANGLES, 0, R.disc[1]);
+      gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
+    }
+    // the plane, its moving surfaces, and its edge lines
+    const Mx = model(S);
+    gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N);
+    gl.uniform4fv(un.df, [-S.el * 0.38, S.ai * 0.33, S.ru * 0.45, S.fl * 0.28]); gl.uniform1f(un.pa, S.prop);
+    bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    if (R.lines[1]) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
+    hud();
+  }
+  // the instruments, written on a 2D canvas over the 3D one (a fuller panel comes later)
+  function hud() {
+    const ui = G0.ui, S = G0.S; if (!ui) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(ui.clientWidth * dpr), h = Math.round(ui.clientHeight * dpr);
+    if (ui.width !== w || ui.height !== h) { ui.width = w; ui.height = h; }
+    const c = ui.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const r = read(S), W = ui.clientWidth, H = ui.clientHeight, L = G0.L;
+    const rows = [[L.speed, Math.round(r.kt) + ' kt · ' + Math.round(r.kmh) + ' ' + L.kmh], [L.height, Math.round(r.h * 3.281) + ' ft · ' + Math.round(r.h) + ' m'],
+      [L.vs, (r.vs >= 0 ? '+' : '−') + Math.abs(Math.round(r.vs * 196.85)) + ' ft/min'], [L.thr, Math.round(r.thr * 100) + ' %'],
+      [L.flaps, [L.up, L.to, L.land][Math.round(S.fl)] || ''], [L.aoa, Math.round(r.al * 180 / Math.PI) + '°'], [L.bank, Math.round(Math.abs(r.bank) * 180 / Math.PI) + '°'], [L.hdg, String(Math.round(r.hdg) % 360).padStart(3, '0') + '°']];
+    c.font = '600 13px Inter, system-ui, sans-serif'; c.textBaseline = 'middle';
+    const bw = 214, bh = rows.length * 20 + 16;
+    c.fillStyle = 'rgba(11,34,51,.78)'; c.beginPath(); c.roundRect ? c.roundRect(10, 10, bw, bh, 10) : c.rect(10, 10, bw, bh); c.fill();
+    rows.forEach(([k, v], i) => { const y = 26 + i * 20; c.fillStyle = '#C9D3DA'; c.textAlign = 'left'; c.fillText(k, 22, y); c.fillStyle = '#F3F0E8'; c.textAlign = 'right'; c.fillText(v, 10 + bw - 12, y); });
+    let msg = '';
+    if (S.mode === 'stopped') msg = L[S.why] || L.hard;
+    else if (r.stall) msg = L.stall;
+    else if (S.tail && S.t - S.tail < 1.5) msg = L.tail;
+    else if (G0.paused) msg = L.paused;
+    if (msg) {
+      c.font = '700 16px Inter, system-ui, sans-serif'; c.textAlign = 'center';
+      const tw = Math.min(W - 40, c.measureText(msg).width + 40);
+      c.fillStyle = S.mode === 'stopped' || r.stall ? 'rgba(184,68,26,.92)' : 'rgba(11,34,51,.85)';
+      c.beginPath(); c.roundRect ? c.roundRect((W - tw) / 2, H - 70, tw, 40, 10) : c.rect((W - tw) / 2, H - 70, tw, 40); c.fill();
+      c.fillStyle = '#FFFDF8'; c.fillText(msg, W / 2, H - 50, W - 60);
+    }
+    if (r.stall && !STILL && (S.t * 3) % 1 < 0.5) { c.strokeStyle = 'rgba(184,68,26,.9)'; c.lineWidth = 6; c.strokeRect(3, 3, W - 6, H - 6); }
+  }
+  function labels() {
+    return { speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'),
+      up: t('Up'), to: t('Take-off'), land: t('Landing'), kmh: t('km/h'), stall: t('Stall! Lower the nose to get the air flowing over the wing again'),
+      paused: t('Paused. Press P to fly on'), hard: t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
+      wing: t('A wingtip touched the ground. Press R to try again'), tail: t('The tail touched the ground: raise the nose more gently'),
+      prop: t('The propeller touched the ground. Press R to try again'), belly: t('The plane touched the ground. Press R to try again') };
+  }
+
+  // keyboard: only while the game has focus
+  const KEYS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
+    KeyQ: 'yl', KeyZ: 'yl', KeyE: 'yr', KeyX: 'yr', ShiftLeft: 'more', ShiftRight: 'more', ControlLeft: 'less', ControlRight: 'less', KeyB: 'brake', Equal: 'more', NumpadAdd: 'more', Minus: 'less', NumpadSubtract: 'less' };
+  function onKey(e, down) {
+    const k = KEYS[e.code];
+    if (k) { G0.keys[k] = down; e.preventDefault(); }
+    if (!down) return;
+    if (/^Digit\d$/.test(e.code)) { G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
+    else if (e.code === 'KeyF') { G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
+    else if (e.code === 'KeyG') { G0.ctl.flaps = Math.max(0, G0.ctl.flaps - 1); e.preventDefault(); }
+    else if (e.code === 'KeyP' || e.code === 'Escape') { G0.paused = !G0.paused; e.preventDefault(); }
+    else if (e.code === 'KeyR') { restart(); e.preventDefault(); }
+    else if (e.code === 'KeyC') { G0.cam = (G0.cam + 1) % 3; e.preventDefault(); }
+  }
+  // the keys move the controls smoothly, so a tap gives a little and holding gives full
+  function controls(dt) {
+    const K = G0.keys, c = G0.ctl, go = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
+    c.pitch = go(c.pitch, (K.up ? 1 : 0) - (K.down ? 1 : 0), K.up || K.down ? 1.6 : 3);
+    c.roll = go(c.roll, (K.right ? 1 : 0) - (K.left ? 1 : 0), K.left || K.right ? 2.5 : 4);
+    c.yaw = go(c.yaw, (K.yr ? 1 : 0) - (K.yl ? 1 : 0), 3);
+    if (K.more) c.thr = Math.min(1, c.thr + 0.5 * dt);
+    if (K.less) c.thr = Math.max(0, c.thr - 0.5 * dt);
+    c.brake = !!K.brake;
+  }
+  function restart() { G0.S = newState(G0.start); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
+  function frame(t) {
+    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden)) { G0.run = false; return; }
+    const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
+    if (!G0.paused) { controls(dt); advance(G0.S, G0.ctl, dt); }
+    draw(dt); requestAnimationFrame(frame);
+  }
+  function go() { if (!G0.run && G0.cv && !(typeof document !== 'undefined' && document.hidden)) { G0.run = true; G0.t0 = performance.now(); requestAnimationFrame(frame); } }
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', go);
+  function mount(cv, ui) {
+    G0.cv = cv; G0.ui = ui; G0.gl = setup(cv); G0.L = labels();
+    if (!G0.S) restart();
+    cv.addEventListener('keydown', (e) => onKey(e, true)); cv.addEventListener('keyup', (e) => onKey(e, false));
+    cv.addEventListener('blur', () => { G0.keys = {}; });
+    cv.addEventListener('pointerdown', () => cv.focus());
+    go();
+  }
+  return {
+    sim,
+    planeMesh, // for tests
+    // After each render: start the game on the page's canvas, or let it stop when the canvas is gone.
+    sync() {
+      const cv = typeof document !== 'undefined' && document.querySelector('canvas[data-fly]');
+      if (!cv) { G0.cv = null; return; }
+      if (cv !== G0.cv) mount(cv, document.querySelector('canvas[data-fly-ui]'));
+      G0.L = labels(); go();
+    },
+    restart(where) { if (where) G0.start = where; restart(); },
+    pause(on) { G0.paused = on == null ? !G0.paused : !!on; },
+    camera() { G0.cam = (G0.cam + 1) % 3; },
+    state: () => G0.S && read(G0.S),
+    get raw() { return G0.S; },
+  };
+})(typeof t === 'function' ? t : (x) => x);

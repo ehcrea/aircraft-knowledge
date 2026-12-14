@@ -1,0 +1,110 @@
+// Checks the Let's fly! physics against the textbook numbers for a two-seat trainer.
+// Run: node tools/tests/fly.test.mjs
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const src = fs.readFileSync(new URL('../game/fly.js', import.meta.url), 'utf8');
+const F = new Function('t', src + '; return FLY;')((x) => x).sim;
+const kt = (v) => v * 3.6 / 1.852;
+let n = 0;
+const near = (a, b, tol, what) => { n++; assert.ok(Math.abs(a - b) <= tol, `${what}: got ${a}, want ${b} ± ${tol}`); };
+const within = (a, lo, hi, what) => { n++; assert.ok(a >= lo && a <= hi, `${what}: got ${a}, want ${lo} to ${hi}`); };
+const run = (S, C, secs) => { for (let i = 0; i < secs * 120 && S.mode === 'fly'; i++) F.step(S, typeof C === 'function' ? C(S) : C); return S; };
+
+// Stall speeds from the plane's numbers, V_S = √(2W ÷ (ρ S C_L,max)): typical of trainers
+within(kt(F.vstall(0)), 45, 48, 'clean stall speed, kt');
+within(kt(F.vstall(2)), 41, 44, 'full-flap stall speed, kt');
+near(Math.sqrt(2 * F.P.W / (1.225 * F.P.S * F.clmax(0))), F.vstall(0), 1e-9, 'stall speed formula');
+
+// Flown: slowing down with the engine at idle, the wing stalls within a knot or two of that speed
+{
+  const S = F.newState('air'); let at = null;
+  run(S, (s) => { if (at === null && s.al > F.coef(s.al, 0).as) at = kt(s.V); return { thr: 0, pitch: Math.min(1, s.t / 25), auto: true }; }, 40);
+  near(at, kt(F.vstall(0, 300)), 2, 'flown stall speed, kt');
+}
+
+// Sitting on the runway, the plane settles on its wheels, nearly level
+{
+  const S = run(F.newState('runway'), {}, 3), r = F.read(S);
+  near(S.p[1], 1.12, 0.03, 'height of the centre of gravity at rest, m'); near(r.pitch * 180 / Math.PI, 0, 1.5, 'pitch at rest, °');
+  n++; assert.equal(S.mode, 'fly');
+}
+
+// Hands off at the trimmed throttle, it holds about 80 kt and its height for a minute
+{
+  const S = F.newState('air'), h0 = S.p[1]; let lo = 1e9, hi = -1e9;
+  run(S, (s) => { lo = Math.min(lo, s.p[1]); hi = Math.max(hi, s.p[1]); return { thr: s.thr, auto: true }; }, 60);
+  within(hi - h0, -40, 40, 'highest, m'); within(lo - h0, -40, 40, 'lowest, m'); near(kt(S.V), 80, 8, 'hands-off speed, kt');
+}
+
+// Take-off: full throttle, raise the nose at about 52 kt; off the ground within 250–380 m, at 55–68 kt
+{
+  const S = F.newState('runway'); let off = null;
+  run(S, (s) => { const k = kt(s.V); if (!off && !s.wheels && s.t > 2) off = [s.p[0], k]; return { thr: 1, pitch: k > 52 ? (s.wheels ? 0.7 : 0.15) : 0, auto: true }; }, 40);
+  n++; assert.ok(off, 'it leaves the ground'); within(off[0], 250, 380, 'take-off roll, m'); within(off[1], 55, 68, 'lift-off speed, kt');
+  n++; assert.equal(S.mode, 'fly', 'no strike after take-off');
+}
+
+// Best climb at about 67 kt, full throttle: 3–4.5 m/s (600–900 ft/min)
+{
+  const S = F.newState('air'), a = F.trimAlpha(34.5, 0, 300), el = (a - F.P.a0) / (a > F.P.a0 ? F.P.eUp : F.P.eDown);
+  run(S, { thr: 1, pitch: el, auto: true }, 20); const h0 = S.p[1]; run(S, { thr: 1, pitch: el, auto: true }, 20);
+  within((S.p[1] - h0) / 20, 3, 4.5, 'rate of climb, m/s');
+}
+
+// Engine off at the best glide angle: a glide ratio of about 9 to 10
+{
+  const S = F.newState('high'), cl = Math.sqrt(F.P.cd0 / F.P.k2), el = ((cl - F.P.cl0[0]) / F.P.a - F.P.a0) / F.P.eUp;
+  run(S, { thr: 0, pitch: el, auto: true }, 15); const x0 = S.p[0], h0 = S.p[1]; run(S, { thr: 0, pitch: el, auto: true }, 40);
+  within((S.p[0] - x0) / (h0 - S.p[1]), 8.5, 10.5, 'glide ratio');
+}
+
+// A level turn at 30° of bank and 90 kt: load factor 1/cos φ, turn rate g tan φ / V
+{
+  const S = F.newState('air'); S.v = [46.3, 0, 0]; S.q = F.qaxis([0, 0, 1], F.trimAlpha(46.3, 0, 300)); S.thr = 0.9;
+  let a0 = null, t0 = 0;
+  run(S, (s) => {
+    const r = F.read(s); if (s.t > 25 && a0 === null) { a0 = Math.atan2(s.v[2], s.v[0]); t0 = s.t; }
+    return { roll: Math.max(-1, Math.min(1, (Math.PI / 6 - r.bank) * 3 - s.w[0] * 0.5)), pitch: Math.max(-1, Math.min(1, 0.1 - s.v[1] * 0.3)), thr: Math.max(0, Math.min(1, 0.8 + (46.3 - s.V) * 0.2)), auto: true };
+  }, 60);
+  const r = F.read(S); let d = Math.atan2(S.v[2], S.v[0]) - a0; while (d < 0) d += 2 * Math.PI;
+  const vh = Math.hypot(S.v[0], S.v[2]), rate = d / (S.t - t0), want = 9.81 * Math.tan(r.bank) / vh;
+  near(r.bank * 180 / Math.PI, 30, 1, 'bank, °'); near(rate / want, 1, 0.03, 'turn rate ÷ g tan φ / V');
+  near(S.n, 1 / Math.cos(r.bank), 0.02, 'load factor'); near(S.be * 180 / Math.PI, 0, 0.5, 'sideslip with the auto-rudder, °');
+}
+
+// A hard landing stops the plane; a gentle one does not
+{
+  const hard = F.newState('air'); hard.p = [100, 3, 0]; hard.v = [33, -4.5, 0]; hard.q = F.qaxis([0, 0, 1], 0.05); run(hard, { thr: 0, auto: true }, 3);
+  n++; assert.equal(hard.why, 'hard');
+  const soft = F.newState('air'); soft.p = [100, 1.6, 0]; soft.v = [30, -0.8, 0]; soft.q = F.qaxis([0, 0, 1], 0.07); run(soft, { thr: 0, brake: true, auto: true }, 30);
+  n++; assert.equal(soft.mode, 'fly'); near(soft.V, 0, 0.5, 'stopped on the runway after braking, m/s');
+}
+
+// The fixed step: the same flight at 30, 60 and 144 frames a second ends in the same place
+{
+  const fly = (fps) => { const S = F.newState('runway'); for (let i = 0; i < 25 * fps; i++) F.advance(S, (s) => ({ thr: 1, pitch: kt(s.V) > 52 ? 0.5 : 0, roll: s.t > 18 ? 0.3 : 0, auto: true }), 1 / fps); return S; };
+  const a = fly(30), b = fly(60), c = fly(144);
+  for (const o of [b, c]) { near(Math.hypot(...a.p.map((v, i) => v - o.p[i])), 0, 0.5, 'same place at another frame rate, m'); }
+}
+
+// The trainer's control surfaces move the right way: the trailing edge of each, turned as the game turns it
+{
+  const H3D = new Function(fs.readFileSync(new URL('../models/model3d.js', import.meta.url), 'utf8') + '; return H3D;')();
+  const FLY = new Function('H3D', 't', src + '; return FLY;')(H3D, (x) => x), m = FLY.planeMesh(H3D.geometry('trainer')).tri, NF = 19;
+  const rt = (v, k, a) => { const c = Math.cos(a), s = Math.sin(a), d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2], cr = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]]; return v.map((x, i) => x * c + cr[i] * s + k[i] * d * (1 - c)); };
+  // the game's deflections for nose up, roll right, yaw right and flaps down (see draw())
+  const ang = { 1: -0.38, 2: 0.33, 3: 0.45, 4: 0.28 * 2 }, te = {};
+  for (let i = 0; i < m.length / NF; i++) {
+    const o = i * NF, ch = m[o + 12]; if (!ang[ch]) continue;
+    const p = [m[o], m[o + 1], m[o + 2]], hp = [m[o + 13], m[o + 14], m[o + 15]], ha = [m[o + 16], m[o + 17], m[o + 18]];
+    const d = rt(p.map((x, k) => x - hp[k]), ha, ang[ch]).map((v, j) => v + hp[j] - p[j]), key = ch + (p[2] < 0 ? 'L' : 'R'), back = hp[0] - p[0];
+    if (!te[key] || back > te[key].back) te[key] = { back, d };
+  }
+  const moves = (key, axis, sign, what) => { n++; assert.ok(te[key] && Math.sign(te[key].d[axis]) === sign && Math.abs(te[key].d[axis]) > 0.05, what + ': ' + JSON.stringify(te[key])); };
+  moves('1L', 1, 1, 'nose up: elevator up (left)'); moves('1R', 1, 1, 'nose up: elevator up (right)');
+  moves('2L', 1, -1, 'roll right: left aileron down'); moves('2R', 1, 1, 'roll right: right aileron up');
+  moves('3L', 2, 1, 'yaw right: rudder to the right'); moves('4L', 1, -1, 'flaps down (left)'); moves('4R', 1, -1, 'flaps down (right)');
+}
+
+console.log('fly: ' + n + ' checks passed');

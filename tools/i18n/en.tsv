@@ -257,6 +257,19 @@ f18jao	The {craft} is about as long as a bus ({len}).
 1i84mn4	Person
 1ol0c1m	Length of this aircraft.
 1oeau3z	Typical length for this type of aircraft. The drawings are not to scale.
+1g967zd	Climb or descent
+dp7pq5	Throttle
+mtpaxz	Flaps
+192q8xj	Bank
+1xz14fp	Heading
+ikr0w0	Up
+1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
+scohbx	Paused. Press P to fly on
+vxklta	Hard landing: the wheels hit the ground too fast. Press R to try again
+cb1j3d	A wingtip touched the ground. Press R to try again
+sjbcx8	The tail touched the ground: raise the nose more gently
+msg1sc	The propeller touched the ground. Press R to try again
+wdbwm7	The plane touched the ground. Press R to try again
 1omqhoh	{i} of {n}
 1x6r6o2	Part {n} on the {craft}
 mbtrw5	Glossary
@@ -303,10 +316,12 @@ x2tdd7	An aircraft drawn from the side, from above, and from the front and rear.
 c499ck	{n} aircraft drawn from the side, from above, and from the front and rear. Hover over any part to see what it is and what it does, then test yourself in the quiz.
 1kpdcfp	Length
 1j0itop	Search
+gtv2os	Let's fly!
 onrqou	About
 1lrzbkg	How it works
 1m6nthw	Quiz
 1l15fpe	Explore aircraft
+1sskpig	Fly the two-seat trainer: take off, climb, turn, stall and land, and see how each control moves it. There are no scores, so take your time.
 nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
 1j9p8k1	What this site is, who made it, and where to find more.
 1crrafh	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the button takes you there.
@@ -351,6 +366,23 @@ e9bumu	Drawings are simplified schematics, not to scale.
 1lunaeb	Turn the aircraft the other way
 16us7mj	Language
 16ng01e	Aircraft anatomy
+lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with the keys listed below.
+30xvgf	Start
+1i0srz9	On the runway
+1n83q39	In the air
+nhbz78	On final approach
+yis3tr	High up, for gliding
+foszvb	Change the view
+16t0irr	Start again
+qolp7x	Keys
+1c1r2s1	Nose up, nose down (pitch)
+1d038zi	Roll left, roll right
+o20emq	Rudder left, right; steers on the ground
+98p3ld	More or less throttle; 0 is idle, 9 is full
+7s1g9g	Flaps down a step, up a step
+1h7gtw7	Brakes (hold)
+j4z771	Pause
+1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
 1vqtjrz	Step {n} of {m}
 84odjq	Lessons
 1e75gtp	Show earlier lessons
@@ -361,7 +393,6 @@ nf59k0	The animations are simplified to show the idea. They are not to scale, an
 1mot8sa	Previous step
 1bhqoze	Next step
 1ywsgdu	Replay
-j4z771	Pause
 bk85tv	Play
 popbel	About this site
 15hxgmu	Author
@@ -559,7 +590,6 @@ n7ma9p	Ice building up on an aircraft that flies through cloud or rain at temper
 1cxt3pi	Regional aircraft
 1ex0zu7	A small airliner, with about 30 to 100 seats, that links smaller cities with each other and with the big hub airports on flights of an hour or two.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
-192q8xj	Bank
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 1qtlnip	Cruising altitude
 4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
@@ -720,7 +750,6 @@ bb44dl	Two legs, each with two wheels and strong brakes, that carry most of the 
 1ttqx0q	A smooth cover where the wings meet the fuselage. It cuts drag, and behind it sit the air-conditioning packs and the bays of the main landing gear.
 1ip52pi	Leading-edge slats
 50cxq1	Panels on the front edge of the wing that slide forward and down for take-off and landing. They let the wing fly slower without stalling.
-mtpaxz	Flaps
 1i0egom	Large panels on the back edge of the wing that slide back and down. They make the wing bigger and more curved, so it gives more lift at low speed. Fully out for landing, they also add drag.
 k2ewe1	From behind you see the flaps along the inner part of the trailing edge. The bulges under the wing, called canoes, cover the tracks that the flaps slide out on.
 4yq7ib	Hinged surfaces near the wingtips that move in opposite directions, one up and one down. That tilts the wings, so the aircraft rolls into a turn.

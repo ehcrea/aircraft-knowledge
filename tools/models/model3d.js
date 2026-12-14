@@ -1488,6 +1488,9 @@ const H3D = (() => {
   return {
     get cw() { return V.cw; }, get ch() { return V.ch; },
     has: (id) => !!MODELS[id],
+    // a model's triangles (opaque and see-through) and edge lines, 23 floats a vertex as meshes() makes them, for the
+    // Let's fly! game (tools/game/fly.js)
+    geometry(id) { if (!MODELS[id]) return null; const ms = meshes(model(id)); return { fill: ms.fill, caps: ms.caps, lines: ms.lines }; },
     // the last peel step of a model
     // whether a model has propellers or rotors that turn, and whether they turn unless the page says otherwise
     turns: (id) => !!(MODELS[id] && model(id).turns),
