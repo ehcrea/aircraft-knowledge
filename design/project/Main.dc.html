@@ -152,6 +152,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #B8441A;outline-offse
 <button onClick="{{w.pick}}" style="min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6CFBF; background: #F3F0E8; color: #0B2233; font: inherit; font-size: 13px; font-weight: 600">{{w.label}}</button>
 </sc-for>
 </div>
+<sc-if value="{{flyLink.has}}" hint-placeholder-val="{{ false }}"><div style="border-top: 1px solid #E9E2D3; padding: 14px 22px 0"><a href="{{flyLink.href}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #B8441A; color: #B8441A; background: #FFFDF8; text-decoration: none; font-weight: 700; font-size: 14px"><span aria-hidden="true">✈</span>{{flyLink.label}}</a></div></sc-if>
 <!--deep--><sc-if value="{{dp.has}}" hint-placeholder-val="{{ false }}">
 <div style="border-top: 1px solid #E9E2D3; padding: 14px 22px 20px; display: flex; flex-direction: column; gap: 14px">
 <button onClick="{{dp.toggle}}" aria-expanded="{{dp.open}}" aria-controls="deep" style="{{dp.btnStyle}}"><span aria-hidden="true" style="{{dp.rotStyle}}">▸</span>{{dp.label}}<span style="font-weight: 400; font-size: 13px; opacity: .8">{{dp.hint}}</span></button>
@@ -224,9 +225,38 @@ button:focus-visible,input:focus-visible{outline:3px solid #B8441A;outline-offse
 <sc-for list="{{fly.starts}}" as="b" hint-placeholder-count="4"><button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.style}}">{{b.label}}</button></sc-for>
 <span style="flex: 1 1 0"></span>
 <button onClick="{{fly.restart}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #0B2233; background: #FFFDF8; color: #0B2233; font: inherit; font-size: 14px; font-weight: 600">{{fly.restartLabel}}</button>
+<button onClick="{{fly.sound}}" aria-pressed="{{fly.soundOn}}" style="{{fly.soundStyle}}">{{fly.soundLabel}}</button>
 <button onClick="{{fly.invert}}" aria-pressed="{{fly.invertOn}}" style="{{fly.invertStyle}}">{{fly.invertLabel}}</button>
 <button onClick="{{fly.camera}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #0B2233; background: #FFFDF8; color: #0B2233; font: inherit; font-size: 14px; font-weight: 600">{{fly.cameraLabel}}</button>
 </div>
+<section aria-labelledby="flyex" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; background: #FFFDF8; border: 1px solid #D6CFBF; border-radius: 14px">
+<h2 id="flyex" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 17px">{{fly.ex.h}}</h2>
+<p style="margin: 0; color: #33444F; font-size: 14px">{{fly.ex.intro}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px">
+<sc-for list="{{fly.ex.list}}" as="e" hint-placeholder-count="8"><button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="{{e.style}}"><span aria-hidden="true" style="flex: 0 0 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; {{e.dotStyle}}">{{e.dot}}</span><span>{{e.label}}</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{e.doneText}}</span></button></sc-for>
+</div>
+<sc-if value="{{fly.ex.active}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #F3F0E8; border: 1px solid #E2DACA">
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 16px">{{fly.ex.title}}</h3>
+<p style="margin: 0; color: #33444F; font-size: 14px">{{fly.ex.setup}}</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{fly.ex.steps}}" as="x" hint-placeholder-count="3"><li aria-current="{{x.cur}}" style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; {{x.style}}"><span aria-hidden="true" style="flex: 0 0 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; {{x.dotStyle}}">{{x.dot}}</span><span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{x.sr}} </span>{{x.text}}</span></li></sc-for>
+</ol>
+<sc-if value="{{fly.ex.done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 10px; background: #FFFDF8; border: 1px solid #9DC0A4">
+<h4 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 15px; color: #2F6F3E">{{fly.ex.learnedH}}</h4>
+<p style="margin: 0; color: #33444F; font-size: 14px">{{fly.ex.learned}}</p>
+<sc-if value="{{fly.ex.result}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #0B2233; font-size: 14px; font-weight: 600">{{fly.ex.result}}</p></sc-if>
+<p style="margin: 0"><a href="{{fly.ex.href}}" style="color: #B8441A; font-weight: 700; text-underline-offset: 3px">{{fly.ex.linkLabel}}</a></p>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{fly.ex.again}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #0B2233; background: #FFFDF8; color: #0B2233; font: inherit; font-size: 14px; font-weight: 600">{{fly.ex.againLabel}}</button>
+<button onClick="{{fly.ex.free}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #0B2233; background: #FFFDF8; color: #0B2233; font: inherit; font-size: 14px; font-weight: 600">{{fly.ex.freeLabel}}</button>
+</div>
+</div>
+</sc-if>
+</section>
 <section style="display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; background: #FFFDF8; border: 1px solid #D6CFBF; border-radius: 14px">
 <p style="margin: 0; color: #33444F">{{fly.tip}}</p>
 <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 17px">{{fly.keysH}}</h2>
@@ -300,6 +330,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #B8441A;outline-offse
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5A66">{{ship.kicker}}</p>
 <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15">{{ship.title}}</h2>
 <p style="margin: 0; color: #33444F; max-width: 760px">{{ship.intro}}</p>
+<sc-if value="{{ship.fly}}" hint-placeholder-val="{{ false }}"><p style="margin: 0"><a href="#fly" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #B8441A; color: #B8441A; background: #FFFDF8; text-decoration: none; font-weight: 700; font-size: 14px"><span aria-hidden="true">✈</span>{{ship.flyLabel}}</a></p></sc-if>
 </div>
 <div style="background: #FFFDF8; border: 1px solid #D6CFBF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
@@ -1536,7 +1567,7 @@ function readHash(){
   if (h[0] === 'quiz') return { quiz: true };
   if (h[0] === 'learn') { const ids = Object.keys(LESSON_N); if (!ids.length) return null; const id = LESSON_N[h[1]] ? h[1] : ids[0], n = parseInt(h[2], 10); return { view: 'learn', lesson: id, lstep: n > 0 ? Math.min(n, LESSON_N[id]) - 1 : 0, lplay: true, lend: false, query: '' }; }
   if (h[0] === 'about') return { view: 'about', query: '' };
-  if (h[0] === 'fly') return { view: 'fly', query: '' };
+  if (h[0] === 'fly') return { view: 'fly', query: '', flyReq: FLY.sim.EX.some((e) => e.id === h[1]) ? h[1] : null };
   if (h[0] === 'glossary') return { view: 'glossary', gTerm: GLOSS.some((g) => g.id === h[1]) ? h[1] : null, query: '' };
   const si = SHIPS.findIndex((x) => x.id === h[0]);
   if (si < 0) return null;
@@ -1792,7 +1823,7 @@ function viewRow(show){ arrowRow(document.querySelector('.sk-vrow'), show); }
 function navRow(show){ arrowRow(document.querySelector('.sk-navrow'), show); }
 function rowScroll(sel, d){ const sc = document.querySelector(sel); if (sc) sc.scrollBy({ left: d * Math.max(160, sc.clientWidth * 0.7) }); }
 function lessonScroll(d){ rowScroll('.sk-lessons', d); }
-function hashOf(s){ if (s.view === 'quiz') return '#quiz'; if (s.view === 'fly') return '#fly'; if (s.view === 'learn') return '#learn/' + s.lesson + (s.lstep ? '/' + (s.lstep + 1) : ''); if (s.view === 'about') return '#about'; if (s.view === 'glossary') return '#glossary' + (s.gTerm ? '/' + s.gTerm : ''); return '#' + SHIPS[s.ship].id + (s.face !== 'side' ? '/' + s.face : '') + (H3D.has(SHIPS[s.ship].id) && s.h3d && s.face === 'side' ? '/3d' : '') + '/' + s.part; }
+function hashOf(s){ if (s.view === 'quiz') return '#quiz'; if (s.view === 'fly') return '#fly' + (s.flyEx ? '/' + s.flyEx : ''); if (s.view === 'learn') return '#learn/' + s.lesson + (s.lstep ? '/' + (s.lstep + 1) : ''); if (s.view === 'about') return '#about'; if (s.view === 'glossary') return '#glossary' + (s.gTerm ? '/' + s.gTerm : ''); return '#' + SHIPS[s.ship].id + (s.face !== 'side' ? '/' + s.face : '') + (H3D.has(SHIPS[s.ship].id) && s.h3d && s.face === 'side' ? '/3d' : '') + '/' + s.part; }
 // Length in metres; true = this exact aircraft, false = typical for the type. Generators add their own.
 const LEN = { narrowbody: [37.6], widebody: [66], turboprop: [27.2], jumbo: [73], trainer: [8], regionaljet: [36], helicopter: [13], airlifter: [30], glider: [8], waterbomber: [20], floatplane: [9], tiltrotor: [17.5], freighter: [76], fighter: [18], bizjet: [30] };
 // Names used inside sentences ("The … is about 3 buses long"), where the list label does not read well.
@@ -3529,7 +3560,56 @@ const FLY = ((t) => {
     if (r.vs < -1.5) return thr < 0.08 ? 'glide' : 'descend';
     return 'level';
   }
-  const sim = { P, G, STEP, what, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  // ---------------- exercises: each sets the plane up and has three steps, checked in order; no scores or timers
+  // A step's check gets the state S, the controls C, read(S) as r, and m, the exercise's own memory.
+  const held = (m, k, ok, t, secs) => { if (!ok) { m[k] = null; return false; } if (m[k] == null) m[k] = t; return t - m[k] >= secs; };
+  const onRunway = (S) => S.p[0] > -60 && S.p[0] < 840 && Math.abs(S.p[2]) < 16;
+  const EX = [
+    { id: 'takeoff', start: 'runway', link: ['phases', 2], steps: [
+      (S, C) => C.thr > 0.9,
+      (S, C, r) => !r.ground && r.h > 3,
+      (S, C, r) => r.h > 100] },
+    { id: 'pitch', start: 'air', link: ['forces', 5], steps: [
+      (S, C, r) => r.vs > 2 && r.kt < 75,
+      (S, C, r) => r.vs < -2 && r.kt > 85,
+      (S, C, r, m) => held(m, 'lvl', Math.abs(r.vs) < 0.75 && r.h > 250 && r.h < 350, S.t, 5)] },
+    { id: 'turn', start: 'air', link: ['axes', 5], steps: [
+      (S, C, r) => Math.abs(r.bank) > 0.44 && Math.abs(r.bank) < 0.61,
+      (S, C, r, m) => Math.abs(m.turned || 0) > 80 * Math.PI / 180,
+      (S, C, r) => Math.abs(r.bank) < 0.09] },
+    { id: 'rudder', start: 'air', auto: false, link: ['axes', 4], steps: [
+      (S, C, r) => Math.abs(r.bank) > 0.35,
+      (S, C, r, m) => held(m, 'co', Math.abs(C.yaw) > 0.3 && Math.abs(C.roll) > 0.3 && Math.sign(C.yaw) === Math.sign(C.roll), S.t, 1),
+      (S, C, r) => Math.abs(r.bank) < 0.09 && Math.abs(S.be) < 0.035] },
+    { id: 'stall', start: 'air', link: ['lift', 5], steps: [
+      (S, C, r) => C.thr < 0.05 && r.kt < 62,
+      (S, C, r, m) => { if (r.stall) m.st = true; return !!m.st; },
+      (S, C, r) => !r.stall && C.thr > 0.9 && r.vs > 0.5 && r.kt > 55] },
+    { id: 'flaps', start: 'air', link: ['flaps', 3], steps: [
+      (S, C, r, m) => { if (r.stall && S.fl < 0.1 && r.kt < 60) { m.v0 = r.kt; return true; } return false; },
+      (S, C, r) => S.fl > 1.9 && !r.stall,
+      (S, C, r, m) => { if (r.stall && S.fl > 1.9 && r.kt < 60) { m.v1 = r.kt; return true; } return false; }] },
+    { id: 'landing', start: 'final', link: ['phases', 6], steps: [
+      (S, C, r) => r.h < 60 && S.fl > 1.5 && r.kt > 55 && r.kt < 75,
+      (S, C, r) => r.h < 6 && C.thr < 0.15,
+      (S, C, r) => r.ground && r.V < 1 && onRunway(S)] },
+    { id: 'glide', start: 'high', engine: false, link: ['forces', 6], steps: [
+      (S, C, r, m) => held(m, 'bg', r.kt > 58 && r.kt < 72, S.t, 5),
+      (S, C, r) => S.p[0] > FIELD.x0 && S.p[0] < FIELD.x1 && Math.abs(S.p[2]) < FIELD.z1 && r.h < 150,
+      (S, C, r) => r.ground && r.V < 1] },
+  ];
+  const exNew = (id) => ({ id, def: EX.find((e) => e.id === id), i: 0, done: false, m: {}, hdg: null });
+  // check the current step; returns true when a step was just done
+  function exCheck(X, S, C) {
+    if (!X || X.done || S.mode !== 'fly') return false;
+    const r = read(S);
+    if (X.hdg != null) { let d = r.hdg - X.hdg; d = ((d + 540) % 360) - 180; X.m.turned = (X.m.turned || 0) + d * Math.PI / 180; }
+    X.hdg = r.hdg;
+    if (!X.def.steps[X.i](S, C, r, X.m)) return false;
+    X.i++; X.m.turned = 0; if (X.i >= X.def.steps.length) X.done = true;
+    return true;
+  }
+  const sim = { P, G, STEP, what, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;'
@@ -3643,7 +3723,8 @@ const FLY = ((t) => {
   // ---------------- the running game
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
-    touch: false, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {} };
+    touch: false, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
+    ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function setup(cv) {
     const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
@@ -3804,7 +3885,18 @@ const FLY = ((t) => {
     else if (r.stall) { msg = L.stall; warn = true; }
     else if (S.tail && S.t - S.tail < 1.5) msg = L.tail;
     else if (G0.paused) msg = L.paused;
-    const wy = top ? SH + 10 : 10, Wd = G0.what;
+    if (msg && warn) say(msg); else if (!msg) G0.said.msg = '';
+    let wy = top ? SH + 10 : 10; const Wd = G0.what;
+    const X = G0.ex, T = G0.exText;
+    if (X && T) {
+      const head = T.title, body = X.done ? T.done : T.stepOf[X.i] + ': ' + T.steps[X.i];
+      c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT;
+      const maxW = Math.min(W - 24, 520), ls = wrap(c, body, maxW - 24), bh = 26 + ls.length * 19 + 10;
+      c.fillStyle = X.done ? 'rgba(47,111,62,.94)' : 'rgba(11,34,51,.88)'; rr(c, 12, wy, maxW, bh, 10); c.fill();
+      c.fillStyle = '#F5C38A'; c.font = '700 ' + (small ? 11 : 12) + 'px ' + FONT; c.fillText(head.toUpperCase(), 24, wy + 16, maxW - 24);
+      c.fillStyle = '#FFFDF8'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; ls.forEach((l, i) => c.fillText(l, 24, wy + 36 + i * 19));
+      wy += bh + 8;
+    }
     if (!G0.paused) {
       const k = what(S, G0.ctl);
       if (k !== Wd.cand) { Wd.cand = k; Wd.since = S.t; }
@@ -3814,8 +3906,9 @@ const FLY = ((t) => {
     if (line) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       const ls = wrap(c, line, Math.min(W - 48, 560)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 28, lh = ls.length * 19 + 14;
-      c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, (W - lw) / 2, wy, lw, lh, 10); c.fill();
-      c.fillStyle = '#0B2233'; ls.forEach((l, i) => c.fillText(l, W / 2, wy + 7 + 9.5 + i * 19));
+      const lx = X && T ? 12 : (W - lw) / 2;
+      c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, lx, wy, lw, lh, 10); c.fill();
+      c.fillStyle = '#0B2233'; ls.forEach((l, i) => c.fillText(l, lx + lw / 2, wy + 7 + 9.5 + i * 19));
     }
     if (msg) {
       c.font = '700 ' + (small ? 14 : 16) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -3881,6 +3974,35 @@ const FLY = ((t) => {
     if (K.more) c.thr = Math.min(1, c.thr + 0.5 * dt);
     if (K.less) c.thr = Math.max(0, c.thr - 0.5 * dt);
     c.brake = !!K.brake || G0.tb;
+    if (G0.engineOff) c.thr = 0;
+  }
+  // ---------------- the live region for screen readers: step ticks always, warnings at most every 8 seconds
+  function say(text, now) {
+    const el = G0.el.live; if (!el || !text) return;
+    const t0 = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
+    if (!now && (text === G0.said.msg || t0 - G0.said.t < 8)) return;
+    G0.said = { msg: text, t: t0 }; el.textContent = text;
+  }
+  // ---------------- sound (off until asked for): an engine hum that follows the throttle, and the stall horn
+  function sound() {
+    const A = G0.au, S = G0.S; if (!A) return;
+    const on = G0.sound && !G0.paused && G0.run && S && S.mode === 'fly', r = S && read(S), now = A.ctx.currentTime;
+    const rpm = r ? clamp(0.25 + 0.6 * S.thr + 0.15 * r.V / 45, 0, 1.2) : 0;
+    A.e1.frequency.setTargetAtTime(32 + 60 * rpm, now, 0.1); A.e2.frequency.setTargetAtTime(16 + 30 * rpm, now, 0.1);
+    A.eg.gain.setTargetAtTime(on ? 0.03 + 0.05 * S.thr : 0, now, 0.08);
+    A.hg.gain.setTargetAtTime(on && r.stall ? 0.035 : 0, now, 0.03);
+  }
+  function audioOn(on) {
+    G0.sound = !!on;
+    if (on && !G0.au) {
+      const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext); if (!AC) { G0.sound = false; return; }
+      const ctx = new AC(), out = ctx.createGain(); out.gain.value = 0.8; out.connect(ctx.destination);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; const eg = ctx.createGain(); eg.gain.value = 0; lp.connect(eg); eg.connect(out);
+      const e1 = ctx.createOscillator(); e1.type = 'sawtooth'; e1.connect(lp); const e2 = ctx.createOscillator(); e2.type = 'square'; e2.connect(lp);
+      const h = ctx.createOscillator(); h.type = 'square'; h.frequency.value = 470; const hg = ctx.createGain(); hg.gain.value = 0; h.connect(hg); hg.connect(out);
+      e1.start(); e2.start(); h.start(); G0.au = { ctx, e1, e2, eg, hg };
+    }
+    if (G0.au) { if (on) G0.au.ctx.resume(); else G0.au.ctx.suspend(); }
   }
   // ---------------- touch: the left stick (a ring under the thumb), the throttle slider, and hold or tap buttons
   const COARSE = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches);
@@ -3897,7 +4019,7 @@ const FLY = ((t) => {
   }
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
-    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause') };
+    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause'), live: G0.el.live };
     const zone = q('stick'), rect = () => G0.ui.getBoundingClientRect();
     if (zone) {
       zone.addEventListener('pointerdown', (e) => { const r = rect(); G0.stick = { id: e.pointerId, x0: e.clientX - r.left, y0: e.clientY - r.top, dx: 0, dy: 0 }; cap(zone, e); e.preventDefault(); });
@@ -3929,12 +4051,24 @@ const FLY = ((t) => {
     if (E.flaps) E.flaps.addEventListener('click', () => { G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
     if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; });
   }
-  function restart() { G0.S = newState(G0.start); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
+  function leave() { G0.ex = null; G0.ctl.auto = true; G0.engineOff = false; }
+  function restart() {
+    if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
+    G0.S = newState(G0.start); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
   function frame(t) {
-    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden)) { G0.run = false; return; }
+    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden)) { G0.run = false; if (G0.au) G0.au.eg.gain.value = G0.au.hg.gain.value = 0; return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
-    if (!G0.paused) { controls(dt); advance(G0.S, G0.ctl, dt); }
+    if (!G0.paused) {
+      controls(dt); advance(G0.S, G0.ctl, dt);
+      const X = G0.ex;
+      if (X && exCheck(X, G0.S, G0.ctl)) {
+        if (X.done) G0.exDone.add(X.id);
+        const T = G0.exText; if (T) say(X.done ? T.done : T.next + ' ' + T.steps[X.i], true);
+        if (G0.onEx) G0.onEx();
+      }
+    }
     else if (G0.stick) G0.stick = null;
+    sound();
     draw(dt); requestAnimationFrame(frame);
   }
   function go() { if (!G0.run && G0.cv && !(typeof document !== 'undefined' && document.hidden)) { G0.run = true; G0.t0 = performance.now(); requestAnimationFrame(frame); } }
@@ -3946,6 +4080,10 @@ const FLY = ((t) => {
     cv.addEventListener('blur', () => { G0.keys = {}; });
     cv.addEventListener('pointerdown', (e) => { cv.focus(); if (e.pointerType === 'touch') G0.touch = true; });
     if (COARSE) G0.touch = true;
+    // the live region sits outside the app's markup, so the app's re-renders leave its words alone
+    let live = document.getElementById('fly-live');
+    if (!live) { live = document.createElement('div'); live.id = 'fly-live'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; document.body.appendChild(live); }
+    G0.el.live = live;
     const box = cv.parentElement && cv.parentElement.querySelector('[data-fly-touch]'); if (box) wireTouch(box);
     go();
   }
@@ -3955,11 +4093,23 @@ const FLY = ((t) => {
     // After each render: start the game on the page's canvas, or let it stop when the canvas is gone.
     sync() {
       const cv = typeof document !== 'undefined' && document.querySelector('canvas[data-fly]');
-      if (!cv) { G0.cv = null; return; }
+      if (!cv) { G0.cv = null; const lv = typeof document !== 'undefined' && document.getElementById('fly-live'); if (lv) lv.textContent = ''; return; }
       if (cv !== G0.cv) mount(cv, document.querySelector('canvas[data-fly-ui]'));
       G0.L = labels(); go();
     },
-    restart(where) { if (where) G0.start = where; restart(); },
+    restart(where) { if (where) { G0.start = where; const was = !!G0.ex; leave(); if (was && G0.onEx) G0.onEx(); } restart(); },
+    // exercises: start one (or null for free flight), its progress, and the words for the canvas and the live region
+    exercise(id) {
+      const d = id && EX.find((e) => e.id === id); leave();
+      if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; }
+      restart(); if (G0.onEx) G0.onEx();
+    },
+    progress: () => G0.ex && { id: G0.ex.id, i: G0.ex.i, done: G0.ex.done, m: G0.ex.m },
+    finished: () => [...G0.exDone],
+    texts(T) { G0.exText = T; },
+    onChange(fn) { G0.onEx = fn; },
+    sound(on) { audioOn(on); },
+    say,
     pause(on) { G0.paused = on == null ? !G0.paused : !!on; },
     camera() { G0.cam = (G0.cam + 1) % CAMS; },
     view: () => G0.cam,
@@ -3970,9 +4120,61 @@ const FLY = ((t) => {
   };
 })(typeof t === 'function' ? t : (x) => x);
 /*end fly*/
+// The words of the Let's fly! exercises (FLY.sim.EX has their checks, in the same order of steps)
+function flyExTexts() {
+  return {
+    takeoff: [t('Taxi and take-off'), t('The plane stands at the start of the runway, pointing along it.'),
+      [t('Add full throttle: press 9, hold Shift, or slide the throttle up'), t('At about 55 kt, raise the nose gently: the plane lifts off'), t('Climb away to 100 m (330 ft)')],
+      t('Thrust speeds the plane up until the wing makes enough lift. Raising the nose increases the angle of attack, and the plane lifts off.')],
+    pitch: [t('Nose up, nose down'), t('Level flight at 300 m (1,000 ft). The elevator raises and lowers the nose.'),
+      [t('Raise the nose: the plane climbs and slows down'), t('Lower the nose: the plane descends and speeds up'), t('Level off between 250 and 350 m (800 to 1,150 ft), and hold it for 5 seconds')],
+      t('The elevator sets the angle of attack. Nose up trades speed for height; nose down trades height for speed.')],
+    turn: [t('Roll and turn'), t('Level flight at 300 m. The ailerons roll the plane, and the bank makes it turn.'),
+      [t('Roll to a bank of about 30° (the bank is shown under the heading)'), t('Hold the bank and turn through 90°; raise the nose a little to keep the height'), t('Roll level again')],
+      t('Banking leans the lift over. Its sideways part turns the plane, so the wing must make more lift to keep the height.')],
+    rudder: [t('The rudder'), t('The auto-rudder is off for this one, so the rudder is yours: Q and E, or the ◀ ▶ buttons.'),
+      [t('Roll with the ailerons alone, to a bank of about 20°: at first the nose swings the wrong way (adverse yaw)'), t('Now roll the other way, with the rudder the same way as the ailerons, for a second or more'), t('Roll level, with the rudder keeping the nose straight')],
+      t('The rudder yaws the nose. The aileron that goes down makes more drag and pulls the nose away from the turn; a touch of rudder the same way keeps the turn clean.')],
+    stall: [t('Slow flight and the stall'), t('Level flight at 300 m. Keep an eye on the angle of attack gauge.'),
+      [t('Close the throttle (0) and keep raising the nose to hold the height, until the speed is below 62 kt'), t('Keep raising the nose until the stall warning comes'), t('Recover: lower the nose, add full throttle, and climb away')],
+      t('Past about 15° angle of attack the air can no longer follow the top of the wing, and the lift drops. Lowering the nose is what ends a stall; power only helps afterwards.')],
+    flaps: [t('Flaps'), t('Level flight at 300 m with the flaps up.'),
+      [t('Close the throttle and slow down, holding the height, until the stall warning comes'), t('Recover, add throttle, and put the flaps fully down: press F twice, or the Flaps button'), t('Close the throttle again and slow down until the warning comes')],
+      t('Flaps add camber and area, so the wing makes more lift at the same speed: the plane can fly slower before it stalls.')],
+    landing: [t('Approach and landing'), t('On final approach at 150 m (500 ft), with the flaps down, lined up with the runway.'),
+      [t('Keep about 65 kt down to 60 m (200 ft), aiming at the start of the runway'), t('Close to the ground, close the throttle and raise the nose gently: the flare'), t('Touch down on the runway and brake (B) to a stop')],
+      t('A slow, steady approach with the flaps down makes a short landing. The flare turns the descent into a gentle touch.')],
+    glide: [t('Engine off'), t('At 600 m (2,000 ft) the engine stops. The airfield is ahead of you.'),
+      [t('Hold about 65 kt, the best glide speed, for 5 seconds'), t('Glide to the airfield and come down below 150 m (500 ft) over it'), t('Land and roll to a stop')],
+      t('With no thrust, part of the weight pulls the plane along. At the best glide speed it goes furthest: about 9 metres forward for each metre of height.')],
+  };
+}
+function flyExView(s, me) {
+  const TX = flyExTexts(), pr = FLY.progress(), done = FLY.finished(), focus = () => { const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus(); };
+  const start = (id) => { FLY.exercise(id); focus(); };
+  const dot = (bg, fg, bd) => 'background:' + bg + ';color:' + fg + ';border:1.5px solid ' + bd;
+  const list = FLY.sim.EX.map((e, k) => { const on = pr && pr.id === e.id, ok = done.includes(e.id);
+    return { label: TX[e.id][0], on: on ? 'true' : 'false', pick: () => start(e.id), dot: ok ? '✓' : String(k + 1), doneText: ok ? ' (' + t('done') + ')' : '',
+      dotStyle: ok ? dot('#2F6F3E', '#FFFFFF', '#2F6F3E') : on ? dot('#F3F0E8', '#0B2233', '#F3F0E8') : dot('#F3F0E8', '#0B2233', '#D6CFBF'),
+      style: 'position:relative;min-height:44px;padding:6px 12px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid ' + (on ? '#0B2233;background:#0B2233;color:#F3F0E8' : '#D6CFBF;background:#FFFDF8;color:#0B2233') }; });
+  const base = { h: t('Exercises'), intro: t('Short guided flights, one idea each. A step ticks itself when you have done it; there are no scores or timers, and you can leave at any time.'), list, active: !!pr };
+  if (!pr) { FLY.texts(null); return base; }
+  const T = TX[pr.id], d = FLY.sim.EX.find((e) => e.id === pr.id), LS = lessonsData(), L = LS.find((x) => x.id === d.link[0]);
+  const stepOf = T[2].map((x, k) => tf('Step {n} of {m}', { n: k + 1, m: T[2].length }));
+  FLY.texts({ title: T[0], steps: T[2], stepOf, next: t('Done. Next:'), done: t('Exercise done. What you learned is under the picture.') });
+  const steps = T[2].map((x, k) => { const ok = k < pr.i || pr.done, cur = !pr.done && k === pr.i;
+    return { text: x, dot: ok ? '✓' : String(k + 1), cur: cur ? 'step' : 'false', sr: ok ? t('Done:') : cur ? t('Now:') : '',
+      style: ok ? 'color:#2F6F3E' : cur ? 'color:#0B2233;font-weight:700' : 'color:#6B7A85',
+      dotStyle: ok ? dot('#2F6F3E', '#FFFFFF', '#2F6F3E') : cur ? dot('#0B2233', '#F3F0E8', '#0B2233') : dot('#FFFDF8', '#6B7A85', '#C9C1B0') }; });
+  const m = pr.m || {};
+  return Object.assign(base, { title: T[0], setup: T[1], steps, done: pr.done, learnedH: t('What you learned'), learned: T[3],
+    result: pr.id === 'flaps' && m.v1 ? tf('The stall warning came at {a} kt with the flaps up, and at {b} kt with them down.', { a: Math.round(m.v0), b: Math.round(m.v1) }) : '',
+    href: '#learn/' + d.link[0] + '/' + d.link[1], linkLabel: L ? tf('In the lesson: {l}, step {n}: {s}', { l: L.title, n: d.link[1], s: L.steps[d.link[1] - 1][0] }) : '',
+    again: () => start(pr.id), againLabel: t('Start this exercise again'), free: () => { FLY.exercise(null); focus(); }, freeLabel: t('Fly freely') });
+}
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { view: 'ship', ship: 0, part: SHIPS.length ? SHIPS[0].spots[0][0] : 1, hover: null, numbers: true, query: '', face: 'side',
-    quiz: null, qScope: 'all', qMode: 'mix', qEasy: false, gTerm: null, lang: startLang(), sideHidden: false, pickOpen: false, sizeOpen: false, listOpen: false, qNo: 0, score: 0, total: 0, streak: 0, best: 0, retry: [], zoom: 1, wordOpen: null, lesson: Object.keys(LESSON_N)[0] || '', lstep: 0, lplay: true, lend: false, lnonce: 0, deepOpen: false, deepVals: {}, flyStart: 'runway', flyInvert: false };
+    quiz: null, qScope: 'all', qMode: 'mix', qEasy: false, gTerm: null, lang: startLang(), sideHidden: false, pickOpen: false, sizeOpen: false, listOpen: false, qNo: 0, score: 0, total: 0, streak: 0, best: 0, retry: [], zoom: 1, wordOpen: null, lesson: Object.keys(LESSON_N)[0] || '', lstep: 0, lplay: true, lend: false, lnonce: 0, deepOpen: false, deepVals: {}, flyStart: 'runway', flyInvert: false, flyEx: null, flyTick: 0, flySound: false, flyReq: undefined };
     window.__skInst = this;
     LANG = this.state.lang;
     try { document.documentElement.lang = LANG; document.title = seoText().title; } catch (e) {}
@@ -4115,11 +4317,12 @@ class Component extends DCLogic {
     this.setState({ lang });
   }
   // A link straight to the 3D model: draw it after the first render.
-  componentDidMount(){ H3D.sync(this.state, (SHIPS[this.state.ship] || {}).id, (n) => (this.__h3names || [])[n - 1] || String(n), (n) => this.setState({ part: n, hover: null })); FLY.sync(); }
+  componentDidMount(){ H3D.sync(this.state, (SHIPS[this.state.ship] || {}).id, (n) => (this.__h3names || [])[n - 1] || String(n), (n) => this.setState({ part: n, hover: null })); FLY.onChange(() => { const pr = FLY.progress(); this.setState((p) => ({ flyTick: p.flyTick + 1, flyEx: pr ? pr.id : null })); }); FLY.sync(); this.flyReq(); }
+  flyReq(){ const r = this.state.flyReq; if (this.state.view === 'fly' && r !== undefined) { this.setState({ flyReq: undefined }); setTimeout(() => FLY.exercise(r), 0); } }
   componentDidUpdate(prevProps, prevState){
     const st = this.state;
     H3D.sync(st, (SHIPS[st.ship] || {}).id, (n) => (this.__h3names || [])[n - 1] || String(n), (n) => this.setState({ part: n, hover: null }));
-    FLY.sync();
+    FLY.sync(); this.flyReq();
     localiseSvg();
     navRow(!prevState || prevState.view !== st.view || prevState.lang !== st.lang);
     viewRow(!prevState || prevState.view !== st.view || prevState.lang !== st.lang || prevState.ship !== st.ship || prevState.face !== st.face);
@@ -4127,7 +4330,7 @@ class Component extends DCLogic {
     if (prevState && st.wordOpen && (prevState.part !== st.part || prevState.ship !== st.ship || prevState.face !== st.face)) setTimeout(() => this.setState({ wordOpen: null }), 0);
     // A new drawing starts at full view.
     if (prevState && st.zoom !== 1 && (prevState.ship !== st.ship || prevState.face !== st.face || prevState.view !== st.view)) { ZOOM = 1; this.setState({ zoom: 1 }); return; }
-    if (prevState && ['view', 'ship', 'face', 'part', 'gTerm', 'lesson', 'lstep', 'h3d'].some((k) => prevState[k] !== st[k])) {
+    if (prevState && ['view', 'ship', 'face', 'part', 'gTerm', 'lesson', 'lstep', 'h3d', 'flyEx'].some((k) => prevState[k] !== st[k])) {
       const h = hashOf(st);
       if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) {}
       if (st.view === 'ship' && (prevState.face !== st.face || prevState.ship !== st.ship)) centreView(st.face);
@@ -4393,8 +4596,12 @@ class Component extends DCLogic {
       isFly: s.view === 'fly' && !q,
       fly: { aria: t('The trainer in flight, seen from behind. Click or tap here, then fly with the keys listed below.'),
         startH: t('Start'), starts: [['runway', t('On the runway')], ['air', t('In the air')], ['final', t('On final approach')], ['high', t('High up, for gliding')]].map(([id, label]) => ({ label,
-          on: s.flyStart === id ? 'true' : 'false', pick: () => { FLY.restart(id); this.setState({ flyStart: id }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus(); },
-          style: 'min-height:40px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:1px solid ' + (s.flyStart === id ? '#0B2233;background:#0B2233;color:#F3F0E8' : '#D6CFBF;background:#FFFDF8;color:#0B2233') })),
+          on: s.flyStart === id && !s.flyEx ? 'true' : 'false', pick: () => { FLY.restart(id); this.setState({ flyStart: id }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus(); },
+          style: 'min-height:40px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:1px solid ' + (s.flyStart === id && !s.flyEx ? '#0B2233;background:#0B2233;color:#F3F0E8' : '#D6CFBF;background:#FFFDF8;color:#0B2233') })),
+        sound: () => { const on = !s.flySound; FLY.sound(on); this.setState({ flySound: on }); },
+        soundOn: s.flySound ? 'true' : 'false', soundLabel: s.flySound ? t('Sound: on') : t('Sound: off'),
+        soundStyle: 'min-height:40px;padding:0 14px;border-radius:8px;font:inherit;font-size:14px;font-weight:600;border:1px solid #0B2233;' + (s.flySound ? 'background:#0B2233;color:#F3F0E8' : 'background:#FFFDF8;color:#0B2233'),
+        ex: flyExView(s, this),
         invert: () => { const on = !s.flyInvert; FLY.invert(on); this.setState({ flyInvert: on }); },
         invertOn: s.flyInvert ? 'true' : 'false', invertLabel: t('Pilot style: pull back for nose up'),
         invertStyle: 'min-height:40px;padding:0 14px;border-radius:8px;font:inherit;font-size:14px;font-weight:600;border:1px solid #0B2233;' + (s.flyInvert ? 'background:#0B2233;color:#F3F0E8' : 'background:#FFFDF8;color:#0B2233'),
@@ -4406,6 +4613,8 @@ class Component extends DCLogic {
           ['C', t('Change the view: behind, cockpit, side, high')], ['P', t('Pause')], ['R', t('Start again')]].map(([k, v]) => ({ k, v })),
         touchH: t('On a touch screen'), touch: [s.flyInvert ? t('Drag on the left half of the picture to steer: down for nose up, sideways to roll.') : t('Drag on the left half of the picture to steer: up for nose up, sideways to roll.'), t('Slide the throttle on the right; the buttons beside it work the flaps, the brakes and the rudder.'), t('Turn the phone sideways for a bigger view.')].map((x) => ({ x })),
         tip: t('First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.') },
+      flyLink: (() => { const ex = { lift: 'stall', forces: 'pitch', axes: 'turn', flaps: 'flaps', phases: 'takeoff' }[s.lesson];
+        return { has: !!ex, href: '#fly/' + (ex || ''), label: t('Try it in Let\'s fly!') }; })(),
       isLearn: s.view === 'learn' && !q,
       an: (() => {
         const LS = lessonsData();
@@ -4484,7 +4693,7 @@ class Component extends DCLogic {
         style: 'min-height:40px;padding:0 14px;border:0;border-radius:6px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;' + (face === id ? 'background:#0B2233;color:#F3F0E8;' : 'background:transparent;color:#0B2233;') })),
       prevFace: () => this.turn(-1), nextFace: () => this.turn(1),
       swipeHint: h3on ? (TOUCH ? t('Drag to turn the model, pinch to zoom, and tap a part to learn about it.') : t('Drag to turn the model, pinch or Ctrl + scroll to zoom, and click a part to learn about it.')) : ((S.views && isExplore ? t('Swipe sideways to see the whole drawing. Swipe on at either end to turn the aircraft.') : t('Swipe sideways to see the whole drawing.')) + ' ' + t('Pinch to zoom in on the details.')),
-      ship: { title: quiz.mystery ? t('Mystery aircraft') : t(S.title), intro: quiz.sil ? t('Look closely at the outline, then pick its name below the drawing.') : quiz.mystery ? t('Look at it from above, then pick its name below the drawing.') : t(S.intro), count: SP.length,
+      ship: { fly: S.id === 'trainer' && !isQuiz, flyLabel: t('Fly it in Let\'s fly!'), title: quiz.mystery ? t('Mystery aircraft') : t(S.title), intro: quiz.sil ? t('Look closely at the outline, then pick its name below the drawing.') : quiz.mystery ? t('Look at it from above, then pick its name below the drawing.') : t(S.intro), count: SP.length,
         kicker: isQuiz ? t('Quiz') + ' · ' + (s.qScope === 'all' ? t('all aircraft') : t('this one only')) : (S.kicker ? t(S.kicker) : KICK[S.id] ? t(KICK[S.id]) : t('Aircraft')) + ' · ' + (face === 'side' ? '' : viewName[face] + ' · ') + tf('{n} parts to explore', { n: SP.length }),
         hint: isQuiz ? (Q && Q.type === 'ship' ? t('The number of engines, the shape of the wings and the tail are the clues.') : Q && Q.type === 'top' ? t('The shape of the wings, the engines and the tail are the clues.') : Q && Q.type === 'face' ? t('Windows and engine fans are at the front; the tail cone and the exhausts at the rear.') : Q && Q.type === 'find' ? (TOUCH ? t('Tap the part on the drawing.') : t('Click the part on the drawing.')) : t('Look at the highlighted part and pick its name.')) : h3on ? (TOUCH ? t('Drag to turn the model, pinch to zoom, and tap a part to learn about it.') : t('Drag to turn the model, pinch or Ctrl + scroll to zoom, and click a part to learn about it.')) : (TOUCH ? t('Tap any part to see its name and what it does.') : t('Hover over any part to see its name and what it does. Click it to pin it below.')),
         facts: S.facts.map(([k, v]) => ({ k: t(k), v: t(v) })), hasFacts: S.facts.length > 0,

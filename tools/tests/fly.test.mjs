@@ -101,6 +101,62 @@ near(Math.sqrt(2 * F.P.W / (1.225 * F.P.S * F.clmax(0))), F.vstall(0), 1e-9, 'st
   S = F.newState('air'); run(S, { thr: 0, pitch: 0.55, auto: true }, 3); is(F.what(S, { thr: 0 }), 'slow', 'slow and nose high');
 }
 
+// Every exercise can be done: a scripted pilot flies each one with ordinary control inputs, and every step ticks
+// Scripted pilots: each flies one exercise with ordinary control inputs, to show it can be done.
+function pilots(F) {
+  const P = F.P, cl = (v, a = -1, b = 1) => Math.max(a, Math.min(b, v));
+  // pitch input that holds a vertical speed: the trim angle of attack for this speed, plus a correction
+  const hold = (S, vsT, k = 0.25) => {
+    const r = F.read(S), a = F.trimAlpha(Math.max(S.V, 20), S.fl, S.p[1]) / Math.max(0.3, Math.cos(r.bank)), base = (a - P.a0) / (a > P.a0 ? P.eUp : P.eDown);
+    return cl(base + k * (vsT - r.vs));
+  };
+  const speed = (S, ktT) => { const r = F.read(S), a = F.trimAlpha(Math.max(S.V, 20), S.fl, S.p[1]); return cl((a - P.a0) / (a > P.a0 ? P.eUp : P.eDown) + 0.06 * (r.kt - ktT)); };
+  const level = (S) => cl(-F.read(S).bank * 3);
+  return {
+    takeoff: (S, X) => { const r = F.read(S); return { thr: 1, auto: true, pitch: r.ground ? (r.kt > 56 ? 0.35 : 0) : hold(S, 3) }; },
+    pitch: (S, X) => { const t = S.thr;
+      if (X.i === 0) return { thr: 0.6, auto: true, pitch: 0.4 };
+      if (X.i === 1) return { thr: 0.6, auto: true, pitch: -0.45 };
+      return { thr: 0.6, auto: true, pitch: hold(S, (300 - S.p[1]) * 0.05) }; },
+    turn: (S, X) => { const r = F.read(S), thr = 0.75;
+      if (X.i < 2) return { thr, auto: true, roll: cl((0.52 - r.bank) * 3), pitch: hold(S, 0) };
+      return { thr, auto: true, roll: level(S), pitch: hold(S, 0) }; },
+    rudder: (S, X) => { const r = F.read(S), thr = 0.75;
+      if (X.i === 0) return { thr, auto: false, roll: 0.6, pitch: hold(S, 0) };
+      if (X.i === 1) return { thr, auto: false, roll: -0.6, yaw: -0.6, pitch: hold(S, 0) };
+      return { thr, auto: false, roll: level(S), yaw: cl(S.be * 8), pitch: hold(S, 0) }; },
+    stall: (S, X) => { const r = F.read(S);
+      if (X.i === 0) return { thr: 0, auto: true, pitch: hold(S, 0) };
+      if (X.i === 1) return { thr: 0, auto: true, pitch: 0.9 };
+      return { thr: 1, auto: true, pitch: r.kt < 58 ? -0.3 : hold(S, 2) }; },
+    flaps: (S, X) => { const r = F.read(S);
+      if (X.i === 0) return { thr: 0, flaps: 0, auto: true, pitch: hold(S, 0) };
+      if (X.i === 1) return { thr: 1, flaps: 2, auto: true, pitch: -0.3 };
+      return { thr: 0, flaps: 2, auto: true, pitch: hold(S, 0) }; },
+    landing: (S, X) => { const r = F.read(S), agl = r.h;
+      return { thr: agl < 6 || r.ground ? 0 : 0.45, flaps: 2, auto: true, brake: r.ground, pitch: agl < 6 ? cl((6 - agl) / 6 * 0.8, 0, 0.6) : 0 }; },
+    glide: (S, X) => { const r = F.read(S), m = X.m;
+      const over = S.p[0] > -400 && S.p[0] < 800 && Math.abs(S.p[2]) < 250;
+      if (X.i === 0) return { thr: 0, auto: true, pitch: speed(S, 65) };
+      if (X.i === 1) { if (over || m.circ) m.circ = true; return { thr: 0, auto: true, flaps: m.circ ? 2 : 0, roll: m.circ ? cl((0.55 - r.bank) * 3) : level(S), pitch: speed(S, 65) }; }
+      const fin = r.hdg > 60 && r.hdg < 120 && S.p[0] < 300;
+      if (fin || m.fin) m.fin = true;
+      return { thr: 0, auto: true, flaps: 2, brake: r.ground, roll: m.fin ? level(S) : cl((0.55 - r.bank) * 3), pitch: r.h < 6 ? cl((6 - r.h) / 6 * 0.8, 0, 0.6) : speed(S, 62) }; },
+  };
+}
+{
+  const PL = pilots(F);
+  for (const e of F.EX) {
+    const S = F.newState(e.start), X = F.exNew(e.id);
+    for (let i = 0; i < 120 * 400 && S.mode === 'fly' && !X.done; i++) { const C = PL[e.id](S, X); if (e.engine === false) C.thr = 0; if (e.auto === false) C.auto = false; F.step(S, C); F.exCheck(X, S, C); }
+    n++; assert.ok(X.done, 'exercise ' + e.id + ' stopped at step ' + (X.i + 1) + ' (' + S.mode + ' ' + S.why + ')');
+    if (e.id === 'flaps') { n++; assert.ok(X.m.v0 - X.m.v1 > 3, 'flaps lower the stall warning speed: ' + X.m.v0.toFixed(1) + ' kt clean, ' + X.m.v1.toFixed(1) + ' kt with flaps'); }
+  }
+  // and doing nothing does not tick a step it shouldn't
+  const S = F.newState('air'), X = F.exNew('turn'); for (let i = 0; i < 120 * 30; i++) { const C = { thr: S.thr, auto: true }; F.step(S, C); F.exCheck(X, S, C); }
+  n++; assert.equal(X.i, 0, 'hands off ticks nothing in the turn exercise');
+}
+
 // The trainer's control surfaces move the right way: the trailing edge of each, turned as the game turns it
 {
   const H3D = new Function(fs.readFileSync(new URL('../models/model3d.js', import.meta.url), 'utf8') + '; return H3D;')();

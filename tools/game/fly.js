@@ -185,7 +185,56 @@ const FLY = ((t) => {
     if (r.vs < -1.5) return thr < 0.08 ? 'glide' : 'descend';
     return 'level';
   }
-  const sim = { P, G, STEP, what, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  // ---------------- exercises: each sets the plane up and has three steps, checked in order; no scores or timers
+  // A step's check gets the state S, the controls C, read(S) as r, and m, the exercise's own memory.
+  const held = (m, k, ok, t, secs) => { if (!ok) { m[k] = null; return false; } if (m[k] == null) m[k] = t; return t - m[k] >= secs; };
+  const onRunway = (S) => S.p[0] > -60 && S.p[0] < 840 && Math.abs(S.p[2]) < 16;
+  const EX = [
+    { id: 'takeoff', start: 'runway', link: ['phases', 2], steps: [
+      (S, C) => C.thr > 0.9,
+      (S, C, r) => !r.ground && r.h > 3,
+      (S, C, r) => r.h > 100] },
+    { id: 'pitch', start: 'air', link: ['forces', 5], steps: [
+      (S, C, r) => r.vs > 2 && r.kt < 75,
+      (S, C, r) => r.vs < -2 && r.kt > 85,
+      (S, C, r, m) => held(m, 'lvl', Math.abs(r.vs) < 0.75 && r.h > 250 && r.h < 350, S.t, 5)] },
+    { id: 'turn', start: 'air', link: ['axes', 5], steps: [
+      (S, C, r) => Math.abs(r.bank) > 0.44 && Math.abs(r.bank) < 0.61,
+      (S, C, r, m) => Math.abs(m.turned || 0) > 80 * Math.PI / 180,
+      (S, C, r) => Math.abs(r.bank) < 0.09] },
+    { id: 'rudder', start: 'air', auto: false, link: ['axes', 4], steps: [
+      (S, C, r) => Math.abs(r.bank) > 0.35,
+      (S, C, r, m) => held(m, 'co', Math.abs(C.yaw) > 0.3 && Math.abs(C.roll) > 0.3 && Math.sign(C.yaw) === Math.sign(C.roll), S.t, 1),
+      (S, C, r) => Math.abs(r.bank) < 0.09 && Math.abs(S.be) < 0.035] },
+    { id: 'stall', start: 'air', link: ['lift', 5], steps: [
+      (S, C, r) => C.thr < 0.05 && r.kt < 62,
+      (S, C, r, m) => { if (r.stall) m.st = true; return !!m.st; },
+      (S, C, r) => !r.stall && C.thr > 0.9 && r.vs > 0.5 && r.kt > 55] },
+    { id: 'flaps', start: 'air', link: ['flaps', 3], steps: [
+      (S, C, r, m) => { if (r.stall && S.fl < 0.1 && r.kt < 60) { m.v0 = r.kt; return true; } return false; },
+      (S, C, r) => S.fl > 1.9 && !r.stall,
+      (S, C, r, m) => { if (r.stall && S.fl > 1.9 && r.kt < 60) { m.v1 = r.kt; return true; } return false; }] },
+    { id: 'landing', start: 'final', link: ['phases', 6], steps: [
+      (S, C, r) => r.h < 60 && S.fl > 1.5 && r.kt > 55 && r.kt < 75,
+      (S, C, r) => r.h < 6 && C.thr < 0.15,
+      (S, C, r) => r.ground && r.V < 1 && onRunway(S)] },
+    { id: 'glide', start: 'high', engine: false, link: ['forces', 6], steps: [
+      (S, C, r, m) => held(m, 'bg', r.kt > 58 && r.kt < 72, S.t, 5),
+      (S, C, r) => S.p[0] > FIELD.x0 && S.p[0] < FIELD.x1 && Math.abs(S.p[2]) < FIELD.z1 && r.h < 150,
+      (S, C, r) => r.ground && r.V < 1] },
+  ];
+  const exNew = (id) => ({ id, def: EX.find((e) => e.id === id), i: 0, done: false, m: {}, hdg: null });
+  // check the current step; returns true when a step was just done
+  function exCheck(X, S, C) {
+    if (!X || X.done || S.mode !== 'fly') return false;
+    const r = read(S);
+    if (X.hdg != null) { let d = r.hdg - X.hdg; d = ((d + 540) % 360) - 180; X.m.turned = (X.m.turned || 0) + d * Math.PI / 180; }
+    X.hdg = r.hdg;
+    if (!X.def.steps[X.i](S, C, r, X.m)) return false;
+    X.i++; X.m.turned = 0; if (X.i >= X.def.steps.length) X.done = true;
+    return true;
+  }
+  const sim = { P, G, STEP, what, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;'
@@ -299,7 +348,8 @@ const FLY = ((t) => {
   // ---------------- the running game
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
-    touch: false, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {} };
+    touch: false, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
+    ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function setup(cv) {
     const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
@@ -460,7 +510,18 @@ const FLY = ((t) => {
     else if (r.stall) { msg = L.stall; warn = true; }
     else if (S.tail && S.t - S.tail < 1.5) msg = L.tail;
     else if (G0.paused) msg = L.paused;
-    const wy = top ? SH + 10 : 10, Wd = G0.what;
+    if (msg && warn) say(msg); else if (!msg) G0.said.msg = '';
+    let wy = top ? SH + 10 : 10; const Wd = G0.what;
+    const X = G0.ex, T = G0.exText;
+    if (X && T) {
+      const head = T.title, body = X.done ? T.done : T.stepOf[X.i] + ': ' + T.steps[X.i];
+      c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT;
+      const maxW = Math.min(W - 24, 520), ls = wrap(c, body, maxW - 24), bh = 26 + ls.length * 19 + 10;
+      c.fillStyle = X.done ? 'rgba(47,111,62,.94)' : 'rgba(11,34,51,.88)'; rr(c, 12, wy, maxW, bh, 10); c.fill();
+      c.fillStyle = '#F5C38A'; c.font = '700 ' + (small ? 11 : 12) + 'px ' + FONT; c.fillText(head.toUpperCase(), 24, wy + 16, maxW - 24);
+      c.fillStyle = '#FFFDF8'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; ls.forEach((l, i) => c.fillText(l, 24, wy + 36 + i * 19));
+      wy += bh + 8;
+    }
     if (!G0.paused) {
       const k = what(S, G0.ctl);
       if (k !== Wd.cand) { Wd.cand = k; Wd.since = S.t; }
@@ -470,8 +531,9 @@ const FLY = ((t) => {
     if (line) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       const ls = wrap(c, line, Math.min(W - 48, 560)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 28, lh = ls.length * 19 + 14;
-      c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, (W - lw) / 2, wy, lw, lh, 10); c.fill();
-      c.fillStyle = '#0B2233'; ls.forEach((l, i) => c.fillText(l, W / 2, wy + 7 + 9.5 + i * 19));
+      const lx = X && T ? 12 : (W - lw) / 2;
+      c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, lx, wy, lw, lh, 10); c.fill();
+      c.fillStyle = '#0B2233'; ls.forEach((l, i) => c.fillText(l, lx + lw / 2, wy + 7 + 9.5 + i * 19));
     }
     if (msg) {
       c.font = '700 ' + (small ? 14 : 16) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -537,6 +599,35 @@ const FLY = ((t) => {
     if (K.more) c.thr = Math.min(1, c.thr + 0.5 * dt);
     if (K.less) c.thr = Math.max(0, c.thr - 0.5 * dt);
     c.brake = !!K.brake || G0.tb;
+    if (G0.engineOff) c.thr = 0;
+  }
+  // ---------------- the live region for screen readers: step ticks always, warnings at most every 8 seconds
+  function say(text, now) {
+    const el = G0.el.live; if (!el || !text) return;
+    const t0 = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
+    if (!now && (text === G0.said.msg || t0 - G0.said.t < 8)) return;
+    G0.said = { msg: text, t: t0 }; el.textContent = text;
+  }
+  // ---------------- sound (off until asked for): an engine hum that follows the throttle, and the stall horn
+  function sound() {
+    const A = G0.au, S = G0.S; if (!A) return;
+    const on = G0.sound && !G0.paused && G0.run && S && S.mode === 'fly', r = S && read(S), now = A.ctx.currentTime;
+    const rpm = r ? clamp(0.25 + 0.6 * S.thr + 0.15 * r.V / 45, 0, 1.2) : 0;
+    A.e1.frequency.setTargetAtTime(32 + 60 * rpm, now, 0.1); A.e2.frequency.setTargetAtTime(16 + 30 * rpm, now, 0.1);
+    A.eg.gain.setTargetAtTime(on ? 0.03 + 0.05 * S.thr : 0, now, 0.08);
+    A.hg.gain.setTargetAtTime(on && r.stall ? 0.035 : 0, now, 0.03);
+  }
+  function audioOn(on) {
+    G0.sound = !!on;
+    if (on && !G0.au) {
+      const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext); if (!AC) { G0.sound = false; return; }
+      const ctx = new AC(), out = ctx.createGain(); out.gain.value = 0.8; out.connect(ctx.destination);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; const eg = ctx.createGain(); eg.gain.value = 0; lp.connect(eg); eg.connect(out);
+      const e1 = ctx.createOscillator(); e1.type = 'sawtooth'; e1.connect(lp); const e2 = ctx.createOscillator(); e2.type = 'square'; e2.connect(lp);
+      const h = ctx.createOscillator(); h.type = 'square'; h.frequency.value = 470; const hg = ctx.createGain(); hg.gain.value = 0; h.connect(hg); hg.connect(out);
+      e1.start(); e2.start(); h.start(); G0.au = { ctx, e1, e2, eg, hg };
+    }
+    if (G0.au) { if (on) G0.au.ctx.resume(); else G0.au.ctx.suspend(); }
   }
   // ---------------- touch: the left stick (a ring under the thumb), the throttle slider, and hold or tap buttons
   const COARSE = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches);
@@ -553,7 +644,7 @@ const FLY = ((t) => {
   }
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
-    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause') };
+    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause'), live: G0.el.live };
     const zone = q('stick'), rect = () => G0.ui.getBoundingClientRect();
     if (zone) {
       zone.addEventListener('pointerdown', (e) => { const r = rect(); G0.stick = { id: e.pointerId, x0: e.clientX - r.left, y0: e.clientY - r.top, dx: 0, dy: 0 }; cap(zone, e); e.preventDefault(); });
@@ -585,12 +676,24 @@ const FLY = ((t) => {
     if (E.flaps) E.flaps.addEventListener('click', () => { G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
     if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; });
   }
-  function restart() { G0.S = newState(G0.start); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
+  function leave() { G0.ex = null; G0.ctl.auto = true; G0.engineOff = false; }
+  function restart() {
+    if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
+    G0.S = newState(G0.start); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
   function frame(t) {
-    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden)) { G0.run = false; return; }
+    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden)) { G0.run = false; if (G0.au) G0.au.eg.gain.value = G0.au.hg.gain.value = 0; return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
-    if (!G0.paused) { controls(dt); advance(G0.S, G0.ctl, dt); }
+    if (!G0.paused) {
+      controls(dt); advance(G0.S, G0.ctl, dt);
+      const X = G0.ex;
+      if (X && exCheck(X, G0.S, G0.ctl)) {
+        if (X.done) G0.exDone.add(X.id);
+        const T = G0.exText; if (T) say(X.done ? T.done : T.next + ' ' + T.steps[X.i], true);
+        if (G0.onEx) G0.onEx();
+      }
+    }
     else if (G0.stick) G0.stick = null;
+    sound();
     draw(dt); requestAnimationFrame(frame);
   }
   function go() { if (!G0.run && G0.cv && !(typeof document !== 'undefined' && document.hidden)) { G0.run = true; G0.t0 = performance.now(); requestAnimationFrame(frame); } }
@@ -602,6 +705,10 @@ const FLY = ((t) => {
     cv.addEventListener('blur', () => { G0.keys = {}; });
     cv.addEventListener('pointerdown', (e) => { cv.focus(); if (e.pointerType === 'touch') G0.touch = true; });
     if (COARSE) G0.touch = true;
+    // the live region sits outside the app's markup, so the app's re-renders leave its words alone
+    let live = document.getElementById('fly-live');
+    if (!live) { live = document.createElement('div'); live.id = 'fly-live'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; document.body.appendChild(live); }
+    G0.el.live = live;
     const box = cv.parentElement && cv.parentElement.querySelector('[data-fly-touch]'); if (box) wireTouch(box);
     go();
   }
@@ -611,11 +718,23 @@ const FLY = ((t) => {
     // After each render: start the game on the page's canvas, or let it stop when the canvas is gone.
     sync() {
       const cv = typeof document !== 'undefined' && document.querySelector('canvas[data-fly]');
-      if (!cv) { G0.cv = null; return; }
+      if (!cv) { G0.cv = null; const lv = typeof document !== 'undefined' && document.getElementById('fly-live'); if (lv) lv.textContent = ''; return; }
       if (cv !== G0.cv) mount(cv, document.querySelector('canvas[data-fly-ui]'));
       G0.L = labels(); go();
     },
-    restart(where) { if (where) G0.start = where; restart(); },
+    restart(where) { if (where) { G0.start = where; const was = !!G0.ex; leave(); if (was && G0.onEx) G0.onEx(); } restart(); },
+    // exercises: start one (or null for free flight), its progress, and the words for the canvas and the live region
+    exercise(id) {
+      const d = id && EX.find((e) => e.id === id); leave();
+      if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; }
+      restart(); if (G0.onEx) G0.onEx();
+    },
+    progress: () => G0.ex && { id: G0.ex.id, i: G0.ex.i, done: G0.ex.done, m: G0.ex.m },
+    finished: () => [...G0.exDone],
+    texts(T) { G0.exText = T; },
+    onChange(fn) { G0.onEx = fn; },
+    sound(on) { audioOn(on); },
+    say,
     pause(on) { G0.paused = on == null ? !G0.paused : !!on; },
     camera() { G0.cam = (G0.cam + 1) % CAMS; },
     view: () => G0.cam,
