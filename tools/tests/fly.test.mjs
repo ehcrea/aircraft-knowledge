@@ -88,6 +88,19 @@ near(Math.sqrt(2 * F.P.W / (1.225 * F.P.S * F.clmax(0))), F.vstall(0), 1e-9, 'st
   for (const o of [b, c]) { near(Math.hypot(...a.p.map((v, i) => v - o.p[i])), 0, 0.5, 'same place at another frame rate, m'); }
 }
 
+// The "what is happening" line names the state the plane is in
+{
+  const is = (got, want, what) => { n++; assert.equal(got, want, what); };
+  let S = run(F.newState('runway'), { thr: 0, brake: true }, 1); is(F.what(S, { thr: 0 }), 'still', 'standing still');
+  run(S, { thr: 1, auto: true }, 6); is(F.what(S, { thr: 1 }), 'roll', 'take-off roll');
+  run(S, { thr: 1, auto: true }, 10); is(F.what(S, { thr: 1 }), 'rotate', 'fast enough to fly');
+  S = F.newState('air'); const c0 = { thr: S.thr, auto: true }; run(S, c0, 5); is(F.what(S, c0), 'level', 'hands-off level flight');
+  run(S, { thr: 1, pitch: 0.1, auto: true }, 8); is(F.what(S, { thr: 1 }), 'climb', 'climbing on full power');
+  S = F.newState('air'); run(S, { thr: S.thr, roll: 0.6, auto: true }, 1.2); run(S, { thr: S.thr, auto: true }, 1); is(F.what(S, { thr: S.thr }), 'bank', 'banked');
+  S = F.newState('high'); run(S, { thr: 0, auto: true }, 20); is(F.what(S, { thr: 0 }), 'glide', 'gliding with the engine at idle');
+  S = F.newState('air'); run(S, { thr: 0, pitch: 0.55, auto: true }, 3); is(F.what(S, { thr: 0 }), 'slow', 'slow and nose high');
+}
+
 // The trainer's control surfaces move the right way: the trailing edge of each, turned as the game turns it
 {
   const H3D = new Function(fs.readFileSync(new URL('../models/model3d.js', import.meta.url), 'utf8') + '; return H3D;')();

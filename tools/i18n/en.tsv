@@ -270,6 +270,20 @@ cb1j3d	A wingtip touched the ground. Press R to try again
 sjbcx8	The tail touched the ground: raise the nose more gently
 msg1sc	The propeller touched the ground. Press R to try again
 wdbwm7	The plane touched the ground. Press R to try again
+1lsu2ig	Standing still: add throttle to start rolling
+7up7rs	Braking: the wheels slow the plane down
+1pema4v	Take-off roll: the speed builds up; at about 55 kt, raise the nose
+1gy33iz	Fast enough to fly: raise the nose gently to lift off
+1lald4l	Rolling on the ground: steer with the rudder
+d7514z	Slow and nose high: the wing is close to the stall; lower the nose a little
+18a2k1u	Steep bank: the turn is tight, and the wing must make much more lift; ease the bank back
+lfdi6j	Banked: the lift leans over and turns the plane; raise the nose a little to keep the height
+1azh59g	Close to the ground: raise the nose gently to slow the descent
+e0fja6	Climbing on little power: the plane trades speed for height, so it slows down
+1eo9kc	Climbing: the extra thrust carries the plane up
+5lgo48	Gliding: with the engine at idle, part of the weight pulls the plane along
+1wb32s9	Descending: the nose is down, so the plane loses height
+11d6ekd	Level flight: lift balances the weight, and thrust balances the drag
 1omqhoh	{i} of {n}
 1x6r6o2	Part {n} on the {craft}
 mbtrw5	Glossary
@@ -372,16 +386,27 @@ lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with
 1n83q39	In the air
 nhbz78	On final approach
 yis3tr	High up, for gliding
+2bcoi3	Pilot style: pull back for nose up
+j4z771	Pause
+1htiv89	Brakes
+1cqbwns	Rudder left
+cnwnhp	Rudder right
 foszvb	Change the view
 16t0irr	Start again
 qolp7x	Keys
+1fj3itr	Nose down, nose up (pitch)
 1c1r2s1	Nose up, nose down (pitch)
 1d038zi	Roll left, roll right
 o20emq	Rudder left, right; steers on the ground
 98p3ld	More or less throttle; 0 is idle, 9 is full
 7s1g9g	Flaps down a step, up a step
 1h7gtw7	Brakes (hold)
-j4z771	Pause
+11wttcx	Change the view: behind, cockpit, side, high
+1wr9ets	On a touch screen
+m1krhr	Drag on the left half of the picture to steer: down for nose up, sideways to roll.
+16oxc9o	Drag on the left half of the picture to steer: up for nose up, sideways to roll.
+1lptfb0	Slide the throttle on the right; the buttons beside it work the flaps, the brakes and the rudder.
+135rjw1	Turn the phone sideways for a bigger view.
 1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
 1vqtjrz	Step {n} of {m}
 84odjq	Lessons
