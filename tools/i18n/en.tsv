@@ -257,6 +257,92 @@ f18jao	The {craft} is about as long as a bus ({len}).
 1i84mn4	Person
 1ol0c1m	Length of this aircraft.
 1oeau3z	Typical length for this type of aircraft. The drawings are not to scale.
+1g967zd	Climb or descent
+dp7pq5	Throttle
+mtpaxz	Flaps
+192q8xj	Bank
+1xz14fp	Heading
+ikr0w0	Up
+1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
+scohbx	Paused. Press P to fly on
+vxklta	Hard landing: the wheels hit the ground too fast. Press R to try again
+cb1j3d	A wingtip touched the ground. Press R to try again
+sjbcx8	The tail touched the ground: raise the nose more gently
+msg1sc	The propeller touched the ground. Press R to try again
+wdbwm7	The plane touched the ground. Press R to try again
+1lsu2ig	Standing still: add throttle to start rolling
+7up7rs	Braking: the wheels slow the plane down
+1pema4v	Take-off roll: the speed builds up; at about 55 kt, raise the nose
+1gy33iz	Fast enough to fly: raise the nose gently to lift off
+1lald4l	Rolling on the ground: steer with the rudder
+d7514z	Slow and nose high: the wing is close to the stall; lower the nose a little
+18a2k1u	Steep bank: the turn is tight, and the wing must make much more lift; ease the bank back
+lfdi6j	Banked: the lift leans over and turns the plane; raise the nose a little to keep the height
+1azh59g	Close to the ground: raise the nose gently to slow the descent
+e0fja6	Climbing on little power: the plane trades speed for height, so it slows down
+1eo9kc	Climbing: the extra thrust carries the plane up
+5lgo48	Gliding: with the engine at idle, part of the weight pulls the plane along
+1wb32s9	Descending: the nose is down, so the plane loses height
+11d6ekd	Level flight: lift balances the weight, and thrust balances the drag
+1lue8p7	Taxi and take-off
+myeqgv	The plane stands at the start of the runway, pointing along it.
+140i6v4	Add full throttle: press 9, hold Shift, or slide the throttle up
+1juidjd	At about 55 kt, raise the nose gently: the plane lifts off
+1drtvx0	Climb away to 100 m (330 ft)
+178222n	Thrust speeds the plane up until the wing makes enough lift. Raising the nose increases the angle of attack, and the plane lifts off.
+p9xsd	Level flight at 300 m (1,000 ft). The elevator raises and lowers the nose.
+1vs9yl9	Raise the nose: the plane climbs and slows down
+m7u8pu	Lower the nose: the plane descends and speeds up
+3uvz0e	Level off between 250 and 350 m (800 to 1,150 ft), and hold it for 5 seconds
+ertxzw	The elevator sets the angle of attack. Nose up trades speed for height; nose down trades height for speed.
+l6sdim	Roll and turn
+1bx5ug3	Level flight at 300 m. The ailerons roll the plane, and the bank makes it turn.
+g3wnfd	Roll to a bank of about 30° (the bank is shown under the heading)
+7j42lt	Hold the bank and turn through 90°; raise the nose a little to keep the height
+2iask	Roll level again
+1dabink	Banking leans the lift over. Its sideways part turns the plane, so the wing must make more lift to keep the height.
+1qgjzeu	The rudder
+145d4ml	The auto-rudder is off for this one, so the rudder is yours: Q and E, or the ◀ ▶ buttons.
+j00yhu	Roll with the ailerons alone, to a bank of about 20°: at first the nose swings the wrong way (adverse yaw)
+1vutj27	Now roll the other way, with the rudder the same way as the ailerons, for a second or more
+1u97f18	Roll level, with the rudder keeping the nose straight
+1p8nboo	The rudder yaws the nose. The aileron that goes down makes more drag and pulls the nose away from the turn; a touch of rudder the same way keeps the turn clean.
+12akl6a	Slow flight and the stall
+ek1my	Level flight at 300 m. Keep an eye on the angle of attack gauge.
+1asfozo	Close the throttle (0) and keep raising the nose to hold the height, until the speed is below 62 kt
+ipndcv	Keep raising the nose until the stall warning comes
+15yu2v2	Recover: lower the nose, add full throttle, and climb away
+ghpjbt	Past about 15° angle of attack the air can no longer follow the top of the wing, and the lift drops. Lowering the nose is what ends a stall; power only helps afterwards.
+qq3hm6	Level flight at 300 m with the flaps up.
+183uxnv	Close the throttle and slow down, holding the height, until the stall warning comes
+1qtv84w	Recover, add throttle, and put the flaps fully down: press F twice, or the Flaps button
+1rtwppw	Close the throttle again and slow down until the warning comes
+18zg4jp	Flaps add camber and area, so the wing makes more lift at the same speed: the plane can fly slower before it stalls.
+4x420f	Approach and landing
+m77iq1	On final approach at 150 m (500 ft), with the flaps down, lined up with the runway.
+1vx3pkl	Keep about 65 kt down to 60 m (200 ft), aiming at the start of the runway
+c6yu12	Close to the ground, close the throttle and raise the nose gently: the flare
+1rwz9uz	Touch down on the runway and brake (B) to a stop
+qh5d2s	A slow, steady approach with the flaps down makes a short landing. The flare turns the descent into a gentle touch.
+476lc6	Engine off
+4jc1cu	At 600 m (2,000 ft) the engine stops. The airfield is ahead of you.
+1a0n3d5	Hold about 65 kt, the best glide speed, for 5 seconds
+1cj3fca	Glide to the airfield and come down below 150 m (500 ft) over it
+q1626q	Land and roll to a stop
+1y8ormf	With no thrust, part of the weight pulls the plane along. At the best glide speed it goes furthest: about 9 metres forward for each metre of height.
+at2lwx	done
+qf8mgo	Exercises
+sf93t9	Short guided flights, one idea each. A step ticks itself when you have done it; there are no scores or timers, and you can leave at any time.
+1vqtjrz	Step {n} of {m}
+2ruyf8	Done. Next:
+1iyb2m6	Exercise done. What you learned is under the picture.
+1u4dagh	Done:
+1pxwswn	Now:
+143qms3	What you learned
+wmuuui	The stall warning came at {a} kt with the flaps up, and at {b} kt with them down.
+ttfa6y	In the lesson: {l}, step {n}: {s}
+1fku9zp	Start this exercise again
+nqqy1f	Fly freely
 1omqhoh	{i} of {n}
 1x6r6o2	Part {n} on the {craft}
 mbtrw5	Glossary
@@ -303,10 +389,12 @@ x2tdd7	An aircraft drawn from the side, from above, and from the front and rear.
 c499ck	{n} aircraft drawn from the side, from above, and from the front and rear. Hover over any part to see what it is and what it does, then test yourself in the quiz.
 1kpdcfp	Length
 1j0itop	Search
+gtv2os	Let's fly!
 onrqou	About
 1lrzbkg	How it works
 1m6nthw	Quiz
 1l15fpe	Explore aircraft
+1sskpig	Fly the two-seat trainer: take off, climb, turn, stall and land, and see how each control moves it. There are no scores, so take your time.
 nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
 1j9p8k1	What this site is, who made it, and where to find more.
 1crrafh	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the button takes you there.
@@ -351,7 +439,37 @@ e9bumu	Drawings are simplified schematics, not to scale.
 1lunaeb	Turn the aircraft the other way
 16us7mj	Language
 16ng01e	Aircraft anatomy
-1vqtjrz	Step {n} of {m}
+lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with the keys listed below.
+30xvgf	Start
+1i0srz9	On the runway
+1n83q39	In the air
+nhbz78	On final approach
+yis3tr	High up, for gliding
+zmnv1z	Sound: on
+1j3s0cb	Sound: off
+2bcoi3	Pilot style: pull back for nose up
+j4z771	Pause
+1htiv89	Brakes
+1cqbwns	Rudder left
+cnwnhp	Rudder right
+foszvb	Change the view
+16t0irr	Start again
+qolp7x	Keys
+1fj3itr	Nose down, nose up (pitch)
+1c1r2s1	Nose up, nose down (pitch)
+1d038zi	Roll left, roll right
+o20emq	Rudder left, right; steers on the ground
+98p3ld	More or less throttle; 0 is idle, 9 is full
+7s1g9g	Flaps down a step, up a step
+1h7gtw7	Brakes (hold)
+11wttcx	Change the view: behind, cockpit, side, high
+1wr9ets	On a touch screen
+m1krhr	Drag on the left half of the picture to steer: down for nose up, sideways to roll.
+16oxc9o	Drag on the left half of the picture to steer: up for nose up, sideways to roll.
+1lptfb0	Slide the throttle on the right; the buttons beside it work the flaps, the brakes and the rudder.
+135rjw1	Turn the phone sideways for a bigger view.
+1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
+1vnvcfb	Try it in Let's fly!
 84odjq	Lessons
 1e75gtp	Show earlier lessons
 19b81dc	Show more lessons
@@ -361,7 +479,6 @@ nf59k0	The animations are simplified to show the idea. They are not to scale, an
 1mot8sa	Previous step
 1bhqoze	Next step
 1ywsgdu	Replay
-j4z771	Pause
 bk85tv	Play
 popbel	About this site
 15hxgmu	Author
@@ -408,6 +525,7 @@ w48c59	Drag to turn the model, pinch or Ctrl + scroll to zoom, and click a part 
 v79wi9	Swipe sideways to see the whole drawing. Swipe on at either end to turn the aircraft.
 tnxce2	Swipe sideways to see the whole drawing.
 1113r7c	Pinch to zoom in on the details.
+h1pddf	Fly it in Let's fly!
 1sktsvc	Mystery aircraft
 1503tw0	Look closely at the outline, then pick its name below the drawing.
 1sh5ewm	Look at it from above, then pick its name below the drawing.
@@ -559,7 +677,6 @@ n7ma9p	Ice building up on an aircraft that flies through cloud or rain at temper
 1cxt3pi	Regional aircraft
 1ex0zu7	A small airliner, with about 30 to 100 seats, that links smaller cities with each other and with the big hub airports on flights of an hour or two.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
-192q8xj	Bank
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 1qtlnip	Cruising altitude
 4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
@@ -720,7 +837,6 @@ bb44dl	Two legs, each with two wheels and strong brakes, that carry most of the 
 1ttqx0q	A smooth cover where the wings meet the fuselage. It cuts drag, and behind it sit the air-conditioning packs and the bays of the main landing gear.
 1ip52pi	Leading-edge slats
 50cxq1	Panels on the front edge of the wing that slide forward and down for take-off and landing. They let the wing fly slower without stalling.
-mtpaxz	Flaps
 1i0egom	Large panels on the back edge of the wing that slide back and down. They make the wing bigger and more curved, so it gives more lift at low speed. Fully out for landing, they also add drag.
 k2ewe1	From behind you see the flaps along the inner part of the trailing edge. The bulges under the wing, called canoes, cover the tracks that the flaps slide out on.
 4yq7ib	Hinged surfaces near the wingtips that move in opposite directions, one up and one down. That tilts the wings, so the aircraft rolls into a turn.
