@@ -114,6 +114,49 @@ TERMS = [
     ('heading-track', 'Directions', 'Heading and track', 'Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.', None, ['heading', 'crabbed']),
     ('ils', 'Airport and safety', 'Instrument landing system (ILS)', 'Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.', None, ['ILS', 'instrument landing system', 'localizer', 'glide slope']),
 ]
+DEEP = r"""{
+      eqs: [
+        ['a = sin^2(Δφ ÷ 2) + cos φ_{1} cos φ_{2} sin^2(Δλ ÷ 2)', t('Great-circle distance, step 1'), t('a equals sine squared of delta phi over 2, plus cosine phi 1 times cosine phi 2 times sine squared of delta lambda over 2'),
+          t('The haversine formula. The shortest way between two places on a sphere is part of a great circle, a circle with the same centre as the Earth. This first step works out a number between 0 and 1 from the two latitudes and longitudes.')],
+        ['d = 2 R asin(√a)', t('Great-circle distance, step 2'), t('d equals 2 R times the arcsine of the square root of a'),
+          t('The second step turns that number into a distance along the Earth’s surface. On a flat map the great circle looks curved, and its course changes along the way.')],
+        ['sin WCA = W sin(θ_{w} − TC) ÷ TAS', t('The wind triangle: the correction'), t('sine of W C A equals W times sine of theta w minus T C, divided by T A S'),
+          t('To stay on its course in a crosswind the aircraft points a little into the wind. Heading = TC + WCA.')],
+        ['GS = TAS cos WCA − W cos(θ_{w} − TC)', t('The wind triangle: the ground speed'), t('G S equals T A S times cosine W C A minus W times cosine of theta w minus T C'),
+          t('A headwind slows the aircraft over the ground and a tailwind speeds it up. The airspeed stays the same.')],
+        ['y ≈ d × ε ÷ 60', t('The 1-in-60 rule'), t('y is about d times epsilon divided by 60'),
+          t('Fly 1° off course and after 60 NM you are about 1 NM off to the side. Pilots use it to work out corrections in their heads.')],
+        ['h = d tan 3°', t('The 3° glide path'), t('h equals d times the tangent of 3 degrees'),
+          t('On an ILS approach the aircraft is about 318 ft above the runway for every nautical mile, which pilots round to 300. The rate of descent in feet per minute is about 5 times the ground speed in knots.')]],
+      sym: [['φ', t('Latitude'), '°'], ['λ', t('Longitude'), '°'], ['R', t('Radius of the Earth, 6,371 km'), 'm'], ['d', t('Distance'), 'm, NM'], ['a', t('An in-between value, from 0 to 1'), '–'],
+        ['TC', t('True course: the direction of the line on the map'), '°'], ['WCA', t('Wind correction angle'), '°'], ['θ_{w}', t('Direction the wind blows from'), '°'], ['W', t('Wind speed'), 'kt'],
+        ['TAS', t('True airspeed'), 'kt'], ['GS', t('Ground speed'), 'kt'], ['y', t('Distance off course, to the side'), 'NM'], ['ε', t('Course error'), '°'], ['h', t('Height above the runway'), 'ft']],
+      exH: t('Worked example: Istanbul to Amsterdam'),
+      ex: [t('Istanbul Airport lies at about 41.3° N, 28.8° E, and Amsterdam Schiphol at about 52.3° N, 4.8° E. The great circle between them is 2,184 km (1,179 NM) long, and the course at the start is about 312°.'),
+        t('The aircraft cruises at a true airspeed of 450 kt, with the wind from 270° at 80 kt: sin WCA = 80 × sin(270° − 312°) ÷ 450, so WCA ≈ −6.8°. The heading is about 305°: the nose points 7° left of the course.'),
+        t('Ground speed: GS = 450 × cos 6.8° − 80 × cos 42° ≈ 447 − 59 ≈ 387 kt. Most of the wind blows against the aircraft.'),
+        t('The flight takes about 3 h 3 min in the air instead of 2 h 37 min with no wind. That is the cruise only; with taxiing, climb and descent the real flight is longer.'),
+        t('Along a great circle the course slowly changes, and real routes follow airways from waypoint to waypoint, so the distance flown is a little longer than 2,184 km.')],
+      calc: { note: t('Change the airspeed, the course and the wind. The values start at the worked example; the time is for the Istanbul–Amsterdam distance.'),
+        inputs: [{ k: 'tas', label: t('True airspeed'), min: 100, max: 550, step: 5, val: 450, unit: 'kt' },
+          { k: 'tc', label: t('Course'), min: 0, max: 359, step: 1, val: 312, unit: 'hdg' },
+          { k: 'wd', label: t('Wind from'), min: 0, max: 355, step: 5, val: 270, unit: 'hdg' },
+          { k: 'ws', label: t('Wind speed'), min: 0, max: 150, step: 5, val: 80, unit: 'kt' }],
+        run: (x, U) => { const W = U.P.wind(x.tas, x.tc, x.wd, x.ws), D = U.P.gc(41.275, 28.752, 52.308, 4.764).d;
+          if (!W.ok) return { rows: [[t('Heading'), '–'], [t('Wind correction'), '–'], [t('Ground speed'), '–'], [t('Time, Istanbul–Amsterdam'), '–']],
+            warn: true, say: t('The wind is too strong to hold this course.') };
+          const time = D / (W.gs * 1852 / 3600), calm = D / (x.tas * 1852 / 3600), head = x.ws * Math.cos((x.wd - x.tc) * Math.PI / 180), a = Math.abs(W.wca);
+          const corr = a < 0.05 ? '0°' : U.nf(a, 1) + '° ' + (W.wca < 0 ? t('left') : t('right'));
+          return { rows: [[t('Heading'), U.hdg(W.hdg)], [t('Wind correction'), corr], [t('Ground speed'), U.nf(W.gs) + ' kt · ' + U.nf(W.gs * 1.852) + ' ' + t('km/h')],
+            [t('Time, Istanbul–Amsterdam'), U.hm(time)]], warn: false,
+            say: head > 50 ? tf(t('A headwind of {w} kt: the flight takes {m} min longer than with no wind.'), { w: U.nf(head), m: U.nf((time - calm) / 60) })
+              : head < -50 ? tf(t('A tailwind of {w} kt: the flight takes {m} min less than with no wind.'), { w: U.nf(-head), m: U.nf((calm - time) / 60) })
+              : a < 0.05 ? t('No crosswind: the aircraft points straight along its course.')
+              : tf(t('The aircraft points {a}° into the wind to stay on its track.'), { a: U.nf(a, 1) }) }; } },
+      src: [[t('FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak', t('the chapter on navigation: the wind triangle')],
+        [t('FAA: Instrument Flying Handbook (FAA-H-8083-15B)'), 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf', t('a large PDF; the ILS and the 3° glide path')],
+        [t('Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points'), 'https://www.movable-type.co.uk/scripts/latlong.html', t('the haversine formula')]] }"""
+
 
 if __name__ == '__main__':
-    install('nav', svg(), CSS, ENTRY, LABELS, 4, TERMS)
+    install('nav', svg(), CSS, ENTRY, LABELS, 4, TERMS, DEEP)

@@ -1677,3 +1677,138 @@ nwjyc3	menzil denklemi için uçak performansı bölümü
 om7u6f	Burada k = 1 ÷ (π e AR). En iyi oran, iki tür sürüklemenin eşit olduğu yerde elde edilir; bu da belirli bir kaldırma katsayısında olur: sıfır-kaldırma sürükleme katsayısının k'ya bölümünün karekökü.
 bzzhnb	Ağırlığınızın {n} katını hissedersiniz.
 rul2kr	Yolcu uçakları normal uçuşta nadiren 30° civarından fazla yatış yapar. 60°'de yük faktörü 2'dir.
+1trsxg7	sa
+19xprsh	Büyük daire mesafesi, 1. adım
+1beh35e	a eşittir delta fi bölü 2'nin sinüsünün karesi, artı kosinüs fi 1 çarpı kosinüs fi 2 çarpı delta lambda bölü 2'nin sinüsünün karesi
+1ijcedd	Haversinüs formülü. Bir küre üzerindeki iki yer arasındaki en kısa yol, merkezi Dünya'nın merkeziyle aynı olan bir çemberin, yani büyük dairenin bir parçasıdır. Bu ilk adım, iki enlem ve iki boylamdan 0 ile 1 arasında bir sayı hesaplar.
+193qypk	Büyük daire mesafesi, 2. adım
+1c0srkb	d eşittir 2 R çarpı a'nın karekökünün arksinüsü
+1cnzej1	İkinci adım bu sayıyı Dünya yüzeyi boyunca bir mesafeye çevirir. Düz bir haritada büyük daire eğri görünür ve rotası yol boyunca değişir.
+pp02pd	Rüzgâr üçgeni: düzeltme
+7paveg	W C A'nın sinüsü eşittir W çarpı teta w eksi T C'nin sinüsü, bölü T A S
+17hpupl	Yan rüzgârda rotasında kalmak için uçak burnunu biraz rüzgâra çevirir. Uçuş başı = TC + WCA.
+1kemp31	Rüzgâr üçgeni: yer sürati
+1t6pb0f	G S eşittir T A S çarpı kosinüs W C A eksi W çarpı teta w eksi T C'nin kosinüsü
+16n5e4o	Karşıdan esen rüzgâr uçağı yere göre yavaşlatır, arkadan esen rüzgâr hızlandırır. Hava hızı aynı kalır.
+1b16y20	60'ta 1 kuralı
+15xx1w7	y yaklaşık olarak d çarpı epsilon bölü 60'tır
+bg3tcx	Rotadan 1° sapmış uçarsanız 60 NM sonra yaklaşık 1 NM yana kaymış olursunuz. Pilotlar düzeltmeleri bu kuralla akıldan hesaplar.
+crr30l	3° süzülüş yolu
+13bkaah	h eşittir d çarpı 3 derecenin tanjantı
+nzp376	ILS yaklaşmasında uçak, pistten her deniz mili için yaklaşık 318 ft yüksektedir; pilotlar bunu 300'e yuvarlar. Dakikada feet olarak alçalma oranı, knot olarak yer süratinin yaklaşık 5 katıdır.
+udp36t	Enlem
+sltujy	Boylam
+1kijqsq	Dünya'nın yarıçapı, 6.371 km
+1ms3o1u	Mesafe
+14u46ed	0 ile 1 arasında bir ara değer
+15rkyv6	Gerçek rota: haritadaki çizginin yönü
+16mpv0i	Rüzgâr düzeltme açısı
+1rm3ujs	Rüzgârın estiği yön
+1sfgc74	Rüzgâr hızı
+rm5qd9	Yer sürati
+1ljj0x	Rotadan yana sapma mesafesi
+ckxz66	Rota hatası
+1q0nl74	Pistin üzerindeki yükseklik
+bf1rhk	Çözümlü örnek: İstanbul'dan Amsterdam'a
+1fqi511	İstanbul Havalimanı yaklaşık 41,3° K, 28,8° D'de, Amsterdam Schiphol ise yaklaşık 52,3° K, 4,8° D'dedir. Aralarındaki büyük daire 2.184 km (1.179 NM) uzunluğundadır ve başlangıçtaki rota yaklaşık 312°'dir.
+1bzdki4	Uçak 450 kt gerçek hava hızıyla seyirde; rüzgâr 270°'den 80 kt esiyor: sin WCA = 80 × sin(270° − 312°) ÷ 450, yani WCA ≈ −6,8°. Uçuş başı yaklaşık 305°'dir: burun rotanın 7° solunu gösterir.
+1kcpb6p	Yer sürati: GS = 450 × cos 6,8° − 80 × cos 42° ≈ 447 − 59 ≈ 387 kt. Rüzgârın çoğu uçağın karşısından eser.
+1uevxsn	Uçuş, rüzgârsız 2 sa 37 dk yerine havada yaklaşık 3 sa 3 dk sürer. Bu yalnızca seyir kısmıdır; taksi, tırmanış ve alçalmayla gerçek uçuş daha uzundur.
+1pzbh68	Büyük daire boyunca rota yavaş yavaş değişir ve gerçek rotalar yol noktasından yol noktasına hava yollarını izler; bu yüzden uçulan mesafe 2.184 km'den biraz daha uzundur.
+itk9uj	Hava hızını, rotayı ve rüzgârı değiştirin. Değerler çözümlü örnekten başlar; süre İstanbul–Amsterdam mesafesi içindir.
+1yoky9k	Rota
+clllth	Rüzgâr yönü
+f1ykk1	Rüzgâr düzeltmesi
+1d7femt	Süre, İstanbul–Amsterdam
+klw5oy	Rüzgâr bu rotayı tutmak için fazla güçlü.
+52pxm8	sola
+xjidwl	sağa
+1mtaweq	{w} kt karşı rüzgâr: uçuş, rüzgârsız duruma göre {m} dk daha uzun sürer.
+1eyizkq	{w} kt arka rüzgâr: uçuş, rüzgârsız duruma göre {m} dk daha kısa sürer.
+t03no4	Yan rüzgâr yok: uçak tam rotası boyunca ilerler.
+1x4c54b	Uçak, izinde kalmak için burnunu {a}° rüzgâra çevirir.
+7e5ywr	seyrüsefer bölümü: rüzgâr üçgeni
+tezyrk	FAA: Instrument Flying Handbook (FAA-H-8083-15B, İngilizce)
+u8xs30	büyük bir PDF; ILS ve 3° süzülüş yolu
+1xi1hfa	Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points (İngilizce)
+10a91tr	haversinüs formülü
+13hwds0	İtme kuvveti denklemi
+1axu6nf	F eşittir m nokta çarpı V e eksi V 0
+1vm76t5	Motor her saniye bir miktar hava kütlesi alır ve onu girdiğinden daha hızlı dışarı atar. İtme kuvveti, bu kütle debisi çarpı hız artışıdır. Yakıtın kendi küçük kütlesi burada hesaba katılmaz.
+sxa7ml	İtki verimi
+sqdmh6	eta p eşittir 2 bölü 1 artı V e bölü V 0
+opnfu7	Jet akımının enerjisinden uçağı ileri iten pay. Egzoz uçaktan yalnızca biraz daha hızlı olduğunda en yüksektir.
+y22wo	Jet akımında geride kalan güç
+1rdq7kd	P kayıp eşittir yarım m nokta çarpı V e eksi V 0'ın karesi
+1kye3tp	Motor her saniye arkasında hareket eden hava bırakır ve bu enerji kaybolur. Aynı itme kuvveti için hızlı, dar bir jet akımı, büyük ve yavaş bir akımdan çok daha fazlasını boşa harcar.
+vn3crb	B P R eşittir m nokta by-pass bölü m nokta çekirdek
+1g0ghlu	Çekirdekten geçen her kilogram havaya karşılık çekirdeğin etrafından ne kadar hava aktığı. İlk turbofanlarda bu oran yaklaşık 1'di; en yeni dar gövdeli uçak motorlarında yaklaşık 11 veya 12'dir.
+18dyzcp	Her saniye motordan geçen hava kütlesi
+1sox1mi	Egzoz hızı
+1pbua4k	Uçuş hızı
+ugvvoa	Çözümlü örnek: aynı itme kuvveti, iki yoldan
+1bhnka3	Seyirde, kaldırma kuvveti dersindeki yolcu uçağının sürüklemesine eşit bir itme kuvvetine ihtiyacı vardır: 687 kN ÷ 17 ≈ 40 kN, yani iki motorunun her biri için yaklaşık 20 kN. Uçak V_{0} = 250 m/s ile uçar.
+1v5xil8	Eski bir turbojet egzozunu yaklaşık 600 m/s hızla dışarı atar. Her kg/s hava 600 − 250 = 350 N verir, bu yüzden ṁ ≈ 57 kg/s gerekir. η_{p} = 2 ÷ (1 + 600 ÷ 250) ≈ 0,59 olur ve jet akımında yaklaşık 3,5 MW geride kalır.
+v9h46p	Yüksek by-pass oranlı bir turbofan çok daha fazla havayı daha yavaş hareket ettirir: ortalama yaklaşık 320 m/s. Her kg/s yalnızca 70 N verir, bu yüzden beş kat fazlası, ṁ ≈ 286 kg/s gerekir. η_{p} = 2 ÷ (1 + 320 ÷ 250) ≈ 0,88 olur ve yalnızca yaklaşık 0,7 MW boşa gider.
+1k8s9y0	İkisi de aynı faydalı işi yapar: F × V_{0} = 5 MW. Turbofan bunun için çok daha az yakıt yakar; fanların her yeni motorla büyümesinin nedeni budur.
+110c01p	600 ve 320 m/s yuvarlak, tipik değerlerdir. Bir turbofanın iki akımı vardır, sıcak çekirdek akımı ve serin by-pass havası; burada ikisinin ortalaması alınmıştır.
+1tlbrp0	Hızları ve itme kuvvetini değiştirin. Değerler çözümlü örnekteki turbofandan başlar.
+16i95qw	Gereken itme kuvveti
+1da3ht5	Her kg/s hava başına itme
+zsicsi	Gereken hava debisi
+1vrbwjl	Geride kalan güç
+8vpzlr	Jet akımı uçaktan hızlı değil, bu yüzden itme kuvveti vermez.
+1rxzexq	Faydalı güç
+1d94sxr	Uçak dururken jet akımının bütün enerjisi geride kalır: itki verimi sıfırdır, ama her kg/s hava başına itme kuvveti en yüksek değerindedir.
+wii4mh	Büyük, yavaş bir jet akımı: modern turbofanlar ve pervaneler yakıttan böyle tasarruf eder.
+nr0akg	Hızlı, dar bir jet akımı: yakıtın enerjisinin büyük kısmı egzozda geride kalır.
+1dja0u6	Egzoz hızını uçuş hızına yaklaştırırsanız verim artar, ama aynı itme kuvveti için daha fazla hava gerekir.
+n6ojpy	NASA Glenn Araştırma Merkezi: Thrust Equation (İngilizce)
+12dvxlr	NASA Glenn Araştırma Merkezi: Turbofan Thrust (İngilizce)
+199c8pj	by-pass oranı
+1ubdxf2	MIT Unified Engineering: Thermal and Propulsive Efficiency (İngilizce)
+17zngvq	MIT Unified Engineering: Implications of propulsive efficiency for engine design (İngilizce)
+xhexu7	itki bölümü
+7gt3o5	Basınç farkı
+1ua2uxc	delta p eşittir p kabin eksi p dış
+1l6lb2i	İki basınç da standart atmosferden gelir: kabininki kendi irtifasında, dışarıdaki seyir yüksekliğinde. 11 km'nin üzerinde basınç her kilometrede yaklaşık %15 düşer.
+chga88	Gövde kaplamasındaki çevresel gerilme
+6wo83f	sigma çevresel eşittir delta p çarpı r bölü t
+423wtl	Basınçlı bir silindirin kaplaması çevresi boyunca gerilir. Aynı basınçta daha geniş bir gövde ya da daha ince bir kaplama daha fazla gerilme taşır.
+11770oy	Kaplamadaki boyuna gerilme
+4wxl8d	sigma boyuna eşittir delta p çarpı r bölü 2 t
+czwamt	Gövde boyunca gerilme bunun yarısıdır; bu yüzden basınçlı bir gövde çevresi boyunca değil, uzunlamasına yarılmaya eğilimlidir.
+4vyd4b	Havadaki oksijen
+1ejrp5e	p O 2 eşittir 0,21 çarpı p
+cjhbr8	Havanın her zaman yaklaşık %21'i oksijendir. Basınç düştükçe, oran aynı kalsa da her nefeste daha az oksijen bulunur.
+482cu9	İçerisi ile dışarısı arasındaki basınç farkı
+1c360yl	Kaplamadaki gerilme: kesit yüzeyinin her metrekaresine düşen kuvvet
+cfczgz	Gövde yarıçapı
+v8l56	Kaplama kalınlığı
+1l4a7di	Oksijenin kısmi basıncı
+dkn3ir	Kurallar ve yorulma, sözle: yolcu uçaklarının sertifikasyon kuralları (CS 25.841 ve FAR 25.841), normal işletme koşullarında kabin irtifasının 8.000 ft'i, yani yaklaşık 2.400 m'yi aşmamasını ister. Kompozit yeni uçaklar bunu daha düşük, 6.000 ft civarında tutar. Yapı için asıl zorluk tek bir uçuş değil, binlercesidir: her uçuş, kaplamayı geren ve sonra gevşeten bir basınç döngüsüdür. Bu yüzden muayeneler, küçük çatlakları büyümeden bulmak için saatleri değil döngüleri sayar.
+adch3u	Çözümlü örnek: 12 km'de dar gövdeli bir uçak
+1k1be6e	Dışarıda, 12.000 m'de basınç yaklaşık 19,3 kPa'dır. Kabin 8.000 ft'te (2.438 m) tutulur; orada basınç yaklaşık 75,3 kPa'dır.
+iu19gk	Δp ≈ 75,3 − 19,3 ≈ 56 kPa, yani 0,56 bar ya da 8,1 psi: kaplamanın her metrekaresini dışarı doğru iten yaklaşık 5,7 ton.
+sb441z	Gövde yarıçapını yaklaşık 1,98 m, kaplamayı 1,6 mm kalınlığında alalım; bunlar belirli bir uçağın verisi değil, tipik değerlerdir: σ_{hoop} = 55 900 × 1,98 ÷ 0,0016 ≈ 69 MPa ve σ_{long} ≈ 35 MPa.
+nl0ny2	Yaygın bir kaplama alaşımı olan alüminyum 2024-T3, yaklaşık 345 MPa'da kalıcı olarak şekil değiştirmeye başlar; yani pay büyüktür. Zor olan, on binlerce uçuş boyunca yorulma ile gerilmenin toplandığı pencereler ve kapılardır.
+vgymk3	Oksijen: deniz seviyesinde p_{O₂} ≈ 21,2 kPa; 8.000 ft'teki kabinde ise yaklaşık 15,8 kPa, yani dörtte üçü kadar. Sağlıklı insanlar bunu pek fark etmez.
+5niyyr	Yükseklikleri ve gövdeyi değiştirin. Değerler çözümlü örnekten başlar.
+b4tdcw	Seyir yüksekliği
+8k5guh	Dış basınç
+52qaej	Kabin basıncı
+1yivtg6	Her m² üzerindeki yük
+1g7lal9	Çevresel gerilme
+1bin127	Boyuna gerilme
+7dgfit	Her nefesteki oksijen
+lap9pa	Kabin basıncı dışarıdaki havanınkinden düşük olurdu: basınçlandırmaya gerek yok.
+ddm62r	Kuralların normal uçuşta izin verdiği 8.000 ft'ten yüksek.
+qv89i2	Kaplama, alüminyum 2024-T3'ün kalıcı şekil değiştirmeye başladığı gerilmenin {p} kadarını taşır. Zor olan yorulmadır: her uçuşta bir basınç döngüsü.
+1y68vg	her yükseklikteki basınç
+18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B, İngilizce)
+t10hq5	büyük bir PDF; kabin çevre kontrolü bölümü
+17sv9bs	uçak sistemleri (basınçlı uçaklar) ve havacılık tıbbı etkenleri (hipoksi) bölümleri
+qkx6yv	EASA CS-25 ve FAA 14 CFR Part 25, madde 25.841: Pressurized cabins (İngilizce)
+1s6cju3	8.000 ft kabin irtifası kuralı
+1099oxf	T. H. G. Megson: Aircraft Structures for Engineering Students (Elsevier, İngilizce)
+7pvmo0	ince cidarlı basınçlı kaplar

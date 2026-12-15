@@ -104,6 +104,91 @@ has(ph.rows[0][1], '12,700 km', 'range calculator');
 has(ph.say, 'ultra-long', 'range calculator category');
 has(calc('phases', { f: 0 }).rows[0][1], '0 km', 'no fuel range');
 
+// Shared physics for batch 3: the stratosphere and the new helpers
+near(PHYS.isaP(10999.99), PHYS.isaP(11000.01), 1, 'pressure continuous at 11 km');
+near(PHYS.isaP(11000), 22632, 2, 'pressure at 11 km');
+near(PHYS.isaP(12000), 19330, 20, 'pressure at 12 km');
+near(PHYS.isaP(0), 101325, 1e-6, 'sea-level pressure');
+near(PHYS.etaP(250, 250), 1, 1e-12, 'propulsive efficiency 1 when the jet is as fast as the aircraft');
+near(PHYS.thrust(100, 250, 250), 0, 1e-12, 'no thrust when the jet is as fast as the aircraft');
+near(PHYS.etaP(600, 0), 0, 1e-12, 'propulsive efficiency 0 standing still');
+near(PHYS.gc(41.275, 28.752, 41.275, 28.752).d, 0, 1e-6, 'great circle from a point to itself');
+near(PHYS.gc(0, 0, 0, 90).c, 90, 1e-9, 'course due east along the equator');
+near(PHYS.gc(0, 0, 10, 0).c, 0, 1e-9, 'course due north');
+{ const w = PHYS.wind(450, 312, 270, 0); near(w.hdg, 312, 1e-9, 'no wind: heading = course'); near(w.gs, 450, 1e-9, 'no wind: GS = TAS'); }
+{ const w = PHYS.wind(100, 90, 0, 150); n++; assert.equal(w.ok, false, 'crosswind faster than the aircraft'); }
+{ const w = PHYS.wind(450, 0, 0, 80); near(w.gs, 370, 1e-9, 'pure headwind'); near(w.hdg, 0, 1e-9, 'pure headwind heading'); }
+{ const w = PHYS.wind(450, 0, 180, 80); near(w.gs, 530, 1e-9, 'pure tailwind'); }
+{ const w = PHYS.wind(450, 5, 90, 80); n++; assert.ok(w.wca > 0, 'wind from the right: point right'); }
+
+// Engines lesson: the same 20 kN, two ways
+near(20000 / (600 - 250), 57.1, 0.05, 'turbojet air flow');
+near(PHYS.etaP(600, 250), 0.59, 0.005, 'turbojet propulsive efficiency');
+near(0.5 * (20000 / 350) * 350 * 350 / 1e6, 3.5, 0.01, 'turbojet power left behind');
+near(20000 / (320 - 250), 286, 0.5, 'turbofan air flow');
+near(PHYS.etaP(320, 250), 0.88, 0.005, 'turbofan propulsive efficiency');
+near(0.5 * (20000 / 70) * 70 * 70 / 1e6, 0.7, 0.01, 'turbofan power left behind');
+near(687 / 17, 40, 0.5, 'cruise drag kN');
+const en = calc('engines');
+has(en.rows[1][1], '286 kg/s', 'engine calculator air flow');
+has(en.rows[2][1], '87.7%', 'engine calculator efficiency');
+has(en.rows[3][1], '0.7 MW', 'engine calculator power left behind');
+has(en.rows[4][1], '5.0 MW', 'engine calculator useful power');
+has(en.say, 'big, slow jet', 'engine calculator line');
+has(calc('engines', { ve: 600 }).rows[2][1], '58.8%', 'turbojet in the calculator');
+has(calc('engines', { ve: 600 }).say, 'fast, narrow jet', 'turbojet line');
+has(calc('engines', { ve: 200 }).say, 'no thrust', 'slow jet gives no thrust');
+has(calc('engines', { v0: 0 }).say, 'Standing still', 'standing still');
+
+// Press lesson: a narrow-body at 12 km, cabin at 8,000 ft
+const dp = PHYS.isaP(2438.4) - PHYS.isaP(12000);
+near(PHYS.isaP(2438.4), 75260, 50, 'cabin pressure at 8,000 ft');
+near(dp, 55900, 100, 'pressure difference');
+near(dp / 6894.76, 8.1, 0.05, 'pressure difference psi');
+near(dp / 9.81 / 1000, 5.7, 0.05, 'tonnes per square metre');
+near(PHYS.hoop(dp, 1.98, 0.0016) / 1e6, 69, 0.5, 'hoop stress');
+near(PHYS.hoop(dp, 1.98, 0.0016) / 2e6, 35, 0.5, 'lengthwise stress');
+near(0.21 * 101325 / 1000, 21.2, 0.1, 'oxygen at sea level');
+near(0.21 * PHYS.isaP(2438.4) / 1000, 15.8, 0.05, 'oxygen in the cabin');
+const pr = calc('press');
+has(pr.rows[0][1], '19.3 kPa', 'cabin calculator outside');
+has(pr.rows[1][1], '75.3 kPa', 'cabin calculator cabin');
+has(pr.rows[2][1], '8.1 psi', 'cabin calculator difference');
+has(pr.rows[3][1], '5.7 t', 'cabin calculator load');
+has(pr.rows[4][1], '69 MPa', 'cabin calculator hoop stress');
+has(pr.rows[5][1], '35 MPa', 'cabin calculator lengthwise stress');
+has(pr.rows[6][1], '74.3%', 'cabin calculator oxygen');
+has(pr.say, '20.1%', 'cabin calculator stress share');
+has(calc('press', { h: 2000, c: 8000 }).say, 'no pressurisation', 'cabin above the aircraft');
+has(calc('press', { h: 2000, c: 8000 }).rows[2][1], '0.0 kPa', 'no pressure difference');
+has(calc('press', { c: 9000 }).say, '8,000 ft', 'cabin too high');
+
+// Nav lesson: Istanbul to Amsterdam
+const g = PHYS.gc(41.275, 28.752, 52.308, 4.764);
+near(g.d / 1000, 2184, 1, 'IST–AMS distance km');
+near(g.d / 1852, 1179, 1, 'IST–AMS distance NM');
+near(g.c, 312, 0.5, 'IST–AMS initial course');
+const w = PHYS.wind(450, 312, 270, 80);
+near(w.wca, -6.8, 0.05, 'wind correction angle');
+near(w.hdg, 305, 0.5, 'heading');
+near(w.gs, 387, 0.5, 'ground speed');
+near(Math.sin(Math.PI / 180) * 60, 1.05, 0.005, '1-in-60 rule');
+near(1852 / 0.3048 * Math.tan(3 * Math.PI / 180), 318, 0.5, 'glide path ft per NM');
+const nv = calc('nav');
+has(nv.rows[0][1], '305°', 'wind calculator heading');
+has(nv.rows[1][1], '6.8° left', 'wind calculator correction');
+has(nv.rows[2][1], '387 kt', 'wind calculator ground speed');
+has(nv.rows[3][1], '3 h 3 min', 'wind calculator time');
+has(nv.say, 'headwind of 59 kt', 'wind calculator headwind');
+has(nv.say, '25 min longer', 'wind calculator time lost');
+has(calc('nav', { ws: 0 }).rows[0][1], '312°', 'calm: heading = course');
+has(calc('nav', { ws: 0 }).rows[3][1], '2 h 37 min', 'calm time');
+has(calc('nav', { ws: 0 }).say, 'No crosswind', 'calm line');
+has(calc('nav', { tas: 100, wd: 40, ws: 150 }).say, 'too strong', 'wind too strong');
+has(calc('nav', { tc: 90, wd: 270, ws: 100 }).say, 'tailwind of 100 kt', 'tailwind');
+has(calc('nav', { tc: 5, wd: 0, ws: 40 }).rows[0][1], '00', 'heading shown with three digits');
+has(U.hdg(360), '000°', 'heading 360 shown as 000');
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;

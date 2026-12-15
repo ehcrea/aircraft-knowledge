@@ -127,6 +127,45 @@ LABELS = ("en_fan: t('Fan'), en_comp: t('Compressor'), en_comb: t('Combustion ch
           "en_bang: t('Bang: fuel burns in the squeezed air'), en_blow: t('Blow: the hot gas spins the turbine'), "
           "en_byp: t('Most of the air goes round the core'), en_tp: t('Turboprop: the turbine turns a propeller'), "
           "en_prop: t('Propeller'), en_gear: t('Gearbox')")
+DEEP = r"""{
+      eqs: [
+        ['F = ṁ (V_{e} − V_{0})', t('The thrust equation'), t('F equals m dot times V e minus V 0'),
+          t('The engine takes in a mass of air every second and throws it out faster than it came in. The thrust is that mass flow times the gain in speed. The small mass of the fuel itself is left out here.')],
+        ['η_{p} = 2 ÷ (1 + V_{e} ÷ V_{0})', t('Propulsive efficiency'), t('eta p equals 2 divided by 1 plus V e over V 0'),
+          t('The share of the jet’s energy that pushes the aircraft along. It is highest when the exhaust is only a little faster than the aircraft.')],
+        ['P_{lost} = ½ ṁ (V_{e} − V_{0})^2', t('Power left behind in the jet'), t('P lost equals one half m dot times V e minus V 0 squared'),
+          t('Each second the engine leaves moving air behind it, and that energy is lost. A fast, narrow jet wastes far more than a big, slow one for the same thrust.')],
+        ['BPR = ṁ_{bypass} ÷ ṁ_{core}', t('Bypass ratio'), t('B P R equals m dot bypass divided by m dot core'),
+          t('How much air flows round the core for each kilogram that goes through it. Early turbofans had about 1; the newest narrow-body engines have about 11 or 12.')]],
+      sym: [['F', t('Thrust'), 'N'], ['ṁ', t('Mass of air through the engine each second'), 'kg/s'], ['V_{e}', t('Exhaust speed'), 'm/s'], ['V_{0}', t('Flight speed'), 'm/s'],
+        ['η_{p}', t('Propulsive efficiency'), '–'], ['P_{lost}', t('Power left behind in the jet'), 'W'], ['BPR', t('Bypass ratio'), '–']],
+      exH: t('Worked example: the same thrust, two ways'),
+      ex: [t('In cruise the airliner from the lift lesson needs thrust equal to its drag: 687 kN ÷ 17 ≈ 40 kN, so about 20 kN for each of its two engines. It flies at V_{0} = 250 m/s.'),
+        t('An old turbojet blows its exhaust out at about 600 m/s. Each kg/s of air gives 600 − 250 = 350 N, so it needs ṁ ≈ 57 kg/s. η_{p} = 2 ÷ (1 + 600 ÷ 250) ≈ 0.59, and about 3.5 MW is left behind in the jet.'),
+        t('A high-bypass turbofan moves much more air, more slowly: about 320 m/s on average. Each kg/s gives only 70 N, so it needs ṁ ≈ 286 kg/s, five times as much. η_{p} = 2 ÷ (1 + 320 ÷ 250) ≈ 0.88, and only about 0.7 MW is wasted.'),
+        t('Both do the same useful work, F × V_{0} = 5 MW. The turbofan burns much less fuel for it, which is why fans have grown bigger with every new engine.'),
+        t('600 and 320 m/s are round, typical values. A turbofan has two streams, the hot core and the cool bypass air; here they are averaged into one.')],
+      calc: { note: t('Change the speeds and the thrust. The values start at the turbofan in the worked example.'),
+        inputs: [{ k: 'v0', label: t('Flight speed'), min: 0, max: 300, step: 5, val: 250, unit: 'ms' },
+          { k: 've', label: t('Exhaust speed'), min: 100, max: 1000, step: 10, val: 320, unit: 'ms' },
+          { k: 'f', label: t('Thrust needed'), min: 1, max: 150, step: 1, val: 20, unit: 'kN' }],
+        run: (x, U) => { const dv = x.ve - x.v0;
+          if (dv <= 0) return { rows: [[t('Thrust per kg/s of air'), '0 N'], [t('Air flow needed'), '–'], [t('Propulsive efficiency'), '–'], [t('Power left behind'), '–']],
+            warn: true, say: t('The jet is no faster than the aircraft, so it gives no thrust.') };
+          const md = x.f * 1000 / dv, eta = U.P.etaP(x.ve, x.v0), lost = 0.5 * md * dv * dv;
+          return { rows: [[t('Thrust per kg/s of air'), U.nf(dv) + ' N'], [t('Air flow needed'), U.nf(md) + ' kg/s'],
+            [t('Propulsive efficiency'), U.pct(eta)], [t('Power left behind'), U.nf(lost / 1e6, 1) + ' MW'], [t('Useful power'), U.nf(x.f * x.v0 / 1000, 1) + ' MW']],
+            warn: false,
+            say: x.v0 === 0 ? t('Standing still, all the jet’s energy is left behind: the propulsive efficiency is zero, yet the thrust for each kg/s of air is at its highest.')
+              : eta > 0.85 ? t('A big, slow jet: the way modern turbofans and propellers save fuel.')
+              : eta < 0.65 ? t('A fast, narrow jet: much of the fuel’s energy is left behind in the exhaust.')
+              : t('Bring the exhaust speed closer to the flight speed and the efficiency rises, but you need more air for the same thrust.') }; } },
+      src: [[t('NASA Glenn Research Center: Thrust Equation'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/'],
+        [t('NASA Glenn Research Center: Turbofan Thrust'), 'https://www.grc.nasa.gov/www/k-12/airplane/turbfan.html', t('the bypass ratio')],
+        [t('MIT Unified Engineering: Thermal and Propulsive Efficiency'), 'https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node81.html'],
+        [t('MIT Unified Engineering: Implications of propulsive efficiency for engine design'), 'https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node82.html'],
+        [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapter on propulsion')]] }"""
+
 
 if __name__ == '__main__':
-    install('engines', svg(), CSS, ENTRY, LABELS, 6)
+    install('engines', svg(), CSS, ENTRY, LABELS, 6, (), DEEP)
