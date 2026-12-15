@@ -1677,3 +1677,138 @@ nwjyc3	het hoofdstuk over vliegtuigprestaties, voor de bereikvergelijking
 om7u6f	Hier is k = 1 ÷ (π e AR). De beste verhouding ligt waar beide soorten weerstand gelijk zijn, en dat gebeurt bij één bepaalde liftcoëfficiënt: de wortel uit de nul-liftweerstandscoëfficiënt gedeeld door k.
 bzzhnb	Je voelt {n} keer je gewicht.
 rul2kr	Verkeersvliegtuigen hellen bij normaal vliegen zelden meer dan ongeveer 30°. Bij 60° is de belastingsfactor 2.
+1trsxg7	u
+19xprsh	Grootcirkelafstand, stap 1
+1beh35e	a is de sinus kwadraat van delta phi gedeeld door 2, plus cosinus phi 1 maal cosinus phi 2 maal de sinus kwadraat van delta lambda gedeeld door 2
+1ijcedd	De haversineformule. De kortste weg tussen twee plaatsen op een bol is een deel van een grootcirkel, een cirkel met hetzelfde middelpunt als de aarde. Deze eerste stap berekent uit de twee breedtes en lengtes een getal tussen 0 en 1.
+193qypk	Grootcirkelafstand, stap 2
+1c0srkb	d is 2 R maal de arcsinus van de wortel uit a
+1cnzej1	De tweede stap maakt van dat getal een afstand langs het aardoppervlak. Op een platte kaart ziet de grootcirkel er gebogen uit, en de koers verandert onderweg.
+pp02pd	De winddriehoek: de correctie
+7paveg	sinus W C A is W maal de sinus van theta w min T C, gedeeld door T A S
+17hpupl	Om bij zijwind op koers te blijven, richt het vliegtuig de neus een beetje de wind in. Koers van de neus = TC + WCA.
+1kemp31	De winddriehoek: de grondsnelheid
+1t6pb0f	G S is T A S maal cosinus W C A min W maal de cosinus van theta w min T C
+16n5e4o	Tegenwind maakt het vliegtuig over de grond langzamer en meewind sneller. De luchtsnelheid blijft gelijk.
+1b16y20	De 1-op-60-regel
+15xx1w7	y is ongeveer d maal epsilon gedeeld door 60
+bg3tcx	Vlieg 1° naast de koers en na 60 NM zit je ongeveer 1 NM opzij. Piloten rekenen er correcties mee uit het hoofd uit.
+crr30l	Het glijpad van 3°
+13bkaah	h is d maal de tangens van 3 graden
+nzp376	Tijdens een ILS-nadering zit het vliegtuig voor elke zeemijl ongeveer 318 ft boven de baan; piloten ronden dat af op 300. De daalsnelheid in voet per minuut is ongeveer 5 keer de grondsnelheid in knopen.
+udp36t	Breedtegraad
+sltujy	Lengtegraad
+1kijqsq	Straal van de aarde, 6.371 km
+1ms3o1u	Afstand
+14u46ed	Een tussenwaarde, van 0 tot 1
+15rkyv6	Ware koers: de richting van de lijn op de kaart
+16mpv0i	Windcorrectiehoek
+1rm3ujs	Richting waar de wind vandaan komt
+1sfgc74	Windsnelheid
+rm5qd9	Grondsnelheid
+1ljj0x	Afstand naast de koers, opzij
+ckxz66	Koersfout
+1q0nl74	Hoogte boven de baan
+bf1rhk	Uitgewerkt voorbeeld: Istanbul naar Amsterdam
+1fqi511	Istanbul Airport ligt op ongeveer 41,3° NB, 28,8° OL, en Amsterdam Schiphol op ongeveer 52,3° NB, 4,8° OL. De grootcirkel ertussen is 2.184 km (1.179 NM) lang, en de koers bij het vertrek is ongeveer 312°.
+1bzdki4	Het vliegtuig kruist met een ware luchtsnelheid van 450 kt, met wind uit 270° van 80 kt: sin WCA = 80 × sin(270° − 312°) ÷ 450, dus WCA ≈ −6,8°. De koers van de neus is ongeveer 305°: de neus wijst 7° links van de koerslijn.
+1kcpb6p	Grondsnelheid: GS = 450 × cos 6,8° − 80 × cos 42° ≈ 447 − 59 ≈ 387 kt. De wind waait grotendeels tegen het vliegtuig in.
+1uevxsn	De vlucht duurt in de lucht ongeveer 3 u 3 min in plaats van 2 u 37 min zonder wind. Dat is alleen de kruisvlucht; met taxiën, klimmen en dalen duurt de echte vlucht langer.
+1pzbh68	Langs een grootcirkel verandert de koers langzaam, en echte routes volgen luchtwegen van waypoint naar waypoint, dus de gevlogen afstand is iets langer dan 2.184 km.
+itk9uj	Verander de luchtsnelheid, de koers en de wind. De waarden beginnen bij het uitgewerkte voorbeeld; de tijd geldt voor de afstand Istanbul–Amsterdam.
+1yoky9k	Koers
+clllth	Wind uit
+f1ykk1	Windcorrectie
+1d7femt	Tijd, Istanbul–Amsterdam
+klw5oy	De wind is te sterk om deze koers te houden.
+52pxm8	links
+xjidwl	rechts
+1mtaweq	Tegenwind van {w} kt: de vlucht duurt {m} min langer dan zonder wind.
+1eyizkq	Meewind van {w} kt: de vlucht duurt {m} min korter dan zonder wind.
+t03no4	Geen zijwind: het vliegtuig wijst recht langs zijn koers.
+1x4c54b	Het vliegtuig wijst {a}° de wind in om op zijn track te blijven.
+7e5ywr	het hoofdstuk over navigatie: de winddriehoek
+tezyrk	FAA: Instrument Flying Handbook (FAA-H-8083-15B, Engels)
+u8xs30	een grote pdf; het ILS en het glijpad van 3°
+1xi1hfa	Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points (Engels)
+10a91tr	de haversineformule
+13hwds0	De stuwkrachtvergelijking
+1axu6nf	F is m punt maal V e min V 0
+1vm76t5	De motor neemt elke seconde een massa lucht op en blaast die sneller uit dan ze binnenkwam. De stuwkracht is die massastroom maal de snelheidswinst. De kleine massa van de brandstof zelf laten we hier weg.
+sxa7ml	Voortstuwingsrendement
+sqdmh6	eta p is 2 gedeeld door 1 plus V e gedeeld door V 0
+opnfu7	Het deel van de energie van de straal dat het vliegtuig vooruit duwt. Het is het hoogst als de uitlaatstraal maar een beetje sneller is dan het vliegtuig.
+y22wo	Vermogen dat in de straal achterblijft
+1rdq7kd	P verloren is een half m punt maal V e min V 0 in het kwadraat
+1kye3tp	Elke seconde laat de motor bewegende lucht achter zich, en die energie gaat verloren. Een snelle, smalle straal verspilt voor dezelfde stuwkracht veel meer dan een grote, langzame.
+vn3crb	B P R is m punt bypass gedeeld door m punt kern
+1g0ghlu	Hoeveel lucht er om de kern heen stroomt voor elke kilogram die erdoorheen gaat. De eerste turbofans hadden ongeveer 1; de nieuwste motoren voor smalrompvliegtuigen hebben ongeveer 11 of 12.
+18dyzcp	Massa lucht die elke seconde door de motor gaat
+1sox1mi	Uitlaatsnelheid
+1pbua4k	Vliegsnelheid
+ugvvoa	Uitgewerkt voorbeeld: dezelfde stuwkracht, op twee manieren
+1bhnka3	In kruisvlucht heeft het verkeersvliegtuig uit de les over lift een stuwkracht nodig die gelijk is aan zijn weerstand: 687 kN ÷ 17 ≈ 40 kN, dus ongeveer 20 kN voor elk van zijn twee motoren. Het vliegt met V_{0} = 250 m/s.
+1v5xil8	Een oude turbojet blaast zijn uitlaatgassen uit met ongeveer 600 m/s. Elke kg/s lucht geeft 600 − 250 = 350 N, dus hij heeft ṁ ≈ 57 kg/s nodig. η_{p} = 2 ÷ (1 + 600 ÷ 250) ≈ 0,59, en ongeveer 3,5 MW blijft achter in de straal.
+v9h46p	Een turbofan met hoge bypassverhouding verplaatst veel meer lucht, langzamer: gemiddeld ongeveer 320 m/s. Elke kg/s geeft maar 70 N, dus hij heeft ṁ ≈ 286 kg/s nodig, vijf keer zoveel. η_{p} = 2 ÷ (1 + 320 ÷ 250) ≈ 0,88, en maar ongeveer 0,7 MW gaat verloren.
+1k8s9y0	Beide leveren hetzelfde nuttige werk, F × V_{0} = 5 MW. De turbofan verbrandt er veel minder brandstof voor, en daarom zijn de fans met elke nieuwe motor groter geworden.
+110c01p	600 en 320 m/s zijn ronde, typische waarden. Een turbofan heeft twee stromen, de hete kern en de koele bypasslucht; hier zijn ze tot één gemiddeld.
+1tlbrp0	Verander de snelheden en de stuwkracht. De waarden beginnen bij de turbofan uit het uitgewerkte voorbeeld.
+16i95qw	Benodigde stuwkracht
+1da3ht5	Stuwkracht per kg/s lucht
+zsicsi	Benodigde luchtstroom
+1vrbwjl	Achtergelaten vermogen
+8vpzlr	De straal is niet sneller dan het vliegtuig, dus hij geeft geen stuwkracht.
+1rxzexq	Nuttig vermogen
+1d94sxr	Stilstaand blijft alle energie van de straal achter: het voortstuwingsrendement is nul, en toch is de stuwkracht per kg/s lucht het hoogst.
+wii4mh	Een grote, langzame straal: zo besparen moderne turbofans en propellers brandstof.
+nr0akg	Een snelle, smalle straal: veel van de energie van de brandstof blijft achter in de uitlaat.
+1dja0u6	Breng de uitlaatsnelheid dichter bij de vliegsnelheid en het rendement stijgt, maar je hebt meer lucht nodig voor dezelfde stuwkracht.
+n6ojpy	NASA Glenn Research Center: Thrust Equation (Engels)
+12dvxlr	NASA Glenn Research Center: Turbofan Thrust (Engels)
+199c8pj	de bypassverhouding
+1ubdxf2	MIT Unified Engineering: Thermal and Propulsive Efficiency (Engels)
+17zngvq	MIT Unified Engineering: Implications of propulsive efficiency for engine design (Engels)
+xhexu7	het hoofdstuk over voortstuwing
+7gt3o5	Drukverschil
+1ua2uxc	delta p is p cabine min p buiten
+1l6lb2i	Beide drukken komen uit de standaardatmosfeer: die van de cabine op haar eigen hoogte, die buiten op de kruishoogte. Boven 11 km daalt de druk met ongeveer 15 % per kilometer.
+chga88	Ringspanning in de huid
+6wo83f	sigma ring is delta p maal r gedeeld door t
+423wtl	De huid van een cilinder onder druk wordt rondom uitgerekt. Een bredere romp of een dunnere huid krijgt bij dezelfde druk meer spanning.
+11770oy	Langsspanning in de huid
+4wxl8d	sigma langs is delta p maal r gedeeld door 2 t
+czwamt	In de lengte van de romp is de spanning half zo groot, dus een romp onder druk scheurt eerder in de lengte dan rondom.
+4vyd4b	Zuurstof in de lucht
+1ejrp5e	p O 2 is 0,21 maal p
+cjhbr8	Lucht bestaat altijd voor ongeveer 21 % uit zuurstof. Bij minder druk bevat elke ademteug minder zuurstof, ook al blijft het aandeel gelijk.
+482cu9	Drukverschil tussen binnen en buiten
+1c360yl	Spanning in de huid: kracht op elke vierkante meter van de snijrand
+cfczgz	Rompstraal
+v8l56	Huiddikte
+1l4a7di	Partiële zuurstofdruk
+dkn3ir	Regels en vermoeiing, in woorden: de certificatieregels voor verkeersvliegtuigen (CS 25.841 en FAR 25.841) zeggen dat de cabinehoogte onder normale omstandigheden niet hoger mag zijn dan 8.000 ft, ongeveer 2.400 m. Nieuwere vliegtuigen van composiet houden haar lager, rond 6.000 ft. De echte uitdaging voor de constructie is niet één vlucht maar duizenden: elke vlucht is een drukcyclus die de huid oprekt en weer laat ontspannen. Daarom tellen inspecties cycli, geen uren, om kleine scheurtjes te vinden voordat ze groeien.
+adch3u	Uitgewerkt voorbeeld: een smalrompvliegtuig op 12 km
+1k1be6e	Buiten, op 12.000 m, is de druk ongeveer 19,3 kPa. De cabine wordt op 8.000 ft (2.438 m) gehouden, waar de druk ongeveer 75,3 kPa is.
+iu19gk	Δp ≈ 75,3 − 19,3 ≈ 56 kPa, dat is 0,56 bar of 8,1 psi: ongeveer 5,7 ton die op elke vierkante meter huid naar buiten duwt.
+sb441z	Neem een rompstraal van ongeveer 1,98 m en een huid van 1,6 mm dik, typische waarden en geen gegevens van één vliegtuig: σ_{hoop} = 55 900 × 1,98 ÷ 0,0016 ≈ 69 MPa, en σ_{long} ≈ 35 MPa.
+nl0ny2	Een veelgebruikte huidlegering, aluminium 2024-T3, begint bij ongeveer 345 MPa blijvend te vervormen, dus de marge is groot. Het moeilijke deel is vermoeiing over tienduizenden vluchten, en de ramen en deuren, waar de spanning zich ophoopt.
+vgymk3	Zuurstof: op zeeniveau is p_{O₂} ≈ 21,2 kPa; in de cabine op 8.000 ft ongeveer 15,8 kPa, driekwart daarvan. Gezonde mensen merken het nauwelijks.
+5niyyr	Verander de hoogtes en de romp. De waarden beginnen bij het uitgewerkte voorbeeld.
+b4tdcw	Kruishoogte
+8k5guh	Druk buiten
+52qaej	Druk in de cabine
+1yivtg6	Last op elke m²
+1g7lal9	Ringspanning
+1bin127	Langsspanning
+7dgfit	Zuurstof per ademteug
+lap9pa	De cabine zou een lagere druk hebben dan de lucht buiten: drukregeling is niet nodig.
+ddm62r	Hoger dan de 8.000 ft die de regels bij normaal vliegen toestaan.
+qv89i2	De huid draagt {p} van de spanning waarbij aluminium 2024-T3 blijvend begint te vervormen. Het moeilijke deel is vermoeiing: elke vlucht een drukcyclus.
+1y68vg	de druk op elke hoogte
+18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B, Engels)
+t10hq5	een grote pdf; het hoofdstuk over de klimaatregeling van de cabine
+17sv9bs	de hoofdstukken over vliegtuigsystemen (drukcabines) en over luchtvaartgeneeskundige factoren (hypoxie)
+qkx6yv	EASA CS-25 en FAA 14 CFR Part 25, artikel 25.841: Pressurized cabins (Engels)
+1s6cju3	de regel voor een cabinehoogte van 8.000 ft
+1099oxf	T. H. G. Megson: Aircraft Structures for Engineering Students (Elsevier, Engels)
+7pvmo0	dunwandige drukvaten

@@ -7,6 +7,7 @@ cegybp	Parts
 19g1wuo	Turn on JavaScript to see the interactive drawings and animations.
 16xsu2q	km/h
 wmuhxg	ft/min
+1trsxg7	h
 1jxbmtz	min
 158puyo	Go deeper
 3d511b	equations, a worked example and a calculator
@@ -269,6 +270,61 @@ jjlr1e	Airliners fly along routes made of waypoints: named points on the map, jo
 s5lhzm	The aircraft knows its position from satellites (GPS), to within a few metres, and from its inertial system: gyros and accelerometers that feel every movement and need no outside help at all. Each one checks the other.
 1o0ooxy	The ILS
 hs1p5v	In cloud or fog, an instrument landing system guides the aircraft down. One radio beam, the localizer, lines it up with the runway; another, the glide slope, keeps it on a path about 3 degrees steep. Many airliners can even land themselves this way.
+19xprsh	Great-circle distance, step 1
+1beh35e	a equals sine squared of delta phi over 2, plus cosine phi 1 times cosine phi 2 times sine squared of delta lambda over 2
+1ijcedd	The haversine formula. The shortest way between two places on a sphere is part of a great circle, a circle with the same centre as the Earth. This first step works out a number between 0 and 1 from the two latitudes and longitudes.
+193qypk	Great-circle distance, step 2
+1c0srkb	d equals 2 R times the arcsine of the square root of a
+1cnzej1	The second step turns that number into a distance along the Earth’s surface. On a flat map the great circle looks curved, and its course changes along the way.
+pp02pd	The wind triangle: the correction
+7paveg	sine of W C A equals W times sine of theta w minus T C, divided by T A S
+17hpupl	To stay on its course in a crosswind the aircraft points a little into the wind. Heading = TC + WCA.
+1kemp31	The wind triangle: the ground speed
+1t6pb0f	G S equals T A S times cosine W C A minus W times cosine of theta w minus T C
+16n5e4o	A headwind slows the aircraft over the ground and a tailwind speeds it up. The airspeed stays the same.
+1b16y20	The 1-in-60 rule
+15xx1w7	y is about d times epsilon divided by 60
+bg3tcx	Fly 1° off course and after 60 NM you are about 1 NM off to the side. Pilots use it to work out corrections in their heads.
+crr30l	The 3° glide path
+13bkaah	h equals d times the tangent of 3 degrees
+nzp376	On an ILS approach the aircraft is about 318 ft above the runway for every nautical mile, which pilots round to 300. The rate of descent in feet per minute is about 5 times the ground speed in knots.
+udp36t	Latitude
+sltujy	Longitude
+1kijqsq	Radius of the Earth, 6,371 km
+1ms3o1u	Distance
+14u46ed	An in-between value, from 0 to 1
+15rkyv6	True course: the direction of the line on the map
+16mpv0i	Wind correction angle
+1rm3ujs	Direction the wind blows from
+1sfgc74	Wind speed
+rm5qd9	Ground speed
+1ljj0x	Distance off course, to the side
+ckxz66	Course error
+1q0nl74	Height above the runway
+bf1rhk	Worked example: Istanbul to Amsterdam
+1fqi511	Istanbul Airport lies at about 41.3° N, 28.8° E, and Amsterdam Schiphol at about 52.3° N, 4.8° E. The great circle between them is 2,184 km (1,179 NM) long, and the course at the start is about 312°.
+1bzdki4	The aircraft cruises at a true airspeed of 450 kt, with the wind from 270° at 80 kt: sin WCA = 80 × sin(270° − 312°) ÷ 450, so WCA ≈ −6.8°. The heading is about 305°: the nose points 7° left of the course.
+1kcpb6p	Ground speed: GS = 450 × cos 6.8° − 80 × cos 42° ≈ 447 − 59 ≈ 387 kt. Most of the wind blows against the aircraft.
+1uevxsn	The flight takes about 3 h 3 min in the air instead of 2 h 37 min with no wind. That is the cruise only; with taxiing, climb and descent the real flight is longer.
+1pzbh68	Along a great circle the course slowly changes, and real routes follow airways from waypoint to waypoint, so the distance flown is a little longer than 2,184 km.
+itk9uj	Change the airspeed, the course and the wind. The values start at the worked example; the time is for the Istanbul–Amsterdam distance.
+1yoky9k	Course
+clllth	Wind from
+1xz14fp	Heading
+f1ykk1	Wind correction
+1d7femt	Time, Istanbul–Amsterdam
+klw5oy	The wind is too strong to hold this course.
+52pxm8	left
+xjidwl	right
+1mtaweq	A headwind of {w} kt: the flight takes {m} min longer than with no wind.
+1eyizkq	A tailwind of {w} kt: the flight takes {m} min less than with no wind.
+t03no4	No crosswind: the aircraft points straight along its course.
+1x4c54b	The aircraft points {a}° into the wind to stay on its track.
+7e5ywr	the chapter on navigation: the wind triangle
+tezyrk	FAA: Instrument Flying Handbook (FAA-H-8083-15B)
+u8xs30	a large PDF; the ILS and the 3° glide path
+1xi1hfa	Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points
+10a91tr	the haversine formula
 ve6dmp	Inside a jet engine
 19v708b	Suck
 1m84ri6	A jet engine works in four strokes: suck, squeeze, bang, blow. First the big fan at the front draws in a huge amount of air, more than a tonne every second on a large engine at take-off.
@@ -282,6 +338,44 @@ ve6dmp	Inside a jet engine
 17wgugy	Most of the air the fan moves never enters the core: it flows around it through the bypass duct, up to ten times as much as goes through the core. This cooler, slower air makes most of the thrust, and it is quieter and saves fuel.
 1unea5t	The turboprop
 1t0burt	A turboprop has the same kind of core, but its turbine turns a propeller instead of a fan, through a gearbox that slows it down. Propellers work very well at the lower speeds and heights of short regional flights.
+13hwds0	The thrust equation
+1axu6nf	F equals m dot times V e minus V 0
+1vm76t5	The engine takes in a mass of air every second and throws it out faster than it came in. The thrust is that mass flow times the gain in speed. The small mass of the fuel itself is left out here.
+sxa7ml	Propulsive efficiency
+sqdmh6	eta p equals 2 divided by 1 plus V e over V 0
+opnfu7	The share of the jet’s energy that pushes the aircraft along. It is highest when the exhaust is only a little faster than the aircraft.
+y22wo	Power left behind in the jet
+1rdq7kd	P lost equals one half m dot times V e minus V 0 squared
+1kye3tp	Each second the engine leaves moving air behind it, and that energy is lost. A fast, narrow jet wastes far more than a big, slow one for the same thrust.
+13bqzeq	Bypass ratio
+vn3crb	B P R equals m dot bypass divided by m dot core
+1g0ghlu	How much air flows round the core for each kilogram that goes through it. Early turbofans had about 1; the newest narrow-body engines have about 11 or 12.
+18dyzcp	Mass of air through the engine each second
+1sox1mi	Exhaust speed
+1pbua4k	Flight speed
+ugvvoa	Worked example: the same thrust, two ways
+1bhnka3	In cruise the airliner from the lift lesson needs thrust equal to its drag: 687 kN ÷ 17 ≈ 40 kN, so about 20 kN for each of its two engines. It flies at V_{0} = 250 m/s.
+1v5xil8	An old turbojet blows its exhaust out at about 600 m/s. Each kg/s of air gives 600 − 250 = 350 N, so it needs ṁ ≈ 57 kg/s. η_{p} = 2 ÷ (1 + 600 ÷ 250) ≈ 0.59, and about 3.5 MW is left behind in the jet.
+v9h46p	A high-bypass turbofan moves much more air, more slowly: about 320 m/s on average. Each kg/s gives only 70 N, so it needs ṁ ≈ 286 kg/s, five times as much. η_{p} = 2 ÷ (1 + 320 ÷ 250) ≈ 0.88, and only about 0.7 MW is wasted.
+1k8s9y0	Both do the same useful work, F × V_{0} = 5 MW. The turbofan burns much less fuel for it, which is why fans have grown bigger with every new engine.
+110c01p	600 and 320 m/s are round, typical values. A turbofan has two streams, the hot core and the cool bypass air; here they are averaged into one.
+1tlbrp0	Change the speeds and the thrust. The values start at the turbofan in the worked example.
+16i95qw	Thrust needed
+1da3ht5	Thrust per kg/s of air
+zsicsi	Air flow needed
+1vrbwjl	Power left behind
+8vpzlr	The jet is no faster than the aircraft, so it gives no thrust.
+1rxzexq	Useful power
+1d94sxr	Standing still, all the jet’s energy is left behind: the propulsive efficiency is zero, yet the thrust for each kg/s of air is at its highest.
+wii4mh	A big, slow jet: the way modern turbofans and propellers save fuel.
+nr0akg	A fast, narrow jet: much of the fuel’s energy is left behind in the exhaust.
+1dja0u6	Bring the exhaust speed closer to the flight speed and the efficiency rises, but you need more air for the same thrust.
+n6ojpy	NASA Glenn Research Center: Thrust Equation
+12dvxlr	NASA Glenn Research Center: Turbofan Thrust
+199c8pj	the bypass ratio
+1ubdxf2	MIT Unified Engineering: Thermal and Propulsive Efficiency
+17zngvq	MIT Unified Engineering: Implications of propulsive efficiency for engine design
+xhexu7	the chapter on propulsion
 13vmqai	Air to breathe up high
 p99jpu	Thin air
 fxowak	At a cruising height of 11 km the air is thin and cold: about a quarter of the pressure at sea level and around −55 °C. Higher than the tallest mountains, it is far too thin to breathe for long.
@@ -293,6 +387,50 @@ dskado	A metal balloon
 14iyuro	With more pressure inside than out, the fuselage is pushed outwards like a balloon, with about 5 tonnes on every square metre of skin. The round shape, the frames and the pressure bulkhead at the back are built to take this on every flight.
 12cjmkm	If the pressure is lost
 27njuc	If the cabin loses its pressure, oxygen masks drop from above the seats: put yours on before helping others. The pilots put on their own masks and descend quickly to about 3 km, where the air is thick enough to breathe.
+7gt3o5	Pressure difference
+1ua2uxc	delta p equals p cabin minus p outside
+1l6lb2i	Both pressures come from the standard atmosphere: the cabin at its own altitude, the outside at the cruising height. Above 11 km the pressure falls by about 15% for every kilometre.
+chga88	Hoop stress in the skin
+6wo83f	sigma hoop equals delta p times r divided by t
+423wtl	The skin of a pressurised cylinder is pulled round its circumference. A wider fuselage or a thinner skin carries more stress for the same pressure.
+11770oy	Lengthwise stress in the skin
+4wxl8d	sigma long equals delta p times r divided by 2 t
+czwamt	Along the fuselage the stress is half as big, so a pressurised fuselage tends to split along its length, not round it.
+4vyd4b	Oxygen in the air
+1ejrp5e	p O 2 equals 0.21 times p
+cjhbr8	The air is always about 21% oxygen. With less pressure each breath holds less oxygen, even though the share stays the same.
+482cu9	Pressure difference between inside and outside
+1c360yl	Stress in the skin: force on each square metre of its cut edge
+cfczgz	Fuselage radius
+v8l56	Skin thickness
+1l4a7di	Partial pressure of oxygen
+dkn3ir	Rules and fatigue, in words: the certification rules for airliners (CS 25.841 and FAR 25.841) say the cabin altitude must be no more than 8,000 ft, about 2,400 m, under normal operating conditions. Newer composite aircraft keep it lower, near 6,000 ft. The real challenge for the structure is not one flight but thousands: each flight is one pressure cycle that stretches the skin and lets it relax, so inspections count cycles, not hours, to find small cracks before they grow.
+adch3u	Worked example: a narrow-body at 12 km
+1k1be6e	Outside at 12,000 m the pressure is about 19.3 kPa. The cabin is held at 8,000 ft (2,438 m), where it is about 75.3 kPa.
+iu19gk	Δp ≈ 75.3 − 19.3 ≈ 56 kPa, that is 0.56 bar or 8.1 psi: about 5.7 tonnes pushing outwards on every square metre of skin.
+sb441z	Take a fuselage radius of about 1.98 m and a skin 1.6 mm thick, typical values rather than one aircraft’s data: σ_{hoop} = 55 900 × 1.98 ÷ 0.0016 ≈ 69 MPa, and σ_{long} ≈ 35 MPa.
+nl0ny2	A common skin alloy, aluminium 2024-T3, starts to bend for good at about 345 MPa, so the margin is large. The hard part is fatigue over tens of thousands of flights, and the windows and doors, where the stress gathers.
+vgymk3	Oxygen: at sea level p_{O₂} ≈ 21.2 kPa; in the cabin at 8,000 ft it is about 15.8 kPa, three quarters as much. Healthy people hardly notice.
+5niyyr	Change the heights and the fuselage. The values start at the worked example.
+b4tdcw	Cruising height
+wctulg	Cabin altitude
+8k5guh	Pressure outside
+52qaej	Pressure in the cabin
+1yivtg6	Load on each m²
+1g7lal9	Hoop stress
+1bin127	Lengthwise stress
+7dgfit	Oxygen in each breath
+lap9pa	The cabin would be at lower pressure than the air outside: no pressurisation is needed.
+ddm62r	Higher than the 8,000 ft the rules allow in normal flight.
+qv89i2	The skin carries {p} of the stress at which aluminium 2024-T3 starts to bend for good. The hard part is fatigue: one pressure cycle every flight.
+1y68vg	the pressure at each height
+18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B)
+t10hq5	a large PDF; the chapter on cabin environmental control
+17sv9bs	the chapters on aircraft systems (pressurised aircraft) and on aeromedical factors (hypoxia)
+qkx6yv	EASA CS-25 and FAA 14 CFR Part 25, section 25.841: Pressurized cabins
+1s6cju3	the 8,000 ft cabin altitude rule
+1099oxf	T. H. G. Megson: Aircraft Structures for Engineering Students (Elsevier)
+7pvmo0	thin-walled pressure vessels
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -380,7 +518,6 @@ f18jao	The {craft} is about as long as a bus ({len}).
 dp7pq5	Throttle
 mtpaxz	Flaps
 192q8xj	Bank
-1xz14fp	Heading
 ikr0w0	Up
 1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
 scohbx	Paused. Press P to fly on
@@ -717,7 +854,6 @@ hsxszi	Control surfaces
 100tu60	Engines
 d2y4ms	Turbofan
 1no0o59	A jet engine with a large fan in front, driven by a turbine at the back. Almost every airliner uses them.
-13bqzeq	Bypass ratio
 i0imbz	How much of the air from the fan flows round the core of a turbofan for every part that goes through it. The newest airliner engines have a ratio of 10 to 12: quieter and thriftier.
 879xpw	The push of the engines. A jet engine throws a large mass of air backwards, and the reaction pushes the aircraft forward.
 456b2z	Nacelle
@@ -795,14 +931,6 @@ n7ma9p	Ice building up on an aircraft that flies through cloud or rain at temper
 1pca1mv	The paved area of an airport where aircraft park to board passengers, load bags and take on fuel. At small airports passengers walk across it to the aircraft.
 1cxt3pi	Regional aircraft
 1ex0zu7	A small airliner, with about 30 to 100 seats, that links smaller cities with each other and with the big hub airports on flights of an hour or two.
-1gk617e	Waypoint
-11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
-xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
-1frccuh	Instrument landing system (ILS)
-1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
-wctulg	Cabin altitude
-zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
-thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 1ymwgma	Double-deck
 n44sbg	An airliner with two passenger decks, one above the other, joined by stairs. It carries far more people from the same length of runway and the same parking space at the gate.
 lch88m	Wake turbulence
@@ -898,6 +1026,13 @@ nhu0bl	Airfoil
 4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
+zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
+thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
+1gk617e	Waypoint
+11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
+xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
+1frccuh	Instrument landing system (ILS)
+1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

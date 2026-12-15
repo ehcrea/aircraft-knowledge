@@ -1677,3 +1677,138 @@ nwjyc3	das Kapitel über Flugleistungen, für die Reichweitengleichung
 om7u6f	Hier ist k = 1 ÷ (π e AR). Das beste Verhältnis liegt dort, wo beide Widerstandsarten gleich sind, und das geschieht bei einem bestimmten Auftriebsbeiwert: der Wurzel aus dem Nullwiderstandsbeiwert geteilt durch k.
 bzzhnb	Du spürst das {n}-Fache deines Gewichts.
 rul2kr	Verkehrsflugzeuge fliegen im normalen Betrieb selten mehr als etwa 30° Querneigung. Bei 60° ist das Lastvielfache 2.
+1trsxg7	h
+19xprsh	Großkreisentfernung, Schritt 1
+1beh35e	a ist gleich Sinus Quadrat von Delta Phi halbe, plus Kosinus Phi 1 mal Kosinus Phi 2 mal Sinus Quadrat von Delta Lambda halbe
+1ijcedd	Die Haversine-Formel. Der kürzeste Weg zwischen zwei Orten auf einer Kugel ist Teil eines Großkreises, eines Kreises mit demselben Mittelpunkt wie die Erde. Dieser erste Schritt berechnet aus den beiden Breiten und Längen eine Zahl zwischen 0 und 1.
+193qypk	Großkreisentfernung, Schritt 2
+1c0srkb	d ist gleich 2 R mal Arkussinus der Wurzel aus a
+1cnzej1	Der zweite Schritt macht aus dieser Zahl eine Entfernung entlang der Erdoberfläche. Auf einer flachen Karte sieht der Großkreis gebogen aus, und sein Kurs ändert sich unterwegs.
+pp02pd	Das Winddreieck: die Korrektur
+7paveg	Sinus W C A ist gleich W mal Sinus von Theta w minus T C, geteilt durch T A S
+17hpupl	Um bei Seitenwind auf Kurs zu bleiben, dreht das Flugzeug die Nase etwas in den Wind. Steuerkurs = TC + WCA.
+1kemp31	Das Winddreieck: die Geschwindigkeit über Grund
+1t6pb0f	G S ist gleich T A S mal Kosinus W C A minus W mal Kosinus von Theta w minus T C
+16n5e4o	Gegenwind macht das Flugzeug über Grund langsamer, Rückenwind schneller. Die Fluggeschwindigkeit bleibt gleich.
+1b16y20	Die 1:60-Regel
+15xx1w7	y ist ungefähr d mal Epsilon geteilt durch 60
+bg3tcx	Fliegt man 1° neben dem Kurs, ist man nach 60 NM etwa 1 NM seitlich versetzt. Piloten rechnen damit Korrekturen im Kopf aus.
+crr30l	Der 3°-Gleitpfad
+13bkaah	h ist gleich d mal Tangens von 3 Grad
+nzp376	Beim ILS-Anflug ist das Flugzeug für jede Seemeile etwa 318 ft über der Piste, was Piloten auf 300 runden. Die Sinkrate in Fuß pro Minute ist etwa 5-mal die Geschwindigkeit über Grund in Knoten.
+udp36t	Geografische Breite
+sltujy	Geografische Länge
+1kijqsq	Erdradius, 6.371 km
+1ms3o1u	Entfernung
+14u46ed	Ein Zwischenwert, von 0 bis 1
+15rkyv6	Rechtweisender Kurs: die Richtung der Linie auf der Karte
+16mpv0i	Luvwinkel
+1rm3ujs	Richtung, aus der der Wind weht
+1sfgc74	Windgeschwindigkeit
+rm5qd9	Geschwindigkeit über Grund
+1ljj0x	Seitlicher Abstand vom Kurs
+ckxz66	Kursfehler
+1q0nl74	Höhe über der Piste
+bf1rhk	Rechenbeispiel: Istanbul nach Amsterdam
+1fqi511	Der Flughafen Istanbul liegt bei etwa 41,3° N, 28,8° O, Amsterdam Schiphol bei etwa 52,3° N, 4,8° O. Der Großkreis zwischen ihnen ist 2.184 km (1.179 NM) lang, und der Kurs am Anfang beträgt etwa 312°.
+1bzdki4	Das Flugzeug fliegt mit einer wahren Fluggeschwindigkeit von 450 kt, der Wind kommt aus 270° mit 80 kt: sin WCA = 80 × sin(270° − 312°) ÷ 450, also WCA ≈ −6,8°. Der Steuerkurs beträgt etwa 305°: Die Nase zeigt 7° links vom Kurs.
+1kcpb6p	Geschwindigkeit über Grund: GS = 450 × cos 6,8° − 80 × cos 42° ≈ 447 − 59 ≈ 387 kt. Der Wind weht größtenteils gegen das Flugzeug.
+1uevxsn	Der Flug dauert in der Luft etwa 3 h 3 min statt 2 h 37 min ohne Wind. Das ist nur der Reiseflug; mit Rollen, Steigen und Sinken dauert der echte Flug länger.
+1pzbh68	Entlang eines Großkreises ändert sich der Kurs langsam, und echte Routen folgen Luftstraßen von Wegpunkt zu Wegpunkt, daher ist die geflogene Strecke etwas länger als 2.184 km.
+itk9uj	Ändere die Fluggeschwindigkeit, den Kurs und den Wind. Die Werte beginnen beim Rechenbeispiel; die Zeit gilt für die Strecke Istanbul–Amsterdam.
+1yoky9k	Kurs
+clllth	Wind aus
+f1ykk1	Luvwinkel
+1d7femt	Zeit, Istanbul–Amsterdam
+klw5oy	Der Wind ist zu stark, um diesen Kurs zu halten.
+52pxm8	links
+xjidwl	rechts
+1mtaweq	Gegenwind von {w} kt: Der Flug dauert {m} min länger als ohne Wind.
+1eyizkq	Rückenwind von {w} kt: Der Flug dauert {m} min kürzer als ohne Wind.
+t03no4	Kein Seitenwind: Das Flugzeug zeigt genau entlang seines Kurses.
+1x4c54b	Das Flugzeug dreht die Nase {a}° in den Wind, um auf seinem Kurs über Grund zu bleiben.
+7e5ywr	das Kapitel über Navigation: das Winddreieck
+tezyrk	FAA: Instrument Flying Handbook (FAA-H-8083-15B, Englisch)
+u8xs30	eine große PDF-Datei; das ILS und der 3°-Gleitpfad
+1xi1hfa	Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points (Englisch)
+10a91tr	die Haversine-Formel
+13hwds0	Die Schubgleichung
+1axu6nf	F ist gleich m Punkt mal V e minus V 0
+1vm76t5	Das Triebwerk nimmt jede Sekunde eine Luftmasse auf und stößt sie schneller aus, als sie hereinkam. Der Schub ist dieser Massenstrom mal dem Geschwindigkeitsgewinn. Die kleine Masse des Kraftstoffs selbst wird hier weggelassen.
+sxa7ml	Vortriebswirkungsgrad
+sqdmh6	Eta p ist gleich 2 geteilt durch 1 plus V e durch V 0
+opnfu7	Der Anteil der Strahlenergie, der das Flugzeug vorantreibt. Er ist am größten, wenn der Abgasstrahl nur wenig schneller ist als das Flugzeug.
+y22wo	Im Strahl zurückgelassene Leistung
+1rdq7kd	P verloren ist gleich ein halb m Punkt mal V e minus V 0 zum Quadrat
+1kye3tp	Jede Sekunde lässt das Triebwerk bewegte Luft hinter sich, und diese Energie geht verloren. Ein schneller, schmaler Strahl verschwendet für denselben Schub viel mehr als ein großer, langsamer.
+vn3crb	B P R ist gleich m Punkt Nebenstrom geteilt durch m Punkt Kern
+1g0ghlu	Wie viel Luft um den Kern herumströmt, für jedes Kilogramm, das hindurchgeht. Frühe Turbofans hatten etwa 1; die neuesten Triebwerke für Schmalrumpfflugzeuge haben etwa 11 oder 12.
+18dyzcp	Luftmasse, die jede Sekunde durch das Triebwerk strömt
+1sox1mi	Austrittsgeschwindigkeit
+1pbua4k	Fluggeschwindigkeit
+ugvvoa	Rechenbeispiel: derselbe Schub, auf zwei Arten
+1bhnka3	Im Reiseflug braucht das Verkehrsflugzeug aus der Lektion über Auftrieb einen Schub gleich seinem Widerstand: 687 kN ÷ 17 ≈ 40 kN, also etwa 20 kN für jedes seiner zwei Triebwerke. Es fliegt mit V_{0} = 250 m/s.
+1v5xil8	Ein altes Turbojet-Triebwerk stößt sein Abgas mit etwa 600 m/s aus. Jedes kg/s Luft gibt 600 − 250 = 350 N, also braucht es ṁ ≈ 57 kg/s. η_{p} = 2 ÷ (1 + 600 ÷ 250) ≈ 0,59, und etwa 3,5 MW bleiben im Strahl zurück.
+v9h46p	Ein Turbofan mit hohem Nebenstromverhältnis bewegt viel mehr Luft, langsamer: im Mittel etwa 320 m/s. Jedes kg/s gibt nur 70 N, also braucht es ṁ ≈ 286 kg/s, fünfmal so viel. η_{p} = 2 ÷ (1 + 320 ÷ 250) ≈ 0,88, und nur etwa 0,7 MW gehen verloren.
+1k8s9y0	Beide leisten dieselbe Nutzarbeit, F × V_{0} = 5 MW. Der Turbofan verbrennt dafür viel weniger Kraftstoff, deshalb sind die Fans mit jedem neuen Triebwerk größer geworden.
+110c01p	600 und 320 m/s sind runde, typische Werte. Ein Turbofan hat zwei Ströme, den heißen Kern und die kühle Nebenstromluft; hier sind sie zu einem gemittelt.
+1tlbrp0	Ändere die Geschwindigkeiten und den Schub. Die Werte beginnen beim Turbofan aus dem Rechenbeispiel.
+16i95qw	Benötigter Schub
+1da3ht5	Schub pro kg/s Luft
+zsicsi	Benötigter Luftstrom
+1vrbwjl	Zurückgelassene Leistung
+8vpzlr	Der Strahl ist nicht schneller als das Flugzeug, also gibt er keinen Schub.
+1rxzexq	Nutzleistung
+1d94sxr	Im Stand bleibt die ganze Energie des Strahls zurück: Der Vortriebswirkungsgrad ist null, und doch ist der Schub pro kg/s Luft am größten.
+wii4mh	Ein großer, langsamer Strahl: So sparen moderne Turbofans und Propeller Kraftstoff.
+nr0akg	Ein schneller, schmaler Strahl: Viel von der Energie des Kraftstoffs bleibt im Abgas zurück.
+1dja0u6	Bring die Austrittsgeschwindigkeit näher an die Fluggeschwindigkeit, und der Wirkungsgrad steigt, aber du brauchst mehr Luft für denselben Schub.
+n6ojpy	NASA Glenn Research Center: Thrust Equation (Englisch)
+12dvxlr	NASA Glenn Research Center: Turbofan Thrust (Englisch)
+199c8pj	das Nebenstromverhältnis
+1ubdxf2	MIT Unified Engineering: Thermal and Propulsive Efficiency (Englisch)
+17zngvq	MIT Unified Engineering: Implications of propulsive efficiency for engine design (Englisch)
+xhexu7	das Kapitel über Antriebe
+7gt3o5	Druckdifferenz
+1ua2uxc	Delta p ist gleich p Kabine minus p außen
+1l6lb2i	Beide Drücke stammen aus der Standardatmosphäre: der in der Kabine auf ihrer eigenen Höhe, der außen auf der Reiseflughöhe. Über 11 km sinkt der Druck um etwa 15 % pro Kilometer.
+chga88	Umfangsspannung in der Haut
+6wo83f	Sigma Umfang ist gleich Delta p mal r geteilt durch t
+423wtl	Die Haut eines Zylinders unter Druck wird rundherum gedehnt. Ein breiterer Rumpf oder eine dünnere Haut trägt beim selben Druck mehr Spannung.
+11770oy	Längsspannung in der Haut
+4wxl8d	Sigma längs ist gleich Delta p mal r geteilt durch 2 t
+czwamt	Entlang des Rumpfs ist die Spannung halb so groß, deshalb reißt ein Rumpf unter Druck eher der Länge nach als ringsum.
+4vyd4b	Sauerstoff in der Luft
+1ejrp5e	p O 2 ist gleich 0,21 mal p
+cjhbr8	Luft besteht immer zu etwa 21 % aus Sauerstoff. Bei weniger Druck enthält jeder Atemzug weniger Sauerstoff, auch wenn der Anteil gleich bleibt.
+482cu9	Druckdifferenz zwischen innen und außen
+1c360yl	Spannung in der Haut: Kraft auf jeden Quadratmeter ihrer Schnittfläche
+cfczgz	Rumpfradius
+v8l56	Hautdicke
+1l4a7di	Sauerstoffpartialdruck
+dkn3ir	Vorschriften und Ermüdung, in Worten: Die Zulassungsvorschriften für Verkehrsflugzeuge (CS 25.841 und FAR 25.841) verlangen, dass die Kabinenhöhe unter normalen Betriebsbedingungen höchstens 8.000 ft beträgt, etwa 2.400 m. Neuere Flugzeuge aus Verbundwerkstoff halten sie niedriger, bei etwa 6.000 ft. Die eigentliche Herausforderung für die Struktur ist nicht ein Flug, sondern Tausende: Jeder Flug ist ein Druckzyklus, der die Haut dehnt und wieder entspannt. Deshalb zählen Inspektionen Zyklen, nicht Stunden, um kleine Risse zu finden, bevor sie wachsen.
+adch3u	Rechenbeispiel: ein Schmalrumpfflugzeug in 12 km Höhe
+1k1be6e	Draußen in 12.000 m beträgt der Druck etwa 19,3 kPa. Die Kabine wird auf 8.000 ft (2.438 m) gehalten, wo er etwa 75,3 kPa beträgt.
+iu19gk	Δp ≈ 75,3 − 19,3 ≈ 56 kPa, das sind 0,56 bar oder 8,1 psi: etwa 5,7 Tonnen, die auf jeden Quadratmeter Haut nach außen drücken.
+sb441z	Nimm einen Rumpfradius von etwa 1,98 m und eine 1,6 mm dicke Haut, typische Werte statt der Daten eines bestimmten Flugzeugs: σ_{hoop} = 55 900 × 1,98 ÷ 0,0016 ≈ 69 MPa und σ_{long} ≈ 35 MPa.
+nl0ny2	Eine verbreitete Hautlegierung, Aluminium 2024-T3, beginnt sich bei etwa 345 MPa bleibend zu verformen, die Reserve ist also groß. Schwierig ist die Ermüdung über Zehntausende Flüge, und an Fenstern und Türen sammelt sich die Spannung.
+vgymk3	Sauerstoff: auf Meereshöhe ist p_{O₂} ≈ 21,2 kPa; in der Kabine auf 8.000 ft etwa 15,8 kPa, drei Viertel davon. Gesunde Menschen merken es kaum.
+5niyyr	Ändere die Höhen und den Rumpf. Die Werte beginnen beim Rechenbeispiel.
+b4tdcw	Reiseflughöhe
+8k5guh	Druck außen
+52qaej	Druck in der Kabine
+1yivtg6	Last auf jedem m²
+1g7lal9	Umfangsspannung
+1bin127	Längsspannung
+7dgfit	Sauerstoff pro Atemzug
+lap9pa	Die Kabine hätte einen niedrigeren Druck als die Luft draußen: Es ist keine Druckbelüftung nötig.
+ddm62r	Höher als die 8.000 ft, die die Vorschriften im normalen Flug erlauben.
+qv89i2	Die Haut trägt {p} der Spannung, bei der sich Aluminium 2024-T3 bleibend zu verformen beginnt. Schwierig ist die Ermüdung: jeder Flug ein Druckzyklus.
+1y68vg	der Druck in jeder Höhe
+18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B, Englisch)
+t10hq5	eine große PDF-Datei; das Kapitel über die Kabinenklimatisierung
+17sv9bs	die Kapitel über Flugzeugsysteme (Druckkabinen) und über flugmedizinische Faktoren (Hypoxie)
+qkx6yv	EASA CS-25 und FAA 14 CFR Part 25, Abschnitt 25.841: Pressurized cabins (Englisch)
+1s6cju3	die Regel für 8.000 ft Kabinenhöhe
+1099oxf	T. H. G. Megson: Aircraft Structures for Engineering Students (Elsevier, Englisch)
+7pvmo0	dünnwandige Druckbehälter

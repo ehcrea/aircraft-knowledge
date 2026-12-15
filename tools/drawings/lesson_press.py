@@ -102,6 +102,44 @@ TERMS = [
     ('cabin-altitude', 'Systems', 'Cabin altitude', 'The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.', None, ['cabin altitude']),
     ('outflow-valve', 'Systems', 'Outflow valve', 'A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.', None, ['outflow valve']),
 ]
+DEEP = r"""{
+      eqs: [
+        ['Δp = p_{cabin} − p_{outside}', t('Pressure difference'), t('delta p equals p cabin minus p outside'),
+          t('Both pressures come from the standard atmosphere: the cabin at its own altitude, the outside at the cruising height. Above 11 km the pressure falls by about 15% for every kilometre.')],
+        ['σ_{hoop} = Δp r ÷ t', t('Hoop stress in the skin'), t('sigma hoop equals delta p times r divided by t'),
+          t('The skin of a pressurised cylinder is pulled round its circumference. A wider fuselage or a thinner skin carries more stress for the same pressure.')],
+        ['σ_{long} = Δp r ÷ (2 t)', t('Lengthwise stress in the skin'), t('sigma long equals delta p times r divided by 2 t'),
+          t('Along the fuselage the stress is half as big, so a pressurised fuselage tends to split along its length, not round it.')],
+        ['p_{O₂} = 0.21 p', t('Oxygen in the air'), t('p O 2 equals 0.21 times p'),
+          t('The air is always about 21% oxygen. With less pressure each breath holds less oxygen, even though the share stays the same.')]],
+      sym: [['Δp', t('Pressure difference between inside and outside'), 'Pa'], ['p', t('Air pressure'), 'Pa'], ['σ', t('Stress in the skin: force on each square metre of its cut edge'), 'Pa'],
+        ['r', t('Fuselage radius'), 'm'], ['t', t('Skin thickness'), 'm'], ['p_{O₂}', t('Partial pressure of oxygen'), 'Pa']],
+      words: t('Rules and fatigue, in words: the certification rules for airliners (CS 25.841 and FAR 25.841) say the cabin altitude must be no more than 8,000 ft, about 2,400 m, under normal operating conditions. Newer composite aircraft keep it lower, near 6,000 ft. The real challenge for the structure is not one flight but thousands: each flight is one pressure cycle that stretches the skin and lets it relax, so inspections count cycles, not hours, to find small cracks before they grow.'),
+      exH: t('Worked example: a narrow-body at 12 km'),
+      ex: [t('Outside at 12,000 m the pressure is about 19.3 kPa. The cabin is held at 8,000 ft (2,438 m), where it is about 75.3 kPa.'),
+        t('Δp ≈ 75.3 − 19.3 ≈ 56 kPa, that is 0.56 bar or 8.1 psi: about 5.7 tonnes pushing outwards on every square metre of skin.'),
+        t('Take a fuselage radius of about 1.98 m and a skin 1.6 mm thick, typical values rather than one aircraft’s data: σ_{hoop} = 55 900 × 1.98 ÷ 0.0016 ≈ 69 MPa, and σ_{long} ≈ 35 MPa.'),
+        t('A common skin alloy, aluminium 2024-T3, starts to bend for good at about 345 MPa, so the margin is large. The hard part is fatigue over tens of thousands of flights, and the windows and doors, where the stress gathers.'),
+        t('Oxygen: at sea level p_{O₂} ≈ 21.2 kPa; in the cabin at 8,000 ft it is about 15.8 kPa, three quarters as much. Healthy people hardly notice.')],
+      calc: { note: t('Change the heights and the fuselage. The values start at the worked example.'),
+        inputs: [{ k: 'h', label: t('Cruising height'), min: 0, max: 13000, step: 100, val: 12000, unit: 'm' },
+          { k: 'c', label: t('Cabin altitude'), min: 0, max: 10000, step: 100, val: 8000, unit: 'ft' },
+          { k: 'r', label: t('Fuselage radius'), min: 1, max: 3.5, step: 0.01, val: 1.98, unit: 'mr' },
+          { k: 'th', label: t('Skin thickness'), min: 1, max: 3, step: 0.1, val: 1.6, unit: 'mm' }],
+        run: (x, U) => { const po = U.P.isaP(x.h), pc = U.P.isaP(x.c * 0.3048), dp = Math.max(0, pc - po), sh = U.P.hoop(dp, x.r, x.th / 1000);
+          const rows = [[t('Pressure outside'), U.kPa(po)], [t('Pressure in the cabin'), U.kPa(pc)], [t('Pressure difference'), U.nf(dp / 1000, 1) + ' kPa · ' + U.nf(dp / 6894.76, 1) + ' psi'],
+            [t('Load on each m²'), U.nf(dp / 9.81 / 1000, 1) + ' t'], [t('Hoop stress'), U.MPa(sh)], [t('Lengthwise stress'), U.MPa(sh / 2)], [t('Oxygen in each breath'), U.pct(pc / 101325)]];
+          const none = x.c * 0.3048 >= x.h;
+          return { rows, warn: none || x.c > 8000,
+            say: none ? t('The cabin would be at lower pressure than the air outside: no pressurisation is needed.')
+              : x.c > 8000 ? t('Higher than the 8,000 ft the rules allow in normal flight.')
+              : tf(t('The skin carries {p} of the stress at which aluminium 2024-T3 starts to bend for good. The hard part is fatigue: one pressure cycle every flight.'), { p: U.pct(sh / 345e6) }) }; } },
+      src: [[t('NASA Glenn Research Center: Earth Atmosphere Model'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/earth-atmosphere-equation-metric/', t('the pressure at each height')],
+        [t('FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf', t('a large PDF; the chapter on cabin environmental control')],
+        [t('FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak', t('the chapters on aircraft systems (pressurised aircraft) and on aeromedical factors (hypoxia)')],
+        [t('EASA CS-25 and FAA 14 CFR Part 25, section 25.841: Pressurized cabins'), '', t('the 8,000 ft cabin altitude rule')],
+        [t('T. H. G. Megson: Aircraft Structures for Engineering Students (Elsevier)'), '', t('thin-walled pressure vessels')]] }"""
+
 
 if __name__ == '__main__':
-    install('press', svg(), CSS, ENTRY, LABELS, 5, TERMS)
+    install('press', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP)

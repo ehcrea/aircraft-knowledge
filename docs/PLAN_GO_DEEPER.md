@@ -180,3 +180,150 @@ recompute every one with node before writing it into a lesson.
 - Preview on desktop and phone (375 px). Long equations (Breguet, p of h) may need the same sideways scroll as the
   flaps ratio, or a shorter way of writing them.
 - Commit, PR and ship only when the user asks.
+
+## Batch 3 in detail: engines, press, nav
+
+Written on 2026-12-15. Batches 1 and 2 are live (PR #21 and PR #24); reuse the same parts: a `DEEP` block in each
+`tools/drawings/lesson_*.py`, passed to `install(..., deep=DEEP)`, physics in `PHYS`, new checks in
+`tools/tests/deep.test.mjs`. The numbers below were worked out in node while planning; check them again in the test.
+
+### Lessons learned in batch 2 (apply them)
+
+- Write `C_{L}^2`, not `C_L^2`: a subscript without braces swallows the `^`.
+- The note under an equation is plain text: no `_` or `^` in it. Worked-example lines do get the markup.
+- A result row must fit a phone: keep its value short (a number and a unit) and put sentences in the line under the
+  results.
+- Equations get the language's decimal comma automatically; the text needs it written in each translation.
+- A panel can carry an optional `words` paragraph for ideas with no formula.
+
+### Shared work first
+
+1. **Fix `PHYS.isaP` above 11 km.** It holds the temperature at 216.65 K but still uses the troposphere formula, so the
+   pressure is wrong above 11 km. Above the tropopause: p = 22 632 × exp(−g (h − 11 000) ÷ (R × 216.65)). Check that
+   it is continuous at 11 km and gives about 19 330 Pa at 12 km. Batch 2 only uses 11 km, so nothing shown changes.
+2. Add to `PHYS`: `thrust(mdot, ve, v0)`, `etaP(ve, v0)`, `hoop(dp, r, t)`, `gc(lat1, lon1, lat2, lon2)` (returns
+   the distance in m and the initial course in degrees) and `wind(tas, course, wdir, wspd)` (returns heading, wind
+   correction angle and ground speed).
+3. New units in `deepUnits()`: `'ms'` (a speed slider in m/s that also shows km/h and kt), `'mm'`, `'kPa'`
+   (with bar and psi), `'MPa'` and `'nm'` (nautical miles with km). Directions use the existing `'deg'`, shown as
+   three digits (305°) when it is a heading or course.
+
+### `engines`: Inside a jet engine
+
+- **Equations**
+  - Thrust: F = ṁ (V_e − V_0). The engine speeds up a mass of air each second; the fuel's own mass is left out.
+  - Propulsive efficiency: η_p = 2 ÷ (1 + V_e ÷ V_0).
+  - Wasted power: ½ ṁ (V_e − V_0)², the kinetic energy left behind in the jet each second.
+  - Bypass ratio: BPR = ṁ_bypass ÷ ṁ_core (a definition, no physics).
+- **Symbols:** F thrust, ṁ air mass flow, V_e exhaust speed, V_0 flight speed, η_p propulsive efficiency,
+  BPR bypass ratio.
+- **Worked example: the same thrust, two ways**
+  1. In cruise the batch 1 airliner needs thrust equal to its drag: 687 kN ÷ 17 ≈ 40 kN, so about 20 kN per engine.
+     It flies at V_0 = 250 m/s.
+  2. An old turbojet blows its exhaust out at about 600 m/s: each kg/s of air gives 350 N, so it needs ṁ ≈ 57 kg/s.
+     η_p = 2 ÷ (1 + 600 ÷ 250) ≈ 0.59. It leaves about 3.5 MW behind in the jet.
+  3. A high-bypass turbofan moves much more air more slowly, an average of about 320 m/s: 70 N per kg/s, so it
+     needs ṁ ≈ 286 kg/s, five times as much. η_p = 2 ÷ (1 + 320 ÷ 250) ≈ 0.88. It wastes only about 0.7 MW.
+  4. Both do the same useful work, F × V_0 = 5 MW. So the turbofan burns much less fuel for the same thrust, which
+     is why fans have grown and bypass ratios have risen from about 1 to about 11 or 12 on the newest narrow-body
+     engines. Check the bypass figures against a manufacturer's page before using them, or say "about 10 or more".
+  5. Say that 600 and 320 m/s are round, typical values, and that the turbofan's two streams are averaged.
+- **Calculator ("engine"):** flight speed (0–300 m/s, unit `'ms'`), exhaust speed (100–1000 m/s), thrust needed
+  (1–150 kN). Results: thrust per kg/s of air, air flow needed (kg/s), propulsive efficiency (%), wasted power (MW).
+  The line under the results:
+  - V_e ≤ V_0: "the jet is no faster than the aircraft, so it gives no thrust";
+  - V_0 = 0: "standing still, all the jet's energy is left behind: propulsive efficiency is zero, yet the thrust is
+    at its highest";
+  - η_p above 0.85: "a big, slow jet: the way modern turbofans and propellers save fuel".
+- **Sources** (checked 2026-12-15)
+  - NASA Glenn, Thrust Equation: `https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/`
+  - NASA Glenn, Turbofan Thrust (bypass ratio): `https://www.grc.nasa.gov/www/k-12/airplane/turbfan.html`
+    (an older NASA address that still works; prefer a new-site page if one turns up)
+  - MIT Unified Engineering, 11.2 Thermal and Propulsive Efficiency and 11.3 Implications of propulsive efficiency
+    for engine design: `https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node81.html` and `node82.html`
+  - Anderson, *Introduction to Flight*, the chapter on propulsion
+
+### `press`: Air to breathe up high
+
+- **Equations**
+  - Pressure difference: Δp = p_cabin − p_outside, both from the standard atmosphere (now right above 11 km).
+  - Hoop stress in the skin: σ_hoop = Δp r ÷ t. Along the fuselage it is half that: σ_long = Δp r ÷ (2 t).
+  - Oxygen: the air is always about 21% oxygen, so its partial pressure is p_O₂ = 0.21 × p. Less pressure means less
+    oxygen in each breath, even though the share stays the same.
+- **Words only:** the 2,400 m (8,000 ft) cabin altitude limit of the certification rules (CS 25.841 and FAR 25.841,
+  "under normal operating conditions"); newer, composite aircraft keep the cabin lower, about 1,800 m (6,000 ft).
+  Fatigue: each flight is one pressure cycle, and the stress goes up and down thousands of times, which is why
+  inspections count cycles, not hours.
+- **Worked example: a narrow-body at 12 km**
+  1. Outside at 12,000 m: p ≈ 19.3 kPa. The cabin is held at 2,438 m (8,000 ft): p ≈ 75.3 kPa.
+  2. Δp ≈ 56 kPa, 0.56 bar or 8.1 psi: about 5.7 tonnes pushing on every square metre (the lesson says "about 5").
+  3. The fuselage radius is about 1.98 m and the skin about 1.6 mm thick (typical, not one aircraft's data):
+     σ_hoop = 55 900 × 1.98 ÷ 0.0016 ≈ 69 MPa; σ_long ≈ 35 MPa.
+  4. Aluminium skin alloys yield at around 300 MPa or more, so the margin is large; the hard part is fatigue over
+     tens of thousands of flights. Check the alloy figure (for example 2024-T3) against a source, or leave it out.
+  5. Oxygen: at sea level p_O₂ ≈ 21.2 kPa; in the cabin at 2,438 m about 15.8 kPa, three quarters as much. Healthy
+     people hardly notice.
+- **Calculator ("cabin"):** cruise height (0–13,000 m), cabin altitude (0–3,000 m), fuselage radius (1–3.5 m), skin
+  thickness (1–3 mm). Results: Δp (kPa · bar · psi), tonnes per m², hoop stress and lengthwise stress (MPa), oxygen
+  in the cabin as a share of sea level (%). The line under the results:
+  - cabin altitude above 2,438 m: "higher than the 8,000 ft the rules allow in normal flight";
+  - cabin altitude above the cruise height: "the cabin would be at lower pressure than outside: no pressurisation
+    needed" (Δp shown as 0, or say the result does not apply);
+  - otherwise a plain line comparing the stress with the alloy (only if the alloy figure is checked).
+- **Sources** (checked 2026-12-15 where a link is given)
+  - NASA Glenn, Earth Atmosphere Model (already used)
+  - FAA, Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B), the chapter on cabin environmental
+    control: `https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf`
+    (a large PDF: say so in the note)
+  - FAA PHAK (FAA-H-8083-25C), the chapters on aircraft systems (pressurized aircraft) and aeromedical factors
+    (hypoxia): check the chapter numbers in the 25C edition before citing them
+  - EASA CS-25 and FAA 14 CFR Part 25, section 25.841 (no link: eCFR blocks scripts and EASA shows a bot check)
+  - T. H. G. Megson, *Aircraft Structures for Engineering Students* (book): thin-walled pressure vessels
+
+### `nav`: Finding the way
+
+- **Equations**
+  - Great-circle distance (haversine): a = sin²(Δφ ÷ 2) + cos φ_1 cos φ_2 sin²(Δλ ÷ 2), d = 2 R asin(√a), with
+    R = 6 371 km. Too long for one line on a phone: write it as two equations.
+  - Wind triangle: sin(WCA) = W sin(θ_w − TC) ÷ TAS; heading = TC + WCA; GS = TAS cos(WCA) − W cos(θ_w − TC).
+  - The 1-in-60 rule: 1° off course puts you about 1 NM off after 60 NM (since sin 1° × 60 ≈ 1.05).
+  - The 3° glide path: height ≈ 318 ft for each NM from the runway (pilots round it to 300), and rate of descent in
+    ft/min ≈ 5 × ground speed in kt. Links to the lesson's ILS step.
+- **Symbols:** φ latitude, λ longitude, R the Earth's radius, d distance, TC true course, WCA wind correction angle,
+  θ_w the direction the wind blows from, W wind speed, TAS true airspeed, GS ground speed.
+- **Worked example: Istanbul to Amsterdam**
+  1. IST is at 41.275° N, 28.752° E; AMS at 52.308° N, 4.764° E. The great circle is 2,184 km (1,179 NM), and the
+     course at the start is about 312°. Check the airport coordinates against a published source (for example
+     the airports' AIP) and round them in the text.
+  2. Cruising at TAS 450 kt with a wind from 270° at 80 kt: WCA ≈ −6.8°, so the heading is about 305°, and the
+     ground speed is about 387 kt.
+  3. The flight takes about 3 h 3 min in the air instead of 2 h 37 min with no wind (cruise only; the real block
+     time is longer).
+  4. Say that the course changes along a great circle and that real routes follow airways, so the flown distance
+     is a little longer.
+- **Calculator ("wind"):** true airspeed (100–550 kt), course (0–359°), wind direction (0–359°), wind speed
+  (0–150 kt). Results: heading, wind correction angle (left or right), ground speed (kt · km/h), and time for the
+  Istanbul–Amsterdam distance. The line under the results:
+  - W > TAS × sin of the angle (no solution): "the wind is too strong to hold this course";
+  - a headwind or tailwind of more than 50 kt: say which, and by how much it changes the time;
+  - otherwise "the aircraft points into the wind by WCA° to stay on its track".
+  A second calculator for the haversine (two points) is optional; the airport pair in the example is enough.
+- **Sources** (checked 2026-12-15)
+  - FAA PHAK (FAA-H-8083-25C), the navigation chapter (wind triangle, 1-in-60 is often taught there too: check)
+  - FAA, Instrument Flying Handbook (FAA-H-8083-15B), for the ILS and the 3° glide path:
+    `https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf`
+  - Movable Type Scripts, Calculate distance and bearing between two latitude/longitude points (haversine):
+    `https://www.movable-type.co.uk/scripts/latlong.html`
+
+### Translations and checks
+
+- About 120 new strings. DHMİ gives: ground speed "Yer sürati", track "İz", heading "Uçuş başı", glide path
+  "Süzülüş yolu", nautical mile "Deniz mili", true airspeed "TAS". It has nothing for bypass ratio, great circle,
+  drift, wind correction angle, cabin altitude or propulsive efficiency: use the wording the engines, press and nav
+  lessons already use in tr, nl and de, and keep it the same across the panel.
+- `deep.test.mjs` gets the three worked examples, plus edge cases: η_p = 1 when V_e = V_0 (and no thrust); η_p = 0
+  at V_0 = 0; Δp = 0 when the cabin altitude equals the cruise height; the great-circle distance from a point to
+  itself is 0; no wind gives heading = course and GS = TAS; `isaP` continuous at 11 km.
+- Preview on desktop and on a 375 px phone in at least two languages. Check that no result row overflows, and that
+  the haversine fits on two lines.
+- Commit, PR and ship only when the user asks.
