@@ -143,5 +143,40 @@ TERMS = [
     ('bank', 'Wings and controls', 'Bank', 'Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.', None, ['bank', 'banks', 'banking', 'banked']),
 ]
 
+DEEP = r"""{
+      eqs: [
+        ['n = 1 ÷ cos φ', t('Load factor in a level turn'), t('n equals one divided by cosine phi'),
+          t('In a bank the lift leans over, so the wing must make more lift to hold the height. Everyone on board feels heavier by the same factor: n times their weight.')],
+        ['R = V^2 ÷ (g tan φ)', t('Turn radius'), t('R equals V squared divided by g times tangent phi'),
+          t('The sideways part of the lift pulls the aircraft round a circle. Twice the speed needs four times the room.')],
+        ['ω = g tan φ ÷ V', t('Turn rate'), t('omega equals g times tangent phi divided by V'),
+          t('How fast the heading changes. A full circle takes t = 2π ÷ ω. Pilots call 3° a second, two minutes for a full circle, a standard-rate turn.')],
+        ['V_{S,turn} = V_S √n', t('Stall speed in a turn'), t('V S turn equals V S times the square root of n'),
+          t('More load factor needs more lift, so the wing stalls at a higher speed: a steep turn close to the ground at low speed is dangerous.')]],
+      sym: [['n', t('Load factor: lift divided by weight'), '–'], ['φ', t('Bank angle'), 'rad'], ['R', t('Turn radius'), 'm'], ['V', t('True airspeed'), 'm/s'],
+        ['g', t('Acceleration due to gravity, 9.81'), 'm/s²'], ['ω', t('Turn rate'), 'rad/s'], ['V_S', t('Stall speed in level flight'), 'm/s']],
+      words: t('Stability, in words: an aircraft is stable in pitch when its centre of gravity lies ahead of the neutral point, the point where the extra lift of a nose-up gust acts. Then a gust that lifts the nose makes a force behind the centre of gravity that pushes the nose back down. The distance between the two, the static margin, is why loading is checked before every flight: a centre of gravity too far aft makes the aircraft unstable.'),
+      exH: t('Worked example: an airliner turning at 25° of bank'),
+      ex: [t('An airliner turns at 250 kt (128.6 m/s) with 25° of bank, a usual bank angle in airline flying.'),
+        t('Load factor: n = 1 ÷ cos 25° ≈ 1.10. Everyone on board feels 10% heavier.'),
+        t('Radius: R = 128.6² ÷ (9.81 × tan 25°) ≈ 3 600 m, so the circle is more than 7 km across.'),
+        t('Turn rate: ω = 9.81 × tan 25° ÷ 128.6 ≈ 0.036 rad/s, about 2.0° a second. A full circle takes about 2 min 57 s.'),
+        t('A standard-rate turn, 3° a second, would need 34° of bank at this speed, so airliners fly them only at lower speeds. The stall speed in this turn is √1.10 ≈ 1.05 times its level-flight value.')],
+      calc: { note: t('Change the bank angle and the speed. The values start at the worked example.'),
+        inputs: [{ k: 'b', label: t('Bank angle'), min: 0, max: 60, step: 1, val: 25, unit: 'deg' }, { k: 'v', label: t('Speed'), min: 100, max: 500, step: 5, val: 250, unit: 'kt' }],
+        run: (x, U) => { const v = x.v * 1.852 / 3.6, T = U.P.turn(v, x.b * Math.PI / 180), level = x.b < 0.5;
+          const feel = tf(t('You feel {n} times your weight.'), { n: U.nf(T.n, 2) }) + ' ';
+          return { rows: [[t('Load factor'), U.nf(T.n, 2)], [t('Turn radius'), level ? '–' : U.km(T.r)],
+            [t('Turn rate'), level ? '–' : U.nf(T.w * 180 / Math.PI, 1) + ' °/s'], [t('Time for a full circle'), level ? '–' : U.mins(T.t360)],
+            [t('Stall speed rises by'), U.pct(Math.sqrt(T.n) - 1)]], warn: x.b > 30,
+            say: level ? t('Wings level: no turn, and the load factor is 1.')
+              : feel + (x.b > 30 ? t('Airliners rarely bank more than about 30° in normal flying. At 60° the load factor is 2.')
+              : t('A gentle, comfortable turn, as flown every day.')) }; } },
+      src: [[t('NASA Glenn Research Center: Aircraft Rotations'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/'],
+        [t('FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak', t('chapter 5, load factor in turns')],
+        [t('FAA: Airplane Flying Handbook (FAA-H-8083-3)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook', t('the chapter on the basic flight manoeuvres: turns')],
+        [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapters on airplane performance and on stability')]] }"""
+
+
 if __name__ == '__main__':
-    install('axes', svg(), CSS, ENTRY, LABELS, 5, TERMS)
+    install('axes', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP)

@@ -1560,3 +1560,120 @@ m1krhr	Yön vermek için resmin sol yarısında sürükleyin: burun yukarı içi
 1ys73id	Tuşları alması için önce resme tıklayın ya da dokunun. Kalkış için: tam gaz için 9'a basın, yaklaşık 55 kt'ta yukarı okla burnu yavaşça kaldırın.
 1vnvcfb	Haydi uçalım! bölümünde deneyin
 h1pddf	Haydi uçalım! bölümünde uçurun
+wmuhxg	ft/dk
+1jxbmtz	dk
+s539hj	Kararlı uçuş
+sr1ux7	L eşittir W, T eşittir D
+ie1lk9	Kararlı düz uçuşta hiçbir şey hızlanmaz ya da yavaşlamaz: kaldırma kuvveti ağırlığı, itme kuvveti de sürüklemeyi dengeler.
+xw6fz3	sinüs gama eşittir T eksi D, bölü W
+do89p3	Sürüklemeden artan itme kuvveti, ağırlığı bir yokuş boyunca yukarı taşır. Tırmanma oranı o zaman V sin γ olur: hız çarpı yolun dikliği.
+1dv6tzk	Sürükleme denklemi
+1fmo2yh	D eşittir yarım çarpı ro çarpı V kare çarpı S çarpı C D
+lgn6s0	Kaldırma denklemiyle aynı biçim; kaldırma katsayısının yerinde sürükleme katsayısı var.
+gky4my	Sürükleme polari
+na34v9	C D eşittir C D sıfır artı C L kare bölü pi çarpı e çarpı A R
+1hcjf3z	Sürüklemenin iki parçası vardır: yüzey sürtünmesinden ve biçimden gelen sıfır-kaldırma sürüklemesi ile kaldırma kuvveti üretmenin bedeli olan indüklenmiş sürükleme. Uzun, ince kanatlar (yüksek açıklık oranı) daha az indüklenmiş sürükleme üretir.
+1iqgqx3	En iyi kaldırma/sürükleme oranı
+1nssxxd	L bölü D maks eşittir bir bölü iki çarpı C D sıfır çarpı k'nın karekökü
+1nv4845	Uçuş yolu açısı: uçağın ne kadar dik tırmandığı
+1hta06	Sürükleme katsayısı
+16hl65e	Sıfır-kaldırma sürükleme katsayısı
+1dp2k3e	Oswald verim faktörü: kanadın ideal kaldırma dağılımına ne kadar yaklaştığı
+1e2uuw7	Açıklık oranı: kanat açıklığının karesi bölü kanat alanı
+1225iih	İndüklenmiş sürükleme faktörü, 1 ÷ (π e AR)
+rxxgaa	Çözümlü örnek: aynı yolcu uçağı seyirde ve tırmanışta
+px8oio	Seyirde kanat C_L ≈ 0,58 ile çalışır (kaldırma dersi). Bu büyüklükteki bir uçak için tipik değerler C_{D0} ≈ 0,020, e ≈ 0,8 ve AR ≈ 9,5'tir; dolayısıyla k = 1 ÷ (π × 0,8 × 9,5) ≈ 0,042.
+1ekj23y	Sürükleme katsayısı C_D ≈ 0,020 + 0,042 × 0,58² ≈ 0,020 + 0,014 = 0,034'tür, yani L/D = 0,58 ÷ 0,034 ≈ 17: her bir newton itme kuvveti 17 newton ağırlık taşır.
+cx9rc0	Mümkün olan en iyi oran 1 ÷ (2 √(0,020 × 0,042)) ≈ 17,3'tür ve C_L ≈ 0,69'da elde edilir: seyir buna yakındır.
+1abdt6q	Kalkıştan hemen sonra, 70 t'da W ≈ 687 kN. Flaplar açıkken L/D yaklaşık 10'dur, yani sürükleme yaklaşık 69 kN. Motorlar yaklaşık 200 kN itme verir (tipik değerler, belirli bir uçağın verileri değil).
+1aw05s	O zaman sin γ = (200 − 69) ÷ 687 ≈ 0,19, yani γ ≈ 11°. 160 kt'ta (82 m/s) tırmanma oranı 82 × 0,19 ≈ 15,7 m/s, yaklaşık 3.100 ft/dk olur.
+nrsayj	İtmeyi, ağırlığı ya da kaldırma/sürükleme oranını değiştirin ve uçağın ne kadar dik tırmanabildiğine bakın. Değerler çözümlü örnekten başlar.
+pfaaz8	Kaldırma/sürükleme oranı
+qfried	Tırmanma açısı
+1jje4hm	Tırmanma eğimi
+112oafp	Tırmanma oranı
+v0tl8w	İtme sürüklemeden az: uçak yüksekliğini koruyamaz ve alçalmak zorundadır.
+3rqm0a	İtme sürüklemeye eşit: uçak yüksekliğini korur ama tırmanamaz.
+17h1sxx	%2,4'ün altında: iki motorlu bir yolcu uçağının bir motoru arızalıyken bile ulaşması gereken en düşük tırmanma eğimi.
+13xth5r	İtme sürüklemeden fazla: artan itme uçağı yokuş yukarı taşır.
+lttsac	NASA Glenn Araştırma Merkezi: Four Forces on an Airplane (İngilizce)
+uedj0t	NASA Glenn Araştırma Merkezi: The Drag Equation (İngilizce)
+ojunph	NASA Glenn Araştırma Merkezi: Induced Drag Coefficient (İngilizce)
+zv770h	NASA Glenn Araştırma Merkezi: Lift to Drag Ratio (İngilizce)
+1fhsg90	EASA CS-25 ve FAA 14 CFR Part 25, madde 25.121
+npm6a9	bir yolcu uçağının bir motoru arızalıyken ulaşması gereken tırmanış
+1huqaty	uçak performansı bölümü
+m8rzex	Düz dönüşte yük faktörü
+1miag0i	n eşittir bir bölü kosinüs fi
+x9pylv	Yatışta kaldırma kuvveti yana eğilir, bu yüzden yüksekliği korumak için kanat daha fazla kaldırma kuvveti üretmelidir. Uçaktaki herkes aynı oranda ağırlaşmış hisseder: ağırlığının n katı.
+o30gws	Dönüş yarıçapı
+25yl6u	R eşittir V kare bölü g çarpı tanjant fi
+mwuyhw	Kaldırma kuvvetinin yana doğru olan kısmı uçağı bir çember boyunca çeker. İki kat hız, dört kat alan gerektirir.
+3m9z4c	Dönüş oranı
+1ubwma2	omega eşittir g çarpı tanjant fi bölü V
+1qdq9sv	Uçuş başının ne kadar hızlı değiştiği. Tam bir tur t = 2π ÷ ω sürer. Pilotlar saniyede 3°'lik, tam turu iki dakikada tamamlayan dönüşe standart dönüş oranı der.
+1hylv4t	Dönüşte perdövites hızı
+dvofcq	V S dönüş eşittir V S çarpı n'nin karekökü
+t16nxp	Daha yüksek yük faktörü daha fazla kaldırma kuvveti gerektirir, bu yüzden kanat daha yüksek bir hızda perdövitese girer: yere yakın, düşük hızda dik bir dönüş tehlikelidir.
+1fj3olj	Yük faktörü: kaldırma kuvveti bölü ağırlık
+17qcy20	Yatış açısı
+1sa44iq	Yerçekimi ivmesi, 9,81
+5ywaj7	Düz uçuşta perdövites hızı
+13tri7	Kelimelerle denge: Ağırlık merkezi nötr noktanın, yani burnu kaldıran bir rüzgâr darbesinin oluşturduğu fazladan kaldırma kuvvetinin etki ettiği noktanın önündeyse uçak yunuslamada dengelidir. O zaman burnu kaldıran bir darbe, ağırlık merkezinin arkasında burnu yeniden aşağı iten bir kuvvet oluşturur. İkisi arasındaki mesafe, yani statik denge payı, her uçuştan önce yüklemenin kontrol edilmesinin nedenidir: fazla geride bir ağırlık merkezi uçağı dengesiz yapar.
+cyppl6	Çözümlü örnek: 25° yatışla dönen bir yolcu uçağı
+10kxbsq	Bir yolcu uçağı 250 kt'ta (128,6 m/s) 25° yatışla dönüyor; bu, yolcu uçuşlarında olağan bir yatış açısıdır.
+nb3sag	Yük faktörü: n = 1 ÷ cos 25° ≈ 1,10. Uçaktaki herkes kendini %10 daha ağır hisseder.
+e01gcb	Yarıçap: R = 128,6² ÷ (9,81 × tan 25°) ≈ 3.600 m; yani çemberin çapı 7 km'den fazladır.
+1lg2r01	Dönüş oranı: ω = 9,81 × tan 25° ÷ 128,6 ≈ 0,036 rad/s, saniyede yaklaşık 2,0°. Tam bir tur yaklaşık 2 dk 57 s sürer.
+jw0iau	Saniyede 3°'lik standart oranlı bir dönüş bu hızda 34° yatış gerektirirdi; bu yüzden yolcu uçakları bunu yalnızca daha düşük hızlarda yapar. Bu dönüşte perdövites hızı, düz uçuştaki değerinin √1,10 ≈ 1,05 katıdır.
+2t7sn	Yatış açısını ve hızı değiştirin. Değerler çözümlü örnekten başlar.
+1c0aw1w	Yük faktörü
+1qe37u7	Tam tur süresi
+1u05t81	Perdövites hızındaki artış
+ed2i57	Kanatlar düz: dönüş yok ve yük faktörü 1.
+1rdsze9	Her gün uçulan türden yumuşak, rahat bir dönüş.
+1gobdaz	NASA Glenn Araştırma Merkezi: Aircraft Rotations (İngilizce)
+87l43b	5. bölüm, dönüşlerde yük faktörü
+1n7jzdk	temel uçuş manevraları bölümü: dönüşler
+1baoqna	uçak performansı ve denge bölümleri
+10zn7so	Standart atmosferde sıcaklık
+1sxleij	T eşittir 288,15 eksi 0,0065 çarpı h
+1apqoox	Deniz seviyesindeki 15 °C'den başlayarak hava her kilometrede 6,5 °C soğur ve 11 km'de −56,5 °C'ye iner. Bunun üstünde, alt stratosferde aynı kalır.
+1e9hhe1	Standart atmosferde basınç
+k81bsn	p eşittir 101.325 çarpı T bölü 288,15'in 5,2559'uncu kuvveti
+64x99a	Basınç yükseklikle sıcaklıktan daha hızlı düşer: 11 km'de deniz seviyesindeki değerin dörtte birinden azdır.
+ffcpzn	ro eşittir p bölü R çarpı T
+5wcf9k	Gaz yasası, yoğunluğu basınçtan ve sıcaklıktan verir. Kaldırma ve flap hesaplayıcılarının kullandığı yoğunluk budur.
+14yiz4b	Breguet menzil denklemi
+79g9rt	Menzil eşittir V bölü g c, çarpı L bölü D, çarpı W 0 bölü W 1'in doğal logaritması
+1qe0uhg	Bir jetin ne kadar uzağa uçabileceği: hızlı uçmak, verimli motorlar (düşük c), temiz bir uçak (yüksek L/D) ve kalkış ağırlığında büyük bir yakıt payı menzili artırır.
+1n5v7i2	Deniz seviyesinden yükseklik
+103ckcl	Hava sıcaklığı
+14v3uoi	Hava basıncı
+1uy11lb	Havanın gaz sabiti, 287,05
+m0oxju	Menzil, Breguet denkleminde
+1n2pz1k	İtmeye özgül yakıt tüketimi: her newton itme için her saniye yakılan yakıt
+13ycb55	Kalkıştaki ağırlık
+1j1mhaa	İnişteki ağırlık, yakıt yakıldıktan sonra
+15547i4	Çözümlü örnek: geniş gövdeli bir yolcu uçağı ne kadar uzağa uçabilir
+1yjg7w2	11 km'de standart atmosfer T = 288,15 − 0,0065 × 11.000 = 216,65 K (−56,5 °C), p ≈ 22.600 Pa ve ρ ≈ 0,364 kg/m³ verir: kaldırma dersindeki yolcu uçağının seyir yaptığı hava.
+6gursp	Uzun menzilli geniş gövdeli bir uçak yaklaşık V = 250 m/s (900 km/sa) hızla, L/D ≈ 18 ile seyreder. Modern motorları her saniye newton itme başına yaklaşık c = 1,56 × 10⁻⁵ kg yakıt yakar (0,55 lb/(lbf h)).
+5qw1md	Yakıt, kalkış ağırlığının %35'ini oluşturur; yani W_0 ÷ W_1 = 1 ÷ 0,65 ve ln(1 ÷ 0,65) ≈ 0,431.
+btkeub	Menzil: R = (250 ÷ (9,81 × 1,56 × 10⁻⁵)) × 18 × 0,431 ≈ 12.700 km.
+3qp44i	Bu bir tahmindir. Gerçek uçuşlar tırmanışta daha çok yakar, yolun bir kısmını daha alçaktan ve yavaş uçar ve yedek için fazladan yakıtla iner; bu yüzden havayolunun verdiği değer daha düşüktür.
+83egu2	Uçağı ve motorlarını değiştirin ve ne kadar uzağa uçabildiğine bakın. Değerler çözümlü örnekten başlar.
+xcgz5z	Motorların yakıt tüketimi
+2bn2vd	Kalkış ağırlığındaki yakıt payı
+1xso9i4	Havada geçen süre
+qvuqz7	yaklaşık {h} saat
+1a4ywcy	Yakıt yoksa menzil de yok.
+1k4g0uq	Bu kadar çok yakan motorlar 1950'lerin ilk jet motorlarına benzer: modern turbofanlar yaklaşık 15 g/(kN·s) yakar.
+ok1sk1	Kısa ya da orta menzil; bir kıta içindeki uçuşlar için yeterli.
+cdypia	Uzun menzil; bir okyanusu geçmeye yeterli.
+1dvoadi	Çok uzun menzil: dünyanın yarısını dolaşmak yaklaşık 20.000 km'dir.
+9b0t40	standart atmosfer, ICAO Doc 7488'e (ICAO Standart Atmosfer El Kitabı) göre
+1i44qwr	MIT Unified Engineering: Aircraft Range, the Breguet Range Equation (İngilizce)
+nwjyc3	menzil denklemi için uçak performansı bölümü
+om7u6f	Burada k = 1 ÷ (π e AR). En iyi oran, iki tür sürüklemenin eşit olduğu yerde elde edilir; bu da belirli bir kaldırma katsayısında olur: sıfır-kaldırma sürükleme katsayısının k'ya bölümünün karekökü.
+bzzhnb	Ağırlığınızın {n} katını hissedersiniz.
+rul2kr	Yolcu uçakları normal uçuşta nadiren 30° civarından fazla yatış yapar. 60°'de yük faktörü 2'dir.
