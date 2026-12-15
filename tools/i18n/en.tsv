@@ -6,6 +6,8 @@ nh69mu	Interactive guide to aircraft parts: {craft} aircraft in labelled drawing
 cegybp	Parts
 19g1wuo	Turn on JavaScript to see the interactive drawings and animations.
 16xsu2q	km/h
+wmuhxg	ft/min
+1jxbmtz	min
 158puyo	Go deeper
 3d511b	equations, a worked example and a calculator
 1y7ngjn	The equations
@@ -78,6 +80,51 @@ qhxltb	In steady cruise the forces balance: lift equals weight and thrust equals
 l1yzzm	To climb, the pilots add thrust and raise the nose. The extra thrust is what carries the aircraft upwards, so a climb needs a lot more fuel than cruise.
 1ne9cgr	Descending
 nylj26	To descend, the pilots bring the thrust back, often to idle, and lower the nose a little. Weight now helps pull the aircraft forward and down, a long and gentle glide towards the airport.
+s539hj	Steady flight
+sr1ux7	L equals W, and T equals D
+ie1lk9	In steady, level flight nothing speeds up or slows down: lift balances the weight and thrust balances the drag.
+xw6fz3	sine gamma equals T minus D, divided by W
+do89p3	Thrust left over after the drag is what lifts the weight up a slope. The rate of climb is then V sin γ: speed times the steepness of the path.
+1dv6tzk	The drag equation
+1fmo2yh	D equals one half times rho times V squared times S times C D
+lgn6s0	The same form as the lift equation, with the drag coefficient in place of the lift coefficient.
+gky4my	The drag polar
+na34v9	C D equals C D zero plus C L squared divided by pi times e times A R
+1hcjf3z	Drag has two parts: zero-lift drag from skin friction and shape, and induced drag, the price of making lift. Long, slender wings (a high aspect ratio) make less induced drag.
+1iqgqx3	The best lift-to-drag ratio
+1nssxxd	L over D max equals one divided by two times the square root of C D zero times k
+om7u6f	Here k = 1 ÷ (π e AR). The best ratio comes where the two kinds of drag are equal, which happens at one particular lift coefficient: the square root of the zero-lift drag coefficient divided by k.
+68cifn	Thrust
+8pwtpf	Drag
+93ycdr	Weight: mass × g
+1nv4845	Flight-path angle: how steeply the aircraft climbs
+1hta06	Drag coefficient
+16hl65e	Zero-lift drag coefficient
+1dp2k3e	Oswald efficiency factor: how close the wing comes to the ideal lift distribution
+1e2uuw7	Aspect ratio: span squared divided by wing area
+1225iih	Induced drag factor, 1 ÷ (π e AR)
+rxxgaa	Worked example: the same airliner in cruise and in the climb
+px8oio	In cruise the wing works at C_L ≈ 0.58 (the lift lesson). Typical figures for this size of aircraft are C_{D0} ≈ 0.020, e ≈ 0.8 and AR ≈ 9.5, so k = 1 ÷ (π × 0.8 × 9.5) ≈ 0.042.
+1ekj23y	The drag coefficient is C_D ≈ 0.020 + 0.042 × 0.58² ≈ 0.020 + 0.014 = 0.034, so L/D = 0.58 ÷ 0.034 ≈ 17: each newton of thrust holds up 17 newtons of weight.
+cx9rc0	The best possible ratio is 1 ÷ (2 √(0.020 × 0.042)) ≈ 17.3, at C_L ≈ 0.69: the cruise is close to it.
+1abdt6q	Just after take-off, at 70 t, W ≈ 687 kN. With the flaps out, L/D is about 10, so the drag is about 69 kN. The engines give about 200 kN of thrust (typical figures, not the data of a particular aircraft).
+1aw05s	Then sin γ = (200 − 69) ÷ 687 ≈ 0.19, so γ ≈ 11°. At 160 kt (82 m/s) the rate of climb is 82 × 0.19 ≈ 15.7 m/s, about 3 100 ft/min.
+nrsayj	Change the thrust, the weight or the lift-to-drag ratio and see how steeply the aircraft can climb. The values start at the worked example.
+pfaaz8	Lift-to-drag ratio
+qfried	Climb angle
+1jje4hm	Climb gradient
+112oafp	Rate of climb
+v0tl8w	Thrust is less than the drag: the aircraft cannot hold its height and has to descend.
+3rqm0a	Thrust equals the drag: the aircraft holds its height but cannot climb.
+17h1sxx	Below 2.4%: the least climb gradient a twin-engined airliner must still reach with one engine failed.
+13xth5r	Thrust is more than the drag: the spare thrust carries the aircraft up the slope.
+lttsac	NASA Glenn Research Center: Four Forces on an Airplane
+uedj0t	NASA Glenn Research Center: The Drag Equation
+ojunph	NASA Glenn Research Center: Induced Drag Coefficient
+zv770h	NASA Glenn Research Center: Lift to Drag Ratio
+1fhsg90	EASA CS-25 and FAA 14 CFR Part 25, section 25.121
+npm6a9	the climb an airliner must reach with one engine failed
+1huqaty	the chapter on airplane performance
 9u1bqs	Pitch, roll and yaw
 1bssmll	The three axes
 1m043iv	An aircraft can turn about three axes, all running through its centre of gravity. Each panel here looks straight along one of them: pitch from the side, roll from the front and yaw from above.
@@ -89,6 +136,42 @@ lbwheg	The elevators on the tail move up or down. When the pilot pulls back, the
 g22z0i	The rudder on the fin swings the nose left or right, like the rudder of a boat. Pilots work it with pedals, mostly on the runway, in a crosswind and if an engine fails.
 ckee9q	Making a turn
 8fnugv	To turn, the pilot rolls into a bank. The lift of the wings now leans into the turn and pulls the aircraft round, while a little nose up keeps it from losing height. Airliners rarely bank more than about 25 degrees.
+m8rzex	Load factor in a level turn
+1miag0i	n equals one divided by cosine phi
+x9pylv	In a bank the lift leans over, so the wing must make more lift to hold the height. Everyone on board feels heavier by the same factor: n times their weight.
+o30gws	Turn radius
+25yl6u	R equals V squared divided by g times tangent phi
+mwuyhw	The sideways part of the lift pulls the aircraft round a circle. Twice the speed needs four times the room.
+3m9z4c	Turn rate
+1ubwma2	omega equals g times tangent phi divided by V
+1qdq9sv	How fast the heading changes. A full circle takes t = 2π ÷ ω. Pilots call 3° a second, two minutes for a full circle, a standard-rate turn.
+1hylv4t	Stall speed in a turn
+dvofcq	V S turn equals V S times the square root of n
+t16nxp	More load factor needs more lift, so the wing stalls at a higher speed: a steep turn close to the ground at low speed is dangerous.
+1fj3olj	Load factor: lift divided by weight
+17qcy20	Bank angle
+1sa44iq	Acceleration due to gravity, 9.81
+5ywaj7	Stall speed in level flight
+13tri7	Stability, in words: an aircraft is stable in pitch when its centre of gravity lies ahead of the neutral point, the point where the extra lift of a nose-up gust acts. Then a gust that lifts the nose makes a force behind the centre of gravity that pushes the nose back down. The distance between the two, the static margin, is why loading is checked before every flight: a centre of gravity too far aft makes the aircraft unstable.
+cyppl6	Worked example: an airliner turning at 25° of bank
+10kxbsq	An airliner turns at 250 kt (128.6 m/s) with 25° of bank, a usual bank angle in airline flying.
+nb3sag	Load factor: n = 1 ÷ cos 25° ≈ 1.10. Everyone on board feels 10% heavier.
+e01gcb	Radius: R = 128.6² ÷ (9.81 × tan 25°) ≈ 3 600 m, so the circle is more than 7 km across.
+1lg2r01	Turn rate: ω = 9.81 × tan 25° ÷ 128.6 ≈ 0.036 rad/s, about 2.0° a second. A full circle takes about 2 min 57 s.
+jw0iau	A standard-rate turn, 3° a second, would need 34° of bank at this speed, so airliners fly them only at lower speeds. The stall speed in this turn is √1.10 ≈ 1.05 times its level-flight value.
+2t7sn	Change the bank angle and the speed. The values start at the worked example.
+bzzhnb	You feel {n} times your weight.
+1c0aw1w	Load factor
+1qe37u7	Time for a full circle
+1u05t81	Stall speed rises by
+ed2i57	Wings level: no turn, and the load factor is 1.
+rul2kr	Airliners rarely bank more than about 30° in normal flying. At 60° the load factor is 2.
+1rdsze9	A gentle, comfortable turn, as flown every day.
+1gobdaz	NASA Glenn Research Center: Aircraft Rotations
+87l43b	chapter 5, load factor in turns
+rsoufm	FAA: Airplane Flying Handbook (FAA-H-8083-3)
+1n7jzdk	the chapter on the basic flight manoeuvres: turns
+1baoqna	the chapters on airplane performance and on stability
 12gb2dm	Flaps, slats and spoilers
 xo28fc	A clean wing
 17mj279	In cruise the wing is clean: the slats at the front, the flaps at the back and the spoilers on top all lie flush. Slim and slippery, it suits high speed, but on its own it would need a very fast take-off and landing.
@@ -107,7 +190,6 @@ rsiw9p	V flaps over V clean equals the square root of C L max clean over C L max
 av9nxi	Approach speed
 iswioy	V app is about 1.3 times V S
 gdpvqm	Pilots fly the final approach at about 1.3 times the stall speed in the landing configuration, a margin for gusts and turns.
-93ycdr	Weight: mass × g
 a40w91	Maximum lift coefficient, just before the stall
 1v0eky1	Worked example: an A320-size airliner landing
 dh4sgm	The aircraft lands with a mass of 64 t, so W = 64 000 kg × 9.81 m/s² ≈ 628 kN. At sea level ρ = 1.225 kg/m³, and the wing area is S = 122.6 m².
@@ -124,7 +206,6 @@ q525p3	Maximum lift coefficient
 5pv0mj	The thin air of a high airport raises every speed.
 1lou3ny	No aircraft lands like this in normal service: the approach would be far too fast for the runway.
 1q39gdl	chapter 5, Aerodynamics of Flight, and chapter 6, Flight Controls
-rsoufm	FAA: Airplane Flying Handbook (FAA-H-8083-3)
 85nudc	the approach at about 1.3 times the stall speed
 b9vk74	the sections on stall speed and high-lift devices
 ao1huc	From gate to gate
@@ -139,6 +220,46 @@ xmh0s4	Descent and approach
 5mkaca	About 150 to 200 km from the airport the thrust comes back and the long descent begins. Near the airport, controllers line the aircraft up with the runway, and the flaps and the landing gear come down for the final approach.
 17g2pyi	Landing and taxi in
 uxnp29	The aircraft touches down at about 250 km/h. Spoilers, reverse thrust and brakes slow it down, then it taxis to the gate, where a jet bridge or stairs are waiting.
+10zn7so	Temperature in the standard atmosphere
+1sxleij	T equals 288.15 minus 0.0065 times h
+1apqoox	From 15 °C at sea level the air cools by 6.5 °C for every kilometre up, to −56.5 °C at 11 km. Above that, in the lower stratosphere, it stays the same.
+1e9hhe1	Pressure in the standard atmosphere
+k81bsn	p equals 101 325 times T over 288.15 to the power 5.2559
+64x99a	Pressure falls with height, faster than the temperature: at 11 km it is less than a quarter of the sea-level value.
+ffcpzn	rho equals p divided by R times T
+5wcf9k	The gas law gives the density from the pressure and the temperature. This is the density the lift and flaps calculators use.
+14yiz4b	The Breguet range equation
+79g9rt	Range equals V over g c, times L over D, times the natural log of W 0 over W 1
+1qe0uhg	How far a jet can fly: fast, efficient engines (a low c), a clean aircraft (a high L/D) and a large share of fuel in the take-off weight all add range.
+1n5v7i2	Height above sea level
+103ckcl	Air temperature
+14v3uoi	Air pressure
+1uy11lb	Gas constant of air, 287.05
+m0oxju	Range, in the Breguet equation
+1hy2ugp	Cruise speed
+1n2pz1k	Thrust-specific fuel consumption: fuel burned each second for each newton of thrust
+13ycb55	Weight at take-off
+1j1mhaa	Weight at landing, after the fuel is burned
+15547i4	Worked example: how far a wide-body airliner can fly
+1yjg7w2	At 11 km the standard atmosphere gives T = 288.15 − 0.0065 × 11 000 = 216.65 K (−56.5 °C), p ≈ 22 600 Pa and ρ ≈ 0.364 kg/m³: the air the lift lesson’s airliner cruises in.
+6gursp	A long-haul wide-body cruises at about V = 250 m/s (900 km/h) with L/D ≈ 18. Its modern engines burn about c = 1.56 × 10⁻⁵ kg of fuel per newton of thrust each second (0.55 lb/(lbf h)).
+5qw1md	Fuel makes up 35% of its take-off weight, so W_0 ÷ W_1 = 1 ÷ 0.65 and ln(1 ÷ 0.65) ≈ 0.431.
+btkeub	Range: R = (250 ÷ (9.81 × 1.56 × 10⁻⁵)) × 18 × 0.431 ≈ 12 700 km.
+3qp44i	That is an estimate. Real flights burn more in the climb, fly part of the way lower and slower, and land with fuel to spare for reserves, so the airline’s figure is lower.
+83egu2	Change the aircraft and its engines and see how far it can fly. The values start at the worked example.
+xcgz5z	Fuel consumption of the engines
+2bn2vd	Fuel share of the take-off weight
+198uyr6	Range
+1xso9i4	Time in the air
+qvuqz7	about {h} hours
+1a4ywcy	No fuel, no range.
+1k4g0uq	Engines this thirsty are like the first jet engines of the 1950s: modern turbofans burn about 15 g/(kN·s).
+ok1sk1	A short- or medium-haul range, enough for flights within a continent.
+cdypia	A long-haul range, enough to cross an ocean.
+1dvoadi	An ultra-long range: halfway round the world is about 20 000 km.
+9b0t40	the standard atmosphere, after ICAO Doc 7488, the Manual of the ICAO Standard Atmosphere
+1i44qwr	MIT Unified Engineering: Aircraft Range, the Breguet Range Equation
+nwjyc3	the chapter on airplane performance, for the range equation
 1i0yyze	Finding the way
 8695u3	Waypoints
 jjlr1e	Airliners fly along routes made of waypoints: named points on the map, joined by straight legs like a dot-to-dot. The pilots load the route into the flight computer, which then steers the aircraft from one to the next.
@@ -181,8 +302,6 @@ l3rqo6	Slower air below: higher pressure
 zwy1zp	More lift
 1k1v4wt	Too steep: the air breaks away
 wux1c2	Lift is lost
-68cifn	Thrust
-8pwtpf	Drag
 1yi2y9l	Centre of gravity
 1rnsajc	Lift = weight, thrust = drag: steady flight
 11vbtyr	More thrust, nose up: climbing
@@ -676,10 +795,6 @@ n7ma9p	Ice building up on an aircraft that flies through cloud or rain at temper
 1pca1mv	The paved area of an airport where aircraft park to board passengers, load bags and take on fuel. At small airports passengers walk across it to the aircraft.
 1cxt3pi	Regional aircraft
 1ex0zu7	A small airliner, with about 30 to 100 seats, that links smaller cities with each other and with the big hub airports on flights of an hour or two.
-10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
-ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
-1qtlnip	Cruising altitude
-4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
 1gk617e	Waypoint
 11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
 xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
@@ -779,6 +894,10 @@ i9rycn	Flying people on private or company aircraft, on their own schedule, ofte
 nhu0bl	Airfoil
 12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
 7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
+1qtlnip	Cruising altitude
+4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
+10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
+ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -788,9 +907,7 @@ mzav6s	about 34 to 36 m
 7gnwg	Passengers
 1v6l9kr	about 150 to 240
 1stg7vj	two turbofans
-1hy2ugp	Cruise speed
 10ldudx	about 830 km/h (Mach 0.78)
-198uyr6	Range
 1tmwtw9	about 5,000 to 7,000 km
 i7ttrv	about 70 to 90 t
 uy0v5i	Examples

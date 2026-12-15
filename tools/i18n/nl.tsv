@@ -1560,3 +1560,120 @@ m1krhr	Sleep over de linkerhelft van het beeld om te sturen: omlaag voor neus om
 1ys73id	Klik of tik eerst op het beeld, zodat het de toetsen opvangt. Opstijgen: druk op 9 voor vol gas en breng bij ongeveer 55 kt de neus rustig omhoog met de pijl omhoog.
 1vnvcfb	Probeer het in Laten we vliegen!
 h1pddf	Vlieg ermee in Laten we vliegen!
+wmuhxg	ft/min
+1jxbmtz	min
+s539hj	Stationaire vlucht
+sr1ux7	L is gelijk aan W, en T is gelijk aan D
+ie1lk9	In een stationaire, horizontale vlucht versnelt of vertraagt niets: de lift houdt het gewicht in evenwicht en de stuwkracht de luchtweerstand.
+xw6fz3	sinus gamma is gelijk aan T min D, gedeeld door W
+do89p3	De stuwkracht die na de luchtweerstand overblijft, tilt het gewicht langs een helling omhoog. De klimsnelheid is dan V sin γ: de snelheid maal de steilheid van de baan.
+1dv6tzk	De weerstandsvergelijking
+1fmo2yh	D is gelijk aan een half maal rho maal V kwadraat maal S maal C D
+lgn6s0	Dezelfde vorm als de liftvergelijking, met de weerstandscoëfficiënt in plaats van de liftcoëfficiënt.
+gky4my	De weerstandspolaire
+na34v9	C D is gelijk aan C D nul plus C L kwadraat gedeeld door pi maal e maal A R
+1hcjf3z	Luchtweerstand bestaat uit twee delen: nul-liftweerstand door wrijving en vorm, en geïnduceerde weerstand, de prijs voor het maken van lift. Lange, slanke vleugels (een grote slankheid) geven minder geïnduceerde weerstand.
+1iqgqx3	De beste lift-weerstandsverhouding
+1nssxxd	L gedeeld door D max is gelijk aan een gedeeld door twee maal de wortel uit C D nul maal k
+1nv4845	Baanhoek: hoe steil het vliegtuig klimt
+1hta06	Weerstandscoëfficiënt
+16hl65e	Nul-liftweerstandscoëfficiënt
+1dp2k3e	Oswaldfactor: hoe dicht de vleugel bij de ideale liftverdeling komt
+1e2uuw7	Slankheid: spanwijdte in het kwadraat gedeeld door het vleugeloppervlak
+1225iih	Factor voor geïnduceerde weerstand, 1 ÷ (π e AR)
+rxxgaa	Uitgewerkt voorbeeld: hetzelfde verkeersvliegtuig in kruisvlucht en in de klim
+px8oio	In kruisvlucht werkt de vleugel bij C_L ≈ 0,58 (de les over lift). Typische waarden voor een vliegtuig van deze grootte zijn C_{D0} ≈ 0,020, e ≈ 0,8 en AR ≈ 9,5, dus k = 1 ÷ (π × 0,8 × 9,5) ≈ 0,042.
+1ekj23y	De weerstandscoëfficiënt is C_D ≈ 0,020 + 0,042 × 0,58² ≈ 0,020 + 0,014 = 0,034, dus L/D = 0,58 ÷ 0,034 ≈ 17: elke newton stuwkracht draagt 17 newton gewicht.
+cx9rc0	De best mogelijke verhouding is 1 ÷ (2 √(0,020 × 0,042)) ≈ 17,3, bij C_L ≈ 0,69: de kruisvlucht zit daar dichtbij.
+1abdt6q	Vlak na de start, bij 70 t, is W ≈ 687 kN. Met de flaps uit is L/D ongeveer 10, dus de luchtweerstand is ongeveer 69 kN. De motoren leveren ongeveer 200 kN stuwkracht (typische waarden, geen gegevens van een bepaald vliegtuig).
+1aw05s	Dan is sin γ = (200 − 69) ÷ 687 ≈ 0,19, dus γ ≈ 11°. Bij 160 kt (82 m/s) is de klimsnelheid 82 × 0,19 ≈ 15,7 m/s, ongeveer 3.100 ft/min.
+nrsayj	Verander de stuwkracht, het gewicht of de lift-weerstandsverhouding en kijk hoe steil het vliegtuig kan klimmen. De waarden beginnen bij het uitgewerkte voorbeeld.
+pfaaz8	Lift-weerstandsverhouding
+qfried	Klimhoek
+1jje4hm	Klimgradiënt
+112oafp	Klimsnelheid
+v0tl8w	De stuwkracht is kleiner dan de luchtweerstand: het vliegtuig kan zijn hoogte niet houden en moet dalen.
+3rqm0a	De stuwkracht is gelijk aan de luchtweerstand: het vliegtuig houdt zijn hoogte, maar kan niet klimmen.
+17h1sxx	Onder 2,4 %: de kleinste klimgradiënt die een tweemotorig verkeersvliegtuig met één uitgevallen motor nog moet halen.
+13xth5r	De stuwkracht is groter dan de luchtweerstand: de extra stuwkracht brengt het vliegtuig de helling op.
+lttsac	NASA Glenn Research Center: Four Forces on an Airplane (Engels)
+uedj0t	NASA Glenn Research Center: The Drag Equation (Engels)
+ojunph	NASA Glenn Research Center: Induced Drag Coefficient (Engels)
+zv770h	NASA Glenn Research Center: Lift to Drag Ratio (Engels)
+1fhsg90	EASA CS-25 en FAA 14 CFR Part 25, artikel 25.121
+npm6a9	de klim die een verkeersvliegtuig met één uitgevallen motor moet halen
+1huqaty	het hoofdstuk over vliegtuigprestaties
+m8rzex	Belastingsfactor in een horizontale bocht
+1miag0i	n is gelijk aan een gedeeld door cosinus phi
+x9pylv	In een helling kantelt de lift mee, dus de vleugel moet meer lift maken om de hoogte te houden. Iedereen aan boord voelt zich met dezelfde factor zwaarder: n keer zijn gewicht.
+o30gws	Bochtstraal
+25yl6u	R is gelijk aan V kwadraat gedeeld door g maal tangens phi
+mwuyhw	Het zijwaartse deel van de lift trekt het vliegtuig rond een cirkel. Twee keer zo snel vraagt vier keer zoveel ruimte.
+3m9z4c	Draaisnelheid
+1ubwma2	omega is gelijk aan g maal tangens phi gedeeld door V
+1qdq9sv	Hoe snel de koers verandert. Een volle cirkel duurt t = 2π ÷ ω. Piloten noemen 3° per seconde, twee minuten voor een volle cirkel, een standaardbocht.
+1hylv4t	Overtreksnelheid in een bocht
+dvofcq	V S bocht is gelijk aan V S maal de wortel uit n
+t16nxp	Een hogere belastingsfactor vraagt meer lift, dus de vleugel overtrekt bij een hogere snelheid: een steile bocht laag bij de grond en met weinig snelheid is gevaarlijk.
+1fj3olj	Belastingsfactor: lift gedeeld door gewicht
+17qcy20	Hellingshoek
+1sa44iq	Valversnelling, 9,81
+5ywaj7	Overtreksnelheid in horizontale vlucht
+13tri7	Stabiliteit, in woorden: een vliegtuig is stabiel rond de dwarsas als zijn zwaartepunt vóór het neutrale punt ligt, het punt waar de extra lift van een windstoot die de neus optilt aangrijpt. Zo'n windstoot maakt dan een kracht achter het zwaartepunt die de neus weer omlaag duwt. De afstand tussen die twee, de statische marge, is de reden dat de belading vóór elke vlucht wordt gecontroleerd: een zwaartepunt dat te ver achter ligt, maakt het vliegtuig instabiel.
+cyppl6	Uitgewerkt voorbeeld: een verkeersvliegtuig in een bocht met 25° helling
+10kxbsq	Een verkeersvliegtuig draait bij 250 kt (128,6 m/s) met 25° helling, een gebruikelijke hellingshoek in de lijnvaart.
+nb3sag	Belastingsfactor: n = 1 ÷ cos 25° ≈ 1,10. Iedereen aan boord voelt zich 10 % zwaarder.
+e01gcb	Straal: R = 128,6² ÷ (9,81 × tan 25°) ≈ 3.600 m, dus de cirkel is meer dan 7 km breed.
+1lg2r01	Draaisnelheid: ω = 9,81 × tan 25° ÷ 128,6 ≈ 0,036 rad/s, ongeveer 2,0° per seconde. Een volle cirkel duurt ongeveer 2 min 57 s.
+jw0iau	Een standaardbocht van 3° per seconde zou bij deze snelheid 34° helling vragen, dus verkeersvliegtuigen vliegen die alleen bij lagere snelheden. De overtreksnelheid in deze bocht is √1,10 ≈ 1,05 keer die in horizontale vlucht.
+2t7sn	Verander de hellingshoek en de snelheid. De waarden beginnen bij het uitgewerkte voorbeeld.
+1c0aw1w	Belastingsfactor
+1qe37u7	Tijd voor een volle cirkel
+1u05t81	Overtreksnelheid stijgt met
+ed2i57	Vleugels horizontaal: geen bocht, en de belastingsfactor is 1.
+1rdsze9	Een rustige, comfortabele bocht, zoals elke dag gevlogen.
+1gobdaz	NASA Glenn Research Center: Aircraft Rotations (Engels)
+87l43b	hoofdstuk 5, belastingsfactor in bochten
+1n7jzdk	het hoofdstuk over de basismanoeuvres: bochten
+1baoqna	de hoofdstukken over vliegtuigprestaties en stabiliteit
+10zn7so	Temperatuur in de standaardatmosfeer
+1sxleij	T is gelijk aan 288,15 min 0,0065 maal h
+1apqoox	Vanaf 15 °C op zeeniveau koelt de lucht per kilometer 6,5 °C af, tot −56,5 °C op 11 km. Daarboven, in de lage stratosfeer, blijft ze gelijk.
+1e9hhe1	Druk in de standaardatmosfeer
+k81bsn	p is gelijk aan 101.325 maal T gedeeld door 288,15 tot de macht 5,2559
+64x99a	De druk neemt met de hoogte sneller af dan de temperatuur: op 11 km is hij minder dan een kwart van de waarde op zeeniveau.
+ffcpzn	rho is gelijk aan p gedeeld door R maal T
+5wcf9k	De gaswet geeft de dichtheid uit de druk en de temperatuur. Dit is de dichtheid die de lift- en flapscalculators gebruiken.
+14yiz4b	De bereikvergelijking van Breguet
+79g9rt	Bereik is gelijk aan V gedeeld door g c, maal L gedeeld door D, maal de natuurlijke logaritme van W 0 gedeeld door W 1
+1qe0uhg	Hoe ver een straalvliegtuig kan vliegen: snelheid, zuinige motoren (een lage c), een gestroomlijnd vliegtuig (een hoge L/D) en een groot aandeel brandstof in het startgewicht vergroten allemaal het bereik.
+1n5v7i2	Hoogte boven zeeniveau
+103ckcl	Luchttemperatuur
+14v3uoi	Luchtdruk
+1uy11lb	Gasconstante van lucht, 287,05
+m0oxju	Bereik, in de vergelijking van Breguet
+1n2pz1k	Specifiek brandstofverbruik: brandstof die per seconde per newton stuwkracht wordt verbruikt
+13ycb55	Gewicht bij de start
+1j1mhaa	Gewicht bij de landing, na het verbruik van de brandstof
+15547i4	Uitgewerkt voorbeeld: hoe ver een widebody kan vliegen
+1yjg7w2	Op 11 km geeft de standaardatmosfeer T = 288,15 − 0,0065 × 11.000 = 216,65 K (−56,5 °C), p ≈ 22.600 Pa en ρ ≈ 0,364 kg/m³: de lucht waarin het verkeersvliegtuig uit de les over lift kruist.
+6gursp	Een widebody voor de lange afstand kruist met ongeveer V = 250 m/s (900 km/u) bij L/D ≈ 18. Zijn moderne motoren verbruiken ongeveer c = 1,56 × 10⁻⁵ kg brandstof per newton stuwkracht per seconde (0,55 lb/(lbf h)).
+5qw1md	Brandstof is 35 % van het startgewicht, dus W_0 ÷ W_1 = 1 ÷ 0,65 en ln(1 ÷ 0,65) ≈ 0,431.
+btkeub	Bereik: R = (250 ÷ (9,81 × 1,56 × 10⁻⁵)) × 18 × 0,431 ≈ 12.700 km.
+3qp44i	Dit is een schatting. Echte vluchten verbruiken meer in de klim, vliegen een deel van de weg lager en langzamer en landen met reservebrandstof, dus het cijfer van de luchtvaartmaatschappij is lager.
+83egu2	Verander het vliegtuig en zijn motoren en kijk hoe ver het kan vliegen. De waarden beginnen bij het uitgewerkte voorbeeld.
+xcgz5z	Brandstofverbruik van de motoren
+2bn2vd	Aandeel brandstof in het startgewicht
+1xso9i4	Tijd in de lucht
+qvuqz7	ongeveer {h} uur
+1a4ywcy	Geen brandstof, geen bereik.
+1k4g0uq	Zulke dorstige motoren lijken op de eerste straalmotoren uit de jaren vijftig: moderne turbofans verbruiken ongeveer 15 g/(kN·s).
+ok1sk1	Een bereik voor korte of middellange afstand, genoeg voor vluchten binnen een werelddeel.
+cdypia	Een bereik voor de lange afstand, genoeg om een oceaan over te steken.
+1dvoadi	Een zeer groot bereik: de halve wereld rond is ongeveer 20.000 km.
+9b0t40	de standaardatmosfeer, volgens ICAO Doc 7488, het handboek van de ICAO-standaardatmosfeer
+1i44qwr	MIT Unified Engineering: Aircraft Range, the Breguet Range Equation (Engels)
+nwjyc3	het hoofdstuk over vliegtuigprestaties, voor de bereikvergelijking
+om7u6f	Hier is k = 1 ÷ (π e AR). De beste verhouding ligt waar beide soorten weerstand gelijk zijn, en dat gebeurt bij één bepaalde liftcoëfficiënt: de wortel uit de nul-liftweerstandscoëfficiënt gedeeld door k.
+bzzhnb	Je voelt {n} keer je gewicht.
+rul2kr	Verkeersvliegtuigen hellen bij normaal vliegen zelden meer dan ongeveer 30°. Bij 60° is de belastingsfactor 2.

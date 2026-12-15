@@ -55,5 +55,40 @@ TERMS = [
     ('cruising-altitude', 'Size and speed', 'Cruising altitude', 'The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.', None, ['cruising altitude', 'cruise altitude']),
 ]
 
+DEEP = r"""{
+      eqs: [
+        ['T = 288.15 − 0.0065 h', t('Temperature in the standard atmosphere'), t('T equals 288.15 minus 0.0065 times h'),
+          t('From 15 °C at sea level the air cools by 6.5 °C for every kilometre up, to −56.5 °C at 11 km. Above that, in the lower stratosphere, it stays the same.')],
+        ['p = 101 325 (T ÷ 288.15)^{5.2559}', t('Pressure in the standard atmosphere'), t('p equals 101 325 times T over 288.15 to the power 5.2559'),
+          t('Pressure falls with height, faster than the temperature: at 11 km it is less than a quarter of the sea-level value.')],
+        ['ρ = p ÷ (R T)', t('Air density'), t('rho equals p divided by R times T'),
+          t('The gas law gives the density from the pressure and the temperature. This is the density the lift and flaps calculators use.')],
+        ['R = (V ÷ (g c)) × (L/D) × ln(W_0 ÷ W_1)', t('The Breguet range equation'), t('Range equals V over g c, times L over D, times the natural log of W 0 over W 1'),
+          t('How far a jet can fly: fast, efficient engines (a low c), a clean aircraft (a high L/D) and a large share of fuel in the take-off weight all add range.')]],
+      sym: [['h', t('Height above sea level'), 'm'], ['T', t('Air temperature'), 'K'], ['p', t('Air pressure'), 'Pa'], ['R', t('Gas constant of air, 287.05'), 'J/(kg K)'], ['R', t('Range, in the Breguet equation'), 'm'],
+        ['V', t('Cruise speed'), 'm/s'], ['c', t('Thrust-specific fuel consumption: fuel burned each second for each newton of thrust'), 'kg/(N s)'],
+        ['L/D', t('Lift-to-drag ratio'), '–'], ['W_0', t('Weight at take-off'), 'N'], ['W_1', t('Weight at landing, after the fuel is burned'), 'N']],
+      exH: t('Worked example: how far a wide-body airliner can fly'),
+      ex: [t('At 11 km the standard atmosphere gives T = 288.15 − 0.0065 × 11 000 = 216.65 K (−56.5 °C), p ≈ 22 600 Pa and ρ ≈ 0.364 kg/m³: the air the lift lesson’s airliner cruises in.'),
+        t('A long-haul wide-body cruises at about V = 250 m/s (900 km/h) with L/D ≈ 18. Its modern engines burn about c = 1.56 × 10⁻⁵ kg of fuel per newton of thrust each second (0.55 lb/(lbf h)).'),
+        t('Fuel makes up 35% of its take-off weight, so W_0 ÷ W_1 = 1 ÷ 0.65 and ln(1 ÷ 0.65) ≈ 0.431.'),
+        t('Range: R = (250 ÷ (9.81 × 1.56 × 10⁻⁵)) × 18 × 0.431 ≈ 12 700 km.'),
+        t('That is an estimate. Real flights burn more in the climb, fly part of the way lower and slower, and land with fuel to spare for reserves, so the airline’s figure is lower.')],
+      calc: { note: t('Change the aircraft and its engines and see how far it can fly. The values start at the worked example.'),
+        inputs: [{ k: 'ld', label: t('Lift-to-drag ratio'), min: 10, max: 22, step: 0.5, val: 18, unit: 'ld' }, { k: 'v', label: t('Cruise speed'), min: 500, max: 1000, step: 10, val: 900, unit: 'kmh' },
+          { k: 'c', label: t('Fuel consumption of the engines'), min: 12, max: 28, step: 0.1, val: 15.6, unit: 'tsfc' }, { k: 'f', label: t('Fuel share of the take-off weight'), min: 0, max: 45, step: 1, val: 35, unit: 'pct' }],
+        run: (x, U) => { const R = U.P.range(x.v / 3.6, x.c * 1e-6, x.ld, 1, 1 - x.f / 100), h = R / (x.v / 3.6) / 3600;
+          return { rows: [[t('Range'), U.nf(Math.round(R / 1e5) * 100) + ' km'], [t('Time in the air'), x.f > 0 ? tf(t('about {h} hours'), { h: U.nf(h, 1) }) : '–']], warn: x.c > 22,
+            say: x.f <= 0 ? t('No fuel, no range.')
+              : x.c > 22 ? t('Engines this thirsty are like the first jet engines of the 1950s: modern turbofans burn about 15 g/(kN·s).')
+              : R < 3000e3 ? t('A short- or medium-haul range, enough for flights within a continent.')
+              : R < 9000e3 ? t('A long-haul range, enough to cross an ocean.')
+              : t('An ultra-long range: halfway round the world is about 20 000 km.') }; } },
+      src: [[t('NASA Glenn Research Center: Earth Atmosphere Model'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/earth-atmosphere-equation-metric/', t('the standard atmosphere, after ICAO Doc 7488, the Manual of the ICAO Standard Atmosphere')],
+        [t('MIT Unified Engineering: Aircraft Range, the Breguet Range Equation'), 'https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node98.html'],
+        [t('NASA Glenn Research Center: Lift to Drag Ratio'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-to-drag-ratio/'],
+        [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapter on airplane performance, for the range equation')]] }"""
+
+
 if __name__ == '__main__':
-    install('phases', svg(), CSS, ENTRY, LABELS, 6, TERMS)
+    install('phases', svg(), CSS, ENTRY, LABELS, 6, TERMS, DEEP)
