@@ -348,9 +348,10 @@ const FLY = ((t) => {
   // ---------------- the running game
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
-    touch: false, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
+    touch: false, res: COARSE0() ? 1.5 : 2, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
     ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
+  function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   function setup(cv) {
     const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
     if (!gl) return null;
@@ -391,7 +392,14 @@ const FLY = ((t) => {
   }
   function draw(dt) {
     const cv = G0.cv, R = G0.gl, S = G0.S; if (!cv || !R || !S) return;
-    const { gl, un } = R, dpr = Math.min(2, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
+    const { gl, un } = R;
+    // on a slow device, draw the 3D picture at a lower resolution: the frame time, smoothed, steps it down to 1
+    if (dt > 0) { G0.ft = G0.ft ? G0.ft * 0.95 + dt * 0.05 : dt; G0.slow = (G0.ft > 0.03 ? G0.slow + dt : 0); }
+    if (G0.slow > 2 && G0.res > 1) { G0.res = Math.max(1, G0.res - 0.25); G0.slow = 0; }
+    const dpr = Math.min(G0.res, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
+    // a phone held sideways: the picture takes the screen's height, less the page's header
+    if (G0.touch && typeof innerHeight !== 'undefined' && innerWidth > innerHeight && innerHeight < 560) { const hh = Math.max(240, innerHeight - 64) + 'px'; if (cv.style.height !== hh) cv.style.height = hh; }
+    else if (cv.style.height && !/clamp/.test(cv.style.height)) cv.style.height = 'clamp(340px, 62vh, 640px)';
     const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -420,7 +428,7 @@ const FLY = ((t) => {
     gl.uniform4fv(un.df, [-S.el * 0.38, S.ai * 0.33, S.ru * 0.45, S.fl * 0.28]); gl.uniform1f(un.pa, S.prop);
     bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
     gl.disable(gl.POLYGON_OFFSET_FILL);
-    if (R.lines[1]) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
+    if (R.lines[1] && G0.res > 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
     hud(false);
   }
   // the instruments, written on a 2D canvas over the 3D one: a strip along the bottom (along the top when the touch
@@ -527,7 +535,7 @@ const FLY = ((t) => {
       if (k !== Wd.cand) { Wd.cand = k; Wd.since = S.t; }
       if (Wd.key !== Wd.cand && (S.t - Wd.since > 0.8 || Wd.key == null)) Wd.key = Wd.cand;
     }
-    const line = !msg && Wd.key && L.w[Wd.key];
+    const line = !msg && Wd.key && !(X && T && H < 420) && L.w[Wd.key]; // a short screen shows the exercise step alone
     if (line) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       const ls = wrap(c, line, Math.min(W - 48, 560)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 28, lh = ls.length * 19 + 14;
