@@ -327,3 +327,207 @@ Written on 2026-12-15. Batches 1 and 2 are live (PR #21 and PR #24); reuse the s
 - Preview on desktop and on a 375 px phone in at least two languages. Check that no result row overflows, and that
   the haversine fits on two lines.
 - Commit, PR and ship only when the user asks.
+
+## Batch 4 in detail: the concept quiz and the Sources section
+
+Written on 2026-12-15. Batches 1–3 are live (PR #21, #24, #25): all eight lessons have a Go deeper panel. Batch 4
+adds no new physics. It reuses `PHYS`, `deepUnits()` and each lesson's `deep.src`.
+
+### 1. A new quiz mode: "Why and how"
+
+- **Where:** a new chip in the quiz's mode row, after "Front or rear?": **Why and how**. It is not part of
+  "Mixed", because it needs no aircraft drawing and would make the part quiz feel random.
+- **Layout:** in this mode the aircraft picker and drawing are hidden. In their place:
+  - a row of lesson chips: "All lessons" plus the eight lesson titles (scope, like "Everything" / one aircraft);
+  - a question card: the question, four answer buttons (two with the existing "easier" switch), then the
+    feedback line;
+  - a switch **"With numbers"**, off by default, that mixes in the numeric questions (section 2).
+- **Feedback:** after an answer, the existing right/wrong line, then a one-sentence explanation and a link
+  "See it in the lesson: {lesson}, step {n}" to `#learn/<id>/<n>`. The Next button and keyboard (1–4, Enter)
+  work as in the part quiz.
+- **Reuse:** the same score, streak, best and "missed questions come back two questions later" (`retry`), with
+  keys like `concept:lift:3`. Nothing is saved between visits (the About page promise stays).
+- **Hash:** `#quiz/why` opens the mode; `#quiz/why/lift` opens it for one lesson. The Go deeper panel gets a
+  small link at its end: "Test yourself: Why and how" to `#quiz/why/<lesson>`.
+- **Data:** each lesson script gets a `QUIZ` block next to `DEEP`, passed to `install(..., quiz=QUIZ)` and
+  written into the lesson entry as `quiz: [...]`. One item: `[question, right, [wrong, wrong, wrong], why, step]`,
+  all text through `t()`. `lessonkit.install()` needs a `quiz=''` parameter, like `deep`.
+- **Screen readers:** the question card is a `role="group"` with the question as its label; the feedback line
+  is in the existing polite live region.
+
+### The 40 questions (five per lesson)
+
+Each wrong answer is a real misconception. ✔ marks the right answer; the step is the lesson step it links to.
+Wording is a draft: tighten it while building, keep the sense.
+
+**How a wing makes lift (`lift`)**
+1. Why does the air over the top of a wing go faster? ✔ The wing's shape and angle turn the flow, which lowers
+   the pressure above it. ✗ It must meet the air from underneath at the trailing edge (the "equal transit"
+   myth: in fact it arrives earlier) · ✗ The top surface is longer, so it has further to go in the same time ·
+   ✗ The engines blow air over it. Why: the top air in fact reaches the trailing edge first. Step 2.
+2. A wing pushes air down behind it. What does that mean for the wing? ✔ The air pushes the wing up: action
+   and reaction. ✗ Nothing, only the pressure counts · ✗ It slows the aircraft but makes no lift · ✗ It only
+   happens at take-off. Why: pressure and downwash are two descriptions of the same lift. Step 3.
+3. An aircraft slows down but must keep its height. What must the pilot do? ✔ Raise the nose: a higher angle
+   of attack. ✗ Lower the nose to keep the speed · ✗ Nothing, lift does not depend on speed · ✗ Retract the
+   flaps. Why: less speed needs more C_L to carry the same weight. Step 4.
+4. What is a stall? ✔ The airflow breaks away from the top of the wing and lift drops suddenly. ✗ The engine
+   stops · ✗ The aircraft flies too slowly for the engines · ✗ The wing ices up. Why: a stall is about the
+   angle of attack, and it can happen at any speed. Step 5.
+5. How does a pilot recover from a stall? ✔ Lower the nose so the air flows smoothly again. ✗ Pull the nose
+   up to climb away · ✗ Bank hard to one side · ✗ Lower the flaps fully at once. Why: only a smaller angle of
+   attack brings the flow back. Step 5.
+
+**The four forces (`forces`)**
+1. In steady, level cruise, how big is the thrust? ✔ Equal to the drag. ✗ Much bigger than the drag, or the
+   aircraft would slow down · ✗ Equal to the weight · ✗ Zero, the aircraft glides. Why: no acceleration means
+   the forces balance. Step 4.
+2. In a steady climb, which is true? ✔ Thrust is bigger than drag; the extra lifts the weight up the slope.
+   ✗ Lift is much bigger than weight · ✗ Thrust equals drag · ✗ Weight gets smaller. Why: sin γ = (T − D) ÷ W;
+   lift is in fact a little less than the weight. Step 5.
+3. Where does an aircraft's weight act? ✔ At its centre of gravity. ✗ At the wings · ✗ At the landing gear ·
+   ✗ Evenly everywhere, so it has no point. Why: that is why loading is checked before flight. Step 1.
+4. What happens to drag as an aircraft flies faster? ✔ Some drag rises (friction), some falls (the drag of
+   making lift), so there is a best speed. ✗ It always falls · ✗ It stays the same · ✗ It only depends on
+   the engines. Why: the drag polar, best L/D. Step 3.
+5. In a steady descent with the engines at idle, what pulls the aircraft forward? ✔ Part of its weight, along
+   the downward slope. ✗ Nothing, it slows down all the time · ✗ The lift · ✗ The wind. Why: like a ball
+   rolling down a gentle hill. Step 6.
+
+**Pitch, roll and yaw (`axes`)**
+1. Which control moves the nose up and down? ✔ The elevator, on the tail. ✗ The ailerons · ✗ The rudder ·
+   ✗ The flaps. Step 2.
+2. How does an aircraft start a turn? ✔ It rolls with the ailerons, so the lift leans over and pulls it round.
+   ✗ It turns with the rudder, like a boat · ✗ The engines push it round · ✗ It yaws with the elevator.
+   Why: the rudder only keeps the turn coordinated. Step 5.
+3. In a 60° level turn, how heavy do the passengers feel? ✔ Twice their weight. ✗ The same · ✗ Lighter ·
+   ✗ Six times. Why: n = 1 ÷ cos 60° = 2. Step 5.
+4. Why does the stall speed go up in a turn? ✔ The wing must make more lift than the weight. ✗ The air is
+   thinner in a turn · ✗ The engines lose power · ✗ It doesn't. Why: V_S rises by √n. Step 5.
+5. What does the rudder do? ✔ Swings the nose left or right (yaw). ✗ Steers the aircraft on its own in the
+   air · ✗ Rolls the aircraft · ✗ Slows the aircraft. Step 4.
+
+**Flaps and slats (`flaps`)**
+1. Why lower flaps for landing? ✔ They let the wing make enough lift at a lower speed. ✗ To make the aircraft
+   faster · ✗ To save fuel · ✗ To hold the aircraft on the runway. Why: more C_L,max, a lower stall speed.
+   Step 3.
+2. Why fewer flaps for take-off than for landing? ✔ Full flaps add a lot of drag, which would slow the climb.
+   ✗ Flaps don't work at take-off · ✗ The wing is too heavy · ✗ The rules forbid it. Step 2.
+3. Lowering flaps from C_L,max 1.5 to 2.8: what happens to the stall speed? ✔ It falls by about a quarter
+   (√(1.5 ÷ 2.8) ≈ 0.73). ✗ It halves · ✗ It doubles · ✗ It doesn't change. Step 3.
+4. What do spoilers do after touchdown? ✔ Spoil the lift, so the weight presses on the wheels and the brakes
+   work. ✗ Make more lift · ✗ Push the aircraft backwards · ✗ Cool the brakes. Step 4.
+5. What is a clean wing? ✔ Flaps and slats retracted, for cruise. ✗ A wing just washed · ✗ A wing without
+   engines · ✗ A wing with full flaps. Step 1.
+
+**From gate to gate (`phases`)**
+1. Why do airliners cruise at 10–12 km? ✔ The thin air means less drag, so less fuel for each kilometre.
+   ✗ To be above the birds · ✗ Because the engines need cold air to start · ✗ To be closer to the satellites.
+   Step 4.
+2. How cold is the air at 11 km in the standard atmosphere? ✔ About −56 °C. ✗ About 0 °C · ✗ About −20 °C ·
+   ✗ About −100 °C. Why: 6.5 °C less per km. Step 4.
+3. Why does an aircraft take off into the wind? ✔ A headwind gives more airspeed for the same ground speed, so
+   a shorter run. ✗ To fly the route faster · ✗ It makes the engines stronger · ✗ It doesn't matter. Step 2.
+4. What does a higher L/D give, in the Breguet equation? ✔ More range for the same fuel. ✗ A higher top speed ·
+   ✗ A shorter take-off · ✗ More passengers. Step 4.
+5. Why does an airliner descend long before the airport? ✔ To lose height gently with the engines near idle,
+   which saves fuel. ✗ To see the airport · ✗ Because the fuel is heavy · ✗ The air traffic rules only.
+   Step 5.
+
+**Finding the way (`nav`)**
+1. What is the shortest route between two places on the Earth? ✔ Part of a great circle. ✗ A straight line on
+   a flat map · ✗ A line of constant course · ✗ Always due east or west. Step 1.
+2. With a wind from the left, where does the nose point? ✔ A little left of the track, into the wind.
+   ✗ Right of the track · ✗ Straight along the track · ✗ Straight into the wind. Why: the wind correction
+   angle. Step 2.
+3. A headwind: what changes? ✔ The ground speed falls; the airspeed stays the same. ✗ The airspeed falls ·
+   ✗ Nothing · ✗ The aircraft climbs. Step 2.
+4. How does an airliner know its position? ✔ Satellites (GPS) and its inertial system together. ✗ Only the
+   compass · ✗ Only radio beacons · ✗ Air traffic control tells it all the time. Step 3.
+5. On a 3° glide path, how high is the aircraft 3 NM from the runway? ✔ About 950 ft (≈ 300 ft per NM).
+   ✗ About 3,000 ft · ✗ About 300 ft · ✗ About 9,000 ft. Step 4.
+
+**Inside a jet engine (`engines`)**
+1. What makes the thrust? ✔ Air thrown backwards faster than it came in. ✗ The exhaust pushing against the
+   air behind · ✗ The fan sucking the aircraft forward · ✗ The heat of the fire. Why: F = ṁ (V_e − V_0).
+   Step 4.
+2. Why do modern engines have such big fans? ✔ Moving lots of air slowly wastes less energy than a little air
+   fast. ✗ To look modern · ✗ Big fans spin faster · ✗ To cool the passengers. Why: propulsive efficiency.
+   Step 5.
+3. What drives the compressor and the fan? ✔ The turbine, through a shaft. ✗ An electric motor · ✗ The
+   airflow alone · ✗ The landing gear. Step 4.
+4. Why is the combustion chamber hotter than its metal can stand? ✔ Cooling air flows round and through the
+   parts. ✗ The metal melts slowly and is replaced · ✗ The fuel cools it · ✗ It isn't hotter. Step 3.
+5. What is different in a turboprop? ✔ The turbine turns a propeller through a gearbox. ✗ It has no turbine ·
+   ✗ It burns no fuel · ✗ The propeller drives the turbine. Step 6.
+
+**Air to breathe up high (`press`)**
+1. Why is the cabin pressurised? ✔ At cruise height the air is too thin to breathe well. ✗ To keep the
+   aircraft warm · ✗ To make the aircraft stronger · ✗ For the engines. Step 1.
+2. How high is the cabin "altitude" in cruise, at most? ✔ About 2,400 m (8,000 ft). ✗ Sea level · ✗ The same
+   as outside · ✗ About 6,000 m. Step 3.
+3. How does the system hold the cabin pressure? ✔ Air comes in all the time; the outflow valve lets just
+   enough out. ✗ The doors are sealed and no air moves · ✗ Oxygen bottles · ✗ The windows open a little.
+   Step 3.
+4. The air at 8,000 ft is still 21% oxygen. Why is there less oxygen in each breath? ✔ The pressure is lower,
+   so each breath holds less air. ✗ The share of oxygen falls with height · ✗ The engines use it up · ✗ There
+   isn't less. Step 5.
+5. Why do inspections count flights (cycles), not hours? ✔ Each flight stretches the skin once; fatigue grows
+   with cycles. ✗ Hours are hard to count · ✗ Only landings wear the tyres · ✗ They count fuel. Step 4.
+
+### 2. Numeric questions ("With numbers")
+
+Built from the same equations, with random round values, so they don't repeat exactly. Each template has a
+generator, the right answer from `PHYS`, three distractors from the common slips (forgetting the square,
+the square root, or the cosine), and a "why" line. Options are shown with `deepUnits()`, so units and decimal
+commas follow the language. About 15:
+
+| Lesson | Question | Right | Slips used as wrong answers |
+|---|---|---|---|
+| lift | Speed × k (k = 1.5, 2, 3): how much more lift? | k² | k, 2k, √k |
+| lift | Wing area × k at the same speed: lift? | k | k², √k, 1 |
+| lift | At 11 km, the density is what share of sea level? | 30% | 50%, 10%, 75% |
+| forces | L/D = 15 to 20, weight W: the thrust needed in cruise? | W ÷ (L/D) | W, W × (L/D), W ÷ 2 |
+| forces | T − D = x % of W: climb angle? | asin(x) | x × 90°, x°, 45° |
+| axes | Bank φ (30°, 45°, 60°): load factor? | 1 ÷ cos φ | cos φ, tan φ, 1 |
+| axes | Bank φ: stall speed rises by? | √n − 1 | n − 1, 0, 2(n − 1) |
+| axes | Speed × 2 at the same bank: turn radius? | × 4 | × 2, × ½, the same |
+| flaps | C_L,max from a to b: new stall speed? | √(a ÷ b) | a ÷ b, b ÷ a, the same |
+| flaps | Stall speed V_S: approach speed? | 1.3 V_S | V_S, 2 V_S, 1.1 V_S |
+| phases | Height h km (≤ 11): temperature? | 15 − 6.5 h °C | 15 − h, −6.5 h, 15 − 10 h |
+| nav | ε° off course after d NM: distance off? | d ε ÷ 60 | d ε, d ÷ ε, ε |
+| nav | d NM from the runway on a 3° path: height? | ≈ 300 d ft (318) | 30 d, 3,000 d, 100 d |
+| nav | Ground speed GS kt: rate of descent on 3°? | ≈ 5 × GS ft/min | GS, 10 × GS, GS ÷ 5 |
+| engines | V_e, V_0: propulsive efficiency? | 2 ÷ (1 + V_e ÷ V_0) | V_0 ÷ V_e, 1, V_e ÷ V_0 capped |
+| press | Cabin at 8,000 ft, cruise at h: Δp in kPa? | from `isaP` | p_cabin, p_outside, 101 − p_out |
+
+The generator rejects a draw when two options would show the same text after rounding (the test checks this).
+
+### 3. Sources on the About page
+
+- A new section **"Sources"** after "More tools", built from the data, not typed again: every `deep.src` of
+  every lesson, grouped by lesson title, with the same link, "(book)" style and note as in the panels.
+- One line above the list: "Every equation and number in the Go deeper panels comes from these sources. Links
+  were checked on {date}." The date is a constant in the app, set when the links are checked.
+- Duplicates (the FAA handbooks, Anderson, the NASA atmosphere page) are listed once, under "Used in several
+  lessons", with the lessons named after them.
+- Add the two references used in the plan but cited only in words: ICAO Doc 7488 (standard atmosphere) and the
+  DHMİ aviation dictionary (for the Turkish terms, shown in every language, as a book-style entry with a link
+  only if DHMİ has a stable public URL for it; otherwise title only).
+- Re-check every link with `curl -L -A 'Mozilla/5.0'` just before shipping; a dead link is replaced, not left.
+
+### 4. Checks
+
+- `deep.test.mjs` (or a new `concept.test.mjs`):
+  - every lesson has exactly five `quiz` items, each with one right and three different wrong answers, a "why"
+    and a step between 1 and `LESSON_N[id]`;
+  - each numeric template, over 500 random draws, gives four distinct option texts in all four languages' number
+    formats, and the right one matches `PHYS`;
+  - the Sources list has no duplicate URL and every lesson's sources appear.
+- Preview: the mode on desktop in English and on a 375 px phone in Turkish and German (long answers must wrap,
+  not overflow), the `#quiz/why/lift` link from the panel, keyboard 1–4 and Enter, and the About page Sources in
+  all four languages.
+- About 230 new strings (40 × 6 lines plus labels; numeric questions add ~40). The biggest batch yet: build in
+  two sessions — session 1: the mode, the 40 questions, English and Turkish; session 2: numeric questions,
+  Sources, Dutch and German, checks. Ship after session 2 (or after each, if the user prefers).
+- Commit, PR and ship only when the user asks.
