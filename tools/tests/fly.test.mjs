@@ -176,6 +176,9 @@ function pilots(F) {
   // the game's detailed trainer is the parts viewer's in size: length, span and height within 3 % (the old one's beacon lamp stands a little higher)
   const ext = (a) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < a.length; i += NF) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], a[i + k]); hi[k] = Math.max(hi[k], a[i + k]); } return hi.map((v, k) => v - lo[k]); };
   const eo = ext(FLY.planeMesh(H3D.geometry('trainer')).tri), eh = ext(m);
+  // the 3D cockpit stays inside the cabin: no wider than the fuselage, between the seats' backs and the firewall
+  { const ck = FLY.cockpitMesh(); n++; assert.ok(ck.length / NF > 300, 'cockpit has a cabin');
+    for (let i = 0; i < ck.length; i += NF) { const x = ck[i] * 107 + 705, z = Math.abs(ck[i + 2]) * 107; if (z > 56.01 || x < 599.9 || x > 796) { n++; assert.fail(`cockpit point outside the cabin: x ${x.toFixed(1)}, z ${z.toFixed(1)}`); } } }
   for (const [k, what] of [[0, 'length'], [1, 'height'], [2, 'span']]) near(eh[k] / eo[k], 1, 0.03, 'detailed trainer, ' + what);
   n++; assert.ok(m.length / NF > 20000 && m.length / NF < 120000, 'detailed trainer: ' + m.length / NF + ' corners');
   const rt = (v, k, a) => { const c = Math.cos(a), s = Math.sin(a), d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2], cr = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]]; return v.map((x, i) => x * c + cr[i] * s + k[i] * d * (1 - c)); };
