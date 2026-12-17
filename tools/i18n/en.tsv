@@ -514,40 +514,6 @@ f18jao	The {craft} is about as long as a bus ({len}).
 1i84mn4	Person
 1ol0c1m	Length of this aircraft.
 1oeau3z	Typical length for this type of aircraft. The drawings are not to scale.
-1g967zd	Climb or descent
-dp7pq5	Throttle
-mtpaxz	Flaps
-192q8xj	Bank
-e6l5x2	Calm
-95ckws	Track
-198vl9y	Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)
-nv3fdd	Runway
-ikr0w0	Up
-1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
-scohbx	Paused. Press P to fly on
-vxklta	Hard landing: the wheels hit the ground too fast. Press R to try again
-cb1j3d	A wingtip touched the ground. Press R to try again
-sjbcx8	The tail touched the ground: raise the nose more gently
-msg1sc	The propeller touched the ground. Press R to try again
-wdbwm7	The plane touched the ground. Press R to try again
-1lsu2ig	Standing still: add throttle to start rolling
-7up7rs	Braking: the wheels slow the plane down
-1pema4v	Take-off roll: the speed builds up; at about 55 kt, raise the nose
-1gy33iz	Fast enough to fly: raise the nose gently to lift off
-1lald4l	Rolling on the ground: steer with the rudder
-d7514z	Slow and nose high: the wing is close to the stall; lower the nose a little
-18a2k1u	Steep bank: the turn is tight, and the wing must make much more lift; ease the bank back
-lfdi6j	Banked: the lift leans over and turns the plane; raise the nose a little to keep the height
-1azh59g	Close to the ground: raise the nose gently to slow the descent
-e0fja6	Climbing on little power: the plane trades speed for height, so it slows down
-1eo9kc	Climbing: the extra thrust carries the plane up
-5lgo48	Gliding: with the engine at idle, part of the weight pulls the plane along
-1wb32s9	Descending: the nose is down, so the plane loses height
-11d6ekd	Level flight: lift balances the weight, and thrust balances the drag
-etvug1	Wind from the left: hold the stick a little left, into the wind, and keep straight with the rudder
-1t4bs8v	Wind from the right: hold the stick a little right, into the wind, and keep straight with the rudder
-1i62jjq	Wind from the left: the plane drifts right; point the nose a little left, into the wind
-3k3c0d	Wind from the right: the plane drifts left; point the nose a little right, into the wind
 1lue8p7	Taxi and take-off
 myeqgv	The plane stands at the start of the runway, pointing along it.
 140i6v4	Add full throttle: press 9, hold Shift, or slide the throttle up
@@ -577,6 +543,7 @@ ek1my	Level flight at 300 m. Keep an eye on the angle of attack gauge.
 ipndcv	Keep raising the nose until the stall warning comes
 15yu2v2	Recover: lower the nose, add full throttle, and climb away
 ghpjbt	Past about 15° angle of attack the air can no longer follow the top of the wing, and the lift drops. Lowering the nose is what ends a stall; power only helps afterwards.
+mtpaxz	Flaps
 qq3hm6	Level flight at 300 m with the flaps up.
 183uxnv	Close the throttle and slow down, holding the height, until the stall warning comes
 1qtv84w	Recover, add throttle, and put the flaps fully down: press F twice, or the Flaps button
@@ -626,6 +593,39 @@ wmuuui	The stall warning came at {a} kt with the flaps up, and at {b} kt with th
 ttfa6y	In the lesson: {l}, step {n}: {s}
 1fku9zp	Start this exercise again
 nqqy1f	Fly freely
+1g967zd	Climb or descent
+dp7pq5	Throttle
+192q8xj	Bank
+e6l5x2	Calm
+95ckws	Track
+198vl9y	Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)
+nv3fdd	Runway
+ikr0w0	Up
+1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
+scohbx	Paused. Press P to fly on
+vxklta	Hard landing: the wheels hit the ground too fast. Press R to try again
+cb1j3d	A wingtip touched the ground. Press R to try again
+sjbcx8	The tail touched the ground: raise the nose more gently
+msg1sc	The propeller touched the ground. Press R to try again
+wdbwm7	The plane touched the ground. Press R to try again
+1lsu2ig	Standing still: add throttle to start rolling
+7up7rs	Braking: the wheels slow the plane down
+1pema4v	Take-off roll: the speed builds up; at about 55 kt, raise the nose
+1gy33iz	Fast enough to fly: raise the nose gently to lift off
+1lald4l	Rolling on the ground: steer with the rudder
+d7514z	Slow and nose high: the wing is close to the stall; lower the nose a little
+18a2k1u	Steep bank: the turn is tight, and the wing must make much more lift; ease the bank back
+lfdi6j	Banked: the lift leans over and turns the plane; raise the nose a little to keep the height
+1azh59g	Close to the ground: raise the nose gently to slow the descent
+e0fja6	Climbing on little power: the plane trades speed for height, so it slows down
+1eo9kc	Climbing: the extra thrust carries the plane up
+5lgo48	Gliding: with the engine at idle, part of the weight pulls the plane along
+1wb32s9	Descending: the nose is down, so the plane loses height
+11d6ekd	Level flight: lift balances the weight, and thrust balances the drag
+etvug1	Wind from the left: hold the stick a little left, into the wind, and keep straight with the rudder
+1t4bs8v	Wind from the right: hold the stick a little right, into the wind, and keep straight with the rudder
+1i62jjq	Wind from the left: the plane drifts right; point the nose a little left, into the wind
+3k3c0d	Wind from the right: the plane drifts left; point the nose a little right, into the wind
 1omqhoh	{i} of {n}
 1x6r6o2	Part {n} on the {craft}
 mbtrw5	Glossary
