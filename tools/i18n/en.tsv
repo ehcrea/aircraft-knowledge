@@ -728,17 +728,12 @@ lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with
 1n83q39	In the air
 nhbz78	On final approach
 yis3tr	High up, for gliding
-v92qmr	Time of day
 ra17if	Dawn
 sqaxb	Morning
 1c4imrh	Midday
 3jfph3	Afternoon
 iz6qh4	Dusk
 130fke9	Night
-ipgfm0	The sun just above the horizon in the east
-goy62q	The sun just above the horizon in the west
-1ivpa7a	Moonlight; the runway and the plane have their lights on
-sk09wz	Weather
 1aeugy	Clear
 10gazbd	Few clouds
 1bs3etq	Scattered clouds
@@ -746,6 +741,11 @@ sk09wz	Weather
 1ti6h5c	Overcast
 2q0iyb	Rain
 1vnj9ku	Low cloud and mist
+v92qmr	Time of day
+sk09wz	Weather
+ipgfm0	The sun just above the horizon in the east
+goy62q	The sun just above the horizon in the west
+1ivpa7a	Moonlight; the runway and the plane have their lights on
 1rocx7s	Calm; you can see about {v} km
 10jkxly	Wind from {d}° at {k} kt, gusting to {g} kt; you can see about {v} km
 10wphxc	Wind from {d}° at {k} kt; you can see about {v} km
