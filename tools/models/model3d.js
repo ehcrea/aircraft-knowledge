@@ -251,12 +251,45 @@ const H3D = (() => {
       const fl = dk.floor, cn = dk.n || p.cabin, xs = []; for (let x = fl.x0; x < fl.x1; x += 30) xs.push(x); xs.push(fl.x1);
       const half = (x) => { const s = sec(F, x), yc = (s[0] + s[1]) / 2, ry = (s[1] - s[0]) / 2; return s[2] * Math.cos(Math.asin(Math.max(-1, Math.min(1, (yc - fl.y) / ry)))) - 1; };
       for (let i = 1; i < xs.length; i++) { const a = xs[i - 1], b = xs[i]; A([[a, fl.y, -half(a)], [b, fl.y, -half(b)], [b, fl.y, half(b)], [a, fl.y, half(a)]], { n: cn, co: FLOOR, ci: IN, ref: [a, fl.y + 10, 0], nl: true }); }
-      const se = dk.seats || { x0: 1, x1: 0 };
+      const se = dk.seats || { x0: 1, x1: 0 }, airliner = se.pitch && se.pitch < 30;
       for (let x = se.x0; x <= se.x1; x += se.pitch) {
         if ((se.skip || []).some(([a, b]) => x > a && x < b)) continue;
         for (const [z0, z1] of se.blocks) {
-          box(x, x + se.pitch * 0.5, fl.y - se.h * 0.4, fl.y, z0, z1, { n: cn, co: SEAT, nl: true }, 'bot');
-          box(x - 1.5, x + 2, fl.y - se.h, fl.y - se.h * 0.4, z0, z1, { n: cn, co: SEATB, nl: true }, 'bot');
+          if (!airliner) {
+            box(x, x + se.pitch * 0.5, fl.y - se.h * 0.4, fl.y, z0, z1, { n: cn, co: SEAT, nl: true }, 'bot');
+            box(x - 1.5, x + 2, fl.y - se.h, fl.y - se.h * 0.4, z0, z1, { n: cn, co: SEATB, nl: true }, 'bot');
+            continue;
+          }
+          // one seat at a time: a cushion on a dark frame, a back leaning aft with a light headrest cover, and the
+          // armrests between and beside the seats
+          const ns = Math.max(1, Math.round((z1 - z0) / 11)), sw = (z1 - z0) / ns, h = se.h, ys = fl.y - h * 0.4;
+          for (let k = 0; k < ns; k++) {
+            const a = z0 + k * sw + 0.7, b = z0 + (k + 1) * sw - 0.7;
+            box(x + 1, x + se.pitch * 0.5, fl.y - h * 0.22, fl.y, a + 1, b - 1, { n: cn, co: '#3A4A55', nl: true }, 'bot');
+            box(x + 0.5, x + se.pitch * 0.52, ys, fl.y - h * 0.22, a, b, { n: cn, co: SEAT, nl: true });
+            const lean = h * 0.12, P = (xx, yy, zz) => [xx, yy, zz], back = [[x - 1.5, ys], [x + 2.2, ys], [x + 2.2 - lean, fl.y - h * 0.86], [x - 1.5 - lean, fl.y - h * 0.86]];
+            for (const zz of [a, b]) A(back.map(([xx, yy]) => P(xx, yy, zz)), { n: cn, co: SEATB, ref: [x, ys - 5, (a + b) / 2] });
+            for (let i = 0; i < 4; i++) { const p0 = back[i], p1 = back[(i + 1) % 4]; A([P(p0[0], p0[1], a), P(p1[0], p1[1], a), P(p1[0], p1[1], b), P(p0[0], p0[1], b)], { n: cn, co: SEATB, nl: true, ref: [x, ys - h * 0.3, (a + b) / 2] }); }
+            const hx = x - 1.5 - lean, hy = fl.y - h * 0.86;
+            box(hx - 0.4, hx + 4.2, hy - h * 0.14, hy + 0.5, a + 1.5, b - 1.5, { n: cn, co: '#E9ECEE', nl: true });
+          }
+          for (let k = 0; k <= ns; k++) { const zz = z0 + k * sw; box(x + 1, x + se.pitch * 0.45, ys - h * 0.12, ys - h * 0.06, zz - 0.6, zz + 0.6, { n: cn, co: '#3A4A55', nl: true }); }
+        }
+      }
+      // the overhead bins above the seats, along both sides of an airliner's cabin, in lengths with small gaps
+      if (airliner && dk.bins !== false) {
+        const top = (x) => sec(F, x)[0], H = (x) => fl.y - top(x);
+        for (let x = se.x0 - 4; x < se.x1 + se.pitch * 0.5; x += 44) {
+          const xe = Math.min(x + 42, se.x1 + se.pitch * 0.5), xm = (x + xe) / 2, hh = H(xm), y0 = fl.y - hh * 0.8, y1 = fl.y - hh * 0.6;
+          if (hh < 40) continue;
+          const half = (y) => { const s = sec(F, xm), yc = (s[0] + s[1]) / 2, ry = (s[1] - s[0]) / 2; return s[2] * Math.cos(Math.asin(Math.max(-1, Math.min(1, (yc - y) / ry)))); };
+          const zo = Math.min(half(y0), half(y1)) - 1.5, zi = zo - Math.max(10, hh * 0.2);
+          for (const sg of [1, -1]) {
+            // the near side's bins go with the skin when it is peeled away, so the seats can be seen
+            const tg = sg > 0 ? 1 : 0;
+            box(x, xe, y0, y1, Math.min(zi * sg, zo * sg), Math.max(zi * sg, zo * sg), { n: cn, co: '#E9ECEE', nl: true, tag: tg });
+            box(x + 0.5, xe - 0.5, y1 - 2.2, y1 - 1.6, sg > 0 ? zi - 0.4 : -zi, sg > 0 ? zi : -zi + 0.4, { n: cn, co: '#B9C3C8', nl: true, tag: tg });
+          }
         }
       }
     }
