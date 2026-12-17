@@ -1868,3 +1868,291 @@ goy62q	De zon net boven de horizon in het westen
 1ivpa7a	Maanlicht; de baan en het vliegtuig hebben hun lichten aan
 nv3fdd	Baan
 fm6uje	Zo werkt het legt vliegen uit in acht korte geanimeerde lessen; elke les heeft een deel Verder verdiepen met de formules, een uitgewerkt voorbeeld en een rekenhulp. In Laten we vliegen! vlieg je een klein tweezits lesvliegtuig in 3D, bij verschillend weer en op elk moment van de dag, met begeleide oefeningen en zonder scores. Het is een leerspel, geen vluchtsimulator voor pilotenopleiding.
+1w8lrps	De snelheid wordt {k} keer zo groot, bij dezelfde invalshoek. Hoeveel keer meer lift maakt de vleugel?
+hezwx3	Lift groeit met het kwadraat van de snelheid: twee keer zo snel geeft vier keer zoveel lift.
+1u92yzk	Het vleugeloppervlak wordt {k} keer zo groot, bij dezelfde snelheid en hoek. Hoeveel keer meer lift?
+uczr1k	Lift groeit evenredig met het vleugeloppervlak: twee keer zo groot geeft twee keer zoveel lift.
+zsn6pk	Hoe dicht is de lucht op {h} km in de standaardatmosfeer, vergeleken met zeeniveau?
+cnjudp	De lucht wordt ijler met de hoogte, dus op kruishoogte heeft de vleugel meer snelheid nodig voor dezelfde lift.
+z2ng1m	Een verkeersvliegtuig van {w} kN kruist met een lift-weerstandsverhouding van {ld}. Hoeveel stuwkracht heeft het nodig?
+1uk2ueq	In horizontale kruisvlucht is de lift gelijk aan het gewicht en de stuwkracht aan de weerstand, dus de stuwkracht is het gewicht ÷ (L/D).
+1y30v98	In een klim is de stuwkracht {p} van het gewicht groter dan de weerstand. Wat is de klimhoek?
+s3syo0	sin γ = (T − D) ÷ W, dus de klimhoek komt uit de overtollige stuwkracht.
+rku7qf	Wat is de belastingsfactor in een horizontale bocht met {b}° helling?
+165c2ov	De belastingsfactor is 1 ÷ cos φ: de lift moet het gewicht dragen én het vliegtuig de bocht in trekken.
+13eat59	Hoeveel stijgt de overtreksnelheid in een horizontale bocht met {b}° helling?
+1wplajg	De overtreksnelheid groeit met de wortel van de belastingsfactor.
+1mh19g8	Bij dezelfde hellingshoek wordt de snelheid {k} keer zo groot. Wat gebeurt er met de bochtstraal?
+14s5uwm	r = V² ÷ (g tan φ): de straal groeit met het kwadraat van de snelheid.
+1v9jxaj	Flaps verhogen de hoogste liftcoëfficiënt van {a} naar {b}. Welk deel van de oude overtreksnelheid is de nieuwe?
+t2762f	De overtreksnelheid gaat met één gedeeld door de wortel van de hoogste liftcoëfficiënt.
+1hh2ef	Met landingsflaps is de overtreksnelheid {v} kt. Met ongeveer welke snelheid wordt de nadering gevlogen?
+gwxlom	De nadering wordt gevlogen op ongeveer 1,3 keer de overtreksnelheid met landingsflaps, voor een veilige marge.
+cjjle9	Wat is de temperatuur op {h} km in de standaardatmosfeer?
+qr1crt	De lucht koelt tot 11 km hoogte 6,5 °C per kilometer af.
+s6gy18	Na {d} NM zit het vliegtuig {e}° naast zijn koers. Hoe ver zit het ernaast?
+15590ee	De 1-op-60-regel: 1° naast de koers geeft na 60 NM 1 NM afwijking.
+1lv4374	Hoe hoog is het vliegtuig op een glijpad van 3°, {d} NM van de baan?
+1ny7sf1	Een pad van 3° daalt ongeveer 318 ft per zeemijl.
+1f1y17j	Welke daalsnelheid is ongeveer nodig op een glijpad van 3° bij een grondsnelheid van {g} kt?
+zuu8bd	Een handige regel: ongeveer 5 keer de grondsnelheid in knopen, in voet per minuut.
+1g3hb6t	Een motor vliegt met 250 m/s en blaast zijn straal uit met {ve} m/s. Wat is zijn voortstuwingsrendement?
+1q7vqrk	Het voortstuwingsrendement is 2 ÷ (1 + straalsnelheid ÷ vliegsnelheid): hoe dichter de straalsnelheid bij de vliegsnelheid, hoe minder energie verloren gaat.
+walln3	De cabine wordt op 8.000 ft gehouden terwijl het vliegtuig op {h} km kruist. Hoe groot is het drukverschil over de huid?
+1xoa9se	Binnen is het ongeveer 75 kPa, buiten de ijle lucht op kruishoogte; het verschil drukt op elke vierkante meter van de romp.
+1i71j86	Gebruikt in meerdere lessen
+85645	Normen en woorden
+18nfqcz	ICAO Doc 7488: Manual of the ICAO Standard Atmosphere (Engels)
+1qfozqs	de standaardatmosfeer in alle rekenhulpen
+xh8uwq	DHMİ: Havacılık Terimleri Sözlüğü (Turks luchtvaartwoordenboek)
+18fzmm8	voor de Turkse woorden op deze site
+cqfuxd	Test jezelf: Waarom en hoe
+7dli7w	Waarom stroomt de lucht over de bovenkant van een vleugel sneller?
+1q3z3qp	De vorm en de stand van de vleugel buigen de stroming af, waardoor de druk erboven daalt.
+17dmjwu	Ze moet de lucht van onderen bij de achterrand weer ontmoeten.
+15jhu5f	De bovenkant is langer, dus de lucht moet in dezelfde tijd verder.
+1lqa0cc	De motoren blazen er lucht overheen.
+quz1mv	In werkelijkheid komt de lucht over de bovenkant eerder bij de achterrand: niets dwingt de twee stromen om elkaar weer te ontmoeten.
+1mosfvp	Een vleugel duwt lucht achter zich omlaag. Wat doet dat met de vleugel?
+1faaxc9	De lucht duwt de vleugel omhoog: actie en reactie.
+1kvwchc	Niets, alleen de druk telt.
+ay7sd3	Het remt het vliegtuig af maar geeft geen lift.
+1ks3dvn	Dat gebeurt alleen bij de start.
+789y0y	De lagere druk bovenop en de omlaag geduwde lucht zijn twee manieren om dezelfde lift te beschrijven.
+uz0fou	Een vliegtuig gaat langzamer maar moet op hoogte blijven. Wat moet de piloot doen?
+1nne1g6	De neus iets optrekken, voor een grotere invalshoek.
+1dkvhk7	De neus laten zakken om snelheid te houden.
+1ev6wgl	Niets, want lift hangt niet af van de snelheid.
+potfjx	De flaps intrekken.
+w1fmnw	Langzamere lucht geeft minder lift, dus de vleugel moet haar onder een grotere hoek treffen om hetzelfde gewicht te dragen.
+15k7ur9	Wat is een overtrek?
+mplvcm	De lucht laat los van de bovenkant van de vleugel en de lift valt plotseling weg.
+12zazzr	De motor valt uit.
+12ayhfn	Het vliegtuig vliegt te langzaam voor zijn motoren.
+180zwoo	Er vormt zich ijs op de vleugel.
+atb3yx	Een overtrek gaat over de invalshoek, niet over de motoren, en kan bij elke snelheid gebeuren.
+1fz4ktx	Hoe herstelt een piloot uit een overtrek?
+1dcljk9	De neus laten zakken, zodat de lucht weer glad over de vleugel stroomt.
+1x4t83	De neus optrekken om weg te klimmen.
+13cjci6	Hard naar één kant rollen.
+18hxm77	De flaps in één keer helemaal uitklappen.
+w82xqr	Alleen een kleinere invalshoek laat de lucht de vleugel weer volgen; daarna geeft de piloot gas en klimt weg.
+cgz565	Hoe groot is de stuwkracht in een rustige, horizontale kruisvlucht?
+1wf89ht	Even groot als de luchtweerstand.
+tiuoyy	Veel groter dan de luchtweerstand, anders zou het vliegtuig vertragen.
+swbs3r	Even groot als het gewicht.
+1l5v6zg	Nul, want het vliegtuig zweeft.
+q2xz4g	Als de snelheid niet verandert, zijn de krachten in evenwicht: stuwkracht is gelijk aan weerstand, lift aan gewicht.
+nxxxsi	Wat klopt er in een gelijkmatige klim?
+10j7yl	De stuwkracht is groter dan de weerstand, en het overschot draagt het gewicht de helling op.
+tke972	De lift is veel groter dan het gewicht.
+1crl440	De stuwkracht is gelijk aan de weerstand.
+12ddphd	Het gewicht wordt kleiner.
+ryjohf	De klimhoek komt uit de overtollige stuwkracht: sin γ = (T − D) ÷ W. De lift is zelfs iets kleiner dan het gewicht.
+qvw4t3	Waar grijpt het gewicht van een vliegtuig aan?
+qa18bi	In het zwaartepunt.
+11aitcj	Bij de vleugels.
+1gm1fr	Bij het landingsgestel.
+1edro8o	Overal gelijk verdeeld, dus er is geen enkel punt.
+8oshq4	Daarom wordt de belading voor elke vlucht gecontroleerd: het zwaartepunt moet binnen de grenzen blijven.
+bz8tte	Wat gebeurt er met de luchtweerstand als een vliegtuig sneller vliegt?
+1vsmsf4	De wrijvingsweerstand stijgt maar de weerstand van het maken van lift daalt, dus er is een beste snelheid.
+1atf3xv	Die daalt altijd.
+8npwd5	Die blijft gelijk.
+utgu04	Die hangt alleen van de motoren af.
+1a0rdmz	Samen geven ze een kromme met een laagste punt: de snelheid van de beste lift-weerstandsverhouding.
+bvdkmp	Wat trekt het vliegtuig vooruit in een gelijkmatige daling met de motoren stationair?
+arezg0	Een deel van zijn eigen gewicht, langs de dalende helling.
+tbvzow	Niets, dus het vertraagt de hele tijd.
+15xmpp	De lift.
+1m2q28s	De wind.
+4gat1l	Zoals een bal die van een flauwe helling rolt, maakt het gewicht de weerstand goed.
+13m53lu	Welk roer beweegt de neus op en neer?
+60ai0s	Het hoogteroer, aan de staart.
+xjyia5	De rolroeren.
+11he1o8	Het richtingsroer.
+1ljseee	De flaps.
+qed57r	Het hoogteroer verandert de lift van de staart, zodat het vliegtuig om zijn zwaartepunt stampt.
+1hpla0y	Hoe begint een vliegtuig een bocht?
+17qfmmn	Het rolt met de rolroeren, zodat de schuine lift het de bocht in trekt.
+1jeo14x	Het stuurt met het richtingsroer, zoals een boot.
+1npcxbs	De motoren duwen het rond.
+m53747	Het giert met het hoogteroer.
+1ozfyxo	Een deel van de schuine lift wijst de bocht in; het richtingsroer houdt de bocht alleen netjes.
+z80brb	Hoe zwaar voelen de passagiers zich in een horizontale bocht met 60° helling?
+uhmxn0	Twee keer hun gewone gewicht.
+1nzsae6	Net als anders.
+1o66bhh	Lichter dan anders.
+vl5csn	Zes keer hun gewicht.
+10gs5rf	De belastingsfactor is 1 ÷ cos 60° = 2.
+1pwp9an	Waarom stijgt de overtreksnelheid in een bocht?
+l74fpi	De vleugel moet meer lift maken dan het gewicht.
+p8re2j	De lucht is ijler in een bocht.
+zfhhn1	De motoren verliezen vermogen.
+wonk9p	Die stijgt niet.
+bv8e08	Meer lift bij dezelfde hoek vraagt meer snelheid: de overtreksnelheid groeit met de wortel van de belastingsfactor.
+pl5bd1	Wat doet het richtingsroer?
+1q1444h	Het zwaait de neus naar links of rechts (gieren).
+1m7z7h8	Het stuurt het vliegtuig in de lucht helemaal alleen.
+mnpouj	Het laat het vliegtuig rollen.
+1hkm93b	Het remt het vliegtuig af.
+ypzz6s	Het richtingsroer is het scharnierende achterdeel van het kielvlak; het draait het vliegtuig om zijn verticale as.
+1bhjn6l	Waarom gaan de flaps uit voor de landing?
+1lewmy5	Zo maakt de vleugel genoeg lift bij een lagere snelheid.
+1a8b5ko	Om het vliegtuig sneller te maken.
+8zsu5v	Om brandstof te sparen.
+i7oh9o	Om het vliegtuig op de baan te houden.
+15erga8	Flaps verhogen de hoogste liftcoëfficiënt van de vleugel, dus de overtreksnelheid daalt en het vliegtuig kan langzamer landen.
+o5x4ck	Waarom minder flaps voor de start dan voor de landing?
+1omuus3	Volle flaps geven veel weerstand, en dat zou de klim vertragen.
+8jib86	Flaps werken niet bij de start.
+4fablu	De vleugel is te zwaar.
+1jitnf6	De regels verbieden het.
+o5zdqz	Een beetje flap geeft extra lift voor een kortere aanloop zonder te veel weerstand.
+1mnan58	De flaps verhogen de hoogste liftcoëfficiënt van de vleugel van 1,5 naar 2,8. Wat gebeurt er met de overtreksnelheid?
+7uv5vl	Die daalt met ongeveer een kwart.
+1g2rfgh	Die halveert.
+1c4vu30	Die verdubbelt.
+wg46jq	Die verandert niet.
+1j96tk9	De overtreksnelheid gaat met de wortel: √(1,5 ÷ 2,8) ≈ 0,73.
+1kd90pz	Wat doen de spoilers na de touchdown?
+1bn84mv	Ze vernietigen de lift, zodat het gewicht op de wielen drukt en de remmen werken.
+1soq1e9	Ze maken meer lift.
+c4ru38	Ze duwen het vliegtuig achteruit.
+1rzfoql	Ze koelen de remmen.
+19rhqvf	Zonder lift rust het volle gewicht op de banden, zodat de remmen grip hebben.
+17xnhh7	Wat is een gladde vleugel?
+fj6xhy	Een vleugel met flaps en slats ingetrokken, zoals in de kruisvlucht.
+cxw3os	Een vleugel die net gewassen is.
+14jxefa	Een vleugel zonder motoren.
+imlfv0	Een vleugel met de flaps helemaal uit.
+1dbpgpp	In de kruisvlucht is het vliegtuig snel genoeg zonder extra lift, en een gladde vleugel heeft de minste weerstand.
+1nc1kzn	Waarom kruisen verkeersvliegtuigen op 10–12 km?
+jddppb	De ijle lucht geeft minder weerstand, dus minder brandstof per kilometer.
+1rdr8c7	Om boven de vogels te vliegen.
+irig5w	Omdat de motoren koude lucht nodig hebben om te starten.
+i0ghx5	Om dichter bij de satellieten te zijn.
+1sz8tm0	Vleugels en motoren zijn voor deze ijle lucht ontworpen; daar verbruikt het vliegtuig de minste brandstof voor de afstand.
+1t7yndr	Hoe koud is de lucht op 11 km in de standaardatmosfeer?
+1fsk51u	Ongeveer −56 °C.
+pewejv	Ongeveer 0 °C.
+1dqyom7	Ongeveer −20 °C.
+1xvq6f6	Ongeveer −100 °C.
+62mj4o	Ze koelt 6,5 °C af per kilometer: 15 − 6,5 × 11 ≈ −56.
+16v70x3	Waarom gaat het landingsgestel kort na het loskomen omhoog?
+1qi085v	Om weerstand te besparen, zodat het vliegtuig beter klimt.
+1c4lqjc	Om het vliegtuig lichter te maken.
+1tlkd10	Zodat de banden kunnen afkoelen.
+om9w50	Alleen omdat de regels het zeggen.
+xslbm4	Wielen en poten geven veel weerstand; ingetrokken laten ze meer stuwkracht over voor de klim.
+ac2xhm	Wat levert een hogere lift-weerstandsverhouding op in de bereikvergelijking van Breguet?
+1tgn7d0	Meer bereik met dezelfde brandstof.
+13emxhn	Een hogere topsnelheid.
+8difja	Een kortere start.
+159qawj	Plaats voor meer passagiers.
+bq8dz3	Het bereik groeit evenredig met L/D: een vleugel met minder weerstand voor zijn lift vliegt verder op elke ton brandstof.
+3uy3pn	Waarom begint een verkeersvliegtuig zo ver van het vliegveld aan de daling?
+syc2yc	Om rustig te dalen met de motoren bijna stationair, wat brandstof spaart.
+hx2p6n	Om het vliegveld beter te zien.
+4c56h3	Omdat de brandstof zwaar is.
+14k77u4	Alleen vanwege de luchtverkeersregels.
+1ckc1x	Een lange, flauwe daling ruilt hoogte in voor afstand, bijna zonder stuwkracht.
+1hk54qq	Wat is een waypoint?
+j0wyj4	Een punt met een naam op de kaart, waaruit een route bestaat.
+31godl	Een radiomast waar het vliegtuig overheen moet.
+r7x0o9	Een plek om bij te tanken.
+1lu9c9l	De middenlijn van de baan.
+35uxnm	Routes verbinden waypoints met rechte stukken, en de boordcomputer stuurt van het ene naar het volgende.
+1c3byi5	Met de wind van links: waar wijst de neus heen?
+hk6tgn	Iets links van de track, de wind in.
+13w3qt4	Rechts van de track.
+11jm9hc	Recht langs de track.
+1mmsayg	Recht tegen de wind in.
+1fp0u4p	Iets de wind in sturen heft de drift op: dat is de windcorrectiehoek.
+1oia9fq	Het vliegtuig vliegt tegen de wind in. Wat verandert er?
+vb15ca	De grondsnelheid daalt; de luchtsnelheid blijft gelijk.
+18656kx	De luchtsnelheid daalt.
+1fa2s7g	Niets.
+lkzdim	Het vliegtuig klimt.
+1eo44u0	De vleugels voelen alleen de lucht om hen heen; de wind draagt die lucht alleen over de grond mee.
+1bzcbkf	Hoe weet een verkeersvliegtuig waar het is?
+1n7vhrt	Via satellieten (gps) en zijn traagheidssysteem, die samenwerken.
+atswys	Alleen via het kompas.
+15t3t3z	Alleen via radiobakens.
+1hoy1m1	De luchtverkeersleiding vertelt het steeds.
+1n6rz4x	Gps is heel nauwkeurig, en het traagheidssysteem blijft werken als de satellietsignalen wegvallen.
+oya1w3	Hoe hoog is het vliegtuig op een glijpad van 3°, 3 NM van de baan?
+1sq44s8	Ongeveer 950 ft.
+1ae2wzf	Ongeveer 3.000 ft.
+10qorxr	Ongeveer 300 ft.
+57mdi1	Ongeveer 9.000 ft.
+j0thf	Een pad van 3° daalt ongeveer 318 ft per zeemijl: 3 × 318 ≈ 950 ft.
+10n8ykl	Waar komt de stuwkracht van een straalmotor vandaan?
+q8hftz	Lucht die sneller naar achteren wordt geworpen dan ze binnenkwam.
+tx4724	De uitlaatgassen die tegen de lucht erachter duwen.
+1oes21v	De fan die het vliegtuig naar voren zuigt.
+5l0yan	De hitte van de vlam.
+1wfbwn0	Stuwkracht is de luchtmassa per seconde maal de snelheid die ze wint: F = ṁ × (straalsnelheid − vliegsnelheid).
+q6zk2a	Waarom hebben moderne motoren zulke grote fans?
+1cpgjg	Veel lucht langzaam verplaatsen verspilt minder energie dan weinig lucht snel.
+2o8t3g	Om er modern uit te zien.
+1l50oha	Omdat grote fans sneller draaien.
+1by4rrn	Om de passagiers te koelen.
+17t5dlo	Hoe minder de lucht wordt versneld, hoe minder energie er met de straal verdwijnt: een hoger voortstuwingsrendement.
+1bsilqf	Wat laat de compressor en de fan draaien?
+jagi3v	De turbine, via een as.
+habd32	Een elektromotor.
+1xzav2b	De luchtstroom alleen.
+ykivew	Het landingsgestel.
+1db341p	Het hete gas laat de turbine draaien, en de as brengt dat vermogen naar voren.
+ngu4nh	De vlam is heter dan het metaal kan verdragen. Hoe overleeft de motor dat?
+1pd0xf9	Koelere lucht stroomt om en door de hete delen.
+12jpbyb	Het metaal smelt langzaam en wordt vervangen.
+7mylq3	De brandstof koelt het.
+1n3klb7	Zo heet is de vlam eigenlijk niet.
+11xt3do	Lucht uit de compressor komt uit piepkleine gaatjes in de onderdelen en legt een koele laag over het metaal.
+1dncc6y	Wat is er anders aan een turboprop?
+1m2n011	De turbine drijft via een tandwielkast een propeller aan.
+3a0cxq	Hij heeft geen turbine.
+1uljwfj	Hij verbrandt geen brandstof.
+139guou	De propeller drijft de turbine aan.
+1vwhid8	De tandwielkast brengt het hoge toerental van de turbine terug naar dat van de propeller.
+1fzhsrh	Waarom staat de cabine onder druk?
+1u548du	Op kruishoogte is de lucht te ijl om goed te ademen.
+18ablb9	Om het vliegtuig warm te houden.
+qhocx3	Om het vliegtuig sterker te maken.
+13fr30u	Voor de motoren.
+tcd1k4	Op 11 km is de druk maar ongeveer een kwart van die op zeeniveau.
+15dotor	Hoe hoog is de „cabinehoogte” in de kruisvlucht hooguit?
+9juo1m	Ongeveer 2.400 m (8.000 ft).
+10lu6nw	Zeeniveau.
+1c9l84l	Hetzelfde als buiten.
+hq19k3	Ongeveer 6.000 m.
+1xald4r	Een hogere cabinehoogte betekent een kleiner drukverschil en minder belasting op de romp; 8.000 ft is de grens in de regels.
+5g5oph	Hoe houdt het systeem de cabinedruk vast?
+d9777s	Er stroomt steeds lucht in, en de uitstroomklep laat er precies genoeg uit.
+16cvids	De deuren sluiten de cabine af en er beweegt geen lucht.
+14hab0	Met zuurstofflessen.
+ley3ve	De ramen gaan een beetje open.
+1livzaj	Het openen en sluiten van de klep stelt de druk in, terwijl de lucht om de paar minuten ververst wordt.
+1ebvs3o	De lucht op 8.000 ft bestaat nog steeds voor 21 % uit zuurstof. Waarom bevat elke ademteug toch minder zuurstof?
+1tx18zw	De druk is lager, dus elke ademteug bevat minder lucht.
+s4384t	Het aandeel zuurstof daalt met de hoogte.
+i3ii14	De motoren verbruiken het.
+14x2hn9	Er zit net zoveel in.
+475fjt	Op 8.000 ft bevat een ademteug ongeveer driekwart van de zuurstof van een ademteug op zeeniveau.
+10wbxts	Waarom tellen inspecties vluchten (cycli) en niet alleen uren?
+1x1emly	Elke vlucht rekt de huid één keer op, en vermoeiing groeit met het aantal vluchten.
+rpcix7	Uren zijn moeilijk te tellen.
+1vm4ht2	Alleen landingen slijten de banden.
+1a9afux	Ze tellen de brandstof.
+mbpo7a	De romp wordt elke vlucht opgeblazen als een ballon en laat daarna weer leeg.
+1m9dbiq	Waarom en hoe
+1h2dlx	Kies een les
+14vr5xw	Met getallen: aan
+1e40f5a	Met getallen: uit
+sh2icp	Alle lessen
+14hfp68	Het goede antwoord: {x}
+19m6opt	Bekijk het in de les: {lesson}, stap {n}
+s7yygu	Vragen over waarom vliegtuigen vliegen zoals ze vliegen, uit de acht lessen van Zo werkt het. Elk antwoord linkt naar de lesstap die het uitlegt.
+7jveef	Elke vergelijking en elk getal in de panelen „Verder verdiepen” komt uit deze bronnen. De links zijn gecontroleerd op {date}.

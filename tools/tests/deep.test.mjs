@@ -197,6 +197,48 @@ LS.filter((l) => l.deep).forEach((l) => {
   D.src.forEach((c) => { if (c[1]) { n++; assert.match(c[1], /^https:\/\//, l.id + ': source link'); } });
 });
 
+// Why and how: five questions in every lesson, each with one right and three different wrong answers,
+// a why line and a step that the lesson has
+const STEPS = (/const LESSON_N = \{([^}]*)\}/.exec(html) || [])[1].split(',').reduce((o, kv) => { const [k, v] = kv.split(':'); o[k.trim()] = +v; return o; }, {});
+LS.forEach((l) => {
+  n++; assert.equal((l.quiz || []).length, 5, l.id + ': five Why and how questions');
+  l.quiz.forEach((it, i) => {
+    const [q, right, wrong, why, step] = it, all = [right].concat(wrong);
+    n++; assert.ok(q && right && why && wrong.length === 3, `${l.id} #${i + 1}: incomplete`);
+    n++; assert.equal(new Set(all).size, 4, `${l.id} #${i + 1}: answers must differ`);
+    n++; assert.ok(Number.isInteger(step) && step >= 1 && step <= STEPS[l.id], `${l.id} #${i + 1}: step ${step} out of range`);
+  });
+});
+
+// Why and how, with numbers: in every language, each template's options read differently over many draws,
+// and the right answers match the physics
+const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQs, pickNum, numItem, sourcesList };')(lang, t, tf);
+['en', 'tr', 'nl', 'de'].forEach((lang) => {
+  const M = inLang(lang), T = M.numQs();
+  for (let i = 0; i < 500; i++) {
+    const N = M.pickNum(T.map((x) => x.lid), 4), it = M.numItem(N), opts = [it[1]].concat(it[2]);
+    n++; assert.equal(opts.length, 4, `${lang} template ${N.ti}: four options`);
+    n++; assert.equal(new Set(opts).size, 4, `${lang} template ${N.ti} ${JSON.stringify(N.p)}: options must differ: ${opts.join(' | ')}`);
+  }
+  T.forEach((x, i) => { n++; assert.ok(STEPS[x.lid] && x.step >= 1 && x.step <= STEPS[x.lid], `template ${i}: lesson step`); });
+});
+{
+  const T = inLang('en').numQs(), right = (lid, word, p) => T.find((x) => x.lid === lid && Object.keys(x.draw(() => 1)).join() === Object.keys(p).join() && x.make(p).q.includes(word)).make(p).right;
+  has(right('axes', 'load factor', { b: 60 }), '2.00', 'load factor at 60°');
+  has(right('nav', 'how high', { d: 3 }), '950 ft', 'height 3 NM out on 3°');
+  has(right('phases', 'dense', { h: 11 }), '30%', 'density at 11 km');
+  has(right('flaps', 'share', { a: 1.5, b: 2.8 }), '73%', 'stall speed ratio with flaps');
+  has(right('press', 'difference', { h: 11 }), '53 kPa', 'pressure difference at 11 km');
+  has(right('phases', 'temperature', { h: 8 }), '−37 °C', 'temperature at 8 km');
+  has(right('engines', 'efficiency', { ve: 300 }), '91%', 'propulsive efficiency');
+}
+// The Sources list: no link twice, every lesson's sources in it
+{
+  const G = inLang('en').sourcesList(LS), urls = G.flatMap((g) => g.items.map((c) => c.url)).filter(Boolean), labels = G.flatMap((g) => g.items.map((c) => c.label));
+  n++; assert.equal(new Set(urls).size, urls.length, 'a source link is listed twice');
+  LS.filter((l) => l.deep).forEach((l) => l.deep.src.forEach((c) => { n++; assert.ok(c[1] ? urls.includes(c[1]) : labels.includes(c[0]), l.id + ': source missing from the list: ' + c[0]); }));
+}
+
 // Equation markup
 assert.deepEqual(eqParts('C_{L,max} ≈ 2'), [{ t: 'C', st: '' }, { t: 'L,max', st: 'font-size:.68em;vertical-align:-.3em' }, { t: ' ≈ 2', st: '' }]); n++;
 assert.deepEqual(eqParts('V^2 S').map((p) => p.t), ['V', '2', ' S']); n++;

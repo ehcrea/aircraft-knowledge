@@ -113,5 +113,22 @@ DEEP = r"""{
         [t('NASA Glenn Research Center: The Lift Equation'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/'],
         [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the sections on stall speed and high-lift devices')]] }"""
 
+QUIZ = r"""[
+  [t('Why are the flaps lowered for landing?'), t('They let the wing make enough lift at a lower speed.'),
+   [t('To make the aircraft faster.'), t('To save fuel.'), t('To hold the aircraft on the runway.')],
+   t('Flaps raise the wing’s highest lift coefficient, so the stall speed falls and the aircraft can land slower.'), 3],
+  [t('Why use less flap for take-off than for landing?'), t('Full flap adds a lot of drag, which would slow the climb.'),
+   [t('Flaps don’t work at take-off.'), t('The wing is too heavy.'), t('The rules forbid it.')],
+   t('A little flap gives extra lift for a shorter run without too much drag.'), 2],
+  [t('The flaps raise the wing’s highest lift coefficient from 1.5 to 2.8. What happens to the stall speed?'), t('It falls by about a quarter.'),
+   [t('It halves.'), t('It doubles.'), t('It doesn’t change.')],
+   t('The stall speed goes with the square root: √(1.5 ÷ 2.8) ≈ 0.73.'), 3],
+  [t('What do the spoilers do after touchdown?'), t('They spoil the lift, so the weight presses on the wheels and the brakes work.'),
+   [t('They make more lift.'), t('They push the aircraft backwards.'), t('They cool the brakes.')],
+   t('Without lift, the full weight rests on the tyres, so the brakes can grip.'), 4],
+  [t('What is a clean wing?'), t('A wing with the flaps and slats tucked away, as in cruise.'),
+   [t('A wing that has just been washed.'), t('A wing without engines.'), t('A wing with the flaps fully down.')],
+   t('In cruise the aircraft is fast enough without extra lift, and a clean wing has the least drag.'), 1]]"""
+
 if __name__ == '__main__':
-    install('flaps', SVG, CSS, ENTRY, LABELS, 4, deep=DEEP)
+    install('flaps', SVG, CSS, ENTRY, LABELS, 4, deep=DEEP, quiz=QUIZ)

@@ -141,5 +141,22 @@ DEEP = r"""{
         [t('T. H. G. Megson: Aircraft Structures for Engineering Students (Elsevier)'), '', t('thin-walled pressure vessels')]] }"""
 
 
+QUIZ = r"""[
+  [t('Why is the cabin pressurised?'), t('At cruise height the air is too thin to breathe well.'),
+   [t('To keep the aircraft warm.'), t('To make the aircraft stronger.'), t('For the engines.')],
+   t('At 11 km the pressure is only about a quarter of that at sea level.'), 1],
+  [t('At most, how high is the “cabin altitude” in cruise?'), t('About 2,400 m (8,000 ft).'),
+   [t('Sea level.'), t('The same as outside.'), t('About 6,000 m.')],
+   t('A higher cabin altitude means a smaller pressure difference and less load on the fuselage; 8,000 ft is the limit in the rules.'), 3],
+  [t('How does the system hold the cabin pressure?'), t('Air flows in all the time, and the outflow valve lets just enough out.'),
+   [t('The doors seal the cabin and no air moves.'), t('With oxygen bottles.'), t('The windows open a little.')],
+   t('Opening and closing the valve sets the pressure, while the air is changed every few minutes.'), 3],
+  [t('The air at 8,000 ft is still 21% oxygen. Why does each breath hold less oxygen?'), t('The pressure is lower, so each breath holds less air.'),
+   [t('The share of oxygen falls with height.'), t('The engines use it up.'), t('It holds just as much.')],
+   t('At 8,000 ft a breath has about three quarters of the oxygen of a breath at sea level.'), 1],
+  [t('Why do inspections count flights (cycles), not just hours?'), t('Each flight stretches the skin once, and fatigue grows with the number of flights.'),
+   [t('Hours are hard to count.'), t('Only landings wear the tyres.'), t('They count the fuel.')],
+   t('The fuselage is blown up like a balloon on every flight and let down again.'), 4]]"""
+
 if __name__ == '__main__':
-    install('press', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP)
+    install('press', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP, quiz=QUIZ)

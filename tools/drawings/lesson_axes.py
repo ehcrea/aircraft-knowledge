@@ -178,5 +178,22 @@ DEEP = r"""{
         [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapters on airplane performance and on stability')]] }"""
 
 
+QUIZ = r"""[
+  [t('Which control moves the nose up and down?'), t('The elevator, on the tail.'),
+   [t('The ailerons.'), t('The rudder.'), t('The flaps.')],
+   t('Moving the elevator changes the tail’s lift, so the aircraft pitches about its centre of gravity.'), 2],
+  [t('How does an aircraft start a turn?'), t('It rolls with the ailerons, so the tilted lift pulls it round.'),
+   [t('It steers with the rudder, like a boat.'), t('The engines push it round.'), t('It yaws with the elevator.')],
+   t('Part of the tilted lift points into the turn; the rudder only keeps the turn tidy.'), 5],
+  [t('In a level turn at 60° of bank, how heavy do the passengers feel?'), t('Twice their normal weight.'),
+   [t('The same as usual.'), t('Lighter than usual.'), t('Six times their weight.')],
+   t('The load factor is 1 ÷ cos 60° = 2.'), 5],
+  [t('Why does the stall speed rise in a turn?'), t('The wing has to make more lift than the weight.'),
+   [t('The air is thinner in a turn.'), t('The engines lose power.'), t('It doesn’t rise.')],
+   t('More lift at the same angle needs more speed: the stall speed grows with the square root of the load factor.'), 5],
+  [t('What does the rudder do?'), t('It swings the nose left or right (yaw).'),
+   [t('It steers the aircraft in the air on its own.'), t('It rolls the aircraft.'), t('It slows the aircraft down.')],
+   t('The rudder is the hinged back part of the fin; it turns the aircraft about its vertical axis.'), 4]]"""
+
 if __name__ == '__main__':
-    install('axes', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP)
+    install('axes', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP, quiz=QUIZ)

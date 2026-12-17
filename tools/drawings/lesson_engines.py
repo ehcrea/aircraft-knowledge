@@ -167,5 +167,22 @@ DEEP = r"""{
         [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapter on propulsion')]] }"""
 
 
+QUIZ = r"""[
+  [t('What makes a jet engine’s thrust?'), t('Air thrown backwards faster than it came in.'),
+   [t('The exhaust pushing against the air behind.'), t('The fan sucking the aircraft forward.'), t('The heat of the flame.')],
+   t('Thrust is the mass of air each second times the speed it gains: F = ṁ × (jet speed − flight speed).'), 4],
+  [t('Why do modern engines have such big fans?'), t('Moving lots of air slowly wastes less energy than a little air fast.'),
+   [t('To look modern.'), t('Because big fans spin faster.'), t('To cool the passengers.')],
+   t('The less the air is speeded up, the less energy leaves in the jet: a higher propulsive efficiency.'), 5],
+  [t('What turns the compressor and the fan?'), t('The turbine, through a shaft.'),
+   [t('An electric motor.'), t('The airflow on its own.'), t('The landing gear.')],
+   t('The hot gas spins the turbine, and the shaft carries that power forward.'), 4],
+  [t('The flame is hotter than the metal can stand. How does the engine survive?'), t('Cooler air flows around and through the hot parts.'),
+   [t('The metal melts slowly and is replaced.'), t('The fuel cools it.'), t('The flame isn’t really that hot.')],
+   t('Air from the compressor comes out of tiny holes in the parts and lays a cool film over the metal.'), 3],
+  [t('What is different in a turboprop?'), t('The turbine turns a propeller through a gearbox.'),
+   [t('It has no turbine.'), t('It burns no fuel.'), t('The propeller drives the turbine.')],
+   t('The gearbox slows the turbine’s fast spin down to the propeller’s speed.'), 6]]"""
+
 if __name__ == '__main__':
-    install('engines', svg(), CSS, ENTRY, LABELS, 6, (), DEEP)
+    install('engines', svg(), CSS, ENTRY, LABELS, 6, (), DEEP, quiz=QUIZ)

@@ -1868,3 +1868,291 @@ goy62q	Die Sonne knapp über dem Horizont im Westen
 1ivpa7a	Mondlicht; Piste und Flugzeug haben ihre Lichter an
 nv3fdd	Piste
 fm6uje	So funktioniert's erklärt das Fliegen in acht kurzen animierten Lektionen; jede hat einen Teil Tiefer einsteigen mit den Gleichungen, einem Rechenbeispiel und einem Rechner. In Los, wir fliegen! fliegst du ein kleines zweisitziges Schulflugzeug in 3D, bei verschiedenem Wetter und zu jeder Tageszeit, mit geführten Übungen und ohne Punkte. Es ist ein Lernspiel, kein Flugsimulator für die Pilotenausbildung.
+1w8lrps	Die Geschwindigkeit steigt auf das {k}-Fache, beim selben Anstellwinkel. Wie viel mehr Auftrieb erzeugt der Flügel?
+hezwx3	Der Auftrieb wächst mit dem Quadrat der Geschwindigkeit: doppelte Geschwindigkeit, vierfacher Auftrieb.
+1u92yzk	Die Flügelfläche wächst auf das {k}-Fache, bei gleicher Geschwindigkeit und gleichem Winkel. Wie viel mehr Auftrieb?
+uczr1k	Der Auftrieb wächst im gleichen Maß wie die Flügelfläche: doppelte Fläche, doppelter Auftrieb.
+zsn6pk	Wie dicht ist die Luft in {h} km Höhe in der Normatmosphäre, verglichen mit Meereshöhe?
+cnjudp	Die Luft wird mit der Höhe dünner, also braucht der Flügel im Reiseflug mehr Geschwindigkeit für denselben Auftrieb.
+z2ng1m	Ein Verkehrsflugzeug mit {w} kN Gewicht fliegt mit einer Gleitzahl von {ld}. Wie viel Schub braucht es?
+1uk2ueq	Im Horizontalflug ist der Auftrieb gleich dem Gewicht und der Schub gleich dem Widerstand, also ist der Schub das Gewicht ÷ (L/D).
+1y30v98	Im Steigflug ist der Schub um {p} des Gewichts größer als der Widerstand. Wie groß ist der Steigwinkel?
+s3syo0	sin γ = (T − D) ÷ W, also kommt der Steigwinkel aus dem Schubüberschuss.
+rku7qf	Wie groß ist das Lastvielfache in einer Horizontalkurve mit {b}° Querlage?
+165c2ov	Das Lastvielfache ist 1 ÷ cos φ: Der Auftrieb muss das Gewicht tragen und das Flugzeug in die Kurve ziehen.
+13eat59	Um wie viel steigt die Abreißgeschwindigkeit in einer Horizontalkurve mit {b}° Querlage?
+1wplajg	Die Abreißgeschwindigkeit wächst mit der Wurzel des Lastvielfachen.
+1mh19g8	Bei gleicher Querlage steigt die Geschwindigkeit auf das {k}-Fache. Was passiert mit dem Kurvenradius?
+14s5uwm	r = V² ÷ (g tan φ): Der Radius wächst mit dem Quadrat der Geschwindigkeit.
+1v9jxaj	Landeklappen erhöhen den höchsten Auftriebsbeiwert von {a} auf {b}. Welcher Anteil der alten Abreißgeschwindigkeit ist die neue?
+t2762f	Die Abreißgeschwindigkeit geht mit eins durch die Wurzel des höchsten Auftriebsbeiwerts.
+1hh2ef	Mit Landeklappen beträgt die Abreißgeschwindigkeit {v} kt. Wie schnell wird der Anflug etwa geflogen?
+gwxlom	Der Anflug wird mit etwa dem 1,3-Fachen der Abreißgeschwindigkeit mit Landeklappen geflogen, für eine sichere Reserve.
+cjjle9	Wie hoch ist die Temperatur in {h} km Höhe in der Normatmosphäre?
+qr1crt	Die Luft kühlt bis 11 km Höhe um 6,5 °C pro Kilometer ab.
+s6gy18	Nach {d} NM liegt das Flugzeug {e}° neben seinem Kurs. Wie weit ist es abgewichen?
+15590ee	Die 1-zu-60-Regel: 1° Kursfehler ergibt nach 60 NM 1 NM Ablage.
+1lv4374	Wie hoch ist das Flugzeug auf einem 3°-Gleitpfad {d} NM vor der Piste?
+1ny7sf1	Ein 3°-Pfad sinkt etwa 318 ft pro Seemeile.
+1f1y17j	Welche Sinkrate braucht man etwa auf einem 3°-Gleitpfad bei {g} kt über Grund?
+zuu8bd	Eine Faustregel: etwa das 5-Fache der Geschwindigkeit über Grund in Knoten, in Fuß pro Minute.
+1g3hb6t	Ein Triebwerk fliegt mit 250 m/s und stößt seinen Strahl mit {ve} m/s aus. Wie hoch ist sein Vortriebswirkungsgrad?
+1q7vqrk	Der Vortriebswirkungsgrad ist 2 ÷ (1 + Strahlgeschwindigkeit ÷ Fluggeschwindigkeit): Je näher die Strahl- an der Fluggeschwindigkeit liegt, desto weniger Energie geht verloren.
+walln3	Die Kabine wird auf 8.000 ft gehalten, während das Flugzeug in {h} km Höhe fliegt. Wie groß ist der Druckunterschied über die Außenhaut?
+1xoa9se	Innen sind es etwa 75 kPa, außen die dünne Luft in Reiseflughöhe; der Unterschied drückt auf jeden Quadratmeter des Rumpfs.
+1i71j86	In mehreren Lektionen verwendet
+85645	Normen und Begriffe
+18nfqcz	ICAO Doc 7488: Manual of the ICAO Standard Atmosphere (englisch)
+1qfozqs	die Normatmosphäre in allen Rechnern
+xh8uwq	DHMİ: Havacılık Terimleri Sözlüğü (türkisches Luftfahrtwörterbuch)
+18fzmm8	für die türkischen Begriffe auf dieser Seite
+cqfuxd	Teste dich: Warum und wie
+7dli7w	Warum strömt die Luft über die Oberseite eines Flügels schneller?
+1q3z3qp	Form und Anstellung des Flügels lenken die Strömung um, und dadurch sinkt der Druck darüber.
+17dmjwu	Sie muss an der Hinterkante wieder mit der Luft von unten zusammentreffen.
+15jhu5f	Die Oberseite ist länger, also muss die Luft in derselben Zeit weiter.
+1lqa0cc	Die Triebwerke blasen Luft darüber.
+quz1mv	Tatsächlich erreicht die Luft über der Oberseite die Hinterkante zuerst: Nichts zwingt die beiden Ströme, sich wieder zu treffen.
+1mosfvp	Ein Flügel drückt hinter sich Luft nach unten. Was bewirkt das am Flügel?
+1faaxc9	Die Luft drückt den Flügel nach oben: Actio und Reactio.
+1kvwchc	Nichts, nur der Druck zählt.
+ay7sd3	Es bremst das Flugzeug, erzeugt aber keinen Auftrieb.
+1ks3dvn	Das passiert nur beim Start.
+789y0y	Der geringere Druck oben und die nach unten gedrückte Luft sind zwei Beschreibungen desselben Auftriebs.
+uz0fou	Ein Flugzeug wird langsamer, soll aber seine Höhe halten. Was muss der Pilot tun?
+1nne1g6	Die Nase etwas anheben, für einen größeren Anstellwinkel.
+1dkvhk7	Die Nase senken, um die Geschwindigkeit zu halten.
+1ev6wgl	Nichts, denn der Auftrieb hängt nicht von der Geschwindigkeit ab.
+potfjx	Die Landeklappen einfahren.
+w1fmnw	Langsamere Luft gibt weniger Auftrieb, also muss der Flügel sie steiler anströmen, um dasselbe Gewicht zu tragen.
+15k7ur9	Was ist ein Strömungsabriss?
+mplvcm	Die Luft reißt von der Flügeloberseite ab, und der Auftrieb bricht plötzlich ein.
+12zazzr	Das Triebwerk geht aus.
+12ayhfn	Das Flugzeug fliegt zu langsam für seine Triebwerke.
+180zwoo	Auf dem Flügel bildet sich Eis.
+atb3yx	Ein Strömungsabriss hängt vom Anstellwinkel ab, nicht von den Triebwerken, und kann bei jeder Geschwindigkeit auftreten.
+1fz4ktx	Wie beendet ein Pilot einen Strömungsabriss?
+1dcljk9	Die Nase senken, damit die Luft wieder glatt über den Flügel strömt.
+1x4t83	Die Nase hochziehen, um wegzusteigen.
+13cjci6	Stark zu einer Seite rollen.
+18hxm77	Die Landeklappen auf einmal ganz ausfahren.
+w82xqr	Nur ein kleinerer Anstellwinkel lässt die Luft wieder dem Flügel folgen; dann gibt der Pilot Schub und steigt weg.
+cgz565	Wie groß ist der Schub im gleichförmigen Horizontalflug?
+1wf89ht	So groß wie der Luftwiderstand.
+tiuoyy	Viel größer als der Luftwiderstand, sonst würde das Flugzeug langsamer.
+swbs3r	So groß wie das Gewicht.
+1l5v6zg	Null, denn das Flugzeug gleitet.
+q2xz4g	Ändert sich die Geschwindigkeit nicht, sind die Kräfte im Gleichgewicht: Schub gleich Widerstand, Auftrieb gleich Gewicht.
+nxxxsi	Was stimmt in einem gleichförmigen Steigflug?
+10j7yl	Der Schub ist größer als der Widerstand, und der Überschuss trägt das Gewicht den Hang hinauf.
+tke972	Der Auftrieb ist viel größer als das Gewicht.
+1crl440	Der Schub ist gleich dem Widerstand.
+12ddphd	Das Gewicht wird kleiner.
+ryjohf	Der Steigwinkel kommt aus dem Schubüberschuss: sin γ = (T − D) ÷ W. Der Auftrieb ist sogar etwas kleiner als das Gewicht.
+qvw4t3	Wo greift das Gewicht eines Flugzeugs an?
+qa18bi	Im Schwerpunkt.
+11aitcj	An den Flügeln.
+1gm1fr	Am Fahrwerk.
+1edro8o	Überall gleich verteilt, also gibt es keinen einzelnen Punkt.
+8oshq4	Deshalb wird die Beladung vor jedem Flug geprüft: Der Schwerpunkt muss innerhalb der Grenzen bleiben.
+bz8tte	Was passiert mit dem Luftwiderstand, wenn ein Flugzeug schneller fliegt?
+1vsmsf4	Der Reibungswiderstand steigt, der Widerstand durch das Erzeugen von Auftrieb sinkt, also gibt es eine beste Geschwindigkeit.
+1atf3xv	Er sinkt immer.
+8npwd5	Er bleibt gleich.
+utgu04	Er hängt nur von den Triebwerken ab.
+1a0rdmz	Zusammen ergeben sie eine Kurve mit einem tiefsten Punkt: die Geschwindigkeit der besten Gleitzahl.
+bvdkmp	Was zieht das Flugzeug im gleichförmigen Sinkflug mit Triebwerken im Leerlauf nach vorn?
+arezg0	Ein Teil seines eigenen Gewichts, entlang des abwärts geneigten Hangs.
+tbvzow	Nichts, also wird es ständig langsamer.
+15xmpp	Der Auftrieb.
+1m2q28s	Der Wind.
+4gat1l	Wie bei einem Ball, der einen sanften Hang hinunterrollt, gleicht das Gewicht den Widerstand aus.
+13m53lu	Welches Ruder bewegt die Nase auf und ab?
+60ai0s	Das Höhenruder am Leitwerk.
+xjyia5	Die Querruder.
+11he1o8	Das Seitenruder.
+1ljseee	Die Landeklappen.
+qed57r	Das Höhenruder ändert den Auftrieb am Leitwerk, sodass das Flugzeug um seinen Schwerpunkt nickt.
+1hpla0y	Wie leitet ein Flugzeug eine Kurve ein?
+17qfmmn	Es rollt mit den Querrudern, sodass der geneigte Auftrieb es in die Kurve zieht.
+1jeo14x	Es lenkt mit dem Seitenruder, wie ein Boot.
+1npcxbs	Die Triebwerke schieben es herum.
+m53747	Es giert mit dem Höhenruder.
+1ozfyxo	Ein Teil des geneigten Auftriebs zeigt in die Kurve; das Seitenruder hält die Kurve nur sauber.
+z80brb	Wie schwer fühlen sich die Passagiere in einer Horizontalkurve mit 60° Querlage?
+uhmxn0	Doppelt so schwer wie sonst.
+1nzsae6	So wie immer.
+1o66bhh	Leichter als sonst.
+vl5csn	Sechsmal so schwer.
+10gs5rf	Das Lastvielfache ist 1 ÷ cos 60° = 2.
+1pwp9an	Warum steigt die Abreißgeschwindigkeit in der Kurve?
+l74fpi	Der Flügel muss mehr Auftrieb als das Gewicht erzeugen.
+p8re2j	In der Kurve ist die Luft dünner.
+zfhhn1	Die Triebwerke verlieren Leistung.
+wonk9p	Sie steigt nicht.
+bv8e08	Mehr Auftrieb beim selben Winkel braucht mehr Geschwindigkeit: Die Abreißgeschwindigkeit wächst mit der Wurzel des Lastvielfachen.
+pl5bd1	Was macht das Seitenruder?
+1q1444h	Es schwenkt die Nase nach links oder rechts (Gieren).
+1m7z7h8	Es steuert das Flugzeug in der Luft ganz allein.
+mnpouj	Es lässt das Flugzeug rollen.
+1hkm93b	Es bremst das Flugzeug.
+ypzz6s	Das Seitenruder ist der bewegliche hintere Teil der Seitenflosse; es dreht das Flugzeug um seine Hochachse.
+1bhjn6l	Warum werden zur Landung die Landeklappen ausgefahren?
+1lewmy5	Damit erzeugt der Flügel auch bei geringerer Geschwindigkeit genug Auftrieb.
+1a8b5ko	Um das Flugzeug schneller zu machen.
+8zsu5v	Um Treibstoff zu sparen.
+i7oh9o	Um das Flugzeug auf der Bahn zu halten.
+15erga8	Landeklappen erhöhen den höchsten Auftriebsbeiwert des Flügels, also sinkt die Abreißgeschwindigkeit und das Flugzeug kann langsamer landen.
+o5x4ck	Warum beim Start weniger Klappen als bei der Landung?
+1omuus3	Volle Klappen erzeugen viel Widerstand, und das würde den Steigflug bremsen.
+8jib86	Landeklappen wirken beim Start nicht.
+4fablu	Der Flügel ist zu schwer.
+1jitnf6	Die Vorschriften verbieten es.
+o5zdqz	Etwas Klappe gibt zusätzlichen Auftrieb für eine kürzere Startstrecke ohne zu viel Widerstand.
+1mnan58	Die Landeklappen erhöhen den höchsten Auftriebsbeiwert des Flügels von 1,5 auf 2,8. Was passiert mit der Abreißgeschwindigkeit?
+7uv5vl	Sie sinkt um etwa ein Viertel.
+1g2rfgh	Sie halbiert sich.
+1c4vu30	Sie verdoppelt sich.
+wg46jq	Sie ändert sich nicht.
+1j96tk9	Die Abreißgeschwindigkeit geht mit der Wurzel: √(1,5 ÷ 2,8) ≈ 0,73.
+1kd90pz	Was machen die Spoiler nach dem Aufsetzen?
+1bn84mv	Sie vernichten den Auftrieb, sodass das Gewicht auf die Räder drückt und die Bremsen wirken.
+1soq1e9	Sie erzeugen mehr Auftrieb.
+c4ru38	Sie schieben das Flugzeug rückwärts.
+1rzfoql	Sie kühlen die Bremsen.
+19rhqvf	Ohne Auftrieb ruht das volle Gewicht auf den Reifen, sodass die Bremsen greifen.
+17xnhh7	Was ist ein glatter Flügel?
+fj6xhy	Ein Flügel mit eingefahrenen Klappen und Vorflügeln, wie im Reiseflug.
+cxw3os	Ein frisch gewaschener Flügel.
+14jxefa	Ein Flügel ohne Triebwerke.
+imlfv0	Ein Flügel mit ganz ausgefahrenen Klappen.
+1dbpgpp	Im Reiseflug ist das Flugzeug ohne zusätzlichen Auftrieb schnell genug, und ein glatter Flügel hat den geringsten Widerstand.
+1nc1kzn	Warum fliegen Verkehrsflugzeuge in 10–12 km Höhe?
+jddppb	Die dünne Luft bedeutet weniger Widerstand, also weniger Treibstoff pro Kilometer.
+1rdr8c7	Um über den Vögeln zu fliegen.
+irig5w	Weil die Triebwerke kalte Luft zum Starten brauchen.
+i0ghx5	Um näher an den Satelliten zu sein.
+1sz8tm0	Flügel und Triebwerke sind für diese dünne Luft gebaut; dort verbraucht das Flugzeug am wenigsten Treibstoff für die Strecke.
+1t7yndr	Wie kalt ist die Luft in 11 km Höhe in der Normatmosphäre?
+1fsk51u	Etwa −56 °C.
+pewejv	Etwa 0 °C.
+1dqyom7	Etwa −20 °C.
+1xvq6f6	Etwa −100 °C.
+62mj4o	Sie kühlt um 6,5 °C pro Kilometer ab: 15 − 6,5 × 11 ≈ −56.
+16v70x3	Warum wird das Fahrwerk kurz nach dem Abheben eingefahren?
+1qi085v	Um Widerstand zu sparen, damit das Flugzeug besser steigt.
+1c4lqjc	Um das Flugzeug leichter zu machen.
+1tlkd10	Damit die Reifen abkühlen können.
+om9w50	Nur weil die Vorschriften es sagen.
+xslbm4	Räder und Fahrwerksbeine erzeugen viel Widerstand; eingefahren bleibt mehr Schub zum Steigen.
+ac2xhm	Was bringt eine höhere Gleitzahl in der Breguet-Reichweitengleichung?
+1tgn7d0	Mehr Reichweite mit demselben Treibstoff.
+13emxhn	Eine höhere Höchstgeschwindigkeit.
+8difja	Einen kürzeren Start.
+159qawj	Platz für mehr Passagiere.
+bq8dz3	Die Reichweite wächst im gleichen Maß wie L/D: Ein Flügel mit weniger Widerstand für seinen Auftrieb fliegt mit jeder Tonne Treibstoff weiter.
+3uy3pn	Warum beginnt ein Verkehrsflugzeug den Sinkflug so weit vor dem Flughafen?
+syc2yc	Um mit Triebwerken fast im Leerlauf sanft zu sinken, das spart Treibstoff.
+hx2p6n	Um den Flughafen besser zu sehen.
+4c56h3	Weil der Treibstoff schwer ist.
+14k77u4	Nur wegen der Luftverkehrsregeln.
+1ckc1x	Ein langer, flacher Sinkflug tauscht Höhe gegen Strecke, fast ohne Schub.
+1hk54qq	Was ist ein Wegpunkt?
+j0wyj4	Ein benannter Punkt auf der Karte, aus denen eine Route besteht.
+31godl	Ein Funkmast, den das Flugzeug überfliegen muss.
+r7x0o9	Ein Ort zum Tanken.
+1lu9c9l	Die Mittellinie der Piste.
+35uxnm	Routen verbinden Wegpunkte mit geraden Abschnitten, und der Flugcomputer steuert von einem zum nächsten.
+1c3byi5	Bei Wind von links: Wohin zeigt die Nase?
+hk6tgn	Etwas links vom Kurs über Grund, in den Wind.
+13w3qt4	Rechts vom Kurs über Grund.
+11jm9hc	Genau entlang des Kurses über Grund.
+1mmsayg	Genau gegen den Wind.
+1fp0u4p	Etwas in den Wind zu halten hebt die Abdrift auf: Das ist der Luvwinkel.
+1oia9fq	Das Flugzeug fliegt gegen Gegenwind. Was ändert sich?
+vb15ca	Die Geschwindigkeit über Grund sinkt; die Fluggeschwindigkeit bleibt gleich.
+18656kx	Die Fluggeschwindigkeit sinkt.
+1fa2s7g	Nichts.
+lkzdim	Das Flugzeug steigt.
+1eo44u0	Die Flügel spüren nur die Luft um sie herum; der Wind trägt diese Luft nur über den Boden.
+1bzcbkf	Woher weiß ein Verkehrsflugzeug, wo es ist?
+1n7vhrt	Aus Satelliten (GPS) und seinem Trägheitsnavigationssystem, die zusammenarbeiten.
+atswys	Nur aus dem Kompass.
+15t3t3z	Nur aus Funkfeuern.
+1hoy1m1	Die Flugsicherung sagt es ihm ständig.
+1n6rz4x	GPS ist sehr genau, und das Trägheitssystem arbeitet weiter, wenn die Satellitensignale ausfallen.
+oya1w3	Wie hoch ist das Flugzeug auf einem 3°-Gleitpfad 3 NM vor der Piste?
+1sq44s8	Etwa 950 ft.
+1ae2wzf	Etwa 3.000 ft.
+10qorxr	Etwa 300 ft.
+57mdi1	Etwa 9.000 ft.
+j0thf	Ein 3°-Pfad sinkt etwa 318 ft pro Seemeile: 3 × 318 ≈ 950 ft.
+10n8ykl	Woher kommt der Schub eines Strahltriebwerks?
+q8hftz	Luft, die schneller nach hinten geworfen wird, als sie hereinkam.
+tx4724	Der Abgasstrahl, der sich an der Luft dahinter abstößt.
+1oes21v	Der Fan, der das Flugzeug nach vorn saugt.
+5l0yan	Die Hitze der Flamme.
+1wfbwn0	Schub ist die Luftmasse pro Sekunde mal die Geschwindigkeit, die sie gewinnt: F = ṁ × (Strahlgeschwindigkeit − Fluggeschwindigkeit).
+q6zk2a	Warum haben moderne Triebwerke so große Fans?
+1cpgjg	Viel Luft langsam zu bewegen verschwendet weniger Energie als wenig Luft schnell.
+2o8t3g	Um modern auszusehen.
+1l50oha	Weil große Fans schneller drehen.
+1by4rrn	Um die Passagiere zu kühlen.
+17t5dlo	Je weniger die Luft beschleunigt wird, desto weniger Energie geht mit dem Strahl verloren: ein höherer Vortriebswirkungsgrad.
+1bsilqf	Was treibt den Verdichter und den Fan an?
+jagi3v	Die Turbine, über eine Welle.
+habd32	Ein Elektromotor.
+1xzav2b	Der Luftstrom allein.
+ykivew	Das Fahrwerk.
+1db341p	Das heiße Gas dreht die Turbine, und die Welle leitet diese Leistung nach vorn.
+ngu4nh	Die Flamme ist heißer, als das Metall aushält. Wie übersteht das Triebwerk das?
+1pd0xf9	Kühlere Luft strömt um und durch die heißen Teile.
+12jpbyb	Das Metall schmilzt langsam und wird ersetzt.
+7mylq3	Der Treibstoff kühlt es.
+1n3klb7	So heiß ist die Flamme gar nicht.
+11xt3do	Luft aus dem Verdichter tritt aus winzigen Löchern in den Bauteilen aus und legt einen kühlen Film über das Metall.
+1dncc6y	Was ist bei einem Turboprop anders?
+1m2n011	Die Turbine treibt über ein Getriebe einen Propeller an.
+3a0cxq	Er hat keine Turbine.
+1uljwfj	Er verbrennt keinen Treibstoff.
+139guou	Der Propeller treibt die Turbine an.
+1vwhid8	Das Getriebe untersetzt die schnelle Drehung der Turbine auf die Drehzahl des Propellers.
+1fzhsrh	Warum wird die Kabine unter Druck gesetzt?
+1u548du	In Reiseflughöhe ist die Luft zu dünn, um gut zu atmen.
+18ablb9	Um das Flugzeug warm zu halten.
+qhocx3	Um das Flugzeug stabiler zu machen.
+13fr30u	Für die Triebwerke.
+tcd1k4	In 11 km Höhe ist der Druck nur etwa ein Viertel des Drucks auf Meereshöhe.
+15dotor	Wie hoch ist die „Kabinenhöhe“ im Reiseflug höchstens?
+9juo1m	Etwa 2.400 m (8.000 ft).
+10lu6nw	Meereshöhe.
+1c9l84l	Genauso hoch wie draußen.
+hq19k3	Etwa 6.000 m.
+1xald4r	Eine höhere Kabinenhöhe bedeutet einen kleineren Druckunterschied und weniger Last auf dem Rumpf; 8.000 ft ist die Grenze in den Vorschriften.
+5g5oph	Wie hält das System den Kabinendruck?
+d9777s	Es strömt ständig Luft herein, und das Ausströmventil lässt gerade genug hinaus.
+16cvids	Die Türen dichten die Kabine ab, und keine Luft bewegt sich.
+14hab0	Mit Sauerstoffflaschen.
+ley3ve	Die Fenster öffnen sich ein wenig.
+1livzaj	Das Öffnen und Schließen des Ventils stellt den Druck ein, während die Luft alle paar Minuten erneuert wird.
+1ebvs3o	Die Luft in 8.000 ft besteht immer noch zu 21 % aus Sauerstoff. Warum enthält jeder Atemzug trotzdem weniger Sauerstoff?
+1tx18zw	Der Druck ist geringer, also enthält jeder Atemzug weniger Luft.
+s4384t	Der Sauerstoffanteil sinkt mit der Höhe.
+i3ii14	Die Triebwerke verbrauchen ihn.
+14x2hn9	Er enthält genauso viel.
+475fjt	In 8.000 ft enthält ein Atemzug etwa drei Viertel des Sauerstoffs eines Atemzugs auf Meereshöhe.
+10wbxts	Warum zählen Inspektionen Flüge (Zyklen) und nicht nur Stunden?
+1x1emly	Jeder Flug dehnt die Außenhaut einmal, und die Materialermüdung wächst mit der Zahl der Flüge.
+rpcix7	Stunden sind schwer zu zählen.
+1vm4ht2	Nur Landungen nutzen die Reifen ab.
+1a9afux	Sie zählen den Treibstoff.
+mbpo7a	Der Rumpf wird bei jedem Flug wie ein Ballon aufgeblasen und wieder entleert.
+1m9dbiq	Warum und wie
+1h2dlx	Lektion wählen
+14vr5xw	Mit Zahlen: an
+1e40f5a	Mit Zahlen: aus
+sh2icp	Alle Lektionen
+14hfp68	Die richtige Antwort: {x}
+19m6opt	In der Lektion ansehen: {lesson}, Schritt {n}
+s7yygu	Fragen dazu, warum Flugzeuge so fliegen, wie sie fliegen, aus den acht Lektionen in So funktioniert’s. Jede Antwort verweist auf den Lektionsschritt, der sie erklärt.
+7jveef	Jede Gleichung und jede Zahl in den Feldern „Tiefer einsteigen“ stammt aus diesen Quellen. Die Links wurden am {date} geprüft.
