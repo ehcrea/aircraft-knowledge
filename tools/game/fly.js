@@ -54,6 +54,27 @@ const FLY = ((t) => {
   const thrust = (thr, v) => thr * Math.min(P.ts, P.pow / Math.max(v, 5));
   const vstall = (f, h) => Math.sqrt(2 * P.W / (rho(h || 0) * P.S * clmax(f)));
 
+  // ---------------- the wind: where it blows from (degrees), its speed 10 m up (kt) and its gusts (kt). Near the
+  // ground it is weaker, V = V10 (h ÷ 10 m)^0.15 (the usual rule over open country), the same above 300 m. Gusts are a
+  // smooth mix of slow waves, so a run is the same every time. A new wind builds up over 8 s. Returns the air's
+  // velocity (world, m/s) at h metres above the ground.
+  const KT = 1852 / 3600;
+  function windVec(W, t, h) {
+    if (!W || !(W.kt > 0 || W.gust > 0)) return null;
+    const D = W.from * Math.PI / 180, d = [-Math.sin(D), 0, Math.cos(D)], x = [Math.cos(D), 0, Math.sin(D)], g = (W.gust || 0) * KT;
+    const along = W.kt * KT * Math.pow(clamp(h, 1, 300) / 10, 0.15) + g * (0.5 * Math.sin(0.53 * t + 1.1) + 0.3 * Math.sin(1.37 * t + 0.4) + 0.2 * Math.sin(2.9 * t + 2.3));
+    const side = g * 0.35 * Math.sin(0.81 * t + 0.7), vert = g * 0.12 * Math.sin(1.13 * t + 1.9) * Math.min(1, Math.max(0, h) / 30);
+    return [d[0] * along + x[0] * side, vert, d[2] * along + x[2] * side];
+  }
+  // a changed wind (S.wold to S.wind, from time S.wt0) blends over 8 s
+  function windAt(S, h) {
+    const a = windVec(S.wind, S.t, h), b = windVec(S.wold, S.t, h); if (!a && !b) return [0, 0, 0];
+    const up = clamp((S.t - S.wt0) / 8, 0, 1), z = [0, 0, 0];
+    return up >= 1 ? a || z : add(mul(a || z, up), mul(b || z, 1 - up));
+  }
+  // the difference between two directions, in degrees from −180 to 180
+  const adiff = (a, b) => ((a - b + 540) % 360) - 180;
+
   // ---------------- the ground: the airfield is flat; gentle hills rise around it and fade out far away
   const FIELD = { x0: -700, x1: 1300, z0: -300, z1: 300 };
   const smooth = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -68,15 +89,18 @@ const FLY = ((t) => {
   // ---------------- the state, and one fixed step
   // A state: p (centre of gravity, world), v (velocity, world), q (attitude), w (body rates: roll, yaw left, pitch up),
   // the control surfaces as they are (el, ai, ru, fl), the throttle, the time; mode 'fly' or 'stopped' with why.
-  function newState(where) {
+  // wind: { from, kt, gust } or none. 'mist' is a long final approach, off to the right of the centre line.
+  function newState(where, wind) {
     const S = { p: [0, 1.124, 0], v: [0, 0, 0], q: [1, 0, 0, 0], w: [0, 0, 0], el: 0, ai: 0, ru: 0, fl: 0, thr: 0, t: 0, mode: 'fly', why: '', prop: 0,
-      al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0 };
-    if (where === 'air' || where === 'final' || where === 'high') {
-      const h = where === 'final' ? 150 : where === 'high' ? 600 : 300, x = where === 'final' ? -2700 : -1500;
-      const V = where === 'final' ? 33.4 : 41.2, a = trimAlpha(V, where === 'final' ? 2 : 0, h);
-      S.p = [x, h, 0]; S.v = [V * Math.cos(where === 'final' ? -0.05 : 0), V * Math.sin(where === 'final' ? -0.05 : 0), 0];
-      S.q = qaxis([0, 0, 1], a + (where === 'final' ? -0.05 : 0)); S.fl = where === 'final' ? 2 : 0;
-      S.thr = where === 'final' ? 0.45 : trimThrottle(V, 0, h);
+      al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0, wind: wind && (wind.kt > 0 || wind.gust > 0) ? Object.assign({ gust: 0 }, wind) : null, wt0: -99, wv: [0, 0, 0] };
+    if (where === 'air' || where === 'final' || where === 'high' || where === 'mist') {
+      const app = where === 'final' || where === 'mist', h = where === 'final' ? 150 : where === 'mist' ? 240 : where === 'high' ? 600 : 300;
+      const x = where === 'final' ? -2700 : where === 'mist' ? -4200 : -1500;
+      const V = app ? 33.4 : 41.2, a = trimAlpha(V, app ? 2 : 0, h);
+      S.p = [x, h, where === 'mist' ? 150 : 0]; S.v = [V * Math.cos(app ? -0.05 : 0), V * Math.sin(app ? -0.05 : 0), 0];
+      S.q = qaxis([0, 0, 1], a + (app ? -0.05 : 0)); S.fl = app ? 2 : 0;
+      S.thr = app ? 0.45 : trimThrottle(V, 0, h);
+      if (S.wind) S.v = add(S.v, S.wv = windAt(S, h - ground(x, S.p[2])));
     }
     return S;
   }
@@ -99,11 +123,21 @@ const FLY = ((t) => {
     const toward = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
     S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), 6); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), 6);
     S.fl = toward(S.fl, clamp(C.flaps || 0, 0, 2), 0.5); S.thr = toward(S.thr, clamp(C.thr || 0, 0, 1), 1.5);
-    const vb = unrot(S.q, S.v), V = len(vb), h = S.p[1], r0 = rho(h);
-    const al = V > 2 ? Math.atan2(-vb[1], vb[0]) : 0, be = V > 2 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
+    // the plane flies through the air: its airspeed, angle of attack and sideslip come from its velocity less the wind's
+    const windy = S.wind || S.wold, wv = S.wv = windy ? windAt(S, S.p[1] - ground(S.p[0], S.p[2])) : [0, 0, 0];
+    const vb = unrot(S.q, windy ? sub(S.v, wv) : S.v), V = len(vb), h = S.p[1], r0 = rho(h);
+    // (air from behind, as in a tailwind on the ground, gives no angle of attack)
+    const al = V > 2 && vb[0] > 0 ? Math.atan2(-vb[1], vb[0]) : 0, be = V > 2 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
     const qbar = 0.5 * r0 * V * V, qn = Math.min(qbar / P.qref, 2.5), sq = Math.sqrt(qn);
     // the auto-rudder keeps turns coordinated: it cancels the ailerons' adverse yaw, the yaw damping and any sideslip
-    const rudAuto = C.auto && qn > 0.05 ? 0.27 * S.ai + 4 * be + (2 * sq + 0.3) * -S.w[1] / (1.5 * qn) : 0;
+    // on the ground in a wind it steers instead: it damps the swing and holds the heading the roll began on, which a
+    // touch of rudder from the pilot resets (calm air keeps the original, so the flight without wind is unchanged)
+    let rudAuto;
+    if (S.wind && S.wheels) {
+      const f0 = rot(S.q, [1, 0, 0]), hd = Math.atan2(f0[0], -f0[2]);
+      if (S.h0 == null || Math.abs(C.yaw || 0) > 0.05) S.h0 = hd;
+      rudAuto = C.auto ? 6 * S.w[1] - 2 * Math.asin(Math.sin(hd - S.h0)) : 0;
+    } else { S.h0 = null; rudAuto = C.auto && qn > 0.05 ? 0.27 * S.ai + 4 * be + (2 * sq + 0.3) * -S.w[1] / (1.5 * qn) : 0; }
     S.ru = toward(S.ru, clamp((C.yaw || 0) + rudAuto, -1, 1), 6);
     // forces in the body frame: lift across the airflow, drag along it, a side force from sideslip, thrust forward
     const K = coef(al, S.fl);
@@ -162,16 +196,21 @@ const FLY = ((t) => {
   function read(S) {
     const f = rot(S.q, [1, 0, 0]), u = rot(S.q, [0, 1, 0]), rgt = rot(S.q, [0, 0, 1]);
     const pitch = Math.asin(clamp(f[1], -1, 1)), bank = Math.atan2(-rgt[1], u[1]);
-    const hdg = (Math.atan2(f[0], -f[2]) * 180 / Math.PI + 360) % 360;
-    return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - ground(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0 };
+    const hdg = (Math.atan2(f[0], -f[2]) * 180 / Math.PI + 360) % 360, hr = hdg * Math.PI / 180, wv = S.wv || [0, 0, 0];
+    // over the ground: speed and track; and the wind's parts along the heading (headwind +) and across it (from the left +)
+    const gs = Math.hypot(S.v[0], S.v[2]), trk = gs > 0.5 ? (Math.atan2(S.v[0], -S.v[2]) * 180 / Math.PI + 360) % 360 : hdg;
+    const hw = -(wv[0] * Math.sin(hr) - wv[2] * Math.cos(hr)), xw = wv[0] * Math.cos(hr) + wv[2] * Math.sin(hr);
+    return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - ground(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0,
+      gs: gs / KT, trk, hw: hw / KT, xw: xw / KT, wind: S.wind };
   }
   // what is happening, as the key of one calm sentence (labels() has the words); null while a warning says it instead
   function what(S, C) {
-    const r = read(S), kt = r.kt, thr = C.thr;
+    const r = read(S), kt = r.kt, thr = C.thr, gv = len(S.v), xw = Math.abs(r.xw) > 4 ? Math.sign(r.xw) : 0;
     if (S.mode !== 'fly') return null;
     if (r.ground) {
-      if (r.V < 1 && thr < 0.1) return 'still';
-      if (C.brake && r.V > 1) return 'braking';
+      if (gv < 1 && thr < 0.1) return 'still';
+      if (C.brake && gv > 1) return 'braking';
+      if (xw && gv > 3 && kt < 45) return xw > 0 ? 'xgL' : 'xgR';
       if (thr > 0.5) return kt < 50 ? 'roll' : 'rotate';
       return 'taxi';
     }
@@ -181,6 +220,7 @@ const FLY = ((t) => {
     if (ab > 0.8) return 'steep';
     if (ab > 0.26) return 'bank';
     if (r.h < 15 && r.vs < -0.5) return 'flare';
+    if (xw && r.h < 150) return xw > 0 ? 'xaL' : 'xaR';
     if (r.vs > 1.5) return thr < 0.35 ? 'zoom' : 'climb';
     if (r.vs < -1.5) return thr < 0.08 ? 'glide' : 'descend';
     return 'level';
@@ -222,6 +262,20 @@ const FLY = ((t) => {
       (S, C, r, m) => held(m, 'bg', r.kt > 58 && r.kt < 72, S.t, 5),
       (S, C, r) => S.p[0] > FIELD.x0 && S.p[0] < FIELD.x1 && Math.abs(S.p[2]) < FIELD.z1 && r.h < 150,
       (S, C, r) => r.ground && r.V < 1] },
+    // with the wind: a crosswind take-off, then crabbing along the runway's line; into the wind and with it behind;
+    // and an approach in mist, found by heading and height alone
+    { id: 'xwind', start: 'runway', wind: { from: 360, kt: 10 }, link: ['nav', 2], steps: [
+      (S, C, r) => r.ground && r.kt > 40 && Math.abs(S.p[2]) < 8,
+      (S, C, r) => !r.ground && r.h > 30,
+      (S, C, r, m) => held(m, 'cr', r.h > 30 && Math.abs(adiff(r.trk, 90)) < 5 && Math.abs(adiff(r.hdg, r.trk)) > 3, S.t, 8)] },
+    { id: 'wind', start: 'air', wind: { from: 90, kt: 12 }, link: ['nav', 2], steps: [
+      (S, C, r, m) => { const ok = held(m, 'a', Math.abs(adiff(r.hdg, 90)) < 10 && Math.abs(r.vs) < 1.5, S.t, 5); if (ok) { m.ia = r.kt; m.ga = r.gs; } return ok; },
+      (S, C, r) => Math.abs(adiff(r.hdg, 270)) < 15,
+      (S, C, r, m) => { const ok = held(m, 'b', Math.abs(adiff(r.hdg, 270)) < 10 && Math.abs(r.vs) < 1.5 && Math.abs(r.bank) < 0.12, S.t, 5); if (ok) { m.ib = r.kt; m.gb = r.gs; } return ok; }] },
+    { id: 'mist', start: 'mist', wx: 'mist', link: ['nav', 4], steps: [
+      (S, C, r) => Math.abs(S.p[2]) < 30 && Math.abs(adiff(r.trk, 90)) < 6 && S.p[0] < -600,
+      (S, C, r, m) => { const path = (40 - S.p[0]) * Math.tan(3 * Math.PI / 180); return held(m, 'gp', S.p[0] < -500 && Math.abs(S.p[2]) < 40 && Math.abs(r.h - path) < Math.max(15, 0.25 * path) && r.vs < 0, S.t, 5); },
+      (S, C, r) => r.ground && r.V < 1 && onRunway(S)] },
   ];
   const exNew = (id) => ({ id, def: EX.find((e) => e.id === id), i: 0, done: false, m: {}, hdg: null });
   // check the current step; returns true when a step was just done
@@ -234,14 +288,16 @@ const FLY = ((t) => {
     X.i++; X.m.turned = 0; if (X.i >= X.def.steps.length) X.done = true;
     return true;
   }
-  const sim = { P, G, STEP, what, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  const sim = { P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
   // towards the sun, so the ground and the sky meet without a seam.
   const SUN = norm([0.4, 0.8, 0.3]);
-  const SKY = 'vec3 haze(vec3 d){float s=max(dot(d,sun),0.);return vec3(.86,.9,.92)+vec3(1.,.93,.78)*.22*pow(s,8.);}'
-    + 'vec3 sky(vec3 d){float h=max(d.y,0.),s=max(dot(d,sun),0.);return mix(haze(d),vec3(.42,.62,.8),pow(h,.55))+vec3(1.,.95,.85)*(.18*pow(s,60.)+.6*pow(s,900.));}';
+  // The weather (wx): x, how grey the sky is (0 clear, 1 overcast); y, how strong the sunlight is; z, the fog
+  // distance (m); w, rain, which darkens the haze
+  const SKY = 'uniform vec4 wx;vec3 haze(vec3 d){float s=max(dot(d,sun),0.);return mix(vec3(.86,.9,.92)+vec3(1.,.93,.78)*.22*pow(s,8.),vec3(.72,.75,.78),wx.x)*mix(1.,.8,wx.w);}'
+    + 'vec3 sky(vec3 d){float h=max(d.y,0.),s=max(dot(d,sun),0.);return mix(haze(d),mix(vec3(.42,.62,.8),vec3(.64,.68,.72),wx.x)*mix(1.,.82,wx.w),pow(h,.55))+vec3(1.,.95,.85)*(.18*pow(s,60.)+.6*pow(s,900.))*(1.-wx.x);}';
   // io and ic are per-tree values when trees are drawn instanced (position and size; tint and stretch); everything
   // else draws with them held at (0, 0, 0, 1) and (1, 1, 1, 1)
   const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;attribute vec4 io,ic;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;'
@@ -261,9 +317,10 @@ const FLY = ((t) => {
     + 'if(fixc.a>0.){c=fixc.rgb;al=fixc.a;}else{bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn);c=f?vco:vci;'
     + 'if(vk>5.5&&det>0.){float fd=1.-smoothstep(250.,1400.,vd);vec2 q=vw.xz;c*=1.+((ns(q*.11)*.6+ns(q*.55)*.4)-.5)*.2*fd+(ns(q*.012)-.5)*.12;'
     + 'if(vk>6.5)c*=1.+.045*sign(sin(vw.z*.6283))*fd;}'
-    + 'float l=max(dot(nn,sun),0.);c*=vk>7.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)+vec3(.08,.07,.05)*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)+vec3(1.,.96,.88)*.45*l;'
-    + 'if(spec>0.&&l>0.)c+=spec*pow(max(dot(nn,normalize(sun-d)),0.),40.);}'
-    + 'float k=1.-exp(-pow(vd/2600.,2.));gl_FragColor=vec4(mix(c,haze(d),k),al);}';
+    // under cloud the sunlight fades and the light from the sky grows flatter: brighter all round, darker on clouds
+    + 'float l=max(dot(nn,sun),0.)*wx.y;c*=vk>7.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)*mix(.72,1.,wx.y)+vec3(.08,.07,.05)*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)*mix(1.3,1.,wx.y)+vec3(1.,.96,.88)*.45*l;'
+    + 'if(spec>0.&&l>0.)c+=spec*wx.y*pow(max(dot(nn,normalize(sun-d)),0.),40.);}'
+    + 'float k=1.-exp(-pow(vd/wx.z,2.));gl_FragColor=vec4(mix(c,haze(d),k),al);}';
   // the sky: one triangle over the whole picture, each pixel looking along its own ray
   const SVS = 'attribute vec2 a;uniform vec3 R,U,F;varying vec3 d;void main(){gl_Position=vec4(a,.9999,1.);d=F+a.x*R+a.y*U;}';
   const SFS = 'precision mediump float;uniform vec3 sun;varying vec3 d;' + SKY + 'void main(){gl_FragColor=vec4(sky(normalize(d)),1.);}';
@@ -425,7 +482,6 @@ const FLY = ((t) => {
     for (const sg of [1, -1]) quad([140, 9, -120 + sg * 22], [240, 9, -120 + sg * 22], [240, 13, -120], [140, 13, -120], '#1C3A4F');
     box(140.5, 239.5, 0, 7, -100.2, -99.8, '#8E9CA5');
     box(299.8, 300.2, 0, 6, -40.2, -39.8, '#8E9CA5');
-    for (let k = 0; k < 5; k++) box(300 + k * 0.9, 301 + k * 0.9, 5.2 - k * 0.07, 6 - k * 0.04 + 0.0, -40.4 + k * 0.07, -39.6 - k * 0.07, k % 2 ? '#FFFFFF' : '#E07B2A');
     // trees, when the device cannot draw them instanced: the first 260, baked into the world
     if (bake) for (const tr of trees().slice(0, 260)) {
       const M = tr.round ? treeMesh(true) : treeMesh(false);
@@ -435,8 +491,8 @@ const FLY = ((t) => {
       }
     }
     let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    // clouds: a few soft puffs each, flat underneath
-    for (let k = 0; k < 26; k++) {
+    // clouds, when the device cannot draw them instanced: the calm day's few, baked in (the weather keeps them)
+    if (bake) for (let k = 0; k < 26; k++) {
       const x = 300 + (rnd() - 0.5) * 7000, z = (rnd() - 0.5) * 7000, y = 900 + rnd() * 500, sz = 70 + rnd() * 70, np = 3 + Math.floor(rnd() * 3);
       for (let m = 0; m < np; m++) {
         const ox = (m - (np - 1) / 2) * sz * 0.9 + (rnd() - 0.5) * sz * 0.4, oz = (rnd() - 0.5) * sz * 0.8, r = sz * (0.7 + rnd() * 0.5) * (m === Math.floor(np / 2) ? 1.25 : 1);
@@ -445,6 +501,61 @@ const FLY = ((t) => {
     }
     return T;
   }
+
+  // ---------------- the weather presets: how many clouds (of 420) and the height of their base and its spread (m),
+  // a cloud deck (its height, or 0; seen from below it is a flat grey ceiling, so it has no puffs under it), the fog distance (m; one can see about 1.7 times as far), how grey the sky is,
+  // how strong the sunlight, rain, and the wind (from, kt 10 m up, gusts). 'few' is the calm day the game began with.
+  const WX = {
+    clear: { n: 0, base: 1000, spread: 0, deck: 0, fog: 4000, ov: 0, sun: 1, rain: 0, wind: { from: 60, kt: 6 } },
+    few: { n: 40, base: 900, spread: 500, deck: 0, fog: 2600, ov: 0, sun: 1, rain: 0, wind: null },
+    scattered: { n: 110, base: 750, spread: 350, deck: 0, fog: 2600, ov: 0.12, sun: 0.95, rain: 0, wind: { from: 120, kt: 10 } },
+    broken: { n: 260, base: 600, spread: 250, deck: 0, fog: 2300, ov: 0.4, sun: 0.75, rain: 0, wind: { from: 70, kt: 14, gust: 6 } },
+    overcast: { n: 0, base: 470, spread: 30, deck: 520, fog: 2200, ov: 0.85, sun: 0.35, rain: 0, wind: { from: 40, kt: 12, gust: 4 } },
+    rain: { n: 0, base: 370, spread: 30, deck: 420, fog: 1500, ov: 1, sun: 0.2, rain: 1, wind: { from: 110, kt: 16, gust: 10 } },
+    mist: { n: 0, base: 300, spread: 20, deck: 340, fog: 1730, ov: 0.75, sun: 0.3, rain: 0, wind: null },
+  };
+  const WX_IDS = Object.keys(WX);
+  // the clouds: three shapes of cluster, a few soft puffs each, flat underneath, about 100 m across; and 420 places
+  // for them over the valley, in random order, so any number of them spreads evenly
+  function ballInto(T, cx, cy, cz, r, sy, col, y0, seg, rings, kind) {
+    const cc = hex(col);
+    const pt = (i, j) => { const th = i / seg * 2 * Math.PI, ph = -Math.PI / 2 + j / rings * Math.PI, n = [Math.cos(ph) * Math.cos(th), Math.sin(ph), Math.cos(ph) * Math.sin(th)];
+      const y = cy + r * sy * n[1]; return [[cx + r * n[0], y0 != null ? Math.max(y0, y) : y, cz + r * n[2]], y0 != null && y <= y0 ? [n[0] * 0.3, -1, n[2] * 0.3] : [n[0], n[1] / sy, n[2]]]; };
+    const triN = (a, b, c, na, nb, nc) => {
+      if (dot(cross(sub(b, a), sub(c, a)), add(add(na, nb), nc)) < 0) { [b, c] = [c, b]; [nb, nc] = [nc, nb]; }
+      [[a, na], [b, nb], [c, nc]].forEach(([v, n]) => T.push(...v, ...norm(n), ...cc, ...cc, kind, 0, 0, 0, 0, 0, 0));
+    };
+    for (let i = 0; i < seg; i++) for (let j = 0; j < rings; j++) {
+      const [A, na] = pt(i, j), [B, nb] = pt(i + 1, j), [C3, nc] = pt(i + 1, j + 1), [D3, nd] = pt(i, j + 1);
+      if (j > 0) triN(A, B, C3, na, nb, nc); if (j < rings - 1) triN(A, C3, D3, na, nc, nd);
+    }
+  }
+  function cloudMesh(v) {
+    const T = [], np = 3 + v; let seed = 31 + v; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let m = 0; m < np; m++) {
+      const ox = (m - (np - 1) / 2) * 90 + (rnd() - 0.5) * 40, oz = (rnd() - 0.5) * 80, r = 100 * (0.7 + rnd() * 0.5) * (m === Math.floor(np / 2) ? 1.25 : 1);
+      ballInto(T, ox, 0, oz, r, 0.62, '#FFFFFF', 0, 10, 5, 8);
+    }
+    return T;
+  }
+  let CLOUDS = null;
+  function clouds() {
+    if (CLOUDS) return CLOUDS;
+    let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; CLOUDS = [];
+    for (let k = 0; k < 420; k++) CLOUDS.push({ x: 300 + (rnd() - 0.5) * 9000, z: (rnd() - 0.5) * 9000, s: 0.7 + rnd() * 0.7, j: rnd(), v: Math.floor(rnd() * 3) });
+    return CLOUDS;
+  }
+  // a box of six faces, into T (for the windsock)
+  function boxInto(T, x0, x1, y0, y1, z0, z1, col) {
+    const P8 = (i) => [i & 1 ? x1 : x0, i & 2 ? y1 : y0, i & 4 ? z1 : z0], cc = hex(col), ctr = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+    for (const [a, b, c, d] of [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]) {
+      const A = P8(a), B = P8(b), C2 = P8(c), D = P8(d), n = norm(cross(sub(B, A), sub(C2, A))), out = dot(n, sub(A, ctr)) > 0;
+      for (const v of out ? [A, B, C2, A, C2, D] : [A, C2, B, A, D, C2]) T.push(...v, ...(out ? n : mul(n, -1)), ...cc, ...cc, 0, 0, 0, 0, 0, 0, 0);
+    }
+  }
+  // the windsock, in stripes, hanging from its pivot at the top of the pole; drawn turned by the wind
+  function sockMesh() { const T = []; for (let k = 0; k < 5; k++) boxInto(T, k * 0.9, 1 + k * 0.9, -0.8 - k * 0.07, -k * 0.04, -0.4 + k * 0.07, 0.4 - k * 0.07, k % 2 ? '#FFFFFF' : '#E07B2A'); return T; }
+  const SOCK = [300, 6, -40];
 
   // ---------------- matrices (column-major)
   const persp = (fov, asp, n, f) => { const k = 1 / Math.tan(fov / 2); return [k / asp, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; };
@@ -456,7 +567,7 @@ const FLY = ((t) => {
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
     touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
-    ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
+    wx: 'few', ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
@@ -472,7 +583,7 @@ const FLY = ((t) => {
     const pr = prog(VS, FS, (p) => gl.bindAttribLocation(p, 0, 'p')); if (!pr) return null;
     // the sky has its own little program; without it the page's sky-coloured background shows through
     const sp = prog(SVS, SFS), sky = sp && { p: sp, a: gl.getAttribLocation(sp, 'a'), b: gl.createBuffer(), u: {} };
-    if (sky) { for (const u of ['R', 'U', 'F', 'sun']) sky.u[u] = gl.getUniformLocation(sp, u); gl.bindBuffer(gl.ARRAY_BUFFER, sky.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); }
+    if (sky) { for (const u of ['R', 'U', 'F', 'sun', 'wx']) sky.u[u] = gl.getUniformLocation(sp, u); gl.bindBuffer(gl.ARRAY_BUFFER, sky.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); }
     gl.useProgram(pr);
     const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'ch', 'hp', 'ha']) at[a] = gl.getAttribLocation(pr, a);
     const ia = { io: gl.getAttribLocation(pr, 'io'), ic: gl.getAttribLocation(pr, 'ic') };
@@ -483,7 +594,7 @@ const FLY = ((t) => {
     // the final pass, WebGL 2 only
     const pp = two && prog(PVS, PFS), post = pp && { p: pp, a: gl.getAttribLocation(pp, 'a'), tx: gl.getUniformLocation(pp, 'tx'), vg: gl.getUniformLocation(pp, 'vg'), w: 0, h: 0, n: -1,
       max: gl.getParameter(gl.MAX_SAMPLES) || 0 };
-    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'sun', 'fixc', 'spec', 'det']) un[u] = gl.getUniformLocation(pr, u);
+    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'sun', 'fixc', 'spec', 'det', 'wx']) un[u] = gl.getUniformLocation(pr, u);
     // the ground pattern needs full precision in the fragment shader: some phones only have medium
     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), high = !!(hp && hp.precision > 0);
     const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return [b, arr.length / NF]; };
@@ -502,7 +613,14 @@ const FLY = ((t) => {
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L.flatMap((x) => [x.x, x.y, x.z, x.s, ...x.tint, x.ys])), gl.STATIC_DRAW); return { mesh: mk(treeMesh(round)), ib: b, n: L.length }; };
       tr = [one(false), one(true)];
     }
-    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, world: mk(worldMesh(!inst)), plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc) };
+    // the clouds' three shapes, each with its own instance buffer, filled for the weather in clouds2()
+    const cl = inst && [0, 1, 2].map((v) => ({ mesh: mk(cloudMesh(v)), ib: gl.createBuffer(), n: 0 }));
+    // the cloud deck: one wide sheet, lifted to its height when drawn; white from above, grey from below
+    const F2 = 12000, deck = mk([[-F2, 0, -F2], [F2, 0, -F2], [F2, 0, F2], [-F2, 0, -F2], [F2, 0, F2], [-F2, 0, F2]].flatMap((v) => [v[0] + 300, 0, v[2], 0, 1, 0, 242, 244, 246, 242, 244, 246, 8, 0, 0, 0, 0, 0, 0]));
+    // rain: streaks around the camera, their ends rewritten every frame
+    const rain = { b: gl.createBuffer(), n: 1400, pos: null, data: new Float32Array(1400 * 2 * NF) };
+    for (let i = 0; i < 2800; i++) rain.data.set([0, 1, 0, 200, 205, 210, 200, 205, 210], i * NF + 3);
+    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, sock: mk(sockMesh()), cloudKey: '', world: mk(worldMesh(!inst)), plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc) };
   }
   function bind(R, b) {
     const { gl, at } = R; gl.bindBuffer(gl.ARRAY_BUFFER, b[0]); const st = NF * 4;
@@ -556,17 +674,64 @@ const FLY = ((t) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, R.sky.b); gl.enableVertexAttribArray(P.a); gl.vertexAttribPointer(P.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.disableVertexAttribArray(P.a); gl.useProgram(R.pr);
   }
-  // the trees, one instanced draw for the firs and one for the round ones
-  function drawTrees(R, n) {
-    const { gl, ia, inst } = R; if (!R.tr || ia.io < 0) return;
-    for (const T of R.tr) {
-      const k = Math.min(T.n, Math.round(n * T.n / 1400)); if (!k) continue;
+  // the trees, one instanced draw for the firs and one for the round ones; the clouds, one for each shape
+  function drawTrees(R, n) { if (R.tr) drawInst(R, R.tr, n, 1400); }
+  function drawInst(R, sets, n, all) {
+    const { gl, ia, inst } = R; if (ia.io < 0) return;
+    for (const T of sets) {
+      const k = Math.min(T.n, Math.round(n * T.n / all)); if (!k) continue;
       bind(R, T.mesh); gl.bindBuffer(gl.ARRAY_BUFFER, T.ib);
       gl.enableVertexAttribArray(ia.io); gl.vertexAttribPointer(ia.io, 4, gl.FLOAT, false, 32, 0); inst.div(ia.io, 1);
       gl.enableVertexAttribArray(ia.ic); gl.vertexAttribPointer(ia.ic, 4, gl.FLOAT, false, 32, 16); inst.div(ia.ic, 1);
       inst.draw(gl.TRIANGLES, 0, T.mesh[1], k);
       inst.div(ia.io, 0); inst.div(ia.ic, 0); gl.disableVertexAttribArray(ia.io); gl.disableVertexAttribArray(ia.ic);
     }
+  }
+  // the weather's clouds: fill the instance buffers when the weather changes (position and size; tint and stretch)
+  function cloudsFor(R, W) {
+    const key = G0.wx; if (!R.cl || R.cloudKey === key) return; R.cloudKey = key;
+    const tint = W.deck ? 0.98 : 1 - 0.2 * W.ov, L = clouds().slice(0, W.n), { gl } = R;
+    for (const [v, C] of R.cl.entries()) {
+      const mine = L.filter((c) => c.v === v); C.n = mine.length;
+      gl.bindBuffer(gl.ARRAY_BUFFER, C.ib); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mine.flatMap((c) => [c.x, W.base + c.j * W.spread, c.z, c.s, tint, tint, tint * 1.01, 1])), gl.STATIC_DRAW);
+    }
+  }
+  function drawSky2(R, W) {
+    const { gl, un } = R;
+    if (R.cl) { cloudsFor(R, W); const all = R.cl.reduce((a, C) => a + C.n, 0); if (all) drawInst(R, R.cl, all, all); }
+    if (W.deck) {
+      gl.uniformMatrix4fv(un.Mo, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, W.deck, 0, 1]); gl.uniformMatrix3fv(un.Nm, false, ID3);
+      bind(R, R.deck); gl.drawArrays(gl.TRIANGLES, 0, R.deck[1]); gl.uniformMatrix4fv(un.Mo, false, ID);
+    }
+  }
+  // the windsock: it swings to point where the wind blows, and hangs down as the wind drops (straight out at 15 kt)
+  function drawSock(R, S) {
+    const { gl, un } = R, w = S.wind || S.wold ? windAt(S, 6) : [0, 0, 0], sp = Math.hypot(w[0], w[2]);
+    const th = sp > 0.05 ? Math.atan2(-w[2], w[0]) : 0, fl = STILL ? 0 : Math.sin(S.t * 7.3) * 0.04 * Math.min(1, sp / 4);
+    const ph = (1 - Math.min(1, sp / (15 * KT))) * 1.3 + fl, c = Math.cos(th), s2 = Math.sin(th), cp = Math.cos(ph), sn = Math.sin(ph);
+    const X = [cp * c, -sn, -cp * s2], Y = [sn * c, cp, -sn * s2], Z = [s2, 0, c];
+    gl.uniformMatrix4fv(un.Mo, false, [...X, 0, ...Y, 0, ...Z, 0, ...SOCK, 1]); gl.uniformMatrix3fv(un.Nm, false, [...X, ...Y, ...Z]);
+    bind(R, R.sock); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]);
+    gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
+  }
+  // rain: streaks in a box around the camera, falling and drifting with the wind; each streak is drawn along its
+  // motion past the camera, so they slant as the plane flies. Fewer on lower quality.
+  function drawRain(R, S, eye, W, lvl, dt) {
+    const { gl, un } = R, Rn = R.rain, n = Math.round(W.rain * [400, 850, 1400][lvl]); if (!n) return;
+    const B = 24, wv = S.wind || S.wold ? windAt(S, S.p[1] - ground(S.p[0], S.p[2])) : [0, 0, 0], fall = STILL ? 5 : 9;
+    if (!Rn.pos) { Rn.pos = new Float32Array(Rn.n * 3); let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < Rn.pos.length; i++) Rn.pos[i] = eye[i % 3] + (rnd() * 2 - 1) * B; }
+    const dv = [wv[0], -fall, wv[2]], rel = sub(dv, S.v), rl = len(rel), k = Math.min(STILL ? 0.03 : 0.07, 4 / Math.max(rl, 1e-3)), P3 = Rn.pos;
+    for (let i = 0; i < n; i++) {
+      // each drop falls and drifts in the world; once it leaves the box around the camera it comes back on the far side
+      for (let a = 0; a < 3; a++) { const v = P3[i * 3 + a] + dv[a] * dt - eye[a]; P3[i * 3 + a] = eye[a] + (((v + B) % (2 * B) + 2 * B) % (2 * B) - B); }
+      const x = P3[i * 3], y = P3[i * 3 + 1], z = P3[i * 3 + 2], o = i * 2 * NF;
+      Rn.data[o] = x; Rn.data[o + 1] = y; Rn.data[o + 2] = z;
+      Rn.data[o + NF] = x - rel[0] * k; Rn.data[o + NF + 1] = y - rel[1] * k; Rn.data[o + NF + 2] = z - rel[2] * k;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, Rn.b); gl.bufferData(gl.ARRAY_BUFFER, Rn.data.subarray(0, n * 2 * NF), gl.DYNAMIC_DRAW);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.uniform4fv(un.fixc, [0.93, 0.95, 0.98, 0.55]); bind(R, [Rn.b, n * 2]); gl.drawArrays(gl.LINES, 0, n * 2);
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
   }
   // the frame time and quality, top left, with ?flydebug
   function debug(R) {
@@ -583,30 +748,33 @@ const FLY = ((t) => {
     if (G0.qual === 'auto' && dt > 0 && !G0.paused) { G0.A.ft = G0.ft; autoQ(G0.A, dt); }
     const L = LEVELS[G0.A.lvl], dpr = G0.dpr = Math.min(L.res * (G0.A.lvl ? 1 : G0.A.low), (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
     // a phone held sideways: the picture takes the screen's height, less the page's header
-    if (G0.touch && typeof innerHeight !== 'undefined' && innerWidth > innerHeight && innerHeight < 560) { const hh = Math.max(240, innerHeight - 64) + 'px'; if (cv.style.height !== hh) cv.style.height = hh; }
+    // full screen: the picture fills it
+    if (fsEl() && fsEl() === cv.parentElement) { const hh = innerHeight + 'px'; if (cv.style.height !== hh) cv.style.height = hh; }
+    else if (G0.touch && typeof innerHeight !== 'undefined' && innerWidth > innerHeight && innerHeight < 560) { const hh = Math.max(240, innerHeight - 64) + 'px'; if (cv.style.height !== hh) cv.style.height = hh; }
     else if (cv.style.height && !/clamp/.test(cv.style.height)) cv.style.height = 'clamp(340px, 62vh, 640px)';
     const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     if (R.post) { target(R, w, h, L.msaa); gl.bindFramebuffer(gl.FRAMEBUFFER, R.post.ok ? R.post.fb : null); }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    const W = WX[G0.wx], WXU = [W.ov, W.sun, W.fog, W.rain];
     const C = camera(S, dt), fov = C.cockpit ? 1.2 : 1.05, asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? 0.3 : 1, 9000), look(C.eye, C.at, C.up));
     // the sky first, behind everything: each pixel's ray from the camera's forward, right and up directions
     if (R.sky) {
       const z = norm(sub(C.eye, C.at)), x = norm(cross(C.up, z)), y = cross(z, x), tn = Math.tan(fov / 2);
       gl.useProgram(R.sky.p); gl.disable(gl.DEPTH_TEST);
       for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
-      gl.uniform3fv(R.sky.u.R, mul(x, tn * asp)); gl.uniform3fv(R.sky.u.U, mul(y, tn)); gl.uniform3fv(R.sky.u.F, mul(z, -1)); gl.uniform3fv(R.sky.u.sun, SUN);
+      gl.uniform3fv(R.sky.u.R, mul(x, tn * asp)); gl.uniform3fv(R.sky.u.U, mul(y, tn)); gl.uniform3fv(R.sky.u.F, mul(z, -1)); gl.uniform3fv(R.sky.u.sun, SUN); gl.uniform4fv(R.sky.u.wx, WXU);
       gl.bindBuffer(gl.ARRAY_BUFFER, R.sky.b); gl.enableVertexAttribArray(R.sky.a); gl.vertexAttribPointer(R.sky.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.disableVertexAttribArray(R.sky.a); gl.useProgram(R.pr);
     }
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.VP, false, VP); gl.uniform3fv(un.eye, C.eye); gl.uniform3fv(un.sun, SUN);
-    gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform1f(un.pa, 0); gl.uniform1f(un.spec, 0); gl.uniform1f(un.det, R.high && L.det ? 1 : 0);
+    gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform1f(un.pa, 0); gl.uniform1f(un.spec, 0); gl.uniform1f(un.det, R.high && L.det ? 1 : 0); gl.uniform4fv(un.wx, WXU);
     // the world
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
     bind(R, R.world); gl.drawArrays(gl.TRIANGLES, 0, R.world[1]);
-    drawTrees(R, L.trees);
+    drawTrees(R, L.trees); drawSky2(R, W); drawSock(R, S);
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
     const Mx = model(S), gy = ground(S.p[0], S.p[2]), ht = S.p[1] - gy;
@@ -616,11 +784,11 @@ const FLY = ((t) => {
       gl.uniformMatrix4fv(un.Mo, false, mm([1, 0, 0, 0, -kx, 0, -kz, 0, 0, 0, 1, 0, kx * g, g, kz * g, 1], Mx.M));
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
-      gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, 0.32 * (1 - ht / 200)]); bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
+      gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, 0.32 * (1 - ht / 200) * (0.25 + 0.75 * W.sun)]); bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
       gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     // the plane, its moving surfaces, and its edge lines
-    if (C.cockpit) { gl.disable(gl.POLYGON_OFFSET_FILL); finish(R, w, h); hud(true); debug(R); return; }
+    if (C.cockpit) { gl.disable(gl.POLYGON_OFFSET_FILL); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); hud(true); debug(R); return; }
     gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N); gl.uniform1f(un.spec, 0.35);
     bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -631,6 +799,7 @@ const FLY = ((t) => {
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
+    drawRain(R, S, C.eye, W, G0.A.lvl, dt);
     finish(R, w, h); hud(false); debug(R);
   }
   // the instruments, written on a 2D canvas over the 3D one: a strip along the bottom (along the top when the touch
@@ -706,8 +875,14 @@ const FLY = ((t) => {
         for (let k = 0; k < 3; k++) { c.fillStyle = k <= Math.round(S.fl) && (k > 0 || S.fl < 0.5) ? '#F3F0E8' : 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(x + 5 + k * 14, y + hh - (small ? 9 : 12), 4, 0, 2 * Math.PI); c.fill(); }
       } },
       hdg: num(L.hdg, String(Math.round(r.hdg) % 360).padStart(3, '0') + '°', L.bank + ' ' + Math.abs(deg(r.bank)) + '°', small ? 62 : 80),
+      // the speed and direction over the ground; and the wind as a forecast gives it: where from, how strong 10 m up
+      gs: num(L.gs, Math.round(r.gs) + ' kt', L.trk + ' ' + String(Math.round(r.trk) % 360).padStart(3, '0') + '°', small ? 70 : 92),
+      wind: S.wind ? num(L.wind, String(Math.round(S.wind.from) % 360 || 360).padStart(3, '0') + '°', Math.round(S.wind.kt) + (S.wind.gust ? '–' + Math.round(S.wind.kt + S.wind.gust) : '') + ' kt', small ? 62 : 76)
+        : num(L.wind, L.calm, '', small ? 62 : 76),
     };
-    const order = ['att', 'spd', 'alt', 'vs', 'aoa', 'thr', 'fl', 'hdg'], keep = ['spd', 'alt', 'att', 'aoa', 'thr', 'vs', 'fl', 'hdg'];
+    // in a wind the ground speed and the wind matter more than the angle of attack gauge, on a narrow screen
+    const order = ['att', 'spd', 'gs', 'alt', 'vs', 'aoa', 'thr', 'fl', 'hdg', 'wind'];
+    const keep = S.wind ? ['spd', 'gs', 'alt', 'att', 'wind', 'aoa', 'thr', 'vs', 'fl', 'hdg'] : ['spd', 'alt', 'att', 'aoa', 'gs', 'thr', 'vs', 'fl', 'hdg', 'wind'];
     const gap = small ? 10 : 18, room = W - 24; let used = -gap; const on = new Set();
     for (const k of keep) { if (used + gap + cells[k].w <= room) { used += gap + cells[k].w; on.add(k); } }
     const shown = order.filter((k) => on.has(k)), extra = shown.length > 1 ? Math.min(40, (room - used) / (shown.length - 1)) : 0;
@@ -724,7 +899,9 @@ const FLY = ((t) => {
     let wy = top ? SH + 10 : 10; const Wd = G0.what;
     const X = G0.ex, T = G0.exText;
     if (X && T) {
-      const head = T.title, body = X.done ? T.done : T.stepOf[X.i] + ': ' + T.steps[X.i];
+      let body = X.done ? T.done : T.stepOf[X.i] + ': ' + T.steps[X.i]; const head = T.title;
+      if (X.id === 'mist' && !X.done && S.p[0] < 40) { const d = (40 - S.p[0]) / 1000, pm = d * 1000 * Math.tan(3 * Math.PI / 180);
+        body += ' · ' + L.gp.replace('{d}', d.toFixed(1).replace('.', L.dec)).replace('{m}', Math.round(pm)).replace('{f}', Math.round(pm * 3.281 / 10) * 10); }
       c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT;
       const maxW = Math.min(W - 24, 520), ls = wrap(c, body, maxW - 24), bh = 26 + ls.length * 19 + 10;
       c.fillStyle = X.done ? 'rgba(47,111,62,.94)' : 'rgba(11,34,51,.88)'; rr(c, 12, wy, maxW, bh, 10); c.fill();
@@ -762,7 +939,8 @@ const FLY = ((t) => {
     touchUi();
   }
   function labels() {
-    return { speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'),
+    return { speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
+      gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
       up: t('Up'), to: t('Take-off'), land: t('Landing'), kmh: t('km/h'), stall: t('Stall! Lower the nose to get the air flowing over the wing again'),
       paused: t('Paused. Press P to fly on'), hard: t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
       wing: t('A wingtip touched the ground. Press R to try again'), tail: t('The tail touched the ground: raise the nose more gently'),
@@ -778,7 +956,11 @@ const FLY = ((t) => {
         climb: t('Climbing: the extra thrust carries the plane up'),
         glide: t('Gliding: with the engine at idle, part of the weight pulls the plane along'),
         descend: t('Descending: the nose is down, so the plane loses height'),
-        level: t('Level flight: lift balances the weight, and thrust balances the drag') } };
+        level: t('Level flight: lift balances the weight, and thrust balances the drag'),
+        xgL: t('Wind from the left: hold the stick a little left, into the wind, and keep straight with the rudder'),
+        xgR: t('Wind from the right: hold the stick a little right, into the wind, and keep straight with the rudder'),
+        xaL: t('Wind from the left: the plane drifts right; point the nose a little left, into the wind'),
+        xaR: t('Wind from the right: the plane drifts left; point the nose a little right, into the wind') } };
   }
 
   // keyboard: only while the game has focus
@@ -886,10 +1068,30 @@ const FLY = ((t) => {
     if (E.flaps) E.flaps.addEventListener('click', () => { G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
     if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; });
   }
+  // the wind now: the exercise's own, or the weather's
+  const windNow = () => (G0.ex && G0.ex.def.wind) || WX[G0.wx].wind;
+  // ---------------- full screen: the picture, its instruments and touch controls fill the screen (where the browser
+  // allows it; an iPhone does not). A small button in the picture leaves it, as does Esc.
+  const fsEl = () => typeof document !== 'undefined' ? document.fullscreenElement || document.webkitFullscreenElement || null : null;
+  const fsCan = () => { const d = typeof document !== 'undefined' && document.documentElement; return !!(d && (d.requestFullscreen || d.webkitRequestFullscreen)); };
+  function fullscreen(on) {
+    const box = G0.cv && G0.cv.parentElement; if (!box) return;
+    if (on == null) on = fsEl() !== box;
+    if (on) {
+      const go2 = box.requestFullscreen ? box.requestFullscreen({ navigationUI: 'hide' }) : box.webkitRequestFullscreen && box.webkitRequestFullscreen();
+      Promise.resolve(go2).then(() => { if (G0.touch && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); G0.cv.focus(); }).catch(() => {});
+    } else if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  }
+  function fsChanged() {
+    const on = !!fsEl() && fsEl() === (G0.cv && G0.cv.parentElement);
+    if (!on && G0.cv) G0.cv.style.height = 'clamp(340px, 62vh, 640px)';
+    if (G0.onFs) G0.onFs(on);
+  }
+  if (typeof document !== 'undefined') { document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged); }
   function leave() { G0.ex = null; G0.ctl.auto = true; G0.engineOff = false; }
   function restart() {
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
-    G0.S = newState(G0.start); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
+    G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
   function frame(t) {
     if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden)) { G0.run = false; if (G0.au) G0.au.eg.gain.value = G0.au.hg.gain.value = 0; return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
@@ -920,6 +1122,7 @@ const FLY = ((t) => {
     if (!live) { live = document.createElement('div'); live.id = 'fly-live'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; document.body.appendChild(live); }
     G0.el.live = live;
     const box = cv.parentElement && cv.parentElement.querySelector('[data-fly-touch]'); if (box) wireTouch(box);
+    const fx = cv.parentElement && cv.parentElement.querySelector('[data-fly-fsx]'); if (fx) fx.addEventListener('click', () => fullscreen(false));
     go();
   }
   return {
@@ -936,7 +1139,7 @@ const FLY = ((t) => {
     // exercises: start one (or null for free flight), its progress, and the words for the canvas and the live region
     exercise(id) {
       const d = id && EX.find((e) => e.id === id); leave();
-      if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; }
+      if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; if (d.wx) G0.wx = d.wx; }
       restart(); if (G0.onEx) G0.onEx();
     },
     progress: () => G0.ex && { id: G0.ex.id, i: G0.ex.i, done: G0.ex.done, m: G0.ex.m },
@@ -954,6 +1157,14 @@ const FLY = ((t) => {
     quality(q) { G0.qual = q; const i = ['low', 'medium', 'high'].indexOf(q); if (i >= 0) { G0.A.lvl = i; G0.A.low = 1; } else Object.assign(G0.A, { slow: 0, fast: 0 }); },
     qualityNow: () => ({ set: G0.qual, level: ['low', 'medium', 'high'][G0.A.lvl], webgl2: !!(G0.gl && G0.gl.two) }),
     autoQ, LEVELS, // for tests
+    // the weather: one of the presets; the wind changes over 8 s in flight (an exercise keeps its own wind)
+    weather(id) {
+      if (!WX[id]) return; G0.wx = id; const S = G0.S;
+      if (S && !(G0.ex && G0.ex.def.wind)) { const W = WX[id].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
+    },
+    weatherNow: () => G0.wx, WX, WX_IDS,
+    // full screen: toggle it, whether the browser can, whether it is on, and a callback when it changes
+    fullscreen, canFull: fsCan, isFull: () => !!fsEl() && !!G0.cv && fsEl() === G0.cv.parentElement, onFull(fn) { G0.onFs = fn; },
     state: () => G0.S && read(G0.S),
     get raw() { return G0.S; },
   };

@@ -142,14 +142,26 @@ function pilots(F) {
       const fin = r.hdg > 60 && r.hdg < 120 && S.p[0] < 300;
       if (fin || m.fin) m.fin = true;
       return { thr: 0, auto: true, flaps: 2, brake: r.ground, roll: m.fin ? level(S) : cl((0.55 - r.bank) * 3), pitch: r.h < 6 ? cl((6 - r.h) / 6 * 0.8, 0, 0.6) : speed(S, 62) }; },
+    // fly a ground track: bank towards it, a few degrees of bank for each degree off
+    xwind: (S, X) => { const r = F.read(S);
+      if (r.ground) return { thr: 1, auto: true, pitch: r.kt > 56 ? 0.5 : 0 };
+      if (r.h < 30) return { thr: 1, auto: true, roll: level(S), pitch: hold(S, 3) };
+      return { thr: 0.75, auto: true, roll: cl((cl(-F.adiff(r.trk, 90) * 0.04, -0.3, 0.3) - r.bank) * 3), pitch: hold(S, (60 - r.h) * 0.05) }; },
+    wind: (S, X) => { const r = F.read(S), to = X.i === 0 ? 90 : 270;
+      return { thr: 0.7, auto: true, roll: cl((cl(F.adiff(to, r.hdg) * 0.02, -0.5, 0.5) - r.bank) * 3), pitch: hold(S, (300 - r.h) * 0.05) }; },
+    mist: (S, X) => { const r = F.read(S), path = (40 - S.p[0]) * Math.tan(3 * Math.PI / 180), trkT = 90 - cl(S.p[2] * 0.15, -25, 25);
+      if (r.ground || r.h < 6 || X.m.fl) { X.m.fl = true; return { thr: 0, flaps: 2, auto: true, brake: r.ground, roll: level(S), yaw: cl(F.adiff(90 - cl(S.p[2] * 0.5, -10, 10), r.hdg) * 0.15), pitch: r.ground ? 0.5 : hold(S, -Math.max(0.3, r.h * 0.3)) }; }
+      return { thr: cl(0.45 + (65 - r.kt) * 0.05, 0, 1), flaps: 2, auto: true, roll: cl((cl(F.adiff(trkT, r.trk) * 0.03, -0.35, 0.35) - r.bank) * 3),
+        pitch: hold(S, -r.gs * F.KT * Math.tan(3 * Math.PI / 180) + (path - r.h) * 0.08) }; },
   };
 }
 {
   const PL = pilots(F);
   for (const e of F.EX) {
-    const S = F.newState(e.start), X = F.exNew(e.id);
+    const S = F.newState(e.start, e.wind), X = F.exNew(e.id);
     for (let i = 0; i < 120 * 400 && S.mode === 'fly' && !X.done; i++) { const C = PL[e.id](S, X); if (e.engine === false) C.thr = 0; if (e.auto === false) C.auto = false; F.step(S, C); F.exCheck(X, S, C); }
     n++; assert.ok(X.done, 'exercise ' + e.id + ' stopped at step ' + (X.i + 1) + ' (' + S.mode + ' ' + S.why + ')');
+    if (e.id === 'wind') { n++; assert.ok(X.m.gb - X.m.ga > 30, 'the tailwind adds ground speed: ' + X.m.ga.toFixed(0) + ' kt into the wind, ' + X.m.gb.toFixed(0) + ' kt with it behind'); }
     if (e.id === 'flaps') { n++; assert.ok(X.m.v0 - X.m.v1 > 3, 'flaps lower the stall warning speed: ' + X.m.v0.toFixed(1) + ' kt clean, ' + X.m.v1.toFixed(1) + ' kt with flaps'); }
   }
   // and doing nothing does not tick a step it shouldn't
@@ -174,6 +186,52 @@ function pilots(F) {
   moves('1L', 1, 1, 'nose up: elevator up (left)'); moves('1R', 1, 1, 'nose up: elevator up (right)');
   moves('2L', 1, -1, 'roll right: left aileron down'); moves('2R', 1, 1, 'roll right: right aileron up');
   moves('3L', 2, 1, 'yaw right: rudder to the right'); moves('4L', 1, -1, 'flaps down (left)'); moves('4R', 1, -1, 'flaps down (right)');
+}
+
+// The wind. No wind at all, and a wind of 0 kt, fly the very same flight
+{
+  const a = run(F.newState('runway'), (S) => ({ thr: 1, auto: true, pitch: F.read(S).kt > 56 ? 0.5 : 0 }), 40);
+  const b = run(F.newState('runway', { from: 90, kt: 0 }), (S) => ({ thr: 1, auto: true, pitch: F.read(S).kt > 56 ? 0.5 : 0 }), 40);
+  n++; assert.deepEqual(b.p, a.p, 'a calm wind changes nothing');
+}
+// A 10 kt headwind shortens the take-off roll about as (1 − w ÷ V_lift-off)², w being the wind at the wheels' height
+{
+  const roll = (wind) => { const S = F.newState('runway', wind); let x = null, v = 0;
+    run(S, (s) => { const r = F.read(s); if (x === null && !r.ground && s.t > 1) { x = s.p[0]; v = s.V; } return { thr: 1, auto: true, pitch: r.ground ? (r.kt > 56 ? 0.5 : 0) : 0.15 }; }, 40); return { x, v }; };
+  const calm = roll(null), head = roll({ from: 90, kt: 10 }), tail = roll({ from: 270, kt: 5 }), w = 10 * F.KT * Math.pow(1.2 / 10, 0.15);
+  near(head.x / calm.x, Math.pow(1 - w / calm.v, 2), 0.06, 'headwind take-off roll, share of the calm one');
+  n++; assert.ok(tail.x > calm.x * 1.05, 'a tailwind lengthens the roll: ' + tail.x.toFixed(0) + ' m against ' + calm.x.toFixed(0) + ' m');
+}
+// In a crosswind, wings level, the plane drifts by atan(w ÷ V); to hold a track it must head into the wind by the
+// wind correction angle of the wind triangle, the PHYS.wind formula of the navigation lesson: asin(w sin θ ÷ V)
+{
+  const S = run(F.newState('air', { from: 360, kt: 10 }), (s) => ({ thr: s.thr, auto: true, roll: -F.read(s).bank * 3 }), 30);
+  const r = F.read(S), w = Math.hypot(S.wv[0], S.wv[2]);
+  near(F.adiff(r.trk, r.hdg), Math.atan2(w, S.V) * 180 / Math.PI, 0.3, 'drift angle in a crosswind, °');
+  const T = run(F.newState('air', { from: 360, kt: 10 }), (s) => { const q = F.read(s); return { thr: s.thr, auto: true, roll: Math.max(-1, Math.min(1, (Math.max(-0.3, Math.min(0.3, -F.adiff(q.trk, 90) * 0.04)) - q.bank) * 3)) }; }, 60);
+  const q = F.read(T), wc = Math.hypot(T.wv[0], T.wv[2]), wca = Math.asin(wc * Math.sin((0 - 90) * Math.PI / 180) / T.V) * 180 / Math.PI;
+  near(q.trk, 90, 0.5, 'the track held, °'); near(F.adiff(q.hdg, 90), wca, 0.6, 'heading into the wind by the wind correction angle, °');
+  near(q.gs, Math.sqrt(T.V * T.V - wc * wc) / F.KT, 1.5, 'ground speed, kt');
+}
+// The wind is weaker near the ground, and gusts change the airspeed without upsetting the plane
+{
+  const S = F.newState('air', { from: 90, kt: 10 });
+  near(Math.hypot(...F.windAt(S, 10)) / F.KT, 10, 1e-9, 'wind at 10 m, kt'); near(Math.hypot(...F.windAt(S, 300)) / F.KT, 10 * Math.pow(30, 0.15), 1e-9, 'wind at 300 m, kt');
+  near(Math.hypot(...F.windAt(S, 2000)), Math.hypot(...F.windAt(S, 300)), 1e-9, 'the same above 300 m');
+  const G = F.newState('air', { from: 90, kt: 12, gust: 10 }); let lo = 1e9, hi = -1e9;
+  run(G, (s) => { if (s.t > 10) { lo = Math.min(lo, kt(s.V)); hi = Math.max(hi, kt(s.V)); } return { thr: s.thr, auto: true, roll: -F.read(s).bank * 3 }; }, 60);
+  within(hi - lo, 10, 35, 'gusts: airspeed range, kt'); n++; assert.equal(G.mode, 'fly');
+}
+// On the ground in a crosswind, the auto-rudder keeps the take-off roll on the runway
+for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
+  const S = F.newState('runway', wind); let z = 0;
+  run(S, (s) => { const r = F.read(s); if (r.ground) z = Math.max(z, Math.abs(s.p[2])); return { thr: 1, auto: true, pitch: r.ground ? (r.kt > 56 ? 0.5 : 0) : 0.15 }; }, 30);
+  within(z, 0, 8, 'crosswind take-off roll, furthest from the centre line, m');
+}
+// the "what is happening" line speaks of the crosswind
+{
+  const S = run(F.newState('air', { from: 360, kt: 10 }), (s) => ({ thr: s.thr, auto: true }), 3); S.p[1] = 100;
+  n++; assert.equal(F.what(S, { thr: S.thr }), 'xaL', 'wind from the left, low down');
 }
 
 // Auto quality: steps down after 2 s of slow frames, to a lower resolution on Low, and up only once a visit
