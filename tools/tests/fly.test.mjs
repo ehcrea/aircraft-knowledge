@@ -176,4 +176,19 @@ function pilots(F) {
   moves('3L', 2, 1, 'yaw right: rudder to the right'); moves('4L', 1, -1, 'flaps down (left)'); moves('4R', 1, -1, 'flaps down (right)');
 }
 
+// Auto quality: steps down after 2 s of slow frames, to a lower resolution on Low, and up only once a visit
+{
+  const H3D = new Function(fs.readFileSync(new URL('../models/model3d.js', import.meta.url), 'utf8') + '; return H3D;')();
+  const FLY = new Function('H3D', 't', src + '; return FLY;')(H3D, (x) => x), run = (A, ft, secs) => { A.ft = ft; for (let i = 0; i < secs * 60; i++) FLY.autoQ(A, 1 / 60); return A; };
+  const A = { lvl: 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 };
+  run(A, 0.016, 30); n++; assert.equal(A.lvl, 2, 'steady 60 fps keeps High');
+  run(A, 0.025, 1.5); n++; assert.equal(A.lvl, 2, 'a short slow spell changes nothing');
+  run(A, 0.025, 2.2); n++; assert.equal(A.lvl, 1, 'slow for 2 s: down to Medium');
+  run(A, 0.025, 4.5); n++; assert.equal(A.lvl, 0, 'still slow: down to Low');
+  run(A, 0.025, 2.2); n++; assert.equal(A.low, 0.75, 'still slow on Low: a lower resolution');
+  run(A, 0.008, 10.5); n++; assert.equal(A.lvl, 1, 'fast for 10 s: up one level');
+  run(A, 0.008, 30); n++; assert.equal(A.lvl, 1, 'but only once a visit');
+  n++; assert.ok(FLY.LEVELS.every((L, i) => !i || (L.res >= FLY.LEVELS[i - 1].res && L.trees > FLY.LEVELS[i - 1].trees)), 'each level draws at least as much as the one below');
+}
+
 console.log('fly: ' + n + ' checks passed');

@@ -242,11 +242,14 @@ const FLY = ((t) => {
   const SUN = norm([0.4, 0.8, 0.3]);
   const SKY = 'vec3 haze(vec3 d){float s=max(dot(d,sun),0.);return vec3(.86,.9,.92)+vec3(1.,.93,.78)*.22*pow(s,8.);}'
     + 'vec3 sky(vec3 d){float h=max(d.y,0.),s=max(dot(d,sun),0.);return mix(haze(d),vec3(.42,.62,.8),pow(h,.55))+vec3(1.,.95,.85)*(.18*pow(s,60.)+.6*pow(s,900.));}';
-  const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;'
+  // io and ic are per-tree values when trees are drawn instanced (position and size; tint and stretch); everything
+  // else draws with them held at (0, 0, 0, 1) and (1, 1, 1, 1)
+  const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;attribute vec4 io,ic;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;'
     + 'varying vec3 vn,vco,vci,vw;varying float vd,vk;'
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
     + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.5?df.w:pa;'
-    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);}vec4 w=Mo*vec4(q,1.);gl_Position=VP*w;vn=Nm*nr;vco=co/255.;vci=ci/255.;vw=w.xyz;vd=length(w.xyz-eye);vk=ch;}';
+    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
+    + 'vec4 w=Mo*vec4(q,1.);gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vd=length(w.xyz-eye);vk=ch;}';
   // Light from the sun, from the blue sky above and bounced warm off the ground; a little shine on the plane (spec);
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
   // and only where the device has the precision for it (det).
@@ -264,6 +267,24 @@ const FLY = ((t) => {
   // the sky: one triangle over the whole picture, each pixel looking along its own ray
   const SVS = 'attribute vec2 a;uniform vec3 R,U,F;varying vec3 d;void main(){gl_Position=vec4(a,.9999,1.);d=F+a.x*R+a.y*U;}';
   const SFS = 'precision mediump float;uniform vec3 sun;varying vec3 d;' + SKY + 'void main(){gl_FragColor=vec4(sky(normalize(d)),1.);}';
+  // the final pass (WebGL 2): the finished picture from the off-screen buffer, a touch more colour and contrast, and
+  // a soft darkening towards the corners
+  const PVS = 'attribute vec2 a;varying vec2 u;void main(){gl_Position=vec4(a,0.,1.);u=a*.5+.5;}';
+  const PFS = 'precision mediump float;uniform sampler2D tx;uniform float vg;varying vec2 u;'
+    + 'void main(){vec3 c=texture2D(tx,u).rgb;float l=dot(c,vec3(.299,.587,.114));c=clamp(mix(vec3(l),c,1.08),0.,1.);'
+    + 'c=mix(c,c*c*(3.-2.*c),.25);vec2 d=u-.5;c*=1.-vg*dot(d,d);gl_FragColor=vec4(c,1.);}';
+  // Quality levels: Low, Medium, High. res is the most screen pixels per CSS pixel; msaa the samples of the off-screen
+  // buffer (WebGL 2 only); det the ground pattern; lines the plane's outlines; trees how many trees (drawn instanced).
+  const LEVELS = [{ res: 1, msaa: 0, det: false, lines: false, trees: 300 }, { res: 1.5, msaa: 2, det: true, lines: true, trees: 700 },
+    { res: 2, msaa: 4, det: true, lines: true, trees: 1400 }];
+  // Auto quality, stepped from the smoothed frame time ft (s): down a level after 2 s over 20 ms (and on Low, to a
+  // lower resolution), up one level after 10 s under 12 ms, but only once a visit, so it never flickers.
+  function autoQ(A, dt) {
+    A.slow = A.ft > 0.020 ? A.slow + dt : 0; A.fast = A.ft < 0.012 ? A.fast + dt : 0;
+    if (A.slow > 2) { if (A.lvl > 0) A.lvl--; else A.low = 0.75; A.slow = 0; A.fast = 0; }
+    else if (A.fast > 10 && !A.up && A.lvl < 2) { A.lvl++; A.up = true; A.fast = 0; }
+    return A;
+  }
   const NF = 19; // floats a vertex: p, n, co, ci, ch, hp, ha
   const hex = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 
@@ -301,8 +322,55 @@ const FLY = ((t) => {
     return { tri: out, lines, prop };
   }
 
+  // Trees, in a fixed, pseudo-random scatter around the field and on the hills (never on the airfield): most are firs
+  // (two cones, darker below), some are round, and each has its own size and shade of green. 1,400 are made; each
+  // quality level draws the first so many, which are spread evenly because the order is random.
+  const GREEN = ['#56764F', '#5E7F5A', '#4F6E4A', '#68875F', '#5A7A4C', '#6E8A58'];
+  let TREES = null;
+  function trees() {
+    if (TREES) return TREES;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const base = hex(GREEN[0]); TREES = [];
+    while (TREES.length < 1400) {
+      const x = 300 + (rnd() - 0.5) * 5200, z = (rnd() - 0.5) * 5200, hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, col = hex(GREEN[Math.floor(rnd() * GREEN.length)]), round = rnd() < 0.3;
+      if (x > -760 && x < 1360 && z > -330 && z < 330) continue;
+      TREES.push({ x, y: ground(x, z), z, s: rr / 3, ys: round ? 1 : (hh / 11.5) / (rr / 3), tint: col.map((v, k) => v / base[k]), round });
+    }
+    return TREES;
+  }
+  // one tree, in its own metres around the foot of its trunk: a fir 11.5 m tall and 3 m wide at the base, or a round
+  // tree of the same width; the instance scales and tints it
+  const TM = {};
+  function treeMesh(round) {
+    const key = round ? 'r' : 'f'; if (TM[key]) return TM[key];
+    const T = [], cc = (c) => hex(c);
+    const triN = (a, b, c, na, nb, nc, col) => {
+      if (dot(cross(sub(b, a), sub(c, a)), add(add(na, nb), nc)) < 0) { [b, c] = [c, b]; [nb, nc] = [nc, nb]; }
+      [[a, na], [b, nb], [c, nc]].forEach(([v, n]) => T.push(...v, ...norm(n), ...cc(col), ...cc(col), 0, 0, 0, 0, 0, 0, 0));
+    };
+    const shade = (c, k) => '#' + hex(c).map((v) => Math.min(255, Math.round(v * k)).toString(16).padStart(2, '0')).join('');
+    // the trunk, a thin square post
+    const tq = (a, b, c, d) => { const n = norm(cross(sub(b, a), sub(c, a))); for (const v of [a, b, c, a, c, d]) T.push(...v, ...n, ...cc('#7A5E44'), ...cc('#7A5E44'), 0, 0, 0, 0, 0, 0, 0); };
+    for (let k = 0; k < 4; k++) { const a0 = k * Math.PI / 2 + Math.PI / 4, a1 = a0 + Math.PI / 2, r = 0.55, P = (a, y) => [r * Math.cos(a), y, r * Math.sin(a)]; tq(P(a0, -1), P(a1, -1), P(a1, 2.5), P(a0, 2.5)); }
+    const cone = (y0, h, r, col) => {
+      for (let s2 = 0; s2 < 8; s2++) {
+        const a0 = s2 / 8 * 2 * Math.PI, a1 = (s2 + 1) / 8 * 2 * Math.PI, nA = [Math.cos(a0) * h, r, Math.sin(a0) * h], nB = [Math.cos(a1) * h, r, Math.sin(a1) * h];
+        triN([r * Math.cos(a0), y0, r * Math.sin(a0)], [0, y0 + h, 0], [r * Math.cos(a1), y0, r * Math.sin(a1)], nA, add(nA, nB), nB, col);
+      }
+    };
+    if (round) {
+      const seg = 7, rings = 4, R0 = 3.75, cy = 5.3, sy = 1.1;
+      const pt = (i, j) => { const th = i / seg * 2 * Math.PI, ph = -Math.PI / 2 + j / rings * Math.PI, n = [Math.cos(ph) * Math.cos(th), Math.sin(ph), Math.cos(ph) * Math.sin(th)]; return [[R0 * n[0], cy + R0 * sy * n[1], R0 * n[2]], [n[0], n[1] / sy, n[2]]]; };
+      for (let i = 0; i < seg; i++) for (let j = 0; j < rings; j++) {
+        const [A, na] = pt(i, j), [B, nb] = pt(i + 1, j), [C3, nc] = pt(i + 1, j + 1), [D3, nd] = pt(i, j + 1), col = shade(GREEN[0], 1.08);
+        if (j > 0) triN(A, B, C3, na, nb, nc, col); if (j < rings - 1) triN(A, C3, D3, na, nc, nd, col);
+      }
+    } else { cone(2, 11.5 * 0.62, 3, shade(GREEN[0], 0.9)); cone(2 + 11.5 * 0.38, 11.5 * 0.62, 2.1, shade(GREEN[0], 1.08)); }
+    return (TM[key] = T);
+  }
+
   // The world: hills with field patches, the grass runway with its markers, a hangar, a windsock, trees and clouds.
-  function worldMesh() {
+  function worldMesh(bake) {
     const T = [];
     // kind 6 marks grass and 7 the mown runway, for the shader's ground pattern (the plane's hinges use 1 to 5)
     const tri = (a, b, c, col, back, kind) => {
@@ -358,26 +426,15 @@ const FLY = ((t) => {
     box(140.5, 239.5, 0, 7, -100.2, -99.8, '#8E9CA5');
     box(299.8, 300.2, 0, 6, -40.2, -39.8, '#8E9CA5');
     for (let k = 0; k < 5; k++) box(300 + k * 0.9, 301 + k * 0.9, 5.2 - k * 0.07, 6 - k * 0.04 + 0.0, -40.4 + k * 0.07, -39.6 - k * 0.07, k % 2 ? '#FFFFFF' : '#E07B2A');
-    // trees, in a fixed, pseudo-random scatter around the field and on the hills: most are firs (two cones, darker
-    // below), some are round, and each has its own shade of green
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const GREEN = ['#56764F', '#5E7F5A', '#4F6E4A', '#68875F', '#5A7A4C', '#6E8A58'];
-    const shade = (c, k) => '#' + hex(c).map((v) => Math.min(255, Math.round(v * k)).toString(16).padStart(2, '0')).join('');
-    const cone = (x, z, y0, h, r, col) => {
-      for (let s2 = 0; s2 < 8; s2++) {
-        const a0 = s2 / 8 * 2 * Math.PI, a1 = (s2 + 1) / 8 * 2 * Math.PI, nA = [Math.cos(a0) * h, r, Math.sin(a0) * h], nB = [Math.cos(a1) * h, r, Math.sin(a1) * h];
-        triN([x + r * Math.cos(a0), y0, z + r * Math.sin(a0)], [x, y0 + h, z], [x + r * Math.cos(a1), y0, z + r * Math.sin(a1)], nA, add(nA, nB), nB, col);
+    // trees, when the device cannot draw them instanced: the first 260, baked into the world
+    if (bake) for (const tr of trees().slice(0, 260)) {
+      const M = tr.round ? treeMesh(true) : treeMesh(false);
+      for (let v = 0; v < M.length; v += NF) {
+        const P0 = [M[v] * tr.s + tr.x, M[v + 1] * tr.s * tr.ys + tr.y, M[v + 2] * tr.s + tr.z];
+        T.push(...P0, M[v + 3], M[v + 4], M[v + 5], ...[6, 7, 8, 9, 10, 11].map((k) => M[v + k] * tr.tint[(k - 6) % 3]), 0, 0, 0, 0, 0, 0, 0);
       }
-    };
-    for (let k = 0; k < 260; k++) {
-      const x = 300 + (rnd() - 0.5) * 5200, z = (rnd() - 0.5) * 5200;
-      const hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, col = GREEN[Math.floor(rnd() * GREEN.length)], round = rnd() < 0.3;
-      if (x > -760 && x < 1360 && z > -330 && z < 330) continue;
-      const g0 = ground(x, z);
-      box(x - 0.4, x + 0.4, g0 - 1, g0 + 2.5, z - 0.4, z + 0.4, '#7A5E44');
-      if (round) ball(x, g0 + 2 + rr * 1.1, z, rr * 1.25, 1.1, shade(col, 1.08), null, 7, 4);
-      else { cone(x, z, g0 + 2, hh * 0.62, rr, shade(col, 0.9)); cone(x, z, g0 + 2 + hh * 0.38, hh * 0.62, rr * 0.7, shade(col, 1.08)); }
     }
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     // clouds: a few soft puffs each, flat underneath
     for (let k = 0; k < 26; k++) {
       const x = 300 + (rnd() - 0.5) * 7000, z = (rnd() - 0.5) * 7000, y = 900 + rnd() * 500, sz = 70 + rnd() * 70, np = 3 + Math.floor(rnd() * 3);
@@ -398,21 +455,34 @@ const FLY = ((t) => {
   // ---------------- the running game
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
-    touch: false, res: COARSE0() ? 1.5 : 2, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
+    touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
     ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
+  // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
+  const QS = typeof location !== 'undefined' ? location.search : '';
   function setup(cv) {
-    const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false, stencil: true });
+    // WebGL 2 draws into its own multisampled buffer, so the canvas needs no antialiasing of its own; WebGL 1 keeps it
+    const opt = { alpha: true, premultipliedAlpha: false, stencil: true };
+    let gl = !/flywebgl1/.test(QS) && cv.getContext('webgl2', Object.assign({ antialias: false }, opt)), two = !!gl;
+    if (!gl) gl = cv.getContext('webgl', Object.assign({ antialias: true }, opt));
     if (!gl) return null;
     const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
-    const pr = prog(VS, FS); if (!pr) return null;
+    const prog = (vs, fs, pre) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); if (pre) pre(p); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
+    const pr = prog(VS, FS, (p) => gl.bindAttribLocation(p, 0, 'p')); if (!pr) return null;
     // the sky has its own little program; without it the page's sky-coloured background shows through
     const sp = prog(SVS, SFS), sky = sp && { p: sp, a: gl.getAttribLocation(sp, 'a'), b: gl.createBuffer(), u: {} };
     if (sky) { for (const u of ['R', 'U', 'F', 'sun']) sky.u[u] = gl.getUniformLocation(sp, u); gl.bindBuffer(gl.ARRAY_BUFFER, sky.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); }
     gl.useProgram(pr);
     const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'ch', 'hp', 'ha']) at[a] = gl.getAttribLocation(pr, a);
+    const ia = { io: gl.getAttribLocation(pr, 'io'), ic: gl.getAttribLocation(pr, 'ic') };
+    // instanced drawing: built into WebGL 2, an extension in WebGL 1 that nearly every browser has
+    const ext = !two && gl.getExtension('ANGLE_instanced_arrays');
+    const inst = two ? { div: (l, n) => gl.vertexAttribDivisor(l, n), draw: (m, f, c, k) => gl.drawArraysInstanced(m, f, c, k) }
+      : ext ? { div: (l, n) => ext.vertexAttribDivisorANGLE(l, n), draw: (m, f, c, k) => ext.drawArraysInstancedANGLE(m, f, c, k) } : null;
+    // the final pass, WebGL 2 only
+    const pp = two && prog(PVS, PFS), post = pp && { p: pp, a: gl.getAttribLocation(pp, 'a'), tx: gl.getUniformLocation(pp, 'tx'), vg: gl.getUniformLocation(pp, 'vg'), w: 0, h: 0, n: -1,
+      max: gl.getParameter(gl.MAX_SAMPLES) || 0 };
     const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'sun', 'fixc', 'spec', 'det']) un[u] = gl.getUniformLocation(pr, u);
     // the ground pattern needs full precision in the fragment shader: some phones only have medium
     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), high = !!(hp && hp.precision > 0);
@@ -425,11 +495,20 @@ const FLY = ((t) => {
       const { c, a, r } = pm.prop, u = norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(a, u), at2 = (k) => add(c, add(mul(u, r * Math.cos(k / 24 * 2 * Math.PI)), mul(v, r * Math.sin(k / 24 * 2 * Math.PI))));
       for (let k = 0; k < 24; k++) for (const P0 of [c, at2(k), at2(k + 1)]) disc.push(...P0, ...a, 60, 64, 70, 60, 64, 70, 0, 0, 0, 0, 0, 0, 0);
     }
-    return { gl, pr, at, un, sky, high, world: mk(worldMesh()), plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc) };
+    // the trees' own meshes and, per tree, position and size, then tint and stretch: 8 floats an instance
+    let tr = null;
+    if (inst) {
+      const one = (round) => { const L = trees().filter((x) => x.round === round), b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L.flatMap((x) => [x.x, x.y, x.z, x.s, ...x.tint, x.ys])), gl.STATIC_DRAW); return { mesh: mk(treeMesh(round)), ib: b, n: L.length }; };
+      tr = [one(false), one(true)];
+    }
+    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, world: mk(worldMesh(!inst)), plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc) };
   }
   function bind(R, b) {
     const { gl, at } = R; gl.bindBuffer(gl.ARRAY_BUFFER, b[0]); const st = NF * 4;
     for (const k in at) gl.enableVertexAttribArray(at[k]);
+    for (const k in R.ia) if (R.ia[k] >= 0) { gl.disableVertexAttribArray(R.ia[k]); gl.vertexAttrib4f(R.ia[k], 0, 0, 0, 1); }
+    if (R.ia.ic >= 0) gl.vertexAttrib4f(R.ia.ic, 1, 1, 1, 1);
     gl.vertexAttribPointer(at.p, 3, gl.FLOAT, false, st, 0); gl.vertexAttribPointer(at.n, 3, gl.FLOAT, false, st, 12);
     gl.vertexAttribPointer(at.co, 3, gl.FLOAT, false, st, 24); gl.vertexAttribPointer(at.ci, 3, gl.FLOAT, false, st, 36);
     gl.vertexAttribPointer(at.ch, 1, gl.FLOAT, false, st, 48); gl.vertexAttribPointer(at.hp, 3, gl.FLOAT, false, st, 52); gl.vertexAttribPointer(at.ha, 3, gl.FLOAT, false, st, 64);
@@ -451,18 +530,64 @@ const FLY = ((t) => {
     G0.eye[1] = Math.max(G0.eye[1], ground(G0.eye[0], G0.eye[2]) + 1.5);
     return { eye: G0.eye, at, up: [0, 1, 0] };
   }
+  // the off-screen buffer (WebGL 2): drawn into with n samples, then resolved into a texture for the final pass
+  function target(R, w, h, n) {
+    const { gl } = R, P = R.post; n = Math.min(n, P.max);
+    if (P.w === w && P.h === h && P.n === n) return;
+    for (const k of ['fb', 'rb', 'db', 'fr']) if (P[k]) (k[0] === 'f' ? gl.deleteFramebuffer(P[k]) : gl.deleteRenderbuffer(P[k]));
+    if (P.tex) gl.deleteTexture(P.tex);
+    P.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, P.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const rb = (fmt) => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); if (n) gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, fmt, w, h); else gl.renderbufferStorage(gl.RENDERBUFFER, fmt, w, h); return r; };
+    P.fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, P.fb);
+    if (n) { P.rb = rb(gl.RGBA8); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, P.rb); }
+    else { P.rb = null; gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, P.tex, 0); }
+    P.db = rb(gl.DEPTH24_STENCIL8); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_STENCIL_ATTACHMENT, gl.RENDERBUFFER, P.db);
+    P.ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    if (n) { P.fr = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, P.fr); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, P.tex, 0); P.ok = P.ok && gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; } else P.fr = null; P.w = w; P.h = h; P.n = n;
+  }
+  // resolve the samples and draw the picture onto the canvas through the final pass
+  function finish(R, w, h) {
+    const { gl } = R, P = R.post; if (!P || !P.ok) return;
+    if (P.fr) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, P.fb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.fr); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(P.p); for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, P.tex); gl.uniform1i(P.tx, 0); gl.uniform1f(P.vg, 0.35);
+    gl.bindBuffer(gl.ARRAY_BUFFER, R.sky.b); gl.enableVertexAttribArray(P.a); gl.vertexAttribPointer(P.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disableVertexAttribArray(P.a); gl.useProgram(R.pr);
+  }
+  // the trees, one instanced draw for the firs and one for the round ones
+  function drawTrees(R, n) {
+    const { gl, ia, inst } = R; if (!R.tr || ia.io < 0) return;
+    for (const T of R.tr) {
+      const k = Math.min(T.n, Math.round(n * T.n / 1400)); if (!k) continue;
+      bind(R, T.mesh); gl.bindBuffer(gl.ARRAY_BUFFER, T.ib);
+      gl.enableVertexAttribArray(ia.io); gl.vertexAttribPointer(ia.io, 4, gl.FLOAT, false, 32, 0); inst.div(ia.io, 1);
+      gl.enableVertexAttribArray(ia.ic); gl.vertexAttribPointer(ia.ic, 4, gl.FLOAT, false, 32, 16); inst.div(ia.ic, 1);
+      inst.draw(gl.TRIANGLES, 0, T.mesh[1], k);
+      inst.div(ia.io, 0); inst.div(ia.ic, 0); gl.disableVertexAttribArray(ia.io); gl.disableVertexAttribArray(ia.ic);
+    }
+  }
+  // the frame time and quality, top left, with ?flydebug
+  function debug(R) {
+    if (!/flydebug/.test(QS) || !G0.ui) return;
+    const c = G0.ui.getContext('2d'), L = LEVELS[G0.A.lvl], txt = (R.two ? 'WebGL 2' : 'WebGL 1') + ' · ' + ['Low', 'Medium', 'High'][G0.A.lvl] + (G0.qual === 'auto' ? ' (auto)' : '')
+      + ' · ' + (G0.ft * 1000).toFixed(1) + ' ms · res ' + G0.dpr.toFixed(2) + (R.two ? ' · MSAA ' + Math.min(L.msaa, R.post ? R.post.max : 0) : '') + ' · trees ' + (R.tr ? L.trees : 260);
+    c.save(); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 12px system-ui, sans-serif'; c.fillStyle = 'rgba(11,34,51,.75)'; c.fillRect(8, 8, c.measureText(txt).width + 16, 22); c.fillStyle = '#FFFDF8'; c.fillText(txt, 16, 23); c.restore();
+  }
   function draw(dt) {
     const cv = G0.cv, R = G0.gl, S = G0.S; if (!cv || !R || !S) return;
     const { gl, un } = R;
-    // on a slow device, draw the 3D picture at a lower resolution: the frame time, smoothed, steps it down to 1
-    if (dt > 0) { G0.ft = G0.ft ? G0.ft * 0.95 + dt * 0.05 : dt; G0.slow = (G0.ft > 0.03 ? G0.slow + dt : 0); }
-    if (G0.slow > 2 && G0.res > 1) { G0.res = Math.max(1, G0.res - 0.25); G0.slow = 0; }
-    const dpr = Math.min(G0.res, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
+    // the quality level: set by the user, or by Auto from the smoothed frame time (paused frames don't count)
+    if (dt > 0) G0.ft = G0.ft ? G0.ft * 0.95 + dt * 0.05 : dt;
+    if (G0.qual === 'auto' && dt > 0 && !G0.paused) { G0.A.ft = G0.ft; autoQ(G0.A, dt); }
+    const L = LEVELS[G0.A.lvl], dpr = G0.dpr = Math.min(L.res * (G0.A.lvl ? 1 : G0.A.low), (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
     // a phone held sideways: the picture takes the screen's height, less the page's header
     if (G0.touch && typeof innerHeight !== 'undefined' && innerWidth > innerHeight && innerHeight < 560) { const hh = Math.max(240, innerHeight - 64) + 'px'; if (cv.style.height !== hh) cv.style.height = hh; }
     else if (cv.style.height && !/clamp/.test(cv.style.height)) cv.style.height = 'clamp(340px, 62vh, 640px)';
     const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    if (R.post) { target(R, w, h, L.msaa); gl.bindFramebuffer(gl.FRAMEBUFFER, R.post.ok ? R.post.fb : null); }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     const C = camera(S, dt), fov = C.cockpit ? 1.2 : 1.05, asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? 0.3 : 1, 9000), look(C.eye, C.at, C.up));
     // the sky first, behind everything: each pixel's ray from the camera's forward, right and up directions
@@ -476,11 +601,12 @@ const FLY = ((t) => {
     }
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.VP, false, VP); gl.uniform3fv(un.eye, C.eye); gl.uniform3fv(un.sun, SUN);
-    gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform1f(un.pa, 0); gl.uniform1f(un.spec, 0); gl.uniform1f(un.det, R.high && G0.res > 1 ? 1 : 0);
+    gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform1f(un.pa, 0); gl.uniform1f(un.spec, 0); gl.uniform1f(un.det, R.high && L.det ? 1 : 0);
     // the world
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
     bind(R, R.world); gl.drawArrays(gl.TRIANGLES, 0, R.world[1]);
+    drawTrees(R, L.trees);
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
     const Mx = model(S), gy = ground(S.p[0], S.p[2]), ht = S.p[1] - gy;
@@ -494,7 +620,7 @@ const FLY = ((t) => {
       gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     // the plane, its moving surfaces, and its edge lines
-    if (C.cockpit) { gl.disable(gl.POLYGON_OFFSET_FILL); hud(true); return; }
+    if (C.cockpit) { gl.disable(gl.POLYGON_OFFSET_FILL); finish(R, w, h); hud(true); debug(R); return; }
     gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N); gl.uniform1f(un.spec, 0.35);
     bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -504,8 +630,8 @@ const FLY = ((t) => {
       gl.uniform4fv(un.fixc, [0.3, 0.32, 0.35, 0.06 + 0.12 * S.thr]); bind(R, R.disc); gl.drawArrays(gl.TRIANGLES, 0, R.disc[1]);
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
-    if (R.lines[1] && G0.res > 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
-    hud(false);
+    if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
+    finish(R, w, h); hud(false); debug(R);
   }
   // the instruments, written on a 2D canvas over the 3D one: a strip along the bottom (along the top when the touch
   // controls are showing), the "what is happening" line, and the warnings
@@ -824,6 +950,10 @@ const FLY = ((t) => {
     view: () => G0.cam,
     invert(on) { G0.invert = !!on; },
     touch(on) { G0.touch = !!on; },
+    // the quality: 'auto', 'low', 'medium' or 'high'; and what is drawn now
+    quality(q) { G0.qual = q; const i = ['low', 'medium', 'high'].indexOf(q); if (i >= 0) { G0.A.lvl = i; G0.A.low = 1; } else Object.assign(G0.A, { slow: 0, fast: 0 }); },
+    qualityNow: () => ({ set: G0.qual, level: ['low', 'medium', 'high'][G0.A.lvl], webgl2: !!(G0.gl && G0.gl.two) }),
+    autoQ, LEVELS, // for tests
     state: () => G0.S && read(G0.S),
     get raw() { return G0.S; },
   };
