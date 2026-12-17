@@ -277,4 +277,18 @@ for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
   within(F.ground(6800 - 2000, -4600 + 1500), 1, 300, 'hills around the second field');
 }
 
+// the scenery: a lake with water over its bed, a village on gentle ground, roads and a river clear of the runways
+{
+  const FLY = new Function('t', src + '; return FLY;')((x) => x), F = FLY.sim, SC = FLY.scenery(), dP = (x, z, P) => Math.min(...P.slice(0, -1).map(([ax, az], i) => { const [bx, bz] = P[i + 1], ex = bx - ax, ez = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez))); return Math.hypot(x - ax - t * ex, z - az - t * ez); }));
+  for (const [u, v] of [[0, 0], [250, 0], [-250, 0], [0, 250], [0, -250]]) within(FLY.meshH(-400 + u, 2900 + v), -4.01, -1, `lake bed below the water at ${u}, ${v}`);
+  within(F.ground(-400 + 900, 2900), 1, 300, 'the lake has banks');
+  within(SC.houses.length, 30, 120, 'houses in the village');
+  n++; assert.ok(SC.houses.every((H) => Math.min(...SC.roads.map((P) => dP(H.x, H.z, P))) > 9), 'no house stands on a road');
+  n++; assert.ok(SC.houses.every((H) => Math.abs(FLY.meshH(H.x + 6, H.z) - FLY.meshH(H.x - 6, H.z)) < 3), 'houses stand on gentle ground');
+  n++; assert.ok(SC.river.every(([x, z]) => Math.hypot(x - 390, z) > 1400 && Math.hypot(x - 6800, z + 4600) > 1400), 'the river keeps clear of both airfields');
+  n++; assert.ok(SC.river.length > 40, 'the river runs out into the plain');
+  const R2 = { c: [6800, -4600], d: [Math.sin(40 * Math.PI / 180), -Math.cos(40 * Math.PI / 180)] };
+  n++; assert.ok(SC.roads.every((P) => P.every(([x, z]) => Math.abs(z) > 20 || x < -460 || x > 1240) && P.every(([x, z]) => { const ex = x - R2.c[0], ez = z - R2.c[1], al = Math.abs(ex * R2.d[0] + ez * R2.d[1]), ac = Math.abs(-ex * R2.d[1] + ez * R2.d[0]); return al > 560 || ac > 20; })), 'no road crosses a runway');
+}
+
 console.log(`fly: ${n} checks passed`);
