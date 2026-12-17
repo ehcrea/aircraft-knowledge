@@ -172,7 +172,12 @@ function pilots(F) {
 // The trainer's control surfaces move the right way: the trailing edge of each, turned as the game turns it
 {
   const H3D = new Function(fs.readFileSync(new URL('../models/model3d.js', import.meta.url), 'utf8') + '; return H3D;')();
-  const FLY = new Function('H3D', 't', src + '; return FLY;')(H3D, (x) => x), m = FLY.planeMesh(H3D.geometry('trainer')).tri, NF = 19;
+  const FLY = new Function('H3D', 't', src + '; return FLY;')(H3D, (x) => x), m = FLY.planeHD().tri, NF = 19;
+  // the game's detailed trainer is the parts viewer's in size: length, span and height within 3 % (the old one's beacon lamp stands a little higher)
+  const ext = (a) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < a.length; i += NF) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], a[i + k]); hi[k] = Math.max(hi[k], a[i + k]); } return hi.map((v, k) => v - lo[k]); };
+  const eo = ext(FLY.planeMesh(H3D.geometry('trainer')).tri), eh = ext(m);
+  for (const [k, what] of [[0, 'length'], [1, 'height'], [2, 'span']]) near(eh[k] / eo[k], 1, 0.03, 'detailed trainer, ' + what);
+  n++; assert.ok(m.length / NF > 20000 && m.length / NF < 120000, 'detailed trainer: ' + m.length / NF + ' corners');
   const rt = (v, k, a) => { const c = Math.cos(a), s = Math.sin(a), d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2], cr = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]]; return v.map((x, i) => x * c + cr[i] * s + k[i] * d * (1 - c)); };
   // the game's deflections for nose up, roll right, yaw right and flaps down (see draw())
   const ang = { 1: -0.38, 2: 0.33, 3: 0.45, 4: 0.28 * 2 }, te = {};
@@ -262,4 +267,11 @@ for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
   n++; assert.ok(D.sun[0] < 0 && F.todLight('dawn').sun[0] > 0, 'the sun sets in the west and rises in the east');
   near(N.tod[1], 1, 0, 'stars at night'); near(N.tod[3], 1, 0, 'lamps on at night'); near(N.sunK, 0, 0, 'no sunlight at night');
 }
+// The second airfield, 8 km to the north-east: its runway 04/22 lies on flat ground, among the hills
+{
+  const a = 40 * Math.PI / 180, d = [Math.sin(a), -Math.cos(a)];
+  for (const u of [-560, -300, 0, 300, 560]) for (const v of [-20, 0, 20]) near(F.ground(6800 + d[0] * u - d[1] * v, -4600 + d[1] * u + d[0] * v), 0, 1e-6, `second field flat at ${u}, ${v}`);
+  within(F.ground(6800 - 2000, -4600 + 1500), 1, 300, 'hills around the second field');
+}
+
 console.log(`fly: ${n} checks passed`);
