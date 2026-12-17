@@ -3003,14 +3003,61 @@ const FLY = ((t) => {
     .map((r) => { const a = r.hdg * Math.PI / 180, dir = [Math.sin(a), 0, -Math.cos(a)], right = [Math.cos(a), 0, Math.sin(a)];
       return Object.assign(r, { dir, right, A: [r.c[0] - dir[0] * r.len / 2, 0, r.c[1] - dir[2] * r.len / 2], B: [r.c[0] + dir[0] * r.len / 2, 0, r.c[1] + dir[2] * r.len / 2] }); });
   const smooth = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  // the lake (its water at height 0, the ground around it eased down to meet it) and the village's middle
+  const LAKE = { c: [-400, 2900], r: 430 }, VILLAGE = { c: [1500, -3000] };
   function ground(x, z) {
     const dx = Math.max(FIELD.x0 - x, 0, x - FIELD.x1), dz = Math.max(FIELD.z0 - z, 0, z - FIELD.z1), d = Math.hypot(dx, dz);
     const R2 = RWYS[1], ex = x - R2.c[0], ez = z - R2.c[1], al = Math.abs(ex * R2.dir[0] + ez * R2.dir[2]), ac = Math.abs(ex * R2.right[0] + ez * R2.right[2]);
     const d2 = Math.hypot(Math.max(al - 600, 0), Math.max(ac - 130, 0));
-    const r = Math.hypot(x - 300, z), m = smooth((d - 150) / 900) * smooth((d2 - 150) / 900) * (1 - smooth((r - HILLS) / 1800));
+    const r = Math.hypot(x - 300, z), m = smooth((d - 150) / 900) * smooth((d2 - 150) / 900) * (1 - smooth((r - HILLS) / 1800)) 
+      * (0.25 + 0.75 * smooth((Math.hypot(x - VILLAGE.c[0], z - VILLAGE.c[1]) - 250) / 500));
+    // the lake: a shallow basin 4 m deep, its banks rising gently out of the water
+    const dl = Math.hypot(x - LAKE.c[0], z - LAKE.c[1]), lk = smooth((dl - LAKE.r + 60) / 420), bank = 1 - smooth((dl - LAKE.r - 500) / 300);
+    if (bank > 0) { const hl = 55 + 50 * Math.sin(x / 640 + 1.3) * Math.cos(z / 820 - 0.4) + 32 * Math.sin(x / 300 + z / 410) + 16 * Math.cos(x / 170 - z / 230); return lk * (m * Math.max(0, hl) + bank * 1.2) - (1 - lk) * 4; }
     if (m <= 0) return 0;
     const hills = 55 + 50 * Math.sin(x / 640 + 1.3) * Math.cos(z / 820 - 0.4) + 32 * Math.sin(x / 300 + z / 410) + 16 * Math.cos(x / 170 - z / 230);
     return m * Math.max(0, hills);
+  }
+
+  // the ground as drawn: the triangles of the 125 m grid near the field (250 m further out), so that roads and the
+  // river lie on it rather than floating above or sinking into it
+  function meshH(x, z) {
+    const inner = x >= -3700 && x < 4300 && z >= -4000 && z < 4000, D = inner ? 125 : 250, x0 = inner ? -3700 : 300 - WORLD / 2, z0 = inner ? -4000 : -WORLD / 2;
+    const cx = x0 + Math.floor((x - x0) / D) * D, cz = z0 + Math.floor((z - z0) / D) * D, u = (x - cx) / D, v = (z - cz) / D;
+    const h0 = ground(cx, cz), h1 = ground(cx + D, cz), h2 = ground(cx + D, cz + D), h3 = ground(cx, cz + D);
+    return v > u ? h0 + v * (h3 - h0) + u * (h2 - h3) : h0 + u * (h1 - h0) + v * (h2 - h1);
+  }
+  // the scenery, all original and generic: a lake 3 km south-west with a river running from it, a village 3 km to
+  // the north-east, and the roads from the village to both airfields. Made once, the same on every visit.
+  const distPoly = (x, z, P) => { let d = 1e9; for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], ex = bx - ax, ez = bz - az, L2 = ex * ex + ez * ez;
+    const t = L2 ? clamp(((x - ax) * ex + (z - az) * ez) / L2, 0, 1) : 0; d = Math.min(d, Math.hypot(x - ax - t * ex, z - az - t * ez)); } return d; };
+  let SCN0 = null;
+  function scenery() {
+    if (SCN0) return SCN0;
+    const R2 = RWYS[1], at2 = (u, v) => [R2.A[0] + R2.dir[0] * u + R2.right[0] * v, R2.A[2] + R2.dir[2] * u + R2.right[2] * v];
+    const V = VILLAGE.c;
+    const roads = [[V, [1150, -1900], [650, -800], [330, -420], [300, -160]], [V, [3500, -3500], [5300, -3950], at2(-220, -70), at2(-220, 140), at2(470, 140)],
+      [[V[0] - 330, V[1] + 190], [V[0] + 330, V[1] - 190]]];
+    // the river: from the lake's far shore it follows the lowest ground it can find, turning gently, out to the plain
+    const river = []; let x = LAKE.c[0] - 120, z = LAKE.c[1] + LAKE.r - 10, a = Math.PI * 0.62; const aT = Math.atan2(LAKE.c[1], LAKE.c[0] - 300);
+    river.push([x, z]);
+    for (let k = 0; k < 170; k++) {
+      let best = null;
+      for (let s = -2; s <= 2; s++) { const b = a + s * 0.22, nx = x + Math.cos(b) * 70, nz = z + Math.sin(b) * 70, h = meshH(nx, nz) + Math.abs(s) * 1.5 + 60 * (1 - Math.cos(b - aT)) + (Math.hypot(nx - 390, nz) < 1500 ? 1e4 : 0) + (Math.hypot(nx - LAKE.c[0], nz - LAKE.c[1]) < LAKE.r + 40 ? 1e4 : 0);
+        if (!best || h < best[0]) best = [h, b, nx, nz]; }
+      [, a, x, z] = best; river.push([x, z]); if (Math.hypot(x - 300, z) > HILLS + 600) break;
+    }
+    // the village: houses along its two streets, a church with a tower at the crossing
+    let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, houses = [];
+    for (const P of [roads[0].slice(0, 2), roads[2]]) {
+      const [ax, az] = P[0], [bx, bz] = P[1], L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L;
+      for (let t = 30; t < Math.min(L, 700); t += 24 + rnd() * 14) for (const s of [1, -1]) {
+        if (rnd() < 0.25) continue; const cx = ax + ux * t - uz * s * (15 + rnd() * 4), cz = az + uz * t + ux * s * (15 + rnd() * 4);
+        if (Math.hypot(cx - V[0], cz - V[1]) < 40 || houses.some((h) => Math.hypot(h.x - cx, h.z - cz) < 16) || roads.some((P) => distPoly(cx, cz, P) < 13)) continue;
+        houses.push({ x: cx, z: cz, a: Math.atan2(uz, ux), w: 8 + rnd() * 4, d: 7 + rnd() * 3, h: 3 + rnd() * 3.5, wall: ['#EDE6D6', '#E4D7BF', '#F2EEE6', '#D9CBB2', '#E8DCCB'][Math.floor(rnd() * 5)], roof: ['#9E4A35', '#8A3D2E', '#6E6A66', '#A85C3C'][Math.floor(rnd() * 4)] });
+      }
+    }
+    return (SCN0 = { roads, river, houses });
   }
 
   // ---------------- the state, and one fixed step
@@ -3259,12 +3306,12 @@ const FLY = ((t) => {
     + 'vec3 sky(vec3 d){float h=max(d.y,0.),s=max(dot(d,sun),0.);return mix(haze(d),mix(vec3(.42,.62,.8)*zt,vec3(.64,.68,.72)*ht,wx.x)*mix(1.,.82,wx.w),pow(h,.55))+vec3(1.,.95,.85)*sc*(.18*pow(s,60.)+.6*(1.+tod.z*5.)*pow(s,900.))*(1.-wx.x);}';
   // io and ic are per-tree values when trees are drawn instanced (position and size; tint and stretch); everything
   // else draws with them held at (0, 0, 0, 1) and (1, 1, 1, 1)
-  const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;attribute vec4 io,ic;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;'
+  const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;attribute vec4 io,ic;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;uniform vec4 shd,gw;'
     + 'varying vec3 vn,vco,vci,vw;varying float vd,vk;'
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
     + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.5?df.w:pa;'
-    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
-    + 'vec4 w=Mo*vec4(q,1.);gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vd=length(w.xyz-eye);vk=ch;}';
+    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);}if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
+    + 'vec4 w=Mo*vec4(q,1.);if(shd.x>.5){float b=io.y+(ch<.5?hp.y:0.);w.xz-=shd.yw/shd.z*(w.y-b);w.y=b+.3;}gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vd=length(w.xyz-eye);vk=ch;}';
   // Light from the sun, from the blue sky above and bounced warm off the ground; a little shine on the plane (spec);
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
   // and only where the device has the precision for it (det).
@@ -3277,18 +3324,21 @@ const FLY = ((t) => {
     + 'if(vk>5.5&&vk<8.5&&det>0.){float fd=1.-smoothstep(250.,1400.,vd);vec2 q=vw.xz;c*=1.+((ns(q*.11)*.6+ns(q*.55)*.4)-.5)*.2*fd+(ns(q*.012)-.5)*.12;'
     + 'if(vk>6.5&&vk<7.5)c*=1.+.045*sign(sin(vw.z*.6283))*fd;}'
     // asphalt: a fine speckle and some broad patches of wear
-    + 'if(vk>9.5&&det>0.){vec2 q=vw.xz;c*=1.+(ns(q*1.7)-.5)*.1*(1.-smoothstep(60.,500.,vd))+(ns(q*.08)-.5)*.12;}'
+    + 'if(vk>9.5&&vk<10.5&&det>0.){vec2 q=vw.xz;c*=1.+(ns(q*1.7)-.5)*.1*(1.-smoothstep(60.,500.,vd))+(ns(q*.08)-.5)*.12;}'
     // rain darkens the ground
     + 'if(vk>5.5&&vk<7.5||vk>9.5)c*=1.-.25*wx.w;vec3 b0=c;'
     // under cloud the sunlight fades and the light from the sky grows flatter: brighter all round, darker on clouds
     + 'float l=max(dot(nn,sun),0.)*wx.y;c*=vk>7.5&&vk<8.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)*at*mix(.72,1.,wx.y)+vec3(.08,.07,.05)*sc*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)*at*mix(1.3,1.,wx.y)+vec3(1.,.96,.88)*sc*.45*l;'
+    // water (kind 11): small waves bend its surface; it mirrors the sky, more at a low angle, and the sun glints on it
+    + 'if(vk>10.5&&vk<11.5){vec2 q=vw.xz*(det>0.?1.:.25);float wf=1.-smoothstep(150.,1200.,vd);vec3 wn=normalize(vec3(((ns(q*.35)-.5)*.14+(ns(q*1.3)-.5)*.05)*wf,1.,((ns(q*.29+7.)-.5)*.14+(ns(q*1.1+3.)-.5)*.05)*wf));'
+    + 'float fr=.08+.92*pow(1.-max(dot(-d,wn),0.),5.);c=mix(c,haze(reflect(d,wn)),clamp(fr*(1.-.4*wx.w)+.3,0.,1.))+sc*wx.y*.9*pow(max(dot(wn,normalize(sun-d)),0.),180.);}'
     // the plane's paint, and more so its windows, reflect the sky, most at a glancing angle; less in rain
     + 'if(spec>0.){float fr=pow(1.-max(dot(-d,nn),0.),4.);c=mix(c,haze(reflect(d,nn)),(vk>8.5?.3+.6*fr:.12*fr)*(1.-.5*wx.w));}'
     + 'if(spec>0.&&l>0.)c+=spec*wx.y*(sc.r+sc.g+sc.b)/3.*pow(max(dot(nn,normalize(sun-d)),0.),40.);'
     // the landing light: a cone of light ahead of the plane, fading with distance
     + 'if(ll.w>0.&&(vk<7.5||vk>9.5)){vec3 lv=ll.xyz-vw;float dd=length(lv);lv/=dd;c+=b0*vec3(1.,.95,.85)*ll.w*smoothstep(.93,.985,dot(-lv,lld))*max(dot(nn,lv),0.)/(1.+dd*dd/2500.);}'
     // a wet runway shines with the sky, most when seen at a low angle
-    + 'if((vk>6.5&&vk<7.5||vk>9.5)&&wx.w>0.)c+=haze(reflect(d,nn))*(vk>9.5?.6:.35)*wx.w*pow(1.-max(dot(-d,nn),0.),3.);}'
+    + 'if((vk>6.5&&vk<7.5||vk>9.5&&vk<10.5)&&wx.w>0.)c+=haze(reflect(d,nn))*(vk>9.5?.6:.35)*wx.w*pow(1.-max(dot(-d,nn),0.),3.);}'
     + 'float k=1.-exp(-pow(vd/wx.z,2.));gl_FragColor=vec4(mix(c,haze(d),k),al);}';
   // the sky: one triangle over the whole picture, each pixel looking along its own ray
   const SVS = 'attribute vec2 a;uniform vec3 R,U,F;varying vec3 d;void main(){gl_Position=vec4(a,.9999,1.);d=F+a.x*R+a.y*U;}';
@@ -3669,7 +3719,9 @@ const FLY = ((t) => {
     const base = hex(GREEN[0]); TREES = [];
     while (TREES.length < 4200) {
       const wide = TREES.length >= 1400, x = 300 + (rnd() - 0.5) * (wide ? 19000 : 5200), z = (rnd() - 0.5) * (wide ? 19000 : 5200), hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, col = hex(GREEN[Math.floor(rnd() * GREEN.length)]), round = rnd() < 0.3;
-      if (x > -760 && x < 1360 && z > -330 && z < 330 || Math.hypot(x - RWYS[1].c[0], z - RWYS[1].c[1]) < 950 || wide && Math.abs(x - 300) < 2600 && Math.abs(z) < 2600) continue;
+      if (x > -760 && x < 1360 && z > -330 && z < 330 || Math.hypot(x - RWYS[1].c[0], z - RWYS[1].c[1]) < 950 || wide && Math.abs(x - 300) < 2600 && Math.abs(z) < 2600
+        || Math.hypot(x - LAKE.c[0], z - LAKE.c[1]) < LAKE.r + 40 || Math.hypot(x - VILLAGE.c[0], z - VILLAGE.c[1]) < 420
+        || scenery().roads.some((P) => distPoly(x, z, P) < 14) || distPoly(x, z, scenery().river) < 24) continue;
       TREES.push({ x, y: ground(x, z), z, s: rr / 3, ys: round ? 1 : (hh / 11.5) / (rr / 3), tint: col.map((v, k) => v / base[k]), round });
     }
     return TREES;
@@ -3707,7 +3759,7 @@ const FLY = ((t) => {
 
   // The world: hills with field patches, the grass runway with its markers, a hangar, a windsock, trees and clouds.
   function worldMesh(bake) {
-    const T = [];
+    const T = [], WT = T;
     // kind 6 marks grass and 7 the mown runway, for the shader's ground pattern (the plane's hinges use 1 to 5)
     const tri = (a, b, c, col, back, kind) => {
       let n = norm(cross(sub(b, a), sub(c, a))); if (n[1] < 0 && !back) { n = mul(n, -1); [b, c] = [c, b]; }
@@ -3801,6 +3853,7 @@ const FLY = ((t) => {
     for (const z of [-31, -32.2]) for (let x = 151; x < 169; x += 3) R(x, x + 1.6, z - 0.15, z + 0.15, 0.12, YEL, 10);
     R(110, 380, -100, -58, 0.05, ASPH, 10); R(110, 380, -59.6, -58.8, 0.12, YEL, 10);
     for (const x of [205, 250, 295]) { R(x - 0.3, x + 0.3, -92, -60, 0.12, YEL, 10); R(x - 3, x + 3, -92.3, -91.7, 0.12, YEL, 10); }
+    const cs0 = T.length; let fc0 = 0;
     box(140, 240, 0, 9, -140, -100, '#E9E2D3');
     for (const sg of [1, -1]) quad([140, 9, -120 + sg * 22], [240, 9, -120 + sg * 22], [240, 13, -120], [140, 13, -120], '#1C3A4F');
     box(141, 239, 0, 7.4, -100.25, -99.9, '#8E9CA5');
@@ -3815,6 +3868,7 @@ const FLY = ((t) => {
     box(352, 358, 0, 16, -129, -123, '#E6E0D2');
     box(350, 360, 16, 16.6, -131, -121, '#B8B2A4'); box(350.3, 359.7, 16.6, 19.6, -130.7, -121.3, '#2B4A61'); box(349.6, 360.4, 19.6, 20.3, -131.4, -120.6, '#9AA2A6');
     box(354.9, 355.1, 20.3, 25, -126.1, -125.9, '#8E9CA5');
+    const homeCast = T.slice(cs0);
     // cars by the terminal
     let cs = 5; const cr2 = () => (cs = (cs * 16807) % 2147483647) / 2147483647;
     for (let k = 0; k < 9; k++) { const x = 270 + k * 8 + cr2() * 2, col = ['#B8462A', '#2B4A61', '#E9E6DF', '#5E6A72', '#3E6B4F'][Math.floor(cr2() * 5)];
@@ -3822,10 +3876,47 @@ const FLY = ((t) => {
     box(299.8, 300.2, 0, 6, -40.2, -39.8, '#8E9CA5');
     // ---- the second field: its apron, a hangar and a small office beside the runway's middle, and a windsock
     { const RW = RWYS[1], T = RW.A, dir = RW.dir, rt = RW.right;
-      OQ(T, dir, rt, 500, 560, 15, 40, 0.05, ASPH, 10); OQ(T, dir, rt, 460, 640, 40, 95, 0.05, ASPH, 10);
+      OQ(T, dir, rt, 500, 560, 15, 40, 0.05, ASPH, 10); OQ(T, dir, rt, 460, 640, 40, 95, 0.05, ASPH, 10); fc0 = WT.length;
       OB(T, dir, rt, 480, 540, 95, 125, 0, 8, '#E9E2D3'); OB(T, dir, rt, 481, 539, 94.7, 95, 0, 6.5, '#8E9CA5');
       OB(T, dir, rt, 570, 600, 100, 115, 0, 4.5, '#E6E0D2'); OB(T, dir, rt, 572, 598, 99.7, 100, 1, 3.6, '#2B4A61');
       OB(T, dir, rt, 650, 650.4, 60, 60.4, 0, 6, '#8E9CA5'); OB(T, dir, rt, 650.4, 653.5, 59.9, 60.5, 5, 5.8, ORANGE); }
+    const farCast = WT.slice(fc0);
+    // ---- the scenery: the lake and the river (water, kind 11), the roads, the village with its church
+    { const SC = scenery();
+      // the lake: a flat disc a little above the eased-down ground, its shore where the ground rises out of it
+      const n = 64, cy = 0; for (let k = 0; k < n; k++) { const a0 = k / n * 2 * Math.PI, a1 = (k + 1) / n * 2 * Math.PI, r = LAKE.r + 320;
+        tri([LAKE.c[0], cy, LAKE.c[1]], [LAKE.c[0] + Math.cos(a1) * r, cy, LAKE.c[1] + Math.sin(a1) * r], [LAKE.c[0] + Math.cos(a0) * r, cy, LAKE.c[1] + Math.sin(a0) * r], '#3E5B66', false, 11); }
+      // a strip along a line, laid on the ground as drawn
+      const ribbon = (P, w, col, kind, lift) => {
+        const S2 = []; for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az), m = Math.max(1, Math.ceil(L / 14));
+          for (let k = 0; k < m; k++) S2.push([ax + (bx - ax) * k / m, az + (bz - az) * k / m]); } S2.push(P[P.length - 1]);
+        const side = S2.map(([x, z], i) => { const [px, pz] = S2[Math.max(0, i - 1)], [qx, qz] = S2[Math.min(S2.length - 1, i + 1)], L = Math.hypot(qx - px, qz - pz) || 1, nx = -(qz - pz) / L * w / 2, nz = (qx - px) / L * w / 2;
+          return [[x + nx, meshH(x + nx, z + nz) + lift, z + nz], [x - nx, meshH(x - nx, z - nz) + lift, z - nz]]; });
+        for (let i = 0; i + 1 < side.length; i++) quad(side[i][0], side[i + 1][0], side[i + 1][1], side[i][1], col, kind);
+      };
+      ribbon(SC.river, 24, '#3E5B66', 11, 0.7);
+      for (const P of SC.roads) ribbon(P, 7, '#6C7175', 10, 0.45);
+      // houses: walls, a pitched roof along the house's length, and its two gables; all cast shadows
+      const obox = (cx, cz, a, w, d, y0, y1, col) => { const ux = Math.cos(a), uz = Math.sin(a), P = (s, t, y) => [cx + ux * s * w / 2 - uz * t * d / 2, y, cz + uz * s * w / 2 + ux * t * d / 2];
+        for (const [s0, t0, s1, t1] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) { const A = P(s0, t0, y0), B = P(s1, t1, y0), C2 = P(s1, t1, y1), D = P(s0, t0, y1);
+          const nn = norm([(s0 + s1) * ux / 2 - (t0 + t1) * uz / 2, 0, (s0 + s1) * uz / 2 + (t0 + t1) * ux / 2]), cc = hex(col);
+          for (const v of [A, B, C2, A, C2, D]) T.push(...v, ...nn, ...cc, ...cc, 0, 0, 0, 0, 0, 0, 0); }
+        return P; };
+      const house = (H, base) => { const top = base + H.h, P = obox(H.x, H.z, H.a, H.w, H.d, base, top, H.wall), rid = top + H.d * 0.42, o = 1.12;
+        const Q = (s, t, y) => { const ux = Math.cos(H.a), uz = Math.sin(H.a); return [H.x + ux * s * H.w / 2 * 1.06 - uz * t * H.d / 2 * o, y, H.z + uz * s * H.w / 2 * 1.06 + ux * t * H.d / 2 * o]; };
+        for (const t of [-1, 1]) quad(Q(-1, t, top - 0.3), Q(1, t, top - 0.3), Q(1, 0, rid), Q(-1, 0, rid), H.roof);
+        for (const s of [-1, 1]) tri(P(s, -1, top), P(s, 1, top), P(s, 0, rid), H.wall, true); };
+      const CS = T.casters = [], castFrom = (s0, base) => { for (let i = s0; i < T.length; i += NF) { const v = T.slice(i, i + NF); v[14] = base; CS.push(...v); } };
+      for (const H of SC.houses) { const b = meshH(H.x, H.z), s0 = T.length; house(H, b - 1.5); castFrom(s0, b); }
+      // the church: a nave with a steep roof, a square tower and its spire
+      { const cx = VILLAGE.c[0] + 26, cz = VILLAGE.c[1] - 22, b = meshH(cx, cz), s0 = T.length;
+        house({ x: cx, z: cz, a: 0.15, w: 24, d: 11, h: 8, wall: '#DDD6C6', roof: '#5F5B58' }, b - 1.5);
+        const tx = cx - 14, tz = cz - 2; obox(tx, tz, 0.15, 6.5, 6.5, b - 1.5, b + 22, '#D6CFBE');
+        const P = (s, t) => [tx + Math.cos(0.15) * s * 3.6 - Math.sin(0.15) * t * 3.6, b + 22, tz + Math.sin(0.15) * s * 3.6 + Math.cos(0.15) * t * 3.6], tip = [tx, b + 33, tz];
+        for (const [s0b, t0, s1, t1] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) tri(P(s0b, t0), P(s1, t1), tip, '#4E5A5E', true);
+        castFrom(s0, b); }
+      for (const A of [homeCast, farCast]) for (let i = 0; i < A.length; i++) CS.push(A[i]);
+    }
     // trees, when the device cannot draw them instanced: the first 260, baked into the world
     if (bake) for (const tr of trees().slice(0, 260)) {
       const M = tr.round ? treeMesh(true) : treeMesh(false);
@@ -3938,7 +4029,7 @@ const FLY = ((t) => {
     // the final pass, WebGL 2 only
     const pp = two && prog(PVS, PFS), post = pp && { p: pp, a: gl.getAttribLocation(pp, 'a'), tx: gl.getUniformLocation(pp, 'tx'), vg: gl.getUniformLocation(pp, 'vg'), w: 0, h: 0, n: -1,
       max: gl.getParameter(gl.MAX_SAMPLES) || 0 };
-    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld']) un[u] = gl.getUniformLocation(pr, u);
+    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'shd', 'gw', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld']) un[u] = gl.getUniformLocation(pr, u);
     // the ground pattern needs full precision in the fragment shader: some phones only have medium
     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), high = !!(hp && hp.precision > 0);
     const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return [b, arr.length / NF]; };
@@ -3958,6 +4049,9 @@ const FLY = ((t) => {
     }
     // the clouds' three shapes, each with its own instance buffer, filled for the weather in clouds2()
     const cl = inst && [0, 1, 2].map((v) => ({ mesh: mk(cloudMesh(v)), ib: gl.createBuffer(), n: 0 }));
+    let gr = null;
+    if (inst) { const G = grassSpots(), b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(G), gl.STATIC_DRAW); gr = { mesh: mk(grassMesh()), ib: b, n: G.length / 8 }; }
+    const wm = worldMesh(!inst);
     // the cloud deck: one wide sheet, lifted to its height when drawn; white from above, grey from below
     const F2 = 12000, deck = mk([[-F2, 0, -F2], [F2, 0, -F2], [F2, 0, F2], [-F2, 0, -F2], [F2, 0, F2], [-F2, 0, F2]].flatMap((v) => [v[0] + 300, 0, v[2], 0, 1, 0, 242, 244, 246, 242, 244, 246, 8, 0, 0, 0, 0, 0, 0]));
     // rain: streaks around the camera, their ends rewritten every frame
@@ -3991,7 +4085,7 @@ const FLY = ((t) => {
       if (!ends.L || q[2] < ends.L[2]) ends.L = q; if (!ends.R || q[2] > ends.R[2]) ends.R = q;
       if (!ends.T || q[0] < ends.T[0]) ends.T = q; if (!ends.B || q[1] > ends.B[1]) ends.B = q;
     }
-    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends, sock: mk(sockMesh()), cloudKey: '', world: mk(worldMesh(!inst)), plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc), ck };
+    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends, sock: mk(sockMesh()), cloudKey: '', world: mk(wm), cast: wm.casters && wm.casters.length ? mk(wm.casters) : null, gr, plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc), ck };
   }
   // the cockpit, drawn instead of the plane in the cockpit view on Medium and High
   const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
@@ -4077,6 +4171,38 @@ const FLY = ((t) => {
   }
   // the trees, one instanced draw for the firs and one for the round ones; the clouds, one for each shape
   function drawTrees(R, n) { if (R.tr) drawInst(R, R.tr, n, 4200); }
+  // the sun's shadows of the buildings and the trees (Medium and High): each squashed flat along the sun's rays onto
+  // the ground at its foot; the stencil lets each pixel darken once, where shadows overlap
+  function drawShadows(R, L, SUNd, W, TL) {
+    if (!L.lines || !R.cast || !R.cast[1]) return;
+    const { gl, un } = R, k = 0.5 * (0.25 + 0.75 * W.sun) * (TL.sunK || 0.35); if (k < 0.02) return;
+    gl.uniform4fv(un.shd, [1, SUNd[0], Math.max(SUNd[1], 0.22), SUNd[2]]);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
+    gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, k]); bind(R, R.cast); gl.drawArrays(gl.TRIANGLES, 0, R.cast[1]); drawTrees(R, L.trees);
+    gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.shd, [0, 0, 0, 0]);
+  }
+  // grass tufts beside the runways (High), swaying in the wind
+  function drawGrass(R, S) {
+    if (!R.gr) return; const { gl, un } = R, Wd = (G0.ex && EX.find((e) => e.id === G0.ex.id) || {}).wind || WX[G0.wx].wind;
+    const to = Wd ? (Wd.from + 180) * Math.PI / 180 : 0.8, kt = Wd ? Wd.kt : 3, k = 0.05 + kt / 20 * 0.3, t = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
+    gl.uniform4fv(un.gw, [STILL ? 0 : t * (0.6 + kt / 15), Math.sin(to) * k, -Math.cos(to) * k, 0.5]); drawInst(R, [R.gr], R.gr.n, R.gr.n); gl.uniform4fv(un.gw, [0, 0, 0, 0]);
+  }
+  // one tuft: seven thin blades, leaning a little every way
+  function grassMesh() {
+    const T = []; let sd = 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let b = 0; b < 7; b++) { const a = rnd() * 2 * Math.PI, r = rnd() * 0.12, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.45 + rnd() * 0.4, lx = Math.cos(a) * h * 0.25, lz = Math.sin(a) * h * 0.25, w = 0.035;
+      const col = hex(['#7E9A5A', '#8FA866', '#6F8B4E', '#A3B276'][b % 4]), n = norm([Math.cos(a), 0.6, Math.sin(a)]);
+      for (const v of [[x - w * Math.sin(a), 0, z + w * Math.cos(a)], [x + w * Math.sin(a), 0, z - w * Math.cos(a)], [x + lx, h, z + lz]]) T.push(...v, ...n, ...col, ...col, 12, 0, 0, 0, 0, 0, 0); }
+    return T;
+  }
+  function grassSpots() {
+    let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, out = [];
+    for (const RW of RWYS) for (let i = 0; i < 2600; i++) { const u = -60 + rnd() * (RW.len + 120), v = (rnd() < 0.5 ? -1 : 1) * (RW.w / 2 + 4 + rnd() * 70);
+      const x = RW.A[0] + RW.dir[0] * u + RW.right[0] * v, z = RW.A[2] + RW.dir[2] * u + RW.right[2] * v; if (x > 100 && x < 400 && z < -55 && z > -170) continue;
+      const g = 0.82 + rnd() * 0.3; out.push(x, ground(x, z), z, 0.8 + rnd() * 0.7, g, g * (0.95 + rnd() * 0.1), g * 0.9, 0.7 + rnd() * 0.6); }
+    return out;
+  }
   function drawInst(R, sets, n, all) {
     const { gl, ia, inst } = R; if (ia.io < 0) return;
     for (const T of sets) {
@@ -4241,7 +4367,7 @@ const FLY = ((t) => {
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
     bind(R, R.world); gl.drawArrays(gl.TRIANGLES, 0, R.world[1]);
-    drawTrees(R, L.trees); drawSky2(R, W); drawSock(R, S);
+    drawTrees(R, L.trees); if (G0.A.lvl === 2) drawGrass(R, S); drawShadows(R, L, SUNd, W, TL); drawSky2(R, W); drawSock(R, S);
     // two trainers parked on the apron, nose to the runway, their propellers still
     if (L.lines) {
       gl.uniform1f(un.spec, 0.35);
@@ -4291,6 +4417,11 @@ const FLY = ((t) => {
     c.save(); rr(c, x0, y0, sz, sz, 12); c.fillStyle = 'rgba(11,34,51,.74)'; c.fill(); c.clip();
     const hc = mp(300, 0); c.strokeStyle = 'rgba(169,190,142,.55)'; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.beginPath(); c.arc(hc[0], hc[1], HILLS * k, 0, 2 * Math.PI); c.stroke();
     c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.arc(cx, cy, 2000 * k, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
+    // the lake and the river, the roads, the village
+    { const SC = scenery(), line = (P, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); P.forEach(([x, z], i) => { const q = mp(x, z); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke(); };
+      c.lineJoin = 'round'; line(SC.river, 'rgba(110,160,190,.9)', 2); for (const P of SC.roads) line(P, 'rgba(200,196,186,.55)', 1.2);
+      const lc = mp(LAKE.c[0], LAKE.c[1]); c.fillStyle = 'rgba(110,160,190,.9)'; c.beginPath(); c.arc(lc[0], lc[1], Math.max(3, LAKE.r * k), 0, 2 * Math.PI); c.fill();
+      c.fillStyle = 'rgba(233,226,211,.8)'; for (const H of SC.houses) { const q = mp(H.x, H.z); c.fillRect(q[0] - 1, q[1] - 1, 2, 2); } }
     c.strokeStyle = '#E9E2D3'; c.lineCap = 'butt'; c.lineWidth = Math.max(3, 30 * k);
     for (const RW of RWYS) { const a = mp(RW.A[0], RW.A[2]), b = mp(RW.B[0], RW.B[2]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
     const hg = mp(140, -140); c.fillStyle = '#A9B8C3'; c.fillRect(hg[0], hg[1], Math.max(2, 100 * k), Math.max(2, 40 * k));
@@ -4655,7 +4786,7 @@ const FLY = ((t) => {
   }
   return {
     sim,
-    planeMesh, planeHD, cockpitMesh, // for tests
+    planeMesh, planeHD, cockpitMesh, scenery, meshH, // for tests
     // After each render: start the game on the page's canvas, or let it stop when the canvas is gone.
     sync() {
       const cv = typeof document !== 'undefined' && document.querySelector('canvas[data-fly]');
