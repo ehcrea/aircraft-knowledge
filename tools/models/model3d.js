@@ -661,6 +661,16 @@ const H3D = (() => {
       lights: [[26, 140, 47, 0, RED], [27, 736, 104, 551, RED, 12], [27, 736, 104, -551, GREEN, 12], [27, 110, 192, 0, WHITE, 11]],
       ant: [[[520, 129], [530, 108], [535, 108], [530, 129]], [[520, 256], [525, 266], [529, 266], [527, 256]]],
       extra: ({ A, decal, F, sec }) => {
+        // wheel fairings: a teardrop round each main wheel and the nose wheel, down past the axle, open below for the tyre
+        for (const [x, y, z, r, w, n] of [[630, 300, 148, 16, 12, 20], [630, 300, -148, 16, 12, 20], [870, 302, 0, 14, 10, 19]]) {
+          const L = r * 3.8, st = [[x - L * 0.6, 0.2], [x - L * 0.35, 0.8], [x, 1], [x + L * 0.25, 0.92], [x + L * 0.42, 0.4]];
+          const m = 14, hw = w / 2 + 3, ry = r + 3;
+          for (let k = 1; k < st.length; k++) for (let i = 0; i < m; i++) {
+            const sp = PI + 0.8, a0 = PI - 0.4 + i / m * sp, a1 = PI - 0.4 + (i + 1) / m * sp;
+            const Q = ([xx, f], a) => [xx, y - 2 + ry * f * Math.sin(a), z + hw * f * Math.cos(a)];
+            A([Q(st[k - 1], a0), Q(st[k], a0), Q(st[k], a1), Q(st[k - 1], a1)], { n, co: '#E07B2A', ref: [x, y + 10, z], nl: true });
+          }
+        }
         // a bar between two points, w wide along x and t thick
         const bar = (p0, p1, w, t, o) => {
           const d = [0, p1[1] - p0[1], p1[2] - p0[2]], l = Math.hypot(d[1], d[2]), nv = [0, d[2] / l * t / 2, -d[1] / l * t / 2];
@@ -693,12 +703,38 @@ const H3D = (() => {
     });
   }
 
-  // rotor blades: nb flat blades turning about a vertical axis at [x, y, z], from r0 to r out, w half a chord wide;
-  // they spin at sp radians a second when the rotors run
+  // rotor blades: nb blades turning about a vertical axis at [x, y, z], out to r, w half a chord wide; they spin at sp
+  // radians a second when the rotors run. Each blade has a rounded top (an aerofoil seen end on) and a flat underside,
+  // a root grip, a swept tip painted light, and the blades sit on a round hub (o.hub: its part, if it has one).
   const blades = (A, x, y, z, r, nb, w, a0, o, sp) => {
+    const turn = [[x, y, z], [0, sp || 2.5, 0]], th0 = Math.max(1.2, w * 0.22), r0 = Math.max(14, r * 0.06);
     for (let i = 0; i < nb; i++) {
-      const th = a0 + i * 2 * PI / nb, c = Math.cos(th), s = Math.sin(th), pt = (rr, ww) => [x + c * rr - s * ww, y, z + s * rr + c * ww];
-      A([pt(14, -w), pt(r, -w * 0.8), pt(r, w * 0.8), pt(14, w)], Object.assign({ ref: [x, y + 10, z], turn: [[x, y, z], [0, sp || 2.5, 0]] }, o));
+      const th = a0 + i * 2 * PI / nb, c = Math.cos(th), s = Math.sin(th);
+      const pt = (rr, ww, dy) => [x + c * rr - s * ww, y - (dy || 0), z + s * rr + c * ww];
+      // stations along the blade: [radius, half chord, how far the leading edge is swept back at the tip]
+      const R = [r0, r0 + (r - r0) * 0.35, r * 0.9, r * 0.97, r];
+      const Wd = [w * 0.9, w, w, w * 0.8, w * 0.35], Sw = [0, 0, 0, w * 0.25, w * 0.65];
+      for (let k = 1; k < R.length; k++) {
+        const co = k >= 3 ? '#E2E6E3' : o.co;
+        const le0 = Wd[k - 1] - Sw[k - 1], le1 = Wd[k] - Sw[k], te0 = -Wd[k - 1], te1 = -Wd[k], m0 = (le0 + te0) / 2 + Wd[k - 1] * 0.2, m1 = (le1 + te1) / 2 + Wd[k] * 0.2;
+        const q = Object.assign({}, o, { co, ref: [x, y + 10, z], turn, nl: true });
+        A([pt(R[k - 1], te0), pt(R[k], te1), pt(R[k], m1, th0), pt(R[k - 1], m0, th0)], q);
+        A([pt(R[k - 1], m0, th0), pt(R[k], m1, th0), pt(R[k], le1), pt(R[k - 1], le0)], q);
+        A([pt(R[k - 1], le0), pt(R[k], le1), pt(R[k], te1), pt(R[k - 1], te0)], Object.assign({}, q, { ref: [x, y - 10, z] }));
+      }
+      // the grip that holds the blade's root
+      const g = Object.assign({}, o, { co: LIP, ref: [x, y + 10, z], turn, nl: true }), gw = w * 1.15, gh = th0 * 1.8;
+      A([pt(r0 * 0.4, -gw), pt(r0 * 1.3, -gw), pt(r0 * 1.3, gw), pt(r0 * 0.4, gw)].map((q2) => [q2[0], q2[1] - gh, q2[2]]), g);
+      A([pt(r0 * 0.4, -gw), pt(r0 * 1.3, -gw), pt(r0 * 1.3, gw), pt(r0 * 0.4, gw)], g);
+      for (const [a, b] of [[[r0 * 0.4, -gw], [r0 * 1.3, -gw]], [[r0 * 1.3, -gw], [r0 * 1.3, gw]], [[r0 * 1.3, gw], [r0 * 0.4, gw]]])
+        A([pt(a[0], a[1]), pt(b[0], b[1]), pt(b[0], b[1], gh), pt(a[0], a[1], gh)], g);
+    }
+    // the hub: a short round drum with a dome on top, turning with the blades
+    if (o.hub) {
+      const m = 16, hr = r0 * 0.75, hh = th0 * 3, ring = (yy, rr) => Array.from({ length: m }, (_, i) => [x + rr * Math.cos(i / m * 2 * PI), yy, z + rr * Math.sin(i / m * 2 * PI)]);
+      const h = { n: o.hub, co: '#8E9CA5', ref: [x, y + 20, z], turn, nl: true }, b0 = ring(y + hh * 0.4, hr), b1 = ring(y - hh, hr), d1 = ring(y - hh * 1.6, hr * 0.55);
+      for (let i = 0; i < m; i++) { const j = (i + 1) % m; A([b0[i], b0[j], b1[j], b1[i]], h); A([b1[i], b1[j], d1[j], d1[i]], h); }
+      A(d1, h); A(b0, h);
     }
   };
   // a flat panel just under the belly from x0 to x1, for a ramp or a ramp door, half as wide as the fuselage there
@@ -737,7 +773,7 @@ const H3D = (() => {
       pitot: [900, 924, 222],
       extra: ({ A, plate, rod }) => {
         // the main rotor: four blades on the hub; the tail rotor: two blades on the left side of the fin
-        blades(A, 661, 95, 0, 320, 4, 7, PI / 4, { n: 1, co: DARK });
+        blades(A, 661, 95, 0, 320, 4, 7, PI / 4, { n: 1, co: DARK, hub: 2 });
         for (const th of [PI / 2, -PI / 2]) {
           const c = Math.cos(th), s = Math.sin(th), pt = (rr, ww) => [200 + c * rr - s * ww, 150 - s * rr - c * ww, 12];
           A([pt(5, -3), pt(46, -2.4), pt(46, 2.4), pt(5, 3)], { n: 16, co: '#8E9CA5', ref: [200, 150, 0], turn: [[200, 150, 12], [0, 0, 9]] });
@@ -1286,6 +1322,18 @@ const H3D = (() => {
         rod([951, 226, 0], [978, 225, 0], 0.9, { n: 3, co: DARK });
         const pr = [[830, 204, -18], [850, 195, -18], [875, 190.5, -18], [912, 188, -18]];
         for (let i = 1; i < pr.length; i++) rod(pr[i - 1], pr[i], 1.8, { n: 8, co: '#8E9CA5' });
+        // the canopy's frame: a bow where the windscreen meets the canopy, and the sill along each side
+        { const bow = (x, top, bot, hw, r) => { const yc = (top + bot) / 2, ry = (bot - top) / 2, P = [];
+            for (let i = 0; i <= 10; i++) { const a = i / 10 * PI; P.push([x, yc - ry * Math.sin(a) - 0.6, hw * Math.cos(a) * 1.04]); }
+            for (let i = 1; i < P.length; i++) rod(P[i - 1], P[i], r, { n: 4, co: '#3A4A55' }, 4); };
+          bow(738, 172.5, 214, 16, 1.1); bow(700, 189, 214, 10, 0.9);
+          for (const sg of [1, -1]) rod([692, 210, 6 * sg], [830, 210, 4 * sg], 1, { n: 4, co: '#3A4A55' }, 4); }
+        // the exhaust nozzles: a ring of overlapping petals round each, and the dark inside
+        for (const sg of [1, -1]) for (let i = 0; i < 14; i++) {
+          const a = i / 14 * 2 * PI, ca = Math.cos(a), sa = Math.sin(a), z = 16 * sg;
+          rod([71, 228 - 11.3 * sa, z + 11.3 * ca], [98, 228 - 12.6 * sa, z + 12.6 * ca], 0.7, { n: 13, co: '#6C7A84' }, 4);
+        }
+        for (const sg of [1, -1]) { const m = 18; A(Array.from({ length: m }, (_, i) => { const a = i / m * 2 * PI; return [69.5, 228 - 9.5 * Math.sin(a), 16 * sg + 9.5 * Math.cos(a)]; }), { n: 13, co: '#1E1A18', ref: [90, 228, 16 * sg] }); }
         // the head-up display glass above the instrument panel, and the control stick
         plate([[800, 199], [810, 186], [813, 187], [804, 200]], 0, 5, { n: 6, co: '#CFE3EE' });
         rod([792, 222, 0], [786, 206, 0], 1.2, { n: 7, co: DARK });
