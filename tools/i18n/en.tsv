@@ -518,6 +518,9 @@ f18jao	The {craft} is about as long as a bus ({len}).
 dp7pq5	Throttle
 mtpaxz	Flaps
 192q8xj	Bank
+e6l5x2	Calm
+95ckws	Track
+198vl9y	Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)
 ikr0w0	Up
 1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
 scohbx	Paused. Press P to fly on
@@ -540,6 +543,10 @@ e0fja6	Climbing on little power: the plane trades speed for height, so it slows 
 5lgo48	Gliding: with the engine at idle, part of the weight pulls the plane along
 1wb32s9	Descending: the nose is down, so the plane loses height
 11d6ekd	Level flight: lift balances the weight, and thrust balances the drag
+etvug1	Wind from the left: hold the stick a little left, into the wind, and keep straight with the rudder
+1t4bs8v	Wind from the right: hold the stick a little right, into the wind, and keep straight with the rudder
+1i62jjq	Wind from the left: the plane drifts right; point the nose a little left, into the wind
+3k3c0d	Wind from the right: the plane drifts left; point the nose a little right, into the wind
 1lue8p7	Taxi and take-off
 myeqgv	The plane stands at the start of the runway, pointing along it.
 140i6v4	Add full throttle: press 9, hold Shift, or slide the throttle up
@@ -586,6 +593,24 @@ qh5d2s	A slow, steady approach with the flaps down makes a short landing. The fl
 1cj3fca	Glide to the airfield and come down below 150 m (500 ft) over it
 q1626q	Land and roll to a stop
 1y8ormf	With no thrust, part of the weight pulls the plane along. At the best glide speed it goes furthest: about 9 metres forward for each metre of height.
+ihvr3s	Crosswind take-off
+18m1nuc	On the runway, with a 10 kt wind from the left: it blows from the north, straight across the runway.
+t4gonq	Add full throttle and keep the plane on the centre line as it speeds up past 40 kt
+1jlgcc2	Lift off and climb above 30 m (100 ft)
+1hj0sso	Fly along the runway's line: turn the nose a little left, into the wind, until the track is 090°, and hold it for 8 seconds
+89jmgt	The wind carries the plane sideways. To fly straight along a line, the nose must point a little into the wind, so the heading and the track differ by the wind correction angle.
+tae3s8	Headwind and tailwind
+m44efs	Level flight at 300 m, heading east into a wind from 090°: 12 kt at the ground and about 20 kt up here.
+dahuzd	Fly level on a heading of 090°, into the wind, for 5 seconds; compare the speed with the ground speed
+w4732d	Turn around to a heading of 270°
+1q0y0mn	Fly level on 270°, with the wind behind you, for 5 seconds
+12ldq78	The wing only feels the air, so the plane flies the same way in any steady wind. Over the ground it is another matter: the ground speed is the airspeed less a headwind, or plus a tailwind.
+1iwiu53	Low visibility
+bco7o	Low cloud and mist: you can see about 3 km. The runway is about 4 km ahead, a little to your left, and runs along 090°.
+18jd2n0	Line up with the runway: turn a little left, then fly a track of 090° along its centre line
+1ilh1ej	Follow the 3° glide path, about 50 m lower for each kilometre (300 ft for each nautical mile), for 5 seconds
+1twfsft	Land on the runway and stop
+1f2dh0m	When the ground is hard to see, pilots find the runway by instruments: a track to fly along its line, and a 3° glide path down to it. An ILS shows both, with a needle for each.
 at2lwx	done
 qf8mgo	Exercises
 sf93t9	Short guided flights, one idea each. A step ticks itself when you have done it; there are no scores or timers, and you can leave at any time.
@@ -595,6 +620,7 @@ sf93t9	Short guided flights, one idea each. A step ticks itself when you have do
 1u4dagh	Done:
 1pxwswn	Now:
 143qms3	What you learned
+1394fnr	Into the wind: {a} kt airspeed, {b} kt over the ground. With the wind behind: {c} kt airspeed, {d} kt over the ground.
 wmuuui	The stall warning came at {a} kt with the flaps up, and at {b} kt with them down.
 ttfa6y	In the lesson: {l}, step {n}: {s}
 1fku9zp	Start this exercise again
@@ -701,6 +727,19 @@ lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with
 1n83q39	In the air
 nhbz78	On final approach
 yis3tr	High up, for gliding
+sk09wz	Weather
+1aeugy	Clear
+10gazbd	Few clouds
+1bs3etq	Scattered clouds
+1nfrgpy	Broken clouds
+1ti6h5c	Overcast
+2q0iyb	Rain
+1vnj9ku	Low cloud and mist
+1rocx7s	Calm; you can see about {v} km
+10jkxly	Wind from {d}° at {k} kt, gusting to {g} kt; you can see about {v} km
+10wphxc	Wind from {d}° at {k} kt; you can see about {v} km
+lvozxc	Full screen
+1t128ur	Leave full screen
 zmnv1z	Sound: on
 1j3s0cb	Sound: off
 2bcoi3	Pilot style: pull back for nose up
