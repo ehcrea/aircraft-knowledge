@@ -1300,10 +1300,20 @@ const H3D = (() => {
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
     + 'void main(){vec3 pp=p,nr=n;float s=length(ra);if(s>0.){vec3 k=ra/s;pp=rc+rt(p-rc,k,tm*s);nr=rt(n,k,tm*s);}'
     + 'vec3 q=pp+e*spread;if(shd>.5){float d=max(0.,q.y-gy);q.x-=d*.12;q.z-=d*.18;q.y=gy;}gl_Position=M*vec4(q,1.);vn=Rv*nr;vco=co/255.;vci=ci/255.;vm=m;}';
-  const FS = 'precision mediump float;varying vec3 vn,vco,vci;varying vec2 vm;uniform float sel,hov,peel,alpha;uniform vec4 fixc;'
+  // The light, as in Let's fly!: a key light from over the viewer's shoulder (it turns with the view, so the side you
+  // look at is lit), soft light from the blue sky above and warm light bounced up from the ground (these follow the
+  // model's own up, so it is lit like an aircraft outdoors), a gentle shine on the outer skin, and the sky mirrored in
+  // the paint at a glancing angle and, much more, in the windows (fixc.a 2: glass).
+  const FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
+    + 'varying vec3 vn,vco,vci;varying vec2 vm;uniform float sel,hov,peel,alpha;uniform vec4 fixc;uniform vec3 up;'
+    + 'vec3 sky(vec3 r){float t=dot(r,up);return t>0.?mix(vec3(.86,.9,.94),vec3(.42,.6,.84),pow(t,.6)):mix(vec3(.8,.79,.74),vec3(.5,.49,.45),min(1.,-t*3.));}'
     + 'void main(){if(vm.y>.5&&vm.y<peel+.5)discard;'
+    + 'bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn),v=vec3(0.,0.,1.),L=normalize(vec3(-.35,.6,.72));float fr=pow(1.-max(dot(nn,v),0.),4.);'
+    + 'if(fixc.a>1.5){vec3 g=mix(fixc.rgb,sky(reflect(-v,nn)),.35+.55*fr)+vec3(.5)*pow(max(dot(nn,normalize(L+v)),0.),60.);gl_FragColor=vec4(g,1.);return;}'
     + 'if(fixc.a>0.){gl_FragColor=fixc;return;}'
-    + 'bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn);vec3 c=(f?vco:vci)*(.58+.42*max(0.,dot(nn,normalize(vec3(-.35,.6,.72)))));'
+    + 'float u=dot(nn,up),d=max(0.,dot(nn,L));vec3 b=f?vco:vci;'
+    + 'vec3 c=b*(mix(vec3(.5,.47,.42),vec3(.56,.6,.66),.5+.5*u)+vec3(1.,.97,.9)*.5*d);'
+    + 'if(f){c=mix(c,sky(reflect(-v,nn)),.16*fr)+vec3(.22)*pow(max(dot(nn,normalize(L+v)),0.),36.)*(.4+.6*(b.r+b.g+b.b)/3.);}'
     + 'float h=abs(vm.x-sel)<.5?.6:(abs(vm.x-hov)<.5?.35:0.);gl_FragColor=vec4(mix(c,vec3(.878,.482,.165),h),alpha);}';
   function setup(cv) {
     const gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: false, stencil: true });
@@ -1313,7 +1323,7 @@ const H3D = (() => {
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr);
     const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'm', 'e', 'rc', 'ra']) { at[a] = gl.getAttribLocation(pr, a); gl.enableVertexAttribArray(at[a]); }
-    const un = {}; for (const u of ['M', 'Rv', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread', 'gy', 'shd', 'tm']) un[u] = gl.getUniformLocation(pr, u);
+    const un = {}; for (const u of ['M', 'Rv', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread', 'gy', 'shd', 'tm', 'up']) un[u] = gl.getUniformLocation(pr, u);
     return { gl, at, un, bufs: new Map() };
   }
   // the model's vertex buffers on this canvas, made the first time it is drawn there
@@ -1334,6 +1344,7 @@ const H3D = (() => {
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.M, false, mvp(C, w, h));
     const R = C.Rm; gl.uniformMatrix3fv(un.Rv, false, [R[0][0], R[1][0], R[2][0], R[0][1], R[1][1], R[2][1], R[0][2], R[1][2], R[2][2]]);
+    gl.uniform3f(un.up, R[0][1], R[1][1], R[2][1]);
     gl.uniform1f(un.sel, V.part || -9); gl.uniform1f(un.hov, V.hover || -9); gl.uniform1f(un.peel, V.peel); gl.uniform1f(un.spread, V.spread); gl.uniform1f(un.tm, V.tm);
     const run = (k, mode) => {
       const [b, n] = buf[k]; if (!n) return;
@@ -1356,9 +1367,9 @@ const H3D = (() => {
     gl.uniform1f(un.alpha, 1); gl.uniform4f(un.fixc, 0, 0, 0, 0); gl.depthMask(true);
     run('fill', gl.TRIANGLES);
     gl.disable(gl.POLYGON_OFFSET_FILL);
-    gl.uniform4f(un.fixc, 0.29, 0.36, 0.41, 1); run('holes', gl.TRIANGLES);
+    gl.uniform4f(un.fixc, 0.2, 0.26, 0.31, 2); run('holes', gl.TRIANGLES);
     gl.depthMask(false);
-    gl.uniform4f(un.fixc, 0.043, 0.133, 0.2, 0.3); run('lines', gl.LINES);
+    gl.uniform4f(un.fixc, 0.043, 0.133, 0.2, 0.2); run('lines', gl.LINES);
     gl.uniform4f(un.fixc, 0, 0, 0, 0); gl.uniform1f(un.alpha, 0.45); run('caps', gl.TRIANGLES);
     gl.depthMask(true);
     // numbers and the name of the part
@@ -1490,6 +1501,8 @@ const H3D = (() => {
     has: (id) => !!MODELS[id],
     // a model's triangles (opaque and see-through) and edge lines, 23 floats a vertex as meshes() makes them, for the
     // Let's fly! game (tools/game/fly.js)
+    // for tests: the parts a model's plates belong to, and the parts that carry a number
+    parts(id) { if (!MODELS[id]) return null; const M = model(id); return { plates: [...new Set(M.polys.map((q) => q.n0))].filter((n) => n).sort((a, b) => a - b), anch: Object.keys(M.anch).map(Number).sort((a, b) => a - b), ids: Object.keys(MODELS) }; },
     geometry(id) { if (!MODELS[id]) return null; const ms = meshes(model(id)); return { fill: ms.fill, caps: ms.caps, lines: ms.lines }; },
     // the last peel step of a model
     // whether a model has propellers or rotors that turn, and whether they turn unless the page says otherwise
