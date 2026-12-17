@@ -158,5 +158,22 @@ DEEP = r"""{
         [t('Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points'), 'https://www.movable-type.co.uk/scripts/latlong.html', t('the haversine formula')]] }"""
 
 
+QUIZ = r"""[
+  [t('What is a waypoint?'), t('A named point on the map that a route is made of.'),
+   [t('A radio mast the aircraft must fly over.'), t('A place to refuel.'), t('The centre line of the runway.')],
+   t('Routes join waypoints with straight legs, and the flight computer steers from one to the next.'), 1],
+  [t('With the wind from the left, where does the nose point?'), t('A little left of the track, into the wind.'),
+   [t('Right of the track.'), t('Straight along the track.'), t('Straight into the wind.')],
+   t('Pointing slightly into the wind cancels the drift: this is the wind correction angle.'), 2],
+  [t('The aircraft flies into a headwind. What changes?'), t('The ground speed falls; the airspeed stays the same.'),
+   [t('The airspeed falls.'), t('Nothing.'), t('The aircraft climbs.')],
+   t('The wings feel only the air around them; the wind just carries that air over the ground.'), 2],
+  [t('How does an airliner know where it is?'), t('From satellites (GPS) and its inertial system, working together.'),
+   [t('Only from the compass.'), t('Only from radio beacons.'), t('Air traffic control tells it all the time.')],
+   t('GPS is very accurate, and the inertial system keeps working if the satellite signals are lost.'), 3],
+  [t('On a 3° glide path, how high is the aircraft 3 NM from the runway?'), t('About 950 ft.'),
+   [t('About 3,000 ft.'), t('About 300 ft.'), t('About 9,000 ft.')],
+   t('A 3° path drops about 318 ft for each nautical mile: 3 × 318 ≈ 950 ft.'), 4]]"""
+
 if __name__ == '__main__':
-    install('nav', svg(), CSS, ENTRY, LABELS, 4, TERMS, DEEP)
+    install('nav', svg(), CSS, ENTRY, LABELS, 4, TERMS, DEEP, quiz=QUIZ)

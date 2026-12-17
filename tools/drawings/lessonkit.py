@@ -138,10 +138,11 @@ def _place(s, start, end, lid, block, mark):
     return s[:end] + block + s[end:]
 
 
-def install(lid, svg, css, entry, labels_js, n, terms=(), deep=''):
+def install(lid, svg, css, entry, labels_js, n, terms=(), deep='', quiz=''):
     """Write lesson `lid` into Main.dc.html: drawing, CSS, lessonsData() entry, labels, step count, glossary terms.
 
-    deep: the Go deeper panel, a JS object literal (see the app's deepView()), added to the entry as `deep: {...}`."""
+    deep: the Go deeper panel, a JS object literal (see the app's deepView()), added to the entry as `deep: {...}`.
+    quiz: the Why and how questions, a JS array of [question, right, [wrong, wrong, wrong], why, step]."""
     s = open(P, encoding='utf-8').read()
     # drawing
     s = re.sub(r'<!--L:%s-->.*?<!--end L:%s-->\n' % (lid, lid), '', s, flags=re.S)
@@ -159,6 +160,10 @@ def install(lid, svg, css, entry, labels_js, n, terms=(), deep=''):
         e = entry.strip()
         assert e.endswith('},'), 'entry must end with },'
         entry = e[:-2].rstrip() + ',\n    deep: ' + deep.strip() + ' },'
+    if quiz:
+        e = entry.strip()
+        assert e.endswith('},'), 'entry must end with },'
+        entry = e[:-2].rstrip() + ',\n    quiz: ' + quiz.strip() + ' },'
     for begin, stop, body in (('    /*lessons*/', '    /*end lessons*/', entry.strip()), ('    /*labels*/', '    /*end labels*/', labels_js.strip().rstrip(',') + ',')):
         a = s.index(begin)
         e = s.index(stop, a)

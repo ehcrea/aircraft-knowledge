@@ -131,5 +131,22 @@ DEEP = r"""{
         [t('FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak', t('chapter 5, Aerodynamics of Flight')],
         [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapter on airfoils and wings, for thin airfoil theory')]] }"""
 
+QUIZ = r"""[
+  [t('Why does the air over the top of a wing go faster?'), t('The wing’s shape and angle bend the flow, which lowers the pressure above it.'),
+   [t('It has to meet the air from underneath again at the trailing edge.'), t('The top is longer, so the air has further to go in the same time.'), t('The engines blow air over it.')],
+   t('In fact the air over the top reaches the trailing edge first: nothing makes the two streams meet again.'), 2],
+  [t('A wing pushes air down behind it. What does that do to the wing?'), t('The air pushes the wing up: action and reaction.'),
+   [t('Nothing, only the pressure counts.'), t('It slows the aircraft down but makes no lift.'), t('It only happens at take-off.')],
+   t('The lower pressure on top and the air pushed down are two ways of describing the same lift.'), 3],
+  [t('An aircraft slows down but must keep its height. What must the pilot do?'), t('Raise the nose a little, for a bigger angle of attack.'),
+   [t('Lower the nose to keep the speed up.'), t('Nothing, because lift does not depend on speed.'), t('Retract the flaps.')],
+   t('Slower air gives less lift, so the wing must meet it at a steeper angle to carry the same weight.'), 4],
+  [t('What is a stall?'), t('The air breaks away from the top of the wing and the lift drops suddenly.'),
+   [t('The engine stops.'), t('The aircraft flies too slowly for its engines.'), t('Ice forms on the wing.')],
+   t('A stall is about the angle of attack, not the engines, and it can happen at any speed.'), 5],
+  [t('How does a pilot recover from a stall?'), t('Lower the nose, so the air flows smoothly over the wing again.'),
+   [t('Pull the nose up to climb away.'), t('Bank hard to one side.'), t('Lower the flaps fully at once.')],
+   t('Only a smaller angle of attack lets the air follow the wing again; then the pilot adds power and climbs away.'), 5]]"""
+
 if __name__ == '__main__':
-    install('lift', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP)
+    install('lift', svg(), CSS, ENTRY, LABELS, 5, TERMS, DEEP, quiz=QUIZ)

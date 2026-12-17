@@ -9,6 +9,44 @@ cegybp	Parts
 wmuhxg	ft/min
 1trsxg7	h
 1jxbmtz	min
+1w8lrps	The speed goes up {k} times, at the same angle of attack. How many times more lift does the wing make?
+hezwx3	Lift grows with the square of the speed: twice the speed gives four times the lift.
+1u92yzk	The wing area grows {k} times, at the same speed and angle. How many times more lift?
+uczr1k	Lift grows in step with the wing area: twice the area gives twice the lift.
+zsn6pk	In the standard atmosphere, how dense is the air at {h} km, compared with sea level?
+cnjudp	The air thins out with height, so at cruise the wing needs more speed for the same lift.
+z2ng1m	An airliner weighing {w} kN cruises at a lift-to-drag ratio of {ld}. How much thrust does it need?
+1uk2ueq	In level cruise the lift equals the weight and the thrust equals the drag, so the thrust is the weight ÷ (L/D).
+1y30v98	In a climb, the thrust is greater than the drag by {p} of the weight. What is the climb angle?
+s3syo0	sin γ = (T − D) ÷ W, so the climb angle comes from the spare thrust.
+rku7qf	In a level turn at {b}° of bank, what is the load factor?
+165c2ov	The load factor is 1 ÷ cos φ: the lift must hold up the weight and pull the aircraft round.
+13eat59	In a level turn at {b}° of bank, by how much does the stall speed rise?
+1wplajg	The stall speed grows with the square root of the load factor.
+1mh19g8	At the same bank angle, the speed grows {k} times. What happens to the turn radius?
+14s5uwm	r = V² ÷ (g tan φ): the radius grows with the square of the speed.
+1v9jxaj	Flaps raise the highest lift coefficient from {a} to {b}. The new stall speed is what share of the old one?
+t2762f	The stall speed goes with one over the square root of the highest lift coefficient.
+1hh2ef	With landing flap the stall speed is {v} kt. About how fast is the approach flown?
+gwxlom	The approach is flown at about 1.3 times the stall speed with landing flap, to keep a safe margin.
+cjjle9	In the standard atmosphere, what is the temperature at {h} km?
+qr1crt	The air cools by 6.5 °C for each kilometre, up to 11 km.
+s6gy18	After {d} NM the aircraft is {e}° off its course. How far off is it?
+15590ee	The 1-in-60 rule: 1° off course puts you 1 NM off after 60 NM.
+1lv4374	On a 3° glide path, how high is the aircraft {d} NM from the runway?
+1ny7sf1	A 3° path drops about 318 ft for each nautical mile.
+1f1y17j	On a 3° glide path at a ground speed of {g} kt, about what rate of descent is needed?
+zuu8bd	A handy rule: about 5 times the ground speed in knots, in feet per minute.
+1g3hb6t	An engine flies at 250 m/s and blows its jet out at {ve} m/s. What is its propulsive efficiency?
+1q7vqrk	Propulsive efficiency is 2 ÷ (1 + jet speed ÷ flight speed): the closer the jet speed is to the flight speed, the less energy is wasted.
+walln3	The cabin is held at 8,000 ft while the aircraft cruises at {h} km. What is the pressure difference across the skin?
+1xoa9se	Inside is about 75 kPa, outside is the thin air at cruise height; the difference presses on every square metre of the fuselage.
+1i71j86	Used in several lessons
+85645	Standards and words
+18nfqcz	ICAO Doc 7488: Manual of the ICAO Standard Atmosphere
+1qfozqs	the standard atmosphere used in every calculator
+xh8uwq	DHMİ: Havacılık Terimleri Sözlüğü (aviation terms dictionary)
+18fzmm8	for the Turkish words on this site
 158puyo	Go deeper
 3d511b	equations, a worked example and a calculator
 1y7ngjn	The equations
@@ -19,6 +57,7 @@ t3mdrb	Unit
 1c7r8bb	Try it
 195ydw1	Sources
 ykul4g	Back to the example values
+cqfuxd	Test yourself: Why and how
 bvazy7	How a wing makes lift
 1mjfh6a	The airfoil
 1v9ybe2	Cut through a wing and you see its airfoil: rounded at the front, thin and sharp at the back, and more curved on top than underneath. As the aircraft moves, air flows past it, above and below.
@@ -70,6 +109,36 @@ ewi1i6	the air density at each height, after ICAO Doc 7488, the Manual of the IC
 19xtkj7	chapter 5, Aerodynamics of Flight
 10arv4o	J. D. Anderson: Introduction to Flight (McGraw-Hill)
 xp06zh	the chapter on airfoils and wings, for thin airfoil theory
+7dli7w	Why does the air over the top of a wing go faster?
+1q3z3qp	The wing’s shape and angle bend the flow, which lowers the pressure above it.
+17dmjwu	It has to meet the air from underneath again at the trailing edge.
+15jhu5f	The top is longer, so the air has further to go in the same time.
+1lqa0cc	The engines blow air over it.
+quz1mv	In fact the air over the top reaches the trailing edge first: nothing makes the two streams meet again.
+1mosfvp	A wing pushes air down behind it. What does that do to the wing?
+1faaxc9	The air pushes the wing up: action and reaction.
+1kvwchc	Nothing, only the pressure counts.
+ay7sd3	It slows the aircraft down but makes no lift.
+1ks3dvn	It only happens at take-off.
+789y0y	The lower pressure on top and the air pushed down are two ways of describing the same lift.
+uz0fou	An aircraft slows down but must keep its height. What must the pilot do?
+1nne1g6	Raise the nose a little, for a bigger angle of attack.
+1dkvhk7	Lower the nose to keep the speed up.
+1ev6wgl	Nothing, because lift does not depend on speed.
+potfjx	Retract the flaps.
+w1fmnw	Slower air gives less lift, so the wing must meet it at a steeper angle to carry the same weight.
+15k7ur9	What is a stall?
+mplvcm	The air breaks away from the top of the wing and the lift drops suddenly.
+12zazzr	The engine stops.
+12ayhfn	The aircraft flies too slowly for its engines.
+180zwoo	Ice forms on the wing.
+atb3yx	A stall is about the angle of attack, not the engines, and it can happen at any speed.
+1fz4ktx	How does a pilot recover from a stall?
+1dcljk9	Lower the nose, so the air flows smoothly over the wing again.
+1x4t83	Pull the nose up to climb away.
+13cjci6	Bank hard to one side.
+18hxm77	Lower the flaps fully at once.
+w82xqr	Only a smaller angle of attack lets the air follow the wing again; then the pilot adds power and climbs away.
 1w6fq6g	The four forces
 15hgy0w	Gravity pulls the aircraft down. Its whole weight, passengers, cargo and fuel included, can be thought of as acting at one point: the centre of gravity.
 1avp6rp	The wings make lift, pushing up against the weight. The faster the aircraft flies, the more lift its wings make.
@@ -126,6 +195,36 @@ zv770h	NASA Glenn Research Center: Lift to Drag Ratio
 1fhsg90	EASA CS-25 and FAA 14 CFR Part 25, section 25.121
 npm6a9	the climb an airliner must reach with one engine failed
 1huqaty	the chapter on airplane performance
+cgz565	In steady, level cruise, how big is the thrust?
+1wf89ht	The same as the drag.
+tiuoyy	Much bigger than the drag, or the aircraft would slow down.
+swbs3r	The same as the weight.
+1l5v6zg	Zero, because the aircraft glides.
+q2xz4g	When the speed does not change, the forces balance: thrust equals drag and lift equals weight.
+nxxxsi	In a steady climb, which is true?
+10j7yl	The thrust is bigger than the drag, and the extra carries the weight up the slope.
+tke972	The lift is much bigger than the weight.
+1crl440	The thrust equals the drag.
+12ddphd	The weight gets smaller.
+ryjohf	The climb angle comes from the spare thrust: sin γ = (T − D) ÷ W. The lift is in fact a little less than the weight.
+qvw4t3	Where does an aircraft’s weight act?
+qa18bi	At its centre of gravity.
+11aitcj	At the wings.
+1gm1fr	At the landing gear.
+1edro8o	Everywhere evenly, so it has no single point.
+8oshq4	That is why the load is checked before every flight: the centre of gravity must stay within limits.
+bz8tte	What happens to the drag as an aircraft flies faster?
+1vsmsf4	Friction drag rises but the drag of making lift falls, so there is a best speed.
+1atf3xv	It always falls.
+8npwd5	It stays the same.
+utgu04	It only depends on the engines.
+1a0rdmz	Added together they make a curve with a lowest point: the speed of the best lift-to-drag ratio.
+bvdkmp	In a steady descent with the engines at idle, what pulls the aircraft forward?
+arezg0	Part of its own weight, along the downward slope.
+tbvzow	Nothing, so it slows down all the time.
+15xmpp	The lift.
+1m2q28s	The wind.
+4gat1l	Like a ball rolling down a gentle hill, the weight makes up for the drag.
 9u1bqs	Pitch, roll and yaw
 1bssmll	The three axes
 1m043iv	An aircraft can turn about three axes, all running through its centre of gravity. Each panel here looks straight along one of them: pitch from the side, roll from the front and yaw from above.
@@ -173,6 +272,36 @@ rul2kr	Airliners rarely bank more than about 30° in normal flying. At 60° the 
 rsoufm	FAA: Airplane Flying Handbook (FAA-H-8083-3)
 1n7jzdk	the chapter on the basic flight manoeuvres: turns
 1baoqna	the chapters on airplane performance and on stability
+13m53lu	Which control moves the nose up and down?
+60ai0s	The elevator, on the tail.
+xjyia5	The ailerons.
+11he1o8	The rudder.
+1ljseee	The flaps.
+qed57r	Moving the elevator changes the tail’s lift, so the aircraft pitches about its centre of gravity.
+1hpla0y	How does an aircraft start a turn?
+17qfmmn	It rolls with the ailerons, so the tilted lift pulls it round.
+1jeo14x	It steers with the rudder, like a boat.
+1npcxbs	The engines push it round.
+m53747	It yaws with the elevator.
+1ozfyxo	Part of the tilted lift points into the turn; the rudder only keeps the turn tidy.
+z80brb	In a level turn at 60° of bank, how heavy do the passengers feel?
+uhmxn0	Twice their normal weight.
+1nzsae6	The same as usual.
+1o66bhh	Lighter than usual.
+vl5csn	Six times their weight.
+10gs5rf	The load factor is 1 ÷ cos 60° = 2.
+1pwp9an	Why does the stall speed rise in a turn?
+l74fpi	The wing has to make more lift than the weight.
+p8re2j	The air is thinner in a turn.
+zfhhn1	The engines lose power.
+wonk9p	It doesn’t rise.
+bv8e08	More lift at the same angle needs more speed: the stall speed grows with the square root of the load factor.
+pl5bd1	What does the rudder do?
+1q1444h	It swings the nose left or right (yaw).
+1m7z7h8	It steers the aircraft in the air on its own.
+mnpouj	It rolls the aircraft.
+1hkm93b	It slows the aircraft down.
+ypzz6s	The rudder is the hinged back part of the fin; it turns the aircraft about its vertical axis.
 12gb2dm	Flaps, slats and spoilers
 xo28fc	A clean wing
 17mj279	In cruise the wing is clean: the slats at the front, the flaps at the back and the spoilers on top all lie flush. Slim and slippery, it suits high speed, but on its own it would need a very fast take-off and landing.
@@ -209,6 +338,36 @@ q525p3	Maximum lift coefficient
 1q39gdl	chapter 5, Aerodynamics of Flight, and chapter 6, Flight Controls
 85nudc	the approach at about 1.3 times the stall speed
 b9vk74	the sections on stall speed and high-lift devices
+1bhjn6l	Why are the flaps lowered for landing?
+1lewmy5	They let the wing make enough lift at a lower speed.
+1a8b5ko	To make the aircraft faster.
+8zsu5v	To save fuel.
+i7oh9o	To hold the aircraft on the runway.
+15erga8	Flaps raise the wing’s highest lift coefficient, so the stall speed falls and the aircraft can land slower.
+o5x4ck	Why use less flap for take-off than for landing?
+1omuus3	Full flap adds a lot of drag, which would slow the climb.
+8jib86	Flaps don’t work at take-off.
+4fablu	The wing is too heavy.
+1jitnf6	The rules forbid it.
+o5zdqz	A little flap gives extra lift for a shorter run without too much drag.
+1mnan58	The flaps raise the wing’s highest lift coefficient from 1.5 to 2.8. What happens to the stall speed?
+7uv5vl	It falls by about a quarter.
+1g2rfgh	It halves.
+1c4vu30	It doubles.
+wg46jq	It doesn’t change.
+1j96tk9	The stall speed goes with the square root: √(1.5 ÷ 2.8) ≈ 0.73.
+1kd90pz	What do the spoilers do after touchdown?
+1bn84mv	They spoil the lift, so the weight presses on the wheels and the brakes work.
+1soq1e9	They make more lift.
+c4ru38	They push the aircraft backwards.
+1rzfoql	They cool the brakes.
+19rhqvf	Without lift, the full weight rests on the tyres, so the brakes can grip.
+17xnhh7	What is a clean wing?
+fj6xhy	A wing with the flaps and slats tucked away, as in cruise.
+cxw3os	A wing that has just been washed.
+14jxefa	A wing without engines.
+imlfv0	A wing with the flaps fully down.
+1dbpgpp	In cruise the aircraft is fast enough without extra lift, and a clean wing has the least drag.
 ao1huc	From gate to gate
 1p8ut31	Taxi out
 7tstbh	After pushback from the gate the engines start, and the aircraft taxis along the taxiways to the runway, following the ground controllers. The flaps are set for take-off on the way.
@@ -261,6 +420,36 @@ cdypia	A long-haul range, enough to cross an ocean.
 9b0t40	the standard atmosphere, after ICAO Doc 7488, the Manual of the ICAO Standard Atmosphere
 1i44qwr	MIT Unified Engineering: Aircraft Range, the Breguet Range Equation
 nwjyc3	the chapter on airplane performance, for the range equation
+1nc1kzn	Why do airliners cruise at 10–12 km?
+jddppb	The thin air means less drag, so less fuel for each kilometre.
+1rdr8c7	To fly above the birds.
+irig5w	Because the engines need cold air to start.
+i0ghx5	To be closer to the satellites.
+1sz8tm0	The wings and engines are designed for this thin air, where the aircraft burns the least fuel for the distance.
+1t7yndr	How cold is the air at 11 km in the standard atmosphere?
+1fsk51u	About −56 °C.
+pewejv	About 0 °C.
+1dqyom7	About −20 °C.
+1xvq6f6	About −100 °C.
+62mj4o	It cools by 6.5 °C for each kilometre: 15 − 6.5 × 11 ≈ −56.
+16v70x3	Why does the landing gear come up soon after lift-off?
+1qi085v	To cut drag, so the aircraft climbs better.
+1c4lqjc	To make the aircraft lighter.
+1tlkd10	So the tyres can cool down.
+om9w50	Only because the rules say so.
+xslbm4	The wheels and legs make a lot of drag; tucked away, they leave more thrust for climbing.
+ac2xhm	In the Breguet range equation, what does a higher lift-to-drag ratio give?
+1tgn7d0	More range from the same fuel.
+13emxhn	A higher top speed.
+8difja	A shorter take-off.
+159qawj	Room for more passengers.
+bq8dz3	Range grows in step with L/D: a wing with less drag for its lift flies further on each tonne of fuel.
+3uy3pn	Why does an airliner start its descent so far from the airport?
+syc2yc	To come down gently with the engines near idle, which saves fuel.
+hx2p6n	To see the airport better.
+4c56h3	Because the fuel is heavy.
+14k77u4	Only because of air traffic rules.
+1ckc1x	A long, shallow descent trades height for distance with almost no thrust.
 1i0yyze	Finding the way
 8695u3	Waypoints
 jjlr1e	Airliners fly along routes made of waypoints: named points on the map, joined by straight legs like a dot-to-dot. The pilots load the route into the flight computer, which then steers the aircraft from one to the next.
@@ -325,6 +514,36 @@ tezyrk	FAA: Instrument Flying Handbook (FAA-H-8083-15B)
 u8xs30	a large PDF; the ILS and the 3° glide path
 1xi1hfa	Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points
 10a91tr	the haversine formula
+1hk54qq	What is a waypoint?
+j0wyj4	A named point on the map that a route is made of.
+31godl	A radio mast the aircraft must fly over.
+r7x0o9	A place to refuel.
+1lu9c9l	The centre line of the runway.
+35uxnm	Routes join waypoints with straight legs, and the flight computer steers from one to the next.
+1c3byi5	With the wind from the left, where does the nose point?
+hk6tgn	A little left of the track, into the wind.
+13w3qt4	Right of the track.
+11jm9hc	Straight along the track.
+1mmsayg	Straight into the wind.
+1fp0u4p	Pointing slightly into the wind cancels the drift: this is the wind correction angle.
+1oia9fq	The aircraft flies into a headwind. What changes?
+vb15ca	The ground speed falls; the airspeed stays the same.
+18656kx	The airspeed falls.
+1fa2s7g	Nothing.
+lkzdim	The aircraft climbs.
+1eo44u0	The wings feel only the air around them; the wind just carries that air over the ground.
+1bzcbkf	How does an airliner know where it is?
+1n7vhrt	From satellites (GPS) and its inertial system, working together.
+atswys	Only from the compass.
+15t3t3z	Only from radio beacons.
+1hoy1m1	Air traffic control tells it all the time.
+1n6rz4x	GPS is very accurate, and the inertial system keeps working if the satellite signals are lost.
+oya1w3	On a 3° glide path, how high is the aircraft 3 NM from the runway?
+1sq44s8	About 950 ft.
+1ae2wzf	About 3,000 ft.
+10qorxr	About 300 ft.
+57mdi1	About 9,000 ft.
+j0thf	A 3° path drops about 318 ft for each nautical mile: 3 × 318 ≈ 950 ft.
 ve6dmp	Inside a jet engine
 19v708b	Suck
 1m84ri6	A jet engine works in four strokes: suck, squeeze, bang, blow. First the big fan at the front draws in a huge amount of air, more than a tonne every second on a large engine at take-off.
@@ -376,6 +595,36 @@ n6ojpy	NASA Glenn Research Center: Thrust Equation
 1ubdxf2	MIT Unified Engineering: Thermal and Propulsive Efficiency
 17zngvq	MIT Unified Engineering: Implications of propulsive efficiency for engine design
 xhexu7	the chapter on propulsion
+10n8ykl	What makes a jet engine’s thrust?
+q8hftz	Air thrown backwards faster than it came in.
+tx4724	The exhaust pushing against the air behind.
+1oes21v	The fan sucking the aircraft forward.
+5l0yan	The heat of the flame.
+1wfbwn0	Thrust is the mass of air each second times the speed it gains: F = ṁ × (jet speed − flight speed).
+q6zk2a	Why do modern engines have such big fans?
+1cpgjg	Moving lots of air slowly wastes less energy than a little air fast.
+2o8t3g	To look modern.
+1l50oha	Because big fans spin faster.
+1by4rrn	To cool the passengers.
+17t5dlo	The less the air is speeded up, the less energy leaves in the jet: a higher propulsive efficiency.
+1bsilqf	What turns the compressor and the fan?
+jagi3v	The turbine, through a shaft.
+habd32	An electric motor.
+1xzav2b	The airflow on its own.
+ykivew	The landing gear.
+1db341p	The hot gas spins the turbine, and the shaft carries that power forward.
+ngu4nh	The flame is hotter than the metal can stand. How does the engine survive?
+1pd0xf9	Cooler air flows around and through the hot parts.
+12jpbyb	The metal melts slowly and is replaced.
+7mylq3	The fuel cools it.
+1n3klb7	The flame isn’t really that hot.
+11xt3do	Air from the compressor comes out of tiny holes in the parts and lays a cool film over the metal.
+1dncc6y	What is different in a turboprop?
+1m2n011	The turbine turns a propeller through a gearbox.
+3a0cxq	It has no turbine.
+1uljwfj	It burns no fuel.
+139guou	The propeller drives the turbine.
+1vwhid8	The gearbox slows the turbine’s fast spin down to the propeller’s speed.
 13vmqai	Air to breathe up high
 p99jpu	Thin air
 fxowak	At a cruising height of 11 km the air is thin and cold: about a quarter of the pressure at sea level and around −55 °C. Higher than the tallest mountains, it is far too thin to breathe for long.
@@ -431,6 +680,36 @@ qkx6yv	EASA CS-25 and FAA 14 CFR Part 25, section 25.841: Pressurized cabins
 1s6cju3	the 8,000 ft cabin altitude rule
 1099oxf	T. H. G. Megson: Aircraft Structures for Engineering Students (Elsevier)
 7pvmo0	thin-walled pressure vessels
+1fzhsrh	Why is the cabin pressurised?
+1u548du	At cruise height the air is too thin to breathe well.
+18ablb9	To keep the aircraft warm.
+qhocx3	To make the aircraft stronger.
+13fr30u	For the engines.
+tcd1k4	At 11 km the pressure is only about a quarter of that at sea level.
+15dotor	At most, how high is the “cabin altitude” in cruise?
+9juo1m	About 2,400 m (8,000 ft).
+10lu6nw	Sea level.
+1c9l84l	The same as outside.
+hq19k3	About 6,000 m.
+1xald4r	A higher cabin altitude means a smaller pressure difference and less load on the fuselage; 8,000 ft is the limit in the rules.
+5g5oph	How does the system hold the cabin pressure?
+d9777s	Air flows in all the time, and the outflow valve lets just enough out.
+16cvids	The doors seal the cabin and no air moves.
+14hab0	With oxygen bottles.
+ley3ve	The windows open a little.
+1livzaj	Opening and closing the valve sets the pressure, while the air is changed every few minutes.
+1ebvs3o	The air at 8,000 ft is still 21% oxygen. Why does each breath hold less oxygen?
+1tx18zw	The pressure is lower, so each breath holds less air.
+s4384t	The share of oxygen falls with height.
+i3ii14	The engines use it up.
+14x2hn9	It holds just as much.
+475fjt	At 8,000 ft a breath has about three quarters of the oxygen of a breath at sea level.
+10wbxts	Why do inspections count flights (cycles), not just hours?
+1x1emly	Each flight stretches the skin once, and fatigue grows with the number of flights.
+rpcix7	Hours are hard to count.
+1vm4ht2	Only landings wear the tyres.
+1a9afux	They count the fuel.
+mbpo7a	The fuselage is blown up like a balloon on every flight and let down again.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -643,8 +922,15 @@ laeovc	Second try
 x4rnxl	Which aircraft?
 t19wic	From above
 wrxa2m	Front or rear?
+1m9dbiq	Why and how
 1tb0hlc	Correct!
 lhrdqo	Not quite
+1h2dlx	Choose a lesson
+14vr5xw	With numbers: on
+1e40f5a	With numbers: off
+sh2icp	All lessons
+14hfp68	The right answer: {x}
+19m6opt	See it in the lesson: {lesson}, step {n}
 1yc5wfx	Which aircraft is this, seen from above?
 164uj03	Which aircraft has this outline?
 je25kx	It’s the {x}.
@@ -681,6 +967,7 @@ onrqou	About
 nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
 1j9p8k1	What this site is, who made it, and where to find more.
 1crrafh	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the button takes you there.
+s7yygu	Questions about why aircraft fly the way they do, from the eight lessons in How it works. Each answer links to the lesson step that explains it.
 xj94f5	Name parts, find them on the drawing, recognise aircraft from their outline and from above, and tell the nose from the tail.
 1t6oozh	Scroll the menu back
 191kstc	Show more of the menu
@@ -791,6 +1078,7 @@ nf59k0	The animations are simplified to show the idea. They are not to scale, an
 1bhqoze	Next step
 1ywsgdu	Replay
 bk85tv	Play
+7jveef	Every equation and number in the Go deeper panels comes from these sources. The links were checked on {date}.
 popbel	About this site
 15hxgmu	Author
 1lprbci	Follow ehcrea.studio
@@ -1078,17 +1366,17 @@ i9rycn	Flying people on private or company aircraft, on their own schedule, ofte
 nhu0bl	Airfoil
 12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
 7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
-1qtlnip	Cruising altitude
-4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
-zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
-thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
+1qtlnip	Cruising altitude
+4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
 1gk617e	Waypoint
 11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
 xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
 1frccuh	Instrument landing system (ILS)
 1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
+zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
+thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

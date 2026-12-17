@@ -107,5 +107,22 @@ DEEP = r"""{
         [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapter on airplane performance')]] }"""
 
 
+QUIZ = r"""[
+  [t('In steady, level cruise, how big is the thrust?'), t('The same as the drag.'),
+   [t('Much bigger than the drag, or the aircraft would slow down.'), t('The same as the weight.'), t('Zero, because the aircraft glides.')],
+   t('When the speed does not change, the forces balance: thrust equals drag and lift equals weight.'), 4],
+  [t('In a steady climb, which is true?'), t('The thrust is bigger than the drag, and the extra carries the weight up the slope.'),
+   [t('The lift is much bigger than the weight.'), t('The thrust equals the drag.'), t('The weight gets smaller.')],
+   t('The climb angle comes from the spare thrust: sin γ = (T − D) ÷ W. The lift is in fact a little less than the weight.'), 5],
+  [t('Where does an aircraft’s weight act?'), t('At its centre of gravity.'),
+   [t('At the wings.'), t('At the landing gear.'), t('Everywhere evenly, so it has no single point.')],
+   t('That is why the load is checked before every flight: the centre of gravity must stay within limits.'), 1],
+  [t('What happens to the drag as an aircraft flies faster?'), t('Friction drag rises but the drag of making lift falls, so there is a best speed.'),
+   [t('It always falls.'), t('It stays the same.'), t('It only depends on the engines.')],
+   t('Added together they make a curve with a lowest point: the speed of the best lift-to-drag ratio.'), 3],
+  [t('In a steady descent with the engines at idle, what pulls the aircraft forward?'), t('Part of its own weight, along the downward slope.'),
+   [t('Nothing, so it slows down all the time.'), t('The lift.'), t('The wind.')],
+   t('Like a ball rolling down a gentle hill, the weight makes up for the drag.'), 6]]"""
+
 if __name__ == '__main__':
-    install('forces', svg(), CSS, ENTRY, LABELS, 6, TERMS, DEEP)
+    install('forces', svg(), CSS, ENTRY, LABELS, 6, TERMS, DEEP, quiz=QUIZ)

@@ -90,5 +90,22 @@ DEEP = r"""{
         [t('J. D. Anderson: Introduction to Flight (McGraw-Hill)'), '', t('the chapter on airplane performance, for the range equation')]] }"""
 
 
+QUIZ = r"""[
+  [t('Why do airliners cruise at 10–12 km?'), t('The thin air means less drag, so less fuel for each kilometre.'),
+   [t('To fly above the birds.'), t('Because the engines need cold air to start.'), t('To be closer to the satellites.')],
+   t('The wings and engines are designed for this thin air, where the aircraft burns the least fuel for the distance.'), 4],
+  [t('How cold is the air at 11 km in the standard atmosphere?'), t('About −56 °C.'),
+   [t('About 0 °C.'), t('About −20 °C.'), t('About −100 °C.')],
+   t('It cools by 6.5 °C for each kilometre: 15 − 6.5 × 11 ≈ −56.'), 4],
+  [t('Why does the landing gear come up soon after lift-off?'), t('To cut drag, so the aircraft climbs better.'),
+   [t('To make the aircraft lighter.'), t('So the tyres can cool down.'), t('Only because the rules say so.')],
+   t('The wheels and legs make a lot of drag; tucked away, they leave more thrust for climbing.'), 2],
+  [t('In the Breguet range equation, what does a higher lift-to-drag ratio give?'), t('More range from the same fuel.'),
+   [t('A higher top speed.'), t('A shorter take-off.'), t('Room for more passengers.')],
+   t('Range grows in step with L/D: a wing with less drag for its lift flies further on each tonne of fuel.'), 4],
+  [t('Why does an airliner start its descent so far from the airport?'), t('To come down gently with the engines near idle, which saves fuel.'),
+   [t('To see the airport better.'), t('Because the fuel is heavy.'), t('Only because of air traffic rules.')],
+   t('A long, shallow descent trades height for distance with almost no thrust.'), 5]]"""
+
 if __name__ == '__main__':
-    install('phases', svg(), CSS, ENTRY, LABELS, 6, TERMS, DEEP)
+    install('phases', svg(), CSS, ENTRY, LABELS, 6, TERMS, DEEP, quiz=QUIZ)
