@@ -249,4 +249,17 @@ for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
   n++; assert.ok(FLY.LEVELS.every((L, i) => !i || (L.res >= FLY.LEVELS[i - 1].res && L.trees > FLY.LEVELS[i - 1].trees)), 'each level draws at least as much as the one below');
 }
 
-console.log('fly: ' + n + ' checks passed');
+
+// The time of day: midday is the game's first light; a low sun is dimmer and redder; the night has stars and lamps
+{
+  const M = F.todLight('midday'), D = F.todLight('dusk'), N = F.todLight('night'), Mo = F.todLight('morning');
+  for (const k of ['sc', 'zt', 'ht', 'at']) for (const x of M[k]) near(x, 1, 1e-9, 'midday ' + k);
+  near(M.tod.reduce((a, b) => a + b, 0), 0, 1e-9, 'midday: no glow, stars or lamps');
+  n++; assert.ok(D.sc[0] > D.sc[1] && D.sc[1] > D.sc[2], 'a low sun is red more than green more than blue');
+  n++; assert.ok(D.sc[2] < 0.1 && Mo.sc[2] > 0.6, 'at dusk almost no blue gets through; in the morning most does');
+  n++; assert.ok(D.ht[1] < M.ht[1] && Mo.ht[1] < M.ht[1], 'the sky is darker when the sun is low');
+  within(D.sun[1], 0.02, 0.05, 'the sun at dusk, height');
+  n++; assert.ok(D.sun[0] < 0 && F.todLight('dawn').sun[0] > 0, 'the sun sets in the west and rises in the east');
+  near(N.tod[1], 1, 0, 'stars at night'); near(N.tod[3], 1, 0, 'lamps on at night'); near(N.sunK, 0, 0, 'no sunlight at night');
+}
+console.log(`fly: ${n} checks passed`);
