@@ -5112,9 +5112,9 @@ const FLY = ((t) => {
     const L = LEVELS[G0.A.lvl], dpr = G0.dpr = Math.min(L.res * (G0.A.lvl ? 1 : G0.A.low), (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
     // a phone held sideways: the picture takes the screen's height, less the page's header
     // full screen: the picture fills it
-    if (fsEl() && fsEl() === cv.parentElement) { const hh = innerHeight + 'px'; if (cv.style.height !== hh) cv.style.height = hh; }
-    else if (G0.touch && typeof innerHeight !== 'undefined' && innerWidth > innerHeight && innerHeight < 560) { const hh = Math.max(240, innerHeight - 64) + 'px'; if (cv.style.height !== hh) cv.style.height = hh; }
-    else if (cv.style.height && !/clamp/.test(cv.style.height)) cv.style.height = 'clamp(340px, 62vh, 640px)';
+    if (fsEl() && fsEl() === cv.parentElement) flyH(innerHeight + 'px');
+    else if (G0.touch && typeof innerHeight !== 'undefined' && innerWidth > innerHeight && innerHeight < 560) flyH(Math.max(240, innerHeight - 64) + 'px');
+    else flyH('');
     const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     if (R.post) { target(R, w, h, L.msaa); gl.bindFramebuffer(gl.FRAMEBUFFER, R.post.ok ? R.post.fb : null); }
@@ -5194,9 +5194,11 @@ const FLY = ((t) => {
   // 2 km; the runway, the hangar and the edge of the hills; and when the runway is off the map, an arrow to it
   const mapOn = () => !!(fsEl() && G0.cv && fsEl() === G0.cv.parentElement);
   // on a touch screen it is smaller, to stay clear of the throttle and the buttons below it
-  const mapBox = (W, top, SH) => { const sz = top ? 90 : W < 620 ? 110 : 160; return { sz, y: (top ? SH : 0) + 10 }; };
-  function drawMap(c, W, y0, sz, S, r, L, FONT) {
-    const x0 = W - 10 - sz, cx = x0 + sz / 2, cy = y0 + sz / 2, R0 = sz / 2 - 4, k = R0 / 4000, mp = (x, z) => [cx + (x - S.p[0]) * k, cy + (z - S.p[2]) * k];
+  // the map's corner: bottom left, just above the instruments (on a touch screen, where the instruments are at the
+  // top, in the bottom left corner itself)
+  const mapBox = (W, H, top, SH) => { const sz = Math.max(80, Math.min(top ? 100 : W < 620 ? 120 : 160, H - (top ? 0 : SH) - 140)); return { sz, x: 10, y: H - (top ? 0 : SH) - sz - 10 }; };
+  function drawMap(c, W, x0, y0, sz, S, r, L, FONT) {
+    const cx = x0 + sz / 2, cy = y0 + sz / 2, R0 = sz / 2 - 4, k = R0 / 4000, mp = (x, z) => [cx + (x - S.p[0]) * k, cy + (z - S.p[2]) * k];
     c.save(); rr(c, x0, y0, sz, sz, 12); c.fillStyle = 'rgba(11,34,51,.74)'; c.fill(); c.clip();
     const hc = mp(300, 0); c.strokeStyle = 'rgba(169,190,142,.55)'; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.beginPath(); c.arc(hc[0], hc[1], HILLS * k, 0, 2 * Math.PI); c.stroke();
     c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.arc(cx, cy, 2000 * k, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
@@ -5352,7 +5354,7 @@ const FLY = ((t) => {
     const line = !msg && Wd.key && !(X && T && H < 420) && L.w[Wd.key]; // a short screen shows the exercise step alone
     if (line) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
-      const ls = wrap(c, line, Math.min(W - 24 - 2 * Math.max(LM, mapOn() ? mapBox(W, top, SH).sz + 10 : 0), 560)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 28, lh = ls.length * 19 + 14;
+      const ls = wrap(c, line, Math.min(W - 24 - 2 * LM, 560)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 28, lh = ls.length * 19 + 14;
       const lx = X && T ? LM : Math.max(LM, (W - lw) / 2);
       c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, lx, wy, lw, lh, 10); c.fill();
       c.fillStyle = '#0B2233'; ls.forEach((l, i) => c.fillText(l, lx + lw / 2, wy + 7 + 9.5 + i * 19));
@@ -5364,7 +5366,7 @@ const FLY = ((t) => {
       c.fillStyle = warn ? 'rgba(184,68,26,.94)' : 'rgba(11,34,51,.88)'; rr(c, (W - lw) / 2, my, lw, lh, 10); c.fill();
       c.fillStyle = '#FFFDF8'; ls.forEach((l, i) => c.fillText(l, W / 2, my + 9 + 11 + i * 22));
     }
-    if (mapOn()) { const B = mapBox(W, top, SH); drawMap(c, W, B.y, B.sz, S, r, L, FONT); }
+    if (mapOn()) { const B = mapBox(W, H, top, SH); drawMap(c, W, B.x, B.y, B.sz, S, r, L, FONT); }
     if (r.stall && !STILL && (S.t * 3) % 1 < 0.5) { c.strokeStyle = 'rgba(184,68,26,.9)'; c.lineWidth = 6; c.strokeRect(3, 3, W - 6, H - 6); }
     // the touch stick: a ring where the thumb went down, and the knob where it is now
     const st = G0.stick;
@@ -5466,7 +5468,7 @@ const FLY = ((t) => {
     const desk = !G0.touch, Wd = G0.ui ? G0.ui.clientWidth : 800, SH = Wd < 620 ? 66 : 82, bot = desk ? SH + 12 + 'px' : '12px', set = (el, k, v) => { if (el && el.style[k] !== v) el.style[k] = v; };
     set(E.stick, 'display', desk ? 'none' : ''); set(E.rud, 'display', desk ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
-    if (E.fsx) { const B = mapBox(Wd, G0.touch, SH); set(E.fsx, 'top', B.y + 'px'); set(E.fsx, 'right', mapOn() ? 10 + B.sz + 8 + 'px' : '10px'); }
+    if (E.fsx) { set(E.fsx, 'top', (G0.touch ? SH + 10 : 10) + 'px'); set(E.fsx, 'right', '10px'); }
     const p = Math.round(G0.ctl.thr * 100);
     if (E.thr && E.thr.getAttribute('aria-valuenow') !== String(p)) { E.thr.setAttribute('aria-valuenow', String(p)); E.thr.setAttribute('aria-valuetext', p + ' %'); if (E.fill) E.fill.style.height = p + '%'; }
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
@@ -5526,7 +5528,7 @@ const FLY = ((t) => {
   }
   function fsChanged() {
     const on = !!fsEl() && fsEl() === (G0.cv && G0.cv.parentElement);
-    if (!on && G0.cv) G0.cv.style.height = 'clamp(340px, 62vh, 640px)';
+    if (!on) flyH('');
     if (G0.onFs) G0.onFs(on);
   }
   if (typeof document !== 'undefined') { document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged); }
@@ -5534,6 +5536,13 @@ const FLY = ((t) => {
   function restart() {
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
     G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
+  // the picture's height in full screen and on a phone held sideways: set by a style rule of its own, as the page
+  // redraws the canvas's own style (to the usual height) whenever a menu changes, which would clear the picture
+  function flyH(hh) {
+    if (G0.hh === hh || typeof document === 'undefined') return; G0.hh = hh;
+    let st = document.getElementById('fly-size'); if (!st) { st = document.createElement('style'); st.id = 'fly-size'; document.head.appendChild(st); }
+    st.textContent = hh ? 'canvas[data-fly]{height:' + hh + ' !important}' : '';
+  }
   function frame(t) {
     if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden) || G0.offscreen) { G0.run = false; if (G0.au) G0.au.eg.gain.value = G0.au.hg.gain.value = 0; return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
@@ -6121,7 +6130,7 @@ class Component extends DCLogic {
           const label = { dawn: t('Dawn'), morning: t('Morning'), midday: t('Midday'), afternoon: t('Afternoon'), dusk: t('Dusk'), night: t('Night') }[id];
           const hint = { dawn: t('The sun just above the horizon in the east'), dusk: t('The sun just above the horizon in the west'), night: t('Moonlight; the runway and the plane have their lights on') }[id] || label;
           return { label, hint, on: on ? 'true' : 'false', pick: () => { FLY.timeOfDay(id); this.setState({ flyTod: id }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus(); },
-            icon: flyIco('tod', id), qstyle: flyQs(on), qpick: () => { FLY.timeOfDay(id); this.setState({ flyTod: id, flyMenu: null }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus({ preventScroll: true }); },
+            icon: flyIco('tod', id), qstyle: flyQs(on), qpick: () => { FLY.timeOfDay(id); this.setState({ flyTod: id }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus({ preventScroll: true }); },
             style: 'min-height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;border:1px solid ' + (on ? '#0B2233;background:#0B2233;color:#F3F0E8' : '#D6CFBF;background:#FFFDF8;color:#0B2233') }; }),
         // the weather presets: each sets the clouds, how far one can see, and the wind
         wxH: t('Weather'), wxs: FLY.WX_IDS.map((id) => { const W = FLY.WX[id], on = FLY.weatherNow() === id, v = Math.max(1, Math.round(W.fog * 1.73 / 1000));
@@ -6129,7 +6138,7 @@ class Component extends DCLogic {
           const hint = !W.wind ? tf('Calm; you can see about {v} km', { v }) : W.wind.gust ? tf('Wind from {d}° at {k} kt, gusting to {g} kt; you can see about {v} km', { d: String(W.wind.from).padStart(3, '0'), k: W.wind.kt, g: W.wind.kt + W.wind.gust, v })
             : tf('Wind from {d}° at {k} kt; you can see about {v} km', { d: String(W.wind.from).padStart(3, '0'), k: W.wind.kt, v });
           return { label, hint, aria: label + '. ' + hint, on: on ? 'true' : 'false', pick: () => { FLY.weather(id); this.setState({ flyWx: id }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus(); },
-            icon: flyIco('wx', id), qstyle: flyQs(on), qpick: () => { FLY.weather(id); this.setState({ flyWx: id, flyMenu: null }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus({ preventScroll: true }); },
+            icon: flyIco('wx', id), qstyle: flyQs(on), qpick: () => { FLY.weather(id); this.setState({ flyWx: id }); const cv = document.querySelector('canvas[data-fly]'); if (cv) cv.focus({ preventScroll: true }); },
             style: 'min-height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;border:1px solid ' + (on ? '#0B2233;background:#0B2233;color:#F3F0E8' : '#D6CFBF;background:#FFFDF8;color:#0B2233') }; }),
         // full screen, where the browser allows it
         fsCan: FLY.canFull(), fsOn: FLY.isFull() ? 'true' : 'false', fsLabel: t('Full screen'), fsExit: t('Leave full screen'),
