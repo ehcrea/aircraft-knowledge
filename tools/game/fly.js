@@ -1411,7 +1411,7 @@ const FLY = ((t) => {
     const L = LEVELS[G0.A.lvl], dpr = G0.dpr = Math.min(L.res * (G0.A.lvl ? 1 : G0.A.low), (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
     // a phone held sideways: the picture takes the screen's height, less the page's header
     // full screen: the picture fills it
-    if (fsEl() && fsEl() === cv.parentElement) flyH(innerHeight + 'px');
+    if (fsEl() && fsEl() === cv.parentElement) flyH((G0.winFull ? cv.parentElement.clientHeight : innerHeight) + 'px');
     else if (G0.touch && typeof innerHeight !== 'undefined' && innerWidth > innerHeight && innerHeight < 560) flyH(Math.max(240, innerHeight - 64) + 'px');
     else flyH('');
     const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
@@ -1495,7 +1495,11 @@ const FLY = ((t) => {
   // on a touch screen it is smaller, to stay clear of the throttle and the buttons below it
   // the map's corner: bottom left, just above the instruments (on a touch screen, where the instruments are at the
   // top, in the bottom left corner itself)
-  const mapBox = (W, H, top, SH) => { const sz = Math.max(80, Math.min(top ? 100 : W < 620 ? 120 : 160, H - (top ? 0 : SH) - 140)); return { sz, x: 10, y: H - (top ? 0 : SH) - sz - 10 }; };
+  // the map keeps clear of the icon buttons above it on the left (qb: the bottom of the last one, in CSS pixels): under
+  // them where there is room, else beside them
+  const mapBox = (W, H, top, SH, qb) => { const bot = H - (top ? 0 : SH) - 10, sz = Math.max(80, Math.min(top ? 100 : W < 620 ? 120 : 160, H - (top ? 0 : SH) - 140)), under = !qb || bot - qb - 10 >= sz;
+    return { sz, x: under ? 10 : 66, y: bot - sz }; };
+  const qmBottom = () => { const q = G0.el && G0.el.qm, b = q && q.querySelectorAll(':scope > div > button'); if (!b || !b.length) return 0; const l = b[b.length - 1]; return l.offsetTop + l.offsetHeight + (q.offsetTop || 0); };
   function drawMap(c, W, x0, y0, sz, S, r, L, FONT) {
     const cx = x0 + sz / 2, cy = y0 + sz / 2, R0 = sz / 2 - 4, k = R0 / 4000, mp = (x, z) => [cx + (x - S.p[0]) * k, cy + (z - S.p[2]) * k];
     c.save(); rr(c, x0, y0, sz, sz, 12); c.fillStyle = 'rgba(11,34,51,.74)'; c.fill(); c.clip();
@@ -1665,7 +1669,7 @@ const FLY = ((t) => {
       c.fillStyle = warn ? 'rgba(184,68,26,.94)' : 'rgba(11,34,51,.88)'; rr(c, (W - lw) / 2, my, lw, lh, 10); c.fill();
       c.fillStyle = '#FFFDF8'; ls.forEach((l, i) => c.fillText(l, W / 2, my + 9 + 11 + i * 22));
     }
-    if (mapOn()) { const B = mapBox(W, H, top, SH); drawMap(c, W, B.x, B.y, B.sz, S, r, L, FONT); }
+    if (mapOn()) { const B = mapBox(W, H, top, SH, qmBottom()); drawMap(c, W, B.x, B.y, B.sz, S, r, L, FONT); }
     if (r.stall && !STILL && (S.t * 3) % 1 < 0.5) { c.strokeStyle = 'rgba(184,68,26,.9)'; c.lineWidth = 6; c.strokeRect(3, 3, W - 6, H - 6); }
     // the touch stick: a ring where the thumb went down, and the knob where it is now
     const st = G0.stick;
@@ -1813,13 +1817,23 @@ const FLY = ((t) => {
   }
   // the wind now: the exercise's own, or the weather's
   const windNow = () => (G0.ex && G0.ex.def.wind) || WX[G0.wx].wind;
-  // ---------------- full screen: the picture, its instruments and touch controls fill the screen (where the browser
-  // allows it; an iPhone does not). A small button in the picture leaves it, as does Esc.
-  const fsEl = () => typeof document !== 'undefined' ? document.fullscreenElement || document.webkitFullscreenElement || null : null;
-  const fsCan = () => { const d = typeof document !== 'undefined' && document.documentElement; return !!(d && (d.requestFullscreen || d.webkitRequestFullscreen)); };
+  // ---------------- full screen: the picture, its instruments and touch controls fill the screen. Where the browser
+  // has no full screen for a page (an iPhone), the picture fills the browser's window instead. A small button in the
+  // picture leaves it, as does Esc.
+  const fsEl = () => typeof document !== 'undefined' ? document.fullscreenElement || document.webkitFullscreenElement || G0.winFull || null : null;
+  const fsCan = () => typeof document !== 'undefined';
+  function winFull(box, on) {
+    let st = document.getElementById('fly-win'); if (!st) { st = document.createElement('style'); st.id = 'fly-win'; document.head.appendChild(st); }
+    // aimed at the box through its canvas: the page's re-renders would wipe an attribute set on the box itself
+    st.textContent = on ? ':has(> canvas[data-fly]){position:fixed !important;inset:0 !important;z-index:9999 !important;margin:0 !important;border-radius:0 !important;width:auto !important;max-width:none !important}'
+      + 'html,body{overflow:hidden !important;overscroll-behavior:none}' : '';
+    G0.winFull = on ? box : null; fsChanged();
+  }
   function fullscreen(on) {
     const box = G0.cv && G0.cv.parentElement; if (!box) return;
     if (on == null) on = fsEl() !== box;
+    if (!on && G0.winFull) { winFull(box, false); return; }
+    if (on && !box.requestFullscreen && !box.webkitRequestFullscreen) { winFull(box, true); G0.cv.focus(); return; }
     if (on) {
       const go2 = box.requestFullscreen ? box.requestFullscreen({ navigationUI: 'hide' }) : box.webkitRequestFullscreen && box.webkitRequestFullscreen();
       Promise.resolve(go2).then(() => { if (G0.touch && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); G0.cv.focus(); }).catch(() => {});
