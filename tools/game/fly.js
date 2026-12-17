@@ -1261,7 +1261,7 @@ const FLY = ((t) => {
     gl.uniform4fv(un.shd, [1, SUNd[0], Math.max(SUNd[1], 0.22), SUNd[2]]);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
-    gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, k]); bind(R, R.cast); gl.drawArrays(gl.TRIANGLES, 0, R.cast[1]); drawTrees(R, L.trees);
+    gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, k]); bind(R, R.cast); gl.drawArrays(gl.TRIANGLES, 0, R.cast[1]); if (G0.A.lvl === 2) drawTrees(R, L.trees);
     gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.shd, [0, 0, 0, 0]);
   }
   // grass tufts beside the runways (High), swaying in the wind
@@ -1834,7 +1834,7 @@ const FLY = ((t) => {
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
     G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
   function frame(t) {
-    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden)) { G0.run = false; if (G0.au) G0.au.eg.gain.value = G0.au.hg.gain.value = 0; return; }
+    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden) || G0.offscreen) { G0.run = false; if (G0.au) G0.au.eg.gain.value = G0.au.hg.gain.value = 0; return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
     if (!G0.paused) {
       controls(dt); advance(G0.S, G0.ctl, dt);
@@ -1862,6 +1862,8 @@ const FLY = ((t) => {
     let live = document.getElementById('fly-live');
     if (!live) { live = document.createElement('div'); live.id = 'fly-live'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; document.body.appendChild(live); }
     G0.el.live = live;
+    // scrolled out of sight, the game stops drawing (and so stops using the battery) until it comes back into view
+    if (typeof IntersectionObserver !== 'undefined') { if (G0.io) G0.io.disconnect(); G0.io = new IntersectionObserver((es) => { G0.offscreen = !es[es.length - 1].isIntersecting; if (!G0.offscreen) go(); }); G0.io.observe(cv); }
     const box = cv.parentElement && cv.parentElement.querySelector('[data-fly-touch]'); if (box) wireTouch(box);
     const fx = cv.parentElement && cv.parentElement.querySelector('[data-fly-fsx]'); if (fx) fx.addEventListener('click', () => fullscreen());
     go();

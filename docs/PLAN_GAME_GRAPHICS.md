@@ -159,6 +159,12 @@ cards. A web page that opens in seconds on a phone cannot do that.
 | 6 | Shadow maps, larger terrain with levels of detail, village, roads, lake and river, second airfield, grass tufts | Scenery last, once the performance budget is known |
 | 7 (if needed) | Tuning on real phones, translations of the new words (TR, NL, DE), the About text | Polishing |
 
+What was built (all seven sessions shipped by 2026-12-17), where it differs from the plan above: shadows are the
+buildings and trees flattened along the sun's rays through the stencil (buildings on Medium, trees too on High), not
+shadow maps; clouds stay soft puffs with a fade when you fly into them, not ray-marched 3D clouds; there are no power
+lines. Session 7 added the About paragraph on the lessons and the game, stops drawing while the game is scrolled out
+of view, and keeps tree shadows to High.
+
 Each session adds its new words to `tools/i18n` (about 40–80 strings a session, mostly in sessions 2 and 5).
 Turkish terms checked in the DHMİ dictionary on 2026-12-17: crosswind "Yan Rüzgâr", visibility "Görüş", wind shear
 "Rüzgâr Kesmesi". DHMİ has no entry for gust or cloud base: use "ani rüzgâr (hamle)" and "bulut tabanı", the usual
