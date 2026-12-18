@@ -2387,3 +2387,201 @@ yoh1bu	Motorlucht die na de touchdown naar voren wordt gestuurd om het vliegtuig
 1qwgdfi	Aquaplaning
 1hajww	Wanneer een band op een laag water komt en zijn grip verliest. Het kan gebeuren bij hoge snelheid op een natte baan. Ook wel hydroplaning genoemd.
 1gptoic	De snelheid is in knopen en de bandenspanning p in psi. Het is een schatting voor een rollende band op staand water; een wiel dat nog niet draait, kan al bij lagere snelheid gaan glijden.
+4iwun0	IJs neemt {l} weg van de grootste lift die een vleugel kan maken. De overtreksnelheid met schone vleugel is {v} kt. Hoeveel is die nu?
+17hd50c	Een rotor bestrijkt {k} keer zoveel oppervlak en tilt hetzelfde gewicht. Hoe verandert het minimale vermogen om te hoveren?
+qzetx2	Het minimale vermogen gaat met één gedeeld door de wortel van het oppervlak: veel lucht langzaam verplaatsen kost minder vermogen.
+e06irx	IJs, regen en bliksem
+1qjxjv3	Water kouder dan ijs
+mnnlt4	De kleine druppels in een wolk kunnen ver onder 0 °C vloeibaar blijven. Als een vleugel ertegenaan vliegt, bevriezen ze binnen enkele ogenblikken op de voorrand.
+q8bg0t	Wat ijs doet
+19ej9dx	IJs verandert de vorm van de vleugel. Zelfs een ruwe laag als schuurpapier verstoort de gladde stroming. De vleugel maakt dan minder lift en meer weerstand, en overtrekt bij een hogere snelheid.
+1j8fzqc	IJs weghouden
+ppzl60	Veel jets blazen hete lucht uit de motoren door de voorranden van de vleugels. Veel turboprops hebben rubberen slangen die opzwellen en het ijs eraf breken. Propellers, voorruiten en pitotbuizen worden elektrisch verwarmd.
+iluonk	Schoon voor de start
+15mo0g6	Sneeuw en rijp worden er met warme vloeistof afgespoeld, en een dikkere vloeistof voorkomt een beperkte tijd dat nieuwe sneeuw blijft plakken. Duurt het te lang om bij de baan te komen, dan gaat het vliegtuig terug voor een nieuwe beurt.
+qqxbjw	Regen en hagel
+1j9z3kq	Straalmotoren worden getest met grote hoeveelheden water en hagel. Toch kun je onweersbuien het best mijden: de radar in de neus toont zware regen en de bemanning vliegt eromheen.
+rcwalh	Bliksem
+ypqreu	Een verkeersvliegtuig wordt gemiddeld ongeveer één keer per jaar geraakt. De stroom loopt langs de buitenkant van de metalen huid en gaat er weer af, dus de mensen binnen zijn veilig. Vliegtuigen van koolstofvezel hebben daarvoor een dun laagje metaal in de huid. Na de landing controleren technici het vliegtuig.
+rr57py	Opwarming aan de voorrand
+1anq4zo	delta T is ongeveer V kwadraat gedeeld door 2 c p
+xiakyw	Waar de lucht op de vleugel tot stilstand komt, wordt haar bewegingsenergie warmte. Een echte vleugel warmt iets minder op dan dit.
+nrkv4k	Opgevangen water
+1hcjr6g	m punt is w maal V maal E
+1ocui8a	Voor elke vierkante meter die naar de wind gekeerd is. E is het deel van de druppels dat de vleugel raakt; de rest wordt door de lucht eromheen gevoerd.
+1wnsfkx	Overtreksnelheid met ijs
+8l7wrq	V ijs is V S gedeeld door de wortel van 1 min het verlies
+1a3fpm	Het verlies is het deel van de grootste lift dat het ijs wegneemt. De snelheid gaat omhoog omdat er bij dezelfde snelheid minder lift overblijft.
+15jhs0t	Temperatuurstijging
+16ge799	Warmte om 1 kg lucht 1 °C op te warmen: 1.005
+td5mk5	Opgevangen water per seconde
+nv4d8z	Vloeibaar water in de wolk
+1bybriw	Deel van de druppels dat wordt opgevangen
+amee3w	Overtreksnelheid van de schone vleugel
+wc4ym1	Hoeveel lift ijs kan kosten: volgens de ijscursus van NASA voor piloten kan ijs zo ruw als middelgrof of grof schuurpapier de grootste lift met ongeveer 30% verminderen en de weerstand met ongeveer 40% verhogen. Daarom controleren piloten voor de start met eigen ogen op rijp, hoe dun die ook lijkt.
+8aytsx	Uitgewerkt voorbeeld: ijs in de kruisvlucht en tijdens de nadering
+1qv8s1d	In de kruisvlucht met 236 m/s warmt de lucht ongeveer 28 °C op waar ze op de vleugel tot stilstand komt. Bij −56,5 °C buiten is dat nog steeds ongeveer −29 °C: heel koud, maar zo hoog is er nauwelijks vloeibaar water.
+so0q09	Tijdens de nadering met 75 m/s is dat maar ongeveer 3 °C. In een wolk van −5 °C blijft de voorrand onder het vriespunt, dus er vormt zich ijs. IJsafzetting is vooral een probleem op lagere hoogte en bij lagere snelheden.
+6qnjnm	Neem een wolk met 0,3 g vloeibaar water per m³, een snelheid van 100 m/s en de helft van de druppels die de vleugel raakt: ṁ ≈ 0,015 kg/s, ongeveer 0,9 kg per minuut op elke vierkante meter die naar de wind gekeerd is.
+93szhe	Als ijs 30% van de grootste lift wegneemt, wordt een overtreksnelheid van 110 kt 110 ÷ √0,7 ≈ 131 kt.
+8urvwi	Een eenvoudige schatting om het idee te laten zien, niet om een vlucht mee te plannen.
+lhsdti	Buitentemperatuur
+1y7mn1o	Lift verloren door ijs
+g5o6nf	Temperatuur aan de voorrand
+1ieebgz	Hoger met
+urscfo	Onder het vriespunt aan de voorrand: in een wolk kan zich ijs vormen.
+1r13wmn	Boven het vriespunt aan de voorrand, dus daar zou zich geen ijs moeten vormen.
+c9wnit	NASA Glenn Research Center: Ground & In-Flight Icing (J. F. Van Zante)
+10i0qws	een cursus voor piloten; de cijfers over schuurpapier
+4uyege	FAA AC 91-74B: Pilot Guide: Flight in Icing Conditions
+wnossz	hoe ijs ontstaat en wat vliegtuigen ertegen doen
+1tkpbrc	Scientific American: What happens when lightning strikes an airplane?
+i3n9yj	hoe vaak het gebeurt en waar de stroom heen gaat
+3pshfe	Hoe kunnen wolkendruppels in een oogwenk op een vleugel bevriezen?
+128cz9d	Ze zijn al kouder dan 0 °C, maar nog vloeibaar.
+mgxcx0	De vleugel wordt expres gekoeld.
+lhf0xm	De motoren bevriezen ze.
+1y6njx8	Het zijn kleine hagelstenen.
+2hlzgn	Heel kleine druppels kunnen ver onder het vriespunt vloeibaar blijven tot ze iets raken.
+3fs0uc	Waarom is zelfs een dunne, ruwe laag ijs gevaarlijk?
+1yey9fg	Ze verstoort de luchtstroom, dus de vleugel verliest lift.
+ronevr	Alleen omdat ze zwaar is.
+omf5cw	Ze maakt het vliegtuig te snel.
+1bn8to5	Ze is niet gevaarlijk.
+1swowjd	IJs zo ruw als schuurpapier kan bijna een derde van de grootste lift wegnemen.
+1ed9zcd	Hoe verwijderen rubberen slangen ijs?
+1oieq5z	Ze zwellen op met lucht en breken het eraf.
+1w9smlv	Ze smelten het met hete olie.
+zo9fj3	Ze schrapen het eraf.
+xm9z12	Ze verven eroverheen.
+1pmgacb	Het gebroken ijs waait daarna weg.
+rpoufs	De bliksem slaat in op een verkeersvliegtuig. Waar gaat de stroom heen?
+30z647	Langs de buitenste huid en er weer af.
+162g58m	Door de cabine.
+1fkwkae	De brandstof in.
+14p0zgl	De accu’s in.
+1hy3qu8	De huid geleidt goed, dus de stroom heeft geen reden om naar binnen te gaan.
+14im9rz	Waarom wordt een vliegtuig soms twee keer ijsvrij gemaakt voor één vlucht?
+zi0zrj	De vloeistof beschermt maar een beperkte tijd.
+n9xt2n	Om meer geld te verdienen.
+2fna4h	Om de ramen te wassen.
+15xo1oz	Om het zwaarder te maken.
+llxag3	In vallende sneeuw raakt de vloeistof uitgewerkt, en de start moet met schone vleugels.
+2tpe1i	Hoe een helikopter vliegt
+3eh300	Vleugels die draaien
+12pions	Elk rotorblad is een smalle vleugel. Een vliegtuig moet vooruit bewegen om lift te maken; een helikopter beweegt in plaats daarvan zijn vleugels, dus hij kan recht omhoog en boven één plek blijven.
+o1foz4	Waarom er een staartrotor is
+8v6us6	De motor draait de rotor de ene kant op, dus de romp wil de andere kant op draaien. De kleine staartrotor duwt opzij om dat te stoppen. De pedalen veranderen die duw en draaien zo de neus.
+pwuxwz	Drie besturingen
+14k7h4o	De collective verandert de hoek van alle bladen tegelijk, om te stijgen of te dalen. De cyclic verandert de hoek van elk blad tijdens het ronddraaien; dat kantelt de rotor en de helikopter beweegt die kant op. De pedalen draaien de neus.
+1f1jepj	Vooruit vliegen
+1c6s9rd	Het blad dat naar voren gaat, krijgt snellere lucht dan het blad dat terugkomt, dus één kant zou meer lift geven. De bladen gaan op en neer aan scharnieren, of door te buigen, om dat gelijk te maken. Dit beperkt ook hoe snel een helikopter kan.
+xkshlr	Hoveren is hard werken
+1v06jju	Stil blijven hangen kost veel vermogen, want de rotor moet steeds lucht naar beneden duwen. Dicht bij de grond, of bij een gematigde snelheid vooruit, is minder nodig.
+15482ec	Als de motor stopt
+1n8qcv2	De piloot laat de collective meteen zakken. De lucht stroomt nu omhoog door de rotor en houdt hem draaiend, zoals een vallend esdoornzaadje. Vlak bij de grond trekt de piloot de hendel weer omhoog en gebruikt die draaiing om zacht te landen.
+h85o8i	Luchtsnelheid door de rotor
+8blh1d	v is de wortel van T gedeeld door 2 rho A
+1parsnu	Bij het hoveren is de trekkracht T gelijk aan het gewicht. Verder naar beneden beweegt de lucht uiteindelijk twee keer zo snel.
+1pr53kb	Het minimale vermogen om te hoveren
+19ffg3o	P is T maal v
+1j5vt3j	Een perfecte rotor zou alleen dit nodig hebben. Een echte heeft ook weerstand op zijn bladen en vraagt ongeveer P ÷ 0,7.
+166vsot	Koppel op de romp
+1d1921o	Q is P gedeeld door omega
+17t9sk	Een langzaam draaiende rotor heeft voor hetzelfde vermogen meer koppel nodig.
+1f0jr7t	Duwkracht van de staartrotor
+1w81lcz	F is Q gedeeld door l
+1b0c28h	Hoe verder de staartrotor naar achteren zit, hoe minder hij hoeft te duwen.
+1rtwfe5	Trekkracht van de rotor; bij het hoveren gelijk aan het gewicht
+13zpthi	Oppervlak dat de bladen bestrijken
+1jamndy	Vermogen
+1x6ilrl	Draaisnelheid van de rotor
+1a0k459	Afstand van de rotor tot de staartrotor
+zda12l	Autorotatie in woorden: de helikopter levert hoogte in, en de lucht die omhoog door de rotor komt, drijft hem aan, zodat de rotor op zijn normale toerental blijft. Hij daalt het langzaamst bij een gematigde snelheid vooruit, vaak rond 50 tot 60 kt, en sneller als hij recht naar beneden valt. Vlak bij de grond remt de piloot eerst af door de neus op te trekken en gebruikt dan de energie in de rotor om de landing te verzachten.
+hs8mij	Uitgewerkt voorbeeld: een helikopter van 3,5 t met een rotor van 11 m
+1ycnad9	Op zeeniveau bestrijkt de rotor 95 m² en moet hij 34,3 kN tillen: ongeveer 361 N op elke vierkante meter.
+8ay341	v ≈ √(34.300 ÷ (2 × 1,225 × 95)) ≈ 12 m/s door de rotor, en ongeveer 24 m/s verder naar beneden.
+1y5scku	Het minimale vermogen is ongeveer 417 kW. Met een echte rotor is het eerder 600 kW, en de staartrotor heeft ook nog wat nodig.
+116i4vx	Neem 390 omwentelingen per minuut, een ronde waarde voor dit formaat: het koppel is ongeveer 14,6 kN·m. Met de staartrotor 6,6 m naar achteren moet die met ongeveer 2,2 kN duwen.
+1ps7pfs	De bladtippen bewegen met ongeveer 225 m/s. Bij 240 km/h krijgt de tip die naar voren gaat lucht van 291 m/s en de tip die terugkomt 158 m/s: bij dezelfde hoek 3,4 keer zoveel lift. Dat moeten de scharnieren gelijkmaken.
+1r8zuz6	Een hoverende helikopter, ver van de grond. De waarden beginnen bij het uitgewerkte voorbeeld.
+rschoj	Met een echte rotor ongeveer
+gsik92	De ijlere lucht hier vraagt {p} meer vermogen dan op zeeniveau, en de motoren leveren minder.
+1tq26md	Een rotor die 20% breder is, zou {p} minder vermogen vragen. Daarom hebben helikopters lange bladen.
+f3902t	FAA: Helicopter Flying Handbook (FAA-H-8083-21)
+11a6jl1	hoe helikopters vliegen, de besturing en autorotatie
+1r15u1p	Hong Kong PolyU Virtual Lab: Rotorcraft
+1jjlwa5	de vergelijkingen voor het hoveren
+5n56f5	J. G. Leishman: Principles of Helicopter Aerodynamics (Cambridge University Press)
+1rfqpxf	hoe echte rotors zich verhouden tot de perfecte
+1b8rodu	Wat zou er gebeuren zonder staartrotor?
+vy1tgl	De romp zou de andere kant op draaien dan de hoofdrotor.
+opbi4i	De helikopter zou niet kunnen stijgen.
+1fza762	De hoofdrotor zou stoppen.
+1pxbw5	Er zou niets veranderen.
+i1xqkm	De motor duwt de rotor rond, en de rotor duwt terug op de romp.
+rfr5s6	Hoe begint een helikopter vooruit te bewegen?
+r2f7md	De rotor kantelt naar voren en een deel van de lift trekt hem vooruit.
+55410r	De staartrotor duwt hem.
+1jdvd6r	De motoren blazen naar achteren.
+5h84ix	Kleine wielen drijven hem aan.
+ccjuv0	De cyclic verandert de hoek van elk blad tijdens het ronddraaien, en dat kantelt de rotor.
+10171dl	De motor stopt tijdens de vlucht. Wat houdt de rotor draaiend?
+1et7r51	Lucht die er omhoog doorheen stroomt terwijl de helikopter daalt.
+dpk1xw	Een grote accu.
+1l244jy	Niets, hij stopt meteen.
+fe298c	De staartrotor.
+f5db4n	Dit heet autorotatie, en piloten oefenen het.
+bii46t	Welke hiervan vraagt het meeste vermogen?
+1hxqgd0	Hoog boven de grond hoveren.
+1smiuho	Met een gematigde snelheid vliegen.
+1wdt70u	Vlak boven de grond hoveren.
+1365dzn	Ze vragen allemaal evenveel.
+1ax8qx	Snelheid vooruit brengt verse lucht naar de rotor, en de grond helpt de lucht tegen te houden.
+11ur79k	Waarom kan een helikopter niet zo snel vliegen als een jet?
+1v3n2oc	De bladen die terugkomen krijgen te langzame lucht, en de bladen die naar voren gaan te snelle.
+10ley9t	Hij is te zwaar.
+18v6r5m	De deuren zouden opengaan.
+1pbe1lk	De staart is te lang.
+iqbqh9	Hoe sneller hij vliegt, hoe groter het verschil tussen de twee kanten van de rotor.
+1e5se8q	Vloeibaar, maar onder 0 °C
+99nt6o	Ze bevriezen op de voorrand
+gbir9l	Ruw ijs verstoort de stroming
+eva4sd	Minder lift
+qwav9o	Hete lucht uit de motoren
+kevk83	Rubberen slangen zwellen op
+sth6f6	Veel jets
+1c6cq3c	Veel turboprops
+a3io6e	Warme vloeistof spoelt het ijs weg
+xe07r	Het beschermt een beperkte tijd
+x2lqjr	De radar ziet de regen
+1sxdgev	De weg eromheen
+lh1qda	De stroom blijft in de huid
+jdfvcs	Binnen veilig
+r5f3cc	Een blad is een vleugel
+5usw5y	Lucht gaat naar beneden
+xem5w	De rotor draait
+lkma5a	De romp wil terugdraaien
+dr9o1q	De staartrotor duwt
+13yp4nh	Collective
+1draocy	Cyclic
+l975hs	Pedalen
+f739b8	De bladhoek verandert
+14c4mxk	Snellere lucht
+1rkcf0v	Langzamere lucht
+10q8hbn	Nodig vermogen
+9tm7q8	Steeds lucht naar beneden duwen
+1gq8xlp	Hoog
+1dcndpd	Laag
+1rjqz7e	Vooruit
+bo226z	Lucht stroomt omhoog
+1g23ywl	Als een esdoornzaadje
+630j4r	Onderkoeld water
+jt847x	Water dat nog vloeibaar is, hoewel het kouder is dan 0 °C. Kleine wolkendruppels doen dit vaak en bevriezen zodra ze iets raken, zoals een vleugel.
+z4dmey	Rubberen stroken langs de voorranden van vleugels en staart die met lucht worden opgeblazen om het ijs eraf te breken. Gebruikelijk op turboprops.
+6yls7v	Aftaplucht
+1p6z3t8	Hete, samengeperste lucht uit de compressor van een straalmotor. Ze houdt de vleugels ijsvrij en vult op veel vliegtuigen de cabine.
+1co9tks	De hendel bij de linkerhand van een helikopterpiloot. Hij verandert de hoek van alle hoofdrotorbladen tegelijk, om te stijgen of te dalen.
+1ivpgwe	De stuurknuppel voor een helikopterpiloot. Hij verandert de hoek van elk blad tijdens het ronddraaien, zodat de rotor kantelt en de helikopter die kant op beweegt.
+f4slqf	Grondeffect
+1n3zc09	Dicht bij de grond kan de lucht minder vrij naar beneden worden geduwd, dus een rotor of vleugel heeft minder vermogen nodig voor dezelfde lift.

@@ -217,6 +217,19 @@ has(lg.rows[0][1], '159 MJ', 'gear calculator energy'); has(lg.rows[1][1], '275'
 n++; assert.ok(lg.warn && !calc('gear', { v: 110 }).warn, 'aquaplaning warning only above the speed');
 has(calc('gear', { v: 110 }).say, 'below', 'below the aquaplaning speed');
 
+// Ice: the warming at the front edge and the stall speed with ice
+near(PHYS.ram(236), 27.7, 0.05, 'warming at 236 m/s'); near(PHYS.ram(75), 2.8, 0.05, 'warming at 75 m/s');
+n++; assert.equal(PHYS.ram(0), 0, 'no speed, no warming'); n++; assert.equal(PHYS.iceStall(110, 0), 110, 'no ice, same stall speed');
+near(PHYS.iceStall(110, 0.3), 131.5, 0.05, 'stall speed with 30% of the lift lost');
+n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice warning only below freezing');
+// Hovering
+{
+  const r = PHYS.hover(3500, 11, 0), big = PHYS.hover(3500, 22, 0), up = PHYS.hover(3500, 11, 3000);
+  near(r.A, 95.03, 0.01, 'rotor area'); near(r.load, 361.2, 0.3, 'load on the rotor'); near(r.v, 12.14, 0.02, 'air speed through the rotor');
+  near(r.p / 1000, 417, 1, 'least power'); near(r.real / 1000, 595, 2, 'real power'); near(r.p, 3500 * PHYS.g * r.v, 1e-6, 'power is thrust times speed');
+  near(big.p / r.p, 0.5, 1e-9, 'twice the diameter, half the power'); near(up.p / r.p, Math.sqrt(PHYS.rho(0) / PHYS.rho(3000)), 1e-9, 'power in thin air');
+}
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;
@@ -261,6 +274,8 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('engines', 'efficiency', { ve: 300 }), '91%', 'propulsive efficiency');
   has(right('instruments', 'airspeed', { v: 100, h: 3000 }), '116 kt', 'true airspeed question');
   has(right('gear', 'roll', { v: 135 }), '1,210 m', 'stopping distance question');
+  has(right('weather', 'stall speed', { v: 110, l: 30 }), '131 kt', 'stall speed with ice question');
+  has(right('heli', 'least power', { k: 2 }), '0.71', 'rotor area question');
 }
 // The Sources list: no link twice, every lesson's sources in it
 {

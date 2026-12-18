@@ -2387,3 +2387,201 @@ yoh1bu	Triebwerksluft, die nach dem Aufsetzen nach vorn gelenkt wird, um das Flu
 1qwgdfi	Aquaplaning
 1hajww	Wenn ein Reifen auf eine Wasserschicht aufschwimmt und seine Haftung verliert. Das kann bei hoher Geschwindigkeit auf nasser Piste passieren. Auch Hydroplaning genannt.
 1gptoic	Die Geschwindigkeit ist in Knoten und der Reifendruck p in psi. Es ist eine Schätzung für einen rollenden Reifen auf stehendem Wasser; ein Rad, das sich noch nicht dreht, kann schon bei geringerer Geschwindigkeit zu gleiten beginnen.
+4iwun0	Eis nimmt {l} des größten Auftriebs weg, den ein Flügel erzeugen kann. Die Abreißgeschwindigkeit mit sauberem Flügel ist {v} kt. Wie hoch ist sie jetzt?
+17hd50c	Ein Rotor überstreicht die {k}-fache Fläche und hebt dasselbe Gewicht. Wie ändert sich die kleinste Leistung zum Schweben?
+qzetx2	Die kleinste Leistung geht mit eins durch die Wurzel der Fläche: Viel Luft langsam zu bewegen braucht weniger Leistung.
+e06irx	Eis, Regen und Blitz
+1qjxjv3	Wasser, kälter als Eis
+mnnlt4	Die winzigen Tropfen in einer Wolke können weit unter 0 °C flüssig bleiben. Trifft ein Flügel auf sie, gefrieren sie in wenigen Augenblicken an seiner Vorderkante.
+q8bg0t	Was Eis anrichtet
+19ej9dx	Eis verändert die Form des Flügels. Schon eine raue Schicht wie Schleifpapier stört die glatte Strömung: Der Flügel erzeugt weniger Auftrieb und mehr Widerstand, und die Strömung reißt schon bei höherer Geschwindigkeit ab.
+1j8fzqc	Eis fernhalten
+ppzl60	Viele Jets blasen heiße Luft aus den Triebwerken durch die Vorderkanten der Flügel. Viele Turboprops haben Gummimatten, die sich aufblähen und das Eis absprengen. Propeller, Windschutzscheiben und Pitotrohre werden elektrisch beheizt.
+iluonk	Sauber vor dem Start
+15mo0g6	Schnee und Reif werden mit warmer Flüssigkeit abgewaschen, und eine dickere Flüssigkeit verhindert für begrenzte Zeit, dass neuer Schnee haften bleibt. Dauert der Weg zur Startbahn zu lange, kehrt das Flugzeug um und wird noch einmal enteist.
+qqxbjw	Regen und Hagel
+1j9z3kq	Strahltriebwerke werden mit großen Mengen Wasser und Hagel getestet. Trotzdem meidet man Gewitter besser: Das Radar in der Nase zeigt starken Regen, und die Besatzung fliegt darum herum.
+rcwalh	Blitz
+ypqreu	Ein Verkehrsflugzeug wird im Durchschnitt etwa einmal im Jahr getroffen. Der Strom fließt außen an der Metallhaut entlang und wieder ab, deshalb sind die Menschen im Inneren sicher. Flugzeuge aus Kohlefaser haben dafür eine dünne Metallschicht in der Haut. Nach der Landung prüfen Techniker das Flugzeug.
+rr57py	Erwärmung an der Vorderkante
+1anq4zo	Delta T ist ungefähr V Quadrat geteilt durch 2 c p
+xiakyw	Wo die Luft am Flügel zum Stillstand kommt, wird ihre Bewegungsenergie zu Wärme. Ein echter Flügel erwärmt sich etwas weniger.
+nrkv4k	Aufgefangenes Wasser
+1hcjr6g	m Punkt gleich w mal V mal E
+1ocui8a	Für jeden Quadratmeter, der zum Wind zeigt. E ist der Anteil der Tropfen, die den Flügel treffen; den Rest trägt die Luft um ihn herum.
+1wnsfkx	Abreißgeschwindigkeit mit Eis
+8l7wrq	V Eis gleich V S geteilt durch die Wurzel aus 1 minus Verlust
+1a3fpm	Der Verlust ist der Anteil des größten Auftriebs, den das Eis wegnimmt. Die Geschwindigkeit steigt, weil bei gleichem Tempo weniger Auftrieb übrig bleibt.
+15jhs0t	Temperaturanstieg
+16ge799	Wärme, um 1 kg Luft um 1 °C zu erwärmen: 1.005
+td5mk5	Aufgefangenes Wasser pro Sekunde
+nv4d8z	Flüssiges Wasser in der Wolke
+1bybriw	Anteil der aufgefangenen Tropfen
+amee3w	Abreißgeschwindigkeit des sauberen Flügels
+wc4ym1	Wie viel Auftrieb Eis kosten kann: Laut dem NASA-Vereisungskurs für Piloten kann Eis, so rau wie mittleres oder grobes Schleifpapier, den größten Auftrieb um etwa 30 % senken und den Widerstand um etwa 40 % erhöhen. Deshalb prüfen Piloten vor dem Start mit eigenen Augen, ob Reif da ist, so dünn er auch aussieht.
+8aytsx	Rechenbeispiel: Eis im Reiseflug und im Anflug
+1qv8s1d	Im Reiseflug mit 236 m/s erwärmt sich die Luft um etwa 28 °C, wo sie am Flügel zum Stillstand kommt. Bei −56,5 °C draußen sind das immer noch etwa −29 °C: sehr kalt, aber so hoch oben gibt es kaum flüssiges Wasser.
+so0q09	Im Anflug mit 75 m/s sind es nur etwa 3 °C. In einer Wolke mit −5 °C bleibt die Vorderkante unter dem Gefrierpunkt, also bildet sich Eis. Vereisung ist vor allem weiter unten und bei geringerem Tempo ein Problem.
+6qnjnm	Nimm eine Wolke mit 0,3 g flüssigem Wasser pro m³, ein Tempo von 100 m/s und die Hälfte der Tropfen aufgefangen: ṁ ≈ 0,015 kg/s, etwa 0,9 kg pro Minute auf jedem Quadratmeter, der zum Wind zeigt.
+93szhe	Nimmt Eis 30 % des größten Auftriebs weg, werden aus einer Abreißgeschwindigkeit von 110 kt 110 ÷ √0,7 ≈ 131 kt.
+8urvwi	Eine einfache Schätzung, die das Prinzip zeigt, nicht zum Planen eines Flugs.
+lhsdti	Außentemperatur
+1y7mn1o	Durch Eis verlorener Auftrieb
+g5o6nf	Temperatur an der Vorderkante
+1ieebgz	Höher um
+urscfo	Unter dem Gefrierpunkt an der Vorderkante: In einer Wolke kann sich Eis bilden.
+1r13wmn	Über dem Gefrierpunkt an der Vorderkante, dort sollte sich also kein Eis bilden.
+c9wnit	NASA Glenn Research Center: Ground & In-Flight Icing (J. F. Van Zante)
+10i0qws	ein Kurs für Piloten; die Zahlen zum Schleifpapier
+4uyege	FAA AC 91-74B: Pilot Guide: Flight in Icing Conditions
+wnossz	wie Eis entsteht und was Flugzeuge dagegen tun
+1tkpbrc	Scientific American: What happens when lightning strikes an airplane?
+i3n9yj	wie oft es passiert und wohin der Strom fließt
+3pshfe	Wie können Wolkentropfen in einem Augenblick am Flügel gefrieren?
+128cz9d	Sie sind schon kälter als 0 °C, aber noch flüssig.
+mgxcx0	Der Flügel wird absichtlich gekühlt.
+lhf0xm	Die Triebwerke frieren sie ein.
+1y6njx8	Es sind kleine Hagelkörner.
+2hlzgn	Sehr kleine Tropfen können weit unter dem Gefrierpunkt flüssig bleiben, bis sie etwas berühren.
+3fs0uc	Warum ist schon eine dünne, raue Eisschicht gefährlich?
+1yey9fg	Sie stört die Strömung, und der Flügel verliert Auftrieb.
+ronevr	Nur weil sie schwer ist.
+omf5cw	Sie macht das Flugzeug zu schnell.
+1bn8to5	Sie ist nicht gefährlich.
+1swowjd	Eis, so rau wie Schleifpapier, kann fast ein Drittel des größten Auftriebs wegnehmen.
+1ed9zcd	Wie entfernen Gummimatten das Eis?
+1oieq5z	Sie blähen sich mit Luft auf und sprengen es ab.
+1w9smlv	Sie schmelzen es mit heißem Öl.
+zo9fj3	Sie kratzen es ab.
+xm9z12	Sie übermalen es.
+1pmgacb	Das gebrochene Eis trägt dann der Fahrtwind fort.
+rpoufs	Ein Blitz trifft ein Verkehrsflugzeug. Wohin fließt der Strom?
+30z647	An der Außenhaut entlang und wieder ab.
+162g58m	Durch die Kabine.
+1fkwkae	In den Treibstoff.
+14p0zgl	In die Batterien.
+1hy3qu8	Die Haut leitet gut, der Strom hat also keinen Grund, nach innen zu fließen.
+14im9rz	Warum wird ein Flugzeug manchmal vor einem Flug zweimal enteist?
+zi0zrj	Die Flüssigkeit schützt nur für begrenzte Zeit.
+n9xt2n	Um mehr Geld zu verdienen.
+2fna4h	Um die Fenster zu waschen.
+15xo1oz	Um es schwerer zu machen.
+llxag3	Bei Schneefall verbraucht sich die Flüssigkeit, und gestartet wird nur mit sauberen Flügeln.
+2tpe1i	Wie ein Hubschrauber fliegt
+3eh300	Flügel, die sich drehen
+12pions	Jedes Rotorblatt ist ein schmaler Flügel. Ein Flugzeug muss vorwärtsfliegen, um Auftrieb zu erzeugen; ein Hubschrauber bewegt stattdessen seine Flügel. So kann er senkrecht steigen und über einer Stelle bleiben.
+o1foz4	Warum es einen Heckrotor gibt
+8v6us6	Der Motor dreht den Rotor in eine Richtung, also will sich der Rumpf in die andere drehen. Der kleine Heckrotor drückt seitlich dagegen. Die Pedale ändern diesen Druck und drehen so die Nase.
+pwuxwz	Drei Steuerungen
+14k7h4o	Der Pitchhebel (Collective) ändert den Winkel aller Blätter gemeinsam, um zu steigen oder zu sinken. Der Steuerknüppel (Cyclic) ändert den Winkel jedes Blatts während des Umlaufs; das neigt den Rotor, und der Hubschrauber fliegt dorthin. Die Pedale drehen die Nase.
+1f1jepj	Vorwärtsflug
+1c6s9rd	Das vorlaufende Blatt trifft auf schnellere Luft als das rücklaufende, also würde eine Seite mehr Auftrieb erzeugen. Die Blätter gleichen das aus, indem sie an Gelenken oder durch Biegen auf und ab schlagen. Das begrenzt auch, wie schnell ein Hubschrauber fliegen kann.
+xkshlr	Schweben ist Schwerarbeit
+1v06jju	Stillstehen kostet viel Leistung, denn der Rotor muss ständig Luft nach unten drücken. Nahe am Boden oder bei mäßigem Tempo vorwärts braucht er weniger.
+15482ec	Wenn der Motor ausfällt
+1n8qcv2	Der Pilot senkt sofort den Pitchhebel. Nun strömt die Luft von unten durch den Rotor und hält ihn in Drehung, wie bei einem fallenden Ahornsamen. Kurz über dem Boden zieht der Pilot den Hebel wieder hoch und nutzt diesen Schwung, um sanft zu landen.
+h85o8i	Luftgeschwindigkeit durch den Rotor
+8blh1d	v gleich Wurzel aus T geteilt durch 2 rho A
+1parsnu	Im Schwebeflug ist der Schub T gleich dem Gewicht. Weiter unten ist die Luft am Ende doppelt so schnell.
+1pr53kb	Die kleinste Leistung zum Schweben
+19ffg3o	P gleich T mal v
+1j5vt3j	Ein perfekter Rotor bräuchte nur das. Ein echter hat auch Widerstand an den Blättern und braucht etwa P ÷ 0,7.
+166vsot	Drehmoment am Rumpf
+1d1921o	Q gleich P geteilt durch Omega
+17t9sk	Ein langsam drehender Rotor braucht für dieselbe Leistung mehr Drehmoment.
+1f0jr7t	Schub des Heckrotors
+1w81lcz	F gleich Q geteilt durch l
+1b0c28h	Je weiter hinten der Heckrotor sitzt, desto weniger muss er drücken.
+1rtwfe5	Schub des Rotors; im Schwebeflug gleich dem Gewicht
+13zpthi	Von den Blättern überstrichene Fläche
+1jamndy	Leistung
+1x6ilrl	Drehgeschwindigkeit des Rotors
+1a0k459	Abstand vom Rotor zum Heckrotor
+zda12l	Autorotation in Worten: Der Hubschrauber gibt Höhe auf, und die von unten durch den Rotor strömende Luft treibt ihn an, sodass der Rotor seine normale Drehzahl behält. Am langsamsten sinkt er bei mäßigem Vorwärtstempo, oft um 50 bis 60 kt, und schneller, wenn er senkrecht fällt. Kurz über dem Boden bremst der Pilot zuerst ab, indem er die Nase hebt, und nutzt dann die im Rotor gespeicherte Energie, um die Landung abzufedern.
+hs8mij	Rechenbeispiel: ein Hubschrauber mit 3,5 t und 11-m-Rotor
+1ycnad9	Auf Meereshöhe überstreicht der Rotor 95 m² und muss 34,3 kN heben: etwa 361 N auf jedem Quadratmeter.
+8ay341	v ≈ √(34.300 ÷ (2 × 1,225 × 95)) ≈ 12 m/s durch den Rotor und etwa 24 m/s weiter unten.
+1y5scku	Die kleinste Leistung ist etwa 417 kW. Mit einem echten Rotor sind es eher 600 kW, und der Heckrotor braucht noch etwas dazu.
+116i4vx	Nimm 390 Umdrehungen pro Minute, einen runden Wert für diese Größe: Das Drehmoment ist etwa 14,6 kN·m. Sitzt der Heckrotor 6,6 m weiter hinten, muss er mit etwa 2,2 kN drücken.
+1ps7pfs	Die Blattspitzen bewegen sich mit etwa 225 m/s. Bei 240 km/h trifft die vorlaufende Spitze auf Luft mit 291 m/s und die rücklaufende mit 158 m/s: bei gleichem Winkel der 3,4-fache Auftrieb. Das müssen die Gelenke ausgleichen.
+1r8zuz6	Ein Hubschrauber im Schwebeflug, weit über dem Boden. Die Werte beginnen beim Rechenbeispiel.
+rschoj	Mit einem echten Rotor etwa
+gsik92	Die dünnere Luft hier braucht {p} mehr Leistung als auf Meereshöhe, und die Motoren liefern weniger.
+1tq26md	Ein 20 % breiterer Rotor bräuchte {p} weniger Leistung. Deshalb haben Hubschrauber lange Blätter.
+f3902t	FAA: Helicopter Flying Handbook (FAA-H-8083-21)
+11a6jl1	wie Hubschrauber fliegen, die Steuerung und Autorotation
+1r15u1p	Hong Kong PolyU Virtual Lab: Rotorcraft
+1jjlwa5	die Gleichungen für den Schwebeflug
+5n56f5	J. G. Leishman: Principles of Helicopter Aerodynamics (Cambridge University Press)
+1rfqpxf	wie echte Rotoren im Vergleich zum perfekten abschneiden
+1b8rodu	Was würde ohne Heckrotor passieren?
+vy1tgl	Der Rumpf würde sich entgegengesetzt zum Hauptrotor drehen.
+opbi4i	Der Hubschrauber könnte nicht steigen.
+1fza762	Der Hauptrotor würde stehen bleiben.
+1pxbw5	Nichts würde sich ändern.
+i1xqkm	Der Motor dreht den Rotor, und der Rotor drückt auf den Rumpf zurück.
+rfr5s6	Wie beginnt ein Hubschrauber, vorwärtszufliegen?
+r2f7md	Der Rotor neigt sich nach vorn, und ein Teil seines Auftriebs zieht ihn vorwärts.
+55410r	Der Heckrotor schiebt ihn.
+1jdvd6r	Die Motoren blasen nach hinten.
+5h84ix	Kleine Räder treiben ihn an.
+ccjuv0	Der Steuerknüppel ändert den Winkel jedes Blatts während des Umlaufs, und das neigt den Rotor.
+10171dl	Der Motor fällt im Flug aus. Was hält den Rotor in Drehung?
+1et7r51	Luft, die beim Sinken von unten durch ihn strömt.
+dpk1xw	Eine große Batterie.
+1l244jy	Nichts, er bleibt sofort stehen.
+fe298c	Der Heckrotor.
+f5db4n	Das heißt Autorotation, und Piloten üben es.
+bii46t	Was davon braucht die meiste Leistung?
+1hxqgd0	Hoch über dem Boden schweben.
+1smiuho	Mit mäßigem Tempo fliegen.
+1wdt70u	Knapp über dem Boden schweben.
+1365dzn	Alle brauchen gleich viel.
+1ax8qx	Vorwärtstempo bringt dem Rotor frische Luft, und der Boden hilft, die Luft zu stützen.
+11ur79k	Warum kann ein Hubschrauber nicht so schnell fliegen wie ein Jet?
+1v3n2oc	Die rücklaufenden Blätter treffen auf zu langsame Luft und die vorlaufenden auf zu schnelle.
+10ley9t	Er ist zu schwer.
+18v6r5m	Die Türen würden aufgehen.
+1pbe1lk	Das Heck ist zu lang.
+iqbqh9	Je schneller er fliegt, desto größer wird der Unterschied zwischen den beiden Seiten des Rotors.
+1e5se8q	Flüssig, aber unter 0 °C
+99nt6o	Sie gefrieren am Flügel
+gbir9l	Raues Eis stört die Strömung
+eva4sd	Weniger Auftrieb
+qwav9o	Heiße Triebwerksluft
+kevk83	Gummimatten blähen sich auf
+sth6f6	Viele Jets
+1c6cq3c	Viele Turboprops
+a3io6e	Warme Flüssigkeit wäscht das Eis ab
+xe07r	Sie schützt für begrenzte Zeit
+x2lqjr	Das Radar sieht den Regen
+1sxdgev	Der Weg außen herum
+lh1qda	Der Strom bleibt in der Haut
+jdfvcs	Innen sicher
+r5f3cc	Ein Blatt ist ein Flügel
+5usw5y	Luft wird nach unten gedrückt
+xem5w	Der Rotor dreht sich
+lkma5a	Der Rumpf will zurückdrehen
+dr9o1q	Der Heckrotor drückt
+13yp4nh	Collective
+1draocy	Cyclic
+l975hs	Pedale
+f739b8	Der Blattwinkel ändert sich
+14c4mxk	Schnellere Luft
+1rkcf0v	Langsamere Luft
+10q8hbn	Nötige Leistung
+9tm7q8	Ständig Luft nach unten drücken
+1gq8xlp	Hoch
+1dcndpd	Bodennah
+1rjqz7e	Vorwärts
+bo226z	Luft strömt nach oben
+1g23ywl	Wie ein Ahornsamen
+630j4r	Unterkühltes Wasser
+jt847x	Wasser, das noch flüssig ist, obwohl es kälter als 0 °C ist. Bei kleinen Wolkentropfen kommt das oft vor; sie gefrieren, sobald sie etwas berühren, etwa einen Flügel.
+z4dmey	Gummistreifen an den Vorderkanten von Flügeln und Leitwerk, die mit Luft aufgeblasen werden, um das Eis abzusprengen. Üblich bei Turboprops.
+6yls7v	Zapfluft
+1p6z3t8	Heiße, verdichtete Luft aus dem Verdichter eines Strahltriebwerks. Sie hält die Flügel eisfrei und füllt bei vielen Flugzeugen die Kabine.
+1co9tks	Der Hebel an der linken Hand des Hubschrauberpiloten (Pitchhebel). Er ändert den Winkel aller Hauptrotorblätter gleichzeitig, um zu steigen oder zu sinken.
+1ivpgwe	Der Knüppel vor dem Hubschrauberpiloten. Er ändert den Winkel jedes Blatts während des Umlaufs, sodass sich der Rotor neigt und der Hubschrauber dorthin fliegt.
+f4slqf	Bodeneffekt
+1n3zc09	Nahe am Boden kann die Luft nicht so frei nach unten ausweichen, deshalb braucht ein Rotor oder Flügel weniger Leistung für denselben Auftrieb.
