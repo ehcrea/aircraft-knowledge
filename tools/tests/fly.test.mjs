@@ -291,4 +291,20 @@ for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
   n++; assert.ok(SC.roads.every((P) => P.every(([x, z]) => Math.abs(z) > 20 || x < -460 || x > 1240) && P.every(([x, z]) => { const ex = x - R2.c[0], ez = z - R2.c[1], al = Math.abs(ex * R2.d[0] + ez * R2.d[1]), ac = Math.abs(-ex * R2.d[1] + ez * R2.d[0]); return al > 560 || ac > 20; })), 'no road crosses a runway');
 }
 
+// The approach: the 3° path, the four lights, and which side the centre line is on
+{
+  const at = (x, h, z = 0) => { const S = F.newState('final'); S.p = [x, h, z]; return F.approach(S); }, is = (a, b, w) => { n++; assert.equal(a, b, w); };
+  const A = F.approach(F.newState('final'));
+  is(A.id, '09', 'the final approach is to runway 09'); is(A.say, 'on', 'it starts on the path'); is(A.white.filter(Boolean).length, 2, 'two white, two red');
+  within(A.ang, 2.83, 3.17, 'the angle of the path'); near(A.d, 2740, 1, 'the distance to the aiming point');
+  const h = (deg, x = -2000) => (40 - x) * Math.tan(deg * Math.PI / 180);
+  for (const [deg, w, say] of [[2, 0, 'lo'], [2.7, 1, 'on'], [3, 2, 'on'], [3.3, 3, 'on'], [4, 4, 'hi']]) { const a = at(-2000, h(deg)); is(a.white.filter(Boolean).length, w, `${w} white at ${deg}°`); is(a.say, say, `${say} at ${deg}°`); }
+  is(at(-2000, h(3), 200).say, 'L', 'right of the centre line: it is to the left'); is(at(-2000, h(3), -200).say, 'R', 'and the other way round');
+  is(F.approach(F.newState('air')), null, 'nothing to say high above the field'); is(F.approach(F.newState('runway')), null, 'nor on the ground');
+  is(at(1500, 100), null, 'nor flying away from the runway'); is(at(-2000, h(3), 1500), null, 'nor far to the side');
+  // the other runway, from the north-east: 22
+  const a = 40 * Math.PI / 180, dir = [Math.sin(a), -Math.cos(a)], S = F.newState('final'), k = 450 + 2000; S.p = [6800 + dir[0] * k, 105, -4600 + dir[1] * k]; S.v = [-dir[0] * 33, -1.7, -dir[1] * 33];
+  const B = F.approach(S); is(B && B.id, '22', 'the approach to 22'); near(B.lat, 0, 0.5, 'on its centre line'); near(B.d, 2000, 1, 'at its distance');
+}
+
 console.log(`fly: ${n} checks passed`);

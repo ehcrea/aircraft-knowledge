@@ -281,6 +281,29 @@ const FLY = ((t) => {
     if (r.vs < -1.5) return thr < 0.08 ? 'glide' : 'descend';
     return 'level';
   }
+  // ---------------- the approach: where the plane is against the 3° path to the runway it is heading for, or null.
+  // d: to the aiming point, 100 m past the runway's start; lat: to the right of the centre line; ang: the angle of the
+  // path it is on. say: 'on', 'hi', 'lo', or 'L' and 'R' when the centre line is to the left or right.
+  // Beside the aiming point stand four lights (a PAPI): each shows white from above its own angle and red from below,
+  // so two white and two red is the 3° path.
+  const PAPI = [2.5, 2.83, 3.17, 3.5], AIM = 100; // from the outer light to the one nearest the runway
+  const papiWhite = (ang) => PAPI.map((a) => ang > a);
+  const ends = () => RWYS.flatMap((RW) => [0, 1].map((e) => { const sg = e ? -1 : 1, T = e ? RW.B : RW.A, dir = mul(RW.dir, sg), right = mul(RW.right, sg);
+    return { id: RW.ids[e], hdg: (RW.hdg + 180 * e) % 360, dir, right, w: RW.w, aim: add(T, mul(dir, AIM)) }; }));
+  const fromEnd = (S, E) => { const u = add(S.p, mul(E.aim, -1)), d = -(u[0] * E.dir[0] + u[2] * E.dir[2]), lat = u[0] * E.right[0] + u[2] * E.right[2];
+    return { d, lat, ang: Math.atan2(u[1], d) * 180 / Math.PI }; };
+  function approach(S) {
+    const r = read(S); let best = null;
+    if (S.mode !== 'fly' || r.ground || r.h < 15 || r.vs > 1.5) return null;
+    for (const E of ends()) {
+      const { d, lat, ang } = fromEnd(S, E), off = adiff(r.trk, E.hdg);
+      if (d < 150 || d > 6000 || Math.abs(off) > 40 || Math.abs(lat) > Math.max(120, 0.25 * d) || ang < 0.7 || ang > 9 || (best && best.d < d)) continue;
+      // already turned towards the centre line: no need to say so
+      const aside = Math.abs(lat) > Math.max(12, d * 0.044) && -Math.sign(lat) * off < 4;
+      best = { id: E.id, d, lat, ang, white: papiWhite(ang), say: ang < 2 ? 'lo' : aside ? (lat > 0 ? 'L' : 'R') : ang > PAPI[3] ? 'hi' : ang < PAPI[0] ? 'lo' : 'on' };
+    }
+    return best;
+  }
   // ---------------- exercises: each sets the plane up and has three steps, checked in order; no scores or timers
   // A step's check gets the state S, the controls C, read(S) as r, and m, the exercise's own memory.
   const held = (m, k, ok, t, secs) => { if (!ok) { m[k] = null; return false; } if (m[k] == null) m[k] = t; return t - m[k] >= secs; };
@@ -344,7 +367,7 @@ const FLY = ((t) => {
     X.i++; X.m.turned = 0; if (X.i >= X.def.steps.length) X.done = true;
     return true;
   }
-  const sim = { todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  const sim = { approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -1219,7 +1242,11 @@ const FLY = ((t) => {
     }
     if (G0.cam === 2) { want = add(S.p, add(mul(side, -24), [0, 3, 0])); at = add(S.p, mul(fh, 2)); }
     else if (G0.cam === 3) { want = add(S.p, add(mul(fh, -34), [0, 9, 0])); at = add(S.p, mul(fh, 8)); }
-    else { want = add(S.p, add(mul(fh, -13), [0, 3.6 - f[1] * 4, 0])); at = add(S.p, add(mul(fh, 5), [0, 1, 0])); }
+    else {
+      // from behind; on the way in to land it rises a little, so the runway shows above the plane
+      const u = G0.apUp = (G0.apUp || 0) + ((G0.apOn ? 1 : 0) - (G0.apUp || 0)) * (1 - Math.exp(-dt * 0.8));
+      want = add(S.p, add(mul(fh, -13), [0, 3.6 + 2.6 * u - f[1] * 4, 0])); at = add(S.p, add(mul(fh, 5), [0, 1 + 1.8 * u, 0]));
+    }
     const k = G0.eye ? 1 - Math.exp(-dt * (STILL ? 2.5 : 5)) : 1;
     G0.eye = G0.eye ? add(G0.eye, mul(sub(want, G0.eye), k)) : want;
     G0.eye[1] = Math.max(G0.eye[1], ground(G0.eye[0], G0.eye[2]) + 1.5);
@@ -1366,6 +1393,28 @@ const FLY = ((t) => {
     gl.disableVertexAttribArray(Lm.a); gl.disableVertexAttribArray(Lm.c);
     gl.depthMask(true); gl.disable(gl.BLEND); gl.useProgram(R.pr);
   }
+  // the four approach lights left of each runway's aiming point, seen from in front, by day too: a dark spot first, so
+  // the red shows against bright ground, then the light itself
+  function drawPapi(R, S, VP, eye, fog) {
+    const { gl } = R, Lm = R.lamps; if (!Lm) return; const D = [], B = [];
+    for (const E of ends()) {
+      const { d, ang } = fromEnd(S, E); if (d < 0 || d > 7000) continue;
+      papiWhite(ang).forEach((w, k) => { const q = add(E.aim, mul(E.right, -(E.w / 2 + 10 + (3 - k) * 9)));
+        B.push(q[0], 1, q[2], 1, 1, 1, 12); D.push(q[0], 1, q[2], ...(w ? [1, 1, 0.95] : [1, 0.06, 0.04]), 10); });
+    }
+    if (!D.length) return;
+    gl.useProgram(Lm.p); for (const a in R.at) gl.disableVertexAttribArray(R.at[a]);
+    gl.uniformMatrix4fv(Lm.u.VP, false, VP); gl.uniform3fv(Lm.u.eye, eye); gl.uniform1f(Lm.u.ps, G0.dpr); gl.uniform1f(Lm.u.fog, fog * 1.6); gl.uniform1f(Lm.u.mx, Math.min(Lm.mx, 20 * G0.dpr));
+    gl.enable(gl.BLEND); gl.depthMask(false); gl.bindBuffer(gl.ARRAY_BUFFER, Lm.plane);
+    gl.enableVertexAttribArray(Lm.a); gl.enableVertexAttribArray(Lm.c);
+    for (const [P, dark] of [[B, 1], [D, 0]]) {
+      if (dark) gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR); else gl.blendFunc(gl.ONE, gl.ONE);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(P), gl.DYNAMIC_DRAW);
+      gl.vertexAttribPointer(Lm.a, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(Lm.c, 4, gl.FLOAT, false, 28, 12); gl.drawArrays(gl.POINTS, 0, P.length / 7);
+    }
+    gl.disableVertexAttribArray(Lm.a); gl.disableVertexAttribArray(Lm.c);
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.useProgram(R.pr);
+  }
   // inside a cloud, or the cloud deck, everything fades into grey: how deep in (0 to 1) the camera is
   function inCloud(eye, W) {
     let k = W.deck ? sstep(0, 25, 45 - Math.abs(eye[1] - W.deck - 20)) : 0;
@@ -1471,7 +1520,7 @@ const FLY = ((t) => {
       gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     // the plane, its moving surfaces, and its edge lines
-    if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); hud(true); debug(R); return; }
+    if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawPapi(R, S, VP, C.eye, WXU[2]); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); hud(true); debug(R); return; }
     gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N); gl.uniform1f(un.spec, 0.35);
     bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -1482,7 +1531,7 @@ const FLY = ((t) => {
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
-    drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], true);
+    drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], true); drawPapi(R, S, VP, C.eye, WXU[2]);
     drawRain(R, S, C.eye, W, G0.A.lvl, dt);
     finish(R, w, h); hud(false); debug(R);
   }
@@ -1532,6 +1581,11 @@ const FLY = ((t) => {
     const out = []; let line = '';
     for (const word of text.split(' ')) { const tst = line ? line + ' ' + word : word; if (line && c.measureText(tst).width > maxW) { out.push(line); line = word; } else line = tst; }
     if (line) out.push(line); return out;
+  }
+  // the cross in the box's corner, which leaves the exercise: a real button, kept where the box is drawn
+  function freeAt(x, y) {
+    const b = G0.el && G0.el.free; if (!b) return; const set = (k, v) => { if (b.style[k] !== v) b.style[k] = v; };
+    set('display', x == null ? 'none' : 'flex'); if (x != null) { set('left', Math.round(x) + 'px'); set('top', Math.round(y) + 'px'); }
   }
   function hud(cockpit) {
     const ui = G0.ui, S = G0.S; if (!ui) return;
@@ -1637,30 +1691,59 @@ const FLY = ((t) => {
     else if (G0.paused) msg = L.paused;
     if (msg && warn) say(msg); else if (!msg) G0.said.msg = '';
     let wy = top ? SH + 10 : 10; const Wd = G0.what, LM = G0.el && G0.el.qm ? 66 : 12;
-    const X = G0.ex, T = G0.exText;
+    const X = G0.ex, T = G0.exText; if (!X || !T) freeAt(null);
     if (X && T) {
-      let body = X.done ? T.done : T.stepOf[X.i] + ': ' + T.steps[X.i]; const head = T.title;
+      // the title, a mark for each step (a tick when done, filled for the one now, a ring for the next), and what to do;
+      // on a narrow picture the marks take a line of their own
+      const maxW = Math.min(W - (G0.rm || 12) - LM, 520), wide = maxW >= 400, X1 = 34;
+      let body = X.done ? T.done : (wide ? T.stepOf[X.i] + ': ' : '') + T.steps[X.i]; const head = T.title;
       if (X.id === 'mist' && !X.done && S.p[0] < 40) { const d = (40 - S.p[0]) / 1000, pm = d * 1000 * Math.tan(3 * Math.PI / 180);
         body += ' · ' + L.gp.replace('{d}', d.toFixed(1).replace('.', L.dec)).replace('{m}', Math.round(pm)).replace('{f}', Math.round(pm * 3.281 / 10) * 10); }
       c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT;
-      const maxW = Math.min(W - (G0.rm || 12) - LM, 520), ls = wrap(c, body, maxW - 24), bh = 26 + ls.length * 19 + 10;
+      const ls = wrap(c, body, maxW - 24 - (wide ? X1 : 0)), top2 = wide ? 26 : 50, bh = top2 + ls.length * 19 + 10, N = T.steps.length;
       c.fillStyle = X.done ? 'rgba(47,111,62,.94)' : 'rgba(11,34,51,.88)'; rr(c, LM, wy, maxW, bh, 10); c.fill();
-      c.fillStyle = '#F5C38A'; c.font = '700 ' + (small ? 11 : 12) + 'px ' + FONT; c.fillText(head.toUpperCase(), LM + 12, wy + 16, maxW - 24);
-      c.fillStyle = '#FFFDF8'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; ls.forEach((l, i) => c.fillText(l, LM + 12, wy + 36 + i * 19));
+      c.fillStyle = '#F5C38A'; c.font = '700 ' + (small ? 11 : 12) + 'px ' + FONT; c.fillText(head.toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en'), LM + 12, wy + 16, maxW - 24 - X1 - (wide ? N * 21 + 8 : 0));
+      c.fillStyle = '#FFFDF8'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; ls.forEach((l, i) => c.fillText(l, LM + 12, wy + top2 + 10 + i * 19));
+      // a step just done: for a moment its mark grows and the box has a green edge (the edge alone, for less motion)
+      const age = G0.tick ? (performance.now() - G0.tick) / 1600 : 1, mx = wide ? LM + maxW - 12 - X1 - N * 21 + 10 : LM + 21, my = wide ? wy + 16 : wy + 38;
+      for (let k = 0; k < N; k++) {
+        const ok = k < X.i || X.done, cur = !ok && k === X.i, R = 8 * (ok && k === X.i - 1 && age < 1 && !STILL ? 1 + 0.45 * Math.sin(Math.PI * Math.min(1, age * 2)) : 1), x = mx + k * 21;
+        c.beginPath(); c.arc(x, my, R, 0, 2 * Math.PI); c.lineWidth = 1.5;
+        if (ok) { c.fillStyle = '#2F6F3E'; c.fill(); c.strokeStyle = '#BFE3C6'; c.stroke(); c.lineWidth = 2; c.strokeStyle = '#FFFFFF'; c.beginPath(); c.moveTo(x - 3.6, my + 0.2); c.lineTo(x - 1, my + 3); c.lineTo(x + 3.8, my - 3); c.stroke(); }
+        else { if (cur) { c.fillStyle = '#F5A04A'; c.fill(); } else { c.strokeStyle = 'rgba(255,253,248,.6)'; c.stroke(); }
+          c.textAlign = 'center'; c.fillStyle = cur ? '#0B2233' : '#FFFDF8'; c.font = '700 10px ' + FONT; c.fillText(String(k + 1), x, my + 0.5); }
+      }
+      if (!wide && !X.done) { c.textAlign = 'left'; c.fillStyle = '#C9D3DA'; c.font = '600 11px ' + FONT; c.fillText(T.stepOf[X.i], mx + N * 21 - 6, my + 0.5, maxW - N * 21 - 30); }
+      if (age < 1) { c.strokeStyle = 'rgba(143,209,158,' + (1 - age * age).toFixed(2) + ')'; c.lineWidth = 3; rr(c, LM + 1, wy + 1, maxW - 2, bh - 2, 9); c.stroke(); }
+      freeAt(LM + maxW - 44, wy);
       wy += bh + 8;
     }
     if (!G0.paused) {
-      const k = what(S, G0.ctl);
+      let k = what(S, G0.ctl);
+      // on the way in to land, the line tells where the glide path is (an engine-off glide and the mist have their own)
+      const ap = G0.engineOff || (X && X.id !== 'landing') || k == null || /^(slow|steep|climb|zoom|flare)$/.test(k) ? null : approach(S);
+      if (ap && !(ap.say === 'on' && /^xa/.test(k))) k = 'ap:' + ap.say;
+      if (ap) G0.ap = ap; G0.apOn = !!ap;
       if (k !== Wd.cand) { Wd.cand = k; Wd.since = S.t; }
       if (Wd.key !== Wd.cand && (S.t - Wd.since > 0.8 || Wd.key == null)) Wd.key = Wd.cand;
     }
-    const line = !msg && Wd.key && !(X && T && H < 420) && L.w[Wd.key]; // a short screen shows the exercise step alone
+    const A9 = /^ap:/.test(Wd.key || '') && G0.ap; // a short screen shows the exercise step alone, and the way in to land
+    const line = !msg && Wd.key && (A9 || !(X && T && H < 420)) && (A9 ? L.ap[Wd.key.slice(3)].replace('{r}', A9.id).replace('{d}', ((A9.d - AIM) / 1000).toFixed(1).replace('.', L.dec)) : L.w[Wd.key]);
     if (line) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
-      const ls = wrap(c, line, Math.min(W - 24 - 2 * LM, 560)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 28, lh = ls.length * 19 + 14;
-      const lx = X && T ? LM : Math.max(LM, (W - lw) / 2);
+      // room for the four approach lights, drawn as they look from here: beside the words, or on a narrow picture
+      // above them, with the runway and its distance
+      const nar = A9 && W < 480, cut = line.indexOf(': '), hd = nar ? line.slice(0, cut) : '', body = nar ? line.charAt(cut + 2).toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en') + line.slice(cut + 3) : line, pl = A9 && !nar ? 76 : 0, ht = nar ? 24 : 0;
+      // on a short picture held sideways it goes to the bottom, between the map and the buttons, clear of the runway
+      const low = A9 && top && H < 420 && !nar, lx0 = mapOn() ? 176 : LM;
+      const ls = wrap(c, body, (low ? Math.min(W - 390 - lx0, 560) : Math.min(W - 24 - 2 * LM, 560)) - pl), lw = Math.max(nar ? c.measureText(hd).width + 72 : 0, ...ls.map((l) => c.measureText(l).width)) + 28 + pl, lh = ls.length * 19 + 14 + ht;
+      const lx = low ? lx0 : X && T ? LM : Math.max(LM, (W - lw) / 2); if (low) wy = H - lh - 12;
       c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, lx, wy, lw, lh, 10); c.fill();
-      c.fillStyle = '#0B2233'; ls.forEach((l, i) => c.fillText(l, lx + lw / 2, wy + 7 + 9.5 + i * 19));
+      c.fillStyle = '#0B2233'; if (nar) c.textAlign = 'left';
+      ls.forEach((l, i) => c.fillText(l, nar ? lx + 10 : lx + pl + (lw - pl) / 2, wy + ht + 7 + 9.5 + i * 19)); if (nar) c.fillText(hd, lx + 86, wy + 17);
+      const ly = nar ? wy + 17 : wy + lh / 2;
+      if (A9) { c.fillStyle = '#0B2233'; rr(c, lx + 8, ly - 10, 70, 20, 6); c.fill();
+        A9.white.forEach((w, k) => { c.fillStyle = w ? '#FFFFFF' : '#E5402A'; c.beginPath(); c.arc(lx + 18 + k * 16.7, ly, 5.5, 0, 2 * Math.PI); c.fill(); }); }
     }
     if (msg) {
       c.font = '700 ' + (small ? 14 : 16) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -1680,12 +1763,17 @@ const FLY = ((t) => {
     touchUi();
   }
   function labels() {
+    const tp = G0.touch; // on a touch screen the words name the buttons, not the keys
     return { speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
       gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), rwy: t('Runway'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
       up: t('Up'), to: t('Take-off'), land: t('Landing'), kmh: t('km/h'), stall: t('Stall! Lower the nose to get the air flowing over the wing again'),
-      paused: t('Paused. Press P to fly on'), hard: t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
-      wing: t('A wingtip touched the ground. Press R to try again'), tail: t('The tail touched the ground: raise the nose more gently'),
-      prop: t('The propeller touched the ground. Press R to try again'), belly: t('The plane touched the ground. Press R to try again'),
+      paused: tp ? t('Paused. Tap Pause to fly on') : t('Paused. Press P to fly on'), hard: tp ? t('Hard landing: the wheels hit the ground too fast. Tap the round arrow to try again') : t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
+      wing: tp ? t('A wingtip touched the ground. Tap the round arrow to try again') : t('A wingtip touched the ground. Press R to try again'), tail: t('The tail touched the ground: raise the nose more gently'),
+      prop: tp ? t('The propeller touched the ground. Tap the round arrow to try again') : t('The propeller touched the ground. Press R to try again'),
+      belly: tp ? t('The plane touched the ground. Tap the round arrow to try again') : t('The plane touched the ground. Press R to try again'),
+      ap: { on: t('Runway {r}, {d} km: on the 3° glide path'), hi: t('Runway {r}, {d} km: above the glide path; reduce the throttle a little'),
+        lo: t('Runway {r}, {d} km: below the glide path; add a little throttle'), L: t('Runway {r}, {d} km: the centre line is to your left; turn gently towards it'),
+        R: t('Runway {r}, {d} km: the centre line is to your right; turn gently towards it') },
       w: { still: t('Standing still: add throttle to start rolling'), braking: t('Braking: the wheels slow the plane down'),
         roll: t('Take-off roll: the speed builds up; at about 55 kt, raise the nose'), rotate: t('Fast enough to fly: raise the nose gently to lift off'),
         taxi: t('Rolling on the ground: steer with the rudder'),
@@ -1706,11 +1794,15 @@ const FLY = ((t) => {
 
   // keyboard: only while the game has focus
   const KEYS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
-    KeyQ: 'yl', KeyZ: 'yl', KeyE: 'yr', KeyX: 'yr', ShiftLeft: 'more', ShiftRight: 'more', ControlLeft: 'less', ControlRight: 'less', KeyB: 'brake', Equal: 'more', NumpadAdd: 'more', Minus: 'less', NumpadSubtract: 'less' };
+    KeyQ: 'yl', KeyZ: 'yl', KeyE: 'yr', KeyX: 'yr', ShiftLeft: 'more', ShiftRight: 'more', KeyN: 'less', KeyB: 'brake', Equal: 'more', NumpadAdd: 'more', Minus: 'less', NumpadSubtract: 'less' };
+  // keys or touch: the words change with it, so the page draws again
+  function setTouch(on) { if (G0.touch === on) return; G0.touch = on; if (G0.onEx) G0.onEx(); }
   function onKey(e, down) {
     const k = KEYS[e.code];
+    // with Cmd, Ctrl or Alt held, the key is the browser's (reload, find, close): let it through and let go of all keys
+    if (e.metaKey || e.ctrlKey || e.altKey) { G0.keys = {}; return; }
     if (k) { G0.keys[k] = down; e.preventDefault(); }
-    if (down && G0.touch && !COARSE) G0.touch = false;
+    if (down && G0.touch && !COARSE) setTouch(false);
     if (!down) return;
     if (/^Digit\d$/.test(e.code)) { G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
     else if (e.code === 'KeyF') { G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
@@ -1794,7 +1886,7 @@ const FLY = ((t) => {
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
     const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause'), live: G0.el.live, stick: q('stick'),
-      rud: q('rl') && q('rl').parentElement, col: q('pause') && q('pause').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
+      rud: q('rl') && q('rl').parentElement, col: q('pause') && q('pause').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
     // with a mouse, the keys go back to the picture after a click on a control
     box.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && G0.cv) setTimeout(() => G0.cv.focus({ preventScroll: true }), 0); });
     const zone = q('stick'), rect = () => G0.ui.getBoundingClientRect();
@@ -1858,8 +1950,9 @@ const FLY = ((t) => {
     if (G0.onFs) G0.onFs(on);
   }
   if (typeof document !== 'undefined') { document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged); }
-  function leave() { G0.ex = null; G0.ctl.auto = true; G0.engineOff = false; }
+  function leave() { G0.ex = null; G0.tick = 0; G0.ctl.auto = true; G0.engineOff = false; }
   function restart() {
+    G0.tick = 0;
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
     G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
   // the picture's height in full screen and on a phone held sideways: set by a style rule of its own, as the page
@@ -1876,6 +1969,7 @@ const FLY = ((t) => {
       controls(dt); advance(G0.S, G0.ctl, dt);
       const X = G0.ex;
       if (X && exCheck(X, G0.S, G0.ctl)) {
+        G0.tick = performance.now();
         if (X.done) G0.exDone.add(X.id);
         const T = G0.exText; if (T) say(X.done ? T.done : T.next + ' ' + T.steps[X.i], true);
         if (G0.onEx) G0.onEx();
@@ -1892,8 +1986,8 @@ const FLY = ((t) => {
     if (!G0.S) restart();
     cv.addEventListener('keydown', (e) => onKey(e, true)); cv.addEventListener('keyup', (e) => onKey(e, false));
     cv.addEventListener('blur', () => { G0.keys = {}; });
-    cv.addEventListener('pointerdown', (e) => { cv.focus(); if (e.pointerType === 'touch') G0.touch = true; });
-    if (COARSE) G0.touch = true;
+    cv.addEventListener('pointerdown', (e) => { cv.focus(); if (e.pointerType === 'touch') setTouch(true); });
+    if (COARSE) setTouch(true);
     // the live region sits outside the app's markup, so the app's re-renders leave its words alone
     let live = document.getElementById('fly-live');
     if (!live) { live = document.createElement('div'); live.id = 'fly-live'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; document.body.appendChild(live); }
@@ -1917,7 +2011,12 @@ const FLY = ((t) => {
     restart(where) { if (where) { G0.start = where; const was = !!G0.ex; leave(); if (was && G0.onEx) G0.onEx(); } restart(); },
     // exercises: start one (or null for free flight), its progress, and the words for the canvas and the live region
     exercise(id) {
-      const d = id && EX.find((e) => e.id === id); leave();
+      const d = id && EX.find((e) => e.id === id), was = G0.ex, S = G0.S; leave();
+      // leaving an exercise in the air: the flight goes on from where it is, in the weather's own wind
+      if (!d && was && S && S.mode === 'fly') {
+        if (was.def.wind) { const W = WX[G0.wx].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
+        if (G0.onEx) G0.onEx(); return;
+      }
       if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; if (d.wx) G0.wx = d.wx; }
       restart(); if (G0.onEx) G0.onEx();
     },
@@ -1931,7 +2030,7 @@ const FLY = ((t) => {
     camera() { G0.cam = (G0.cam + 1) % CAMS; },
     view: () => G0.cam,
     invert(on) { G0.invert = !!on; },
-    touch(on) { G0.touch = !!on; },
+    touch(on) { setTouch(!!on); }, isTouch: () => !!G0.touch,
     // the quality: 'auto', 'low', 'medium' or 'high'; and what is drawn now
     quality(q) { G0.qual = q; const i = ['low', 'medium', 'high'].indexOf(q); if (i >= 0) { G0.A.lvl = i; G0.A.low = 1; } else Object.assign(G0.A, { slow: 0, fast: 0 }); },
     qualityNow: () => ({ set: G0.qual, level: ['low', 'medium', 'high'][G0.A.lvl], webgl2: !!(G0.gl && G0.gl.two) }),

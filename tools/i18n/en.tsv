@@ -795,6 +795,7 @@ f18jao	The {craft} is about as long as a bus ({len}).
 1oeau3z	Typical length for this type of aircraft. The drawings are not to scale.
 1lue8p7	Taxi and take-off
 myeqgv	The plane stands at the start of the runway, pointing along it.
+15wur3f	Add full throttle: slide the throttle on the right all the way up
 140i6v4	Add full throttle: press 9, hold Shift, or slide the throttle up
 1juidjd	At about 55 kt, raise the nose gently: the plane lifts off
 1drtvx0	Climb away to 100 m (330 ft)
@@ -811,6 +812,7 @@ g3wnfd	Roll to a bank of about 30° (the bank is shown under the heading)
 2iask	Roll level again
 1dabink	Banking leans the lift over. Its sideways part turns the plane, so the wing must make more lift to keep the height.
 1qgjzeu	The rudder
+1t6lab5	The auto-rudder is off for this one, so the rudder is yours: the ◀ ▶ buttons.
 145d4ml	The auto-rudder is off for this one, so the rudder is yours: Q and E, or the ◀ ▶ buttons.
 j00yhu	Roll with the ailerons alone, to a bank of about 20°: at first the nose swings the wrong way (adverse yaw)
 1vutj27	Now roll the other way, with the rudder the same way as the ailerons, for a second or more
@@ -818,6 +820,7 @@ j00yhu	Roll with the ailerons alone, to a bank of about 20°: at first the nose 
 1p8nboo	The rudder yaws the nose. The aileron that goes down makes more drag and pulls the nose away from the turn; a touch of rudder the same way keeps the turn clean.
 12akl6a	Slow flight and the stall
 ek1my	Level flight at 300 m. Keep an eye on the angle of attack gauge.
+1uk3o5l	Close the throttle and keep raising the nose to hold the height, until the speed is below 62 kt
 1asfozo	Close the throttle (0) and keep raising the nose to hold the height, until the speed is below 62 kt
 ipndcv	Keep raising the nose until the stall warning comes
 15yu2v2	Recover: lower the nose, add full throttle, and climb away
@@ -825,6 +828,7 @@ ghpjbt	Past about 15° angle of attack the air can no longer follow the top of t
 mtpaxz	Flaps
 qq3hm6	Level flight at 300 m with the flaps up.
 183uxnv	Close the throttle and slow down, holding the height, until the stall warning comes
+suv9rr	Recover, add throttle, and put the flaps fully down: tap the Flaps button twice
 1qtv84w	Recover, add throttle, and put the flaps fully down: press F twice, or the Flaps button
 1rtwppw	Close the throttle again and slow down until the warning comes
 18zg4jp	Flaps add camber and area, so the wing makes more lift at the same speed: the plane can fly slower before it stalls.
@@ -832,8 +836,9 @@ qq3hm6	Level flight at 300 m with the flaps up.
 m77iq1	On final approach at 150 m (500 ft), with the flaps down, lined up with the runway.
 1vx3pkl	Keep about 65 kt down to 60 m (200 ft), aiming at the start of the runway
 c6yu12	Close to the ground, close the throttle and raise the nose gently: the flare
+igfpv1	Touch down on the runway and hold Brakes until you stop
 1rwz9uz	Touch down on the runway and brake (B) to a stop
-qh5d2s	A slow, steady approach with the flaps down makes a short landing. The flare turns the descent into a gentle touch.
+8n4824	A slow, steady approach with the flaps down makes a short landing. The flare turns the descent into a gentle touch. The four lights left of the runway show the 3° path: two white and two red is exactly right, all white is too high, all red is too low.
 476lc6	Engine off
 4jc1cu	At 600 m (2,000 ft) the engine stops. The airfield is ahead of you.
 1a0n3d5	Hold about 65 kt, the best glide speed, for 5 seconds
@@ -861,6 +866,7 @@ bco7o	Low cloud and mist: you can see about 3 km. The runway is about 4 km ahead
 at2lwx	done
 qf8mgo	Exercises
 sf93t9	Short guided flights, one idea each. A step ticks itself when you have done it; there are no scores or timers, and you can leave at any time.
+nqqy1f	Fly freely
 1vqtjrz	Step {n} of {m}
 2ruyf8	Done. Next:
 1iyb2m6	Exercise done. What you learned is under the picture.
@@ -871,7 +877,6 @@ sf93t9	Short guided flights, one idea each. A step ticks itself when you have do
 wmuuui	The stall warning came at {a} kt with the flaps up, and at {b} kt with them down.
 ttfa6y	In the lesson: {l}, step {n}: {s}
 1fku9zp	Start this exercise again
-nqqy1f	Fly freely
 1g967zd	Climb or descent
 dp7pq5	Throttle
 192q8xj	Bank
@@ -881,12 +886,22 @@ e6l5x2	Calm
 nv3fdd	Runway
 ikr0w0	Up
 1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
+18zbnfd	Paused. Tap Pause to fly on
 scohbx	Paused. Press P to fly on
+1wdasqc	Hard landing: the wheels hit the ground too fast. Tap the round arrow to try again
 vxklta	Hard landing: the wheels hit the ground too fast. Press R to try again
+1m0snxn	A wingtip touched the ground. Tap the round arrow to try again
 cb1j3d	A wingtip touched the ground. Press R to try again
 sjbcx8	The tail touched the ground: raise the nose more gently
+n01a9i	The propeller touched the ground. Tap the round arrow to try again
 msg1sc	The propeller touched the ground. Press R to try again
+1j9e1it	The plane touched the ground. Tap the round arrow to try again
 wdbwm7	The plane touched the ground. Press R to try again
+pumj76	Runway {r}, {d} km: on the 3° glide path
+tw46zc	Runway {r}, {d} km: above the glide path; reduce the throttle a little
+57odik	Runway {r}, {d} km: below the glide path; add a little throttle
+m49si0	Runway {r}, {d} km: the centre line is to your left; turn gently towards it
+1yz904t	Runway {r}, {d} km: the centre line is to your right; turn gently towards it
 1lsu2ig	Standing still: add throttle to start rolling
 7up7rs	Braking: the wheels slow the plane down
 1pema4v	Take-off roll: the speed builds up; at about 55 kt, raise the nose
