@@ -126,7 +126,7 @@ def top():
           light(480, 170, RED, 2.6), light(384, 141, RED, 2.2), light(384, 199, GREEN, 2.2)]
     # the main rotor disc over everything, with four blades and the hub
     o += [f'<circle cx="{cx}" cy="{cy}" r="138" fill="{BLUR}" fill-opacity=".14" stroke="{GREY}" stroke-width="1.2" {DASH}></circle>',
-          f'<g class="sk-prop" style="transform-origin: {cx}px {cy}px">{blades(cx, cy, 136, (20, 110, 200, 290))}</g>',
+          f'<g class="sk-prop ccw" style="transform-origin: {cx}px {cy}px">{blades(cx, cy, 136, (20, 110, 200, 290))}</g>',
           circ(cx, cy, 9, GREY, N, 1)]
     o += [f'<g {nb.FONT} font-weight="800" font-size="11" letter-spacing="2" fill="{GREY}">{circ(796, 26, 4, RED, "none", 0)}<text x="806" y="30">LEFT</text>'
           f'{circ(796, 316, 4, GREEN, "none", 0)}<text x="806" y="320">RIGHT</text></g>',

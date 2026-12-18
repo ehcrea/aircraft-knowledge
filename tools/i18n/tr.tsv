@@ -2388,3 +2388,201 @@ yoh1bu	Teker koyduktan sonra uçağı yavaşlatmaya yardım etmek için öne çe
 1qwgdfi	Suda kızaklama (aquaplaning)
 1hajww	Lastiğin bir su tabakasının üstüne çıkıp tutunmasını yitirmesi. Islak pistte yüksek hızda olabilir. Hidroplaning de denir.
 1gptoic	Hız knot, p lastik basıncı psi cinsindendir. Bu, su birikintisi üzerinde dönen bir lastik için bir tahmindir; henüz dönmeyen bir tekerlek daha düşük hızda kaymaya başlayabilir.
+4iwun0	Buz, kanadın üretebileceği en yüksek kaldırma kuvvetinin {l} kadarını yok ediyor. Temiz kanatla perdövites hızı {v} kt. Şimdi kaç olur?
+17hd50c	Bir rotor {k} kat alan tarıyor ve aynı ağırlığı kaldırıyor. Havada asılı kalmak için gereken en az güç nasıl değişir?
+qzetx2	En az güç, alanın karekökünün tersiyle orantılıdır: çok havayı yavaşça hareket ettirmek daha az güç ister.
+e06irx	Buz, yağmur ve yıldırım
+1qjxjv3	Buzdan soğuk su
+mnnlt4	Buluttaki minik damlalar 0 °C’nin çok altında bile sıvı kalabilir. Kanat bunlara çarptığında damlalar hücum kenarında birkaç anda donar.
+q8bg0t	Buz ne yapar?
+19ej9dx	Buz kanadın şeklini değiştirir. Zımpara kâğıdı gibi pürüzlü ince bir tabaka bile düzgün akışı bozar; kanat daha az kaldırma kuvveti ve daha çok sürükleme üretir, perdövitese de daha yüksek hızda girer.
+1j8fzqc	Buzu uzak tutmak
+ppzl60	Birçok jet, motorlardan alınan sıcak havayı kanatların hücum kenarlarından geçirir. Birçok turboprop uçakta şişip buzu çatlatan lastik botlar vardır. Pervaneler, ön camlar ve pitot tüpleri elektrikle ısıtılır.
+iluonk	Kalkıştan önce temiz
+15mo0g6	Kar ve kırağı ılık sıvıyla yıkanır; daha koyu kıvamlı bir sıvı da yeni karın yapışmasını sınırlı bir süre önler. Piste ulaşmak çok uzun sürerse uçak yeniden sıvı için geri döner.
+qqxbjw	Yağmur ve dolu
+1j9z3kq	Jet motorları bol miktarda su ve doluyla test edilir. Yine de fırtınalardan uzak durmak en iyisidir: burundaki radar şiddetli yağmuru gösterir, ekip de çevresinden dolaşır.
+rcwalh	Yıldırım
+ypqreu	Bir yolcu uçağına ortalama yılda bir kez yıldırım düşer. Akım metal gövde kaplamasının dışından geçip uçağı terk eder; bu yüzden içeridekiler güvendedir. Karbon fiber uçakların kaplamasında aynı işi gören ince bir metal tabaka vardır. Teknisyenler inişten sonra uçağı kontrol eder.
+rr57py	Hücum kenarında ısınma
+1anq4zo	delta T, yaklaşık V karenin 2 çarpı c p’ye bölümüdür
+xiakyw	Havanın kanatta durduğu yerde hareket enerjisi ısıya dönüşür. Gerçek bir kanat bundan biraz daha az ısınır.
+nrkv4k	Yakalanan su
+1hcjr6g	m nokta eşittir w çarpı V çarpı E
+1ocui8a	Rüzgâra bakan her metrekare için. E, damlaların kanada çarpan payıdır; kalanını hava kanadın çevresinden taşır.
+1wnsfkx	Buzla perdövites hızı
+8l7wrq	V buz, V S’nin 1 eksi kaybın kareköküne bölümüdür
+1a3fpm	Kayıp, en yüksek kaldırma kuvvetinin buzun yok ettiği payıdır. Aynı hızda daha az kaldırma kuvveti kaldığı için hız artar.
+15jhs0t	Sıcaklık artışı
+16ge799	1 kg havayı 1 °C ısıtmak için gereken ısı: 1.005
+td5mk5	Her saniye yakalanan su
+nv4d8z	Buluttaki sıvı su
+1bybriw	Yakalanan damlaların payı
+amee3w	Temiz kanadın perdövites hızı
+wc4ym1	Buz ne kadar kaldırma kuvvetine mal olabilir: NASA’nın pilotlar için buzlanma kursuna göre orta veya kaba zımpara kâğıdı kadar pürüzlü buz, en yüksek kaldırma kuvvetini yaklaşık %30 azaltabilir ve sürüklemeyi yaklaşık %40 artırabilir. Bu yüzden pilotlar, ne kadar ince görünürse görünsün, kalkıştan önce kırağı olup olmadığını kendi gözleriyle kontrol eder.
+8aytsx	Çözümlü örnek: seyirde ve yaklaşmada buz
+1qv8s1d	Seyirde 236 m/s hızda hava, kanatta durduğu yerde yaklaşık 28 °C ısınır. Dışarısı −56,5 °C iken bu hâlâ yaklaşık −29 °C demektir: çok soğuk, ama o yükseklikte sıvı su neredeyse hiç yoktur.
+so0q09	Yaklaşmada 75 m/s hızda yalnızca yaklaşık 3 °C ısınır. −5 °C’lik bir bulutta hücum kenarı hâlâ donma noktasının altındadır, bu yüzden buz oluşur. Buzlanma daha çok alçakta ve düşük hızlarda sorun olur.
+6qnjnm	Her m³’ünde 0,3 g sıvı su bulunan bir bulut, 100 m/s hız ve damlaların yarısının yakalandığını düşün: ṁ ≈ 0,015 kg/s, yani rüzgâra bakan her metrekarede dakikada yaklaşık 0,9 kg.
+93szhe	Buz en yüksek kaldırma kuvvetinin %30’unu yok ederse 110 kt’lik perdövites hızı 110 ÷ √0,7 ≈ 131 kt olur.
+8urvwi	Fikri göstermek için basit bir tahmin; uçuş planlamak için değildir.
+lhsdti	Dış sıcaklık
+1y7mn1o	Buzun yok ettiği kaldırma kuvveti
+g5o6nf	Hücum kenarındaki sıcaklık
+1ieebgz	Artış
+urscfo	Hücum kenarı donma noktasının altında: bulut içinde buz oluşabilir.
+1r13wmn	Hücum kenarı donma noktasının üstünde, bu yüzden orada buz oluşmaması gerekir.
+c9wnit	NASA Glenn Araştırma Merkezi: Ground & In-Flight Icing (J. F. Van Zante)
+10i0qws	pilotlar için bir kurs; zımpara kâğıdı rakamları
+4uyege	FAA AC 91-74B: Pilot Guide: Flight in Icing Conditions
+wnossz	buz nasıl oluşur ve uçaklar onunla nasıl başa çıkar
+1tkpbrc	Scientific American: What happens when lightning strikes an airplane?
+i3n9yj	ne sıklıkta olduğu ve akımın nereye gittiği
+3pshfe	Bulut damlaları kanatta nasıl bir anda donabilir?
+128cz9d	Zaten 0 °C’den soğukturlar ama hâlâ sıvıdırlar.
+mgxcx0	Kanat özellikle soğutulur.
+lhf0xm	Onları motorlar dondurur.
+1y6njx8	Onlar küçük dolu taneleridir.
+2hlzgn	Çok küçük damlalar, bir şeye değene kadar donma noktasının çok altında sıvı kalabilir.
+3fs0uc	İnce ve pürüzlü bir buz tabakası bile neden tehlikelidir?
+1yey9fg	Hava akışını bozar, kanat kaldırma kuvveti kaybeder.
+ronevr	Yalnızca ağır olduğu için.
+omf5cw	Uçağı fazla hızlandırır.
+1bn8to5	Tehlikeli değildir.
+1swowjd	Zımpara kâğıdı kadar pürüzlü buz, en yüksek kaldırma kuvvetinin neredeyse üçte birini yok edebilir.
+1ed9zcd	Lastik botlar buzu nasıl giderir?
+1oieq5z	Havayla şişer ve buzu çatlatıp atarlar.
+1w9smlv	Sıcak yağla eritirler.
+zo9fj3	Kazıyarak çıkarırlar.
+xm9z12	Üzerini boyarlar.
+1pmgacb	Kırılan buzu sonra rüzgâr alıp götürür.
+rpoufs	Bir yolcu uçağına yıldırım düşüyor. Akım nereye gider?
+30z647	Dış kaplama boyunca ilerler ve uçağı terk eder.
+162g58m	Kabinin içinden geçer.
+1fkwkae	Yakıta gider.
+14p0zgl	Akülere gider.
+1hy3qu8	Kaplama akımı iyi iletir, bu yüzden akımın içeri girmesi için bir neden yoktur.
+14im9rz	Bir uçağın buzu neden tek uçuştan önce iki kez çözülebilir?
+zi0zrj	Sıvı yalnızca sınırlı bir süre korur.
+n9xt2n	Daha çok para kazanmak için.
+2fna4h	Camları yıkamak için.
+15xo1oz	Uçağı ağırlaştırmak için.
+llxag3	Kar yağarken sıvının etkisi tükenir ve kalkış temiz kanatlarla yapılmalıdır.
+2tpe1i	Helikopter nasıl uçar?
+3eh300	Dönen kanatlar
+12pions	Her rotor palası ince bir kanattır. Uçağın kaldırma kuvveti üretmek için ilerlemesi gerekir; helikopter ise kanatlarını hareket ettirir. Bu sayede dikine yükselebilir ve bir noktanın üzerinde kalabilir.
+o1foz4	Kuyruk rotoru neden var?
+8v6us6	Motor rotoru bir yöne döndürür, gövde de öbür yöne dönmek ister. Küçük kuyruk rotoru yana doğru iterek bunu durdurur. Pedallar bu itişi değiştirir ve böylece burnu döndürür.
+pwuxwz	Üç kumanda
+14k7h4o	Kolektif kolu, yükselmek veya alçalmak için bütün palaların açısını birlikte değiştirir. Siklik lövyesi her palanın açısını dönerken değiştirir; bu, rotoru eğer ve helikopteri o yöne götürür. Pedallar burnu döndürür.
+1f1jepj	İleri uçuş
+1c6s9rd	İleri giden pala, geri giden paladan daha hızlı havayla karşılaşır; bu yüzden bir taraf daha çok kaldırırdı. Palalar menteşelerde veya esneyerek yükselip alçalır ve bunu dengeler. Bu durum helikopterin en yüksek hızını da sınırlar.
+xkshlr	Havada asılı kalmak zordur
+1v06jju	Yerinde durmak çok güç ister, çünkü rotor havayı durmadan aşağı itmek zorundadır. Yere yakınken veya orta hızda ileri uçarken daha az güç gerekir.
+15482ec	Motor durursa
+1n8qcv2	Pilot kolektifi hemen indirir. Artık hava rotorun içinden yukarı akar ve düşen bir akçaağaç tohumu gibi onu döndürmeye devam eder. Yere yakınken pilot kolu yeniden kaldırır ve bu dönüşü yumuşak inmek için kullanır.
+h85o8i	Rotordan geçen havanın hızı
+8blh1d	v, T’nin 2 rho A’ya bölümünün kareköküdür
+1parsnu	Havada asılı kalırken T itişi ağırlığa eşittir. Daha aşağıda havanın hızı iki katına çıkar.
+1pr53kb	Havada asılı kalmak için en az güç
+19ffg3o	P eşittir T çarpı v
+1j5vt3j	Kusursuz bir rotora yalnızca bu yeterdi. Gerçek bir rotorun palalarında sürükleme de vardır ve yaklaşık P ÷ 0,7 gerekir.
+166vsot	Gövdeye etkiyen tork
+1d1921o	Q eşittir P bölü omega
+17t9sk	Yavaş dönen bir rotor, aynı güç için daha çok tork ister.
+1f0jr7t	Kuyruk rotorunun itişi
+1w81lcz	F eşittir Q bölü l
+1b0c28h	Kuyruk rotoru ne kadar gerideyse o kadar az itmesi gerekir.
+1rtwfe5	Rotorun itişi; havada asılı kalırken ağırlığa eşittir
+13zpthi	Palaların taradığı alan
+1jamndy	Güç
+1x6ilrl	Rotorun dönüş hızı
+1a0k459	Rotordan kuyruk rotoruna uzaklık
+zda12l	Sözlerle otorotasyon: helikopter yükseklik kaybeder, rotorun içinden yukarı gelen hava da onu döndürür; böylece rotor normal hızında kalır. Orta bir ileri hızda, çoğu zaman 50–60 kt civarında, en yavaş alçalır; dikine düşerken daha hızlı alçalır. Yere yakınken pilot önce burnu kaldırarak yavaşlar, sonra inişi yumuşatmak için rotorda depolanan enerjiyi kullanır.
+hs8mij	Çözümlü örnek: 11 m rotorlu, 3,5 t’luk bir helikopter
+1ycnad9	Deniz seviyesinde rotor 95 m² tarar ve 34,3 kN kaldırmalıdır: her metrekarede yaklaşık 361 N.
+8ay341	Rotorun içinden v ≈ √(34.300 ÷ (2 × 1,225 × 95)) ≈ 12 m/s, daha aşağıda ise yaklaşık 24 m/s.
+1y5scku	En az güç yaklaşık 417 kW’tır. Gerçek bir rotorla 600 kW’a yakındır; kuyruk rotoru da biraz güç ister.
+116i4vx	Dakikada 390 devir al, bu boyut için yuvarlak bir değer: tork yaklaşık 14,6 kN·m olur. Kuyruk rotoru 6,6 m gerideyse yaklaşık 2,2 kN ile itmelidir.
+1ps7pfs	Pala uçları yaklaşık 225 m/s ile hareket eder. 240 km/h hızda ileri giden uç 291 m/s, geri giden uç 158 m/s hızla havayla karşılaşır: aynı açıda 3,4 kat kaldırma kuvveti. Menteşelerin dengelemesi gereken budur.
+1r8zuz6	Yerden uzakta, havada asılı duran bir helikopter. Değerler çözümlü örnekle başlar.
+rschoj	Gerçek bir rotorla yaklaşık
+gsik92	Buradaki ince hava, deniz seviyesine göre {p} daha fazla güç ister; motorlar da daha az güç verir.
+1tq26md	%20 daha geniş bir rotor {p} daha az güç isterdi. Helikopter palalarının uzun olmasının nedeni budur.
+f3902t	FAA: Helicopter Flying Handbook (FAA-H-8083-21)
+11a6jl1	helikopterler nasıl uçar, kumandalar ve otorotasyon
+1r15u1p	Hong Kong PolyU Virtual Lab: Rotorcraft
+1jjlwa5	havada asılı kalma denklemleri
+5n56f5	J. G. Leishman: Principles of Helicopter Aerodynamics (Cambridge University Press)
+1rfqpxf	gerçek rotorların kusursuz olanla karşılaştırması
+1b8rodu	Kuyruk rotoru olmasaydı ne olurdu?
+vy1tgl	Gövde, ana rotorun tersi yönde dönerdi.
+opbi4i	Helikopter yükselemezdi.
+1fza762	Ana rotor dururdu.
+1pxbw5	Hiçbir şey değişmezdi.
+i1xqkm	Motor rotoru döndürür, rotor da gövdeyi ters yöne iter.
+rfr5s6	Helikopter ileri gitmeye nasıl başlar?
+r2f7md	Rotor öne eğilir ve kaldırma kuvvetinin bir kısmı onu ileri çeker.
+55410r	Onu kuyruk rotoru iter.
+1jdvd6r	Motorlar arkaya hava üfler.
+5h84ix	Onu küçük tekerlekler sürer.
+ccjuv0	Siklik lövyesi her palanın açısını dönerken değiştirir ve bu, rotoru eğer.
+10171dl	Motor uçuşta duruyor. Rotoru döndürmeye ne devam eder?
+1et7r51	Helikopter alçalırken rotorun içinden yukarı akan hava.
+dpk1xw	Büyük bir akü.
+1l244jy	Hiçbir şey, hemen durur.
+fe298c	Kuyruk rotoru.
+f5db4n	Buna otorotasyon denir ve pilotlar bunu çalışır.
+bii46t	Bunlardan hangisi en çok gücü ister?
+1hxqgd0	Yerden yüksekte havada asılı kalmak.
+1smiuho	Orta hızda uçmak.
+1wdt70u	Yerin hemen üstünde havada asılı kalmak.
+1365dzn	Hepsi aynı gücü ister.
+1ax8qx	İleri hız rotora taze hava getirir, yer de havayı tutmaya yardım eder.
+11ur79k	Helikopter neden bir jet kadar hızlı uçamaz?
+1v3n2oc	Geri giden palalar çok yavaş, ileri giden palalar çok hızlı havayla karşılaşır.
+10ley9t	Çok ağırdır.
+18v6r5m	Kapıları açılırdı.
+1pbe1lk	Kuyruğu çok uzundur.
+iqbqh9	Ne kadar hızlı uçarsa rotorun iki yanı arasındaki fark o kadar büyür.
+1e5se8q	Sıvı, ama 0 °C’nin altında
+99nt6o	Hücum kenarında donarlar
+gbir9l	Pürüzlü buz akışı bozar
+eva4sd	Daha az kaldırma
+qwav9o	Motorlardan sıcak hava
+kevk83	Lastik botlar şişer
+sth6f6	Birçok jet
+1c6cq3c	Birçok turboprop
+a3io6e	Ilık sıvı buzu yıkar
+xe07r	Sınırlı bir süre korur
+x2lqjr	Radar yağmuru görür
+1sxdgev	Çevresinden dolaşan yol
+lh1qda	Akım kaplamada kalır
+jdfvcs	İçerisi güvenli
+r5f3cc	Pala bir kanattır
+5usw5y	Hava aşağı itilir
+xem5w	Rotor döner
+lkma5a	Gövde ters dönmek ister
+dr9o1q	Kuyruk rotoru iter
+13yp4nh	Kolektif
+1draocy	Siklik
+l975hs	Pedallar
+f739b8	Pala açısı değişir
+14c4mxk	Daha hızlı hava
+1rkcf0v	Daha yavaş hava
+10q8hbn	Gereken güç
+9tm7q8	Havayı durmadan aşağı iter
+1gq8xlp	Yüksek
+1dcndpd	Alçak
+1rjqz7e	İleri
+bo226z	Hava yukarı akar
+1g23ywl	Akçaağaç tohumu gibi
+630j4r	Aşırı soğumuş su
+jt847x	0 °C’den soğuk olduğu hâlde hâlâ sıvı olan su. Küçük bulut damlalarında sık görülür; kanat gibi bir şeye değer değmez donarlar.
+z4dmey	Kanatların ve kuyruğun hücum kenarlarında, buzu çatlatmak için havayla şişirilen lastik şeritler. Turboprop uçaklarda yaygındır.
+6yls7v	Motor tahliye havası
+1p6z3t8	Jet motorunun kompresöründen alınan sıcak ve sıkıştırılmış hava. Kanatları buzdan korumak ve birçok uçakta kabini havayla doldurmak için kullanılır.
+1co9tks	Helikopter pilotunun sol elindeki kol. Yükselmek veya alçalmak için bütün ana rotor palalarının açısını aynı anda değiştirir.
+1ivpgwe	Helikopter pilotunun önündeki lövye. Her palanın açısını dönerken değiştirir; böylece rotor eğilir ve helikopter o yöne gider.
+f4slqf	Yer etkisi
+1n3zc09	Yere yakınken hava o kadar serbestçe aşağı itilemez; bu yüzden bir rotor veya kanat aynı kaldırma kuvveti için daha az güç ister.

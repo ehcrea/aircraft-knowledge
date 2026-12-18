@@ -6,7 +6,7 @@ front, steps 3 to 5 an airliner slowing down on the runway, step 6 a wheel cut o
 import math
 import random
 
-from lessonkit import N, SKIN, WING, SURF, NAC, FIN, BLUE, RUST, ORANGE, YELLOW, GREEN, GREY, sky, labels, step_css, arrow, force, wrap_svg, install
+from lessonkit import N, SKIN, WING, SURF, NAC, FIN, BLUE, RUST, ORANGE, YELLOW, GREY, airliner, sky, labels, step_css, arrow, force, wrap_svg, install
 
 OIL, GAS, TYRE, TAR, HOT = '#D9A441', '#DCEAF2', '#2A333A', '#9AA4A8', '#F07A2B'
 
@@ -56,12 +56,7 @@ def runway():
     return (f'<rect x="0" y="352" width="1000" height="88" fill="{TAR}"></rect><path class="ge-dash" d="M0,404 H1000" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="60 40"></path>'
             '<g class="ge-smoke">' + ''.join(f'<circle class="ge-puff" style="animation-delay: {d}s" cx="{x}" cy="{y}" r="{r}" fill="#FFFFFF"></circle>' for x, y, r, d in ((392, 336, 20, 0), (366, 328, 26, .4), (336, 318, 32, .8), (300, 308, 36, 1.2))) + '</g>'
             f'<path d="M424,268 V336 M690,276 V338" stroke="{GREY}" stroke-width="9"></path>{w(414, 19)}{w(440, 19)}{w(690, 14)}'
-            f'<path d="M236,206 L196,104 H236 L312,198 Z" fill="{FIN}" stroke="{N}" stroke-width="2.4"></path>'
-            f'<path d="M202,212 C240,196 290,192 340,192 H660 C710,192 752,216 764,240 C760,262 716,278 660,280 H380 C310,278 240,240 202,224 Z" fill="{SKIN}" stroke="{N}" stroke-width="3"></path>'
-            f'<path d="M706,206 L738,222 L728,232 L698,224 Z" fill="{FIN}"></path>' + ''.join(f'<rect x="{x}" y="222" width="9" height="14" rx="4" fill="{FIN}"></rect>' for x in range(330, 680, 24))
-            + f'<path d="M196,222 L262,220 L246,232 L190,232 Z" fill="{WING}" stroke="{N}" stroke-width="2"></path>'
-            f'<path d="M520,268 L384,252 L350,258 L372,268 L470,282 Z" fill="{WING}" stroke="{N}" stroke-width="2.4"></path><g class="ge-spoil" style="transform-origin: 452px 260px"><path d="M452,260 L404,254" stroke="{ORANGE}" stroke-width="8" stroke-linecap="round"></path></g>'
-            f'<rect x="470" y="280" width="98" height="46" rx="20" fill="{NAC}" stroke="{N}" stroke-width="2.6"></rect><path d="M556,284 Q570,303 556,322" stroke="{N}" stroke-width="3" fill="none"></path>')
+            + airliner(f'<g class="ge-spoil" style="transform-origin: 452px 260px"><path d="M452,260 L404,254" stroke="{ORANGE}" stroke-width="8" stroke-linecap="round"></path></g>'))
 
 
 def wet():

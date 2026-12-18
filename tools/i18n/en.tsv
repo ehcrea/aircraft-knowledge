@@ -45,6 +45,9 @@ zuu8bd	A handy rule: about 5 times the ground speed in knots, in feet per minute
 ngaus1	d = V² ÷ (2a): change the speed to metres per second first, then the distance grows with its square.
 walln3	The cabin is held at 8,000 ft while the aircraft cruises at {h} km. What is the pressure difference across the skin?
 1xoa9se	Inside is about 75 kPa, outside is the thin air at cruise height; the difference presses on every square metre of the fuselage.
+4iwun0	Ice takes away {l} of the most lift a wing can make. The clean stall speed is {v} kt. What is it now?
+17hd50c	A rotor sweeps {k} times the area and lifts the same weight. How does the least power to hover change?
+qzetx2	The least power goes with one over the square root of the area: moving a lot of air slowly takes less power.
 1i71j86	Used in several lessons
 85645	Standards and words
 18nfqcz	ICAO Doc 7488: Manual of the ICAO Standard Atmosphere
@@ -869,6 +872,162 @@ rpcix7	Hours are hard to count.
 1vm4ht2	Only landings wear the tyres.
 1a9afux	They count the fuel.
 mbpo7a	The fuselage is blown up like a balloon on every flight and let down again.
+e06irx	Ice, rain and lightning
+1qjxjv3	Water colder than ice
+mnnlt4	The tiny drops in a cloud can stay liquid well below 0 °C. When a wing runs into them, they freeze on its front edge in moments.
+q8bg0t	What ice does
+19ej9dx	Ice changes the shape of the wing. Even a rough layer like sandpaper spoils the smooth flow, so the wing makes less lift and more drag, and it stalls at a higher speed.
+1j8fzqc	Keeping it off
+ppzl60	Many jets blow hot air from the engines through the front edges of the wings. Many turboprops have rubber boots that swell and crack the ice off. Propellers, windscreens and pitot tubes are heated by electricity.
+iluonk	Clean before take-off
+15mo0g6	Snow and frost are washed off with warm fluid, and a thicker fluid keeps new snow from sticking for a limited time. If it takes too long to reach the runway, the aircraft goes back for more.
+qqxbjw	Rain and hail
+1j9z3kq	Jet engines are tested with large amounts of water and hail. Storms are still best avoided: the radar in the nose shows heavy rain, and the crew flies around it.
+rcwalh	Lightning
+ypqreu	An airliner is struck about once a year on average. The current runs along the outside of the metal skin and leaves again, so the people inside are safe. Carbon-fibre aircraft have a thin layer of metal in the skin to do the same. Engineers check the aircraft after landing.
+rr57py	Warming at the front edge
+1anq4zo	delta T is about V squared divided by 2 c p
+xiakyw	Where the air is brought to a stop on the wing, its energy of movement turns into heat. A real wing warms a little less than this.
+nrkv4k	Water caught
+1hcjr6g	m dot equals w times V times E
+1ocui8a	For each square metre facing the wind. E is the share of the drops that hit the wing; the rest are carried round it by the air.
+1wnsfkx	Stall speed with ice
+8l7wrq	V ice equals V S divided by the square root of 1 minus the loss
+1a3fpm	The loss is the share of the highest lift that the ice takes away. The speed goes up because less lift is left at the same speed.
+15jhs0t	Rise in temperature
+16ge799	Heat needed to warm 1 kg of air by 1 °C: 1,005
+td5mk5	Water caught every second
+nv4d8z	Liquid water in the cloud
+1bybriw	Share of the drops caught
+amee3w	Stall speed of the clean wing
+wc4ym1	How much lift ice can cost: NASA’s icing course for pilots says that ice as rough as medium or coarse sandpaper can cut the highest lift by about 30% and raise the drag by about 40%. That is why pilots check for frost with their own eyes before take-off, however thin it looks.
+8aytsx	Worked example: ice in the cruise and on approach
+1qv8s1d	In the cruise at 236 m/s the air warms by about 28 °C where it stops on the wing. At −56.5 °C outside, that is still about −29 °C: very cold, but there is hardly any liquid water so high up.
+so0q09	On approach at 75 m/s it warms by only about 3 °C. In a cloud at −5 °C the front edge is still below freezing, so ice forms. Icing is mostly a problem lower down and at lower speeds.
+6qnjnm	Take a cloud with 0.3 g of liquid water in each m³, a speed of 100 m/s and half of the drops caught: ṁ ≈ 0.015 kg/s, about 0.9 kg every minute on each square metre facing the wind.
+93szhe	If ice takes away 30% of the highest lift, a stall speed of 110 kt becomes 110 ÷ √0.7 ≈ 131 kt.
+8urvwi	A simple estimate to show the idea, not a way to plan a flight.
+lhsdti	Outside temperature
+1y7mn1o	Lift lost to ice
+g5o6nf	Temperature at the front edge
+1ieebgz	Higher by
+urscfo	Below freezing at the front edge: in a cloud, ice can form.
+1r13wmn	Above freezing at the front edge, so ice should not form there.
+c9wnit	NASA Glenn Research Center: Ground & In-Flight Icing (J. F. Van Zante)
+10i0qws	a course for pilots; the sandpaper figures
+4uyege	FAA AC 91-74B: Pilot Guide: Flight in Icing Conditions
+wnossz	how ice forms and how aircraft deal with it
+1tkpbrc	Scientific American: What happens when lightning strikes an airplane?
+i3n9yj	how often it happens and where the current goes
+3pshfe	How can cloud drops freeze on a wing in an instant?
+128cz9d	They are already colder than 0 °C but still liquid.
+mgxcx0	The wing is cooled on purpose.
+lhf0xm	The engines freeze them.
+1y6njx8	They are small hailstones.
+2hlzgn	Very small drops can stay liquid well below freezing until they touch something.
+3fs0uc	Why is even a thin, rough layer of ice dangerous?
+1yey9fg	It spoils the airflow, so the wing loses lift.
+ronevr	Only because it is heavy.
+omf5cw	It makes the aircraft too fast.
+1bn8to5	It is not dangerous.
+1swowjd	Ice as rough as sandpaper can take away almost a third of the highest lift.
+1ed9zcd	How do rubber boots remove ice?
+1oieq5z	They swell with air and crack it off.
+1w9smlv	They melt it with hot oil.
+zo9fj3	They scrape it off.
+xm9z12	They paint over it.
+1pmgacb	The broken ice is then carried away by the wind.
+rpoufs	Lightning strikes an airliner. Where does the current go?
+30z647	Along the outside skin and off again.
+162g58m	Through the cabin.
+1fkwkae	Into the fuel.
+14p0zgl	Into the batteries.
+1hy3qu8	The skin conducts well, so the current has no reason to go inside.
+14im9rz	Why might an aircraft be de-iced twice before one flight?
+zi0zrj	The fluid protects for a limited time only.
+n9xt2n	To earn more money.
+2fna4h	To wash the windows.
+15xo1oz	To make it heavier.
+llxag3	In falling snow the fluid is used up, and take-off must be made with clean wings.
+2tpe1i	How a helicopter flies
+3eh300	Wings that spin
+12pions	Each rotor blade is a thin wing. An aeroplane must move forward to make lift; a helicopter moves its wings instead, so it can rise straight up and stay over one spot.
+o1foz4	Why there is a tail rotor
+8v6us6	The engine turns the rotor one way, so the body wants to turn the other way. The small tail rotor pushes sideways to stop it. The pedals change that push, and so turn the nose.
+pwuxwz	Three controls
+14k7h4o	The collective lever changes the angle of all the blades together, to go up or down. The cyclic stick changes each blade’s angle as it goes round, which tilts the rotor and moves the helicopter that way. The pedals turn the nose.
+1f1jepj	Flying forward
+1c6s9rd	The blade moving forward meets faster air than the one moving back, so one side would lift more. The blades rise and fall on hinges, or by bending, to even it out. This also limits how fast a helicopter can go.
+xkshlr	Hovering is hard work
+1v06jju	Staying still takes a lot of power, because the rotor must throw air down all the time. Close to the ground, or flying forward at a moderate speed, it needs less.
+15482ec	If the engine stops
+1n8qcv2	The pilot lowers the collective at once. Air now flows up through the rotor and keeps it spinning, like a falling maple seed. Near the ground the pilot raises the lever again and uses that spin to land softly.
+h85o8i	Air speed through the rotor
+8blh1d	v equals the square root of T divided by 2 rho A
+1parsnu	In the hover the thrust T equals the weight. Further down, the air ends up moving twice as fast.
+1pr53kb	The least power to hover
+19ffg3o	P equals T times v
+1j5vt3j	A perfect rotor would need only this. A real one also has drag on its blades and needs about P ÷ 0.7.
+166vsot	Torque on the body
+1d1921o	Q equals P divided by omega
+17t9sk	A slowly turning rotor needs more torque for the same power.
+1f0jr7t	Push of the tail rotor
+1w81lcz	F equals Q divided by l
+1b0c28h	The further back the tail rotor sits, the less it must push.
+1rtwfe5	Rotor thrust; in the hover it equals the weight
+13zpthi	Area the blades sweep
+1jamndy	Power
+wvoosj	Torque
+1x6ilrl	Turning speed of the rotor
+1a0k459	Distance from the rotor to the tail rotor
+zda12l	Autorotation, in words: the helicopter gives up height, and the air coming up through the rotor drives it, so the rotor stays at its normal speed. It comes down slowest at a moderate forward speed, often around 50 to 60 kt, and faster when it falls straight down. Near the ground the pilot first slows down by raising the nose and then uses up the energy stored in the rotor to cushion the landing.
+hs8mij	Worked example: a 3.5 t helicopter with an 11 m rotor
+1ycnad9	At sea level the rotor sweeps 95 m² and must lift 34.3 kN: about 361 N on each square metre.
+8ay341	v ≈ √(34,300 ÷ (2 × 1.225 × 95)) ≈ 12 m/s through the rotor, and about 24 m/s further down.
+1y5scku	The least power is about 417 kW. With a real rotor it is nearer 600 kW, and the tail rotor needs some more.
+116i4vx	Take 390 turns a minute, a round value for this size: the torque is about 14.6 kN·m. With the tail rotor 6.6 m behind, it must push with about 2.2 kN.
+1ps7pfs	The blade tips move at about 225 m/s. At 240 km/h the tip going forward meets air at 291 m/s and the one going back at 158 m/s: at the same angle, 3.4 times the lift. That is what the hinges must even out.
+1r8zuz6	A helicopter in the hover, away from the ground. The values start at the worked example.
+12ga8k6	Rotor diameter
+rschoj	With a real rotor, about
+gsik92	The thinner air here takes {p} more power than at sea level, and the engines give less.
+1tq26md	A rotor 20% wider would need {p} less power. That is why helicopters have long blades.
+f3902t	FAA: Helicopter Flying Handbook (FAA-H-8083-21)
+11a6jl1	how helicopters fly, the controls and autorotation
+1r15u1p	Hong Kong PolyU Virtual Lab: Rotorcraft
+1jjlwa5	the equations for the hover
+5n56f5	J. G. Leishman: Principles of Helicopter Aerodynamics (Cambridge University Press)
+1rfqpxf	how real rotors compare with the perfect one
+1b8rodu	What would happen without a tail rotor?
+vy1tgl	The body would spin the opposite way to the main rotor.
+opbi4i	The helicopter could not climb.
+1fza762	The main rotor would stop.
+1pxbw5	Nothing would change.
+i1xqkm	The engine pushes the rotor round, and the rotor pushes back on the body.
+rfr5s6	How does a helicopter start to move forward?
+r2f7md	The rotor tilts forward, and part of its lift pulls it along.
+55410r	The tail rotor pushes it.
+1jdvd6r	The engines blow backwards.
+5h84ix	Small wheels drive it.
+ccjuv0	The cyclic stick changes each blade’s angle as it goes round, and that tilts the rotor.
+10171dl	The engine stops in flight. What keeps the rotor turning?
+1et7r51	Air flowing up through it as the helicopter comes down.
+dpk1xw	A large battery.
+1l244jy	Nothing, it stops at once.
+fe298c	The tail rotor.
+f5db4n	This is called autorotation, and pilots practise it.
+bii46t	Which of these needs the most power?
+1hxqgd0	Hovering high above the ground.
+1smiuho	Flying at a moderate speed.
+1wdt70u	Hovering just above the ground.
+1365dzn	They all need the same.
+1ax8qx	Forward speed brings fresh air to the rotor, and the ground helps to hold the air up.
+11ur79k	Why can’t a helicopter fly as fast as a jet?
+1v3n2oc	The blades going back meet air that is too slow, and those going forward meet air that is too fast.
+10ley9t	It is too heavy.
+18v6r5m	The doors would open.
+1pbe1lk	The tail is too long.
+iqbqh9	The faster it flies, the bigger the difference between the two sides of the rotor.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -975,6 +1134,38 @@ odq562	Cooled, clean air flows in
 1apqi3v	Cabin kept at about 2,400 m
 120bzyc	About 5 tonnes on every square metre
 regom3	Masks drop, the pilots descend fast
+1e5se8q	Liquid, but below 0 °C
+99nt6o	They freeze on the front edge
+gbir9l	Rough ice breaks up the flow
+eva4sd	Less lift
+qwav9o	Hot air from the engines
+kevk83	Rubber boots swell
+sth6f6	Many jets
+1c6cq3c	Many turboprops
+a3io6e	Warm fluid washes the ice off
+xe07r	It protects for a limited time
+x2lqjr	The radar sees the rain
+1sxdgev	The way round
+lh1qda	The current stays in the skin
+jdfvcs	Safe inside
+r5f3cc	A blade is a wing
+5usw5y	Air is pushed down
+xem5w	The rotor turns
+lkma5a	The body wants to turn back
+dr9o1q	The tail rotor pushes
+13yp4nh	Collective
+1draocy	Cyclic
+l975hs	Pedals
+f739b8	The blade angle changes
+14c4mxk	Faster air
+1rkcf0v	Slower air
+10q8hbn	Power needed
+9tm7q8	Throwing air down all the time
+1gq8xlp	High
+1dcndpd	Low
+1rjqz7e	Forward
+bo226z	Air flows up
+1g23ywl	Like a maple seed
 1lzxsaj	The {craft} is about as long as a football pitch ({len}).
 fezy7u	The {craft} is about {n} football pitches long ({len}).
 f18jao	The {craft} is about as long as a bus ({len}).
@@ -1527,7 +1718,6 @@ l0du4n	Swashplate
 9az0xv	The pair of rings around a helicopter's rotor mast that pass the pilot's control movements to the spinning blades, changing the angle of each blade as it goes round.
 1h5nczg	Autorotation
 nmoyts	How a helicopter lands safely if its engines stop: the pilot lowers the blade angle and the air flowing up through the rotor keeps it spinning, like a sycamore seed. Just before the ground, the stored spin is used to slow down.
-wvoosj	Torque
 14gzqhh	A turning force. When the engines turn the main rotor one way, the body tries to turn the other way; the tail rotor pushes against this.
 6xw79p	Hover
 161fibg	Staying still in the air over one spot, which a helicopter can do and an aeroplane cannot. It takes the most power of any kind of flight.
@@ -1588,19 +1778,12 @@ nhu0bl	Airfoil
 7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
-1qtlnip	Cruising altitude
-4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
-1gk617e	Waypoint
-11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
-xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
-1frccuh	Instrument landing system (ILS)
-1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
-zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
-thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
 sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
 1mocluu	Gyro
 3acbx	A wheel that spins so fast that it keeps pointing the same way while the aircraft turns around it. Modern aircraft use sensors with laser light or tiny vibrating parts for the same job.
+1qtlnip	Cruising altitude
+4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
 1ypa8x9	Shock absorber
 1jnlb6h	The part of a landing gear leg that softens the touchdown: one tube slides in another, squeezing gas like a spring while oil passes through a small hole and stops the bounce.
 9r93sr	Anti-skid
@@ -1608,6 +1791,23 @@ ct5z40	A system that feels when a braked wheel is about to lock and eases that b
 yoh1bu	Engine air turned forward after touchdown to help slow the aircraft. On a turbofan, usually only the bypass air is turned.
 1qwgdfi	Aquaplaning
 1hajww	When a tyre rides up on a layer of water and loses its grip. It can happen at high speed on a wet runway. Also called hydroplaning.
+1gk617e	Waypoint
+11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
+xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
+1frccuh	Instrument landing system (ILS)
+1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
+zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
+thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
+630j4r	Supercooled water
+jt847x	Water that is still liquid although it is colder than 0 °C. Small cloud drops do this often, and freeze as soon as they touch something such as a wing.
+agbsuu	De-icing boots
+z4dmey	Rubber strips along the front edges of the wings and tail that are blown up with air to crack off the ice. Common on turboprops.
+6yls7v	Bleed air
+1p6z3t8	Hot, squeezed air taken from the compressor of a jet engine. It is used to keep the wings free of ice and, on many aircraft, to fill the cabin.
+1co9tks	The lever at a helicopter pilot’s left hand. It changes the angle of all the main rotor blades at the same time, to climb or descend.
+1ivpgwe	The stick in front of a helicopter pilot. It changes the angle of each blade as it goes round, so the rotor tilts and the helicopter moves that way.
+f4slqf	Ground effect
+1n3zc09	Close to the ground, the air cannot be pushed down as freely, so a rotor or a wing needs less power for the same lift.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -1742,7 +1942,6 @@ xwym5s	ATR 72, De Havilland Dash 8-400
 1bxmdf7	A large door on the left side, just behind the flight deck, into the baggage compartment at the front. On this kind of aircraft the bags go in at the front and the passengers board at the back, so both can happen at the same time.
 1iljeff	About 70 seats, four in a row with one aisle down the middle. The cabin is narrow and the ceiling low, and the windows sit under the wing, so most seats look out past the propellers.
 1in8fhw	A straight wing on top of the fuselage, a high wing. It keeps the engines and propellers well above the ground, away from stones on short or rough runways. It is not swept back: at about 500 km/h there is no need, and a straight wing gives more lift at low speed.
-agbsuu	De-icing boots
 gkwgfj	Black rubber strips along the leading edges of the wings and the tail. In icing conditions they are blown up with air and let down again in turns, cracking off the ice before it can spoil the shape of the wing.
 1wucxbz	Engine (turboprop)
 1jz0y3o	A gas turbine that turns the propeller through a gearbox instead of blowing a fast jet. At the speeds of regional flights it burns much less fuel than a jet engine, which is why it suits short hops of an hour or two.
@@ -1992,7 +2191,6 @@ ots24b	Pilot seats
 t2q3ft	Twin-engine helicopter
 agn05z	A helicopter flies on spinning rotor blades instead of fixed wings. It takes off straight up, hovers over one spot and lands on a roof, a ship or a mountainside. This one has two engines, two pilots and room for up to ten people, for rescue, police, medical or offshore flights.
 ss7ia8	about 13 m with the rotors turning
-12ga8k6	Rotor diameter
 y7do5z	about 11 m
 t66nt5	about 4 m
 1quas09	two pilots and up to 10 passengers

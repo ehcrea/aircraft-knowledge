@@ -19,7 +19,7 @@ sys.path.insert(0, _HERE)
 from narrowbody import gloss_line  # noqa: E402
 
 P = os.path.join(_HERE, '..', '..', 'design', 'project', 'Main.dc.html')
-ORDER = ['lift', 'forces', 'axes', 'flaps', 'instruments', 'phases', 'gear', 'nav', 'engines', 'press']
+ORDER = ['lift', 'forces', 'axes', 'flaps', 'instruments', 'phases', 'gear', 'nav', 'engines', 'press', 'weather', 'heli']
 
 N = '#0B2233'
 SKY, SKY2, CLOUD, GROUND = '#EEF3F5', '#BFD3DF', '#FFFFFF', '#C3CACC'
@@ -55,9 +55,9 @@ def keep(pfx, x, y, a, step, key, cls=''):
 
 
 def step_css(sel, n):
-    """Labels and other .oN elements: hidden, faded in while step N is current."""
+    """Labels and other .oN elements: hidden, faded in while step N is current (shown at once with reduced motion)."""
     return (','.join(f'{sel} .o{k}' for k in range(1, n + 1)) + '{opacity:0}'
-            + ''.join(f'{sel}.c{k} .o{k}{{animation:an-fade .9s ease-out var(--d,0s) both}}' for k in range(1, n + 1)))
+            + ''.join(f'{sel}.c{k} .o{k}{{opacity:1;animation:an-fade .9s ease-out var(--d,0s) both}}' for k in range(1, n + 1)))
 
 
 def k_css(sel, a, b):
@@ -71,6 +71,21 @@ def side_plane(fill=SKIN, s=1.0):
     return (f'<g transform="scale({s})"><path d="M-30,-4 L-36,-18 L-29,-18 L-20,-5 Z" fill="{FIN}"></path>'
             f'<path d="M-32,-3 C-28,-6 -20,-6 -12,-6 L22,-6 C28,-6 32,-3 33,0 C32,3 28,5 22,5 L-18,5 C-26,5 -30,2 -32,-1 Z" fill="{fill}" stroke="{N}" stroke-width="1.6"></path>'
             f'<path d="M-6,2 L10,2 L4,6 L-10,6 Z" fill="{WING}" stroke="{N}" stroke-width="1.2"></path></g>')
+
+
+def airliner(on_wing=''):
+    """A larger airliner from the side without its gear, nose right: x 190 to 764, y 104 to 326. on_wing is drawn before the engine."""
+    return (f'<path d="M236,206 L196,104 H236 L312,198 Z" fill="{FIN}" stroke="{N}" stroke-width="2.4"></path>'
+            f'<path d="M202,212 C240,196 290,192 340,192 H660 C710,192 752,216 764,240 C760,262 716,278 660,280 H380 C310,278 240,240 202,224 Z" fill="{SKIN}" stroke="{N}" stroke-width="3"></path>'
+            f'<path d="M706,206 L738,222 L728,232 L698,224 Z" fill="{FIN}"></path>' + ''.join(f'<rect x="{x}" y="222" width="9" height="14" rx="4" fill="{FIN}"></rect>' for x in range(330, 680, 24))
+            + f'<path d="M196,222 L262,220 L246,232 L190,232 Z" fill="{WING}" stroke="{N}" stroke-width="2"></path>'
+            f'<path d="M520,268 L384,252 L350,258 L372,268 L470,282 Z" fill="{WING}" stroke="{N}" stroke-width="2.4"></path>' + on_wing
+            + f'<rect x="470" y="280" width="98" height="46" rx="20" fill="{NAC}" stroke="{N}" stroke-width="2.6"></rect><path d="M556,284 Q570,303 556,322" stroke="{N}" stroke-width="3" fill="none"></path>')
+
+
+def show_css(sel, cls, steps):
+    """A group that is visible only in the given steps."""
+    return f'{sel} .{cls}{{opacity:0;transition:opacity .7s}}' + ','.join(f'{sel}.c{k} .{cls}' for k in steps) + '{opacity:1}'
 
 
 def top_plane(fill=SKIN, s=1.0):
@@ -172,6 +187,7 @@ def install(lid, svg, css, entry, labels_js, n, terms=(), deep='', quiz=''):
         a = s.index(begin)
         e = s.index(stop, a)
         s = _place(s, a, e, lid, f'    /*L:{lid}*/{body}/*end L:{lid}*/\n', lambda x: f'    /*L:{x}*/')
+    s = re.sub(r'(?m)^ {4}\n', '', s)
     # step count
     m = re.search(r'const LESSON_N = \{(.*?)\};', s)
     have = dict(re.findall(r'(\w+): (\d+)', m.group(1)))
