@@ -199,10 +199,10 @@ const FLY = ((t) => {
     const al = V > 2 && vb[0] > 0 ? Math.atan2(-vb[1], vb[0]) : 0, be = V > 2 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
     const qbar = 0.5 * r0 * V * V, qn = Math.min(qbar / P.qref, 2.5), sq = Math.sqrt(qn);
     // the auto-rudder keeps turns coordinated: it cancels the ailerons' adverse yaw, the yaw damping and any sideslip
-    // on the ground in a wind it steers instead: it damps the swing and holds the heading the roll began on, which a
-    // touch of rudder from the pilot resets (calm air keeps the original, so the flight without wind is unchanged)
+    // on the ground it steers instead: it damps the swing and holds the heading the roll began on, which a
+    // touch of rudder from the pilot resets
     let rudAuto;
-    if (S.wind && S.wheels) {
+    if (S.wheels) {
       const f0 = rot(S.q, [1, 0, 0]), hd = Math.atan2(f0[0], -f0[2]);
       if (S.h0 == null || Math.abs(C.yaw || 0) > 0.05) S.h0 = hd;
       rudAuto = C.auto ? 6 * S.w[1] - 2 * Math.asin(Math.sin(hd - S.h0)) : 0;
@@ -257,7 +257,7 @@ const FLY = ((t) => {
     S.al = al; S.be = be; S.V = V; S.wheels = wheels; S.stall = wheels === 0 && al > K.as - 0.035;
     S.n = V > 0.5 ? (qbar * P.S * K.cl) / P.W : 1;
     if (wheels) S.flown = S.flown || false; else S.flown = true;
-    if (wheels && S.flown && V < 1) S.landed = true;
+    if (wheels && S.flown && len(S.v) < 1) S.landed = true;
     return S;
   }
   function stop(S, why) { S.mode = 'stopped'; S.why = why; S.v = [0, 0, 0]; S.w = [0, 0, 0]; }
@@ -364,11 +364,11 @@ const FLY = ((t) => {
     { id: 'landing', start: 'final', link: ['phases', 6], steps: [
       (S, C, r) => r.h < 60 && S.fl > 1.5 && r.kt > 55 && r.kt < 75,
       (S, C, r) => r.h < 6 && C.thr < 0.15,
-      (S, C, r) => r.ground && r.V < 1 && onRunway(S)] },
+      (S, C, r) => r.ground && r.gs < 2 && onRunway(S)] },
     { id: 'glide', start: 'high', engine: false, link: ['forces', 6], steps: [
       (S, C, r, m) => held(m, 'bg', r.kt > 58 && r.kt < 72, S.t, 5),
       (S, C, r) => S.p[0] > FIELD.x0 && S.p[0] < FIELD.x1 && Math.abs(S.p[2]) < FIELD.z1 && r.h < 150,
-      (S, C, r) => r.ground && r.V < 1] },
+      (S, C, r) => r.ground && r.gs < 2] },
     // with the wind: a crosswind take-off, then crabbing along the runway's line; into the wind and with it behind;
     // and an approach in mist, found by heading and height alone
     { id: 'xwind', start: 'runway', wind: { from: 360, kt: 10 }, link: ['nav', 2], steps: [
@@ -382,7 +382,7 @@ const FLY = ((t) => {
     { id: 'mist', start: 'mist', wx: 'mist', link: ['nav', 4], steps: [
       (S, C, r) => Math.abs(S.p[2]) < 30 && Math.abs(adiff(r.trk, 90)) < 6 && S.p[0] < -600,
       (S, C, r, m) => { const path = (40 - S.p[0]) * Math.tan(3 * Math.PI / 180); return held(m, 'gp', S.p[0] < -500 && Math.abs(S.p[2]) < 40 && Math.abs(r.h - path) < Math.max(15, 0.25 * path) && r.vs < 0, S.t, 5); },
-      (S, C, r) => r.ground && r.V < 1 && onRunway(S)] },
+      (S, C, r) => r.ground && r.gs < 2 && onRunway(S)] },
   ];
   const exNew = (id) => ({ id, def: EX.find((e) => e.id === id), i: 0, done: false, m: {}, hdg: null });
   // check the current step; returns true when a step was just done
@@ -395,7 +395,57 @@ const FLY = ((t) => {
     X.i++; X.m.turned = 0; if (X.i >= X.def.steps.length) X.done = true;
     return true;
   }
-  const sim = { woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  // ---------------- "Show me": a pilot that flies each exercise through the same controls as the user. fly() moves the
+  // controls C towards what pilot() wants, no faster than the keys do, so one can follow what the hands are doing.
+  function pilot(S, X) {
+    const r = read(S), m = X.p || (X.p = {}), i = X.i, id = X.id, cl = (v, a = -1, b = 1) => clamp(v, a, b), T3 = Math.tan(3 * Math.PI / 180);
+    const trim = () => { const a = trimAlpha(Math.max(S.V, 20), S.fl, S.p[1]) / Math.max(0.3, Math.cos(r.bank)); return (a - P.a0) / (a > P.a0 ? P.eUp : P.eDown); };
+    // hold a vertical speed, or an airspeed; bank; fly a heading or a track; and keep to the line of runway 09
+    const vs = (v, k = 0.2) => cl(trim() + k * (v - r.vs)), alt = (h) => vs(cl((h - S.p[1]) * 0.08, -3, 3)), 
+      // gliding, the nose sets the speed: the sink that keeps it is learnt on the way
+      spd = (k) => { const e = r.kt - k, d = m.ts == null ? 0 : Math.min(0.2, S.t - m.ts); m.ts = S.t; m.si = clamp((m.si == null ? -3.6 : m.si) + e * 0.012 * d, -8, -2); return vs(m.si + cl(e * 0.22, -3, 3)); };
+    const bank = (b) => cl((b - r.bank) * 2.5), head = (h, now = r.hdg, mx = 0.4) => bank(cl(adiff(h, now) * 0.025, -mx, mx)), line = (mx = 0.35) => head(90 - cl(S.p[2] * 0.12, -25, 25), r.trk, mx);
+    const steer = () => cl(adiff(90 - cl(S.p[2] * 0.5, -8, 8), r.hdg) * 0.05 + S.w[1] * 1.2, -0.6, 0.6);
+    // the flare and the roll-out: the descent dies away with the height, the nose stays up, then brakes
+    const flare = () => r.ground ? { thr: 0, flaps: 2, brake: r.kt < 50, pitch: 0.25, roll: bank(0), yaw: steer() }
+      : { thr: 0, flaps: 2, roll: bank(0), yaw: r.h < 2.5 ? cl(adiff(90, r.hdg) * 0.1, -0.6, 0.6) : 0, pitch: vs(-Math.max(0.35, r.h * (id === 'glide' ? 0.36 : 0.3)), 0.28) };
+    // down the 3° path to the aiming point at about 65 kt, the throttle for the speed and the nose for the path
+    const down = () => { if (m.fl || r.h < 6) { m.fl = true; return flare(); }
+      const path = (40 - S.p[0]) * T3; return { thr: cl(0.42 + (65 - r.kt) * 0.04 + (path - r.h) * 0.01, 0, 1), flaps: 2, roll: line(), pitch: vs(-r.gs * KT * T3 + cl((path - r.h) * 0.08, -2, 2)) }; };
+    if (X.done) { // shown: stopped on the ground, or a gentle circle in the air until the user takes over
+      if (r.ground || m.fl) return flare();
+      return id === 'glide' ? { thr: 0, roll: bank(0), pitch: spd(65) } : { thr: 0.75, flaps: 0, roll: bank(0.25), pitch: alt(Math.max(300, S.p[1])) }; }
+    switch (id) {
+      case 'takeoff': return r.ground ? { thr: 1, pitch: r.kt > 55 ? 0.4 : 0, roll: bank(0), yaw: steer() } : { thr: 1, roll: r.h > 15 ? line(0.2) : bank(0), pitch: vs(3) };
+      case 'pitch': return { thr: 0.65, roll: bank(0), pitch: i === 0 ? vs(3.5) : i === 1 ? vs(-4.5) : alt(300) };
+      case 'turn': return { thr: 0.75, roll: bank(i < 2 ? 0.52 : 0), pitch: alt(300) };
+      case 'rudder': return { thr: 0.75, pitch: alt(300), ...(i === 0 ? { roll: r.bank < 0.4 ? 0.5 : bank(0.45) } : i === 1 ? { roll: -0.4, yaw: -0.4 } : { roll: bank(0), yaw: cl(S.be * 6) }) };
+      case 'stall': return i === 0 ? { thr: 0, roll: bank(0), pitch: alt(300) } : i === 1 ? { thr: 0, roll: bank(0), pitch: cl((m.up = (m.up || 0.3) + 0.004), 0, 0.9) } : { thr: 1, roll: bank(0), pitch: r.kt < 58 ? -0.35 : vs(2.5) };
+      case 'flaps': return i === 0 ? { thr: 0, flaps: 0, roll: bank(0), pitch: alt(300) } : i === 1 || !m.cl && r.kt < 64 ? { thr: 1, flaps: 2, roll: bank(0), pitch: r.kt < 56 ? -0.3 : vs(0.5) } : (m.cl = true, { thr: 0, flaps: 2, roll: bank(0), pitch: vs(0) });
+      case 'landing': return down();
+      case 'mist': return S.p[0] < -3000 && Math.abs(S.p[2]) > 40 ? { thr: cl(0.5 + (66 - r.kt) * 0.04, 0, 1), flaps: 2, roll: line(), pitch: vs(cl(((40 - S.p[0]) * T3 - r.h) * 0.08, -2.5, 0.5)) } : down();
+      case 'xwind': return r.ground ? { thr: 1, pitch: r.kt > 57 ? 0.45 : 0, roll: bank(0), yaw: steer() } : r.h < 30 ? { thr: 1, roll: bank(0), pitch: vs(3) } : { thr: 0.75, roll: head(90, r.trk, 0.25), pitch: alt(Math.max(90, ground(S.p[0], S.p[2]) + 70)) };
+      case 'wind': return { thr: 0.72, roll: head(i === 0 ? 90 : 270, r.hdg, 0.45), pitch: alt(300) };
+      case 'glide': {
+        // to the field on its runway's line; while too high, a full circle, its bank chosen to lose what is too much;
+        // then the flaps make the last of the glide steeper
+        if (m.fl || r.h < 11) { m.fl = true; return flare(); }
+        // (a headwind w shortens the glide over the ground, and carries the circles back from the field)
+        m.w = (m.w == null ? (S.wv || [0])[0] : m.w) * 0.99 + (S.wv || [0])[0] * 0.01;
+        const w = Math.max(0, -m.w), G1 = 7.4 * (33.5 - w) / 33.5, D = 200 - S.p[0], over = r.h - D / G1, T = over / (3.9 + w / G1); if (i === 0 && !m.go) return { thr: 0, roll: bank(0), pitch: spd(65) }; m.go = true;
+        if (m.circ) { m.tn += adiff(r.hdg, m.h0); m.h0 = r.hdg; if (m.tn < 335) return { thr: 0, flaps: 0, roll: bank(m.b), pitch: spd(65) }; m.circ = false; m.wait = S.t + 4; }
+        if (T > 27 && S.t > (m.wait || 0)) { const n = Math.max(1, Math.round(T / 44)); m.b = clamp(Math.atan(33.5 * 2 * Math.PI * n / (9.81 * T)), 0.4, 0.72); m.circ = true; m.tn = 0; m.h0 = r.hdg; }
+        if (over > 25) m.f = 2; else if (over > 0 && !m.f) m.f = 1; else if (over < -25) m.f = 0;
+        return { thr: 0, flaps: r.h < 30 ? 2 : m.f || 0, roll: line(0.45), pitch: spd(65) }; }
+    }
+    return {};
+  }
+  function fly(S, X, C, dt) {
+    const go = (v, to, k) => v + clamp(to - v, -k * dt, k * dt), W = S.t < 1.5 ? { thr: S.thr, pitch: S.wheels ? 0 : pilot(S, X).pitch, flaps: C.flaps } : pilot(S, X);
+    C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
+    C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; C.brake = !!W.brake; return C;
+  }
+  const sim = { pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -1164,7 +1214,7 @@ const FLY = ((t) => {
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
     touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
-    cdr: [0, 0], wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
+    cdr: [0, 0], wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: new Set(), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
@@ -1678,6 +1728,25 @@ const FLY = ((t) => {
     const b = G0.el && G0.el.free; if (!b) return; const set = (k, v) => { if (b.style[k] !== v) b.style[k] = v; };
     set('display', x == null ? 'none' : 'flex'); if (x != null) { set('left', Math.round(x) + 'px'); set('top', Math.round(y) + 'px'); }
   }
+  function showAt(x, y) {
+    const b = G0.el && G0.el.show; if (!b) return; const set = (k, v) => { if (b.style[k] !== v) b.style[k] = v; };
+    set('display', x == null ? 'none' : 'inline-flex'); if (x != null) { set('left', Math.round(x) + 'px'); set('top', Math.round(y) + 'px'); }
+  }
+  // while the autopilot shows an exercise: the stick, the rudder and the brakes as its hands move them. The stick moves
+  // as the user's own would (up for nose up, or the other way in pilot style).
+  const DEMO_W = 100, DEMO_H = 132;
+  function drawHands(c, x, y, L, FONT) {
+    const C = G0.ctl, sg = G0.invert ? -1 : 1, R = 36, cx = x + DEMO_W / 2, cy = y + 46, ry = y + 106;
+    c.fillStyle = 'rgba(11,34,51,.84)'; rr(c, x, y, DEMO_W, DEMO_H, 12); c.fill();
+    c.strokeStyle = 'rgba(255,253,248,.55)'; c.lineWidth = 1.5; rr(c, cx - R, cy - R, 2 * R, 2 * R, 10); c.stroke();
+    c.strokeStyle = 'rgba(255,253,248,.28)'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - R, cy); c.lineTo(cx + R, cy); c.moveTo(cx, cy - R); c.lineTo(cx, cy + R); c.stroke();
+    const kx = cx + clamp(C.roll, -1, 1) * (R - 9), ky = cy - clamp(C.pitch, -1, 1) * sg * (R - 9);
+    c.strokeStyle = '#F5A04A'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx, cy); c.lineTo(kx, ky); c.stroke(); c.lineCap = 'butt';
+    c.fillStyle = '#F5A04A'; c.strokeStyle = '#FFFDF8'; c.lineWidth = 2; c.beginPath(); c.arc(kx, ky, 9, 0, 2 * Math.PI); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.2)'; rr(c, cx - R, ry - 12, 2 * R, 8, 4); c.fill();
+    c.fillStyle = '#F5A04A'; c.strokeStyle = '#FFFDF8'; rr(c, cx + clamp(C.yaw, -1, 1) * (R - 7) - 7, ry - 15, 14, 14, 5); c.fill(); c.stroke();
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 11px ' + FONT; c.fillStyle = C.brake ? '#F5C38A' : '#C9D3DA'; c.fillText(C.brake ? L.brakes : L.rudder, cx, y + DEMO_H - 14, DEMO_W - 10);
+  }
   function hud(cockpit) {
     const ui = G0.ui, S = G0.S; if (!ui) return;
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(ui.clientWidth * dpr), h = Math.round(ui.clientHeight * dpr);
@@ -1782,12 +1851,12 @@ const FLY = ((t) => {
     else if (G0.paused) msg = L.paused;
     if (msg && warn) say(msg); else if (!msg) G0.said.msg = '';
     let wy = top ? SH + 10 : 10; const Wd = G0.what, LM = G0.el && G0.el.qm ? 66 : 12;
-    const X = G0.ex, T = G0.exText; if (!X || !T) freeAt(null);
+    const X = G0.ex, T = G0.exText; if (!X || !T) { freeAt(null); showAt(null); }
     if (X && T) {
       // the title, a mark for each step (a tick when done, filled for the one now, a ring for the next), and what to do;
       // on a narrow picture the marks take a line of their own
       const maxW = Math.min(W - (G0.rm || 12) - LM, 520), wide = maxW >= 400, X1 = 34;
-      let body = X.done ? T.done : (wide ? T.stepOf[X.i] + ': ' : '') + T.steps[X.i]; const head = T.title;
+      const by = G0.demo ? T.auto + ' · ' + T.title : T.title; let body = X.done ? (G0.demo ? T.shown : T.done) : (wide ? T.stepOf[X.i] + ': ' : '') + T.steps[X.i]; const head = by;
       if (X.id === 'mist' && !X.done && S.p[0] < 40) { const d = (40 - S.p[0]) / 1000, pm = d * 1000 * Math.tan(3 * Math.PI / 180);
         body += ' · ' + L.gp.replace('{d}', d.toFixed(1).replace('.', L.dec)).replace('{m}', Math.round(pm)).replace('{f}', Math.round(pm * 3.281 / 10) * 10); }
       c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT;
@@ -1808,6 +1877,11 @@ const FLY = ((t) => {
       if (age < 1) { c.strokeStyle = 'rgba(143,209,158,' + (1 - age * age).toFixed(2) + ')'; c.lineWidth = 3; rr(c, LM + 1, wy + 1, maxW - 2, bh - 2, 9); c.stroke(); }
       freeAt(LM + maxW - 44, wy);
       wy += bh + 8;
+      // the button for the autopilot goes under the box. A phone held upright has no room to spare: there it sits over the
+      // drawn stick during a demonstration, and otherwise shows at the start of a try, after the last step and after a stop
+      const up = top && W < 480, hy = H - 10 - DEMO_H - 54;
+      if (up && G0.demo && !mapOn() && hy > qmBottom() + 6) showAt(10, hy);
+      else if (!up || G0.demo || X.done || S.mode === 'stopped' || S.t < 12) { showAt(LM, wy); wy += 52; } else showAt(null);
     }
     if (!G0.paused) {
       let k = what(S, G0.ctl);
@@ -1819,22 +1893,28 @@ const FLY = ((t) => {
       if (Wd.key !== Wd.cand && (S.t - Wd.since > 0.8 || Wd.key == null)) Wd.key = Wd.cand;
     }
     const A9 = /^ap:/.test(Wd.key || '') && G0.ap; // a short screen shows the exercise step alone, and the way in to land
-    const line = !msg && Wd.key && (A9 || !(X && T && H < 420)) && (A9 ? L.ap[Wd.key.slice(3)].replace('{r}', A9.id).replace('{d}', ((A9.d - AIM) / 1000).toFixed(1).replace('.', L.dec)) : L.w[Wd.key]);
-    if (line) {
+    // for the first seconds of a demonstration, where to look and how to take over; and a word when the user does
+    const hint = msg ? '' : G0.demo && S.t < 8 ? L.watch : !G0.demo && performance.now() - G0.mineT < 2500 ? L.mine : '';
+    const line = hint || !msg && Wd.key && (A9 || !(X && T && H < 420)) && (A9 ? L.ap[Wd.key.slice(3)].replace('{r}', A9.id).replace('{d}', ((A9.d - AIM) / 1000).toFixed(1).replace('.', L.dec)) : L.w[Wd.key]);
+    if (line && !(G0.demo && !hint && top && H < 420)) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       // room for the four approach lights, drawn as they look from here: beside the words, or on a narrow picture
       // above them, with the runway and its distance
-      const nar = A9 && W < 480, cut = line.indexOf(': '), hd = nar ? line.slice(0, cut) : '', body = nar ? line.charAt(cut + 2).toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en') + line.slice(cut + 3) : line, pl = A9 && !nar ? 76 : 0, ht = nar ? 24 : 0;
+      const nar = A9 && !hint && W < 480, cut = line.indexOf(': '), hd = nar ? line.slice(0, cut) : '', body = nar ? line.charAt(cut + 2).toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en') + line.slice(cut + 3) : line, pl = A9 && !hint && !nar ? 76 : 0, ht = nar ? 24 : 0;
       // on a short picture held sideways it goes to the bottom, between the map and the buttons, clear of the runway
-      const low = A9 && top && H < 420 && !nar, lx0 = mapOn() ? 176 : LM;
+      const low = A9 && !hint && top && H < 420 && !nar, lx0 = mapOn() ? 176 : LM;
       const ls = wrap(c, body, (low ? Math.min(W - 390 - lx0, 560) : Math.min(W - 24 - 2 * LM, 560)) - pl), lw = Math.max(nar ? c.measureText(hd).width + 72 : 0, ...ls.map((l) => c.measureText(l).width)) + 28 + pl, lh = ls.length * 19 + 14 + ht;
       const lx = low ? lx0 : X && T ? LM : Math.max(LM, (W - lw) / 2); if (low) wy = H - lh - 12;
+      // it gives way where it would run under the touch buttons
+      const col = top && !low && G0.el.col, hid = !!col && wy + lh > G0.ui.clientHeight - 12 - col.offsetHeight && lx + lw > W - 78 - col.offsetWidth;
+      if (!hid) {
       c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, lx, wy, lw, lh, 10); c.fill();
       c.fillStyle = '#0B2233'; if (nar) c.textAlign = 'left';
       ls.forEach((l, i) => c.fillText(l, nar ? lx + 10 : lx + pl + (lw - pl) / 2, wy + ht + 7 + 9.5 + i * 19)); if (nar) c.fillText(hd, lx + 86, wy + 17);
       const ly = nar ? wy + 17 : wy + lh / 2;
-      if (A9) { c.fillStyle = '#0B2233'; rr(c, lx + 8, ly - 10, 70, 20, 6); c.fill();
+      if (A9 && !hint) { c.fillStyle = '#0B2233'; rr(c, lx + 8, ly - 10, 70, 20, 6); c.fill();
         A9.white.forEach((w, k) => { c.fillStyle = w ? '#FFFFFF' : '#E5402A'; c.beginPath(); c.arc(lx + 18 + k * 16.7, ly, 5.5, 0, 2 * Math.PI); c.fill(); }); }
+      }
     }
     if (msg) {
       c.font = '700 ' + (small ? 14 : 16) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -1844,6 +1924,12 @@ const FLY = ((t) => {
       c.fillStyle = '#FFFDF8'; ls.forEach((l, i) => c.fillText(l, W / 2, my + 9 + 11 + i * 22));
     }
     if (mapOn()) { const B = mapBox(W, H, top, SH, qmBottom()); drawMap(c, W, B.x, B.y, B.sz, S, r, L, FONT); }
+    if (G0.demo) {
+      const y = H - (top ? 0 : SH) - 10 - DEMO_H, B = mapOn() && mapBox(W, H, top, SH, qmBottom());
+      let x = B ? B.x + B.sz + 10 : y - 10 < qmBottom() ? 66 : 10; const b = G0.el.show;
+      if (b && b.offsetWidth && b.offsetTop + b.offsetHeight > y && b.offsetLeft + b.offsetWidth > x) x = b.offsetLeft + b.offsetWidth + 8;
+      drawHands(c, x, y, L, FONT);
+    }
     if (r.stall && !STILL && (S.t * 3) % 1 < 0.5) { c.strokeStyle = 'rgba(184,68,26,.9)'; c.lineWidth = 6; c.strokeRect(3, 3, W - 6, H - 6); }
     // the touch stick: a ring where the thumb went down, and the knob where it is now
     const st = G0.stick;
@@ -1855,7 +1941,9 @@ const FLY = ((t) => {
   }
   function labels() {
     const tp = G0.touch; // on a touch screen the words name the buttons, not the keys
-    return { speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
+    return { rudder: t('Rudder'), brakes: t('Brakes'), mine: t('You have control'),
+      watch: tp ? t('The autopilot is flying. Move a control to take over') : t('The autopilot is flying. Press a flying key to take over'),
+      speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
       gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), rwy: t('Runway'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
       up: t('Up'), to: t('Take-off'), land: t('Landing'), kmh: t('km/h'), stall: t('Stall! Lower the nose to get the air flowing over the wing again'),
       paused: tp ? t('Paused. Tap Pause to fly on') : t('Paused. Press P to fly on'), hard: tp ? t('Hard landing: the wheels hit the ground too fast. Tap the round arrow to try again') : t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
@@ -1888,6 +1976,35 @@ const FLY = ((t) => {
     KeyQ: 'yl', KeyZ: 'yl', KeyE: 'yr', KeyX: 'yr', ShiftLeft: 'more', ShiftRight: 'more', KeyN: 'less', KeyB: 'brake', Equal: 'more', NumpadAdd: 'more', Minus: 'less', NumpadSubtract: 'less' };
   // keys or touch: the words change with it, so the page draws again
   function setTouch(on) { if (G0.touch === on) return; G0.touch = on; if (G0.onEx) G0.onEx(); }
+  // Show me: the autopilot flies the exercise from the beginning. Any control the user moves hands the plane over, and the
+  // exercise goes on from there; one that was shown in part does not count as done until it is flown from the start.
+  function showMe(on) {
+    if (!G0.ex) return; restart();
+    if (on) { G0.demo = G0.ex.shown = true; G0.keys = {}; say(G0.L && G0.L.watch, true); }
+    if (G0.onEx) G0.onEx();
+  }
+  function mine() {
+    if (!G0.demo) return; const X = G0.ex; G0.demo = false; G0.mineT = performance.now();
+    if (X && !X.i && !X.done) X.shown = false;
+    say(G0.L.mine, true); if (G0.onEx) G0.onEx();
+  }
+  // a game controller in the standard layout: the left stick steers, the right stick or the shoulder buttons move the
+  // rudder, the triggers the throttle, the D-pad the flaps. Another layout has its first two axes as the stick.
+  function pad(dt) {
+    let g = null; try { for (const x of (typeof navigator !== 'undefined' && navigator.getGamepads && navigator.getGamepads()) || []) if (x && x.connected && x.axes.length > 1 && (!g || x.mapping === 'standard')) g = x; } catch (e) { g = null; }
+    if (!g) { G0.pad = null; return; }
+    const std = g.mapping === 'standard', dz = (v) => { const a = Math.abs(v || 0); return a < 0.14 ? 0 : Math.sign(v) * Math.pow((Math.min(1, a) - 0.14) / 0.86, 1.4); };
+    const b = (k) => std && g.buttons[k] ? g.buttons[k].value || (g.buttons[k].pressed ? 1 : 0) : 0;
+    const was = G0.padB, now = G0.padB = {}, hit = (k) => { now[k] = b(k) > 0.5; return now[k] && was[k] === false; };
+    const P = G0.pad = { x: dz(g.axes[0]), y: dz(g.axes[1]), r: clamp((std ? dz(g.axes[2]) : 0) + (b(5) > 0.5 ? 1 : 0) - (b(4) > 0.5 ? 1 : 0), -1, 1), t: (b(7) > 0.08 ? b(7) : 0) - (b(6) > 0.08 ? b(6) : 0), b: b(0) > 0.5 };
+    const dn = hit(13), up = hit(12);
+    if (hit(9)) G0.paused = !G0.paused;
+    if (hit(8)) restart();
+    if (hit(3)) G0.cam = (G0.cam + 1) % CAMS;
+    if (hit(2) && G0.ex) showMe(!G0.demo);
+    if (!G0.paused && (dn || up)) { mine(); G0.ctl.flaps = clamp(G0.ctl.flaps + (dn ? 1 : -1), 0, 2); }
+    P.on = !!(P.x || P.y || P.r || P.t || P.b);
+  }
   function onKey(e, down) {
     const k = KEYS[e.code];
     // with Cmd, Ctrl or Alt held, the key is the browser's (reload, find, close): let it through and let go of all keys
@@ -1895,26 +2012,33 @@ const FLY = ((t) => {
     if (k) { G0.keys[k] = down; e.preventDefault(); }
     if (down && G0.touch && !COARSE) setTouch(false);
     if (!down) return;
-    if (/^Digit\d$/.test(e.code)) { G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
-    else if (e.code === 'KeyF') { G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
-    else if (e.code === 'KeyG') { G0.ctl.flaps = Math.max(0, G0.ctl.flaps - 1); e.preventDefault(); }
+    if (/^Digit\d$/.test(e.code)) { mine(); G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
+    else if (e.code === 'KeyF') { mine(); G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
+    else if (e.code === 'KeyG') { mine(); G0.ctl.flaps = Math.max(0, G0.ctl.flaps - 1); e.preventDefault(); }
     else if (e.code === 'KeyP' || e.code === 'Escape') { G0.paused = !G0.paused; e.preventDefault(); }
+    else if (e.code === 'KeyH' && !e.repeat) { if (G0.ex) showMe(!G0.demo); e.preventDefault(); }
     else if (e.code === 'KeyR') { restart(); e.preventDefault(); }
     else if (e.code === 'KeyC') { G0.cam = (G0.cam + 1) % CAMS; e.preventDefault(); }
   }
   // the keys move the controls smoothly, so a tap gives a little and holding gives full
   function controls(dt) {
     const K = G0.keys, c = G0.ctl, go = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
-    const st = G0.stick, sg = G0.invert ? -1 : 1;
+    const st = G0.stick, sg = G0.invert ? -1 : 1, P = G0.pad;
+    if (G0.demo) {
+      if (Object.keys(K).some((k) => K[k]) || st && Math.hypot(st.dx, st.dy) > 0.2 || G0.tr || G0.tb || P && P.on) mine();
+      else { fly(G0.S, G0.ex, c, dt); if (G0.engineOff) c.thr = 0; return; }
+    }
     if (st) { c.pitch = go(c.pitch, -st.dy * sg, 6); c.roll = go(c.roll, st.dx, 8); }
+    else if (P && (P.x || P.y)) { c.pitch = go(c.pitch, -P.y * sg, 6); c.roll = go(c.roll, P.x, 8); }
     else {
       c.pitch = go(c.pitch, ((K.up ? 1 : 0) - (K.down ? 1 : 0)) * sg, K.up || K.down ? 1.6 : 3);
       c.roll = go(c.roll, (K.right ? 1 : 0) - (K.left ? 1 : 0), K.left || K.right ? 2.5 : 4);
     }
-    c.yaw = go(c.yaw, clamp((K.yr ? 1 : 0) - (K.yl ? 1 : 0) + G0.tr, -1, 1), 3);
+    c.yaw = go(c.yaw, clamp((K.yr ? 1 : 0) - (K.yl ? 1 : 0) + G0.tr + (P ? P.r : 0), -1, 1), 3);
+    if (P && P.t) c.thr = clamp(c.thr + 0.6 * P.t * dt, 0, 1);
     if (K.more) c.thr = Math.min(1, c.thr + 0.5 * dt);
     if (K.less) c.thr = Math.max(0, c.thr - 0.5 * dt);
-    c.brake = !!K.brake || G0.tb;
+    c.brake = !!K.brake || G0.tb || !!(P && P.b);
     if (G0.engineOff) c.thr = 0;
   }
   // ---------------- the live region for screen readers: step ticks always, warnings at most every 8 seconds
@@ -2002,12 +2126,13 @@ const FLY = ((t) => {
     if (E.thr && E.thr.getAttribute('aria-valuenow') !== String(p)) { E.thr.setAttribute('aria-valuenow', String(p)); E.thr.setAttribute('aria-valuetext', p + ' %'); if (E.fill) E.fill.style.height = p + '%'; }
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
     if (E.flaps && E.flaps.textContent !== fl) E.flaps.textContent = fl;
+    set(E.flaps, 'maxWidth', Wd < 480 ? '112px' : 'none'); // a long word takes two lines on a narrow picture
     if (E.pause) { const pp = G0.paused ? 'true' : 'false'; if (E.pause.getAttribute('aria-pressed') !== pp) E.pause.setAttribute('aria-pressed', pp); }
   }
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
     const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause'), live: G0.el.live, stick: q('stick'),
-      rud: q('rl') && q('rl').parentElement, col: q('pause') && q('pause').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
+      rud: q('rl') && q('rl').parentElement, col: q('pause') && q('pause').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), show: box.parentElement.querySelector('[data-fly-show]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
     // with a mouse, the keys go back to the picture after a click on a control
     box.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && G0.cv) setTimeout(() => G0.cv.focus({ preventScroll: true }), 0); });
     const zone = q('stick'), rect = () => G0.ui.getBoundingClientRect();
@@ -2018,11 +2143,12 @@ const FLY = ((t) => {
       zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
     }
     if (E.thr) {
-      const set = (e) => { const r = E.thr.getBoundingClientRect(); G0.ctl.thr = clamp(1 - (e.clientY - r.top) / r.height, 0, 1); };
+      const set = (e) => { const r = E.thr.getBoundingClientRect(); mine(); G0.ctl.thr = clamp(1 - (e.clientY - r.top) / r.height, 0, 1); };
       E.thr.addEventListener('pointerdown', (e) => { cap(E.thr, e); set(e); e.preventDefault(); });
       E.thr.addEventListener('pointermove', (e) => { if (e.buttons || E.thr.hasPointerCapture(e.pointerId)) set(e); });
       E.thr.addEventListener('keydown', (e) => {
         const d = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1, PageUp: 0.25, PageDown: -0.25 }[e.key];
+        if (d || e.key === 'Home' || e.key === 'End') mine();
         if (d) G0.ctl.thr = clamp(G0.ctl.thr + d, 0, 1); else if (e.key === 'Home') G0.ctl.thr = 0; else if (e.key === 'End') G0.ctl.thr = 1; else return;
         e.preventDefault();
       });
@@ -2038,7 +2164,7 @@ const FLY = ((t) => {
     hold(q('brake'), () => { G0.tb = true; }, () => { G0.tb = false; });
     hold(q('rl'), () => { G0.tr = -1; }, () => { G0.tr = 0; });
     hold(q('rr'), () => { G0.tr = 1; }, () => { G0.tr = 0; });
-    if (E.flaps) E.flaps.addEventListener('click', () => { G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
+    if (E.flaps) E.flaps.addEventListener('click', () => { mine(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
     if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; });
   }
   // the wind now: the exercise's own, or the weather's
@@ -2071,9 +2197,9 @@ const FLY = ((t) => {
     if (G0.onFs) G0.onFs(on);
   }
   if (typeof document !== 'undefined') { document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged); }
-  function leave() { G0.ex = null; G0.tick = 0; G0.ctl.auto = true; G0.engineOff = false; }
+  function leave() { G0.ex = null; G0.demo = false; G0.tick = 0; G0.ctl.auto = true; G0.engineOff = false; }
   function restart() {
-    G0.tick = 0;
+    G0.tick = 0; G0.demo = false; G0.mineT = -1e9;
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
     G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
   // the picture's height in full screen and on a phone held sideways: set by a style rule of its own, as the page
@@ -2086,13 +2212,14 @@ const FLY = ((t) => {
   function frame(t) {
     if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden) || G0.offscreen) { G0.run = false; sound(); return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
+    pad(dt);
     if (!G0.paused) {
       controls(dt); advance(G0.S, G0.ctl, dt);
       const X = G0.ex;
       if (X && exCheck(X, G0.S, G0.ctl)) {
         G0.tick = performance.now();
-        if (X.done) G0.exDone.add(X.id);
-        const T = G0.exText; if (T) say(X.done ? T.done : T.next + ' ' + T.steps[X.i], true);
+        if (X.done && !X.shown) G0.exDone.add(X.id);
+        const T = G0.exText; if (T) say(X.done ? (G0.demo ? T.shown : T.done) : T.next + ' ' + T.steps[X.i], true);
         if (G0.onEx) G0.onEx();
       }
     }
@@ -2141,7 +2268,9 @@ const FLY = ((t) => {
       if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; if (d.wx) G0.wx = d.wx; }
       restart(); if (G0.onEx) G0.onEx();
     },
-    progress: () => G0.ex && { id: G0.ex.id, i: G0.ex.i, done: G0.ex.done, m: G0.ex.m },
+    // the autopilot shows the exercise (true), or the user flies it from the beginning (false)
+    show: showMe,
+    progress: () => G0.ex && { id: G0.ex.id, i: G0.ex.i, done: G0.ex.done, m: G0.ex.m, demo: G0.demo, shown: !!G0.ex.shown },
     finished: () => [...G0.exDone],
     texts(T) { G0.exText = T; },
     onChange(fn) { G0.onEx = fn; },

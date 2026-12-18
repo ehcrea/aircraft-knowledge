@@ -865,18 +865,27 @@ bco7o	Low cloud and mist: you can see about 3 km. The runway is about 4 km ahead
 1f2dh0m	When the ground is hard to see, pilots find the runway by instruments: a track to fly along its line, and a 3° glide path down to it. An ILS shows both, with a needle for each.
 at2lwx	done
 qf8mgo	Exercises
-sf93t9	Short guided flights, one idea each. A step ticks itself when you have done it; there are no scores or timers, and you can leave at any time.
+qh01u0	Short guided flights, one idea each. A step ticks itself when you have done it, and Show me lets the autopilot fly it first. There are no scores or timers, and you can leave at any time.
 nqqy1f	Fly freely
 1vqtjrz	Step {n} of {m}
 2ruyf8	Done. Next:
 1iyb2m6	Exercise done. What you learned is under the picture.
+3ib3kk	Autopilot
+1an5bk1	That is the whole exercise. Now you try!
 1u4dagh	Done:
 1pxwswn	Now:
 143qms3	What you learned
 1394fnr	Into the wind: {a} kt airspeed, {b} kt over the ground. With the wind behind: {c} kt airspeed, {d} kt over the ground.
 wmuuui	The stall warning came at {a} kt with the flaps up, and at {b} kt with them down.
 ttfa6y	In the lesson: {l}, step {n}: {s}
+1p4w5ce	The autopilot is flying this exercise. Move any control to take over.
+1dim5il	Now you try
+3ywr4q	Show me
 1fku9zp	Start this exercise again
+1htiv89	Brakes
+19wqc9v	You have control
+1d3t8mp	The autopilot is flying. Move a control to take over
+rhvc2w	The autopilot is flying. Press a flying key to take over
 1g967zd	Climb or descent
 dp7pq5	Throttle
 192q8xj	Bank
@@ -1057,7 +1066,6 @@ zmnv1z	Sound: on
 1j3s0cb	Sound: off
 2bcoi3	Pilot style: pull back for nose up
 j4z771	Pause
-1htiv89	Brakes
 1cqbwns	Rudder left
 cnwnhp	Rudder right
 foszvb	Change the view
@@ -1076,11 +1084,16 @@ o20emq	Rudder left, right; steers on the ground
 7s1g9g	Flaps down a step, up a step
 1h7gtw7	Brakes (hold)
 11wttcx	Change the view: behind, cockpit, side, high
+eg3b50	Show me: the autopilot flies the exercise
 1wr9ets	On a touch screen
 m1krhr	Drag on the left half of the picture to steer: down for nose up, sideways to roll.
 16oxc9o	Drag on the left half of the picture to steer: up for nose up, sideways to roll.
 1lptfb0	Slide the throttle on the right; the buttons beside it work the flaps, the brakes and the rudder.
 135rjw1	Turn the phone sideways for a bigger view.
+1dgpxnk	With a game controller
+1tff96i	Press any button on it to connect. The left stick steers; the right stick or the shoulder buttons move the rudder.
+vmlhrg	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps, and the bottom button brakes.
+n14zic	The left button shows an exercise, the top button changes the view, Start pauses and Select starts again.
 1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
 1vnvcfb	Try it in Let's fly!
 84odjq	Lessons
@@ -1314,7 +1327,6 @@ nhk4r9	The space under the cabin floor of an airliner, where the cargo holds are
 1djnt15	A light, stiff panel with a core of tiny six-sided cells, like a honeycomb, between two thin skins. The floors, bins and walls of a cabin are made of it.
 1q856ie	Glass cockpit
 1oh991y	A flight deck where screens show the flight instruments instead of rows of round dials. The screens can show only what matters at each moment.
-3ib3kk	Autopilot
 1y5ezj3	A system that flies the aircraft by itself, holding or changing the heading, altitude and speed the pilots set. The pilots watch it and can take over at any moment.
 qu43z3	Flight management system
 10zohv5	The flight computer that holds the route and the aircraft's performance. It works out the best speeds and heights and steers the autopilot along the route.
