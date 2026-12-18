@@ -26,7 +26,7 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "design" / "project" / "Main.dc.html"
 SITE = "https://aircraft.ehcrea.com/"
-OG_IMAGE = SITE + "icons/og-image.png"
+OG_IMAGE = lambda lang: SITE + ("icons/og-image.png" if lang == "en" else f"icons/og-image-{lang}.png")  # drawn by make_og.py
 LOCALE = {"en": "en_GB", "tr": "tr_TR", "nl": "nl_NL", "de": "de_DE"}
 
 src = SRC.read_text(encoding="utf-8")
@@ -117,7 +117,7 @@ def page(lang):
         {"@type": "LearningResource", "name": s["title"], "description": s["desc"], "url": url(lang), "inLanguage": lang,
          "isPartOf": {"@id": SITE + "#site"}, "isAccessibleForFree": True, "license": "https://opensource.org/licenses/MIT",
          "learningResourceType": ["interactive resource", "animation", "glossary", "quiz"],
-         "image": OG_IMAGE, "author": {"@type": "Person", "name": "E. Tozlu", "url": "https://ehcrea.com"},
+         "image": OG_IMAGE(lang), "author": {"@type": "Person", "name": "E. Tozlu", "url": "https://ehcrea.com"},
          "teaches": [x["title"] for x in d["lessons"]]},
         {"@type": "DefinedTermSet", "@id": url(lang) + "#glossary", "name": d["h"]["gloss"], "inLanguage": lang,
          "hasDefinedTerm": [{"@type": "DefinedTerm", "name": g["term"], "description": g["def"], "termCode": g["id"],
@@ -137,7 +137,7 @@ def page(lang):
 <meta property="og:title" content="{e(s["title"])}">
 <meta property="og:description" content="{e(s["desc"])}">
 <meta property="og:url" content="{url(lang)}">
-<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image" content="{OG_IMAGE(lang)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(d["ships"][0]["title"] if d["ships"] else d["h"]["site"])}">
