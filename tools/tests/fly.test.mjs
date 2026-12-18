@@ -307,4 +307,22 @@ for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
   const B = F.approach(S); is(B && B.id, '22', 'the approach to 22'); near(B.lat, 0, 0.5, 'on its centre line'); near(B.d, 2000, 1, 'at its distance');
 }
 
+// The scenery: clear ground under each approach, woods where the shader paints them, clouds that go with the wind
+{
+  const FLY = new Function('t', src + '; return FLY;')((x) => x), F = FLY.sim;
+  for (const [c, hdg, len, ids] of [[[390, 0], 90, 900, ['09', '27']], [[6800, -4600], 40, 1100, ['04', '22']]]) for (const e of [0, 1]) {
+    const a = (hdg + 180 * e) * Math.PI / 180, d = [Math.sin(a), -Math.cos(a)]; let low = 1e9;
+    for (let s = 300; s <= 5000; s += 50) for (const v of [-100, 0, 100]) { const k = -len / 2 - s; low = Math.min(low, s * Math.tan(3 * Math.PI / 180) - FLY.meshH(c[0] + d[0] * k - d[1] * v, c[1] + d[1] * k + d[0] * v)); }
+    within(low, 8, 400, `the ground stays below the path to runway ${ids[e]}`);
+  }
+  const T = FLY.trees(), inW = T.filter((x) => F.woods(x.x, x.z) > 0.8).length / T.length;
+  n++; assert.equal(T.length, 4200, 'as many trees as the High level draws'); within(inW, 0.6, 0.9, 'most trees stand in the woods');
+  n++; assert.ok(T.every((x) => Math.hypot(x.x + 400, x.z - 2900) > 460 && !(x.x > -760 && x.x < 1360 && Math.abs(x.z) < 330)), 'no tree in the lake or on the airfield');
+  // the shader's copy of the woods gives the same numbers
+  const g = FLY.FS.match(/float wd\(vec2 p\)\{return (.*?);\}/)[1].replace(/p\.x/g, 'x').replace(/p\.y/g, 'z').replace(/sin/g, 'Math.sin'), wd = new Function('x', 'z', 'return ' + g);
+  for (const [x, z] of [[0, 0], [1234, -2345], [-4000, 3100]]) near(wd(x, z), F.woods(x, z), 1e-9, `the same woods in the shader at ${x}, ${z}`);
+  const S = F.newState('air'); S.wind = { from: 270, kt: 20, gust: 0 }; S.wold = null; S.wt0 = S.t - 60;
+  const D0 = [...FLY.drift(S, 0)], D = FLY.drift(S, 10); within(D[0] - D0[0], 103, 250, 'a west wind carries the clouds east'); near(D[1], D0[1], 0.01, 'and not north or south');
+}
+
 console.log(`fly: ${n} checks passed`);

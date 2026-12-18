@@ -4291,7 +4291,21 @@ const FLY = ((t) => {
   const smooth = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   // the lake (its water at height 0, the ground around it eased down to meet it) and the village's middle
   const LAKE = { c: [-400, 2900], r: 430 }, VILLAGE = { c: [1500, -3000] };
+  // rolling hills, and from 5 km out a higher range behind them
+  const hillH = (x, z) => 55 + 50 * Math.sin(x / 640 + 1.3) * Math.cos(z / 820 - 0.4) + 32 * Math.sin(x / 300 + z / 410) + 16 * Math.cos(x / 170 - z / 230)
+    + 110 * smooth((Math.hypot(x - 300, z) - 5000) / 2500) * Math.max(0, 0.35 + 0.65 * Math.sin(x / 1300 + 0.6) * Math.cos(z / 1500 + 0.9));
+  // In line with each runway the ground stays low, well under the 3° path to it: rising at most 2.2 m in 100, with
+  // the valley's sides easing up over 450 m
   function ground(x, z) {
+    let h = ground0(x, z); if (h <= 0) return h;
+    for (const RW of RWYS) {
+      const ex = x - RW.c[0], ez = z - RW.c[1], out = Math.abs(ex * RW.dir[0] + ez * RW.dir[2]) - RW.len / 2; if (out <= 0 || out > 6500) continue;
+      const cap = out * 0.022 + 60 * smooth((out - 5000) / 1500); if (h <= cap) continue;
+      const w = 1 - smooth((Math.abs(ex * RW.right[0] + ez * RW.right[2]) - 130) / 450); h += (Math.min(h, cap) - h) * w * (1 - smooth((out - 5500) / 1000));
+    }
+    return h;
+  }
+  function ground0(x, z) {
     const dx = Math.max(FIELD.x0 - x, 0, x - FIELD.x1), dz = Math.max(FIELD.z0 - z, 0, z - FIELD.z1), d = Math.hypot(dx, dz);
     const R2 = RWYS[1], ex = x - R2.c[0], ez = z - R2.c[1], al = Math.abs(ex * R2.dir[0] + ez * R2.dir[2]), ac = Math.abs(ex * R2.right[0] + ez * R2.right[2]);
     const d2 = Math.hypot(Math.max(al - 600, 0), Math.max(ac - 130, 0));
@@ -4299,10 +4313,9 @@ const FLY = ((t) => {
       * (0.25 + 0.75 * smooth((Math.hypot(x - VILLAGE.c[0], z - VILLAGE.c[1]) - 250) / 500));
     // the lake: a shallow basin 4 m deep, its banks rising gently out of the water
     const dl = Math.hypot(x - LAKE.c[0], z - LAKE.c[1]), lk = smooth((dl - LAKE.r + 60) / 420), bank = 1 - smooth((dl - LAKE.r - 500) / 300);
-    if (bank > 0) { const hl = 55 + 50 * Math.sin(x / 640 + 1.3) * Math.cos(z / 820 - 0.4) + 32 * Math.sin(x / 300 + z / 410) + 16 * Math.cos(x / 170 - z / 230); return lk * (m * Math.max(0, hl) + bank * 1.2) - (1 - lk) * 4; }
+    if (bank > 0) { const hl = hillH(x, z); return lk * (m * Math.max(0, hl) + bank * 1.2) - (1 - lk) * 4; }
     if (m <= 0) return 0;
-    const hills = 55 + 50 * Math.sin(x / 640 + 1.3) * Math.cos(z / 820 - 0.4) + 32 * Math.sin(x / 300 + z / 410) + 16 * Math.cos(x / 170 - z / 230);
-    return m * Math.max(0, hills);
+    return m * Math.max(0, hillH(x, z));
   }
 
   // the ground as drawn: the triangles of the 125 m grid near the field (250 m further out), so that roads and the
@@ -4571,7 +4584,7 @@ const FLY = ((t) => {
     X.i++; X.m.turned = 0; if (X.i >= X.def.steps.length) X.done = true;
     return true;
   }
-  const sim = { approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  const sim = { woods: (x, z) => woods(x, z), approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -4625,11 +4638,23 @@ const FLY = ((t) => {
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
   // and only where the device has the precision for it (det).
   const FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
-    + 'varying vec3 vn,vco,vci,vw;varying float vd,vk;uniform vec3 eye,sun,lld;uniform vec4 fixc,ll;uniform float spec,det;' + SKY
+    + 'varying vec3 vn,vco,vci,vw;varying float vd,vk;uniform vec3 eye,sun,lld;uniform vec4 fixc,ll,cp;uniform sampler2D cs;uniform float spec,det;' + SKY
     + 'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'
     + 'float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}'
+    // the farmland (kind 6, away from the airfields): fields in rows with bent edges, each its own colour, some with
+    // furrows, and hedges between them; rough grass high up and on slopes; and the woods' dark floor (wd: see woods())
+    + 'float wd(vec2 p){return sin(p.x*.0021+1.7)*sin(p.y*.0024-.6)+.45*sin(p.x*.0053-p.y*.0041)+.25*sin(p.y*.0091+p.x*.0037);}'
+    + 'vec3 land(vec3 c,vec3 w,float up,float vd){vec2 a=w.xz-vec2(6800.,-4600.);float m=smoothstep(40.,260.,length(max(abs(w.xz-vec2(390.,0.))-vec2(800.,240.),0.)))*smoothstep(750.,1000.,length(a));if(m<=0.)return c;'
+    + 'vec2 g=w.xz+28.*vec2(sin(w.z*.0061+1.),sin(w.x*.0053));g=vec2(.94*g.x+.34*g.y,.94*g.y-.34*g.x);float r=floor(g.y/240.),wx1=210.+150.*hs(vec2(r,3.)),ax=g.x/wx1+hs(vec2(r,9.))*7.;'
+    + 'vec2 id=vec2(floor(ax),r),q=vec2(fract(ax)*wx1,g.y-r*240.);float ed=min(min(q.x,wx1-q.x),min(q.y,240.-q.y)),h=hs(id+17.3);'
+    + 'vec3 f=h<.28?vec3(.6,.7,.46):h<.52?vec3(.53,.64,.41):h<.7?vec3(.68,.73,.49):h<.87?vec3(.79,.73,.49):vec3(.64,.55,.42);'
+    + 'if(h>.52)f*=1.+.07*sin((hs(id+41.7)<.5?q.x:q.y)*1.3)*(1.-smoothstep(200.,700.,vd));'
+    + 'float e=1.5+vd*.0022;f=mix(f,vec3(.3,.4,.25),(1.-smoothstep(e,e+3.+vd*.002,ed))*.75*(1.-smoothstep(1500.,4500.,vd)));'
+    + 'float nz=ns(w.xz*.009);f=mix(f,mix(vec3(.55,.61,.4),vec3(.65,.61,.43),nz),max(smoothstep(75.,125.,w.y+40.*(nz-.5)),smoothstep(.975,.94,up)));'
+    + 'f=mix(f,vec3(.3,.4,.26)*(.75+.5*ns(w.xz*.13)),smoothstep(.76,.84,wd(w.xz))*.9);return mix(c,f,m);}'
     + 'uniform vec3 at;void main(){vec3 d=normalize(vw-eye),c;float al=1.;'
     + 'if(fixc.a>0.){c=fixc.rgb;al=fixc.a;}else{bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn);c=f?vco:vci;'
+    + 'if(vk>5.5&&vk<6.5){if(det>0.)c=land(c,vw,nn.y,vd);nn=normalize(nn*vec3(1.7,1.,1.7));}'
     + 'if(vk>5.5&&vk<8.5&&det>0.){float fd=1.-smoothstep(250.,1400.,vd);vec2 q=vw.xz;c*=1.+((ns(q*.11)*.6+ns(q*.55)*.4)-.5)*.2*fd+(ns(q*.012)-.5)*.12;'
     + 'if(vk>6.5&&vk<7.5)c*=1.+.045*sign(sin(vw.z*.6283))*fd;}'
     // asphalt: a fine speckle and some broad patches of wear
@@ -4637,7 +4662,9 @@ const FLY = ((t) => {
     // rain darkens the ground
     + 'if(vk>5.5&&vk<7.5||vk>9.5)c*=1.-.25*wx.w;vec3 b0=c;'
     // under cloud the sunlight fades and the light from the sky grows flatter: brighter all round, darker on clouds
-    + 'float l=max(dot(nn,sun),0.)*wx.y;c*=vk>7.5&&vk<8.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)*at*mix(.72,1.,wx.y)+vec3(.08,.07,.05)*sc*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)*at*mix(1.3,1.,wx.y)+vec3(1.,.96,.88)*sc*.45*l;'
+    // the clouds' shadows, from a small picture of the sky's clouds (cs): cp is how far they have drifted, how dark the
+    // shadows are, and the clouds' height
+    + 'float l=max(dot(nn,sun),0.)*wx.y;if(cp.z>0.&&vw.y<cp.w&&(vk<7.5||vk>8.5))l*=1.-cp.z*texture2D(cs,(vw.xz+sun.xz/max(sun.y,.22)*(cp.w-vw.y)-cp.xy)/9000.).r;c*=vk>7.5&&vk<8.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)*at*mix(.72,1.,wx.y)+vec3(.08,.07,.05)*sc*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)*at*mix(1.3,1.,wx.y)+vec3(1.,.96,.88)*sc*.45*l;'
     // water (kind 11): small waves bend its surface; it mirrors the sky, more at a low angle, and the sun glints on it
     + 'if(vk>10.5&&vk<11.5){vec2 q=vw.xz*(det>0.?1.:.25);float wf=1.-smoothstep(150.,1200.,vd);vec3 wn=normalize(vec3(((ns(q*.35)-.5)*.14+(ns(q*1.3)-.5)*.05)*wf,1.,((ns(q*.29+7.)-.5)*.14+(ns(q*1.1+3.)-.5)*.05)*wf));'
     + 'float fr=.08+.92*pow(1.-max(dot(-d,wn),0.),5.);c=mix(c,haze(reflect(d,wn)),clamp(fr*(1.-.4*wx.w)+.3,0.,1.))+sc*wx.y*.9*pow(max(dot(wn,normalize(sun-d)),0.),180.);}'
@@ -5022,12 +5049,16 @@ const FLY = ((t) => {
   // quality level draws the first so many, which are spread evenly because the order is random.
   const GREEN = ['#56764F', '#5E7F5A', '#4F6E4A', '#68875F', '#5A7A4C', '#6E8A58'];
   let TREES = null;
+  // where the woods are: above 0.8. The shader (wd) has the same sum, and darkens the ground there.
+  const woods = (x, z) => Math.sin(x * 0.0021 + 1.7) * Math.sin(z * 0.0024 - 0.6) + 0.45 * Math.sin(x * 0.0053 - z * 0.0041) + 0.25 * Math.sin(z * 0.0091 + x * 0.0037);
   function trees() {
     if (TREES) return TREES;
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const base = hex(GREEN[0]); TREES = [];
     while (TREES.length < 4200) {
-      const wide = TREES.length >= 1400, x = 300 + (rnd() - 0.5) * (wide ? 19000 : 5200), z = (rnd() - 0.5) * (wide ? 19000 : 5200), hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, col = hex(GREEN[Math.floor(rnd() * GREEN.length)]), round = rnd() < 0.3;
+      const wide = TREES.length >= 1400, x = 300 + (rnd() - 0.5) * (wide ? 14000 : 5200), z = (rnd() - 0.5) * (wide ? 14000 : 5200), wood = woods(x, z) > 0.8, keep = rnd(), hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, col = hex(GREEN[Math.floor(rnd() * GREEN.length)]), round = rnd() < (wood ? 0.35 : 0.75);
+      // most trees stand in the woods; in the fields, a few on their own
+      if (!wood && keep > 0.045) continue;
       if (x > -760 && x < 1360 && z > -330 && z < 330 || Math.hypot(x - RWYS[1].c[0], z - RWYS[1].c[1]) < 950 || wide && Math.abs(x - 300) < 2600 && Math.abs(z) < 2600
         || Math.hypot(x - LAKE.c[0], z - LAKE.c[1]) < LAKE.r + 40 || Math.hypot(x - VILLAGE.c[0], z - VILLAGE.c[1]) < 420
         || scenery().roads.some((P) => distPoly(x, z, P) < 14) || distPoly(x, z, scenery().river) < 24) continue;
@@ -5041,28 +5072,34 @@ const FLY = ((t) => {
   function treeMesh(round) {
     const key = round ? 'r' : 'f'; if (TM[key]) return TM[key];
     const T = [], cc = (c) => hex(c);
-    const triN = (a, b, c, na, nb, nc, col) => {
-      if (dot(cross(sub(b, a), sub(c, a)), add(add(na, nb), nc)) < 0) { [b, c] = [c, b]; [nb, nc] = [nc, nb]; }
-      [[a, na], [b, nb], [c, nc]].forEach(([v, n]) => T.push(...v, ...norm(n), ...cc(col), ...cc(col), 0, 0, 0, 0, 0, 0, 0));
-    };
-    const shade = (c, k) => '#' + hex(c).map((v) => Math.min(255, Math.round(v * k)).toString(16).padStart(2, '0')).join('');
     // the trunk, a thin square post
     const tq = (a, b, c, d) => { const n = norm(cross(sub(b, a), sub(c, a))); for (const v of [a, b, c, a, c, d]) T.push(...v, ...n, ...cc('#7A5E44'), ...cc('#7A5E44'), 0, 0, 0, 0, 0, 0, 0); };
     for (let k = 0; k < 4; k++) { const a0 = k * Math.PI / 2 + Math.PI / 4, a1 = a0 + Math.PI / 2, r = 0.55, P = (a, y) => [r * Math.cos(a), y, r * Math.sin(a)]; tq(P(a0, -1), P(a1, -1), P(a1, 2.5), P(a0, 2.5)); }
-    const cone = (y0, h, r, col) => {
-      for (let s2 = 0; s2 < 8; s2++) {
-        const a0 = s2 / 8 * 2 * Math.PI, a1 = (s2 + 1) / 8 * 2 * Math.PI, nA = [Math.cos(a0) * h, r, Math.sin(a0) * h], nB = [Math.cos(a1) * h, r, Math.sin(a1) * h];
-        triN([r * Math.cos(a0), y0, r * Math.sin(a0)], [0, y0 + h, 0], [r * Math.cos(a1), y0, r * Math.sin(a1)], nA, add(nA, nB), nB, col);
-      }
+    // the colours go from dark low down, where little light gets in, to bright at the top
+    const lit = (c, y, y0, y1) => hex(c).map((v) => Math.min(255, v * (0.68 + 0.5 * clamp((y - y0) / (y1 - y0), 0, 1))));
+    const triC = (a, b, c, na, nb, nc, f) => {
+      if (dot(cross(sub(b, a), sub(c, a)), add(add(na, nb), nc)) < 0) { [b, c] = [c, b]; [nb, nc] = [nc, nb]; }
+      [[a, na], [b, nb], [c, nc]].forEach(([v, n]) => { const k = f(v); T.push(...v, ...norm(n), ...k, ...k, 0, 0, 0, 0, 0, 0, 0); });
     };
     if (round) {
-      const seg = 7, rings = 4, R0 = 3.75, cy = 5.3, sy = 1.1;
-      const pt = (i, j) => { const th = i / seg * 2 * Math.PI, ph = -Math.PI / 2 + j / rings * Math.PI, n = [Math.cos(ph) * Math.cos(th), Math.sin(ph), Math.cos(ph) * Math.sin(th)]; return [[R0 * n[0], cy + R0 * sy * n[1], R0 * n[2]], [n[0], n[1] / sy, n[2]]]; };
-      for (let i = 0; i < seg; i++) for (let j = 0; j < rings; j++) {
-        const [A, na] = pt(i, j), [B, nb] = pt(i + 1, j), [C3, nc] = pt(i + 1, j + 1), [D3, nd] = pt(i, j + 1), col = shade(GREEN[0], 1.08);
-        if (j > 0) triN(A, B, C3, na, nb, nc, col); if (j < rings - 1) triN(A, C3, D3, na, nc, nd, col);
+      // a broad crown of one large and two smaller lobes
+      const lobe = (cx, cy, cz, R0, sy, seg, rings) => {
+        const pt = (i, j) => { const th = i / seg * 2 * Math.PI, ph = -Math.PI / 2 + j / rings * Math.PI, n = [Math.cos(ph) * Math.cos(th), Math.sin(ph), Math.cos(ph) * Math.sin(th)]; return [[cx + R0 * n[0], cy + R0 * sy * n[1], cz + R0 * n[2]], [n[0], n[1] / sy, n[2]]]; };
+        const f = (v) => lit(GREEN[0], v[1], 1.6, 9.2);
+        for (let i = 0; i < seg; i++) for (let j = 0; j < rings; j++) {
+          const [A, na] = pt(i, j), [B, nb] = pt(i + 1, j), [C3, nc] = pt(i + 1, j + 1), [D3, nd] = pt(i, j + 1);
+          if (j > 0) triC(A, B, C3, na, nb, nc, f); if (j < rings - 1) triC(A, C3, D3, na, nc, nd, f);
+        }
+      };
+      lobe(0, 5.6, 0, 3.3, 1.1, 7, 4); lobe(2.1, 4.6, 0.9, 2.1, 1, 5, 3); lobe(-1.6, 4.4, -1.7, 2.2, 1, 5, 3);
+    } else {
+      // a fir: three skirts of branches, each narrower than the one below
+      const f = (v) => lit(GREEN[0], v[1] + Math.hypot(v[0], v[2]) * 0.8, 1.8, 11.5);
+      for (const [y0, h, r] of [[1.6, 5, 3], [4.2, 4.8, 2.3], [7, 4.5, 1.55]]) for (let k = 0; k < 7; k++) {
+        const a0 = k / 7 * 2 * Math.PI + y0, a1 = a0 + 2 * Math.PI / 7, nA = [Math.cos(a0) * h, r, Math.sin(a0) * h], nB = [Math.cos(a1) * h, r, Math.sin(a1) * h];
+        triC([r * Math.cos(a0), y0, r * Math.sin(a0)], [0, y0 + h, 0], [r * Math.cos(a1), y0, r * Math.sin(a1)], nA, add(nA, nB), nB, f);
       }
-    } else { cone(2, 11.5 * 0.62, 3, shade(GREEN[0], 0.9)); cone(2 + 11.5 * 0.38, 11.5 * 0.62, 2.1, shade(GREEN[0], 1.08)); }
+    }
     return (TM[key] = T);
   }
 
@@ -5101,10 +5138,13 @@ const FLY = ((t) => {
     // a far flat plain, then the hills on a 125 m grid, flat-shaded in patches of farmland
     const FAR = 40000; quad([-FAR, -0.6, -FAR], [-FAR, -0.6, FAR], [FAR, -0.6, FAR], [FAR, -0.6, -FAR], '#A9BC8F', 6);
     const PATCH = ['#A9BE8E', '#9CB383', '#B5C597', '#C9C28E', '#A3B98B', '#B9C79B'];
+    // the slope at each corner, so the light runs smoothly over the hills
+    const GN = new Map(), gN = (x, z) => { const k = x * 1e5 + z; let n = GN.get(k); if (!n) GN.set(k, n = norm([ground(x - 60, z) - ground(x + 60, z), 120, ground(x, z - 60) - ground(x, z + 60)])); return n; };
     const cell = (x, z, D, pi) => {
       const P4 = [[x, z], [x + D, z], [x + D, z + D], [x, z + D]].map(([a, b]) => [a, ground(a, b), b]), hgt = (P4[0][1] + P4[2][1]) / 2;
-      const col = hgt > 120 ? '#B7C49A' : PATCH[(pi * 7 + (pi >> 2)) % PATCH.length];
-      tri(P4[0], P4[3], P4[2], col, false, 6); tri(P4[0], P4[2], P4[1], col, false, 6);
+      const col = woods(x + D / 2, z + D / 2) > 0.8 ? '#7F9A6E' : hgt > 120 ? '#B7C49A' : PATCH[(pi * 7 + (pi >> 2)) % PATCH.length];
+      const cc = hex(col), N4 = P4.map((q) => gN(q[0], q[2]));
+      for (const k of [0, 3, 2, 0, 2, 1]) T.push(...P4[k], ...N4[k], ...cc, ...cc, 6, 0, 0, 0, 0, 0, 0);
     };
     const IN = 4000, X0 = 300 - IN;
     for (let i = 0; i < 64; i++) for (let j = 0; j < 64; j++) cell(X0 + i * 125, -IN + j * 125, 125, Math.floor(i / 3) * 31 + Math.floor(j / 3) * 17);
@@ -5311,7 +5351,7 @@ const FLY = ((t) => {
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
     touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
-    wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
+    cdr: [0, 0], wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: new Set(), exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
@@ -5338,7 +5378,7 @@ const FLY = ((t) => {
     // the final pass, WebGL 2 only
     const pp = two && prog(PVS, PFS), post = pp && { p: pp, a: gl.getAttribLocation(pp, 'a'), tx: gl.getUniformLocation(pp, 'tx'), vg: gl.getUniformLocation(pp, 'vg'), w: 0, h: 0, n: -1,
       max: gl.getParameter(gl.MAX_SAMPLES) || 0 };
-    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'shd', 'gw', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld']) un[u] = gl.getUniformLocation(pr, u);
+    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'shd', 'gw', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld', 'cp', 'cs']) un[u] = gl.getUniformLocation(pr, u);
     // the ground pattern needs full precision in the fragment shader: some phones only have medium
     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), high = !!(hp && hp.precision > 0);
     const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return [b, arr.length / NF]; };
@@ -5358,6 +5398,9 @@ const FLY = ((t) => {
     }
     // the clouds' three shapes, each with its own instance buffer, filled for the weather in clouds2()
     const cl = inst && [0, 1, 2].map((v) => ({ mesh: mk(cloudMesh(v)), ib: gl.createBuffer(), n: 0 }));
+    // the clouds' shadow picture stays on texture unit 3; one black dot until the weather fills it
+    const shTx = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, shTx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.activeTexture(gl.TEXTURE0); gl.useProgram(pr); gl.uniform1i(un.cs, 3);
     let gr = null;
     if (inst) { const G = grassSpots(), b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(G), gl.STATIC_DRAW); gr = { mesh: mk(grassMesh()), ib: b, n: G.length / 8 }; }
     const wm = worldMesh(!inst);
@@ -5394,7 +5437,7 @@ const FLY = ((t) => {
       if (!ends.L || q[2] < ends.L[2]) ends.L = q; if (!ends.R || q[2] > ends.R[2]) ends.R = q;
       if (!ends.T || q[0] < ends.T[0]) ends.T = q; if (!ends.B || q[1] > ends.B[1]) ends.B = q;
     }
-    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends, sock: mk(sockMesh()), cloudKey: '', world: mk(wm), cast: wm.casters && wm.casters.length ? mk(wm.casters) : null, gr, plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc), ck };
+    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends, shTx, sock: mk(sockMesh()), cloudKey: '', world: mk(wm), cast: wm.casters && wm.casters.length ? mk(wm.casters) : null, gr, plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc), ck };
   }
   // the cockpit, drawn instead of the plane in the cockpit view on Medium and High
   const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
@@ -5527,9 +5570,27 @@ const FLY = ((t) => {
       inst.div(ia.io, 0); inst.div(ia.ic, 0); gl.disableVertexAttribArray(ia.io); gl.disableVertexAttribArray(ia.ic);
     }
   }
+  // the clouds drift with the wind at their height (its steady part; in calm weather, barely: 1.5 m/s),
+  // and stay still for readers who ask for less motion
+  function driftClouds(S, dt) {
+    if (STILL) return;
+    const at300 = (w) => (w && windVec({ from: w.from, kt: w.kt, gust: 0 }, 0, 300)) || [1.3, 0, 0.7], up = clamp((S.t - S.wt0) / 8, 0, 1);
+    const v = add(mul(at300(S.wind), up), mul(at300(S.wold), 1 - up)), D = G0.cdr;
+    for (const [i, k] of [[0, 0], [1, 2]]) D[i] = (((D[i] + v[k] * dt) % 9000) + 9000) % 9000;
+  }
+  // the clouds seen from above, as soft spots on a 9 km square that repeats, for their shadows on the ground
+  function cloudShade(R, W) {
+    const { gl } = R; if (typeof document === 'undefined') return; const N = 512, k = N / 9000, cv = R.shCv || (R.shCv = document.createElement('canvas')); cv.width = cv.height = N;
+    const c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, N, N); c.globalCompositeOperation = 'lighten';
+    for (const q of clouds().slice(0, W.n)) for (const ox of [-N, 0, N]) for (const oz of [-N, 0, N]) {
+      const x = (q.x - 300) * k + ox, z = q.z * k + oz, a = 230 * q.s * k, b = 130 * q.s * k; if (x < -a || x > N + a || z < -a || z > N + a) continue;
+      c.save(); c.translate(x, z); c.scale(a, b); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, '#fff'); g.addColorStop(0.6, '#ddd'); g.addColorStop(1, '#000');
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 2 * Math.PI); c.fill(); c.restore(); }
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.shTx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.activeTexture(gl.TEXTURE0);
+  }
   // the weather's clouds: fill the instance buffers when the weather changes (position and size; tint and stretch)
   function cloudsFor(R, W) {
-    const key = G0.wx; if (!R.cl || R.cloudKey === key) return; R.cloudKey = key;
+    const key = G0.wx; if (!R.cl || R.cloudKey === key) return; R.cloudKey = key; cloudShade(R, W);
     const tint = W.deck ? 0.98 : 1 - 0.2 * W.ov, L = clouds().slice(0, W.n), { gl } = R;
     for (const [v, C] of R.cl.entries()) {
       const mine = L.filter((c) => c.v === v); C.n = mine.length;
@@ -5539,10 +5600,10 @@ const FLY = ((t) => {
   function drawSky2(R, W) {
     const { gl, un } = R;
     if (R.cl) {
-      cloudsFor(R, W); const all = R.cl.reduce((a, C) => a + C.n, 0), e = G0.eyeNow || [300, 0, 0];
+      cloudsFor(R, W); const all = R.cl.reduce((a, C) => a + C.n, 0), D = G0.cdr, e = sub(G0.eyeNow || [300, 0, 0], [D[0], 0, D[1]]);
       const kx = Math.floor((e[0] - 300) / 9000 - 0.5), kz = Math.floor(e[2] / 9000 - 0.5);
       if (all) for (const i of [kx, kx + 1]) for (const j of [kz, kz + 1]) {
-        gl.uniformMatrix4fv(un.Mo, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, i * 9000, 0, j * 9000, 1]); drawInst(R, R.cl, all, all);
+        gl.uniformMatrix4fv(un.Mo, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, i * 9000 + D[0], 0, j * 9000 + D[1], 1]); drawInst(R, R.cl, all, all);
       }
       gl.uniformMatrix4fv(un.Mo, false, ID);
     }
@@ -5622,7 +5683,7 @@ const FLY = ((t) => {
   // inside a cloud, or the cloud deck, everything fades into grey: how deep in (0 to 1) the camera is
   function inCloud(eye, W) {
     let k = W.deck ? sstep(0, 25, 45 - Math.abs(eye[1] - W.deck - 20)) : 0;
-    const ex = 300 + (((eye[0] - 300) % 9000) + 9000) % 9000, ez = ((eye[2] % 9000) + 9000) % 9000;
+    const D = G0.cdr, ex = 300 + (((eye[0] - D[0] - 300) % 9000) + 9000) % 9000, ez = (((eye[2] - D[1]) % 9000) + 9000) % 9000;
     for (const c of clouds().slice(0, W.n)) {
       const dx = Math.abs(ex - c.x) / (220 * c.s), dz = Math.abs(ez - c.z) / (110 * c.s), dy = (eye[1] - W.base - c.j * W.spread) / (55 * c.s);
       if (dx < 1 && dz < 1 && dy > -0.1 && dy < 1) k = Math.max(k, sstep(1, 0.6, Math.max(dx, dz, Math.abs(dy - 0.45) * 2)));
@@ -5677,6 +5738,7 @@ const FLY = ((t) => {
     { const f = rot(S.q, [1, 0, 0]), hd = Math.atan2(f[0], -f[2]) * 180 / Math.PI;
       if (G0.ph != null && dt > 0) G0.trate = (G0.trate || 0) * 0.9 + 0.1 * ((((hd - G0.ph) % 360) + 540) % 360 - 180) / dt; G0.ph = hd; }
     const C = camera(S, dt);
+    if (!G0.paused) driftClouds(S, dt || 0);
     // in cloud the picture fades to grey over half a second
     G0.eyeNow = C.eye; const ic = inCloud(C.eye, W); G0.ic = G0.ic == null ? ic : G0.ic + (ic - G0.ic) * Math.min(1, (dt || 0) * 4);
     const WXU = [W.ov + (1 - W.ov) * G0.ic, W.sun * (1 - 0.7 * G0.ic), W.fog / (1 + 40 * G0.ic), W.rain];
@@ -5698,6 +5760,7 @@ const FLY = ((t) => {
     const lk = TL.tod[3] * (S.p[1] - ground(S.p[0], S.p[2]) < 300 ? 1 : 0);
     gl.uniform4fv(un.ll, [...add(S.p, rot(S.q, [0.4, 0.75, -1.4])), lk * 1.5]); gl.uniform3fv(un.lld, rot(S.q, norm([1, -0.1, 0])));
     gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform1f(un.pa, 0); gl.uniform1f(un.spec, 0); gl.uniform1f(un.det, R.high && L.det ? 1 : 0); gl.uniform4fv(un.wx, WXU);
+    cloudsFor(R, W); gl.uniform4fv(un.cp, [300 + G0.cdr[0], G0.cdr[1], R.cl && W.n ? 0.6 * (TL.sunK || 0) : 0, W.base + W.spread * 0.4]);
     // the world
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
@@ -6204,7 +6267,7 @@ const FLY = ((t) => {
   }
   return {
     sim,
-    planeMesh, planeHD, cockpitMesh, scenery, meshH, // for tests
+    planeMesh, planeHD, cockpitMesh, scenery, meshH, trees, worldMesh, drift: (S, dt) => { driftClouds(S, dt); return G0.cdr; }, FS, // for tests
     // After each render: start the game on the page's canvas, or let it stop when the canvas is gone.
     sync() {
       const cv = typeof document !== 'undefined' && document.querySelector('canvas[data-fly]');
