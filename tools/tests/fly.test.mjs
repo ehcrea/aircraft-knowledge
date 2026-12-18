@@ -325,4 +325,20 @@ for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
   const D0 = [...FLY.drift(S, 0)], D = FLY.drift(S, 10); within(D[0] - D0[0], 103, 250, 'a west wind carries the clouds east'); near(D[1], D0[1], 0.01, 'and not north or south');
 }
 
+// What one hears, and the shake near the stall
+{
+  const F = new Function('t', src + '; return FLY;')((x) => x).sim, ok = (v, w) => { n++; assert.ok(v, w); };
+  const S = F.newState('air'); F.step(S, { thr: S.thr, auto: true }); const a = F.hear(S, 0, false);
+  ok(F.buffet(S) === 0 && a.shake === 0 && a.horn === 0, 'no shaking in level flight'); ok(a.tyre === 0 && a.rain === 0, 'no tyres in the air, no rain in clear weather');
+  const fast = F.hear(Object.assign({}, S, { V: S.V + 15 }), 0, false), slip = F.hear(Object.assign({}, S, { be: 0.2 }), 0, false);
+  ok(fast.wind > a.wind * 1.3 && fast.body > a.body && fast.hiss > a.hiss, 'faster air is louder and brighter'); ok(slip.wind > a.wind, 'a sideslip is louder');
+  ok(F.hear(S, 1, false).rain > 0, 'rain is heard'); ok(F.hear(S, 0, true).eng < a.eng / 4, 'with the engine off, the wind is what is left');
+  // pulling back with the engine idle: the horn comes first, then the shaking
+  let horn = 0, shake = 0; for (let i = 0; i < 60 / F.STEP && !shake; i++) { F.step(S, { pitch: 0.9, thr: 0, auto: true }); if (S.stall && !horn) horn = S.t; if (F.buffet(S) > 0.5) shake = S.t; }
+  ok(horn > 0 && shake >= horn, 'the stall horn, then the shaking');
+  const G = F.newState('runway'); for (let i = 0; i < 2 / F.STEP; i++) F.step(G, { thr: 0, auto: true }); ok(!G.touch && F.hear(G, 0, false).tyre < 0.01, 'standing still: no touchdown, no tyre noise');
+  // dropped gently onto the runway: one touchdown
+  const D = F.newState('runway'); D.p = [100, 1.5, 0]; D.v = [26, -0.6, 0]; D.flown = true; D.air = 1; for (let i = 0; i < 0.6 / F.STEP; i++) F.step(D, { thr: 0, auto: true }); ok(D.mode === 'fly' && D.touch === 1, 'one touchdown'); ok(F.hear(D, 0, false).tyre > 0.1, 'and the tyres are heard');
+}
+
 console.log(`fly: ${n} checks passed`);
