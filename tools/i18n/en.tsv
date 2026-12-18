@@ -39,6 +39,10 @@ s6gy18	After {d} NM the aircraft is {e}° off its course. How far off is it?
 zuu8bd	A handy rule: about 5 times the ground speed in knots, in feet per minute.
 1g3hb6t	An engine flies at 250 m/s and blows its jet out at {ve} m/s. What is its propulsive efficiency?
 1q7vqrk	Propulsive efficiency is 2 ÷ (1 + jet speed ÷ flight speed): the closer the jet speed is to the flight speed, the less energy is wasted.
+76sst9	The airspeed indicator shows {v} kt at a height of {h} m. How fast does the aircraft really fly through the air?
+1pnddn5	The air is thinner up high, so the aircraft must fly faster to give the same pressure in the pitot tube.
+8wsloi	An airliner touches down at {v} kt and slows down at a steady 2 m/s². How far does it roll?
+ngaus1	d = V² ÷ (2a): change the speed to metres per second first, then the distance grows with its square.
 walln3	The cabin is held at 8,000 ft while the aircraft cruises at {h} km. What is the pressure difference across the skin?
 1xoa9se	Inside is about 75 kPa, outside is the thin air at cruise height; the difference presses on every square metre of the fuselage.
 1i71j86	Used in several lessons
@@ -368,6 +372,83 @@ cxw3os	A wing that has just been washed.
 14jxefa	A wing without engines.
 imlfv0	A wing with the flaps fully down.
 1dbpgpp	In cruise the aircraft is fast enough without extra lift, and a clean wing has the least drag.
+1hqxali	Reading the instruments
+4aa8kk	Six dials
+1lzq87l	Most light aircraft have six basic instruments. Three feel the air through small openings outside; the other three use spinning wheels called gyros. Together they tell the pilot what the aircraft is doing, even inside a cloud.
+16y9ooy	Airspeed
+nuvhe2	The pitot tube faces the wind; the static port in the side feels only the still air around it. The faster the aircraft flies, the bigger the difference in pressure, and the dial shows it as speed. The coloured arcs mark the safe ranges.
+ib1a08	The air gets thinner as you climb, so the altimeter is really a pressure gauge marked in feet. The pressure at sea level changes with the weather, so pilots set the value of the day in the small window.
+ssljp2	Climbing or sinking
+17n3fty	The vertical speed indicator shows how fast the pressure is changing. Here it reads 5, for a climb of 500 feet a minute, a gentle one for a light aircraft. It needs several seconds to settle, so pilots do not chase the needle.
+1cd09wo	The gyros
+1qi5jn8	A fast-spinning wheel keeps its direction while the aircraft moves around it. That drives the artificial horizon, which shows whether the nose is up or down and the wings are level, the heading indicator and the turn coordinator.
+5t7emb	Screens, and a spare
+o57ost	An airliner shows all this on one screen: the horizon in the middle, the speed on the left, the height on the right and the heading below. A separate standby instrument stays ready in case the screens fail.
+zd08el	What the pitot tube measures
+9jxbny	q equals p t minus p s, equals one half rho V squared
+thu0ez	The pitot tube feels the total pressure, the static port the still air. The difference is the dynamic pressure, the same one that lifts the wing.
+1bp17s9	Indicated airspeed
+5r980q	V I A S equals the square root of 2 q divided by rho zero
+17jp1t2	The dial is marked as if the air always had its sea-level density.
+15byl7a	V T A S is about V I A S times the square root of rho zero divided by rho
+1kjujpl	In thinner air the aircraft must fly faster to give the same reading. Pilots use a rule of thumb: add about 2% for every 1,000 ft.
+ldy9fv	Bank for a standard turn
+1lr685i	tangent phi equals V times omega divided by g
+174j98q	A standard turn is 3° every second, a full circle in two minutes. The faster the aircraft, the steeper it must bank.
+hsnngl	Dynamic pressure
+4j8vk4	Total pressure and static pressure
+1epajjw	Air density, here and at sea level
+1bshgy6	Speed through the air
+1fpjvp	Gravity
+ciu2w7	Why pilots fly by indicated airspeed: the wing feels the same dynamic pressure as the pitot tube, so at a given weight the stall comes at nearly the same indicated speed at any height. When an opening is blocked, the dials mislead. With a blocked static port, for example, the altimeter freezes and the vertical speed stays at zero, which is why many aircraft have a spare static source.
+su3xhv	Worked example: a trainer at 10,000 ft
+18w56e7	At 3,048 m (10,000 ft) the air density is 0.905 kg/m³, against 1.225 kg/m³ at sea level. The airspeed indicator shows 100 kt.
+21fbke	V_{TAS} ≈ 100 × √(1.225 ÷ 0.905) ≈ 116 kt. The rule of thumb gives 120 kt, close enough for a quick check.
+qqoqlf	A low comes in and the sea-level pressure falls to 993 hPa, but the altimeter is still set to 1013 hPa. When it shows 3,000 ft, the aircraft is really at about 2,450 ft: 550 ft lower, on the dangerous side.
+zkh6p4	That is why pilots say: from high to low, look out below. Near sea level, 1 hPa is about 27 ft.
+v66gw8	A standard turn at 100 kt: tan φ = 51.4 × 0.0524 ÷ 9.81, so the bank is about 15°.
+i27tq6	The altimeter here is left at 1013 hPa. See how the real height and speed differ from the dials.
+1clu1ir	Height on the altimeter
+1kov748	Real sea-level pressure
+50tfoc	Real height above sea level
+52qpaq	Altimeter error
+1kjfbxe	The altimeter shows a height the aircraft cannot have: the ground is in the way.
+1tt2gc8	The pressure is standard, so the altimeter is right.
+1me11oy	The aircraft is about {n} ft lower than the altimeter says. Setting the pressure of the day puts it right.
+13gnxlv	The aircraft is about {n} ft higher than the altimeter says: safer, but still wrong for keeping apart from others.
+14coppq	the chapter on flight instruments
+tezyrk	FAA: Instrument Flying Handbook (FAA-H-8083-15B)
+10csnpr	the flight instruments and standard-rate turns
+yv4h08	What does an altimeter really measure?
+5pbq0k	Air pressure.
+w45kzv	The distance to the ground, by radar.
+fh95lk	The time since take-off.
+196s1wp	The temperature outside.
+8kz41g	Pressure falls with height, so a pressure gauge can be marked in feet.
+cmbukm	The pressure drops and the pilot does not reset the altimeter. What is wrong?
+1hfnv14	The aircraft is lower than the altimeter says.
+1y8fdmm	The aircraft is higher than the altimeter says.
+k58sy0	The altimeter stops.
+n9vqna	Only the airspeed is wrong.
+ewbkwr	From high to low, look out below: 20 hPa makes about 550 ft of difference.
+1de1n5n	Why does the airspeed indicator need two openings?
+xhrrj8	It compares the rushing air with the still air.
+6n2gv5	One is a spare.
+1upfqqh	One is for each pilot.
+1avt6ok	One measures the height.
+1tplpyf	The difference between the pressure in the pitot tube and at the static port grows with the speed.
+1fe00s2	Inside a cloud, which instrument shows whether the wings are level?
+fp5b2n	The artificial horizon.
+1fd8exb	The altimeter.
+163y8dw	The airspeed indicator.
+1rgaxwu	The vertical speed indicator.
+8gky3m	Without a horizon to look at, your sense of balance can fool you, so pilots trust the gyro.
+wm9gc9	Why does an airliner full of screens keep a standby instrument?
+160b70	It works on its own if the screens fail.
+q13r0b	It is there for the passengers.
+1fwrnpa	Screens cannot show the height.
+86k985	It is only for decoration.
+1r2gvwp	The instruments that matter most always have a separate back-up.
 ao1huc	From gate to gate
 1p8ut31	Taxi out
 7tstbh	After pushback from the gate the engines start, and the aircraft taxis along the taxiways to the runway, following the ground controllers. The flaps are set for take-off on the way.
@@ -450,6 +531,86 @@ hx2p6n	To see the airport better.
 4c56h3	Because the fuel is heavy.
 14k77u4	Only because of air traffic rules.
 1ckc1x	A long, shallow descent trades height for distance with almost no thrust.
+1d0hq56	Landing gear and brakes
+el0vli	Legs that give
+1dujrme	Each leg is a tube sliding inside another tube, with gas and oil inside. On touchdown the gas is squeezed like a spring, and the oil, forced through a small hole, stops the aircraft bouncing.
+xzvgjc	Folding away
+o1pksl	Wheels in the wind make a lot of drag, so hydraulics fold them into bays after take-off. Three green lights tell the pilots that every leg is down and locked. If the hydraulics fail, the legs can still drop by their own weight.
+1gl2t0k	Touchdown
+iy2f0a	The tyres go from standing still to landing speed in a moment, which is the puff of smoke you see. The spoilers rise at once, so the weight moves from the wings to the wheels and the brakes can grip.
+1j8x8kx	Three ways to slow down
+1fx4rjn	The wheel brakes do most of the work. The spoilers add drag, and reverse thrust turns part of the engines’ air forward, which helps most at high speed. Anti-skid eases a brake just before its wheel locks.
+1c9kchw	A wet runway
+1wxbka7	At speed, water can lift the tyre off the surface, like a water-ski. The brakes then do almost nothing. Grooves in the tyres and in many runways let the water out.
+c7f110	Hot brakes
+ysqb9z	Most of the energy of movement turns to heat in the brake discs. After a hard stop they can glow, so crews let them cool. If a wheel gets too hot, plugs in it melt and let the tyre down gently before it can burst.
+1soagv5	Energy to take out
+1lym96i	E equals one half m V squared
+1cgfbof	The energy grows with the square of the speed, so a landing 10% faster must lose 21% more energy.
+1m3f4ck	Stopping distance
+uza4sk	d equals V squared divided by 2 a
+17jvepx	For a steady deceleration a. The distance on the runway also grows with the square of the speed.
+3v89ij	The most the brakes can do
+189d5kp	F max equals mu times W minus L
+qu2m29	Only the weight pressing on the braked wheels gives grip. Lift still left on the wings takes it away.
+ohrl3x	Aquaplaning speed
+k0hmtu	V p is about 9 times the square root of p
+1gptoic	The speed is in knots and the tyre pressure p in psi. It is an estimate for a rolling tyre on standing water; a wheel that is not yet turning can start to slide at a lower speed.
+1m76t8n	Energy of movement
+1uilyf0	Landing mass
+1j5a44n	Touchdown speed
+18t8wfa	Deceleration
+13amf8	Grip between tyre and runway
+u9ompi	Weight, and lift still left
+8kl88u	Tyre pressure
+14ejo4p	Reverse thrust and autobrake: the published landing distances for a dry runway normally leave reverse thrust out, so using it gives an extra margin. With autobrake the system holds a chosen deceleration. Adding reverse thrust then does not shorten the stop; it lets the brakes do less and stay cooler.
+k913om	Worked example: a 66 t narrow-body touches down at 135 kt
+1iws53a	135 kt is 69.4 m/s. E = ½ × 66,000 × 69.4^2 ≈ 159 MJ, as much as 275 cars of 1.5 t driving at 100 km/h.
+9017gn	Slowing at a steady 2 m/s² takes 35 s and about 1,206 m, and needs an average force of 132 kN.
+1uwve3q	Take μ = 0.4, a round figure for a dry runway, and 92% of the weight on the braked main wheels. With no lift left, the brakes can give about 238 kN.
+121p8v6	While the wings still carry 80% of the weight, they can give only about 48 kN. That is what the spoilers are for.
+1xaonpv	With a tyre pressure of 200 psi, V_p ≈ 9 × √200 ≈ 127 kt: on standing water the first part of the roll has little grip.
+buqpxf	A steady deceleration from touchdown to a stop. The values start at the worked example.
+11u795k	The same as cars at 100 km/h
+t1vr53	Time to stop
+19mrbzf	Average force
+1gyzw3n	The touchdown is above the aquaplaning speed: with standing water on the runway, the first part of the roll has little grip.
+19pbbl0	The touchdown is below the aquaplaning speed, so the tyres should cut through the water. A wet runway is still more slippery than a dry one.
+n2z23h	NASA TN D-2056: Phenomena of Pneumatic Tire Hydroplaning (Horne and Dreher)
+bh3mzb	where the 9 √p rule comes from
+18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B)
+42vhe7	a large PDF; the chapter on landing gear systems
+1wnhy7l	spoilers, brakes and reverse thrust on landing
+btmudz	Why do the spoilers rise right after touchdown?
+egkycb	To put the weight on the wheels so the brakes can grip.
+1i7dgwg	To cool the brakes.
+on5bxp	To lift the nose.
+cqkdwq	To make more lift.
+rids7k	While the wings still carry the weight, the tyres have little grip and the brakes can do very little.
+11otad	An aircraft lands at twice the speed. How much more energy must be taken out?
+rg5ia4	Four times as much.
+1hv2gmw	Twice as much.
+z316ec	The same.
+17v3qhb	Eight times as much.
+egorb4	The energy of movement grows with the square of the speed, and most of it ends up as heat in the brakes.
+1i0s2fu	What does anti-skid do?
+1y5rrpz	It eases a brake just before its wheel locks.
+8wk5au	It spreads sand on the runway.
+vh80zz	It steers the nose wheel.
+14ioeds	It warms the tyres.
+15gmd06	A rolling tyre grips better than a sliding one, and it does not wear flat.
+u6sntb	How can the wheels come down if the hydraulics fail?
+cnpt8o	The locks are released and the legs drop by their own weight.
+tiiq4	They cannot come down.
+s3llbl	The passengers push them down.
+1lrbgmb	The engines blow them down.
+1l7mkds	Once the locks let go, the heavy legs fall and lock in place.
+1hj9kkp	When does reverse thrust help most?
+odqp80	Just after touchdown, at high speed.
+1wspueq	When the aircraft has nearly stopped.
+uc3hqu	In the cruise.
+l70g7w	While parked at the gate.
+15bse8u	At high speed the brakes have the least grip and reverse thrust has the most effect.
 1i0yyze	Finding the way
 8695u3	Waypoints
 jjlr1e	Airliners fly along routes made of waypoints: named points on the map, joined by straight legs like a dot-to-dot. The pilots load the route into the flight computer, which then steers the aircraft from one to the next.
@@ -510,7 +671,6 @@ xjidwl	right
 t03no4	No crosswind: the aircraft points straight along its course.
 1x4c54b	The aircraft points {a}° into the wind to stay on its track.
 7e5ywr	the chapter on navigation: the wind triangle
-tezyrk	FAA: Instrument Flying Handbook (FAA-H-8083-15B)
 u8xs30	a large PDF; the ILS and the 3° glide path
 1xi1hfa	Movable Type Scripts: Calculate distance and bearing between two latitude/longitude points
 10a91tr	the haversine formula
@@ -658,7 +818,7 @@ adch3u	Worked example: a narrow-body at 12 km
 1k1be6e	Outside at 12,000 m the pressure is about 19.3 kPa. The cabin is held at 8,000 ft (2,438 m), where it is about 75.3 kPa.
 iu19gk	Δp ≈ 75.3 − 19.3 ≈ 56 kPa, that is 0.56 bar or 8.1 psi: about 5.7 tonnes pushing outwards on every square metre of skin.
 sb441z	Take a fuselage radius of about 1.98 m and a skin 1.6 mm thick, typical values rather than one aircraft’s data: σ_{hoop} = 55 900 × 1.98 ÷ 0.0016 ≈ 69 MPa, and σ_{long} ≈ 35 MPa.
-nl0ny2	A common skin alloy, aluminium 2024-T3, starts to bend for good at about 345 MPa, so the margin is large. The hard part is fatigue over tens of thousands of flights, and the windows and doors, where the stress gathers.
+fefkpp	A common skin alloy, aluminium 2024-T3, starts to bend for good somewhere around 270 to 345 MPa, depending on the sheet, so the margin is large. The hard part is fatigue over tens of thousands of flights, and the windows and doors, where the stress gathers.
 vgymk3	Oxygen: at sea level p_{O₂} ≈ 21.2 kPa; in the cabin at 8,000 ft it is about 15.8 kPa, three quarters as much. Healthy people hardly notice.
 5niyyr	Change the heights and the fuselage. The values start at the worked example.
 b4tdcw	Cruising height
@@ -671,9 +831,8 @@ wctulg	Cabin altitude
 7dgfit	Oxygen in each breath
 lap9pa	The cabin would be at lower pressure than the air outside: no pressurisation is needed.
 ddm62r	Higher than the 8,000 ft the rules allow in normal flight.
-qv89i2	The skin carries {p} of the stress at which aluminium 2024-T3 starts to bend for good. The hard part is fatigue: one pressure cycle every flight.
+1f09c2p	The skin carries {p} of 275 MPa, a careful figure for the stress at which aluminium 2024-T3 sheet starts to bend for good. The hard part is fatigue: one pressure cycle every flight.
 1y68vg	the pressure at each height
-18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B)
 t10hq5	a large PDF; the chapter on cabin environmental control
 17sv9bs	the chapters on aircraft systems (pressurised aircraft) and on aeromedical factors (hypoxia)
 qkx6yv	EASA CS-25 and FAA 14 CFR Part 25, section 25.841: Pressurized cabins
@@ -743,6 +902,24 @@ tang1l	Spoiler
 v8bxr7	Landing: most lift, lots of drag
 3qq74	Air through the gaps keeps the flow on the wing
 lntj8u	Spoilers up: lift dumped, the brakes grip
+1gdgkxi	Artificial horizon
+1q0odvw	Altimeter
+1dekdro	Turn coordinator
+jalul8	Vertical speed
+4vyh8e	Standby
+teum2r	Blue rings: feel the air
+5sq9b1	Orange rings: use a gyro
+1lzspnl	Pitot tube
+8d0ygy	Static port
+gsu733	Pitot tube: rushing air
+kh6qsy	Static port: still air
+1hkqfg9	The difference is the speed
+65zmj5	Thin air: low pressure
+1mxce4j	Thick air: high pressure
+sr8u9s	Climbing 500 feet a minute
+dt7tyx	The aircraft banks
+1or75db	The gyro stays level
+pqw6dv	One screen for everything
 148ke6h	Taxi
 1nify6t	Descent
 zug6d5	Gate to runway: a few minutes
@@ -751,6 +928,22 @@ kmrjt6	About 20 minutes to the top
 phmc9c	10 to 12 km up, about 900 km/h
 1572ugo	The descent starts about 200 km out
 accuk6	Touchdown at about 250 km/h
+w76ay8	Gas: the spring
+ah6xnf	Oil
+1p36bul	Forced through a small hole
+1xgrqad	The legs fold into the belly
+947tlq	Down and locked
+1cwvs7p	Tyres spin up
+jz8cgj	Weight on the wheels
+103glav	Spoilers up
+nbi33w	Wheel brakes
+1323wd5	Spoiler drag
+1ku6ywd	Reverse thrust
+1hws1hl	Water lifts the tyre
+1b9dlkd	No grip, no braking
+n6ztpa	Brake discs, pressed together
+1nre745	Plug that melts
+ngoc43	Movement turned to heat
 1h2fbwa	Waypoints joined by straight legs
 1frgkab	Heading: where the nose points
 zmg5jl	Track: where it really goes
@@ -993,7 +1186,7 @@ onrqou	About
 nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
 1j9p8k1	What this site is, who made it, and where to find more.
 1crrafh	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the button takes you there.
-s7yygu	Questions about why aircraft fly the way they do, from the eight lessons in How it works. Each answer links to the lesson step that explains it.
+1snughp	Questions about why aircraft fly the way they do, from the lessons in How it works. Each answer links to the lesson step that explains it.
 xj94f5	Name parts, find them on the drawing, recognise aircraft from their outline and from above, and tell the nose from the tail.
 1t6oozh	Scroll the menu back
 191kstc	Show more of the menu
@@ -1242,7 +1435,6 @@ e4v1jn	Air-conditioning packs
 duup6f	Units that cool the hot compressed air taken from the engines or the APU and send it into the cabin. They also keep the cabin pressurised.
 1tqzw75	Avionics
 kfy529	All the electronics of an aircraft: flight computers, autopilot, radios, navigation and displays. The word comes from aviation electronics.
-1lzspnl	Pitot tube
 1aqha66	A tube facing into the airflow. Together with small static ports on the side of the fuselage, it measures the air pressure from which the instruments work out the airspeed and the altitude.
 1fy6eqs	Flight recorders
 m5rqmb	The "black boxes": a flight data recorder and a cockpit voice recorder, built to survive a crash so investigators can find out what happened.
@@ -1405,6 +1597,17 @@ xfcsio	Heading is where the nose points; track is the path the aircraft really m
 1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
 zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
 thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
+5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
+sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
+1mocluu	Gyro
+3acbx	A wheel that spins so fast that it keeps pointing the same way while the aircraft turns around it. Modern aircraft use sensors with laser light or tiny vibrating parts for the same job.
+1ypa8x9	Shock absorber
+1jnlb6h	The part of a landing gear leg that softens the touchdown: one tube slides in another, squeezing gas like a spring while oil passes through a small hole and stops the bounce.
+9r93sr	Anti-skid
+ct5z40	A system that feels when a braked wheel is about to lock and eases that brake for a moment, so the tyre keeps its grip.
+yoh1bu	Engine air turned forward after touchdown to help slow the aircraft. On a turbofan, usually only the bypass air is turned.
+1qwgdfi	Aquaplaning
+1hajww	When a tyre rides up on a layer of water and loses its grip. It can happen at high speed on a wet runway. Also called hydroplaning.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

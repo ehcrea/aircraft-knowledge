@@ -119,7 +119,7 @@ DEEP = r"""{
       ex: [t('Outside at 12,000 m the pressure is about 19.3 kPa. The cabin is held at 8,000 ft (2,438 m), where it is about 75.3 kPa.'),
         t('Δp ≈ 75.3 − 19.3 ≈ 56 kPa, that is 0.56 bar or 8.1 psi: about 5.7 tonnes pushing outwards on every square metre of skin.'),
         t('Take a fuselage radius of about 1.98 m and a skin 1.6 mm thick, typical values rather than one aircraft’s data: σ_{hoop} = 55 900 × 1.98 ÷ 0.0016 ≈ 69 MPa, and σ_{long} ≈ 35 MPa.'),
-        t('A common skin alloy, aluminium 2024-T3, starts to bend for good at about 345 MPa, so the margin is large. The hard part is fatigue over tens of thousands of flights, and the windows and doors, where the stress gathers.'),
+        t('A common skin alloy, aluminium 2024-T3, starts to bend for good somewhere around 270 to 345 MPa, depending on the sheet, so the margin is large. The hard part is fatigue over tens of thousands of flights, and the windows and doors, where the stress gathers.'),
         t('Oxygen: at sea level p_{O₂} ≈ 21.2 kPa; in the cabin at 8,000 ft it is about 15.8 kPa, three quarters as much. Healthy people hardly notice.')],
       calc: { note: t('Change the heights and the fuselage. The values start at the worked example.'),
         inputs: [{ k: 'h', label: t('Cruising height'), min: 0, max: 13000, step: 100, val: 12000, unit: 'm' },
@@ -133,7 +133,7 @@ DEEP = r"""{
           return { rows, warn: none || x.c > 8000,
             say: none ? t('The cabin would be at lower pressure than the air outside: no pressurisation is needed.')
               : x.c > 8000 ? t('Higher than the 8,000 ft the rules allow in normal flight.')
-              : tf(t('The skin carries {p} of the stress at which aluminium 2024-T3 starts to bend for good. The hard part is fatigue: one pressure cycle every flight.'), { p: U.pct(sh / 345e6) }) }; } },
+              : tf(t('The skin carries {p} of 275 MPa, a careful figure for the stress at which aluminium 2024-T3 sheet starts to bend for good. The hard part is fatigue: one pressure cycle every flight.'), { p: U.pct(sh / 275e6) }) }; } },
       src: [[t('NASA Glenn Research Center: Earth Atmosphere Model'), 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/earth-atmosphere-equation-metric/', t('the pressure at each height')],
         [t('FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf', t('a large PDF; the chapter on cabin environmental control')],
         [t('FAA: Pilot’s Handbook of Aeronautical Knowledge (FAA-H-8083-25)'), 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak', t('the chapters on aircraft systems (pressurised aircraft) and on aeromedical factors (hypoxia)')],

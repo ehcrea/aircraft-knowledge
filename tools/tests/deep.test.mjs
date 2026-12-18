@@ -158,7 +158,7 @@ has(pr.rows[3][1], '5.7 t', 'cabin calculator load');
 has(pr.rows[4][1], '69 MPa', 'cabin calculator hoop stress');
 has(pr.rows[5][1], '35 MPa', 'cabin calculator lengthwise stress');
 has(pr.rows[6][1], '74.3%', 'cabin calculator oxygen');
-has(pr.say, '20.1%', 'cabin calculator stress share');
+has(pr.say, '25.2%', 'cabin calculator stress share');
 has(calc('press', { h: 2000, c: 8000 }).say, 'no pressurisation', 'cabin above the aircraft');
 has(calc('press', { h: 2000, c: 8000 }).rows[2][1], '0.0 kPa', 'no pressure difference');
 has(calc('press', { c: 9000 }).say, '8,000 ft', 'cabin too high');
@@ -188,6 +188,34 @@ has(calc('nav', { tas: 100, wd: 40, ws: 150 }).say, 'too strong', 'wind too stro
 has(calc('nav', { tc: 90, wd: 270, ws: 100 }).say, 'tailwind of 100 kt', 'tailwind');
 has(calc('nav', { tc: 5, wd: 0, ws: 40 }).rows[0][1], '00', 'heading shown with three digits');
 has(U.hdg(360), '000°', 'heading 360 shown as 000');
+
+// Instruments lesson
+near(PHYS.isaH(101325), 0, 1e-9, 'standard pressure is height 0');
+near(PHYS.isaH(PHYS.isaP(3000)), 3000, 1, 'height from pressure undoes pressure from height');
+near(PHYS.rho(3048), 0.905, 0.001, 'density at 10,000 ft');
+near(PHYS.tas(100, 3048), 116.4, 0.1, 'true airspeed at 10,000 ft');
+near(PHYS.tas(100, 0), 100, 1e-9, 'true airspeed at sea level');
+near(PHYS.bankFor(51.444, 3 * Math.PI / 180) * 180 / Math.PI, 15.4, 0.1, 'standard turn at 100 kt');
+near((PHYS.isaH(101300) - PHYS.isaH(99300)) / 0.3048, -551, 2, 'altimeter error for 993 hPa');
+const ins = calc('instruments');
+has(ins.rows[1][1], '116 kt', 'instruments calculator true airspeed');
+has(ins.rows[2][1], '9,450 ft', 'instruments calculator real height');
+has(ins.rows[3][1], '+550 ft', 'instruments calculator altimeter error');
+n++; assert.ok(ins.warn, 'a low is a warning');
+has(calc('instruments', { p: 1030 }).say, 'higher', 'high pressure: higher than shown');
+n++; assert.ok(!calc('instruments', { p: 1030 }).warn, 'a high is no warning');
+has(calc('instruments', { p: 1013 }).say, 'right', 'standard pressure: no error');
+has(calc('instruments', { h: 0, p: 993 }).say, 'in the way', 'below the ground');
+
+// Landing gear lesson
+{ const r = PHYS.stop(66000, 69.444, 2);
+  near(r.e / 1e6, 159, 0.5, 'landing energy MJ'); near(r.d, 1206, 1, 'stopping distance'); near(r.t, 35, 0.5, 'stopping time'); near(r.f / 1000, 132, 0.1, 'average force kN');
+  near(0.4 * 0.92 * 66000 * PHYS.g / 1000, 238, 0.5, 'brake limit without lift kN'); near(0.4 * 0.92 * 0.2 * 66000 * PHYS.g / 1000, 48, 0.5, 'brake limit with 80% lift kN'); }
+near(PHYS.aqua(200), 127, 0.5, 'aquaplaning speed');
+const lg = calc('gear');
+has(lg.rows[0][1], '159 MJ', 'gear calculator energy'); has(lg.rows[1][1], '275', 'gear calculator cars'); has(lg.rows[2][1], '1,206 m', 'gear calculator distance');
+n++; assert.ok(lg.warn && !calc('gear', { v: 110 }).warn, 'aquaplaning warning only above the speed');
+has(calc('gear', { v: 110 }).say, 'below', 'below the aquaplaning speed');
 
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
@@ -231,6 +259,8 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('press', 'difference', { h: 11 }), '53 kPa', 'pressure difference at 11 km');
   has(right('phases', 'temperature', { h: 8 }), '−37 °C', 'temperature at 8 km');
   has(right('engines', 'efficiency', { ve: 300 }), '91%', 'propulsive efficiency');
+  has(right('instruments', 'airspeed', { v: 100, h: 3000 }), '116 kt', 'true airspeed question');
+  has(right('gear', 'roll', { v: 135 }), '1,210 m', 'stopping distance question');
 }
 // The Sources list: no link twice, every lesson's sources in it
 {

@@ -1789,7 +1789,6 @@ adch3u	Rechenbeispiel: ein Schmalrumpfflugzeug in 12 km Höhe
 1k1be6e	Draußen in 12.000 m beträgt der Druck etwa 19,3 kPa. Die Kabine wird auf 8.000 ft (2.438 m) gehalten, wo er etwa 75,3 kPa beträgt.
 iu19gk	Δp ≈ 75,3 − 19,3 ≈ 56 kPa, das sind 0,56 bar oder 8,1 psi: etwa 5,7 Tonnen, die auf jeden Quadratmeter Haut nach außen drücken.
 sb441z	Nimm einen Rumpfradius von etwa 1,98 m und eine 1,6 mm dicke Haut, typische Werte statt der Daten eines bestimmten Flugzeugs: σ_{hoop} = 55 900 × 1,98 ÷ 0,0016 ≈ 69 MPa und σ_{long} ≈ 35 MPa.
-nl0ny2	Eine verbreitete Hautlegierung, Aluminium 2024-T3, beginnt sich bei etwa 345 MPa bleibend zu verformen, die Reserve ist also groß. Schwierig ist die Ermüdung über Zehntausende Flüge, und an Fenstern und Türen sammelt sich die Spannung.
 vgymk3	Sauerstoff: auf Meereshöhe ist p_{O₂} ≈ 21,2 kPa; in der Kabine auf 8.000 ft etwa 15,8 kPa, drei Viertel davon. Gesunde Menschen merken es kaum.
 5niyyr	Ändere die Höhen und den Rumpf. Die Werte beginnen beim Rechenbeispiel.
 b4tdcw	Reiseflughöhe
@@ -1801,7 +1800,6 @@ b4tdcw	Reiseflughöhe
 7dgfit	Sauerstoff pro Atemzug
 lap9pa	Die Kabine hätte einen niedrigeren Druck als die Luft draußen: Es ist keine Druckbelüftung nötig.
 ddm62r	Höher als die 8.000 ft, die die Vorschriften im normalen Flug erlauben.
-qv89i2	Die Haut trägt {p} der Spannung, bei der sich Aluminium 2024-T3 bleibend zu verformen beginnt. Schwierig ist die Ermüdung: jeder Flug ein Druckzyklus.
 1y68vg	der Druck in jeder Höhe
 18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B, Englisch)
 t10hq5	eine große PDF-Datei; das Kapitel über die Kabinenklimatisierung
@@ -2152,7 +2150,6 @@ mbpo7a	Der Rumpf wird bei jedem Flug wie ein Ballon aufgeblasen und wieder entle
 sh2icp	Alle Lektionen
 14hfp68	Die richtige Antwort: {x}
 19m6opt	In der Lektion ansehen: {lesson}, Schritt {n}
-s7yygu	Fragen dazu, warum Flugzeuge so fliegen, wie sie fliegen, aus den acht Lektionen in So funktioniert’s. Jede Antwort verweist auf den Lektionsschritt, der sie erklärt.
 7jveef	Jede Gleichung und jede Zahl in den Feldern „Tiefer einsteigen“ stammt aus diesen Quellen. Die Links wurden am {date} geprüft.
 15wur3f	Vollgas geben: den Gashebel rechts ganz nach oben schieben
 1t6lab5	Das automatische Seitenruder ist hier aus, also ist das Seitenruder deins: die Tasten ◀ ▶.
@@ -2184,3 +2181,209 @@ n14zic	Die linke Taste zeigt eine Übung vor, die obere wechselt die Ansicht, St
 rhvc2w	Der Autopilot fliegt. Drücke eine Flugtaste, um zu übernehmen
 1hkk1tr	Weiterfliegen
 1fuolaq	Pausiert. Tippe auf die Wiedergabetaste, um weiterzufliegen
+76sst9	Der Fahrtmesser zeigt {v} kt in einer Höhe von {h} m. Wie schnell fliegt das Flugzeug wirklich durch die Luft?
+1pnddn5	Oben ist die Luft dünner, also muss das Flugzeug schneller fliegen, um im Pitotrohr denselben Druck zu erzeugen.
+8wsloi	Ein Verkehrsflugzeug setzt mit {v} kt auf und bremst gleichmäßig mit 2 m/s². Wie weit rollt es?
+ngaus1	d = V² ÷ (2a): Rechne die Geschwindigkeit zuerst in Meter pro Sekunde um; der Weg wächst dann mit ihrem Quadrat.
+1hqxali	Die Instrumente lesen
+4aa8kk	Sechs Anzeigen
+1lzq87l	Die meisten Leichtflugzeuge haben sechs Grundinstrumente. Drei spüren die Luft durch kleine Öffnungen an der Außenseite; die anderen drei nutzen drehende Räder, sogenannte Kreisel. Zusammen zeigen sie, was das Flugzeug tut, sogar in einer Wolke.
+16y9ooy	Fluggeschwindigkeit
+nuvhe2	Das Pitotrohr zeigt in den Wind; die statische Öffnung an der Seite spürt nur die ruhige Luft ringsum. Je schneller das Flugzeug fliegt, desto größer ist der Druckunterschied, und die Anzeige zeigt ihn als Geschwindigkeit. Die farbigen Bögen markieren die sicheren Bereiche.
+ib1a08	Die Luft wird beim Steigen dünner, also ist der Höhenmesser eigentlich ein Druckmesser mit einer Skala in Fuß. Der Druck auf Meereshöhe ändert sich mit dem Wetter, deshalb stellen Piloten den Tageswert im kleinen Fenster ein.
+ssljp2	Steigen oder Sinken
+17n3fty	Das Variometer zeigt, wie schnell sich der Druck ändert. Hier steht es auf 5: ein Steigflug mit 500 Fuß pro Minute, gemächlich für ein Leichtflugzeug. Es braucht einige Sekunden, bis es sich beruhigt, deshalb jagen Piloten dem Zeiger nicht hinterher.
+1cd09wo	Die Kreisel
+1qi5jn8	Ein schnell drehendes Rad behält seine Richtung, während sich das Flugzeug darum bewegt. So arbeiten der künstliche Horizont, der zeigt, ob die Nase oben oder unten ist und die Flügel waagerecht liegen, der Kurskreisel und der Kurvenkoordinator.
+5t7emb	Bildschirme und eine Reserve
+o57ost	Ein Verkehrsflugzeug zeigt all das auf einem Bildschirm: den Horizont in der Mitte, links die Geschwindigkeit, rechts die Höhe und unten den Steuerkurs. Ein eigenes Reserveinstrument steht bereit, falls die Bildschirme ausfallen.
+zd08el	Was das Pitotrohr misst
+9jxbny	q gleich p t minus p s, gleich ein halb rho V Quadrat
+thu0ez	Das Pitotrohr spürt den Gesamtdruck, die statische Öffnung die ruhige Luft. Der Unterschied ist der Staudruck, derselbe, der den Flügel trägt.
+1bp17s9	Angezeigte Fluggeschwindigkeit
+5r980q	V I A S gleich Wurzel aus 2 q geteilt durch rho null
+17jp1t2	Die Skala ist so gemacht, als hätte die Luft immer die Dichte wie auf Meereshöhe.
+15byl7a	V T A S ist ungefähr V I A S mal Wurzel aus rho null geteilt durch rho
+1kjujpl	In dünnerer Luft muss das Flugzeug für dieselbe Anzeige schneller fliegen. Piloten nutzen eine Faustregel: je 1.000 Fuß etwa 2 % dazurechnen.
+ldy9fv	Querneigung für eine Standardkurve
+1lr685i	Tangens phi gleich V mal omega geteilt durch g
+174j98q	Eine Standardkurve hat 3° pro Sekunde, also einen Vollkreis in zwei Minuten. Je schneller das Flugzeug, desto steiler muss es sich neigen.
+hsnngl	Staudruck
+4j8vk4	Gesamtdruck und statischer Druck
+1epajjw	Luftdichte, hier und auf Meereshöhe
+1bshgy6	Geschwindigkeit durch die Luft
+1fpjvp	Erdbeschleunigung
+ciu2w7	Warum Piloten nach angezeigter Geschwindigkeit fliegen: Der Flügel spürt denselben Staudruck wie das Pitotrohr, also kommt der Strömungsabriss bei gegebenem Gewicht in jeder Höhe bei fast derselben angezeigten Geschwindigkeit. Ist eine Öffnung verstopft, täuschen die Anzeigen. Bei verstopfter statischer Öffnung zum Beispiel bleibt der Höhenmesser stehen und das Variometer auf null; deshalb haben viele Flugzeuge eine statische Reserveöffnung.
+su3xhv	Rechenbeispiel: ein Schulflugzeug in 10.000 Fuß
+18w56e7	In 3.048 m (10.000 ft) beträgt die Luftdichte 0,905 kg/m³, auf Meereshöhe 1,225 kg/m³. Der Fahrtmesser zeigt 100 kt.
+21fbke	V_{TAS} ≈ 100 × √(1,225 ÷ 0,905) ≈ 116 kt. Die Faustregel ergibt 120 kt, nah genug für eine schnelle Kontrolle.
+qqoqlf	Ein Tief zieht heran und der Druck auf Meereshöhe fällt auf 993 hPa, aber der Höhenmesser steht noch auf 1013 hPa. Zeigt er 3.000 ft, ist das Flugzeug in Wirklichkeit auf etwa 2.450 ft: 550 ft tiefer, auf der gefährlichen Seite.
+zkh6p4	Deshalb heißt es unter Piloten: Vom Hoch ins Tief geht’s schief. Nahe der Meereshöhe entspricht 1 hPa etwa 27 ft.
+v66gw8	Eine Standardkurve mit 100 kt: tan φ = 51,4 × 0,0524 ÷ 9,81, also beträgt die Querneigung etwa 15°.
+i27tq6	Der Höhenmesser bleibt hier auf 1013 hPa stehen. Sieh, wie sich wirkliche Höhe und Geschwindigkeit von den Anzeigen unterscheiden.
+1clu1ir	Höhe auf dem Höhenmesser
+1kov748	Wirklicher Druck auf Meereshöhe
+50tfoc	Wirkliche Höhe über dem Meer
+52qpaq	Fehler des Höhenmessers
+1kjfbxe	Der Höhenmesser zeigt eine Höhe, die nicht möglich ist: Der Boden ist im Weg.
+1tt2gc8	Der Druck entspricht dem Standard, also stimmt der Höhenmesser.
+1me11oy	Das Flugzeug ist etwa {n} ft tiefer, als der Höhenmesser anzeigt. Den Tagesdruck einzustellen behebt das.
+13gnxlv	Das Flugzeug ist etwa {n} ft höher, als der Höhenmesser anzeigt: sicherer, aber trotzdem falsch, um Abstand zu anderen zu halten.
+14coppq	das Kapitel über Fluginstrumente
+10csnpr	die Fluginstrumente und Standardkurven
+yv4h08	Was misst ein Höhenmesser eigentlich?
+5pbq0k	Den Luftdruck.
+w45kzv	Den Abstand zum Boden, per Radar.
+fh95lk	Die Zeit seit dem Start.
+196s1wp	Die Außentemperatur.
+8kz41g	Der Druck nimmt mit der Höhe ab, also kann ein Druckmesser eine Skala in Fuß bekommen.
+cmbukm	Der Druck fällt, und der Höhenmesser wird nicht neu eingestellt. Was stimmt nicht?
+1hfnv14	Das Flugzeug ist tiefer, als der Höhenmesser anzeigt.
+1y8fdmm	Das Flugzeug ist höher, als der Höhenmesser anzeigt.
+k58sy0	Der Höhenmesser bleibt stehen.
+n9vqna	Nur die Fluggeschwindigkeit stimmt nicht.
+ewbkwr	Vom Hoch ins Tief geht’s schief: 20 hPa machen etwa 550 ft aus.
+1de1n5n	Warum braucht der Fahrtmesser zwei Öffnungen?
+xhrrj8	Er vergleicht die anströmende Luft mit der ruhigen Luft.
+6n2gv5	Eine ist Reserve.
+1upfqqh	Für jeden Piloten eine.
+1avt6ok	Eine misst die Höhe.
+1tplpyf	Der Unterschied zwischen dem Druck im Pitotrohr und an der statischen Öffnung wächst mit der Geschwindigkeit.
+1fe00s2	Welches Instrument zeigt in einer Wolke, ob die Flügel waagerecht liegen?
+fp5b2n	Der künstliche Horizont.
+1fd8exb	Der Höhenmesser.
+163y8dw	Der Fahrtmesser.
+1rgaxwu	Das Variometer.
+8gky3m	Ohne sichtbaren Horizont kann dich dein Gleichgewichtssinn täuschen, deshalb verlassen sich Piloten auf den Kreisel.
+wm9gc9	Warum hat ein Verkehrsflugzeug voller Bildschirme ein Reserveinstrument?
+160b70	Es arbeitet eigenständig, wenn die Bildschirme ausfallen.
+q13r0b	Es ist für die Passagiere da.
+1fwrnpa	Bildschirme können die Höhe nicht anzeigen.
+86k985	Es ist nur Dekoration.
+1r2gvwp	Die wichtigsten Instrumente haben immer eine getrennte Reserve.
+1d0hq56	Fahrwerk und Bremsen
+el0vli	Beine, die nachgeben
+1dujrme	Jedes Bein ist ein Rohr, das in einem anderen Rohr gleitet, gefüllt mit Gas und Öl. Beim Aufsetzen wird das Gas wie eine Feder zusammengedrückt, und das Öl, das durch ein kleines Loch gepresst wird, verhindert, dass das Flugzeug springt.
+xzvgjc	Einfahren
+o1pksl	Räder im Wind machen viel Widerstand, deshalb klappt die Hydraulik sie nach dem Start in ihre Schächte. Drei grüne Lichter zeigen den Piloten, dass jedes Bein ausgefahren und verriegelt ist. Fällt die Hydraulik aus, können die Beine trotzdem durch ihr eigenes Gewicht herunterfallen.
+1gl2t0k	Aufsetzen
+iy2f0a	Die Reifen kommen in einem Augenblick vom Stillstand auf Landegeschwindigkeit: Das ist das Rauchwölkchen, das du siehst. Die Spoiler fahren sofort aus, damit das Gewicht von den Flügeln auf die Räder übergeht und die Bremsen greifen können.
+1j8x8kx	Drei Arten zu bremsen
+1fx4rjn	Die Radbremsen leisten die meiste Arbeit. Die Spoiler erhöhen den Widerstand, und die Schubumkehr lenkt einen Teil der Triebwerksluft nach vorn, was bei hoher Geschwindigkeit am meisten hilft. Das Anti-Skid-System löst eine Bremse etwas, kurz bevor ihr Rad blockiert.
+1c9kchw	Eine nasse Piste
+1wxbka7	Bei hoher Geschwindigkeit kann Wasser den Reifen von der Oberfläche heben, wie einen Wasserski. Die Bremsen bewirken dann fast nichts. Rillen in den Reifen und in vielen Pisten lassen das Wasser ab.
+c7f110	Heiße Bremsen
+ysqb9z	Der größte Teil der Bewegungsenergie wird in den Bremsscheiben zu Wärme. Nach einer harten Bremsung können sie glühen, deshalb lassen die Crews sie abkühlen. Wird ein Rad zu heiß, schmelzen Stopfen darin und lassen die Luft sanft ab, bevor der Reifen platzen kann.
+1soagv5	Energie, die abgebaut werden muss
+1lym96i	E gleich ein halb m V Quadrat
+1cgfbof	Die Energie wächst mit dem Quadrat der Geschwindigkeit, also muss eine 10 % schnellere Landung 21 % mehr Energie abbauen.
+1m3f4ck	Bremsweg
+uza4sk	d gleich V Quadrat geteilt durch 2 a
+17jvepx	Für eine gleichmäßige Verzögerung a. Auch der Weg auf der Piste wächst mit dem Quadrat der Geschwindigkeit.
+3v89ij	Das Äußerste, was die Bremsen können
+189d5kp	F max gleich my mal W minus L
+qu2m29	Nur das Gewicht, das auf die gebremsten Räder drückt, gibt Haftung. Auftrieb, der noch am Flügel wirkt, nimmt davon etwas weg.
+ohrl3x	Aquaplaning-Geschwindigkeit
+k0hmtu	V p ist ungefähr 9 mal Wurzel aus p
+1m76t8n	Bewegungsenergie
+1uilyf0	Landemasse
+1j5a44n	Aufsetzgeschwindigkeit
+18t8wfa	Verzögerung
+13amf8	Haftung zwischen Reifen und Piste
+u9ompi	Gewicht und noch vorhandener Auftrieb
+8kl88u	Reifendruck
+14ejo4p	Schubumkehr und automatische Bremse: Die veröffentlichten Landestrecken für eine trockene Piste rechnen die Schubumkehr normalerweise nicht mit, ihr Einsatz gibt also zusätzliche Reserve. Mit der automatischen Bremse hält das System eine gewählte Verzögerung. Schubumkehr verkürzt den Bremsweg dann nicht; sie entlastet die Bremsen, und sie bleiben kühler.
+k913om	Rechenbeispiel: Ein Schmalrumpfflugzeug mit 66 t setzt mit 135 kt auf
+1iws53a	135 kt sind 69,4 m/s. E = ½ × 66.000 × 69,4^2 ≈ 159 MJ, so viel wie 275 Autos von 1,5 t bei 100 km/h.
+9017gn	Gleichmäßiges Bremsen mit 2 m/s² dauert 35 s und etwa 1.206 m und braucht im Mittel eine Kraft von 132 kN.
+1uwve3q	Nimm μ = 0,4, einen runden Wert für eine trockene Piste, und 92 % des Gewichts auf den gebremsten Haupträdern. Ohne restlichen Auftrieb können die Bremsen etwa 238 kN aufbringen.
+121p8v6	Solange die Flügel noch 80 % des Gewichts tragen, schaffen sie nur etwa 48 kN. Dafür sind die Spoiler da.
+1xaonpv	Bei einem Reifendruck von 200 psi ist V_p ≈ 9 × √200 ≈ 127 kt: Auf stehendem Wasser hat der erste Teil des Ausrollens wenig Haftung.
+buqpxf	Eine gleichmäßige Verzögerung vom Aufsetzen bis zum Stillstand. Die Werte beginnen beim Rechenbeispiel.
+11u795k	So viel wie Autos bei 100 km/h
+t1vr53	Zeit bis zum Stillstand
+19mrbzf	Mittlere Kraft
+1gyzw3n	Das Aufsetzen liegt über der Aquaplaning-Geschwindigkeit: Bei stehendem Wasser auf der Piste hat der erste Teil des Ausrollens wenig Haftung.
+19pbbl0	Das Aufsetzen liegt unter der Aquaplaning-Geschwindigkeit, die Reifen sollten also das Wasser verdrängen. Eine nasse Piste ist trotzdem rutschiger als eine trockene.
+n2z23h	NASA TN D-2056: Phenomena of Pneumatic Tire Hydroplaning (Horne und Dreher)
+bh3mzb	woher die Regel 9 √p stammt
+42vhe7	ein großes PDF; das Kapitel über Fahrwerkssysteme
+1wnhy7l	Spoiler, Bremsen und Schubumkehr bei der Landung
+btmudz	Warum fahren die Spoiler gleich nach dem Aufsetzen aus?
+egkycb	Um das Gewicht auf die Räder zu bringen, damit die Bremsen greifen.
+1i7dgwg	Um die Bremsen zu kühlen.
+on5bxp	Um die Nase anzuheben.
+cqkdwq	Um mehr Auftrieb zu erzeugen.
+rids7k	Solange die Flügel noch das Gewicht tragen, haben die Reifen wenig Haftung, und die Bremsen können kaum etwas ausrichten.
+11otad	Ein Flugzeug landet mit doppelter Geschwindigkeit. Wie viel mehr Energie muss abgebaut werden?
+rg5ia4	Viermal so viel.
+1hv2gmw	Doppelt so viel.
+z316ec	Gleich viel.
+17v3qhb	Achtmal so viel.
+egorb4	Die Bewegungsenergie wächst mit dem Quadrat der Geschwindigkeit, und das meiste davon endet als Wärme in den Bremsen.
+1i0s2fu	Was macht das Anti-Skid-System?
+1y5rrpz	Es löst eine Bremse etwas, kurz bevor ihr Rad blockiert.
+8wk5au	Es streut Sand auf die Piste.
+vh80zz	Es lenkt das Bugrad.
+14ioeds	Es wärmt die Reifen.
+15gmd06	Ein rollender Reifen haftet besser als ein gleitender, und er bekommt keine flache Stelle.
+u6sntb	Wie kommen die Räder heraus, wenn die Hydraulik ausfällt?
+cnpt8o	Die Verriegelung wird gelöst, und die Beine fallen durch ihr eigenes Gewicht herunter.
+tiiq4	Sie kommen nicht heraus.
+s3llbl	Die Passagiere drücken sie nach unten.
+1lrbgmb	Die Triebwerke blasen sie nach unten.
+1l7mkds	Sobald die Verriegelung löst, fallen die schweren Beine und rasten ein.
+1hj9kkp	Wann hilft die Schubumkehr am meisten?
+odqp80	Gleich nach dem Aufsetzen, bei hoher Geschwindigkeit.
+1wspueq	Wenn das Flugzeug fast steht.
+uc3hqu	Im Reiseflug.
+l70g7w	Geparkt am Gate.
+15bse8u	Bei hoher Geschwindigkeit haben die Bremsen die geringste Haftung, und die Schubumkehr wirkt am stärksten.
+fefkpp	Eine verbreitete Hautlegierung, Aluminium 2024-T3, beginnt sich je nach Blech irgendwo bei 270 bis 345 MPa bleibend zu verformen, die Reserve ist also groß. Schwierig ist die Ermüdung über Zehntausende Flüge, und an Fenstern und Türen sammelt sich die Spannung.
+1f09c2p	Die Haut trägt {p} von 275 MPa, einem vorsichtigen Wert für die Spannung, bei der sich Blech aus Aluminium 2024-T3 bleibend zu verformen beginnt. Schwierig ist die Ermüdung: jeder Flug ein Druckzyklus.
+1gdgkxi	Künstlicher Horizont
+1q0odvw	Höhenmesser
+1dekdro	Kurvenkoordinator
+jalul8	Variometer
+4vyh8e	Reserve
+teum2r	Blau: spürt die Luft
+5sq9b1	Orange: nutzt einen Kreisel
+8d0ygy	Statische Öffnung
+gsu733	Pitotrohr: anströmende Luft
+kh6qsy	Statische Öffnung: ruhige Luft
+1hkqfg9	Der Unterschied ist das Tempo
+65zmj5	Dünne Luft: wenig Druck
+1mxce4j	Dichte Luft: hoher Druck
+sr8u9s	Steigt 500 Fuß pro Minute
+dt7tyx	Das Flugzeug neigt sich
+1or75db	Der Kreisel bleibt gerade
+pqw6dv	Ein Schirm für alles
+w76ay8	Gas: die Feder
+ah6xnf	Öl
+1p36bul	Durch ein kleines Loch gepresst
+1xgrqad	Die Beine klappen in den Rumpf
+947tlq	Aus und verriegelt
+1cwvs7p	Reifen laufen an
+jz8cgj	Gewicht auf den Rädern
+103glav	Spoiler ausgefahren
+nbi33w	Radbremsen
+1323wd5	Spoilerwiderstand
+1ku6ywd	Schubumkehr
+1hws1hl	Wasser hebt den Reifen
+1b9dlkd	Keine Haftung, keine Bremswirkung
+n6ztpa	Scheiben, zusammengepresst
+1nre745	Schmelzstopfen
+ngoc43	Bewegung wird zu Wärme
+1snughp	Fragen dazu, warum Flugzeuge so fliegen, wie sie fliegen, aus den Lektionen in So funktioniert’s. Jede Antwort verweist auf den Lektionsschritt, der sie erklärt.
+5vufh8	Das Instrument, das die Höhe zeigt. Es misst den Luftdruck draußen, der beim Steigen abnimmt, und muss auf den Tagesdruck auf Meereshöhe eingestellt werden.
+sieedg	Das Instrument, das zeigt, ob die Nase oben oder unten ist und ob die Flügel waagerecht liegen, selbst wenn Wolken den echten Horizont verdecken. Auch Fluglageanzeiger genannt.
+1mocluu	Kreisel
+3acbx	Ein Rad, das sich so schnell dreht, dass es immer in dieselbe Richtung zeigt, während sich das Flugzeug darum dreht. Moderne Flugzeuge nutzen dafür Sensoren mit Laserlicht oder winzigen schwingenden Teilen.
+1ypa8x9	Stoßdämpfer
+1jnlb6h	Der Teil eines Fahrwerksbeins, der das Aufsetzen dämpft: Ein Rohr gleitet im anderen und drückt Gas wie eine Feder zusammen, während Öl durch ein kleines Loch strömt und das Springen verhindert.
+9r93sr	Anti-Skid-System
+ct5z40	Ein System, das spürt, wenn ein gebremstes Rad zu blockieren droht, und diese Bremse kurz löst, damit der Reifen seine Haftung behält.
+yoh1bu	Triebwerksluft, die nach dem Aufsetzen nach vorn gelenkt wird, um das Flugzeug abzubremsen. Beim Turbofan wird meist nur die Mantelluft umgelenkt.
+1qwgdfi	Aquaplaning
+1hajww	Wenn ein Reifen auf eine Wasserschicht aufschwimmt und seine Haftung verliert. Das kann bei hoher Geschwindigkeit auf nasser Piste passieren. Auch Hydroplaning genannt.
+1gptoic	Die Geschwindigkeit ist in Knoten und der Reifendruck p in psi. Es ist eine Schätzung für einen rollenden Reifen auf stehendem Wasser; ein Rad, das sich noch nicht dreht, kann schon bei geringerer Geschwindigkeit zu gleiten beginnen.
