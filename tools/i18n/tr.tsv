@@ -1789,7 +1789,6 @@ adch3u	Çözümlü örnek: 12 km'de dar gövdeli bir uçak
 1k1be6e	Dışarıda, 12.000 m'de basınç yaklaşık 19,3 kPa'dır. Kabin 8.000 ft'te (2.438 m) tutulur; orada basınç yaklaşık 75,3 kPa'dır.
 iu19gk	Δp ≈ 75,3 − 19,3 ≈ 56 kPa, yani 0,56 bar ya da 8,1 psi: kaplamanın her metrekaresini dışarı doğru iten yaklaşık 5,7 ton.
 sb441z	Gövde yarıçapını yaklaşık 1,98 m, kaplamayı 1,6 mm kalınlığında alalım; bunlar belirli bir uçağın verisi değil, tipik değerlerdir: σ_{hoop} = 55 900 × 1,98 ÷ 0,0016 ≈ 69 MPa ve σ_{long} ≈ 35 MPa.
-nl0ny2	Yaygın bir kaplama alaşımı olan alüminyum 2024-T3, yaklaşık 345 MPa'da kalıcı olarak şekil değiştirmeye başlar; yani pay büyüktür. Zor olan, on binlerce uçuş boyunca yorulma ile gerilmenin toplandığı pencereler ve kapılardır.
 vgymk3	Oksijen: deniz seviyesinde p_{O₂} ≈ 21,2 kPa; 8.000 ft'teki kabinde ise yaklaşık 15,8 kPa, yani dörtte üçü kadar. Sağlıklı insanlar bunu pek fark etmez.
 5niyyr	Yükseklikleri ve gövdeyi değiştirin. Değerler çözümlü örnekten başlar.
 b4tdcw	Seyir yüksekliği
@@ -1801,7 +1800,6 @@ b4tdcw	Seyir yüksekliği
 7dgfit	Her nefesteki oksijen
 lap9pa	Kabin basıncı dışarıdaki havanınkinden düşük olurdu: basınçlandırmaya gerek yok.
 ddm62r	Kuralların normal uçuşta izin verdiği 8.000 ft'ten yüksek.
-qv89i2	Kaplama, alüminyum 2024-T3'ün kalıcı şekil değiştirmeye başladığı gerilmenin {p} kadarını taşır. Zor olan yorulmadır: her uçuşta bir basınç döngüsü.
 1y68vg	her yükseklikteki basınç
 18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B, İngilizce)
 t10hq5	büyük bir PDF; kabin çevre kontrolü bölümü
@@ -2112,7 +2110,6 @@ mbpo7a	Gövde her uçuşta bir balon gibi şişirilir ve yeniden indirilir.
 sh2icp	Tüm dersler
 14hfp68	Doğru cevap: {x}
 19m6opt	Derste gör: {lesson}, adım {n}
-s7yygu	Uçakların neden böyle uçtuğuna dair sorular; Nasıl çalışır bölümündeki sekiz dersten. Her cevap, onu açıklayan ders adımına bağlanır.
 1w8lrps	Aynı hücum açısında hız {k} katına çıkıyor. Kanat kaç kat daha fazla kaldırma üretir?
 hezwx3	Kaldırma kuvveti hızın karesiyle artar: iki kat hız, dört kat kaldırma verir.
 1u92yzk	Aynı hız ve açıda kanat alanı {k} katına çıkıyor. Kaç kat daha fazla kaldırma?
@@ -2185,3 +2182,209 @@ n14zic	Soldaki düğme alıştırmayı gösterir, üstteki düğme görünümü 
 rhvc2w	Otopilot uçuruyor. Kumandayı almak için bir uçuş tuşuna basın
 1hkk1tr	Uçmaya devam et
 1fuolaq	Duraklatıldı. Uçmaya devam etmek için oynat düğmesine dokunun
+76sst9	Hız göstergesi {h} m yükseklikte {v} kt gösteriyor. Uçak havada gerçekte ne kadar hızlı uçuyor?
+1pnddn5	Yükseklerde hava daha incedir; uçak, pitot tüpünde aynı basıncı oluşturmak için daha hızlı uçmalıdır.
+8wsloi	Bir yolcu uçağı {v} kt ile teker koyuyor ve sabit 2 m/s² ile yavaşlıyor. Ne kadar yol alır?
+ngaus1	d = V² ÷ (2a): önce hızı metre/saniyeye çevir; mesafe hızın karesiyle artar.
+1hqxali	Göstergeleri okumak
+4aa8kk	Altı gösterge
+1lzq87l	Çoğu hafif uçakta altı temel gösterge vardır. Üçü havayı dışarıdaki küçük açıklıklardan hisseder; diğer üçü cayro denen dönen çarklar kullanır. Birlikte, bulutun içinde bile uçağın ne yaptığını pilota söylerler.
+16y9ooy	Hava hızı
+nuvhe2	Pitot tüpü rüzgâra bakar; yandaki statik delik yalnızca çevresindeki durgun havayı hisseder. Uçak ne kadar hızlı uçarsa basınç farkı o kadar büyür ve gösterge bunu hız olarak gösterir. Renkli yaylar güvenli aralıkları belirtir.
+ib1a08	Yükseldikçe hava incelir; yani altimetre aslında fit olarak işaretlenmiş bir basınç ölçerdir. Deniz seviyesindeki basınç havaya göre değişir; bu yüzden pilotlar o günün değerini küçük pencereye ayarlar.
+ssljp2	Tırmanış mı, alçalış mı?
+17n3fty	Dikey hız göstergesi basıncın ne kadar hızlı değiştiğini gösterir. Burada 5 okunuyor: dakikada 500 fit tırmanış, hafif bir uçak için sakin bir tırmanış. Yerine oturması birkaç saniye sürer; bu yüzden pilotlar ibreyi kovalamaz.
+1cd09wo	Cayrolar
+1qi5jn8	Hızlı dönen bir çark, uçak çevresinde hareket ederken yönünü korur. Burnun yukarıda mı aşağıda mı ve kanatların düz mü olduğunu gösteren suni ufuk, uçuş başı göstergesi ve dönüş koordinatörü böyle çalışır.
+5t7emb	Ekranlar ve bir yedek
+o57ost	Yolcu uçağı bunların hepsini tek ekranda gösterir: ortada ufuk, solda hız, sağda yükseklik, altta uçuş başı. Ekranlar bozulursa diye ayrı bir yedek gösterge hazır bekler.
+zd08el	Pitot tüpünün ölçtüğü
+9jxbny	q eşittir p t eksi p s, eşittir yarım ro V kare
+thu0ez	Pitot tüpü toplam basıncı, statik delik durgun havayı hisseder. Aradaki fark dinamik basınçtır; kanadı kaldıran da aynı basınçtır.
+1bp17s9	Göstergede okunan hava hızı
+5r980q	V I A S eşittir karekök içinde 2 q bölü ro sıfır
+17jp1t2	Gösterge, hava her zaman deniz seviyesindeki yoğunluktaymış gibi işaretlenmiştir.
+15byl7a	V T A S yaklaşık V I A S çarpı karekök içinde ro sıfır bölü ro
+1kjujpl	Daha ince havada aynı değeri görmek için uçak daha hızlı uçmalıdır. Pilotların pratik kuralı: her 1.000 fit için yaklaşık %2 ekle.
+ldy9fv	Standart dönüş için yatış
+1lr685i	tanjant fi eşittir V çarpı omega bölü g
+174j98q	Standart dönüş saniyede 3°’dir: tam bir daire iki dakika sürer. Uçak ne kadar hızlıysa o kadar dik yatmalıdır.
+hsnngl	Dinamik basınç
+4j8vk4	Toplam basınç ve statik basınç
+1epajjw	Hava yoğunluğu: burada ve deniz seviyesinde
+1bshgy6	Havaya göre hız
+1fpjvp	Yer çekimi ivmesi
+ciu2w7	Pilotlar neden göstergedeki hıza göre uçar: kanat, pitot tüpüyle aynı dinamik basıncı hisseder; bu yüzden belli bir ağırlıkta perdövites her yükseklikte neredeyse aynı gösterge hızında gelir. Bir açıklık tıkanırsa göstergeler yanıltır. Örneğin statik delik tıkanırsa altimetre donar ve dikey hız sıfırda kalır; birçok uçakta bu yüzden yedek bir statik kaynak vardır.
+su3xhv	Çözümlü örnek: 10.000 fitte bir eğitim uçağı
+18w56e7	3.048 m’de (10.000 ft) hava yoğunluğu 0,905 kg/m³, deniz seviyesinde ise 1,225 kg/m³’tür. Hız göstergesi 100 kt gösteriyor.
+21fbke	V_{TAS} ≈ 100 × √(1,225 ÷ 0,905) ≈ 116 kt. Pratik kural 120 kt verir; hızlı bir kontrol için yeterince yakın.
+qqoqlf	Alçak basınç gelir ve deniz seviyesi basıncı 993 hPa’ya düşer, ama altimetre hâlâ 1013 hPa’ya ayarlıdır. 3.000 ft gösterdiğinde uçak gerçekte yaklaşık 2.450 ft’tedir: 550 ft daha alçakta, yani tehlikeli tarafta.
+zkh6p4	Bu yüzden pilotlar yüksek basınçtan alçak basınca uçarken dikkatli olur: gerçek yükseklik göstergedekinden azdır. Deniz seviyesine yakın, 1 hPa yaklaşık 27 ft’tir.
+v66gw8	100 kt ile standart dönüş: tan φ = 51,4 × 0,0524 ÷ 9,81, yani yatış yaklaşık 15°’dir.
+i27tq6	Buradaki altimetre 1013 hPa’da bırakılmıştır. Gerçek yükseklik ve hızın göstergelerden nasıl ayrıldığını gör.
+1clu1ir	Altimetredeki yükseklik
+1kov748	Gerçek deniz seviyesi basıncı
+50tfoc	Deniz seviyesinden gerçek yükseklik
+52qpaq	Altimetre hatası
+1kjfbxe	Altimetre, uçağın bulunamayacağı bir yüksekliği gösteriyor: arada yer var.
+1tt2gc8	Basınç standart, yani altimetre doğru gösteriyor.
+1me11oy	Uçak, altimetrenin gösterdiğinden yaklaşık {n} ft daha alçakta. Günün basıncını ayarlamak bunu düzeltir.
+13gnxlv	Uçak, altimetrenin gösterdiğinden yaklaşık {n} ft daha yüksekte: daha güvenli, ama diğer uçaklardan ayrı durmak için yine de yanlış.
+14coppq	uçuş göstergeleri bölümü
+10csnpr	uçuş göstergeleri ve standart dönüşler
+yv4h08	Altimetre gerçekte neyi ölçer?
+5pbq0k	Hava basıncını.
+w45kzv	Radarla yere olan mesafeyi.
+fh95lk	Kalkıştan bu yana geçen süreyi.
+196s1wp	Dışarıdaki sıcaklığı.
+8kz41g	Basınç yükseklikle azalır; bu yüzden bir basınç ölçer fit olarak işaretlenebilir.
+cmbukm	Basınç düşüyor ve pilot altimetreyi yeniden ayarlamıyor. Ne yanlış olur?
+1hfnv14	Uçak, altimetrenin gösterdiğinden daha alçaktadır.
+1y8fdmm	Uçak, altimetrenin gösterdiğinden daha yüksektedir.
+k58sy0	Altimetre durur.
+n9vqna	Yalnızca hava hızı yanlıştır.
+ewbkwr	Yüksek basınçtan alçak basınca giderken dikkat: 20 hPa yaklaşık 550 ft fark eder.
+1de1n5n	Hız göstergesi neden iki açıklığa ihtiyaç duyar?
+xhrrj8	Hızla gelen havayı durgun havayla karşılaştırır.
+6n2gv5	Biri yedektir.
+1upfqqh	Her pilota bir tane.
+1avt6ok	Biri yüksekliği ölçer.
+1tplpyf	Pitot tüpündeki basınç ile statik delikteki basınç arasındaki fark hızla birlikte büyür.
+1fe00s2	Bulutun içinde kanatların düz olup olmadığını hangi gösterge gösterir?
+fp5b2n	Suni ufuk.
+1fd8exb	Altimetre.
+163y8dw	Hız göstergesi.
+1rgaxwu	Dikey hız göstergesi.
+8gky3m	Bakacak bir ufuk olmayınca denge duyun seni yanıltabilir; bu yüzden pilotlar cayroya güvenir.
+wm9gc9	Ekranlarla dolu bir yolcu uçağında neden yedek bir gösterge bulunur?
+160b70	Ekranlar bozulursa kendi başına çalışır.
+q13r0b	Yolcular için konmuştur.
+1fwrnpa	Ekranlar yüksekliği gösteremez.
+86k985	Yalnızca süs içindir.
+1r2gvwp	En önemli göstergelerin her zaman ayrı bir yedeği vardır.
+1d0hq56	İniş takımı ve frenler
+el0vli	Esneyen bacaklar
+1dujrme	Her bacak, başka bir borunun içinde kayan bir borudur; içinde gaz ve yağ vardır. Teker koyunca gaz yay gibi sıkışır; küçük bir delikten geçmeye zorlanan yağ da uçağın zıplamasını önler.
+xzvgjc	İçeri katlanma
+o1pksl	Rüzgârdaki tekerlekler çok sürükleme yaratır; bu yüzden hidrolik sistem onları kalkıştan sonra yuvalarına katlar. Üç yeşil ışık, her bacağın açık ve kilitli olduğunu pilotlara gösterir. Hidrolik bozulursa bacaklar yine de kendi ağırlığıyla inebilir.
+1gl2t0k	Teker koyma
+iy2f0a	Lastikler bir anda durur halden iniş hızına çıkar; gördüğün duman bulutu budur. Spoilerlar hemen kalkar; böylece ağırlık kanatlardan tekerleklere geçer ve frenler tutunabilir.
+1j8x8kx	Yavaşlamanın üç yolu
+1fx4rjn	İşin çoğunu tekerlek frenleri yapar. Spoilerlar sürükleme ekler; ters itki ise motor havasının bir kısmını öne çevirir ve en çok yüksek hızda işe yarar. Anti-skid, bir tekerlek kilitlenmeden hemen önce frenini gevşetir.
+1c9kchw	Islak pist
+1wxbka7	Yüksek hızda su, lastiği su kayağı gibi yüzeyden kaldırabilir. O zaman frenler neredeyse hiçbir şey yapmaz. Lastiklerdeki ve birçok pistteki oluklar suyun kaçmasını sağlar.
+c7f110	Sıcak frenler
+ysqb9z	Hareket enerjisinin çoğu fren disklerinde ısıya dönüşür. Sert bir duruştan sonra diskler kızarabilir; bu yüzden ekipler soğumalarını bekler. Bir tekerlek fazla ısınırsa içindeki tapalar erir ve lastik patlamadan önce havasını yavaşça boşaltır.
+1soagv5	Atılması gereken enerji
+1lym96i	E eşittir yarım m V kare
+1cgfbof	Enerji hızın karesiyle artar; %10 daha hızlı bir inişte %21 daha fazla enerji atılmalıdır.
+1m3f4ck	Durma mesafesi
+uza4sk	d eşittir V kare bölü 2 a
+17jvepx	Sabit bir a yavaşlaması için. Pistteki mesafe de hızın karesiyle artar.
+3v89ij	Frenlerin yapabileceğinin en fazlası
+189d5kp	F maks eşittir mü çarpı W eksi L
+qu2m29	Tutunmayı yalnızca frenli tekerleklere binen ağırlık sağlar. Kanatlarda kalan kaldırma kuvveti bunu azaltır.
+ohrl3x	Suda kızaklama hızı
+k0hmtu	V p yaklaşık 9 çarpı karekök p
+1m76t8n	Hareket enerjisi
+1uilyf0	İniş kütlesi
+1j5a44n	Teker koyma hızı
+18t8wfa	Yavaşlama ivmesi
+13amf8	Lastik ile pist arasındaki tutunma
+u9ompi	Ağırlık ve kalan kaldırma kuvveti
+8kl88u	Lastik basıncı
+14ejo4p	Ters itki ve otomatik fren: kuru pist için yayımlanan iniş mesafeleri normalde ters itkiyi hesaba katmaz; onu kullanmak ek bir pay sağlar. Otomatik frende sistem seçilen yavaşlamayı korur. O zaman ters itki eklemek duruşu kısaltmaz; frenlerin daha az çalışıp daha serin kalmasını sağlar.
+k913om	Çözümlü örnek: 66 tonluk dar gövdeli bir uçak 135 kt ile teker koyuyor
+1iws53a	135 kt, 69,4 m/s’dir. E = ½ × 66.000 × 69,4^2 ≈ 159 MJ: 100 km/sa ile giden 1,5 tonluk 275 otomobilin enerjisi kadar.
+9017gn	Sabit 2 m/s² ile yavaşlamak 35 s ve yaklaşık 1.206 m sürer ve ortalama 132 kN kuvvet ister.
+1uwve3q	Kuru pist için yuvarlak bir değer olan μ = 0,4’ü ve ağırlığın %92’sinin frenli ana tekerleklerde olduğunu alalım. Kaldırma kuvveti kalmayınca frenler yaklaşık 238 kN verebilir.
+121p8v6	Kanatlar hâlâ ağırlığın %80’ini taşırken yalnızca yaklaşık 48 kN verebilirler. Spoilerlar bunun içindir.
+1xaonpv	200 psi lastik basıncında V_p ≈ 9 × √200 ≈ 127 kt: pistte su birikmişse rulenin ilk kısmında tutunma azdır.
+buqpxf	Teker koymadan duruşa kadar sabit bir yavaşlama. Değerler çözümlü örnekle başlar.
+11u795k	100 km/sa ile giden otomobil karşılığı
+t1vr53	Durma süresi
+19mrbzf	Ortalama kuvvet
+1gyzw3n	Teker koyma hızı suda kızaklama hızının üstünde: pistte su birikmişse rulenin ilk kısmında tutunma azdır.
+19pbbl0	Teker koyma hızı suda kızaklama hızının altında; lastikler suyu yarabilir. Islak pist yine de kuru pistten daha kaygandır.
+n2z23h	NASA TN D-2056: Phenomena of Pneumatic Tire Hydroplaning (Horne ve Dreher)
+bh3mzb	9 √p kuralının kaynağı
+42vhe7	büyük bir PDF; iniş takımı sistemleri bölümü
+1wnhy7l	inişte spoilerlar, frenler ve ters itki
+btmudz	Spoilerlar neden teker koyar koymaz kalkar?
+egkycb	Ağırlığı tekerleklere bindirmek için; böylece frenler tutunur.
+1i7dgwg	Frenleri soğutmak için.
+on5bxp	Burnu kaldırmak için.
+cqkdwq	Daha çok kaldırma kuvveti üretmek için.
+rids7k	Kanatlar hâlâ ağırlığı taşırken lastikler az tutunur ve frenler çok az şey yapabilir.
+11otad	Bir uçak iki kat hızla iniyor. Ne kadar daha fazla enerji atılmalıdır?
+rg5ia4	Dört katı.
+1hv2gmw	İki katı.
+z316ec	Aynısı.
+17v3qhb	Sekiz katı.
+egorb4	Hareket enerjisi hızın karesiyle artar ve çoğu frenlerde ısıya dönüşür.
+1i0s2fu	Anti-skid ne yapar?
+1y5rrpz	Tekerlek kilitlenmeden hemen önce frenini gevşetir.
+8wk5au	Piste kum serper.
+vh80zz	Burun tekerleğini yönlendirir.
+14ioeds	Lastikleri ısıtır.
+15gmd06	Dönen lastik kayan lastikten daha iyi tutunur ve düz aşınmaz.
+u6sntb	Hidrolik bozulursa tekerlekler nasıl iner?
+cnpt8o	Kilitler açılır ve bacaklar kendi ağırlığıyla iner.
+tiiq4	İnemezler.
+s3llbl	Yolcular onları aşağı iter.
+1lrbgmb	Motorlar onları üfleyerek indirir.
+1l7mkds	Kilitler açılınca ağır bacaklar düşer ve yerine kilitlenir.
+1hj9kkp	Ters itki en çok ne zaman işe yarar?
+odqp80	Teker koyduktan hemen sonra, yüksek hızda.
+1wspueq	Uçak neredeyse durduğunda.
+uc3hqu	Seyir uçuşunda.
+l70g7w	Kapıda park hâlindeyken.
+15bse8u	Yüksek hızda frenlerin tutunması en az, ters itkinin etkisi ise en fazladır.
+fefkpp	Yaygın bir kaplama alaşımı olan alüminyum 2024-T3, levhaya göre yaklaşık 270 ile 345 MPa arasında kalıcı olarak şekil değiştirmeye başlar; yani pay büyüktür. Zor olan, on binlerce uçuş boyunca yorulma ile gerilmenin toplandığı pencereler ve kapılardır.
+1f09c2p	Kaplama, 275 MPa’nın {p} kadarını taşır; bu, alüminyum 2024-T3 levhanın kalıcı şekil değiştirmeye başladığı gerilme için temkinli bir değerdir. Zor olan yorulmadır: her uçuşta bir basınç döngüsü.
+1gdgkxi	Suni ufuk
+1q0odvw	Altimetre
+1dekdro	Dönüş koordinatörü
+jalul8	Dikey hız
+4vyh8e	Yedek
+teum2r	Mavi halkalar: havayı hisseder
+5sq9b1	Turuncu halkalar: cayro kullanır
+8d0ygy	Statik delik
+gsu733	Pitot tüpü: hızla gelen hava
+kh6qsy	Statik delik: durgun hava
+1hkqfg9	Aradaki fark hızdır
+65zmj5	İnce hava: düşük basınç
+1mxce4j	Yoğun hava: yüksek basınç
+sr8u9s	Dakikada 500 fit tırmanış
+dt7tyx	Uçak yatar
+1or75db	Cayro düz kalır
+pqw6dv	Her şey için tek ekran
+w76ay8	Gaz: yay görevi görür
+ah6xnf	Yağ
+1p36bul	Küçük bir delikten geçer
+1xgrqad	Bacaklar gövdeye katlanır
+947tlq	Açık ve kilitli
+1cwvs7p	Lastikler döner
+jz8cgj	Ağırlık tekerleklerde
+103glav	Spoilerlar yukarıda
+nbi33w	Tekerlek frenleri
+1323wd5	Spoiler sürüklemesi
+1ku6ywd	Ters itki
+1hws1hl	Su lastiği kaldırır
+1b9dlkd	Tutunma yok, fren yok
+n6ztpa	Birbirine bastırılan diskler
+1nre745	Eriyen tapa
+ngoc43	Hareket ısıya dönüşür
+1snughp	Uçakların neden böyle uçtuğuna dair sorular; Nasıl çalışır bölümündeki derslerden. Her cevap, onu açıklayan ders adımına bağlanır.
+5vufh8	Yüksekliği gösteren alet. Uçak tırmandıkça azalan dış hava basıncını ölçer ve günün deniz seviyesi basıncına ayarlanmalıdır.
+sieedg	Gerçek ufuk bulutla kapalıyken bile burnun yukarıda mı aşağıda mı ve kanatların düz mü olduğunu gösteren alet. Durum göstergesi de denir.
+1mocluu	Cayro
+3acbx	O kadar hızlı dönen bir çark ki, uçak çevresinde dönerken hep aynı yönü gösterir. Modern uçaklar aynı iş için lazer ışığı veya minik titreşen parçalar kullanan algılayıcılardan yararlanır.
+1ypa8x9	Amortisör
+1jnlb6h	İniş takımı bacağının teker koymayı yumuşatan parçası: bir boru diğerinin içinde kayar, gazı yay gibi sıkıştırır; küçük bir delikten geçen yağ da zıplamayı önler.
+9r93sr	Anti-skid (kayma önleyici)
+ct5z40	Frenlenen bir tekerleğin kilitlenmek üzere olduğunu algılayan ve o freni bir an gevşeten sistem; böylece lastik tutunmasını korur.
+yoh1bu	Teker koyduktan sonra uçağı yavaşlatmaya yardım etmek için öne çevrilen motor havası. Turbofanda genellikle yalnızca baypas havası çevrilir.
+1qwgdfi	Suda kızaklama (aquaplaning)
+1hajww	Lastiğin bir su tabakasının üstüne çıkıp tutunmasını yitirmesi. Islak pistte yüksek hızda olabilir. Hidroplaning de denir.
+1gptoic	Hız knot, p lastik basıncı psi cinsindendir. Bu, su birikintisi üzerinde dönen bir lastik için bir tahmindir; henüz dönmeyen bir tekerlek daha düşük hızda kaymaya başlayabilir.

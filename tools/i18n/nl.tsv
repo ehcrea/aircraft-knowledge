@@ -1789,7 +1789,6 @@ adch3u	Uitgewerkt voorbeeld: een smalrompvliegtuig op 12 km
 1k1be6e	Buiten, op 12.000 m, is de druk ongeveer 19,3 kPa. De cabine wordt op 8.000 ft (2.438 m) gehouden, waar de druk ongeveer 75,3 kPa is.
 iu19gk	Δp ≈ 75,3 − 19,3 ≈ 56 kPa, dat is 0,56 bar of 8,1 psi: ongeveer 5,7 ton die op elke vierkante meter huid naar buiten duwt.
 sb441z	Neem een rompstraal van ongeveer 1,98 m en een huid van 1,6 mm dik, typische waarden en geen gegevens van één vliegtuig: σ_{hoop} = 55 900 × 1,98 ÷ 0,0016 ≈ 69 MPa, en σ_{long} ≈ 35 MPa.
-nl0ny2	Een veelgebruikte huidlegering, aluminium 2024-T3, begint bij ongeveer 345 MPa blijvend te vervormen, dus de marge is groot. Het moeilijke deel is vermoeiing over tienduizenden vluchten, en de ramen en deuren, waar de spanning zich ophoopt.
 vgymk3	Zuurstof: op zeeniveau is p_{O₂} ≈ 21,2 kPa; in de cabine op 8.000 ft ongeveer 15,8 kPa, driekwart daarvan. Gezonde mensen merken het nauwelijks.
 5niyyr	Verander de hoogtes en de romp. De waarden beginnen bij het uitgewerkte voorbeeld.
 b4tdcw	Kruishoogte
@@ -1801,7 +1800,6 @@ b4tdcw	Kruishoogte
 7dgfit	Zuurstof per ademteug
 lap9pa	De cabine zou een lagere druk hebben dan de lucht buiten: drukregeling is niet nodig.
 ddm62r	Hoger dan de 8.000 ft die de regels bij normaal vliegen toestaan.
-qv89i2	De huid draagt {p} van de spanning waarbij aluminium 2024-T3 blijvend begint te vervormen. Het moeilijke deel is vermoeiing: elke vlucht een drukcyclus.
 1y68vg	de druk op elke hoogte
 18tqvd5	FAA: Aviation Maintenance Technician Handbook—Airframe (FAA-H-8083-31B, Engels)
 t10hq5	een grote pdf; het hoofdstuk over de klimaatregeling van de cabine
@@ -2152,7 +2150,6 @@ mbpo7a	De romp wordt elke vlucht opgeblazen als een ballon en laat daarna weer l
 sh2icp	Alle lessen
 14hfp68	Het goede antwoord: {x}
 19m6opt	Bekijk het in de les: {lesson}, stap {n}
-s7yygu	Vragen over waarom vliegtuigen vliegen zoals ze vliegen, uit de acht lessen van Zo werkt het. Elk antwoord linkt naar de lesstap die het uitlegt.
 7jveef	Elke vergelijking en elk getal in de panelen „Verder verdiepen” komt uit deze bronnen. De links zijn gecontroleerd op {date}.
 15wur3f	Geef vol gas: schuif de gashendel rechts helemaal omhoog
 1t6lab5	De automatische roerbesturing staat hier uit, dus het richtingsroer is aan jou: de knoppen ◀ ▶.
@@ -2184,3 +2181,209 @@ n14zic	De linkerknop doet een oefening voor, de bovenste knop verandert het beel
 rhvc2w	De automatische piloot vliegt. Druk op een stuurtoets om het over te nemen
 1hkk1tr	Verder vliegen
 1fuolaq	Gepauzeerd. Tik op de afspeelknop om verder te vliegen
+76sst9	De snelheidsmeter wijst {v} kt aan op een hoogte van {h} m. Hoe snel vliegt het vliegtuig werkelijk door de lucht?
+1pnddn5	Hoog is de lucht ijler, dus moet het vliegtuig sneller vliegen om dezelfde druk in de pitotbuis te geven.
+8wsloi	Een verkeersvliegtuig raakt de baan met {v} kt en remt met constant 2 m/s². Hoe ver rolt het uit?
+ngaus1	d = V² ÷ (2a): reken de snelheid eerst om naar meter per seconde; de afstand groeit dan met het kwadraat ervan.
+1hqxali	De instrumenten lezen
+4aa8kk	Zes klokken
+1lzq87l	De meeste lichte vliegtuigen hebben zes basisinstrumenten. Drie voelen de lucht via kleine openingen aan de buitenkant; de andere drie gebruiken draaiende wielen, gyro’s. Samen vertellen ze de piloot wat het vliegtuig doet, zelfs in een wolk.
+16y9ooy	Luchtsnelheid
+nuvhe2	De pitotbuis staat in de wind; de statische poort in de zijkant voelt alleen de stille lucht eromheen. Hoe sneller het vliegtuig vliegt, hoe groter het drukverschil, en de klok toont dat als snelheid. De gekleurde bogen geven de veilige gebieden aan.
+ib1a08	De lucht wordt ijler als je klimt, dus de hoogtemeter is eigenlijk een drukmeter met een schaal in voet. De druk op zeeniveau verandert met het weer, dus stellen piloten de waarde van de dag in het kleine venster in.
+ssljp2	Klimmen of dalen
+17n3fty	De verticalesnelheidsmeter toont hoe snel de druk verandert. Hier staat hij op 5: een klim van 500 voet per minuut, rustig voor een licht vliegtuig. Hij heeft een paar seconden nodig om tot rust te komen, dus piloten jagen de naald niet na.
+1cd09wo	De gyro’s
+1qi5jn8	Een snel draaiend wiel houdt zijn richting vast terwijl het vliegtuig eromheen beweegt. Zo werken de kunstmatige horizon, die toont of de neus omhoog of omlaag staat en of de vleugels recht liggen, de koersaanwijzer en de bochtaanwijzer.
+5t7emb	Schermen, en een reserve
+o57ost	Een verkeersvliegtuig toont dit alles op één scherm: de horizon in het midden, links de snelheid, rechts de hoogte en onderaan de koers. Een apart reserve-instrument staat klaar voor het geval de schermen uitvallen.
+zd08el	Wat de pitotbuis meet
+9jxbny	q is p t min p s, is een half rho V kwadraat
+thu0ez	De pitotbuis voelt de totale druk, de statische poort de stille lucht. Het verschil is de stuwdruk, dezelfde die de vleugel optilt.
+1bp17s9	Aangewezen luchtsnelheid
+5r980q	V I A S is de wortel van 2 q gedeeld door rho nul
+17jp1t2	De schaal is gemaakt alsof de lucht altijd de dichtheid van zeeniveau heeft.
+15byl7a	V T A S is ongeveer V I A S maal de wortel van rho nul gedeeld door rho
+1kjujpl	In ijlere lucht moet het vliegtuig sneller vliegen voor dezelfde aanwijzing. Piloten gebruiken een vuistregel: tel er ongeveer 2% bij op voor elke 1.000 voet.
+ldy9fv	Helling voor een standaardbocht
+1lr685i	tangens phi is V maal omega gedeeld door g
+174j98q	Een standaardbocht is 3° per seconde, een volledige cirkel in twee minuten. Hoe sneller het vliegtuig, hoe steiler het moet hellen.
+hsnngl	Stuwdruk
+4j8vk4	Totale druk en statische druk
+1epajjw	Luchtdichtheid, hier en op zeeniveau
+1bshgy6	Snelheid door de lucht
+1fpjvp	Zwaartekrachtversnelling
+ciu2w7	Waarom piloten op aangewezen snelheid vliegen: de vleugel voelt dezelfde stuwdruk als de pitotbuis, dus bij een bepaald gewicht komt de overtrek op elke hoogte bij bijna dezelfde aangewezen snelheid. Als een opening verstopt is, misleiden de klokken. Bij een verstopte statische poort blijft bijvoorbeeld de hoogtemeter stilstaan en de verticale snelheid op nul; daarom hebben veel vliegtuigen een statische reservebron.
+su3xhv	Uitgewerkt voorbeeld: een lesvliegtuig op 10.000 voet
+18w56e7	Op 3.048 m (10.000 ft) is de luchtdichtheid 0,905 kg/m³, tegen 1,225 kg/m³ op zeeniveau. De snelheidsmeter wijst 100 kt aan.
+21fbke	V_{TAS} ≈ 100 × √(1,225 ÷ 0,905) ≈ 116 kt. De vuistregel geeft 120 kt, goed genoeg voor een snelle controle.
+qqoqlf	Er komt een lagedrukgebied en de druk op zeeniveau daalt naar 993 hPa, maar de hoogtemeter staat nog op 1013 hPa. Als hij 3.000 ft aanwijst, zit het vliegtuig in werkelijkheid op ongeveer 2.450 ft: 550 ft lager, aan de gevaarlijke kant.
+zkh6p4	Daarom zeggen piloten: van hoog naar laag, pas op omlaag. Dicht bij zeeniveau is 1 hPa ongeveer 27 ft.
+v66gw8	Een standaardbocht bij 100 kt: tan φ = 51,4 × 0,0524 ÷ 9,81, dus de helling is ongeveer 15°.
+i27tq6	De hoogtemeter staat hier vast op 1013 hPa. Kijk hoe de echte hoogte en snelheid afwijken van de klokken.
+1clu1ir	Hoogte op de hoogtemeter
+1kov748	Werkelijke druk op zeeniveau
+50tfoc	Werkelijke hoogte boven zeeniveau
+52qpaq	Fout van de hoogtemeter
+1kjfbxe	De hoogtemeter wijst een hoogte aan die niet kan: de grond zit in de weg.
+1tt2gc8	De druk is standaard, dus de hoogtemeter klopt.
+1me11oy	Het vliegtuig zit ongeveer {n} ft lager dan de hoogtemeter zegt. De druk van de dag instellen lost dat op.
+13gnxlv	Het vliegtuig zit ongeveer {n} ft hoger dan de hoogtemeter zegt: veiliger, maar nog steeds fout om afstand te houden van anderen.
+14coppq	het hoofdstuk over vlieginstrumenten
+10csnpr	de vlieginstrumenten en standaardbochten
+yv4h08	Wat meet een hoogtemeter eigenlijk?
+5pbq0k	Luchtdruk.
+w45kzv	De afstand tot de grond, met radar.
+fh95lk	De tijd sinds de start.
+196s1wp	De temperatuur buiten.
+8kz41g	De druk neemt af met de hoogte, dus een drukmeter kan een schaal in voet krijgen.
+cmbukm	De druk daalt en de piloot stelt de hoogtemeter niet bij. Wat klopt er niet?
+1hfnv14	Het vliegtuig zit lager dan de hoogtemeter zegt.
+1y8fdmm	Het vliegtuig zit hoger dan de hoogtemeter zegt.
+k58sy0	De hoogtemeter stopt.
+n9vqna	Alleen de luchtsnelheid klopt niet.
+ewbkwr	Van hoog naar laag, pas op omlaag: 20 hPa scheelt ongeveer 550 ft.
+1de1n5n	Waarom heeft de snelheidsmeter twee openingen nodig?
+xhrrj8	Hij vergelijkt de aanstromende lucht met de stille lucht.
+6n2gv5	Eén is een reserve.
+1upfqqh	Voor elke piloot één.
+1avt6ok	Eén meet de hoogte.
+1tplpyf	Het verschil tussen de druk in de pitotbuis en bij de statische poort groeit met de snelheid.
+1fe00s2	Welk instrument toont in een wolk of de vleugels recht liggen?
+fp5b2n	De kunstmatige horizon.
+1fd8exb	De hoogtemeter.
+163y8dw	De snelheidsmeter.
+1rgaxwu	De verticalesnelheidsmeter.
+8gky3m	Zonder horizon om naar te kijken kan je evenwichtsgevoel je bedriegen, dus vertrouwen piloten op de gyro.
+wm9gc9	Waarom heeft een verkeersvliegtuig vol schermen toch een reserve-instrument?
+160b70	Het werkt zelfstandig als de schermen uitvallen.
+q13r0b	Het is er voor de passagiers.
+1fwrnpa	Schermen kunnen de hoogte niet tonen.
+86k985	Het is alleen voor de sier.
+1r2gvwp	De belangrijkste instrumenten hebben altijd een aparte reserve.
+1d0hq56	Landingsgestel en remmen
+el0vli	Poten die meeveren
+1dujrme	Elke poot is een buis die in een andere buis schuift, met gas en olie erin. Bij de landing wordt het gas ingedrukt als een veer, en de olie, die door een klein gat wordt geperst, voorkomt dat het vliegtuig stuitert.
+xzvgjc	Intrekken
+o1pksl	Wielen in de wind geven veel weerstand, dus vouwt de hydrauliek ze na de start in hun ruimen. Drie groene lampen vertellen de piloten dat elke poot uit en vergrendeld is. Valt de hydrauliek uit, dan kunnen de poten nog steeds door hun eigen gewicht zakken.
+1gl2t0k	Touchdown
+iy2f0a	De banden gaan in een oogwenk van stilstand naar landingssnelheid: dat is het rookwolkje dat je ziet. De spoilers gaan meteen omhoog, zodat het gewicht van de vleugels naar de wielen gaat en de remmen grip krijgen.
+1j8x8kx	Drie manieren om te remmen
+1fx4rjn	De wielremmen doen het meeste werk. De spoilers voegen weerstand toe, en straalomkering stuurt een deel van de lucht van de motoren naar voren, wat bij hoge snelheid het meest helpt. Anti-skid laat een rem iets los net voordat het wiel blokkeert.
+1c9kchw	Een natte baan
+1wxbka7	Bij hoge snelheid kan water de band van het oppervlak tillen, als een waterski. De remmen doen dan bijna niets. Groeven in de banden en in veel banen laten het water weg.
+c7f110	Hete remmen
+ysqb9z	De meeste bewegingsenergie wordt warmte in de remschijven. Na hard remmen kunnen ze gloeien, dus laat de bemanning ze afkoelen. Wordt een wiel te heet, dan smelten er pluggen in en loopt de band rustig leeg voordat hij kan klappen.
+1soagv5	Energie die eruit moet
+1lym96i	E is een half m V kwadraat
+1cgfbof	De energie groeit met het kwadraat van de snelheid, dus bij een landing die 10% sneller is moet er 21% meer energie uit.
+1m3f4ck	Stopafstand
+uza4sk	d is V kwadraat gedeeld door 2 a
+17jvepx	Voor een constante vertraging a. Ook de afstand op de baan groeit met het kwadraat van de snelheid.
+3v89ij	Het meeste dat de remmen kunnen
+189d5kp	F max is mu maal W min L
+qu2m29	Alleen het gewicht dat op de geremde wielen drukt geeft grip. Lift die nog op de vleugels staat, haalt daar iets van af.
+ohrl3x	Aquaplaningsnelheid
+k0hmtu	V p is ongeveer 9 maal de wortel van p
+1m76t8n	Bewegingsenergie
+1uilyf0	Landingsmassa
+1j5a44n	Snelheid bij de touchdown
+18t8wfa	Vertraging
+13amf8	Grip tussen band en baan
+u9ompi	Gewicht, en de lift die er nog is
+8kl88u	Bandenspanning
+14ejo4p	Straalomkering en automatisch remmen: de gepubliceerde landingsafstanden voor een droge baan tellen straalomkering normaal niet mee, dus het gebruik ervan geeft extra marge. Met de automatische rem houdt het systeem een gekozen vertraging vast. Straalomkering erbij maakt de stop dan niet korter; de remmen hoeven minder te doen en blijven koeler.
+k913om	Uitgewerkt voorbeeld: een narrowbody van 66 t raakt de baan met 135 kt
+1iws53a	135 kt is 69,4 m/s. E = ½ × 66.000 × 69,4^2 ≈ 159 MJ, evenveel als 275 auto’s van 1,5 t die 100 km/u rijden.
+9017gn	Remmen met constant 2 m/s² duurt 35 s en ongeveer 1.206 m, en vraagt een gemiddelde kracht van 132 kN.
+1uwve3q	Neem μ = 0,4, een rond getal voor een droge baan, en 92% van het gewicht op de geremde hoofdwielen. Zonder resterende lift kunnen de remmen ongeveer 238 kN geven.
+121p8v6	Zolang de vleugels nog 80% van het gewicht dragen, kunnen ze maar ongeveer 48 kN geven. Daar zijn de spoilers voor.
+1xaonpv	Bij een bandenspanning van 200 psi is V_p ≈ 9 × √200 ≈ 127 kt: op staand water heeft het eerste deel van de uitloop weinig grip.
+buqpxf	Een constante vertraging van touchdown tot stilstand. De waarden beginnen bij het uitgewerkte voorbeeld.
+11u795k	Evenveel als auto’s bij 100 km/u
+t1vr53	Tijd tot stilstand
+19mrbzf	Gemiddelde kracht
+1gyzw3n	De touchdown ligt boven de aquaplaningsnelheid: met staand water op de baan heeft het eerste deel van de uitloop weinig grip.
+19pbbl0	De touchdown ligt onder de aquaplaningsnelheid, dus de banden zouden door het water moeten snijden. Een natte baan is nog steeds gladder dan een droge.
+n2z23h	NASA TN D-2056: Phenomena of Pneumatic Tire Hydroplaning (Horne en Dreher)
+bh3mzb	waar de regel 9 √p vandaan komt
+42vhe7	een grote pdf; het hoofdstuk over landingsgestellen
+1wnhy7l	spoilers, remmen en straalomkering bij de landing
+btmudz	Waarom gaan de spoilers direct na de touchdown omhoog?
+egkycb	Om het gewicht op de wielen te brengen, zodat de remmen grip krijgen.
+1i7dgwg	Om de remmen te koelen.
+on5bxp	Om de neus op te tillen.
+cqkdwq	Om meer lift te maken.
+rids7k	Zolang de vleugels het gewicht nog dragen, hebben de banden weinig grip en kunnen de remmen heel weinig doen.
+11otad	Een vliegtuig landt met de dubbele snelheid. Hoeveel meer energie moet eruit?
+rg5ia4	Vier keer zoveel.
+1hv2gmw	Twee keer zoveel.
+z316ec	Evenveel.
+17v3qhb	Acht keer zoveel.
+egorb4	De bewegingsenergie groeit met het kwadraat van de snelheid, en het meeste eindigt als warmte in de remmen.
+1i0s2fu	Wat doet anti-skid?
+1y5rrpz	Het laat een rem iets los net voordat het wiel blokkeert.
+8wk5au	Het strooit zand op de baan.
+vh80zz	Het stuurt het neuswiel.
+14ioeds	Het verwarmt de banden.
+15gmd06	Een rollende band heeft meer grip dan een glijdende, en slijt niet plat.
+u6sntb	Hoe kunnen de wielen uitkomen als de hydrauliek uitvalt?
+cnpt8o	De vergrendeling gaat los en de poten zakken door hun eigen gewicht.
+tiiq4	Ze kunnen niet uitkomen.
+s3llbl	De passagiers duwen ze omlaag.
+1lrbgmb	De motoren blazen ze omlaag.
+1l7mkds	Zodra de vergrendeling loslaat, vallen de zware poten en klikken ze vast.
+1hj9kkp	Wanneer helpt straalomkering het meest?
+odqp80	Direct na de touchdown, bij hoge snelheid.
+1wspueq	Als het vliegtuig bijna stilstaat.
+uc3hqu	Tijdens de kruisvlucht.
+l70g7w	Geparkeerd aan de gate.
+15bse8u	Bij hoge snelheid hebben de remmen de minste grip en heeft straalomkering het meeste effect.
+fefkpp	Een veelgebruikte huidlegering, aluminium 2024-T3, begint ergens rond 270 tot 345 MPa blijvend te vervormen, afhankelijk van de plaat, dus de marge is groot. Het moeilijke deel is vermoeiing over tienduizenden vluchten, en de ramen en deuren, waar de spanning zich ophoopt.
+1f09c2p	De huid draagt {p} van 275 MPa, een voorzichtige waarde voor de spanning waarbij plaat van aluminium 2024-T3 blijvend begint te vervormen. Het moeilijke deel is vermoeiing: elke vlucht een drukcyclus.
+1gdgkxi	Kunstmatige horizon
+1q0odvw	Hoogtemeter
+1dekdro	Bochtaanwijzer
+jalul8	Verticale snelheid
+4vyh8e	Reserve
+teum2r	Blauw: voelt de lucht
+5sq9b1	Oranje: gebruikt een gyro
+8d0ygy	Statische poort
+gsu733	Pitotbuis: aanstromende lucht
+kh6qsy	Statische poort: stille lucht
+1hkqfg9	Het verschil is de snelheid
+65zmj5	IJle lucht: lage druk
+1mxce4j	Dichte lucht: hoge druk
+sr8u9s	Klimt 500 voet per minuut
+dt7tyx	Het vliegtuig helt
+1or75db	De gyro blijft recht
+pqw6dv	Eén scherm voor alles
+w76ay8	Gas: de veer
+ah6xnf	Olie
+1p36bul	Door een klein gat geperst
+1xgrqad	De poten vouwen in de buik
+947tlq	Uit en vergrendeld
+1cwvs7p	Banden op gang
+jz8cgj	Gewicht op de wielen
+103glav	Spoilers omhoog
+nbi33w	Wielremmen
+1323wd5	Spoilerweerstand
+1ku6ywd	Straalomkering
+1hws1hl	Water tilt de band op
+1b9dlkd	Geen grip, geen remkracht
+n6ztpa	Remschijven tegen elkaar
+1nre745	Smeltplug
+ngoc43	Beweging wordt warmte
+1snughp	Vragen over waarom vliegtuigen vliegen zoals ze vliegen, uit de lessen van Zo werkt het. Elk antwoord linkt naar de lesstap die het uitlegt.
+5vufh8	Het instrument dat de hoogte toont. Het meet de luchtdruk buiten, die daalt als het vliegtuig klimt, en moet worden ingesteld op de druk op zeeniveau van die dag.
+sieedg	Het instrument dat toont of de neus omhoog of omlaag staat en of de vleugels recht liggen, zelfs als de echte horizon achter wolken schuilgaat. Ook wel standaanwijzer genoemd.
+1mocluu	Gyro
+3acbx	Een wiel dat zo snel draait dat het dezelfde kant op blijft wijzen terwijl het vliegtuig eromheen draait. Moderne vliegtuigen gebruiken hiervoor sensoren met laserlicht of kleine trillende onderdelen.
+1ypa8x9	Schokdemper
+1jnlb6h	Het deel van een landingsgestelpoot dat de landing verzacht: de ene buis schuift in de andere en drukt gas in als een veer, terwijl olie door een klein gat stroomt en het stuiteren stopt.
+9r93sr	Anti-skid
+ct5z40	Een systeem dat voelt wanneer een geremd wiel bijna blokkeert en die rem even iets loslaat, zodat de band grip houdt.
+yoh1bu	Motorlucht die na de touchdown naar voren wordt gestuurd om het vliegtuig af te remmen. Bij een turbofan wordt meestal alleen de omloopstroom omgeleid.
+1qwgdfi	Aquaplaning
+1hajww	Wanneer een band op een laag water komt en zijn grip verliest. Het kan gebeuren bij hoge snelheid op een natte baan. Ook wel hydroplaning genoemd.
+1gptoic	De snelheid is in knopen en de bandenspanning p in psi. Het is een schatting voor een rollende band op staand water; een wiel dat nog niet draait, kan al bij lagere snelheid gaan glijden.
