@@ -252,6 +252,8 @@ const FLY = ((t) => {
     const dq = qmul(S.q, [0, S.w[0], S.w[1], S.w[2]]);
     S.q = S.q.map((v, i) => v + 0.5 * dq[i] * dt); const ql = Math.hypot(...S.q); S.q = S.q.map((v) => v / ql);
     S.prop += (S.thr * 55 + (V > 3 ? 6 : 0)) * dt;
+    // a touchdown: the wheels meet the ground after a moment in the air (a count, and how fast it was rolling)
+    if (!wheels) S.air = (S.air || 0) + dt; else { if (S.air > 0.25 && S.flown && V > 8) { S.touch = (S.touch || 0) + 1; S.touchV = V; } S.air = 0; }
     S.al = al; S.be = be; S.V = V; S.wheels = wheels; S.stall = wheels === 0 && al > K.as - 0.035;
     S.n = V > 0.5 ? (qbar * P.S * K.cl) / P.W : 1;
     if (wheels) S.flown = S.flown || false; else S.flown = true;
@@ -271,6 +273,19 @@ const FLY = ((t) => {
     const hw = -(wv[0] * Math.sin(hr) - wv[2] * Math.cos(hr)), xw = wv[0] * Math.cos(hr) + wv[2] * Math.sin(hr);
     return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - ground(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0,
       gs: gs / KT, trk, hw: hw / KT, xw: xw / KT, wind: S.wind };
+  }
+  // how hard the plane shakes near the stall, 0 to 1: the air breaking away from the wing beats on the tail
+  function buffet(S) {
+    if (S.wheels || S.mode !== 'fly' || S.V < 12) return 0;
+    const as = coef(S.al, S.fl).as, u = clamp((S.al - as + 0.05) / 0.08, 0, 1); return u * u * (3 - 2 * u);
+  }
+  // what one hears, as levels (0 to about 1) and pitches: the engine, the air rushing past (louder and brighter with
+  // airspeed, and in a sideslip), the shaking near the stall, the tyres on the ground, rain, and the stall horn
+  function hear(S, rain, off) {
+    const V = S.V || 0, a = clamp(V / 60, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
+    return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / 45, 0, 1.2), eng: off ? 0.006 : 0.03 + 0.05 * S.thr,
+      wind: 0.34 * Math.pow(a, 1.6) * (1 + 0.5 * slip), body: 260 + 900 * a * a, air: 900 + 1500 * a, hiss: 0.05 + 0.4 * a * a + 0.15 * slip,
+      shake: 0.5 * buffet(S), tyre: 0.3 * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: 90 + 6 * gs, rain: 0.05 * (rain || 0), horn: S.stall ? 0.035 : 0 };
   }
   // what is happening, as the key of one calm sentence (labels() has the words); null while a warning says it instead
   function what(S, C) {
@@ -380,7 +395,7 @@ const FLY = ((t) => {
     X.i++; X.m.turned = 0; if (X.i >= X.def.steps.length) X.done = true;
     return true;
   }
-  const sim = { woods: (x, z) => woods(x, z), approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  const sim = { woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -420,7 +435,9 @@ const FLY = ((t) => {
   // The weather (wx): x, how grey the sky is (0 clear, 1 overcast); y, how strong the sunlight is; z, the fog
   // distance (m); w, rain, which darkens the haze
   // The time of day (sc, zt, ht, tod; see todLight) colours all of it.
-  const SKY = 'uniform vec4 wx,tod;uniform vec3 sc,zt,ht;vec3 haze(vec3 d){float s=max(dot(d,sun),0.);return mix(vec3(.86,.9,.92)*ht+vec3(1.,.93,.78)*sc*.22*(1.+tod.x)*pow(s,8.-5.*min(tod.x,1.)),vec3(.72,.75,.78)*ht,wx.x)*mix(1.,.8,wx.w);}'
+  // dt: a fine, still pattern less than one step of colour strong, which hides the bands in a smooth sky
+  const DITH = 'float dt(){return (fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;}';
+  const SKY = DITH + 'uniform vec4 wx,tod;uniform vec3 sc,zt,ht;vec3 haze(vec3 d){float s=max(dot(d,sun),0.);return mix(vec3(.86,.9,.92)*ht+vec3(1.,.93,.78)*sc*.22*(1.+tod.x)*pow(s,8.-5.*min(tod.x,1.)),vec3(.72,.75,.78)*ht,wx.x)*mix(1.,.8,wx.w);}'
     + 'vec3 sky(vec3 d){float h=max(d.y,0.),s=max(dot(d,sun),0.);return mix(haze(d),mix(vec3(.42,.62,.8)*zt,vec3(.64,.68,.72)*ht,wx.x)*mix(1.,.82,wx.w),pow(h,.55))+vec3(1.,.95,.85)*sc*(.18*pow(s,60.)+.6*(1.+tod.z*5.)*pow(s,900.))*(1.-wx.x);}';
   // io and ic are per-tree values when trees are drawn instanced (position and size; tint and stretch); everything
   // else draws with them held at (0, 0, 0, 1) and (1, 1, 1, 1)
@@ -471,13 +488,13 @@ const FLY = ((t) => {
     + 'if(ll.w>0.&&(vk<7.5||vk>9.5)){vec3 lv=ll.xyz-vw;float dd=length(lv);lv/=dd;c+=b0*vec3(1.,.95,.85)*ll.w*smoothstep(.93,.985,dot(-lv,lld))*max(dot(nn,lv),0.)/(1.+dd*dd/2500.);}'
     // a wet runway shines with the sky, most when seen at a low angle
     + 'if((vk>6.5&&vk<7.5||vk>9.5&&vk<10.5)&&wx.w>0.)c+=haze(reflect(d,nn))*(vk>9.5?.6:.35)*wx.w*pow(1.-max(dot(-d,nn),0.),3.);}'
-    + 'float k=1.-exp(-pow(vd/wx.z,2.));gl_FragColor=vec4(mix(c,haze(d),k),al);}';
+    + 'float k=1.-exp(-pow(vd/wx.z,2.));gl_FragColor=vec4(mix(c,haze(d),k)+dt(),al);}';
   // the sky: one triangle over the whole picture, each pixel looking along its own ray
   const SVS = 'attribute vec2 a;uniform vec3 R,U,F;varying vec3 d;void main(){gl_Position=vec4(a,.9999,1.);d=F+a.x*R+a.y*U;}';
   // at night, stars: one in a few hundred little cells of the sky holds one, fainter low down and behind cloud
   const SFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform vec3 sun;varying vec3 d;' + SKY
     + 'void main(){vec3 n=normalize(d),c=sky(n);if(tod.y>0.&&n.y>0.){vec3 g=floor(n*220.),f=fract(n*220.)-.5;float h=fract(sin(dot(g,vec3(12.9898,78.233,37.719)))*43758.5453);'
-    + 'c+=vec3(.9,.92,1.)*tod.y*step(.993,h)*(.4+.6*fract(h*97.))*smoothstep(.35,.08,length(f))*smoothstep(0.,.25,n.y)*(1.-wx.x);}gl_FragColor=vec4(c,1.);}';
+    + 'c+=vec3(.9,.92,1.)*tod.y*step(.993,h)*(.4+.6*fract(h*97.))*smoothstep(.35,.08,length(f))*smoothstep(0.,.25,n.y)*(1.-wx.x);}gl_FragColor=vec4(c+dt(),1.);}';
   // the lamps (runway edges, the apron, the plane's navigation lights): points with a soft glow, added to the picture
   const GVS = 'attribute vec3 p;attribute vec4 c;uniform mat4 VP;uniform vec3 eye;uniform float ps,fog,mx;varying vec4 vc;'
     + 'void main(){gl_Position=VP*vec4(p,1.);float dd=length(p-eye);gl_PointSize=clamp(ps*c.a*420./max(dd,1.),1.5*ps,mx);vc=vec4(c.rgb*min(1.,6./max(gl_PointSize,1.)+.4),exp(-pow(dd/fog,2.)));}';
@@ -485,9 +502,9 @@ const FLY = ((t) => {
   // the final pass (WebGL 2): the finished picture from the off-screen buffer, a touch more colour and contrast, and
   // a soft darkening towards the corners
   const PVS = 'attribute vec2 a;varying vec2 u;void main(){gl_Position=vec4(a,0.,1.);u=a*.5+.5;}';
-  const PFS = 'precision mediump float;uniform sampler2D tx;uniform float vg;varying vec2 u;'
+  const PFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' + DITH + 'uniform sampler2D tx;uniform float vg;varying vec2 u;'
     + 'void main(){vec3 c=texture2D(tx,u).rgb;float l=dot(c,vec3(.299,.587,.114));c=clamp(mix(vec3(l),c,1.08),0.,1.);'
-    + 'c=mix(c,c*c*(3.-2.*c),.25);vec2 d=u-.5;c*=1.-vg*dot(d,d);gl_FragColor=vec4(c,1.);}';
+    + 'c=mix(c,c*c*(3.-2.*c),.25);vec2 d=u-.5;c*=1.-vg*dot(d,d);gl_FragColor=vec4(c+dt(),1.);}';
   // Quality levels: Low, Medium, High. res is the most screen pixels per CSS pixel; msaa the samples of the off-screen
   // buffer (WebGL 2 only); det the ground pattern; lines the plane's outlines; trees how many trees (drawn instanced).
   const LEVELS = [{ res: 1, msaa: 0, det: false, lines: false, trees: 300 }, { res: 1.5, msaa: 2, det: true, lines: true, trees: 1400 },
@@ -1281,7 +1298,7 @@ const FLY = ((t) => {
     if (G0.cam === 1) {
       // the left seat: the pilot's eyes, fixed to the plane, looking a little down over the nose
       const eye = add(S.p, rot(S.q, [-0.05, 0.47, -0.21])); G0.eye = null;
-      return { eye, at: add(eye, rot(S.q, [10, G0.ck3 ? -1.75 : -0.6, 0])), up: rot(S.q, [0, 1, 0]), cockpit: true };
+      const j = jolt(S); return { eye, at: add(eye, rot(S.q, [10, (G0.ck3 ? -1.75 : -0.6) + j[1] * 0.08, j[0] * 0.05])), up: rot(S.q, [0, 1, 0]), cockpit: true };
     }
     if (G0.cam === 2) { want = add(S.p, add(mul(side, -24), [0, 3, 0])); at = add(S.p, mul(fh, 2)); }
     else if (G0.cam === 3) { want = add(S.p, add(mul(fh, -34), [0, 9, 0])); at = add(S.p, mul(fh, 8)); }
@@ -1293,7 +1310,18 @@ const FLY = ((t) => {
     const k = G0.eye ? 1 - Math.exp(-dt * (STILL ? 2.5 : 5)) : 1;
     G0.eye = G0.eye ? add(G0.eye, mul(sub(want, G0.eye), k)) : want;
     G0.eye[1] = Math.max(G0.eye[1], ground(G0.eye[0], G0.eye[2]) + 1.5);
-    return { eye: G0.eye, at, up: [0, 1, 0] };
+    // seen from behind, the view leans a little into a turn, widens as the plane speeds up, and shakes near the stall;
+    // none of it for readers who ask for less motion
+    if (STILL || G0.cam !== 0) return { eye: G0.eye, at, up: [0, 1, 0] };
+    const bank = Math.asin(clamp(-rot(S.q, [0, 0, 1])[1], -1, 1)), e = (k) => 1 - Math.exp(-(dt || 0) * k), j = jolt(S);
+    G0.lean = (G0.lean || 0) + (Math.sin(bank) * 0.22 - (G0.lean || 0)) * e(3);
+    G0.wide = (G0.wide || 0) + (clamp((S.V - 41) * 0.006, -0.05, 0.14) - (G0.wide || 0)) * e(1.2);
+    const a = G0.lean + j[0] * 0.004;
+    return { eye: add(G0.eye, [0, j[1] * 0.05, 0]), at, up: add(mul([0, 1, 0], Math.cos(a)), mul(side, Math.sin(a))), wide: G0.wide };
+  }
+  // the shake near the stall: two quick uneven swings, following the flight's own clock, so it stops with a pause
+  function jolt(S) {
+    const b = STILL ? 0 : buffet(S), t = S.t; return b ? [b * (Math.sin(t * 61) * 0.6 + Math.sin(t * 89 + 1) * 0.4), b * (Math.sin(t * 73 + 2) * 0.6 + Math.sin(t * 101) * 0.4)] : [0, 0];
   }
   // the off-screen buffer (WebGL 2): drawn into with n samples, then resolved into a texture for the final pass
   function target(R, w, h, n) {
@@ -1538,7 +1566,7 @@ const FLY = ((t) => {
     // in cloud the picture fades to grey over half a second
     G0.eyeNow = C.eye; const ic = inCloud(C.eye, W); G0.ic = G0.ic == null ? ic : G0.ic + (ic - G0.ic) * Math.min(1, (dt || 0) * 4);
     const WXU = [W.ov + (1 - W.ov) * G0.ic, W.sun * (1 - 0.7 * G0.ic), W.fog / (1 + 40 * G0.ic), W.rain];
-    const fov = C.cockpit ? (G0.ck3 ? 1.0 : 1.2) : 1.05, asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : 1, 9000), look(C.eye, C.at, C.up));
+    const fov = C.cockpit ? (G0.ck3 ? 1.0 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : 1, 9000), look(C.eye, C.at, C.up));
     // the sky first, behind everything: each pixel's ray from the camera's forward, right and up directions
     if (R.sky) {
       const z = norm(sub(C.eye, C.at)), x = norm(cross(C.up, z)), y = cross(z, x), tn = Math.tan(fov / 2);
@@ -1896,24 +1924,54 @@ const FLY = ((t) => {
     if (!now && (text === G0.said.msg || t0 - G0.said.t < 8)) return;
     G0.said = { msg: text, t: t0 }; el.textContent = text;
   }
-  // ---------------- sound (off until asked for): an engine hum that follows the throttle, and the stall horn
+  // ---------------- sound (off until asked for), all made here from tones and noise: see hear() for what each part does
   function sound() {
     const A = G0.au, S = G0.S; if (!A) return;
-    const on = G0.sound && !G0.paused && G0.run && S && S.mode === 'fly', r = S && read(S), now = A.ctx.currentTime;
-    const rpm = r ? clamp(0.25 + 0.6 * S.thr + 0.15 * r.V / 45, 0, 1.2) : 0;
-    A.e1.frequency.setTargetAtTime(32 + 60 * rpm, now, 0.1); A.e2.frequency.setTargetAtTime(16 + 30 * rpm, now, 0.1);
-    A.eg.gain.setTargetAtTime(on ? 0.03 + 0.05 * S.thr : 0, now, 0.08);
-    A.hg.gain.setTargetAtTime(on && r.stall ? 0.035 : 0, now, 0.03);
+    const on = G0.sound && !G0.paused && G0.run && S && S.mode === 'fly', now = A.ctx.currentTime, to = (p, v, k) => p.setTargetAtTime(v, now, k);
+    to(A.out.gain, on ? 0.8 : 0, 0.06); if (!S) return;
+    // a chirp and a soft thump as the tyres spin up at touchdown
+    if (A.S !== S) { A.S = S; A.touch = S.touch || 0; }
+    if ((S.touch || 0) > A.touch) { A.touch = S.touch; if (on) chirp(A, clamp(S.touchV / 30, 0.3, 1)); }
+    if (!on) return;
+    const h = hear(S, WX[G0.wx].rain, G0.engineOff);
+    to(A.e1.frequency, 32 + 60 * h.rpm, 0.1); to(A.e2.frequency, 16 + 30 * h.rpm, 0.1); to(A.eg.gain, h.eng, 0.08);
+    to(A.wl.frequency, h.body, 0.12); to(A.wb.frequency, h.air, 0.12); to(A.wh.gain, h.hiss, 0.12); to(A.wg.gain, h.wind, 0.12);
+    to(A.sg.gain, h.shake, 0.06); to(A.tl.frequency, h.tyreF, 0.08); to(A.tg.gain, h.tyre, 0.05); to(A.rg.gain, h.rain, 0.5); to(A.hg.gain, h.horn, 0.03);
+  }
+  function chirp(A, k) {
+    const { ctx } = A, t = ctx.currentTime, one = (buf, type, f0, f1, g0, len) => {
+      const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = buf; f.type = type; f.Q.value = type === 'bandpass' ? 6 : 0.7;
+      f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(g0, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      n.connect(f); f.connect(g); g.connect(A.out); n.start(t, Math.random()); n.stop(t + len + 0.02); };
+    one(A.white, 'bandpass', 1500, 850, 1.4 * k, 0.16); one(A.pink, 'lowpass', 160, 70, 0.9 * k, 0.22);
+  }
+  // three seconds of noise that loops without a seam: white, or pink (softer, as wind is)
+  function noise(ctx, pink) {
+    const n = Math.round(ctx.sampleRate * 3), f = Math.round(ctx.sampleRate * 0.1), x = new Float32Array(n + f), b = [0, 0, 0];
+    for (let i = 0; i < n + f; i++) { const w = Math.random() * 2 - 1; if (!pink) { x[i] = w * 0.5; continue; }
+      b[0] = 0.99765 * b[0] + w * 0.099046; b[1] = 0.963 * b[1] + w * 0.2965164; b[2] = 0.57 * b[2] + w * 1.0526913; x[i] = (b[0] + b[1] + b[2] + w * 0.1848) * 0.16; }
+    for (let i = 0; i < f; i++) { const u = i / f; x[i] = x[i] * Math.sqrt(u) + x[n + i] * Math.sqrt(1 - u); }
+    const B = ctx.createBuffer(1, n, ctx.sampleRate); B.getChannelData(0).set(x.subarray(0, n)); return B;
   }
   function audioOn(on) {
     G0.sound = !!on;
     if (on && !G0.au) {
       const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext); if (!AC) { G0.sound = false; return; }
-      const ctx = new AC(), out = ctx.createGain(); out.gain.value = 0.8; out.connect(ctx.destination);
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; const eg = ctx.createGain(); eg.gain.value = 0; lp.connect(eg); eg.connect(out);
-      const e1 = ctx.createOscillator(); e1.type = 'sawtooth'; e1.connect(lp); const e2 = ctx.createOscillator(); e2.type = 'square'; e2.connect(lp);
-      const h = ctx.createOscillator(); h.type = 'square'; h.frequency.value = 470; const hg = ctx.createGain(); hg.gain.value = 0; h.connect(hg); hg.connect(out);
-      e1.start(); e2.start(); h.start(); G0.au = { ctx, e1, e2, eg, hg };
+      const ctx = new AC(), gain = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; };
+      const filt = (type, f, q, to) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
+      const osc = (type, f, to) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(); return o; };
+      // everything meets in one gain, then a compressor that keeps loud moments from crackling
+      const cmp = ctx.createDynamicsCompressor(); cmp.threshold.value = -12; cmp.ratio.value = 4; cmp.connect(ctx.destination); const out = gain(0, cmp);
+      const white = noise(ctx, false), pink = noise(ctx, true), loop = (buf, at, ...to) => { const n = ctx.createBufferSource(); n.buffer = buf; n.loop = true; for (const t of to) n.connect(t); n.start(0, at); return n; };
+      const eg = gain(0, out), lp = filt('lowpass', 520, 0.7, eg), e1 = osc('sawtooth', 32, lp), e2 = osc('square', 16, lp);
+      const hg = gain(0, out); osc('square', 470, hg);
+      // the wind: a low rush and a band of hiss above it
+      const wg = gain(0, out), wl = filt('lowpass', 300, 0.6, wg), wh = gain(0, wg), wb = filt('bandpass', 1000, 0.8, wh); loop(pink, 0, wl); loop(white, 1.1, wb);
+      // the shaking: a deep rumble that comes and goes eleven times a second
+      const sg = gain(0, out), sm = gain(0.55, sg), sl = filt('lowpass', 110, 0.9, sm); osc('sine', 11, gain(0.45, sm.gain)); loop(pink, 0.7, sl);
+      const tg = gain(0, out), tl = filt('lowpass', 120, 0.8, tg); loop(pink, 1.9, tl);
+      const rg = gain(0, out), rf = filt('highpass', 2600, 0.7, rg); loop(white, 0.4, rf);
+      G0.au = { ctx, out, white, pink, e1, e2, eg, hg, wg, wl, wh, wb, sg, tg, tl, rg, S: null, touch: 0 };
     }
     if (G0.au) { if (on) G0.au.ctx.resume(); else G0.au.ctx.suspend(); }
   }
@@ -2026,7 +2084,7 @@ const FLY = ((t) => {
     st.textContent = hh ? 'canvas[data-fly]{height:' + hh + ' !important}' : '';
   }
   function frame(t) {
-    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden) || G0.offscreen) { G0.run = false; if (G0.au) G0.au.eg.gain.value = G0.au.hg.gain.value = 0; return; }
+    if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden) || G0.offscreen) { G0.run = false; sound(); return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
     if (!G0.paused) {
       controls(dt); advance(G0.S, G0.ctl, dt);
