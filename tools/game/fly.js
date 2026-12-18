@@ -1643,7 +1643,7 @@ const FLY = ((t) => {
       if (X.id === 'mist' && !X.done && S.p[0] < 40) { const d = (40 - S.p[0]) / 1000, pm = d * 1000 * Math.tan(3 * Math.PI / 180);
         body += ' · ' + L.gp.replace('{d}', d.toFixed(1).replace('.', L.dec)).replace('{m}', Math.round(pm)).replace('{f}', Math.round(pm * 3.281 / 10) * 10); }
       c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT;
-      const maxW = Math.min(W - 12 - LM, 520), ls = wrap(c, body, maxW - 24), bh = 26 + ls.length * 19 + 10;
+      const maxW = Math.min(W - (G0.rm || 12) - LM, 520), ls = wrap(c, body, maxW - 24), bh = 26 + ls.length * 19 + 10;
       c.fillStyle = X.done ? 'rgba(47,111,62,.94)' : 'rgba(11,34,51,.88)'; rr(c, LM, wy, maxW, bh, 10); c.fill();
       c.fillStyle = '#F5C38A'; c.font = '700 ' + (small ? 11 : 12) + 'px ' + FONT; c.fillText(head.toUpperCase(), LM + 12, wy + 16, maxW - 24);
       c.fillStyle = '#FFFDF8'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; ls.forEach((l, i) => c.fillText(l, LM + 12, wy + 36 + i * 19));
@@ -1771,7 +1771,20 @@ const FLY = ((t) => {
     const desk = !G0.touch, Wd = G0.ui ? G0.ui.clientWidth : 800, SH = Wd < 620 ? 66 : 82, bot = desk ? SH + 12 + 'px' : '12px', set = (el, k, v) => { if (el && el.style[k] !== v) el.style[k] = v; };
     set(E.stick, 'display', desk ? 'none' : ''); set(E.rud, 'display', desk ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
-    if (E.fsx) { set(E.fsx, 'top', (G0.touch ? SH + 10 : 10) + 'px'); set(E.fsx, 'right', '10px'); }
+    const t0 = G0.touch ? SH + 10 : 10, fs = E.fsx && E.fsx.style.display !== 'none';
+    if (E.fsx) { set(E.fsx, 'top', t0 + 'px'); set(E.fsx, 'right', '10px'); }
+    // start again sits under full screen, and the throttle below gives it room; on a very short picture it sits beside it
+    if (E.again) {
+      const left = G0.ui.clientHeight - parseInt(bot, 10) - (t0 + (fs ? 100 : 46) + 8), beside = fs && left < 110;
+      set(E.again, 'top', t0 + (fs && !beside ? 54 : 0) + 'px'); set(E.again, 'right', beside ? '64px' : '10px');
+      set(E.thr, 'maxHeight', (beside ? left + 54 : left) + 'px'); G0.rm = beside ? 120 : 66;
+    }
+    // the buttons stand in a column; where that would reach up into the icons and the step box, they go in two rows
+    if (E.col) {
+      const two = G0.ui.clientHeight - parseInt(bot, 10) - (desk ? 154 : 208) < t0 + 100;
+      set(E.col, 'flexDirection', two ? 'row' : 'column'); set(E.col, 'flexWrap', two ? 'wrap' : 'nowrap'); set(E.col, 'alignItems', two ? 'center' : 'flex-end');
+      set(E.col, 'justifyContent', two ? 'flex-end' : 'flex-start'); set(E.col, 'maxWidth', two ? '300px' : 'none');
+    }
     const p = Math.round(G0.ctl.thr * 100);
     if (E.thr && E.thr.getAttribute('aria-valuenow') !== String(p)) { E.thr.setAttribute('aria-valuenow', String(p)); E.thr.setAttribute('aria-valuetext', p + ' %'); if (E.fill) E.fill.style.height = p + '%'; }
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
@@ -1781,7 +1794,7 @@ const FLY = ((t) => {
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
     const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause'), live: G0.el.live, stick: q('stick'),
-      rud: q('rl') && q('rl').parentElement, col: q('pause') && q('pause').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
+      rud: q('rl') && q('rl').parentElement, col: q('pause') && q('pause').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
     // with a mouse, the keys go back to the picture after a click on a control
     box.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && G0.cv) setTimeout(() => G0.cv.focus({ preventScroll: true }), 0); });
     const zone = q('stick'), rect = () => G0.ui.getBoundingClientRect();
