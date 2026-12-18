@@ -202,20 +202,38 @@ for (const wind of [{ from: 360, kt: 10 }, { from: 180, kt: 15, gust: 8 }]) {
   n++; assert.equal(F.what(S, { thr: S.thr }), 'xaL', 'wind from the left, low down');
 }
 
-// Auto quality: steps down after 2 s of slow frames, to a lower resolution on Low, and up only once a visit
+// Auto quality: a coarser picture first, then less detail; undone where it brings nothing; and no going back and forth
 {
-  const H3D = new Function(fs.readFileSync(new URL('../models/model3d.js', import.meta.url), 'utf8') + '; return H3D;')();
-  const FLY = new Function('H3D', 't', src + '; return FLY;')(H3D, (x) => x), run = (A, ft, secs) => { A.ft = ft; for (let i = 0; i < secs * 60; i++) FLY.autoQ(A, 1 / 60); return A; };
-  const A = { lvl: 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 };
-  run(A, 0.016, 30); n++; assert.equal(A.lvl, 2, 'steady 60 fps keeps High');
-  run(A, 0.025, 1.5); n++; assert.equal(A.lvl, 2, 'a short slow spell changes nothing');
-  run(A, 0.025, 2.2); n++; assert.equal(A.lvl, 1, 'slow for 2 s: down to Medium');
-  run(A, 0.025, 4.5); n++; assert.equal(A.lvl, 0, 'still slow: down to Low');
-  run(A, 0.025, 2.2); n++; assert.equal(A.low, 0.75, 'still slow on Low: a lower resolution');
-  run(A, 0.008, 10.5); n++; assert.equal(A.lvl, 1, 'fast for 10 s: up one level');
-  run(A, 0.008, 30); n++; assert.equal(A.lvl, 1, 'but only once a visit');
+  const FLY = FLY0, run = (A, ft, secs) => { for (let i = 0; i < secs * 60; i++) { A.ft = typeof ft === 'function' ? ft(A) : ft; FLY.autoQ(A, 1 / 60); } return A; }, mk = (lvl) => run({ lvl, low: 1, ft: 0 }, 0.03, 3);
+  let A = mk(2); n++; assert.deepEqual([A.lvl, A.low], [2, 1], 'the first seconds change nothing');
+  run(A, 0.0167, 60); n++; assert.deepEqual([A.lvl, A.low], [2, 1], 'steady 60 fps keeps High');
+  run(A, 0.025, 1.2); n++; assert.equal(A.low, 1, 'a short slow spell changes nothing');
+  run(A, (a) => 0.026 * (a.lvl === 2 ? a.low * a.low : 0.5), 40); n++; assert.ok(A.lvl === 2 && A.low < 1, 'a little slow: High stays, with a coarser picture: ' + A.low);
+  // a device whose frames take longer the more there is to draw ends steady, and stays there
+  A = mk(2); const cost = (a) => [0.009, 0.015, 0.034][a.lvl] * a.low * a.low; run(A, cost, 60); const r = A.r; let moves = 0, last = A.r; for (let i = 0; i < 180; i++) { run(A, cost, 1); if (A.r !== last) { moves++; last = A.r; } }
+  n++; assert.ok(cost(A) < 0.019 && moves <= 2, 'settles: ' + moves + ' changes in three minutes, ' + (cost(A) * 1000).toFixed(1) + ' ms');
+  A = mk(2); run(A, 0.0333, 30); n++; assert.deepEqual([A.lvl, A.low], [2, 1], 'a screen held at 30 fps loses no detail for nothing');
+  A = mk(1); run(A, 0.0167, 60); n++; assert.equal(A.lvl, 2, 'a 60 Hz phone with time to spare climbs to High');
   n++; assert.ok(FLY.LEVELS.every((L, i) => !i || (L.res >= FLY.LEVELS[i - 1].res && L.trees > FLY.LEVELS[i - 1].trees)), 'each level draws at least as much as the one below');
 }
+
+// The picture between physics steps: the plane moves evenly at any frame rate, though the steps do not fit the frames
+for (const hz of [60, 90, 120, 144]) {
+  const S = F.newState('air'); let x = null, lo = 1e9, hi = 0, sd = 1; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < hz * 5; i++) { const dt = 1 / hz + (rnd() - 0.5) * 0.0003; F.advance(S, { thr: S.thr, auto: true }, dt); const X = F.between(S).p[0]; if (i > 5) { const v = (X - x) / dt; lo = Math.min(lo, v); hi = Math.max(hi, v); } x = X; }
+  n++; assert.ok(hi / lo < 1.03, hz + ' Hz: even motion, speed on the screen ' + lo.toFixed(1) + ' to ' + hi.toFixed(1) + ' m/s');
+}
+
+// The steadying hand: after a tap or a push the plane settles, and holding the roll key does not turn it over
+{
+  const go = (v, to, r) => v + Math.max(-r / 60, Math.min(r / 60, to - v));
+  const fly = (inp, dur, secs) => { const S = F.newState('air'), C = { pitch: 0, roll: 0, yaw: 0, thr: S.thr, flaps: 0, auto: true }, o = { S, kt: [], bank: 0 };
+    for (let i = 0; i < secs * 60; i++) { const on = i < dur * 60; C.pitch = go(C.pitch, on ? inp.pitch || 0 : 0, 3); C.roll = go(C.roll, on ? inp.roll || 0 : 0, 3); F.advance(S, (s) => F.steady(s, C), 1 / 60); const r = F.read(S); o.bank = Math.max(o.bank, Math.abs(r.bank) * 57.3); if (i > 10 * 60) o.kt.push(r.kt); } return o; };
+  let o = fly({ pitch: 1 }, 1, 40); n++; assert.ok(Math.min(...o.kt) > 68 && Math.max(...o.kt) < 90, 'nose up for a second, then let go: ' + Math.min(...o.kt).toFixed(0) + ' to ' + Math.max(...o.kt).toFixed(0) + ' kt');
+  o = fly({ roll: 1 }, 1, 30); n++; assert.ok(o.S.p[1] > 240 && Math.max(...o.kt) < 95, 'a roll for a second, then let go: still at ' + o.S.p[1].toFixed(0) + ' m, at most ' + Math.max(...o.kt).toFixed(0) + ' kt');
+  o = fly({ roll: 1 }, 6, 8); n++; assert.ok(o.bank < 70 && o.bank > 45, 'the roll key held: bank up to ' + o.bank.toFixed(0) + '°');
+}
+
 
 
 // The time of day: midday is the game's first light; a low sun is dimmer and redder; the night has stars and lamps

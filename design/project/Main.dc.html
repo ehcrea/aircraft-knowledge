@@ -4475,7 +4475,34 @@ const FLY = ((t) => {
   }
   function stop(S, why) { S.mode = 'stopped'; S.why = why; S.v = [0, 0, 0]; S.w = [0, 0, 0]; }
   // run a frame of any length as whole fixed steps; the rest carries to the next frame
-  function advance(S, C, dt) { S.acc += Math.min(dt, 0.25); while (S.acc >= STEP) { step(S, typeof C === 'function' ? C(S) : C); S.acc -= STEP; } return S; }
+  function advance(S, C, dt) { S.acc += Math.min(dt, 0.25); while (S.acc >= STEP) { S.p0 = S.p; S.q0 = S.q; S.r0 = S.prop; step(S, typeof C === 'function' ? C(S) : C); S.acc -= STEP; } return S; }
+  // What to draw: the flight moves in steps of 1/120 s, and a frame falls somewhere between two of them. The picture shows
+  // the plane where it is at that moment, so it glides at any frame rate and does not jump a whole step now and then.
+  function between(S) {
+    if (!S.p0 || len(sub(S.p, S.p0)) > 3) return S;
+    const u = clamp(S.acc / STEP, 0, 1), V = Object.create(S), d = S.q0.reduce((a, v, i) => a + v * S.q[i], 0) < 0 ? -1 : 1;
+    V.p = add(S.p0, mul(sub(S.p, S.p0), u)); const q = S.q0.map((v, i) => v + (S.q[i] * d - v) * u), l = Math.hypot(...q); V.q = q.map((v) => v / l);
+    V.prop = S.r0 + (S.prop - S.r0) * u; return V;
+  }
+  // The steadying hand: with the stick let go, the plane settles on the path its power can hold, and does not swing up and
+  // down for a minute as a real one left alone would. It holds most of the height in a turn, levels small banks, and
+  // with the stick held over stops the roll at about 60°. The more the pilot moves the stick, the less it does; on the ground it does nothing.
+  const HELP = {};
+  function steady(S, C) {
+    if (S.wheels || S.mode !== 'fly' || S.V < 12) return C;
+    const up = clamp(1 - Math.abs(C.pitch || 0) * 2.5, 0, 1), ro = clamp(1 - Math.abs(C.roll || 0) * 4, 0, 1); const z = rot(S.q, [0, 0, 1])[1], bank = Math.asin(clamp(-z, -1, 1)), ab = Math.abs(bank);
+    if (!up && !ro && ab < 0.7) return C;
+    const K = coef(S.al, S.fl), wy = S.wv ? S.wv[1] : 0, path = Math.asin(clamp((S.v[1] - wy) / S.V, -1, 1));
+    let best = clamp((thrust(S.thr, S.V) - 0.5 * rho(S.p[1]) * S.V * S.V * P.S * K.cd) / P.W, -0.2, 0.16);
+    const load = 1 / Math.cos(Math.min(ab, 0.8)) - 1; if (load > 0.02 && best < 0 && best > -0.09) best *= 0.3;
+    let el = clamp(2.2 * (best - path), -0.5, 0.45) + load * Math.max(0, K.cl) / P.a / P.eUp;
+    // never towards the stall
+    el = Math.min(el, (coef(0, S.fl).as - 0.07 - P.a0) / P.eUp);
+    Object.assign(HELP, C); HELP.pitch = clamp((C.pitch || 0) + el * up, -1, 1);
+    const want = ab < 0.14 ? 0 : ab > 0.7 ? 0.7 * Math.sign(bank) : bank; const out = (C.roll || 0) * bank > 0 ? clamp((1.1 - ab) / 0.35, 0, 1) : 1;
+    HELP.roll = clamp((C.roll || 0) * out + clamp((want - bank) * 1.5, -0.4, 0.4) * ro, -1, 1);
+    return HELP;
+  }
   // what the instruments show
   function read(S) {
     const f = rot(S.q, [1, 0, 0]), u = rot(S.q, [0, 1, 0]), rgt = rot(S.q, [0, 0, 1]);
@@ -4658,7 +4685,7 @@ const FLY = ((t) => {
     C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
     C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; C.brake = !!W.brake; return C;
   }
-  const sim = { pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  const sim = { between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -4753,7 +4780,7 @@ const FLY = ((t) => {
     + 'if((vk>6.5&&vk<7.5||vk>9.5&&vk<10.5)&&wx.w>0.)c+=haze(reflect(d,nn))*(vk>9.5?.6:.35)*wx.w*pow(1.-max(dot(-d,nn),0.),3.);}'
     + 'float k=1.-exp(-pow(vd/wx.z,2.));gl_FragColor=vec4(mix(c,haze(d),k)+dt(),al);}';
   // the sky: one triangle over the whole picture, each pixel looking along its own ray
-  const SVS = 'attribute vec2 a;uniform vec3 R,U,F;varying vec3 d;void main(){gl_Position=vec4(a,.9999,1.);d=F+a.x*R+a.y*U;}';
+  const SVS = 'attribute vec2 a;uniform vec3 R,U,F;varying vec3 d;void main(){gl_Position=vec4(a,1.,1.);d=F+a.x*R+a.y*U;}';
   // at night, stars: one in a few hundred little cells of the sky holds one, fainter low down and behind cloud
   const SFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform vec3 sun;varying vec3 d;' + SKY
     + 'void main(){vec3 n=normalize(d),c=sky(n);if(tod.y>0.&&n.y>0.){vec3 g=floor(n*220.),f=fract(n*220.)-.5;float h=fract(sin(dot(g,vec3(12.9898,78.233,37.719)))*43758.5453);'
@@ -4772,12 +4799,22 @@ const FLY = ((t) => {
   // buffer (WebGL 2 only); det the ground pattern; lines the plane's outlines; trees how many trees (drawn instanced).
   const LEVELS = [{ res: 1, msaa: 0, det: false, lines: false, trees: 300 }, { res: 1.5, msaa: 2, det: true, lines: true, trees: 1400 },
     { res: 2, msaa: 4, det: true, lines: true, trees: 4200 }];
-  // Auto quality, stepped from the smoothed frame time ft (s): down a level after 2 s over 20 ms (and on Low, to a
-  // lower resolution), up one level after 10 s under 12 ms, but only once a visit, so it never flickers.
+  // Auto quality: a ladder of levels and resolutions, best first. It starts on its rung and, after 1.5 s of slow frames
+  // (over 19 ms), steps down: first a slightly coarser picture, which hardly shows, then less detail. If two steps bring
+  // no gain, the screen or a battery saver holds the rate, not the drawing, so they are undone. After 10 s of steady
+  // frames it tries one rung up, and remembers a rung that was too much, so it never goes back and forth.
+  const RUNGS = [[2, 1], [2, 0.85], [2, 0.7], [1, 1], [1, 0.8], [0, 1], [0, 0.75]];
   function autoQ(A, dt) {
-    A.slow = A.ft > 0.020 ? A.slow + dt : 0; A.fast = A.ft < 0.012 ? A.fast + dt : 0;
-    if (A.slow > 2) { if (A.lvl > 0) A.lvl--; else A.low = 0.75; A.slow = 0; A.fast = 0; }
-    else if (A.fast > 10 && !A.up && A.lvl < 2) { A.lvl++; A.up = true; A.fast = 0; }
+    if (A.r == null) Object.assign(A, { r: Math.max(0, RUNGS.findIndex((x) => x[0] === A.lvl)), top: 0, warm: 0, slow: 0, fast: 0, steps: 0, was: 0, from: 0, hold: 0, rest: 0 });
+    const to = (r) => { A.r = r; [A.lvl, A.low] = RUNGS[r]; A.slow = A.fast = 0; A.rest = 1; };
+    if (A.warm < 3) { A.warm += dt; return A; } // the first seconds build shaders and say nothing
+    if (A.rest > 0) { A.rest -= dt; return A; } // and so does the moment after a step
+    A.hold = Math.max(0, A.hold - dt); A.slow = A.ft > 0.019 ? A.slow + dt : Math.max(0, A.slow - dt * 2); A.fast = A.ft < 0.0178 ? A.fast + dt : 0;
+    if (A.slow > 1.5 && !A.hold) {
+      if (A.steps >= 2 && A.ft > A.was * 0.9) { const f = A.from; A.hold = 300; A.steps = 0; to(f); return A; }
+      if (A.up) { A.up = false; A.top = A.r + 1; }
+      if (A.r < RUNGS.length - 1) { if (!A.steps || A.ft < A.was * 0.9) { A.was = A.ft; A.from = A.r; A.steps = 0; } A.steps++; to(A.r + 1); }
+    } else if (A.fast > 10 && A.r > A.top) { A.up = true; A.steps = 0; to(A.r - 1); }
     return A;
   }
   const NF = 19; // floats a vertex: p, n, co, ci, ch, hp, ha
@@ -5145,12 +5182,12 @@ const FLY = ((t) => {
   // one tree, in its own metres around the foot of its trunk: a fir 11.5 m tall and 3 m wide at the base, or a round
   // tree of the same width; the instance scales and tints it
   const TM = {};
-  function treeMesh(round) {
-    const key = round ? 'r' : 'f'; if (TM[key]) return TM[key];
+  function treeMesh(round, far) {
+    const key = (round ? 'r' : 'f') + (far ? 'x' : ''); if (TM[key]) return TM[key];
     const T = [], cc = (c) => hex(c);
     // the trunk, a thin square post
     const tq = (a, b, c, d) => { const n = norm(cross(sub(b, a), sub(c, a))); for (const v of [a, b, c, a, c, d]) T.push(...v, ...n, ...cc('#7A5E44'), ...cc('#7A5E44'), 0, 0, 0, 0, 0, 0, 0); };
-    for (let k = 0; k < 4; k++) { const a0 = k * Math.PI / 2 + Math.PI / 4, a1 = a0 + Math.PI / 2, r = 0.55, P = (a, y) => [r * Math.cos(a), y, r * Math.sin(a)]; tq(P(a0, -1), P(a1, -1), P(a1, 2.5), P(a0, 2.5)); }
+    if (!far) for (let k = 0; k < 4; k++) { const a0 = k * Math.PI / 2 + Math.PI / 4, a1 = a0 + Math.PI / 2, r = 0.55, P = (a, y) => [r * Math.cos(a), y, r * Math.sin(a)]; tq(P(a0, -1), P(a1, -1), P(a1, 2.5), P(a0, 2.5)); }
     // the colours go from dark low down, where little light gets in, to bright at the top
     const lit = (c, y, y0, y1) => hex(c).map((v) => Math.min(255, v * (0.68 + 0.5 * clamp((y - y0) / (y1 - y0), 0, 1))));
     const triC = (a, b, c, na, nb, nc, f) => {
@@ -5167,12 +5204,12 @@ const FLY = ((t) => {
           if (j > 0) triC(A, B, C3, na, nb, nc, f); if (j < rings - 1) triC(A, C3, D3, na, nc, nd, f);
         }
       };
-      lobe(0, 5.6, 0, 3.3, 1.1, 7, 4); lobe(2.1, 4.6, 0.9, 2.1, 1, 5, 3); lobe(-1.6, 4.4, -1.7, 2.2, 1, 5, 3);
+      if (far) lobe(0.1, 5.4, -0.2, 3.7, 1, 5, 3); else { lobe(0, 5.6, 0, 3.3, 1.1, 7, 4); lobe(2.1, 4.6, 0.9, 2.1, 1, 5, 3); lobe(-1.6, 4.4, -1.7, 2.2, 1, 5, 3); }
     } else {
       // a fir: three skirts of branches, each narrower than the one below
       const f = (v) => lit(GREEN[0], v[1] + Math.hypot(v[0], v[2]) * 0.8, 1.8, 11.5);
-      for (const [y0, h, r] of [[1.6, 5, 3], [4.2, 4.8, 2.3], [7, 4.5, 1.55]]) for (let k = 0; k < 7; k++) {
-        const a0 = k / 7 * 2 * Math.PI + y0, a1 = a0 + 2 * Math.PI / 7, nA = [Math.cos(a0) * h, r, Math.sin(a0) * h], nB = [Math.cos(a1) * h, r, Math.sin(a1) * h];
+      for (const [y0, h, r] of [[1.6, 5, 3], [4.2, 4.8, 2.3], [7, 4.5, 1.55]]) for (let k = 0, m = far ? 4 : 7; k < m; k++) {
+        const a0 = k / m * 2 * Math.PI + y0, a1 = a0 + 2 * Math.PI / m, nA = [Math.cos(a0) * h, r, Math.sin(a0) * h], nB = [Math.cos(a1) * h, r, Math.sin(a1) * h];
         triC([r * Math.cos(a0), y0, r * Math.sin(a0)], [0, y0 + h, 0], [r * Math.cos(a1), y0, r * Math.sin(a1)], nA, add(nA, nB), nB, f);
       }
     }
@@ -5434,8 +5471,8 @@ const FLY = ((t) => {
   const QS = typeof location !== 'undefined' ? location.search : '';
   function setup(cv) {
     // WebGL 2 draws into its own multisampled buffer, so the canvas needs no antialiasing of its own; WebGL 1 keeps it
-    const opt = { alpha: true, premultipliedAlpha: false, stencil: true };
-    let gl = !/flywebgl1/.test(QS) && cv.getContext('webgl2', Object.assign({ antialias: false }, opt)), two = !!gl;
+    const opt = { alpha: true, premultipliedAlpha: false, stencil: true, powerPreference: 'high-performance' };
+    let gl = !/flywebgl1/.test(QS) && cv.getContext('webgl2', Object.assign({}, opt, { antialias: false, alpha: false })), two = !!gl;
     if (!gl) gl = cv.getContext('webgl', Object.assign({ antialias: true }, opt));
     if (!gl) return null;
     const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -5468,8 +5505,8 @@ const FLY = ((t) => {
     // the trees' own meshes and, per tree, position and size, then tint and stretch: 8 floats an instance
     let tr = null;
     if (inst) {
-      const one = (round) => { const L = trees().filter((x) => x.round === round), b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L.flatMap((x) => [x.x, x.y, x.z, x.s, ...x.tint, x.ys])), gl.STATIC_DRAW); return { mesh: mk(treeMesh(round)), ib: b, n: L.length }; };
+      const one = (round) => { const L = trees().filter((x) => x.round === round), all = new Float32Array(L.flatMap((x) => [x.x, x.y, x.z, x.s, ...x.tint, x.ys]));
+        return { mesh: mk(treeMesh(round)), lo: mk(treeMesh(round, true)), ib: gl.createBuffer(), n: L.length, all, out: new Float32Array(all.length), near: 0, far: 0, b: 0 }; };
       tr = [one(false), one(true)];
     }
     // the clouds' three shapes, each with its own instance buffer, filled for the weather in clouds2()
@@ -5570,8 +5607,11 @@ const FLY = ((t) => {
       const u = G0.apUp = (G0.apUp || 0) + ((G0.apOn ? 1 : 0) - (G0.apUp || 0)) * (1 - Math.exp(-dt * 0.8));
       want = add(S.p, add(mul(fh, -13), [0, 3.6 + 2.6 * u - f[1] * 4, 0])); at = add(S.p, add(mul(fh, 5), [0, 1 + 1.8 * u, 0]));
     }
-    const k = G0.eye ? 1 - Math.exp(-dt * (STILL ? 2.5 : 5)) : 1;
-    G0.eye = G0.eye ? add(G0.eye, mul(sub(want, G0.eye), k)) : want;
+    // the camera trails the point it wants by an exact solution for a point that moves evenly during the frame, so the
+    // distance to the plane stays the same at any frame rate and when frames take unequal time
+    const k = STILL ? 2.5 : 5, w0 = G0.want && G0.wcam === G0.cam ? G0.want : want; G0.want = want; G0.wcam = G0.cam;
+    if (!G0.eye) G0.eye = want;
+    else if (dt > 0) { const lag = mul(sub(want, w0), 1 / (dt * k)); G0.eye = add(sub(want, lag), mul(add(sub(G0.eye, w0), lag), Math.exp(-dt * k))); }
     G0.eye[1] = Math.max(G0.eye[1], ground(G0.eye[0], G0.eye[2]) + 1.5);
     // seen from behind, the view leans a little into a turn, widens as the plane speeds up, and shakes near the stall;
     // none of it for readers who ask for less motion
@@ -5605,7 +5645,8 @@ const FLY = ((t) => {
   // resolve the samples and draw the picture onto the canvas through the final pass
   function finish(R, w, h) {
     const { gl } = R, P = R.post; if (!P || !P.ok) return;
-    if (P.fr) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, P.fb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.fr); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); }
+    if (P.fr) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, P.fb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.fr); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_STENCIL_ATTACHMENT]); }
+    else gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.DEPTH_STENCIL_ATTACHMENT]);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.disable(gl.DEPTH_TEST);
     gl.useProgram(P.p); for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, P.tex); gl.uniform1i(P.tx, 0); gl.uniform1f(P.vg, 0.35);
@@ -5613,7 +5654,27 @@ const FLY = ((t) => {
     gl.disableVertexAttribArray(P.a); gl.useProgram(R.pr);
   }
   // the trees, one instanced draw for the firs and one for the round ones; the clouds, one for each shape
-  function drawTrees(R, n) { if (R.tr) drawInst(R, R.tr, n, 4200); }
+  // Each frame, only the trees in view are sent to be drawn: those near with their full shape, those far off with a plain
+  // one of few triangles.
+  const FAR = 700;
+  function seeTrees(R, n, VP, eye) {
+    if (!R.tr) return; const { gl } = R;
+    for (const T of R.tr) {
+      const m = Math.min(T.n, Math.round(n * T.n / 4200)), A = T.all, O = T.out; let a = 0, b = T.n;
+      for (let i = 0; i < m; i++) {
+        const o = i * 8, x = A[o], y = A[o + 1] + 5, z = A[o + 2], w = VP[3] * x + VP[7] * y + VP[11] * z + VP[15]; if (w < -20) continue;
+        const cx = VP[0] * x + VP[4] * y + VP[8] * z + VP[12], cy = VP[1] * x + VP[5] * y + VP[9] * z + VP[13]; if (Math.abs(cx) > w + 45 || Math.abs(cy) > w + 45) continue;
+        const dx = x - eye[0], dy = y - eye[1], dz = z - eye[2], near = dx * dx + dy * dy + dz * dz < FAR * FAR, at = (near ? a++ : --b) * 8;
+        for (let k = 0; k < 8; k++) O[at + k] = A[o + k];
+      }
+      // (the near ones fill the list from its start, the far ones from its end)
+      T.near = a; T.far = T.n - b;
+      // only the part in use is sent; a fresh store each time, so the frame before is not waited for
+      O.copyWithin(a * 8, b * 8, T.n * 8); T.b = a;
+      gl.bindBuffer(gl.ARRAY_BUFFER, T.ib); gl.bufferData(gl.ARRAY_BUFFER, O.subarray(0, (a + T.far) * 8), gl.DYNAMIC_DRAW);
+    }
+  }
+  function drawTrees(R) { if (!R.tr) return; for (const T of R.tr) { instAt(R, T.mesh, T.ib, 0, T.near); instAt(R, T.lo, T.ib, T.b, T.far); } }
   // the sun's shadows of the buildings and the trees (Medium and High): each squashed flat along the sun's rays onto
   // the ground at its foot; the stencil lets each pixel darken once, where shadows overlap
   function drawShadows(R, L, SUNd, W, TL) {
@@ -5622,7 +5683,7 @@ const FLY = ((t) => {
     gl.uniform4fv(un.shd, [1, SUNd[0], Math.max(SUNd[1], 0.22), SUNd[2]]);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
-    gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, k]); bind(R, R.cast); gl.drawArrays(gl.TRIANGLES, 0, R.cast[1]); if (G0.A.lvl === 2) drawTrees(R, L.trees);
+    gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, k]); bind(R, R.cast); gl.drawArrays(gl.TRIANGLES, 0, R.cast[1]); if (G0.A.lvl === 2) drawTrees(R);
     gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.shd, [0, 0, 0, 0]);
   }
   // grass tufts beside the runways (High), swaying in the wind
@@ -5647,15 +5708,18 @@ const FLY = ((t) => {
     return out;
   }
   function drawInst(R, sets, n, all) {
-    const { gl, ia, inst } = R; if (ia.io < 0) return;
     for (const T of sets) {
-      const k = Math.min(T.n, Math.round(n * T.n / all)); if (!k) continue;
-      bind(R, T.mesh); gl.bindBuffer(gl.ARRAY_BUFFER, T.ib);
-      gl.enableVertexAttribArray(ia.io); gl.vertexAttribPointer(ia.io, 4, gl.FLOAT, false, 32, 0); inst.div(ia.io, 1);
-      gl.enableVertexAttribArray(ia.ic); gl.vertexAttribPointer(ia.ic, 4, gl.FLOAT, false, 32, 16); inst.div(ia.ic, 1);
-      inst.draw(gl.TRIANGLES, 0, T.mesh[1], k);
-      inst.div(ia.io, 0); inst.div(ia.ic, 0); gl.disableVertexAttribArray(ia.io); gl.disableVertexAttribArray(ia.ic);
+      instAt(R, T.mesh, T.ib, 0, Math.min(T.n, Math.round(n * T.n / all)));
     }
+  }
+  // k instances of a mesh, from place from in the instance buffer
+  function instAt(R, mesh, ib, from, k) {
+    const { gl, ia, inst } = R; if (ia.io < 0 || !k) return; const o = from * 32;
+    bind(R, mesh); gl.bindBuffer(gl.ARRAY_BUFFER, ib);
+    gl.enableVertexAttribArray(ia.io); gl.vertexAttribPointer(ia.io, 4, gl.FLOAT, false, 32, o); inst.div(ia.io, 1);
+    gl.enableVertexAttribArray(ia.ic); gl.vertexAttribPointer(ia.ic, 4, gl.FLOAT, false, 32, o + 16); inst.div(ia.ic, 1);
+    inst.draw(gl.TRIANGLES, 0, mesh[1], k);
+    inst.div(ia.io, 0); inst.div(ia.ic, 0); gl.disableVertexAttribArray(ia.io); gl.disableVertexAttribArray(ia.ic);
   }
   // the clouds drift with the wind at their height (its steady part; in calm weather, barely: 1.5 m/s),
   // and stay still for readers who ask for less motion
@@ -5804,12 +5868,12 @@ const FLY = ((t) => {
     c.save(); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 12px system-ui, sans-serif'; c.fillStyle = 'rgba(11,34,51,.75)'; const y = G0.ui.clientHeight - 30; c.fillRect(8, y, c.measureText(txt).width + 16, 22); c.fillStyle = '#FFFDF8'; c.fillText(txt, 16, y + 15); c.restore();
   }
   function draw(dt) {
-    const cv = G0.cv, R = G0.gl, S = G0.S; if (!cv || !R || !S) return;
+    const cv = G0.cv, R = G0.gl, S = G0.S && between(G0.S); if (!cv || !R || !S) return;
     const { gl, un } = R;
     // the quality level: set by the user, or by Auto from the smoothed frame time (paused frames don't count)
-    if (dt > 0) G0.ft = G0.ft ? G0.ft * 0.95 + dt * 0.05 : dt;
+    if (dt > 0 && dt < 0.09) G0.ft = G0.ft ? G0.ft * 0.95 + dt * 0.05 : dt; // (a longer gap is a hidden tab)
     if (G0.qual === 'auto' && dt > 0 && !G0.paused) { G0.A.ft = G0.ft; autoQ(G0.A, dt); }
-    const L = LEVELS[G0.A.lvl], dpr = G0.dpr = Math.min(L.res * (G0.A.lvl ? 1 : G0.A.low), (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1);
+    const L = LEVELS[G0.A.lvl], dpr = G0.dpr = Math.min(L.res, (typeof devicePixelRatio !== 'undefined' && devicePixelRatio) || 1) * G0.A.low;
     // a phone held sideways: the picture takes the screen's height, less the page's header
     // full screen: the picture fills it
     if (fsEl() && fsEl() === cv.parentElement) flyH((G0.winFull ? cv.parentElement.clientHeight : innerHeight) + 'px');
@@ -5817,7 +5881,7 @@ const FLY = ((t) => {
     else flyH('');
     const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    if (R.post) { target(R, w, h, L.msaa); gl.bindFramebuffer(gl.FRAMEBUFFER, R.post.ok ? R.post.fb : null); }
+    if (R.post) { target(R, w, h, w * h > 2.6e6 ? Math.min(2, L.msaa) : L.msaa); gl.bindFramebuffer(gl.FRAMEBUFFER, R.post.ok ? R.post.fb : null); }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     const W = WX[G0.wx], TL = G0.TL && G0.TL.id === G0.tod ? G0.TL : (G0.TL = Object.assign({ id: G0.tod }, todLight(G0.tod))), SUNd = TL.sun;
     G0.ck3 = G0.cam === 1 && G0.A.lvl > 0 && !!R.ck;
@@ -5830,16 +5894,6 @@ const FLY = ((t) => {
     G0.eyeNow = C.eye; const ic = inCloud(C.eye, W); G0.ic = G0.ic == null ? ic : G0.ic + (ic - G0.ic) * Math.min(1, (dt || 0) * 4);
     const WXU = [W.ov + (1 - W.ov) * G0.ic, W.sun * (1 - 0.7 * G0.ic), W.fog / (1 + 40 * G0.ic), W.rain];
     const fov = C.cockpit ? (G0.ck3 ? 1.0 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : 1, 9000), look(C.eye, C.at, C.up));
-    // the sky first, behind everything: each pixel's ray from the camera's forward, right and up directions
-    if (R.sky) {
-      const z = norm(sub(C.eye, C.at)), x = norm(cross(C.up, z)), y = cross(z, x), tn = Math.tan(fov / 2);
-      gl.useProgram(R.sky.p); gl.disable(gl.DEPTH_TEST);
-      for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
-      gl.uniform3fv(R.sky.u.R, mul(x, tn * asp)); gl.uniform3fv(R.sky.u.U, mul(y, tn)); gl.uniform3fv(R.sky.u.F, mul(z, -1)); gl.uniform3fv(R.sky.u.sun, SUNd); gl.uniform4fv(R.sky.u.wx, WXU);
-      gl.uniform4fv(R.sky.u.tod, TL.tod); gl.uniform3fv(R.sky.u.sc, TL.sc); gl.uniform3fv(R.sky.u.zt, TL.zt); gl.uniform3fv(R.sky.u.ht, TL.ht);
-      gl.bindBuffer(gl.ARRAY_BUFFER, R.sky.b); gl.enableVertexAttribArray(R.sky.a); gl.vertexAttribPointer(R.sky.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.disableVertexAttribArray(R.sky.a); gl.useProgram(R.pr);
-    }
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.VP, false, VP); gl.uniform3fv(un.eye, C.eye); gl.uniform3fv(un.sun, SUNd);
     gl.uniform4fv(un.tod, TL.tod); gl.uniform3fv(un.sc, TL.sc); gl.uniform3fv(un.zt, TL.zt); gl.uniform3fv(un.ht, TL.ht); gl.uniform3fv(un.at, TL.at);
@@ -5852,13 +5906,23 @@ const FLY = ((t) => {
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
     bind(R, R.world); gl.drawArrays(gl.TRIANGLES, 0, R.world[1]);
-    drawTrees(R, L.trees); if (G0.A.lvl === 2) drawGrass(R, S); drawShadows(R, L, SUNd, W, TL); drawSky2(R, W); drawSock(R, S);
+    seeTrees(R, L.trees, VP, C.eye); drawTrees(R); if (G0.A.lvl === 2 && C.eye[1] < 350 && RWYS.some((r) => Math.hypot(C.eye[0] - r.c[0], C.eye[2] - r.c[1]) < r.len / 2 + 900)) drawGrass(R, S); drawShadows(R, L, SUNd, W, TL); drawSky2(R, W); drawSock(R, S);
     // two trainers parked on the apron, nose to the runway, their propellers still
     if (L.lines) {
       gl.uniform1f(un.spec, 0.35);
-      for (const x of [250, 295]) { gl.uniformMatrix4fv(un.Mo, false, [0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, x, 1.124, -80, 1]); gl.uniformMatrix3fv(un.Nm, false, [0, 0, 1, 0, 1, 0, -1, 0, 0]);
+      for (const x of [250, 295]) { if (len(sub([x, 1, -80], C.eye)) > 2500) continue; gl.uniformMatrix4fv(un.Mo, false, [0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, x, 1.124, -80, 1]); gl.uniformMatrix3fv(un.Nm, false, [0, 0, 1, 0, 1, 0, -1, 0, 0]);
         bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]); }
       gl.uniform1f(un.spec, 0); gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
+    }
+    // the sky after the world, at the far end of the depth range, so only the pixels nothing covers are worked out: each pixel's ray from the camera's forward, right and up directions
+    if (R.sky) {
+      const z = norm(sub(C.eye, C.at)), x = norm(cross(C.up, z)), y = cross(z, x), tn = Math.tan(fov / 2);
+      gl.useProgram(R.sky.p); gl.depthMask(false); gl.disable(gl.POLYGON_OFFSET_FILL);
+      for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
+      gl.uniform3fv(R.sky.u.R, mul(x, tn * asp)); gl.uniform3fv(R.sky.u.U, mul(y, tn)); gl.uniform3fv(R.sky.u.F, mul(z, -1)); gl.uniform3fv(R.sky.u.sun, SUNd); gl.uniform4fv(R.sky.u.wx, WXU);
+      gl.uniform4fv(R.sky.u.tod, TL.tod); gl.uniform3fv(R.sky.u.sc, TL.sc); gl.uniform3fv(R.sky.u.zt, TL.zt); gl.uniform3fv(R.sky.u.ht, TL.ht);
+      gl.bindBuffer(gl.ARRAY_BUFFER, R.sky.b); gl.enableVertexAttribArray(R.sky.a); gl.vertexAttribPointer(R.sky.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disableVertexAttribArray(R.sky.a); gl.useProgram(R.pr); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL);
     }
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
@@ -5874,7 +5938,7 @@ const FLY = ((t) => {
       gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     // the plane, its moving surfaces, and its edge lines
-    if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawPapi(R, S, VP, C.eye, WXU[2]); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); hud(true); debug(R); return; }
+    if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawPapi(R, S, VP, C.eye, WXU[2]); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); panel(true, R); return; }
     gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N); gl.uniform1f(un.spec, 0.35);
     bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -5887,7 +5951,7 @@ const FLY = ((t) => {
     if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
     drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], true); drawPapi(R, S, VP, C.eye, WXU[2]);
     drawRain(R, S, C.eye, W, G0.A.lvl, dt);
-    finish(R, w, h); hud(false); debug(R);
+    finish(R, w, h); panel(false, R);
   }
   // the instruments, written on a 2D canvas over the 3D one: a strip along the bottom (along the top when the touch
   // controls are showing), the "what is happening" line, and the warnings
@@ -5959,6 +6023,12 @@ const FLY = ((t) => {
     c.fillStyle = 'rgba(255,255,255,.2)'; rr(c, cx - R, ry - 12, 2 * R, 8, 4); c.fill();
     c.fillStyle = '#F5A04A'; c.strokeStyle = '#FFFDF8'; rr(c, cx + clamp(C.yaw, -1, 1) * (R - 7) - 7, ry - 15, 14, 14, 5); c.fill(); c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 11px ' + FONT; c.fillStyle = C.brake ? '#F5C38A' : '#C9D3DA'; c.fillText(C.brake ? L.brakes : L.rudder, cx, y + DEMO_H - 14, DEMO_W - 10);
+  }
+  // the instruments are drawn 30 times a second: they read the same, and a large 2D picture costs the device nearly as
+  // much to renew as the world behind it
+  function panel(cockpit, R) {
+    const now = performance.now(), key = [G0.cam, G0.paused, G0.touch, G0.demo, G0.ex && G0.ex.i, G0.ui && G0.ui.clientWidth, G0.ui && G0.ui.clientHeight].join();
+    if (now - (G0.hudT || -99) < 29 && key === G0.hudK) return; G0.hudT = now; G0.hudK = key; hud(cockpit); debug(R);
   }
   function hud(cockpit) {
     const ui = G0.ui, S = G0.S; if (!ui) return;
@@ -6209,7 +6279,10 @@ const FLY = ((t) => {
     const std = g.mapping === 'standard', dz = (v) => { const a = Math.abs(v || 0); return a < 0.14 ? 0 : Math.sign(v) * Math.pow((Math.min(1, a) - 0.14) / 0.86, 1.4); };
     const b = (k) => std && g.buttons[k] ? g.buttons[k].value || (g.buttons[k].pressed ? 1 : 0) : 0;
     const was = G0.padB, now = G0.padB = {}, hit = (k) => { now[k] = b(k) > 0.5; return now[k] && was[k] === false; };
-    const P = G0.pad = { x: dz(g.axes[0]), y: dz(g.axes[1]), r: clamp((std ? dz(g.axes[2]) : 0) + (b(5) > 0.5 ? 1 : 0) - (b(4) > 0.5 ? 1 : 0), -1, 1), t: (b(7) > 0.08 ? b(7) : 0) - (b(6) > 0.08 ? b(6) : 0), b: b(0) > 0.5 };
+    // an axis counts only once it has been seen at rest: some devices that are no controller report one held at its end
+    const id = g.index + g.id; if (G0.padId !== id) { G0.padId = id; G0.padOk = []; }
+    const ax = (k) => { const v = dz(g.axes[k]); if (!v) G0.padOk[k] = true; return G0.padOk[k] ? v : 0; };
+    const P = G0.pad = { x: ax(0), y: ax(1), r: clamp((std ? ax(2) : 0) + (b(5) > 0.5 ? 1 : 0) - (b(4) > 0.5 ? 1 : 0), -1, 1), t: (b(7) > 0.08 ? b(7) : 0) - (b(6) > 0.08 ? b(6) : 0), b: b(0) > 0.5 };
     const dn = hit(13), up = hit(12);
     if (hit(9)) G0.paused = !G0.paused;
     if (hit(8)) restart();
@@ -6244,8 +6317,8 @@ const FLY = ((t) => {
     if (st) { c.pitch = go(c.pitch, -st.dy * sg, 6); c.roll = go(c.roll, st.dx, 8); }
     else if (P && (P.x || P.y)) { c.pitch = go(c.pitch, -P.y * sg, 6); c.roll = go(c.roll, P.x, 8); }
     else {
-      c.pitch = go(c.pitch, ((K.up ? 1 : 0) - (K.down ? 1 : 0)) * sg, K.up || K.down ? 1.6 : 3);
-      c.roll = go(c.roll, (K.right ? 1 : 0) - (K.left ? 1 : 0), K.left || K.right ? 2.5 : 4);
+      c.pitch = go(c.pitch, ((K.up ? 1 : 0) - (K.down ? 1 : 0)) * sg, K.up || K.down ? (Math.abs(c.pitch) < 0.45 ? 1.8 : 0.6) : 5);
+      c.roll = go(c.roll, (K.right ? 1 : 0) - (K.left ? 1 : 0), K.left || K.right ? 2.5 : 8);
     }
     c.yaw = go(c.yaw, clamp((K.yr ? 1 : 0) - (K.yl ? 1 : 0) + G0.tr + (P ? P.r : 0), -1, 1), 3);
     if (P && P.t) c.thr = clamp(c.thr + 0.6 * P.t * dt, 0, 1);
@@ -6427,7 +6500,7 @@ const FLY = ((t) => {
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
     pad(dt);
     if (!G0.paused) {
-      controls(dt); advance(G0.S, G0.ctl, dt);
+      controls(dt); advance(G0.S, G0.demo ? G0.ctl : (s) => steady(s, G0.ctl), dt);
       const X = G0.ex;
       if (X && exCheck(X, G0.S, G0.ctl)) {
         G0.tick = performance.now();
@@ -6495,7 +6568,7 @@ const FLY = ((t) => {
     invert(on) { G0.invert = !!on; },
     touch(on) { setTouch(!!on); }, isTouch: () => !!G0.touch,
     // the quality: 'auto', 'low', 'medium' or 'high'; and what is drawn now
-    quality(q) { G0.qual = q; const i = ['low', 'medium', 'high'].indexOf(q); if (i >= 0) { G0.A.lvl = i; G0.A.low = 1; } else Object.assign(G0.A, { slow: 0, fast: 0 }); },
+    quality(q) { G0.qual = q; const i = ['low', 'medium', 'high'].indexOf(q); if (i >= 0) { G0.A.lvl = i; G0.A.low = 1; } else G0.A.r = null; },
     qualityNow: () => ({ set: G0.qual, level: ['low', 'medium', 'high'][G0.A.lvl], webgl2: !!(G0.gl && G0.gl.two) }),
     autoQ, LEVELS, // for tests
     // the weather: one of the presets; the wind changes over 8 s in flight (an exercise keeps its own wind)
