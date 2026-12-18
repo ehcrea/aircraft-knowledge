@@ -1988,7 +1988,8 @@ const FLY = ((t) => {
     }
     if (msg) {
       c.font = '700 ' + (small ? 14 : 16) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
-      const ls = wrap(c, msg, Math.min(W - 48, 600)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 36, lh = ls.length * 22 + 18;
+      // (between the icons at both sides)
+      const pd = W < 480 ? 12 : 18, ls = wrap(c, msg, Math.min(W - 2 * Math.max(LM, G0.rm || 12) - 2 * pd, 600)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 2 * pd, lh = ls.length * 22 + 18;
       const my = top ? H * 0.42 - lh / 2 : sy - lh - 14;
       c.fillStyle = warn ? 'rgba(184,68,26,.94)' : 'rgba(11,34,51,.88)'; rr(c, (W - lw) / 2, my, lw, lh, 10); c.fill();
       c.fillStyle = '#FFFDF8'; ls.forEach((l, i) => c.fillText(l, W / 2, my + 9 + 11 + i * 22));
@@ -2016,7 +2017,7 @@ const FLY = ((t) => {
       speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
       gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), rwy: t('Runway'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
       up: t('Up'), to: t('Take-off'), land: t('Landing'), kmh: t('km/h'), stall: t('Stall! Lower the nose to get the air flowing over the wing again'),
-      paused: tp ? t('Paused. Tap Pause to fly on') : t('Paused. Press P to fly on'), hard: tp ? t('Hard landing: the wheels hit the ground too fast. Tap the round arrow to try again') : t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
+      pause: t('Pause'), flyOn: t('Fly on'), paused: tp ? t('Paused. Tap the play button to fly on') : t('Paused. Press P to fly on'), hard: tp ? t('Hard landing: the wheels hit the ground too fast. Tap the round arrow to try again') : t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
       wing: tp ? t('A wingtip touched the ground. Tap the round arrow to try again') : t('A wingtip touched the ground. Press R to try again'), tail: t('The tail touched the ground: raise the nose more gently'),
       prop: tp ? t('The propeller touched the ground. Tap the round arrow to try again') : t('The propeller touched the ground. Press R to try again'),
       belly: tp ? t('The plane touched the ground. Tap the round arrow to try again') : t('The plane touched the ground. Press R to try again'),
@@ -2182,16 +2183,17 @@ const FLY = ((t) => {
     set(E.stick, 'display', desk ? 'none' : ''); set(E.rud, 'display', desk ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
     const t0 = G0.touch ? SH + 10 : 10, fs = E.fsx && E.fsx.style.display !== 'none';
-    if (E.fsx) { set(E.fsx, 'top', t0 + 'px'); set(E.fsx, 'right', '10px'); }
-    // start again sits under full screen, and the throttle below gives it room; on a very short picture it sits beside it
-    if (E.again) {
-      const left = G0.ui.clientHeight - parseInt(bot, 10) - (t0 + (fs ? 100 : 46) + 8), beside = fs && left < 110;
-      set(E.again, 'top', t0 + (fs && !beside ? 54 : 0) + 'px'); set(E.again, 'right', beside ? '64px' : '10px');
-      set(E.thr, 'maxHeight', (beside ? left + 54 : left) + 'px'); G0.rm = beside ? 120 : 66;
+    // the icons at the top right: full screen, start again, pause and sound, one under the other, with the throttle below them.
+    // On a short picture they stand two by two, and on a very short one all in a row, so the throttle keeps its length
+    const ic = [fs && E.fsx, E.again, E.pause, E.snd].filter(Boolean);
+    if (ic.length) {
+      const room = (rows) => G0.ui.clientHeight - parseInt(bot, 10) - (t0 + rows * 54), rows = [ic.length, 2, 1].find((n) => room(n) >= 110) || 1, cols = Math.ceil(ic.length / rows);
+      ic.forEach((el, k) => { set(el, 'top', t0 + (k % rows) * 54 + 'px'); set(el, 'right', 10 + Math.floor(k / rows) * 54 + 'px'); });
+      set(E.thr, 'maxHeight', room(rows) + 'px'); G0.rm = 12 + cols * 54; if (E.qm) set(E.qm, 'right', 10 + (cols - 1) * 54 + 'px');
     }
     // the buttons stand in a column; where that would reach up into the icons and the step box, they go in two rows
     if (E.col) {
-      const two = G0.ui.clientHeight - parseInt(bot, 10) - (desk ? 154 : 208) < t0 + 100;
+      const two = G0.ui.clientHeight - parseInt(bot, 10) - (desk ? 100 : 154) < t0 + 100;
       set(E.col, 'flexDirection', two ? 'row' : 'column'); set(E.col, 'flexWrap', two ? 'wrap' : 'nowrap'); set(E.col, 'alignItems', two ? 'center' : 'flex-end');
       set(E.col, 'justifyContent', two ? 'flex-end' : 'flex-start'); set(E.col, 'maxWidth', two ? '300px' : 'none');
     }
@@ -2200,12 +2202,17 @@ const FLY = ((t) => {
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
     if (E.flaps && E.flaps.textContent !== fl) E.flaps.textContent = fl;
     set(E.flaps, 'maxWidth', Wd < 480 ? '112px' : 'none'); // a long word takes two lines on a narrow picture
-    if (E.pause) { const pp = G0.paused ? 'true' : 'false'; if (E.pause.getAttribute('aria-pressed') !== pp) E.pause.setAttribute('aria-pressed', pp); }
+    // pause shows two bars, and while paused an orange play sign
+    if (E.pause) {
+      const lb = G0.paused ? G0.L.flyOn : G0.L.pause, im = E.pause.children; set(im[0], 'display', G0.paused ? 'none' : 'block'); set(im[1], 'display', G0.paused ? 'block' : 'none');
+      set(E.pause, 'backgroundColor', G0.paused ? 'rgba(224, 123, 42, 0.88)' : 'rgba(11, 34, 51, 0.42)');
+      if (E.pause.getAttribute('aria-label') !== lb) { E.pause.setAttribute('aria-label', lb); E.pause.title = lb; }
+    }
   }
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
-    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: q('pause'), live: G0.el.live, stick: q('stick'),
-      rud: q('rl') && q('rl').parentElement, col: q('pause') && q('pause').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), show: box.parentElement.querySelector('[data-fly-show]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
+    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: box.parentElement.querySelector('[data-fly-pause]'), snd: box.parentElement.querySelector('[data-fly-snd]'), live: G0.el.live, stick: q('stick'),
+      rud: q('rl') && q('rl').parentElement, col: q('flaps') && q('flaps').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), show: box.parentElement.querySelector('[data-fly-show]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
     // with a mouse, the keys go back to the picture after a click on a control
     box.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && G0.cv) setTimeout(() => G0.cv.focus({ preventScroll: true }), 0); });
     const zone = q('stick'), rect = () => G0.ui.getBoundingClientRect();
@@ -2238,7 +2245,7 @@ const FLY = ((t) => {
     hold(q('rl'), () => { G0.tr = -1; }, () => { G0.tr = 0; });
     hold(q('rr'), () => { G0.tr = 1; }, () => { G0.tr = 0; });
     if (E.flaps) E.flaps.addEventListener('click', () => { mine(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
-    if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; });
+    if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; if (G0.cv) G0.cv.focus({ preventScroll: true }); });
   }
   // the wind now: the exercise's own, or the weather's
   const windNow = () => (G0.ex && G0.ex.def.wind) || WX[G0.wx].wind;
