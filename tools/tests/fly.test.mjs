@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
 const src = fs.readFileSync(new URL('../game/fly.js', import.meta.url), 'utf8');
-const F = new Function('t', src + '; return FLY;')((x) => x).sim;
+const FLY0 = new Function('t', src + '; return FLY;')((x) => x), F = FLY0.sim;
 const kt = (v) => v * 3.6 / 1.852;
 let n = 0;
 const near = (a, b, tol, what) => { n++; assert.ok(Math.abs(a - b) <= tol, `${what}: got ${a}, want ${b} ± ${tol}`); };
@@ -101,68 +101,28 @@ near(Math.sqrt(2 * F.P.W / (1.225 * F.P.S * F.clmax(0))), F.vstall(0), 1e-9, 'st
   S = F.newState('air'); run(S, { thr: 0, pitch: 0.55, auto: true }, 3); is(F.what(S, { thr: 0 }), 'slow', 'slow and nose high');
 }
 
-// Every exercise can be done: a scripted pilot flies each one with ordinary control inputs, and every step ticks
-// Scripted pilots: each flies one exercise with ordinary control inputs, to show it can be done.
-function pilots(F) {
-  const P = F.P, cl = (v, a = -1, b = 1) => Math.max(a, Math.min(b, v));
-  // pitch input that holds a vertical speed: the trim angle of attack for this speed, plus a correction
-  const hold = (S, vsT, k = 0.25) => {
-    const r = F.read(S), a = F.trimAlpha(Math.max(S.V, 20), S.fl, S.p[1]) / Math.max(0.3, Math.cos(r.bank)), base = (a - P.a0) / (a > P.a0 ? P.eUp : P.eDown);
-    return cl(base + k * (vsT - r.vs));
-  };
-  const speed = (S, ktT) => { const r = F.read(S), a = F.trimAlpha(Math.max(S.V, 20), S.fl, S.p[1]); return cl((a - P.a0) / (a > P.a0 ? P.eUp : P.eDown) + 0.06 * (r.kt - ktT)); };
-  const level = (S) => cl(-F.read(S).bank * 3);
-  return {
-    takeoff: (S, X) => { const r = F.read(S); return { thr: 1, auto: true, pitch: r.ground ? (r.kt > 56 ? 0.35 : 0) : hold(S, 3) }; },
-    pitch: (S, X) => { const t = S.thr;
-      if (X.i === 0) return { thr: 0.6, auto: true, pitch: 0.4 };
-      if (X.i === 1) return { thr: 0.6, auto: true, pitch: -0.45 };
-      return { thr: 0.6, auto: true, pitch: hold(S, (300 - S.p[1]) * 0.05) }; },
-    turn: (S, X) => { const r = F.read(S), thr = 0.75;
-      if (X.i < 2) return { thr, auto: true, roll: cl((0.52 - r.bank) * 3), pitch: hold(S, 0) };
-      return { thr, auto: true, roll: level(S), pitch: hold(S, 0) }; },
-    rudder: (S, X) => { const r = F.read(S), thr = 0.75;
-      if (X.i === 0) return { thr, auto: false, roll: 0.6, pitch: hold(S, 0) };
-      if (X.i === 1) return { thr, auto: false, roll: -0.6, yaw: -0.6, pitch: hold(S, 0) };
-      return { thr, auto: false, roll: level(S), yaw: cl(S.be * 8), pitch: hold(S, 0) }; },
-    stall: (S, X) => { const r = F.read(S);
-      if (X.i === 0) return { thr: 0, auto: true, pitch: hold(S, 0) };
-      if (X.i === 1) return { thr: 0, auto: true, pitch: 0.9 };
-      return { thr: 1, auto: true, pitch: r.kt < 58 ? -0.3 : hold(S, 2) }; },
-    flaps: (S, X) => { const r = F.read(S);
-      if (X.i === 0) return { thr: 0, flaps: 0, auto: true, pitch: hold(S, 0) };
-      if (X.i === 1) return { thr: 1, flaps: 2, auto: true, pitch: -0.3 };
-      return { thr: 0, flaps: 2, auto: true, pitch: hold(S, 0) }; },
-    landing: (S, X) => { const r = F.read(S), agl = r.h;
-      return { thr: agl < 6 || r.ground ? 0 : 0.45, flaps: 2, auto: true, brake: r.ground, pitch: agl < 6 ? cl((6 - agl) / 6 * 0.8, 0, 0.6) : 0 }; },
-    glide: (S, X) => { const r = F.read(S), m = X.m;
-      const over = S.p[0] > -400 && S.p[0] < 800 && Math.abs(S.p[2]) < 250;
-      if (X.i === 0) return { thr: 0, auto: true, pitch: speed(S, 65) };
-      if (X.i === 1) { if (over || m.circ) m.circ = true; return { thr: 0, auto: true, flaps: m.circ ? 2 : 0, roll: m.circ ? cl((0.55 - r.bank) * 3) : level(S), pitch: speed(S, 65) }; }
-      const fin = r.hdg > 60 && r.hdg < 120 && S.p[0] < 300;
-      if (fin || m.fin) m.fin = true;
-      return { thr: 0, auto: true, flaps: 2, brake: r.ground, roll: m.fin ? level(S) : cl((0.55 - r.bank) * 3), pitch: r.h < 6 ? cl((6 - r.h) / 6 * 0.8, 0, 0.6) : speed(S, 62) }; },
-    // fly a ground track: bank towards it, a few degrees of bank for each degree off
-    xwind: (S, X) => { const r = F.read(S);
-      if (r.ground) return { thr: 1, auto: true, pitch: r.kt > 56 ? 0.5 : 0 };
-      if (r.h < 30) return { thr: 1, auto: true, roll: level(S), pitch: hold(S, 3) };
-      return { thr: 0.75, auto: true, roll: cl((cl(-F.adiff(r.trk, 90) * 0.04, -0.3, 0.3) - r.bank) * 3), pitch: hold(S, (60 - r.h) * 0.05) }; },
-    wind: (S, X) => { const r = F.read(S), to = X.i === 0 ? 90 : 270;
-      return { thr: 0.7, auto: true, roll: cl((cl(F.adiff(to, r.hdg) * 0.02, -0.5, 0.5) - r.bank) * 3), pitch: hold(S, (300 - r.h) * 0.05) }; },
-    mist: (S, X) => { const r = F.read(S), path = (40 - S.p[0]) * Math.tan(3 * Math.PI / 180), trkT = 90 - cl(S.p[2] * 0.15, -25, 25);
-      if (r.ground || r.h < 6 || X.m.fl) { X.m.fl = true; return { thr: 0, flaps: 2, auto: true, brake: r.ground, roll: level(S), yaw: cl(F.adiff(90 - cl(S.p[2] * 0.5, -10, 10), r.hdg) * 0.15), pitch: r.ground ? 0.5 : hold(S, -Math.max(0.3, r.h * 0.3)) }; }
-      return { thr: cl(0.45 + (65 - r.kt) * 0.05, 0, 1), flaps: 2, auto: true, roll: cl((cl(F.adiff(trkT, r.trk) * 0.03, -0.35, 0.35) - r.bank) * 3),
-        pitch: hold(S, -r.gs * F.KT * Math.tan(3 * Math.PI / 180) + (path - r.h) * 0.08) }; },
-  };
-}
+// "Show me": the game's autopilot flies every exercise in every weather, moving the controls no faster than the keys do,
+// so every exercise can be done too; afterwards it stays flying, or stands still on the ground
 {
-  const PL = pilots(F);
-  for (const e of F.EX) {
-    const S = F.newState(e.start, e.wind), X = F.exNew(e.id);
-    for (let i = 0; i < 120 * 400 && S.mode === 'fly' && !X.done; i++) { const C = PL[e.id](S, X); if (e.engine === false) C.thr = 0; if (e.auto === false) C.auto = false; F.step(S, C); F.exCheck(X, S, C); }
-    n++; assert.ok(X.done, 'exercise ' + e.id + ' stopped at step ' + (X.i + 1) + ' (' + S.mode + ' ' + S.why + ')');
+  for (const e of F.EX) for (const w of FLY0.WX_IDS) {
+    const S = F.newState(e.start, e.wind || FLY0.WX[w].wind), X = F.exNew(e.id), C = { pitch: 0, roll: 0, yaw: 0, thr: e.engine === false ? 0 : S.thr, flaps: S.fl, auto: e.auto !== false };
+    let t = 0, end = 1e9, dt = 1 / 30; const was = { ...C }; let fast = 0;
+    for (; t < Math.min(400, end) && S.mode === 'fly'; t += dt) {
+      F.fly(S, X, C, dt); if (e.engine === false) C.thr = 0;
+      for (const k of ['pitch', 'roll', 'yaw', 'thr']) { fast = Math.max(fast, Math.abs(C[k] - was[k]) / dt / { pitch: 2.5, roll: 4, yaw: 3, thr: 0.7 }[k]); was[k] = C[k]; }
+      F.advance(S, C, dt); if (!X.done && F.exCheck(X, S, C) && X.done) end = t + 15;
+    }
+    n++; assert.ok(X.done && S.mode === 'fly', 'show me ' + e.id + ', ' + w + ': stopped at step ' + (X.i + 1) + ' (' + S.mode + ' ' + S.why + ')');
+    n++; assert.ok(fast <= 1.001, 'show me ' + e.id + ': the controls move as a hand would: ' + fast);
+    if (w !== 'clear') continue;
     if (e.id === 'wind') { n++; assert.ok(X.m.gb - X.m.ga > 30, 'the tailwind adds ground speed: ' + X.m.ga.toFixed(0) + ' kt into the wind, ' + X.m.gb.toFixed(0) + ' kt with it behind'); }
     if (e.id === 'flaps') { n++; assert.ok(X.m.v0 - X.m.v1 > 3, 'flaps lower the stall warning speed: ' + X.m.v0.toFixed(1) + ' kt clean, ' + X.m.v1.toFixed(1) + ' kt with flaps'); }
+  }
+  // the brakes in calm air, touching down a little crooked: the plane rolls straight on and does not swing round
+  for (const off of [1, 2, 4]) {
+    const S = F.newState('runway'), a = -off * Math.PI / 180; S.p = [60, S.p[1], 0]; S.q = [Math.cos(a / 2), 0, Math.sin(a / 2), 0]; S.v = [26, 0, 0]; S.flown = true;
+    let sw = 0; for (let i = 0; i < 120 * 25; i++) { F.step(S, { thr: 0, flaps: 2, brake: true, auto: true }); sw = Math.max(sw, Math.abs(F.adiff(F.read(S).hdg, 90))); }
+    n++; assert.ok(S.mode === 'fly' && sw < off + 1, 'braking ' + off + '° off the runway line: swings to ' + sw.toFixed(1) + '° (' + S.mode + ')');
   }
   // and doing nothing does not tick a step it shouldn't
   const S = F.newState('air'), X = F.exNew('turn'); for (let i = 0; i < 120 * 30; i++) { const C = { thr: S.thr, auto: true }; F.step(S, C); F.exCheck(X, S, C); }
