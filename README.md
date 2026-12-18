@@ -1,6 +1,6 @@
 # Aircraft Knowledge — Interactive Guide (starting point)
 
-A sister site to [Ship Knowledge](https://ehcrea.github.io/ship-knowledge/): aircraft drawn four ways with numbered parts,
+A sister site to [Ship Knowledge](https://ship.ehcrea.com/): aircraft drawn four ways with numbered parts,
 structure pages with 3D models, animated lessons, a glossary, a quiz, four languages, offline use.
 
 **Read first:** [docs/LEARNINGS_AND_SPEC.md](docs/LEARNINGS_AND_SPEC.md) — how the ship site is built, its content rules,
@@ -11,7 +11,7 @@ its learnings, and the plan for this site (part 6).
 | Path | What it is |
 |---|---|
 | `dc-runtime.js` | The small renderer for the design template (unchanged from the ship site) |
-| `tools/build.py` | Builds the pages, `app.js`, `sw.js` and `sitemap.xml` from `design/project/Main.dc.html`. `SITE` is set to `https://ehcrea.github.io/aircraft-knowledge/` and the offline cache prefix to `ak-` |
+| `tools/build.py` | Builds the pages, `app.js`, `sw.js`, `sitemap.xml` and `robots.txt` from `design/project/Main.dc.html`. `SITE` is set to `https://aircraft.ehcrea.com/` and the offline cache prefix to `ak-` |
 | `tools/seo_content.mjs` | Reads the entries, lessons and glossary out of the design file for `build.py` |
 | `tools/i18n/` | Translation scripts: `extract.py`, `missing.py`, `add.py`, `embed.py` with the `tr`, `nl` and `de` tables |
 | `tools/models/model3d.js`, `model3d.py` | The WebGL 3D renderer and the 3D models: the aircraft (`narrowbody`, `widebody`, `turboprop`, `jumbo`, `regionaljet`, `bizjet`, `freighter`, `fighter`, `trainer`, `helicopter`, `airlifter`, `tiltrotor`), each a short spec in the units of its side view built by `aircraft()`, and the structure pages (`wbsection`, `wbcockpit`), built with `kit()` in the units of their drawing, so part numbers match the drawings. Run `python3 tools/models/model3d.py` after a change |
