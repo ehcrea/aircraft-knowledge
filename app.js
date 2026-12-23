@@ -859,7 +859,7 @@ function readHash(){
   const h = decodeURIComponent((location.hash || '').slice(1)).split('/').filter(Boolean);
   if (!h.length || h[0] === 'home') return { view: 'home', query: '', hover: null };
   if (h[0] === 'quiz') return h[1] === 'why' ? { quiz: true, qMode: 'why', qLesson: LESSON_N[h[2]] ? h[2] : 'all' } : { quiz: true };
-  if (h[0] === 'learn') { const ids = Object.keys(LESSON_N); if (!ids.length) return null; const id = LESSON_N[h[1]] ? h[1] : ids[0], n = parseInt(h[2], 10); return { view: 'learn', lall: !LESSON_N[h[1]], lesson: id, lstep: n > 0 ? Math.min(n, LESSON_N[id]) - 1 : 0, lplay: true, lend: false, query: '' }; }
+  if (h[0] === 'learn') { const ids = Object.keys(LESSON_N); if (!ids.length) return null; const id = LESSON_N[h[1]] ? h[1] : ids[0], n = parseInt(h[2], 10); return { view: 'learn', lall: !LESSON_N[h[1]], lesson: id, lstep: n > 0 ? Math.min(n, LESSON_N[id]) - 1 : 0, lplay: !CALM, lend: false, query: '' }; }
   if (h[0] === 'about') return { view: 'about', query: '' };
   if (h[0] === 'fly') return { view: 'fly', query: '', flyReq: FLY.sim.EX.some((e) => e.id === h[1]) ? h[1] : null };
   if (h[0] === 'glossary') return { view: 'glossary', gTerm: GLOSS.some((g) => g.id === h[1]) ? h[1] : null, query: '' };
@@ -1135,6 +1135,8 @@ function deepView(L, s, me){
     sayStyle: 'margin:4px 0 0;padding-top:8px;border-top:1px solid #2E4A5E;font-size:14px;color:' + (r.warn ? '#F2B27A' : '#F3F0E8'),
     src: D.src.map((c) => ({ label: c[0], url: c[1] || '', book: !c[1], note: c[2] ? ' — ' + c[2] : '' })) };
 }
+// Readers who ask their device for less motion: lessons wait for the Play button, and nothing glides
+const CALM = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const LESSON_N = { lift: 5, forces: 6, axes: 5, flaps: 4, instruments: 6, phases: 6, gear: 6, nav: 4, engines: 6, press: 5, weather: 6, heli: 6 };
 function lessonsData(){
   return [
@@ -3677,11 +3679,11 @@ const H3D = (() => {
       const to = st.spread ? 1 : 0;
       if (to !== V.spreadTo) {
         V.spreadTo = to; const from = V.spread, t0 = performance.now();
-        const step = (t) => { const f = Math.min(1, (t - t0) / 700), e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; V.spread = from + (to - from) * e; draw(); if (f < 1 && V.spreadTo === to) requestAnimationFrame(step); };
+        const step = (t) => { const f = STILL ? 1 : Math.min(1, (t - t0) / 700), e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; V.spread = from + (to - from) * e; draw(); if (f < 1 && V.spreadTo === to) requestAnimationFrame(step); };
         requestAnimationFrame(step);
       }
       size();
-      if (fresh) spin();
+      if (fresh && !STILL) spin();
     },
     zoomBy(f) { V.zoom = f ? Math.max(0.6, Math.min(5, V.zoom * f)) : 1; redraw(); },
     reset() { if (V.M) home(); redraw(); },
@@ -6075,7 +6077,7 @@ const FLY = ((t) => {
 /*end fly*/
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { view: 'home', lall: false, cmp: null, gCat: 'all', hq: pickHq(), ship: 0, part: SHIPS.length ? SHIPS[0].spots[0][0] : 1, hover: null, numbers: true, query: '', face: 'side',
-    quiz: null, qScope: 'all', qLesson: 'all', qNum: false, qMode: 'mix', qEasy: false, gTerm: null, lang: startLang(), sideHidden: false, pickOpen: false, sizeOpen: true, listOpen: false, qNo: 0, score: 0, total: 0, streak: 0, best: 0, retry: [], zoom: 1, wordOpen: null, lesson: Object.keys(LESSON_N)[0] || '', lstep: 0, lplay: true, lend: false, lnonce: 0, deepOpen: false, deepVals: {}, flyStart: 'runway', flyInvert: false, flyEx: null, flyTick: 0, flySound: false, flyQual: 'auto', flyReq: undefined, flyMenu: null };
+    quiz: null, qScope: 'all', qLesson: 'all', qNum: false, qMode: 'mix', qEasy: false, gTerm: null, lang: startLang(), sideHidden: false, pickOpen: false, sizeOpen: true, listOpen: false, qNo: 0, score: 0, total: 0, streak: 0, best: 0, retry: [], zoom: 1, wordOpen: null, lesson: Object.keys(LESSON_N)[0] || '', lstep: 0, lplay: !CALM, lend: false, lnonce: 0, deepOpen: false, deepVals: {}, flyStart: 'runway', flyInvert: false, flyEx: null, flyTick: 0, flySound: false, flyQual: 'auto', flyReq: undefined, flyMenu: null };
     window.__skInst = this;
     LANG = this.state.lang;
     try { document.documentElement.lang = LANG; document.title = seoText().title; } catch (e) {}
@@ -6633,7 +6635,7 @@ class Component extends DCLogic {
           ...((N) => ({ nextHref: '#learn/' + N.id, nextL: tf('Next lesson: {x}', { x: N.title }) }))(((o) => LS.find((x) => x.id === o[(o.indexOf(L.id) + 1) % o.length]))(LESSON_GROUPS().flatMap((g) => g[1]))), lsPrev: () => lessonScroll(-1), lsNext: () => lessonScroll(1), lsPrevLabel: t('Show earlier lessons'), lsNextLabel: t('Show more lessons'), stepsLabel: t('Steps'), wordsLabel: t('Words in this lesson:'),
           note: t('The animations are simplified to show the idea. They are not to scale, and they are no substitute for proper training.'),
           lessons: LS.map((x) => { const on = x.id === L.id; return { label: x.title, on: on ? 'true' : 'false',
-            pick: () => this.setState((p) => ({ lesson: x.id, lstep: 0, lplay: true, lend: false, lnonce: p.lnonce + 1 })),
+            pick: () => this.setState((p) => ({ lesson: x.id, lstep: 0, lplay: !CALM, lend: false, lnonce: p.lnonce + 1 })),
             style: 'min-height:42px;padding:0 16px;border-radius:999px;font:inherit;font-weight:600;white-space:nowrap;border:1px solid ' + (on ? '#0B2233;background:#0B2233;color:#F3F0E8;' : '#D6CFBF;background:#FFFDF8;color:#0B2233;') }; }),
           prev: () => this.lessonStep(-1), next: () => this.lessonStep(1), toggle: () => this.lessonToggle(),
           prevLabel: t('Previous step'), nextLabel: t('Next step'), prevOff: i === 0 ? 'true' : 'false', nextOff: i === n - 1 ? 'true' : 'false',
