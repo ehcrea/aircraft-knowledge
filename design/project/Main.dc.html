@@ -2940,12 +2940,13 @@ const H3D = (() => {
 
   // Plates of one model. add(pts, o) takes a flat polygon in world units. o: n (part), co (colour on the side away from
   // ref), ci (colour towards ref), tag (peel level that hides it), a (opacity), hw (holes: [centre, ring] in world units),
-  // ref (a point on the inner side; without it the winding sets the outer side), ex (how far it moves when spread apart),
+  // vn (a normal for each point, for a curved surface), m (material, see MAT), ref (a point on the inner side; without it the winding sets the outer side), ex (how far it moves when spread apart),
   // nl (no edge lines), cap (a see-through cut face).
   function builder(exOf) {
     const polys = [];
     function add(pts, o) {
-      pts = pts.filter((p, i) => { const q = pts[(i + pts.length - 1) % pts.length]; return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) > 1e-6; });
+      const keep = pts.map((p, i) => { const q = pts[(i + pts.length - 1) % pts.length]; return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) > 1e-6; });
+      let vn = o.vn && o.vn.filter((v, i) => keep[i]); pts = pts.filter((p, i) => keep[i]);
       if (pts.length < 3) return;
       const c = pts.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map((v) => v / pts.length);
       const raw = [0, 0, 0];
@@ -2953,7 +2954,8 @@ const H3D = (() => {
       if (Math.hypot(raw[0], raw[1], raw[2]) < 1e-9) return;
       let n = norm(raw);
       if (o.ref && dot(n, sub(c, o.ref)) < 0) n = n.map((v) => -v);
-      polys.push({ ex: o.ex || exOf(o, c), p: pts, c, n, flip: dot(raw, n) < 0, n0: o.n || 0, co: hex(o.co), ci: hex(o.ci || o.co), tag: o.tag || 0, a: o.a || 1, hw: o.hw, cap: !!o.cap, nl: !!o.nl, cut: !!o.cut, sm: o.sm || 0, rot: o.rot || null });
+      if (vn) vn = vn.map((v) => (dot(v, n) < 0 ? v.map((a) => -a) : v));
+      polys.push({ vn, m: o.m, ex: o.ex || exOf(o, c), p: pts, c, n, flip: dot(raw, n) < 0, n0: o.n || 0, co: hex(o.co), ci: hex(o.ci || o.co), tag: o.tag || 0, a: o.a || 1, hw: o.hw, cap: !!o.cap, nl: !!o.nl, cut: !!o.cut, sm: o.sm || 0, rot: o.rot || null });
     }
     // smooth shading: plates of one curved surface (the same sm) share a normal at each corner, the average of theirs,
     // unless the surface bends sharply there
@@ -2969,17 +2971,26 @@ const H3D = (() => {
   // ---------------- aircraft. Each is built from a spec in the units of its side view: x along the aircraft with the nose
   // to the right, y down the drawing with the ground at y = 310, and z out of the left wing (towards whoever looks at the
   // side view). So a part's number sits where it does on the drawing. Plain world axes: [x - 500, 310 - y, z].
-  const IN = '#B9C3C8', SKIN = '#F7F5EF', SKIN2 = '#DDE3E6', WINGC = '#C9D3DA', WINGL = '#B9C3C9', SURF = '#AEBBC3', SURF2 = '#97A8B3',
-    NAC = '#D5DCE0', LIP = '#8E9CA5', DARK = '#22323D', GLASS = '#1C3A4F', HOLDC = '#D9D2C1', BOX = '#C9C2B0', RACK = '#55636D',
+  const IN = '#B9C3C8', SKIN = '#F6F7F5', SKIN2 = '#DDE3E6', WINGC = '#C9D3DA', WINGL = '#B9C3C9', SURF = '#AEBBC3', SURF2 = '#97A8B3',
+    NAC = '#D5DCE0', LIP = '#8E9CA5', DARK = '#22323D', GLASS = '#1B394E', HOLDC = '#D9D2C1', BOX = '#C9C2B0', RACK = '#55636D',
     SEAT = '#3F6E8C', SEATB = '#2C5068', FLOOR = '#8C979D', TANK = '#E2B13C', ORANGE = '#E07B2A', RED = '#D0453A', GREEN = '#3FA36B', WHITE = '#FFFFFF';
+  // what a plate is made of, for the light on it: glossy paint, the fuselage's painted skin (with its panel joints), bare
+  // metal, dull surfaces, clear glass, lamps and displays, and dark windows. A plate without m gets one from its colour.
+  const MAT = { paint: 0, skin: 1, metal: 2, matte: 3, glass: 4, light: 5, window: 6 };
+  const MATCO = { [GLASS]: 6, [LIP]: 2, '#B4BEC4': 2, '#D3DADE': 2, '#8E9CA5': 2, '#7D8A93': 2, [DARK]: 3, [SEAT]: 3, [SEATB]: 3, [FLOOR]: 3, [IN]: 3, [TANK]: 3, [RACK]: 3, [HOLDC]: 3, '#3A4A55': 3, '#E9ECEE': 3, '#6C7A84': 3 };
+  const MATRGB = {}; for (const c in MATCO) MATRGB[hex(c).join()] = MATCO[c];
+  const matOf = (q) => (q.m != null ? q.m : q.a < 1 ? MAT.glass : MATRGB[q.co.join()] || 0);
   const PI = Math.PI, lerp = (a, b, u) => a + (b - a) * u;
   // the chord of a wing or tail, from the leading edge (0) to the trailing edge (1), and its thickness there
   // the wing section: points along the chord (u) and the thickness there; the control surfaces start at 0.12, 0.6 and 0.76
   const U = [0, 0.03, 0.12, 0.22, 0.35, 0.47, 0.6, 0.68, 0.76, 0.88, 1], TH = [0, 0.42, 0.72, 0.92, 1, 0.95, 0.82, 0.67, 0.48, 0.25, 0];
   // more points between the stations of a loft where its shape changes, on a smooth curve that does not overshoot
   // (monotone cubic), so that noses and tail cones are round instead of faceted
-  function refine(st) {
+  // xe: where a blunt nose closes. Near it a round nose is a parabola, so the curve is drawn against the square root of
+  // the distance to xe, which makes the nose cap truly round.
+  function refine(st, xe) {
     const n = st.length; if (n < 3) return st;
+    if (xe != null) st = st.map((r) => [-Math.sqrt(Math.max(0, xe - r[0])), ...r.slice(1)]);
     const cols = st[0].length, M = [];
     for (let j = 1; j < cols; j++) {
       const d = [], m = [];
@@ -2996,7 +3007,7 @@ const H3D = (() => {
     for (let i = 0; i < n - 1; i++) {
       const a = st[i], b = st[i + 1], h = b[0] - a[0];
       let ch = 0; for (let j = 1; j < cols; j++) ch = Math.max(ch, Math.abs(b[j] - a[j]) + (Math.abs(M[j - 1][i]) + Math.abs(M[j - 1][i + 1])) * h * 0.15);
-      const k = h > 1e-9 ? Math.max(1, Math.min(Math.ceil(h / 2.5), Math.ceil(ch / 1.5))) : 1;
+      const k = h > 1e-9 ? Math.max(1, xe != null ? Math.ceil(ch / 1.6) : Math.min(Math.ceil(h / 2.5), Math.ceil(ch / 1.5))) : 1;
       for (let q = 0; q < k; q++) {
         const t = q / k, t2 = t * t, t3 = t2 * t, h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2;
         const r = [a[0] + h * t]; for (let j = 1; j < cols; j++) r.push(h00 * a[j] + h10 * h * M[j - 1][i] + h01 * b[j] + h11 * h * M[j - 1][i + 1]);
@@ -3004,7 +3015,7 @@ const H3D = (() => {
       }
     }
     out.push(st[n - 1].slice());
-    return out;
+    return xe != null ? out.map((r) => [xe - r[0] * r[0], ...r.slice(1)]) : out;
   }
 
   function aircraft(S) {
@@ -3104,76 +3115,229 @@ const H3D = (() => {
       for (let i = 0; i < m; i++) { const j = (i + 1) % m; A([r0[i], r0[j], r1[j], r1[i]], Object.assign({ ref: c, nl: true, sm }, o)); }
       if (caps) { A(r0, Object.assign({ ref: c }, o)); A(r1, Object.assign({ ref: c }, o)); }
     }
-    // a window, door or panel on the curved side sg of the fuselage, cut into bands 4 units tall so that it lies on the
-    // skin; out: how far outside it
-    function band(pts, sg, out, o, st) {
-      st = st || F;
-      const ys = pts.map((q) => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys), m = Math.ceil((y1 - y0) / 4);
-      const span = (y) => { const xs = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) xs.push(a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])); } return [Math.min(...xs), Math.max(...xs)]; };
+    // The hull as a curved surface: a point at x and the angle a round it (0 left, PI / 2 on top), up units outside it,
+    // with the true normal there, so that windows, doors and panels lie on the skin and are lit like it.
+    const slopes = (st) => st.d || (st.d = st.map((r, i) => { const a = st[Math.max(0, i - 1)], b = st[Math.min(st.length - 1, i + 1)], h = b[0] - a[0] || 1; return [1, 2, 3].map((j) => (b[j] - a[j]) / h); }));
+    const hullAt = (st, x, a, up) => {
+      let i = 1; while (i < st.length - 1 && st[i][0] < x) i++;
+      const D = slopes(st), p0 = st[i - 1], p1 = st[i], u = Math.max(0, Math.min(1, (x - p0[0]) / (p1[0] - p0[0] || 1))), v = [1, 2, 3].map((j) => lerp(p0[j], p1[j], u)), d = [0, 1, 2].map((j) => lerp(D[i - 1][j], D[i][j], u));
+      const yc = (v[0] + v[1]) / 2, ry = (v[1] - v[0]) / 2, S1 = Math.sin(a), C1 = Math.cos(a);
+      let n = cross([0, -ry * C1, -v[2] * S1], [1, (d[0] + d[1]) / 2 - (d[1] - d[0]) / 2 * S1, d[2] * C1]);
+      n = norm(n); if (n[1] * -S1 * v[2] + n[2] * C1 * ry < 0) n = n.map((q) => -q);
+      return { p: [x + n[0] * up, yc - ry * S1 + n[1] * up, v[2] * C1 + n[2] * up], n: [n[0], -n[1], n[2]], yc, ry };
+    };
+    // the angle of a point at (x, y) in the side view, on the side sg
+    const angAt = (st, x, y, sg) => { const q = sec(st, x), a = Math.asin(Math.max(-1, Math.min(1, ((q[0] + q[1]) / 2 - y) / ((q[1] - q[0]) / 2)))); return sg > 0 ? a : PI - a; };
+    const curved = (st, q, up, o) => { const h = q.map(([x, a, u]) => hullAt(st, x, a, u == null ? up : u)), c = h[0]; A(h.map((k) => k.p), Object.assign({ nl: true, vn: h.map((k) => k.n), ref: [q[0][0], c.yc, 0] }, o)); };
+    // an outline of the side view as [x, angle] points, close enough together to follow the curve
+    const onHull = (st, pts, sg) => pts.flatMap(([x0, y0], i) => { const [x1, y1] = pts[(i + 1) % pts.length], m = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 4)); return Array.from({ length: m }, (_, k) => { const x = lerp(x0, x1, k / m); return [x, angAt(st, x, lerp(y0, y1, k / m), sg)]; }); });
+    const inside = (pts, x, a) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const p = pts[i], q = pts[j]; if ((p[1] > a) !== (q[1] > a) && x < (q[0] - p[0]) * (a - p[1]) / (q[1] - p[1]) + p[0]) c = !c; } return c; };
+    // fill an outline of [x, angle] points: strips between its corners, each cut into the same number of cells, so that
+    // neighbouring cells share their corners and no gaps show; holes: outlines left open
+    function patch(st, pts, up, o, holes) {
+      const span = (a) => { const xs = []; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; if ((p[1] - a) * (q[1] - a) <= 0 && p[1] !== q[1]) xs.push(p[0] + (q[0] - p[0]) * (a - p[1]) / (q[1] - p[1])); } return [Math.min(...xs), Math.max(...xs)]; };
+      const as = pts.map((q) => q[1]).sort((a, b) => a - b), lv = [as[0]], step = holes ? 0.016 : 0.07;
+      for (const a of as) { const l = lv[lv.length - 1], m = Math.ceil((a - l) / step); if (a - l > 1e-3) for (let k = 1; k <= m; k++) lv.push(l + (a - l) * k / m); }
+      const xs = pts.map((q) => q[0]), q = Math.max(1, Math.ceil((Math.max(...xs) - Math.min(...xs)) / (holes ? 0.8 : 5)));
+      const R = lv.map((a, i) => span(a + (i ? (i === lv.length - 1 ? -1e-6 : 0) : 1e-6)));
+      for (let i = 1; i < lv.length; i++) for (let k = 0; k < q; k++) {
+        const X = (r, f) => lerp(R[r][0], R[r][1], f / q), open = (f) => holes && holes.some((h) => inside(h, (X(i, f + 0.5) + X(i - 1, f + 0.5)) / 2, (lv[i] + lv[i - 1]) / 2));
+        if (open(k)) continue;
+        let e = k + 1; if (holes) while (e < q && e - k < 8 && !open(e)) e++;
+        curved(st, [[X(i - 1, k), lv[i - 1]], [X(i - 1, e), lv[i - 1]], [X(i, e), lv[i]], [X(i, k), lv[i]]], up, o); k = e - 1;
+      }
+    }
+    // a strip along an outline, from in0 to out1 units either side of it (negative: inside), at heights u0 and u1
+    function rim(st, pts, d0, d1, u0, u1, o) {
+      const m = pts.length, R = pts.map(([x]) => Math.max(1, sec(st, x)[2])), c = [0, 1].map((j) => pts.reduce((a, q) => a + q[j], 0) / m);
+      const off = (i, d) => { const p = pts[(i + m - 1) % m], q = pts[(i + 1) % m], r = R[i]; let nx = (q[1] - p[1]) * r, na = -(q[0] - p[0]); const l = Math.hypot(nx, na) || 1; nx /= l; na /= l; if (nx * (pts[i][0] - c[0]) + na * (pts[i][1] - c[1]) * r < 0) { nx = -nx; na = -na; } return [pts[i][0] + nx * d, pts[i][1] + na * d / r]; };
+      for (let i = 0; i < m; i++) { const j = (i + 1) % m; curved(st, [[...off(i, d0), u0], [...off(j, d0), u0], [...off(j, d1), u1], [...off(i, d1), u1]], 0, o); }
+    }
+    // round the corners of an outline of [x, angle] points, r units
+    function soften(st, pts, r) {
+      const m = pts.length, out = [];
       for (let i = 0; i < m; i++) {
-        const ya = y0 + (y1 - y0) * i / m + 0.01, yb = y0 + (y1 - y0) * (i + 1) / m - 0.01, [xa0, xa1] = span(ya), [xb0, xb1] = span(yb);
-        // and into cells about 8 units long, so it also follows a nose that narrows quickly
-        const q = Math.ceil(Math.max(xa1 - xa0, xb1 - xb0) / 8);
-        for (let k = 0; k < q; k++) {
-          const xa = lerp(xa0, xa1, k / q), xa2 = lerp(xa0, xa1, (k + 1) / q), xb = lerp(xb0, xb1, k / q), xb2 = lerp(xb0, xb1, (k + 1) / q), s = sec(st, xa);
-          A([[xa, ya], [xa2, ya], [xb2, yb], [xb, yb]].map(([x, y]) => onLoft(st, 0, x, y, sg, out)), Object.assign({ ref: [xa, (s[0] + s[1]) / 2, 0] }, o));
+        const b = pts[i], R = Math.max(1, sec(st, b[0])[2]), to = (q) => { const l = Math.hypot(q[0] - b[0], (q[1] - b[1]) * R), t = Math.min(0.45, r / (l || 1)); return [lerp(b[0], q[0], t), lerp(b[1], q[1], t)]; };
+        const p = to(pts[(i + m - 1) % m]), q = to(pts[(i + 1) % m]);
+        for (let k = 0; k <= 4; k++) { const t = k / 4, w = [(1 - t) * (1 - t), 2 * t * (1 - t), t * t]; out.push([0, 1].map((j) => p[j] * w[0] + b[j] * w[1] + q[j] * w[2])); }
+      }
+      return out;
+    }
+    const band = (pts, sg, out, o, st) => patch(st || F, onHull(st || F, pts, sg), out, o);
+    // Windows you can see through: PANES collects their outlines first, the skin is left open there, and then each gets
+    // clear glass in a dark frame with some depth. near: the pane goes with the skin when it is peeled away
+    const PANES = [];
+    // (points every 2 units, so that a long straight frame follows the curve of the skin instead of cutting into it)
+    const dense = (st, pts) => pts.flatMap(([x0, a0], i) => { const [x1, a1] = pts[(i + 1) % pts.length], m = Math.max(1, Math.ceil(Math.hypot(x1 - x0, (a1 - a0) * sec(st, x0)[2]) / 2)); return Array.from({ length: m }, (_, k) => [lerp(x0, x1, k / m), lerp(a0, a1, k / m)]); });
+    const pane = (st, n, pts, fw) => PANES.push({ st, n, pts: dense(st, pts), fw: fw || 1, tag: Math.cos(pts.reduce((a, q) => a + q[1], 0) / pts.length) > 0.05 ? 1 : 0 });
+    // the skin of a hull: its cells are cut finely round the panes
+    function hull(st, m, of) {
+      const H = PANES.filter((q) => q.st === st).map((q) => Object.assign({ x0: Math.min(...q.pts.map((r) => r[0])), x1: Math.max(...q.pts.map((r) => r[0])), a0: Math.min(...q.pts.map((r) => r[1])), a1: Math.max(...q.pts.map((r) => r[1])) }, q));
+      for (let i = 1; i < st.length; i++) for (let k = 0; k < m; k++) {
+        const x0 = st[i - 1][0], x1 = st[i][0], a0 = k / m * 2 * PI, a1 = (k + 1) / m * 2 * PI, o = of((x0 + x1) / 2, (a0 + a1) / 2);
+        const c = H.filter((h) => x0 < h.x1 && x1 > h.x0 && [0, -2 * PI].some((t) => a0 + t < h.a1 && a1 + t > h.a0));
+        if (!c.length) { curved(st, [[x0, a0], [x1, a0], [x1, a1], [x0, a1]], 0, o); continue; }
+        // the small cells lie flat on the big one, so that they meet the cells beside it without a gap
+        const P = [[x0, a0], [x1, a0], [x1, a1], [x0, a1]].map(([x, a]) => hullAt(st, x, a, 0)), nx = Math.max(1, Math.ceil((x1 - x0) / 0.7)), na = Math.ceil((a1 - a0) * sec(st, x0)[2] / 0.7);
+        const mix = (f, g, u, v) => [0, 1, 2].map((j) => lerp(lerp(f[0][j], f[1][j], u), lerp(f[3][j], f[2][j], u), v)), pp = P.map((q) => q.p), nn = P.map((q) => q.n);
+        const open = (r, v) => { const x = lerp(x0, x1, (r + 0.5) / nx), a = lerp(a0, a1, (v + 0.5) / na); return c.some((h) => inside(h.pts, x, a) || inside(h.pts, x, a - 2 * PI)); };
+        // joined into rectangles as large as fit: long slivers a pixel wide would flicker against the window frames
+        const used = Array.from({ length: nx * na }, (_, i) => open(Math.floor(i / na), i % na));
+        for (let r = 0; r < nx; r++) for (let v = 0; v < na; v++) {
+          if (used[r * na + v]) continue;
+          let w = v + 1, t = r + 1; while (w < na && !used[r * na + w]) w++;
+          const free = (k) => { for (let i = v; i < w; i++) if (used[k * na + i]) return false; return true; }; while (t < nx && free(t)) t++;
+          for (let k = r; k < t; k++) for (let i = v; i < w; i++) used[k * na + i] = true;
+          const q = [[r / nx, v / na], [t / nx, v / na], [t / nx, w / na], [r / nx, w / na]];
+          A(q.map(([u, t]) => mix(pp, 0, u, t)), Object.assign({ nl: true, vn: q.map(([u, t]) => norm(mix(nn, 0, u, t))), ref: [x0, P[0].yc, 0] }, o)); v = w - 1;
         }
       }
     }
-    // a windscreen curved round the nose from x0 to x1, a radians either side of the top (a0 to a1 if given)
-    function screen(n, x0, x1, a0, a1) {
-      const m = Math.ceil((x1 - x0) / 8.5), k = Math.ceil((a1 - a0) / 0.21);
-      for (let i = 0; i < m; i++) {
-        const xa = x0 + (x1 - x0) * i / m, xb = x0 + (x1 - x0) * (i + 1) / m, s0 = sec(F, xa), s1 = sec(F, xb);
-        for (let j = 0; j < k; j++) {
-          const b0 = a0 + (a1 - a0) * j / k, b1 = a0 + (a1 - a0) * (j + 1) / k;
-          A([rp(xa, s0, b0, 0, 1.01), rp(xb, s1, b0, 0, 1.01), rp(xb, s1, b1, 0, 1.01), rp(xa, s0, b1, 0, 1.01)], { n, co: GLASS, nl: true, ref: [xa, (s0[0] + s0[1]) / 2, 0] });
-        }
+    function glaze() {
+      for (const q of PANES) {
+        const o = { n: q.n, tag: q.tag };
+        rim(q.st, q.pts, -1.1, q.fw, 0.5, 0.5, Object.assign({ co: '#2A3540', m: MAT.matte }, o));
+        rim(q.st, q.pts, q.fw, q.fw + 0.2, 0.5, -0.1, Object.assign({ co: '#2A3540', m: MAT.matte }, o));
+        rim(q.st, q.pts, -1.1, -1.1, 0.5, -1.6, Object.assign({ co: '#1D262E', m: MAT.matte }, o));
+        patch(q.st, q.pts, 0.05, Object.assign({ co: GLASS, a: 0.4 }, o));
       }
     }
 
+    // The flight deck on a hull st: ck gives where its windows begin aft, where the windscreen's top edge is, and where its
+    // lower edge is at the nose; fy the height of its floor. Six panes: two in front, two on each side, with one sill line.
+    function deckPlan(st, ck, fy) {
+      fy -= 0.6; // just above the cabin floor, where the two overlap
+      const [x0, x1, x2] = ck, sx = sec(st, x1 - 1), ry = (sx[1] - sx[0]) / 2, yT = (sx[0] + sx[1]) / 2 - ry * Math.cos(0.6), yS = Math.min(yT + Math.max(9, 0.35 * ry), fy - 11), hh = yS - yT, xm = x0 + (x1 - x0) * 0.47;
+      const ang = (x, y) => angAt(st, x, y, 1), k = (fy - yS) / 32;
+      const half = (x, y) => { const q = sec(st, x), r = (q[1] - q[0]) / 2; return q[2] * Math.sqrt(Math.max(0, 1 - Math.pow(((q[0] + q[1]) / 2 - y) / r, 2))); };
+      const panes = (sg) => {
+        const edge = (a, b, m) => Array.from({ length: m }, (_, i) => a.map((v, j) => lerp(v, b[j], i / m))), L = (q) => q.flatMap((a, i) => edge(a, q[(i + 1) % q.length], 1));
+        const Y = (pts) => pts.map(([x, y]) => [x, ang(x, y)]);
+        const fr = [[x2, PI / 2 - 0.04], ...edge([x2, PI / 2 - 0.04], [x2 - 5, ang(x2 - 5, yS - hh * 0.12)], 4).slice(1), [x2 - 5, ang(x2 - 5, yS - hh * 0.12)], [x1 - 0.5, PI / 2 - 0.62], [x1 + 1.5, PI / 2 - 0.04]];
+        const s1 = Y([[x1 - 3, yT + hh * 0.06], [x2 - 8.5, yS - hh * 0.02], [lerp(xm, x2 - 8.5, 0.5), yS], [xm + 0.95, yS], [xm + 0.95, yT + hh * 0.08]]);
+        const s2 = Y([[xm - 0.95, yT + hh * 0.1], [xm - 0.95, yS], [x0 + 3, yS - hh * 0.06], [x0 - 2, yS - hh * 0.5], [x0 + 0.5, yT + hh * 0.2]]);
+        return [fr, s1, s2].map((q) => soften(st, L(q).map(([x, a]) => [x, sg > 0 ? a : PI - a]), 1.5));
+      };
+      function build() {
+        const n = p.deck, DKG = '#38444D', o = (co, m) => ({ n, co, nl: true, m: m == null ? MAT.matte : m }), px = x1 + (x2 - x1) * 0.2, bx = x0 - 16 * k - 6;
+        // the floor, and the wall with its door behind the crew
+        const fl = (x) => half(x, fy) * 0.97, fx = [bx, x0, x1, px + 4];
+        for (let i = 1; i < fx.length; i++) A([[fx[i - 1], fy, -fl(fx[i - 1])], [fx[i], fy, -fl(fx[i])], [fx[i], fy, fl(fx[i])], [fx[i - 1], fy, fl(fx[i - 1])]], Object.assign({ ref: [x0, fy + 9, 0] }, o('#6B777F')));
+        const wall = Array.from({ length: 40 }, (_, i) => hullAt(st, bx, i / 40 * 2 * PI, -1.2).p).filter((q) => q[1] < fy); wall.sort((a, b) => Math.atan2(a[1] - fy, a[2]) - Math.atan2(b[1] - fy, b[2]));
+        A([...wall, [bx, fy, half(bx, fy) - 1.2], [bx, fy, -half(bx, fy) + 1.2]], Object.assign({ ref: [bx - 9, fy - 10, 0] }, o('#8D9AA2')));
+        A([[bx + 0.4, fy, -8 * k], [bx + 0.4, fy, 8 * k], [bx + 0.4, fy - 38 * k, 8 * k], [bx + 0.4, fy - 38 * k, -8 * k]], Object.assign({ ref: [bx - 9, fy, 0] }, o('#76848D')));
+        // the glareshield: a dark hood that follows the windscreen's sill, over the instrument panel with its displays
+        const wd = (x, y) => half(x, y) * 0.9, gx = [px - 6 * k, px, px + 5 * k, x2 - 4], gy = yS + 1.5 * k;
+        for (let i = 1; i < gx.length; i++) {
+          const a = gx[i - 1], b = gx[i], wa = wd(a, gy), wb = wd(b, gy);
+          A([[a, gy, -wa], [b, gy - 0.8 * k, -wb], [b, gy - 0.8 * k, wb], [a, gy, wa]], Object.assign({ ref: [a, gy + 9, 0] }, o('#232D35')));
+          A([[a, gy + 3 * k, -wa], [b, gy + 3 * k, -wb], [b, gy + 3 * k, wb], [a, gy + 3 * k, wa]], Object.assign({ ref: [a, gy - 9, 0] }, o('#232D35')));
+        }
+        const w0 = wd(gx[0], gy), face = (z0, z1, y0, y1, x, c, m) => A([[x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0]], Object.assign({ ref: [x + 9, y0, z0] }, o(c, m)));
+        face(-w0, w0, gy, gy + 3 * k, gx[0], '#2F3B44');
+        face(-w0 * 0.3, w0 * 0.3, gy + 0.6 * k, gy + 2.4 * k, gx[0] - 0.2, '#E8A24B', MAT.light);
+        const w1 = wd(px, gy + 8 * k) * 0.98, y0 = gy + 3 * k, y1 = gy + 17 * k;
+        face(-w1, w1, y0, y1, px, '#48555F');
+        const sw = Math.min(10.5 * k, w1 * 2 / 5.6);
+        for (let i = -2; i <= 2; i++) {
+          const z = i * sw * 1.1, a = z - sw / 2, b = z + sw / 2, t = y0 + 1.6 * k, u = t + sw * 0.98; face(a, b, t, u, px - 0.25, '#0E1A22', MAT.light);
+          const f = (za, zb, ya, yb, c) => face(lerp(a, b, za), lerp(a, b, zb), lerp(t, u, ya), lerp(t, u, yb), px - 0.45, c, MAT.light);
+          if (Math.abs(i) === 2) { f(0.15, 0.85, 0.12, 0.5, '#4A9BE0'); f(0.15, 0.85, 0.5, 0.86, '#9A6433'); f(0.35, 0.65, 0.47, 0.52, '#F2C14E'); }
+          else if (i) { f(0.46, 0.52, 0.2, 0.85, '#D86AD8'); f(0.2, 0.8, 0.8, 0.84, '#5AC58A'); f(0.3, 0.42, 0.35, 0.42, '#5AC58A'); }
+          else for (let j = 0; j < 4; j++) f(0.15, [0.8, 0.6, 0.72, 0.5][j], 0.2 + j * 0.17, 0.27 + j * 0.17, ['#5AC58A', '#F3F0E8', '#5AC58A', '#F2C14E'][j]);
+        }
+        // the pedestal with the thrust levers, and the panel overhead with its rows of lit switches
+        const pw = 6 * k; box(px - 25 * k, px, fy - 14 * k, fy, -pw, pw, o('#48555F'), 'bot');
+        for (const z of [-2.2, 2.2]) { rod([px - 9 * k, fy - 14 * k, z * k], [px - 11 * k, fy - 20 * k, z * k], 0.6 * k, o(LIP), 4); box(px - 12.4 * k, px - 9.8 * k, fy - 21.4 * k, fy - 19.6 * k, (z - 1.6) * k, (z + 1.6) * k, o('#E9ECEE')); }
+        for (let i = 0; i < 3; i++) box(px - (24 - i * 3.4) * k, px - (22 - i * 3.4) * k, fy - 14.4 * k, fy - 14 * k, -4 * k, 4 * k, o(i ? '#5AC58A' : '#E8A24B', MAT.light));
+        { const a = x1 - 22 * k, b = x1 - 1, w = Math.min(9 * k + 2, half(a, yT) * 0.4), Y = (x) => sec(st, x)[0] + 3.4;
+          const q = [[a, Y(a), -w], [b, Y(b), -w], [b, Y(b), w], [a, Y(a), w]]; A(q, Object.assign({ ref: [a, Y(a) - 9, 0] }, o('#48555F')));
+          for (let i = 1; i < 6; i++) for (let j = 0; j < 6; j++) { const x = lerp(a, b, i / 6), z = lerp(-w, w, (j + 0.7) / 6.4), y = lerp(Y(a), Y(b), i / 6) + 0.25; A([[x, y, z], [x + 1, y, z], [x + 1, y, z + w * 0.14], [x, y, z + w * 0.14]], Object.assign({ ref: [x, y - 9, z] }, o((i + j) % 4 ? '#D7DEE2' : '#5AC58A', MAT.light))); } }
+        // the two pilots' seats, their control wheels, and the consoles beside them
+        const zs = Math.min(15 * k, half(x1 - 10, fy - 8 * k) * 0.5), sx0 = px - 32 * k;
+        for (const sg of [1, -1]) {
+          const z = zs * sg, w = Math.min(7 * k, zs - pw * 0.55), S1 = '#3C5A70', S2 = '#2E4759';
+          box(sx0 + 4 * k, sx0 + 13 * k, fy - 6 * k, fy, z - w * 0.6, z + w * 0.6, o(DKG), 'bot');
+          const pr = (pts, w2, c) => { const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cy = pts.reduce((a, q) => a + q[1], 0) / pts.length, r = { ref: [cx, cy, z] };
+            for (const d of [-w2, w2]) A(pts.map(([x, y]) => [x, y, z + d]), Object.assign({}, r, o(c)));
+            for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; A([[a[0], a[1], z - w2], [b[0], b[1], z - w2], [b[0], b[1], z + w2], [a[0], a[1], z + w2]], Object.assign({}, r, o(c))); } };
+          const X = (v) => sx0 + v * k, Yy = (v) => fy - v * k;
+          pr([[X(1), Yy(10)], [X(15), Yy(11.5)], [X(17), Yy(9.5)], [X(16), Yy(6.5)], [X(1), Yy(5.5)]], w, S1);
+          pr([[X(0), Yy(8)], [X(4), Yy(9.5)], [X(1.5), Yy(27)], [X(-0.5), Yy(28.5)], [X(-3), Yy(27.5)]], w, S1);
+          pr([[X(-2.6), Yy(28.5)], [X(1), Yy(28.8)], [X(0.4), Yy(35)], [X(-1), Yy(36)], [X(-3.2), Yy(35)]], w * 0.55, S2);
+          for (const d of [-1, 1]) box(X(2), X(13), Yy(16), Yy(14.6), z + d * w - 0.8 * k, z + d * w + 0.8 * k, o(DKG));
+          rod([px - 5 * k, fy, z], [px - 7 * k, fy - 17 * k, z], 0.8 * k, o('#232D35'), 5);
+          rod([px - 7 * k, fy - 17 * k, z - 4.5 * k], [px - 7 * k, fy - 17 * k, z + 4.5 * k], 0.7 * k, o('#232D35'), 5, true);
+          for (const d of [-4.5, 4.5]) rod([px - 7 * k, fy - 16.6 * k, z + d * k], [px - 7.6 * k, fy - 21 * k, z + d * k], 0.75 * k, o('#232D35'), 5, true);
+          const ci = z + sg * (w + 1.8 * k), co = Math.min(half(sx0, fy - 12 * k), half(px, fy - 12 * k)) * 0.95;
+          if (co - Math.abs(ci) > 1) box(sx0 + 2 * k, px, fy - 13 * k, fy, Math.min(ci, co * sg), Math.max(ci, co * sg), o('#5B6972'), 'bot');
+          // a wiper parked at the foot of the windscreen
+          const wp = (x, a, u) => hullAt(st, x, sg > 0 ? a : PI - a, u).p, wa = PI / 2 - 0.12; rod(wp(x2 + 1.6, wa, 0.6), wp(x1 + (x2 - x1) * 0.4, wa - 0.28, 1), 0.35, o(DARK), 4);
+        }
+      }
+      return { st, panes, build, fy, x0: x0 - 16 * k - 6, x1: x2 };
+    }
+
     // fuselage: radome, the skin (its near half peels away), the end caps
-    const F = refine(S.fus.map(([x, t, b, w]) => [x, t, b, w != null ? w : Math.min(S.hw, (b - t) / 2)])), p = S.p;
-    loft(F, 0, 28, (x, a) => {
-      const near = Math.cos(a) > 0.05 && x > S.cut[0] && x < S.cut[1];
-      if (x > S.radome) return { n: p.radome, co: '#D9DEE1', ci: IN, nl: true, tag: near ? 1 : 0, cut: near };
+    const F = (() => {
+      const st = S.fus.map(([x, t, b, w]) => [x, t, b, w != null ? w : Math.min(S.hw, (b - t) / 2)]), l = st[st.length - 1], k = st[st.length - 2], r1 = (l[2] - l[1]) / 2, r0 = (k[2] - k[1]) / 2;
+      // close a blunt nose with a round cap (not where a propeller's spinner sits)
+      const cap = r1 < 13 && !(S.props || []).some((q) => !q.z), xe = l[0] + Math.min(r1, r1 * r1 * (l[0] - k[0]) / (r0 * r0 - r1 * r1));
+      if (cap) st.push([xe, (l[1] + l[2]) / 2 - 0.02, (l[1] + l[2]) / 2 + 0.02, 0.02]);
+      const f = refine(st, cap ? xe : null);
+      // stations just where the radome, a nose door and the peeled part begin
+      for (const x of [S.radome, S.nose && S.nose[0], ...S.cut]) if (x > f[0][0] && x < f[f.length - 1][0] && !f.some((r) => Math.abs(r[0] - x) < 0.02)) { const i = f.findIndex((r) => r[0] > x); f.splice(i, 0, [x, ...sec(f, x)]); }
+      return f;
+    })(), p = S.p;
+    // the windows of the flight deck and other see-through panes, before the skin is made round them
+    const DK = S.ck ? deckPlan(S.ckOn || F, S.ck, S.dkY) : null;
+    if (DK) for (const sg of [1, -1]) for (const q of DK.panes(sg)) pane(DK.st, p.deck, q);
+    const xa = (st, pts, sg) => soften(st, onHull(st, pts, sg).filter((q, i, l) => { const a = l[(i + l.length - 1) % l.length], b = l[(i + 1) % l.length]; return Math.abs((q[0] - a[0]) * (b[1] - q[1]) - (b[0] - q[0]) * (q[1] - a[1])) > 0.02; }), 5);
+    for (const [n, pts, out, co] of S.panels || []) if (!co) for (const sg of [1, -1]) pane(F, n, xa(F, pts, sg));
+    for (const [n, x0, x1, a0, a1] of S.screen ? (Array.isArray(S.screen[0]) ? S.screen : [S.screen]) : []) pane(F, n, soften(F, [0, 1, 2, 3, 4, 5, 6].map((i) => [x0, lerp(a0, a1, i / 6)]).concat([6, 5, 4, 3, 2, 1, 0].map((i) => [x1, lerp(a0, a1, i / 6)])), 3));
+    hull(F, 72, (x, a) => {
+      const near = Math.cos(a) > 0.05 && x > S.cut[0] && x < S.cut[1], tag = near ? 1 : 0;
+      if (x > S.radome) return { n: p.radome, co: '#DFE3E5', ci: IN, tag, cut: near };
       // a nose that opens (a freighter's nose door) has its own part number
-      if (S.nose && x > S.nose[0]) return { n: S.nose[1], co: S.skin || SKIN, ci: IN, tag: near ? 1 : 0, cut: near, nl: true };
-      return { n: p.fus, co: Math.sin(a) < -0.45 ? S.skin2 || SKIN2 : S.skin || SKIN, ci: IN, tag: near ? 1 : 0, cut: near, nl: true };
+      if (S.nose && x > S.nose[0]) return { n: S.nose[1], co: S.skin || SKIN, ci: IN, tag, cut: near, m: MAT.skin };
+      return { n: p.fus, co: Math.sin(a) < -0.45 ? S.skin2 || SKIN2 : S.skin || SKIN, ci: IN, tag, cut: near, m: MAT.skin };
     });
     disc(F[0][0], F[0].slice(1), 0, 14, { n: p.apu || p.fus, co: DARK });
-    disc(F[F.length - 1][0], F[F.length - 1].slice(1), 0, 14, { n: p.radome, co: '#D9DEE1' });
-    for (const f of S.fair || []) loft(f.st, f.z, 18, (x, a) => ({ n: f.n, co: f.co || '#E2E6E3', ci: f.ci || IN, a: f.a, tag: f.peel && Math.cos(a) > 0.05 ? 1 : 0, cut: !!f.peel, nl: true }));
+    if (F[F.length - 1][3] > 1) disc(F[F.length - 1][0], F[F.length - 1].slice(1), 0, 36, { n: p.radome, co: '#DFE3E5' });
+    for (const f of S.fair || []) if (f.hull) hull(f.st, 60, (x, a) => ({ n: f.n, co: f.co, ci: f.ci || IN, tag: Math.cos(a) > 0.05 ? 1 : 0, cut: true, m: MAT.skin })); else loft(f.st, f.z, 18, (x, a) => ({ n: f.n, co: f.co || '#E2E6E3', ci: f.ci || IN, a: f.a, tag: f.peel && Math.cos(a) > 0.05 ? 1 : 0, cut: !!f.peel, nl: true }));
     // windows, doors and the flight deck windows, on both sides
     const nearTag = (sg) => (sg > 0 ? 1 : 0);
     // a rectangle with rounded corners, as a polygon in the side view
     const rrect = (x0, y0, x1, y1, rc) => { const q = []; for (const [cx, cy, a] of [[x1 - rc, y1 - rc, 0], [x0 + rc, y1 - rc, 0.5], [x0 + rc, y0 + rc, 1], [x1 - rc, y0 + rc, 1.5]]) for (let i = 0; i <= 3; i++) { const t = (a + i / 6) * PI; q.push([cx + rc * Math.cos(t), cy + rc * Math.sin(t)]); } return q; };
-    for (const w of [].concat(S.win || [])) for (const x of w.xs) for (const sg of [1, -1])
-      band(w.oval ? Array.from({ length: 16 }, (_, i) => [x + w.w / 2 + w.w / 2 * Math.cos(i * PI / 8), (w.y0 + w.y1) / 2 + (w.y1 - w.y0) / 2 * Math.sin(i * PI / 8)])
-        : rrect(x, w.y0, x + w.w, w.y1, Math.min(w.w, w.y1 - w.y0) * 0.38), sg, 0.6, { n: w.n || p.cabin, co: GLASS, nl: true, tag: nearTag(sg) });
-    for (const [n, x0, x1, y0, y1, sides] of S.doors) for (const sg of sides === 'l' ? [1] : [1, -1]) {
-      // the door: a thin dark gap round a panel a shade off the skin's colour, with rounded corners
-      band(rrect(x0 - 1, y0 - 1, x1 + 1, y1 + 1, 4), sg, 0.5, { n, co: '#7E8B93', nl: true, tag: nearTag(sg) });
-      band(rrect(x0, y0, x1, y1, 3.4), sg, 0.7, { n, co: '#E4E8EA', nl: true, tag: nearTag(sg) });
-      const xm = (x0 + x1) / 2, dw = Math.min(4, (x1 - x0) / 4);
-      A([[xm - dw, y0 + 7, 0], [xm + dw, y0 + 7, 0], [xm + dw, y0 + 15, 0], [xm - dw, y0 + 15, 0]].map(([x, y]) => onLoft(F, 0, x, y, sg, 0.9)), { n, co: GLASS, nl: true, tag: nearTag(sg), ref: [xm, (sec(F, xm)[0] + sec(F, xm)[1]) / 2, 0] });
+    // a cabin window in its light rim, and a door, on the side sg of a hull
+    const glassIn = (st, n, pts, sg) => {
+      const q = pts.map(([u, y]) => [u, angAt(st, u, y, sg)]), o = { n, tag: nearTag(sg) };
+      rim(st, q, -0.1, 0.7, 0.3, 0.12, Object.assign({ co: '#A9B4BA' }, o)); patch(st, q, 0.3, Object.assign({ co: GLASS }, o));
+    };
+    const port = (st, n, x0, y0, x1, y1, sg) => glassIn(st, n, rrect(x0, y0, x1, y1, Math.min(x1 - x0, y1 - y0) * 0.42), sg);
+    const door = (st, n, x0, x1, y0, y1, sg) => {
+      // the door: a thin dark gap round a panel a shade off the skin's colour, a round window in a rim, and the handle in
+      // its recess
+      const o = { n, tag: nearTag(sg) }, at = (pts) => pts.map(([x, y]) => [x, angAt(st, x, y, sg)]), out = onHull(st, rrect(x0, y0, x1, y1, Math.min(4, (x1 - x0) * 0.25)), sg);
+      patch(st, out, 0.3, Object.assign({ co: '#ECEFF0' }, o)); rim(st, out, -0.1, 0.8, 0.34, 0.34, Object.assign({ co: '#5F6C75', m: MAT.matte }, o));
+      const xm = (x0 + x1) / 2, dw = Math.min(3.4, (x1 - x0) / 5), h = y1 - y0, yw = y0 + h * 0.27, win = at(rrect(xm - dw, yw - dw * 1.35, xm + dw, yw + dw * 1.35, dw * 0.9));
+      rim(st, win, -0.1, 0.8, 0.5, 0.42, Object.assign({ co: '#A9B4BA' }, o)); patch(st, win, 0.5, Object.assign({ co: GLASS }, o));
+      const yh = y0 + h * 0.52, hw = Math.min(4, (x1 - x0) * 0.22), xh = x0 + (x1 - x0) * 0.3;
+      patch(st, at(rrect(xh - hw * 0.8, yh - 1.8, xh + hw * 0.8, yh + 1.8, 1)), 0.42, Object.assign({ co: '#8B979F', m: MAT.matte }, o));
+      patch(st, at(rrect(xh - hw * 0.6, yh - 0.6, xh + hw * 0.6, yh + 0.6, 0.5)), 0.9, Object.assign({ co: LIP }, o));
+    };
+    for (const w of [].concat(S.win || [])) for (const x of w.xs) for (const sg of [1, -1]) {
+      if (w.oval) glassIn(F, w.n || p.cabin, Array.from({ length: 20 }, (_, i) => [x + w.w / 2 + w.w / 2 * Math.cos(i * PI / 10), (w.y0 + w.y1) / 2 + (w.y1 - w.y0) / 2 * Math.sin(i * PI / 10)]), sg);
+      else port(F, w.n || p.cabin, x, w.y0, x + w.w, w.y1, sg);
     }
-    for (const [n, pts, out, co] of S.panels || []) for (const sg of [1, -1]) band(pts, sg, out, { n, co: co || GLASS, nl: true, tag: nearTag(sg) });
-    if (S.screen) screen(...S.screen);
-    if (S.ck) {
-      // each pane cut into small cells so that it follows the curve of the nose instead of sinking under it
-      // and each sits in a dark frame a little larger than it, as on a real flight deck
-      const ck = S.ck, cells = (x0, x1, a0, a1, kr, co) => {
-        const m = Math.ceil((x1 - x0) / 6), k = Math.ceil((a1 - a0) / 0.12);
-        for (let i = 0; i < m; i++) for (let j = 0; j < k; j++) {
-          const xa = lerp(x0, x1, i / m), xb = lerp(x0, x1, (i + 1) / m), b0 = lerp(a0, a1, j / k), b1 = lerp(a0, a1, (j + 1) / k), s0 = sec(F, xa), s1 = sec(F, xb);
-          A([rp(xa, s0, b0, 0, kr), rp(xb, s1, b0, 0, kr), rp(xb, s1, b1, 0, kr), rp(xa, s0, b1, 0, kr)], { n: p.deck, co, nl: true, ref: [xa, (s0[0] + s0[1]) / 2, 0] });
-        }
-      };
-      const pane = (x0, x1, a0, a1) => { cells(x0 - 1.4, x1 + 1.4, a0 - 0.045, a1 + 0.045, 1.006, '#2A3540'); cells(x0, x1, a0, a1, 1.012, GLASS); };
-      pane(ck[0], ck[1], 0.45, 0.8); pane(ck[0], ck[1], PI - 0.8, PI - 0.45);
-      for (const [a0, a1] of [[-0.78, -0.3], [-0.24, 0.24], [0.3, 0.78]]) pane(ck[1] + 2, ck[2], PI / 2 + a0, PI / 2 + a1);
+    for (const [n, x0, x1, y0, y1, sides] of S.doors) for (const sg of sides === 'l' ? [1] : [1, -1]) door(F, n, x0, x1, y0, y1, sg);
+    for (const [n, pts, out, co] of S.panels || []) if (co) for (const sg of [1, -1]) {
+      const q = onHull(F, pts, sg), o = { n, tag: nearTag(sg) };
+      patch(F, q, 0.2, Object.assign({ co }, o), PANES.filter((k) => k.st === F && k.n === n && inside(q, ...[0, 1].map((j) => k.pts.reduce((a, r) => a + r[j], 0) / k.pts.length))).map((k) => k.pts));
+      rim(F, q, -0.1, 0.8, 0.24, 0.24, Object.assign({ co: '#5F6C75', m: MAT.matte }, o));
     }
+    glaze();
+    if (DK) DK.build();
     // inside: the cabin floor, seats, holds, galleys and bays, the flight deck, the pressure bulkhead
     for (const dk of S.decks || [{ floor: S.floor, seats: S.seats }]) {
       const fl = dk.floor, cn = dk.n || p.cabin, xs = []; for (let x = fl.x0; x < fl.x1; x += 30) xs.push(x); xs.push(fl.x1);
@@ -3221,7 +3385,12 @@ const H3D = (() => {
         }
       }
     }
-    for (const [n, x0, x1, y0, y1, z0, z1, co] of S.boxes) box(x0, x1, y0, y1, z0, z1, { n, co });
+    for (const [n, x0, x1, y0, y1, z0, z1, co] of S.boxes) {
+      // the flight deck has its own seats and panel, and what lies under its floor stays under it
+      if (DK && n === p.deck) continue;
+      const y = DK && x1 > DK.x0 && x0 < DK.x1 && y0 < DK.fy + 1.5 && y1 > DK.fy + 3 ? DK.fy + 1.5 : y0;
+      box(x0, x1, y, y1, z0, z1, { n, co });
+    }
     if (S.bh) disc(S.bh.x, sec(F, S.bh.x), 0, 20, { n: S.bh.n, co: '#A7B8C2' }, 0.97);
     // wings, with the fuel tank inside the left one
     const wat = S.wing ? surf(S.wing) : null;
@@ -3312,10 +3481,14 @@ const H3D = (() => {
       }
     }
     // lights, antennas, pitot tubes, extras
-    for (const [n, x, y, z, co, host] of S.lights) box(x - 2.5, x + 2.5, y - 2.5, y + 2.5, z - 2.5, z + 2.5, { n, co, host, nl: true });
+    for (const [n, x, y, z, co, host] of S.lights) {
+      // a round lamp
+      const sm = ++smN, P = (i, k) => { const a = i / 5 * PI, b = k / 10 * 2 * PI; return [x + 2.6 * Math.cos(a), y - 2.6 * Math.sin(a) * Math.cos(b), z + 2.6 * Math.sin(a) * Math.sin(b)]; };
+      for (let i = 0; i < 5; i++) for (let k = 0; k < 10; k++) A([P(i, k), P(i + 1, k), P(i + 1, k + 1), P(i, k + 1)], { n, co, host, nl: true, sm, m: MAT.light, ref: [x, y, z] });
+    }
     for (const pts of S.ant) plate(pts, 0, 1.2, { n: p.ant, co: LIP });
-    if (S.pitot) { const [x0, x1, y] = S.pitot; for (const sg of [1, -1]) { const z = onLoft(F, 0, x0 + 4, y, sg, 0)[2]; box(x0, x1, y - 1, y + 1, Math.min(z, z + 3 * sg), Math.max(z, z + 3 * sg), { n: p.pitot, co: DARK, nl: true }); } }
-    if (S.extra) S.extra({ A, box, plate, decal, F, sec, rp, onLoft, wheel, rod, band });
+    if (S.pitot) { const [x0, x1, y] = S.pitot; for (const sg of [1, -1]) { const z = onLoft(F, 0, x0 + 3, y, sg, 0)[2], o = { n: p.pitot, co: LIP }; rod([x0 + 1, y, z - sg], [x0 + 4, y, z + 3.2 * sg], 0.9, o, 5); rod([x0 + 3.4, y, z + 3.2 * sg], [x1, y, z + 3.2 * sg], 0.8, o, 5, true); } }
+    if (S.extra) S.extra({ A, box, plate, decal, F, sec, rp, onLoft, wheel, rod, band, port, door });
 
     const anch = {}; for (const k in S.anch) { const w = W(S.anch[k]); anch[k] = [w, exOf({ n: +k }, w)]; }
     const TAG = {}, open = {}, low = {};
@@ -3342,7 +3515,7 @@ const H3D = (() => {
       hw: 47, radome: 926, cut: [64, 926],
       win: { xs, y0: 202, y1: 212, w: 7 },
       doors: [[6, 812, 832, 188, 234, 'b'], [10, 214, 233, 186, 230, 'b'], [9, 498, 510, 197, 221, 'b'], [9, 516, 528, 197, 221, 'b']],
-      ck: [874, 900, 919],
+      ck: [874, 900, 919], dkY: 238,
       floor: { x0: 204, x1: 900, y: 238 },
       seats: { x0: 270, x1: 790, pitch: 19, h: 26, blocks: [[9, 43], [-43, -9]] },
       boxes: [[8, 237, 262, 190, 238, -26, 26, BOX], [11, 718, 812, 241, 262, -22, 22, HOLDC], [12, 262, 388, 241, 262, -22, 22, HOLDC],
@@ -3390,7 +3563,7 @@ const H3D = (() => {
       hw: 40.5, radome: 932, cut: [60, 932],
       win: { xs, y0: 210, y1: 218, w: 4.5 },
       doors: [[6, 844, 860, 203, 233, 'b'], [9, 712, 728, 203, 233, 'b'], [9, 402, 418, 203, 233, 'b'], [10, 220, 236, 203, 233, 'b']],
-      ck: [880, 904, 923],
+      ck: [880, 904, 923], dkY: 238,
       floor: { x0: 200, x1: 910, y: 238 },
       seats: { x0: 248, x1: 836, pitch: 11, h: 15, blocks: [[-9.3, 9.3], [16.3, 34.9], [-34.9, -16.3]], skip: DOORS.map((d) => [d - 12, d + 10]) },
       boxes: [[7, 790, 836, 197, 206, -24, 24, BOX], [11, 640, 830, 242, 267, -20, 20, HOLDC], [12, 300, 420, 242, 267, -20, 20, HOLDC], [13, 250, 296, 244, 262, -18, 18, HOLDC],
@@ -3442,7 +3615,7 @@ const H3D = (() => {
       hw: 45, radome: 928, cut: [62, 928],
       win: { xs, y0: 207, y1: 220, w: 9 },
       doors: [[19, 242, 266, 196, 246, 'l'], [6, 814, 850, 196, 244, 'l']],
-      ck: [872, 898, 921],
+      ck: [872, 898, 921], dkY: 240,
       floor: { x0: 180, x1: 900, y: 240 },
       seats: { x0: 296, x1: 790, pitch: 25, h: 34, blocks: [[7, 36], [-36, -7]] },
       boxes: [[20, 184, 234, 204, 240, -30, 30, HOLDC], [0, 814, 866, 198, 240, -30, 30, HOLDC], [4, 885, 923, 240, 262, -20, 20, RACK], [26, 112, 134, 206, 215, -5, 5, ORANGE],
@@ -3493,7 +3666,7 @@ const H3D = (() => {
       // two rows of windows and doors: the main deck and the upper deck
       win: [{ xs, y0: 216, y1: 224, w: 4.5, n: 7 }, { xs: ux, y0: 182, y1: 190, w: 4.5, n: 6 }],
       doors: MAIN.map((d) => [9, d - 8, d + 8, 210, 238, 'b']).concat(UP.map((d) => [9, d - 8, d + 8, 176, 202, 'b'])),
-      ck: [880, 904, 926],
+      ck: [880, 904, 926], dkY: 226,
       decks: [{ n: 7, floor: { x0: 204, x1: 874, y: 242 }, seats: { x0: 238, x1: 800, pitch: 11, h: 15, blocks: [[-11, 11], [17, 37], [-37, -17]], skip: MAIN.map((d) => [d - 12, d + 10]).concat([[804, 850]]) } },
         { n: 6, floor: { x0: 270, x1: 850, y: 206 }, seats: { x0: 302, x1: 826, pitch: 11, h: 15, blocks: [[-8, 8], [14, 30], [-30, -14]], skip: UP.map((d) => [d - 12, d + 10]) } }],
       boxes: [[10, 640, 820, 248, 274, -20, 20, HOLDC], [11, 296, 420, 248, 274, -20, 20, HOLDC], [12, 246, 292, 250, 270, -18, 18, HOLDC],
@@ -3547,7 +3720,7 @@ const H3D = (() => {
       win: { xs, y0: 224, y1: 233, w: 5 },
       // the forward door, on the left only, and the two overwing exits on each side
       doors: [[6, 831, 849, 214, 250, 'l'], [8, 514, 526, 220, 238, 'b'], [8, 542, 554, 220, 238, 'b']],
-      ck: [880, 902, 926],
+      ck: [880, 902, 926], dkY: 247,
       floor: { x0: 232, x1: 900, y: 247 },
       seats: { x0: 412, x1: 826, pitch: 14, h: 20, blocks: [[5, 27], [-27, -5]], skip: [[506, 560]] },
       boxes: [[9, 640, 810, 251, 268, -18, 18, HOLDC], [10, 348, 432, 251, 268, -18, 18, HOLDC], [4, 880, 916, 250, 266, -16, 16, RACK],
@@ -3599,7 +3772,7 @@ const H3D = (() => {
       // the cabin door with its window, the rear side window, and the windscreen curved over the top of the nose
       panels: [[10, [[660, 122], [748, 122], [748, 252], [660, 252]], 0.6, '#E4E9EB'], [10, [[664, 128], [716, 128], [744, 164], [744, 172], [664, 172]], 0.9],
         [9, [[590, 130], [652, 128], [652, 172], [600, 172]], 0.9]],
-      screen: [8, 740, 791, PI / 2 - 1.05, PI / 2 + 1.05],
+      screen: [8, 753, 791, PI / 2 - 1.05, PI / 2 + 1.05],
       boxes: [[4, 812, 890, 186, 232, -30, 30, '#6C7A84'], ...[0, 1, 2, 3].map((i) => [4, 820 + i * 18, 832 + i * 18, 178, 190, -36, 36, '#8E9CA5']),
         [5, 846, 858, 250, 262, 16, 24, '#6C7A84'], [7, 756, 774, 166, 196, -46, 46, DARK],
         [9, 600, 790, 238, 242, -42, 42, FLOOR], [9, 668, 720, 224, 238, 6, 40, SEAT], [9, 668, 720, 224, 238, -40, -6, SEAT], [9, 664, 676, 176, 224, 6, 40, SEATB], [9, 664, 676, 176, 224, -40, -6, SEATB],
@@ -3621,7 +3794,7 @@ const H3D = (() => {
       gear: [{ n: 20, mirror: true, x: [630], y: 300, r: 16, w: 12, zs: [148] }, { n: 19, x: [870], y: 302, r: 14, w: 10, zs: [0], strut: [866, 873, 248, 300, 0] }],
       lights: [[26, 140, 47, 0, RED], [27, 736, 104, 551, RED, 12], [27, 736, 104, -551, GREEN, 12], [27, 110, 192, 0, WHITE, 11]],
       ant: [[[520, 129], [530, 108], [535, 108], [530, 129]], [[520, 256], [525, 266], [529, 266], [527, 256]]],
-      extra: ({ A, decal, F, sec }) => {
+      extra: ({ A, band, F, sec }) => {
         // wheel fairings: a teardrop round each main wheel and the nose wheel, down past the axle, open below for the tyre
         for (const [x, y, z, r, w, n] of [[630, 300, 148, 16, 12, 20], [630, 300, -148, 16, 12, 20], [870, 302, 0, 14, 10, 19]]) {
           const L = r * 3.8, st = [[x - L * 0.6, 0.2], [x - L * 0.35, 0.8], [x, 1], [x + L * 0.25, 0.92], [x + L * 0.42, 0.4]];
@@ -3650,7 +3823,7 @@ const H3D = (() => {
             const [x0, y0] = bz(i / 30), [x1, y1] = bz((i + 1) / 30);
             // not over the door, and not where the stripe runs off the bottom of the slim tail cone
             if (x0 > 650 && x1 < 760 || x1 > 935 || y0 > sec(F, x0)[1] - 6 || y1 > sec(F, x1)[1] - 6) continue;
-            decal(F, 0, [[x0, y0 - 3.5], [x1, y1 - 3.5], [x1, y1 + 3.5], [x0, y0 + 3.5]], sg, { n: 11, co: '#C4472D', nl: true, tag });
+            band([[x0, y0 - 3.5], [x1, y1 - 3.5], [x1, y1 + 3.5], [x0, y0 + 3.5]], sg, 0.4, { n: 11, co: '#C4472D', tag });
           }
         }
       },
@@ -3715,9 +3888,9 @@ const H3D = (() => {
         { n: 14, z: 0, co: '#F7F5EF', st: [[190, 197, 209, 6], [300, 190, 212, 10], [440, 178, 222, 16], [560, 166, 232, 24]] }],
       doors: [],
       // the windscreen and the windows, the sliding door
-      panels: [[9, [[842, 156], [872, 166], [898, 200], [860, 204], [838, 180]], 0.9], [8, [[796, 158], [832, 160], [832, 204], [796, 204]], 0.9],
+      panels: [[9, [[839, 163], [857, 169], [858, 206], [839, 206]], 0.9], [8, [[796, 158], [832, 160], [832, 204], [796, 204]], 0.9],
         [12, [[660, 156], [760, 156], [760, 262], [660, 262]], 0.6, '#E4E9EB'], [12, [[676, 168], [744, 168], [744, 206], [676, 206]], 0.9], [11, [[604, 168], [648, 168], [648, 206], [604, 206]], 0.9]],
-      screen: [9, 860, 898, PI / 2 - 1, PI / 2 + 1],
+      screen: [[9, 863, 899, PI / 2 - 1.05, PI / 2 - 0.045], [9, 863, 899, PI / 2 + 0.045, PI / 2 + 1.05]],
       decks: [{ n: 11, floor: { x0: 570, x1: 870, y: 256 }, seats: { x0: 600, x1: 760, pitch: 40, h: 34, blocks: [[5, 30], [-30, -5]] } }],
       boxes: [[5, 594, 634, 126, 148, 6, 26, '#6C7A84'], [5, 594, 634, 126, 148, -26, -6, '#6C7A84'], [4, 636, 700, 122, 150, -20, 20, '#8E9CA5'],
         [6, 752, 764, 126, 146, 8, 26, DARK], [6, 752, 764, 126, 146, -26, -8, DARK], [7, 572, 590, 130, 142, 14, 30, DARK], [7, 572, 590, 130, 142, -30, -14, DARK],
@@ -3775,7 +3948,7 @@ const H3D = (() => {
         [390, 176, 288], [790, 176, 288], [820, 178.4, 288], [840, 181.7, 285.9], [860, 191.2, 277.1], [872, 203.2, 265.6], [879, 217.8, 252], [880.5, 230, 240]],
       hw: 53, radome: 868, cut: [112, 868],
       doors: [[4, 790, 812, 214, 270, 'l'], [10, 410, 432, 202, 270, 'b']],
-      ck: [826, 852, 872],
+      ck: [826, 852, 872], dkY: 240,
       // the lower "eyebrow" windows under the flight deck windscreen
       panels: [[2, [[844, 234], [858, 232], [860, 246], [846, 248]], 0.9]],
       decks: [{ n: 6, floor: { x0: 396, x1: 800, y: 276 } }],
@@ -3829,7 +4002,7 @@ const H3D = (() => {
       hw: 44, radome: 999, cut: [276, 866],
       win: { xs: [500, 560, 700], y0: 212, y1: 222, w: 10, n: 10 },
       doors: [[11, 752, 782, 212, 270, 'l']],
-      ck: [800, 826, 852],
+      ck: [800, 826, 852], dkY: 250,
       decks: [{ n: 10, floor: { x0: 330, x1: 800, y: 250 } }],
       // seats along the cabin walls, the cockpit, and the fuel in the sponsons
       boxes: [...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => [1, -1].flatMap((sg) => [[10, 470 + i * 34, 480 + i * 34, 236, 250, Math.min(22 * sg, 31 * sg), Math.max(22 * sg, 31 * sg), '#B5523B'],
@@ -3879,7 +4052,7 @@ const H3D = (() => {
   // drawing x across, drawing y down, z towards whoever looks at the drawing. Plain world axes: [x - cx, cy - y, z].
   function kit(cx, cy, ex) {
     const exOf = (o, c) => { const e = ex[o.host || o.n]; return !e ? [0, 0, 0] : typeof e === 'function' ? e(c) : e; };
-    const { polys, add } = builder(exOf);
+    const { polys, add, smooth } = builder(exOf);
     const W = (p) => [p[0] - cx, cy - p[1], p[2]];
     const A = (pts, o) => add(pts.map(W), Object.assign({}, o, { ref: o.ref ? W(o.ref) : null }));
     // a polygon of the drawing pushed out from z0 to z1
@@ -3916,6 +4089,7 @@ const H3D = (() => {
       const TAG = {}, open = {}, low = {};
       for (const q of polys) { if (q.cap) continue; if (!q.tag) open[q.n0] = 1; else low[q.n0] = Math.min(low[q.n0] || 99, q.tag); }
       for (const k in low) if (!open[k]) TAG[k] = low[k];
+      smooth();
       return Object.assign({ polys, anch, tag: TAG, maxPeel: 1, T: T || [0, 0, 0], sp: 0.3 }, cam);
     }
     return { A, prism, bx, at, tube, rod, ring, done };
@@ -3932,10 +4106,14 @@ const H3D = (() => {
     const PANEL = '#F5F3EE', BIN = '#E9ECEE', INSUL = '#E2CF8F', LAMP = '#F2C14E', PIPE = '#3A6E8F', WIRE = '#3A4650', ULD = '#C9D3DA';
     const frames = []; for (let z = Z0 + 12.5; z < Z1; z += 25) frames.push(z);
     // the shell: skin (peels away with the windows, blankets, sidewalls and liner), frames, stringers
-    tube(CX, CY, 140, 0, 360, Z0, Z1, 48, { n: 1, co: SKIN, ci: IN, tag: 1 });
+    tube(CX, CY, 140, 0, 360, Z0, Z1, 96, { n: 1, co: SKIN, ci: IN, tag: 1, sm: 1, nl: true });
     for (const [a0, a1] of [[184.1, 195.7], [344.3, 355.9]]) for (const z of frames.slice(0, -1).map((f) => f + 12.5)) {
       const p = (r, a, dz) => [...at(CX, CY, r, a), z + dz];
-      A([p(140.6, a0, -6), p(140.6, a1, -6), p(140.6, a1, 6), p(140.6, a0, 6)], { n: 4, co: GLASS, nl: true, tag: 1, ref: [CX, CY, z] });
+      // curved like the skin, with rounded corners, in a light rim
+      for (const [r, w, d, co, sm] of [[140.4, 7, 0.6, '#A9B4BA', 30], [140.7, 6, 0, GLASS, 31]]) for (let i = 0; i < 16; i++) {
+        const A0 = a0 - d, A1 = a1 + d, L = (k) => { const t = k / 16, e = Math.max(0, Math.abs(t - 0.5) - 0.38) / 0.12; return [lerp(A0, A1, t), w * (0.55 + 0.45 * Math.sqrt(1 - e * e))]; }, [u, wu] = L(i), [v, wv] = L(i + 1);
+        A([p(r, u, -wu), p(r, v, -wv), p(r, v, wv), p(r, u, wu)], { n: 4, co, sm, nl: true, tag: 1, ref: [CX, CY, z] });
+      }
       A([p(115.4, a0 + 0.5, -5), p(115.4, a1 - 0.5, -5), p(115.4, a1 - 0.5, 5), p(115.4, a0 + 0.5, 5)], { n: 4, co: '#9FBCCB', nl: true, tag: 1, ref: [CX, CY, z] });
     }
     tube(CX, CY, 124.5, 0, 360, Z0, Z1, 40, { n: 5, co: INSUL, ci: INSUL, tag: 1 });
@@ -4008,20 +4186,20 @@ const H3D = (() => {
     // the nose around the flight deck: a rounded, boxy section (a superellipse) at each station [z, half-width, top, bottom],
     // narrowing to the tip. a is the angle round the section in degrees, 0 on top, positive to the right.
     const ST = [[90, 470, -40, 420], [-60, 470, -40, 420], [-120, 450, -20, 415], [-170, 400, 30, 405], [-220, 330, 90, 390], [-270, 230, 150, 370], [-310, 120, 210, 340], [-332, 40, 255, 300]];
-    const stAt = (z) => { let i = 1; while (i < ST.length - 1 && ST[i][0] > z) i++; const a = ST[i - 1], b = ST[i], u = Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0]))); return [1, 2, 3].map((j) => lerp(a[j], b[j], u)); };
+    const SR = refine(ST.slice().reverse()).reverse(), stAt = (z) => { let i = 1; while (i < SR.length - 1 && SR[i][0] > z) i++; const a = SR[i - 1], b = SR[i], u = Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0]))); return [1, 2, 3].map((j) => lerp(a[j], b[j], u)); };
     const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.77);
     const NP = (z, a, k) => { const [hw, yt, yb] = stAt(z), yc = (yt + yb) / 2, b = (yb - yt) / 2, r = a * PI / 180; k = k || 1; return [CX + hw * k * sp(Math.sin(r)), yc - b * k * sp(Math.cos(r)), z]; };
     // windows in the grid of the skin: [z front, z back, angle from, angle to] on the right, mirrored on the left
     const WINS = [[1, -212, -160, 7.5, 37.5], [2, -150, -100, 45, 75], [2, -90, -45, 52.5, 75]];
-    const zs = [...new Set(ST.map((s) => s[0]).concat(WINS.flatMap((w) => [w[1], w[2]])).concat(Array.from({ length: 29 }, (_, i) => 90 - 15 * i)))].filter((z) => z >= -332).sort((a, b) => b - a);
+    const zs = [...new Set(ST.map((s) => s[0]).concat(WINS.flatMap((w) => [w[1], w[2]])).concat(Array.from({ length: 72 }, (_, i) => 90 - 6 * i)))].filter((z) => z >= -332).sort((a, b) => b - a);
     const glassAt = (zm, am) => { for (const [n, z0, z1, a0, a1] of WINS) if (zm > z0 && zm < z1 && Math.abs(am) > a0 && Math.abs(am) < a1) return n; return 0; };
-    const SKIN0 = { n: 0, co: SKIN, ci: LINING, tag: 1, nl: true };
-    for (let i = 1; i < zs.length; i++) for (let j = 0; j < 48; j++) {
-      const z0 = zs[i - 1], z1 = zs[i], a0 = -180 + j * 7.5, a1 = a0 + 7.5, g = glassAt((z0 + z1) / 2, (a0 + a1) / 2);
-      const o = g ? { n: g, co: '#9DBBD0', a: 0.5, tag: 1, nl: true } : SKIN0;
+    const SKIN0 = { n: 0, co: SKIN, ci: LINING, tag: 1, nl: true, sm: 1 };
+    for (let i = 1; i < zs.length; i++) for (let j = 0; j < 144; j++) {
+      const z0 = zs[i - 1], z1 = zs[i], a0 = -180 + j * 2.5, a1 = a0 + 2.5, g = glassAt((z0 + z1) / 2, (a0 + a1) / 2);
+      const o = g ? { n: g, co: '#9DBBD0', a: 0.5, tag: 1, nl: true, sm: 1 } : SKIN0;
       A([NP(z0, a0), NP(z1, a0), NP(z1, a1), NP(z0, a1)], Object.assign({ ref: [CX, (stAt((z0 + z1) / 2)[1] + stAt((z0 + z1) / 2)[2]) / 2, (z0 + z1) / 2] }, o));
     }
-    { const r = []; for (let j = 0; j < 48; j++) r.push(NP(-332, -180 + j * 7.5)); A(r, { n: 0, co: '#D9DEE1', tag: 1, nl: true, ref: [CX, 277, 0] }); }
+    { const r = []; for (let j = 0; j < 144; j++) r.push(NP(-332, -180 + j * 2.5)); A(r, { n: 0, co: '#D9DEE1', tag: 1, nl: true, ref: [CX, 277, 0] }); }
     // the floor, wipers on the windshield, the standby compass on the inside of the centre post
     A([[60, 340, -110], [940, 340, -110], [940, 340, 90], [60, 340, 90]], { n: 0, co: '#3A4650', ref: [500, 300, 0] });
     for (const s of [1, -1]) { const p = (z, k) => NP(z, s * 22, k), q0 = p(-164, 1.01), q1 = p(-206, 1.01); A([[q0[0] - 1.5, q0[1], q0[2]], [q1[0] - 1.5, q1[1], q1[2]], [q1[0] + 1.5, q1[1], q1[2]], [q0[0] + 1.5, q0[1], q0[2]]], { n: 3, co: DARK, nl: true, tag: 1 }); }
@@ -4104,7 +4282,7 @@ const H3D = (() => {
       win: { n: 4, xs: [554, 586, 618, 650, 682, 714, 746], y0: 224, y1: 240, w: 12, oval: true },
       // the airstair door at the front on the left, and an overwing exit on each side
       doors: [[3, 800, 822, 214, 262, 'l'], [9, 532, 546, 220, 240, 'b']],
-      ck: [848, 870, 890],
+      ck: [848, 870, 890], dkY: 252,
       decks: [{ n: 5, floor: { x0: 380, x1: 842, y: 258 }, seats: { x0: 580, x1: 700, pitch: 36, h: 22, blocks: [[7, 24], [-24, -7]] } }],
       // the galley by the door, a sofa, the toilet and the baggage compartment at the back, the APU in the tail cone
       boxes: [[6, 768, 794, 224, 258, -22, -4, BOX], [5, 484, 534, 246, 258, -24, -10, SEAT], [5, 484, 534, 234, 246, -24, -20, SEATB],
@@ -4158,6 +4336,7 @@ const H3D = (() => {
       fus: [[61, 213.2, 226.4], [70, 210.7, 227.9], [85, 207.5, 230.6], [110, 203.8, 235.7], [150, 200, 244.8], [200, 197.6, 256.6], [230, 197, 263.4], [260, 197, 269.6],
         [320, 197, 278.6], [345, 197, 280], [870, 197, 280], [886, 199.5, 279.6], [900, 202.5, 279.4], [920, 205.5, 276.8], [935, 208, 272.3], [946, 212, 265.6],
         [952, 222, 256.3], [955.5, 235, 246]],
+      ck: [888, 907, 926], ckOn: H, dkY: 203,
       hw: 41.5, radome: 937, nose: [886, 3], cut: [62, 937],
       // the side cargo door behind the wing, on the left
       doors: [[12, 236, 292, 200, 244, 'l']],
@@ -4180,7 +4359,7 @@ const H3D = (() => {
         [4, 884, 892, 200, 206, -14, -8, DARK], [4, 884, 892, 200, 206, 8, 14, DARK]],
       bh: { x: 207, n: 32 },
       fair: [{ n: 21, z: 0, peel: true, st: [[420, 262, 276, 30], [440, 262, 288, 52], [480, 262, 293, 62], [620, 262, 293, 62], [656, 262, 288, 52], [672, 262, 276, 30]] },
-        { n: 13, z: 0, peel: true, co: SKIN, st: H }],
+        { n: 13, z: 0, hull: true, co: SKIN, st: H }],
       wing: { st: planform([10, 160], LE, TE, conv, k, [44, 491, 262, 220], [16, 5]), br: [16, 20, 22, 44, 56, 104, 108, 140, 156].map(Z), tank: { z0: Z(16), z1: Z(140), n: 26 }, tip: { n: 14, co: WINGC },
         part: (z, u, up, sg) => {
           if (u < 0.12) return span(Z(20), Z(44), z) || span(Z(56), Z(156), z) ? { n: 22, co: SURF } : { n: 14, co: WINGC };
@@ -4199,15 +4378,12 @@ const H3D = (() => {
         { n: 5, x: [873], y: 306, r: 9, w: 6, zs: [-6, 6], strut: [870, 876, 276, 306, 0] }],
       lights: [[33, 520, 194, 0, RED], [33, 700, 283, 0, RED], [34, 352, 221, 494, RED, 14], [34, 352, 221, -494, GREEN, 14], [34, 58, 219, 0, WHITE, 31]],
       ant: [],
-      extra: ({ A, band, rod }) => {
-        // the flight deck windows on the front of the hump, the upper deck windows and the crew door
+      extra: ({ port, door, rod }) => {
+        // the upper deck windows and the crew door
         for (const sg of [1, -1]) {
-          band([[896, 174], [912, 179], [913, 187], [896, 184]], sg, 0.6, { n: 2, co: GLASS, nl: true }, H);
-          band([[916, 183], [926, 189], [928, 197], [917, 192]], sg, 0.6, { n: 2, co: GLASS, nl: true }, H);
-          for (const x of [760, 790, 820]) band([[x, 176], [x + 4.5, 176], [x + 4.5, 184], [x, 184]], sg, 0.6, { n: 6, co: GLASS, nl: true, tag: sg > 0 ? 1 : 0 }, H);
+          for (const x of [760, 790, 820]) port(H, 6, x, 175, x + 5, 184.5, sg);
         }
-        band([[848, 170], [862, 170], [862, 194], [848, 194]], 1, 0.6, { n: 6, co: '#C3CCD2', nl: true, tag: 1 }, H);
-        band([[852, 174], [858, 174], [858, 181], [852, 181]], 1, 0.9, { n: 6, co: GLASS, nl: true, tag: 1 }, H);
+        door(H, 6, 847, 863, 169.5, 194, 1);
         // the 9 g barrier net across the front of the main deck
         for (const z of [-28, -14, 0, 14, 28]) rod([872, 200, z], [872, 246, z], 0.8, { n: 11, co: NET }, 4);
         for (const y of [206, 216, 226, 236]) rod([872, y, -30], [872, y, 30], 0.8, { n: 11, co: NET }, 4);
@@ -4311,14 +4487,32 @@ const H3D = (() => {
   }
 
   const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, bizjet, freighter, fighter, trainer, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
-  const model = (id) => { if (!BUILT[id]) { const M = MODELS[id](); M.turns = M.polys.some((q) => q.rot); BUILT[id] = M; } return BUILT[id]; };
-  const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {}, tm: 0, rotors: true, loop: false, t0: 0 };
+  const model = (id) => { if (!BUILT[id]) { const M = MODELS[id](); M.turns = M.polys.some((q) => q.rot); M.id = id; BUILT[id] = M; } return BUILT[id]; };
+  const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {}, tm: 0, rotors: true, loop: false, t0: 0, vy: 0, vp: 0, zt: 1, held: false, gliding: false, lite: 0, ms: 16 };
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   // the propellers and rotors turn slowly while the model is on screen and the page is visible
   function tick(t) {
     if (!V.cv || !V.cv.isConnected || !V.M || !V.M.turns || !V.rotors || document.hidden) { V.loop = false; return; }
-    V.tm += Math.min(0.05, Math.max(0, (t - V.t0) / 1000)); V.t0 = t; draw(); requestAnimationFrame(tick);
+    pace(t - V.t0); V.tm += Math.min(0.05, Math.max(0, (t - V.t0) / 1000)); V.t0 = t; draw(); requestAnimationFrame(tick);
   }
+  // a device that cannot keep up draws without the mirror image, and then at a lower resolution
+  function pace(ms) {
+    if (ms <= 0 || ms > 250) return;
+    V.ms = (V.ms || 16) * 0.92 + ms * 0.08; if (V.ms > 34 && (V.lite || 0) < 2) { V.lite = (V.lite || 0) + 1; V.ms = 16; size(); }
+  }
+  // after a flick the model turns on and slows down, and zooming glides to its new size
+  function glide() {
+    if (V.gliding || STILL) return; V.gliding = true; let last = performance.now();
+    const step = (t) => {
+      const cv = V.cv, dt = Math.min(50, Math.max(1, t - last)); last = t; if (!cv || !cv.isConnected) { V.gliding = false; return; }
+      pace(dt); const k = Math.exp(-dt / 260);
+      if (!V.held) { V.yaw += V.vy * dt; V.pitch = Math.max(-0.25, Math.min(1.45, V.pitch + V.vp * dt)); V.vy *= k; V.vp *= k; }
+      V.zoom *= Math.pow(V.zt / V.zoom, 1 - Math.exp(-dt / 90)); draw();
+      if (Math.abs(V.vy) + Math.abs(V.vp) > 2e-5 || Math.abs(V.zt / V.zoom - 1) > 0.002) requestAnimationFrame(step); else { V.vy = V.vp = 0; V.zoom = V.zt; V.gliding = false; redraw(); }
+    };
+    requestAnimationFrame(step);
+  }
+  const zoomTo = (z, now) => { V.zt = Math.max(0.6, Math.min(5, z)); if (now || STILL) { V.zoom = V.zt; redraw(); } else glide(); };
   function turnOn() { if (!V.loop && V.cv && V.M && V.M.turns && V.rotors && !document.hidden) { V.loop = true; V.t0 = performance.now(); requestAnimationFrame(tick); } }
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', turnOn);
   const hidden = (n) => V.M.tag[n] && V.M.tag[n] <= V.peel;
@@ -4345,7 +4539,7 @@ const H3D = (() => {
   const Z6 = [0, 0, 0, 0, 0, 0];
   function meshes(M) {
     const fill = [], caps = [], holes = [], lines = [];
-    const put = (arr, p, q, n) => { n = n || q.n; arr.push(p[0], p[1], p[2], n[0], n[1], n[2], ...q.co, ...q.ci, q.n0, q.tag, ...q.ex, ...(q.rot || Z6)); };
+    const put = (arr, p, q, n) => { n = n || q.n; arr.push(p[0], p[1], p[2], n[0], n[1], n[2], ...q.co, ...q.ci, q.n0, q.tag + matOf(q) * 0.06, ...q.ex, ...(q.rot || Z6)); };
     for (const q of M.polys) {
       const ix = q.p.map((v, i) => i); if (q.flip) ix.reverse();
       const arr = q.a < 1 ? caps : fill, P = (i) => q.p[ix[i]], N = (i) => q.vn && q.vn[ix[i]];
@@ -4356,36 +4550,69 @@ const H3D = (() => {
     return { fill, caps, holes, lines };
   }
   // a blade with an axis (ra) turns about its centre (rc) by tm times the axis's length
-  const VS = 'attribute vec3 p,n,co,ci,e,rc,ra;attribute vec2 m;uniform mat4 M;uniform mat3 Rv;uniform float spread,gy,shd,tm;varying vec3 vn,vco,vci;varying vec2 vm;'
+  // mir: the mirror image in the polished floor at height gy; shd: flattened onto the floor, for the shadow
+  const VS = 'attribute vec3 p,n,co,ci,e,rc,ra;attribute vec2 m;uniform mat4 M;uniform float spread,gy,shd,mir,tm;varying vec3 vn,vco,vci,vp,vl;varying vec2 vm;'
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
     + 'void main(){vec3 pp=p,nr=n;float s=length(ra);if(s>0.){vec3 k=ra/s;pp=rc+rt(p-rc,k,tm*s);nr=rt(n,k,tm*s);}'
-    + 'vec3 q=pp+e*spread;if(shd>.5){float d=max(0.,q.y-gy);q.x-=d*.12;q.z-=d*.18;q.y=gy;}gl_Position=M*vec4(q,1.);vn=Rv*nr;vco=co/255.;vci=ci/255.;vm=m;}';
-  // The light, as in Let's fly!: a key light from over the viewer's shoulder (it turns with the view, so the side you
-  // look at is lit), soft light from the blue sky above and warm light bounced up from the ground (these follow the
-  // model's own up, so it is lit like an aircraft outdoors), a gentle shine on the outer skin, and the sky mirrored in
-  // the paint at a glancing angle and, much more, in the windows (fixc.a 2: glass).
+    + 'vec3 q=pp+e*spread;vp=q;vl=p;if(shd>.5){float d=max(0.,q.y-gy);q.x-=d*.12;q.z-=d*.18;q.y=gy;}if(mir>.5)q.y=2.*gy-q.y;gl_Position=M*vec4(q,1.);vn=nr;vco=co/255.;vci=ci/255.;vm=m;}';
+  // The light. Everything is worked out in the model's own space, so the surroundings stand still while the aircraft is
+  // turned and their reflections slide over it: env() is an airfield on a fair day, a blue sky with thin clouds, a bright
+  // horizon with a dark line of trees, and the apron below. A key light from over the viewer's shoulder keeps the side
+  // you look at lit. Each material (MAT, in the fraction of m.y) answers in its own way: paint under a clear lacquer,
+  // the fuselage skin with its panel joints and rivets, bare metal, dull surfaces, clear glass, lamps, dark windows.
   const FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
-    + 'varying vec3 vn,vco,vci;varying vec2 vm;uniform float sel,hov,peel,alpha;uniform vec4 fixc;uniform vec3 up;'
-    + 'vec3 sky(vec3 r){float t=dot(r,up);return t>0.?mix(vec3(.86,.9,.94),vec3(.42,.6,.84),pow(t,.6)):mix(vec3(.8,.79,.74),vec3(.5,.49,.45),min(1.,-t*3.));}'
+    + 'varying vec3 vn,vco,vci,vp,vl;varying vec2 vm;uniform float sel,hov,peel,alpha,mir,gy,px;uniform vec4 fixc;uniform vec3 eye,key;'
+    + 'vec3 env(vec3 r,float b){float y=r.y;vec3 s=mix(vec3(.9,.94,.97),vec3(.29,.49,.77),pow(clamp(y,0.,1.),.55));'
+    + 'vec2 c=r.xz/(max(y,0.)+.22);float k=sin(c.x*1.7+sin(c.y*1.3)*1.2)*sin(c.y*2.1+1.+sin(c.x*.9));s=mix(s,vec3(1.),.6*smoothstep(-.1,.9,k)*smoothstep(.03,.3,y));'
+    + 'vec3 g=mix(vec3(.66,.67,.66),vec3(.4,.41,.42),clamp(-y*1.6,0.,1.));vec3 t=vec3(.36,.43,.42);'
+    + 'return mix(mix(g,t,smoothstep(-.03-b,-.005,y)),s,smoothstep(.02,.05+b,y));}'
     + 'void main(){if(vm.y>.5&&vm.y<peel+.5)discard;'
-    + 'bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn),v=vec3(0.,0.,1.),L=normalize(vec3(-.35,.6,.72));float fr=pow(1.-max(dot(nn,v),0.),4.);'
-    + 'if(fixc.a>1.5){vec3 g=mix(fixc.rgb,sky(reflect(-v,nn)),.35+.55*fr)+vec3(.5)*pow(max(dot(nn,normalize(L+v)),0.),60.);gl_FragColor=vec4(g,1.);return;}'
-    + 'if(fixc.a>0.){gl_FragColor=fixc;return;}'
-    + 'float u=dot(nn,up),d=max(0.,dot(nn,L));vec3 b=f?vco:vci;'
-    + 'if(f&&distance(b,vec3(.1098,.2275,.3098))<.004){gl_FragColor=vec4(mix(b,sky(reflect(-v,nn)),.3+.55*fr)+vec3(.55)*pow(max(dot(nn,normalize(L+v)),0.),60.),alpha);return;}'
-    + 'vec3 c=b*(mix(vec3(.5,.47,.42),vec3(.56,.6,.66),.5+.5*u)+vec3(1.,.97,.9)*.5*d);'
-    + 'if(f){c=mix(c,sky(reflect(-v,nn)),.16*fr)+vec3(.22)*pow(max(dot(nn,normalize(L+v)),0.),36.)*(.4+.6*(b.r+b.g+b.b)/3.);}'
-    + 'float h=abs(vm.x-sel)<.5?.6:(abs(vm.x-hov)<.5?.35:0.);gl_FragColor=vec4(mix(c,vec3(.878,.482,.165),h),alpha);}';
+    + 'if(fixc.a>0.){gl_FragColor=vec4(fixc.rgb*fixc.a,fixc.a);return;}'
+    + 'bool f=mir>.5?!gl_FrontFacing:gl_FrontFacing;float mt=floor(fract(vm.y+.01)/.06+.3);'
+    + 'vec3 nn=normalize(f?vn:-vn),v=normalize(eye-vp),r=reflect(-v,nn);float nv=max(dot(nn,v),0.),fr=pow(1.-nv,5.),d=max(0.,dot(nn,key)),hl=max(dot(nn,normalize(key+v)),0.),a=alpha;'
+    + 'vec3 b=f?vco:vci,c;'
+    + 'vec3 am=mix(vec3(.5,.5,.5),vec3(.6,.64,.69),.5+.5*nn.y);vec3 lit=b*(am+vec3(1.,.98,.94)*.46*d);'
+    + 'if(mt>4.5&&mt<5.5){c=b*(.92+.12*d);}'
+    + 'else if(mt>5.5&&f){c=mix(b*.75,env(r,.02),.2+.75*fr)+vec3(.6)*pow(hl,160.);}'
+    + 'else if(mt>3.5&&mt<4.5){float k=.16+.8*fr,sp=.7*pow(hl,160.);c=mix(b*.55,env(r,.02),k/(k+.2));a=clamp(k+.2+sp,0.,1.);c+=vec3(sp);}'
+    + 'else if(!f||mt>2.5){c=lit*.94+vec3(.05)*pow(hl,14.);}'
+    + 'else if(mt>1.5){vec3 m=env(r,.18);c=mix(lit,b*mix(m,vec3(dot(m,vec3(.333))),.65)*1.35,.6)+vec3(.35)*pow(hl,40.);}'
+    + 'else{if(mt>.5){'
+    // panel joints round the hull and along it, and the rivets beside them, drawn only as finely as the screen can show
+    + 'float w=max(px,.12),q=abs(fract(vl.x/58.+.31)-.5)*58.,ang=atan(vn.y,abs(vn.z)),h=min(abs(ang-.62),min(abs(ang+.38),abs(ang-1.18)))*42.;'
+    + 'float j=max(1.-smoothstep(w*.5,w*1.5,q),1.-smoothstep(w*.5,w*1.5,h))*min(1.,.22/w);'
+    + 'if(px<.3){vec2 u=vec2(abs(q-1.3),abs(fract(ang*42./2.4)-.5)*2.4),z=vec2(abs(h-1.3),abs(fract(vl.x/2.4)-.5)*2.4);float o=min(length(u),length(z));j=max(j,(1.-smoothstep(.16,.16+px,o))*.6*(1.-px/.3));}'
+    + 'lit*=1.-.2*j;}'
+    + 'c=mix(lit,env(r,.05),.07+.78*fr)+vec3(.42)*pow(hl,110.)+vec3(.07)*pow(hl,16.);}'
+    + 'float h2=abs(vm.x-sel)<.5?.6:(abs(vm.x-hov)<.5?.35:0.);c=mix(c,vec3(.878,.482,.165),h2);if(h2>0.)a=max(a,h2);'
+    + 'if(mir>.5){float k=(vp.y-gy)/90.;a=.26*exp(-k*1.5)*step(0.,k+.02);}'
+    + 'gl_FragColor=vec4(min(c,vec3(1.))*a,a);}';
+  // the floor under the model: a square that carries the soft shadow, and the pass that blurs it
+  const QVS = 'attribute vec2 p;uniform mat4 M;uniform vec4 box;uniform float gy,flat_;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=flat_>.5?vec4(p,0.,1.):M*vec4(box.x+box.z*p.x,gy,box.y+box.w*p.y,1.);}';
+  const QFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 uv;uniform sampler2D tx;uniform vec2 st;uniform float amt;'
+    + 'void main(){if(amt>0.){float a=texture2D(tx,uv).a*amt;gl_FragColor=vec4(vec3(.043,.133,.2)*a,a);return;}'
+    + 'float s=texture2D(tx,uv).a*.1964;s+=(texture2D(tx,uv+st*1.41).a+texture2D(tx,uv-st*1.41).a)*.2969+(texture2D(tx,uv+st*3.29).a+texture2D(tx,uv-st*3.29).a)*.0945+(texture2D(tx,uv+st*5.2).a+texture2D(tx,uv-st*5.2).a)*.0104;gl_FragColor=vec4(0.,0.,0.,s);}';
+  const SHN = 512, ATTR = [['p', 3, 0], ['n', 3, 3], ['co', 3, 6], ['ci', 3, 9], ['m', 2, 12], ['e', 3, 14], ['rc', 3, 17], ['ra', 3, 20]];
   function setup(cv) {
-    const gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: false, stencil: true });
+    const gl = cv.getContext('webgl', { antialias: true });
     if (!gl) return null;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-    gl.useProgram(pr);
-    const at = {}; for (const a of ['p', 'n', 'co', 'ci', 'm', 'e', 'rc', 'ra']) { at[a] = gl.getAttribLocation(pr, a); gl.enableVertexAttribArray(at[a]); }
-    const un = {}; for (const u of ['M', 'Rv', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread', 'gy', 'shd', 'tm', 'up']) un[u] = gl.getUniformLocation(pr, u);
-    return { gl, at, un, bufs: new Map() };
+    const link = (vs, fs, as, us) => {
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); as.forEach((a, i) => gl.bindAttribLocation(pr, i, a)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return null; }
+      const un = {}; for (const u of us) un[u] = gl.getUniformLocation(pr, u); return { pr, un };
+    };
+    const main = link(VS, FS, ATTR.map((a) => a[0]), ['M', 'sel', 'hov', 'peel', 'alpha', 'fixc', 'spread', 'gy', 'shd', 'mir', 'tm', 'eye', 'key', 'px']);
+    const quad = link(QVS, QFS, ['p'], ['M', 'box', 'gy', 'flat_', 'tx', 'st', 'amt']);
+    if (!main || !quad) return null;
+    const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const target = () => {
+      const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SHN, SHN, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f };
+    };
+    const T = [target(), target()]; gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return { gl, main, quad, qb, T, shKey: '', bufs: new Map() };
   }
   // the model's vertex buffers on this canvas, made the first time it is drawn there
   function buffers(G, M) {
@@ -4397,40 +4624,60 @@ const H3D = (() => {
     }
     return buf;
   }
+  // how far the model reaches over the floor, together and spread apart: [centre x, centre z, half length, half width]
+  function reach(M, k) {
+    let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (const q of M.polys) for (const v of q.p) { const h = Math.max(0, v[1] - M.ground), x = v[0] + q.ex[0] * k, z = v[2] + q.ex[2] * k; a = Math.min(a, x - h * 0.12); b = Math.max(b, x); c = Math.min(c, z - h * 0.18); d = Math.max(d, z); }
+    return [(a + b) / 2, (c + d) / 2, (b - a) / 2 + 40, (d - c) / 2 + 40];
+  }
   function draw() {
     V.dirty = false;
     const cv = V.cv, G = V.gl, M = V.M; if (!cv || !cv.isConnected || !G || !M) return;
-    const { gl, at, un } = G, buf = buffers(G, M), w = cv.width, h = cv.height, C = cam(w, h);
-    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
-    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
-    gl.uniformMatrix4fv(un.M, false, mvp(C, w, h));
-    const R = C.Rm; gl.uniformMatrix3fv(un.Rv, false, [R[0][0], R[1][0], R[2][0], R[0][1], R[1][1], R[2][1], R[0][2], R[1][2], R[2][2]]);
-    gl.uniform3f(un.up, R[0][1], R[1][1], R[2][1]);
-    gl.uniform1f(un.sel, V.part || -9); gl.uniform1f(un.hov, V.hover || -9); gl.uniform1f(un.peel, V.peel); gl.uniform1f(un.spread, V.spread); gl.uniform1f(un.tm, V.tm);
+    const { gl, main, quad } = G, un = main.un, buf = buffers(G, M), w = cv.width, h = cv.height, C = cam(w, h), mx = mvp(C, w, h), floor = M.ground != null ? M.ground - 0.5 - 45 * V.spread : null;
     const run = (k, mode) => {
       const [b, n] = buf[k]; if (!n) return;
-      gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      const o = [['p', 3, 0], ['n', 3, 3], ['co', 3, 6], ['ci', 3, 9], ['m', 2, 12], ['e', 3, 14], ['rc', 3, 17], ['ra', 3, 20]];
-      for (const [a, s, off] of o) gl.vertexAttribPointer(at[a], s, gl.FLOAT, false, 92, off * 4);
+      gl.bindBuffer(gl.ARRAY_BUFFER, b); ATTR.forEach(([a, s, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, 92, off * 4); });
       gl.drawArrays(mode, 0, n);
     };
-    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    // the aircraft's shadow on the ground below it, as in the top views: every plate flattened onto the ground, each
-    // pixel darkened once (the stencil stops overlapping plates darkening it again)
-    gl.uniform1f(un.shd, 0);
-    if (M.ground != null) {
-      gl.uniform1f(un.gy, M.ground - 0.5 - 45 * V.spread); gl.uniform1f(un.shd, 1); gl.uniform1f(un.peel, 0);
-      gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false);
-      gl.uniform4f(un.fixc, 0.043, 0.133, 0.2, 0.13); run('fill', gl.TRIANGLES);
-      gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.uniform1f(un.shd, 0); gl.uniform1f(un.peel, V.peel);
+    const square = () => { gl.bindBuffer(gl.ARRAY_BUFFER, G.qb); for (let i = 1; i < 8; i++) gl.disableVertexAttribArray(i); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+    gl.useProgram(main.pr); gl.disable(gl.CULL_FACE); gl.uniform1f(un.gy, floor || 0); gl.uniform1f(un.spread, V.spread); gl.uniform1f(un.tm, V.tm); gl.uniform1f(un.mir, 0); gl.uniform1f(un.shd, 0);
+    // the shadow, seen from above into a texture and blurred; made again only when the parts move apart
+    const key = M.id + '|' + V.spread.toFixed(2);
+    if (floor != null && G.shKey !== key) {
+      G.shKey = key; const B = G.box = reach(M, V.spread);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, G.T[0].f); gl.viewport(0, 0, SHN, SHN); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      gl.uniformMatrix4fv(un.M, false, [1 / B[2], 0, 0, 0, 0, 0, 0, 0, 0, 1 / B[3], 0, 0, -B[0] / B[2], -B[1] / B[3], 0, 1]);
+      gl.uniform1f(un.shd, 1); gl.uniform1f(un.peel, 0); gl.uniform4f(un.fixc, 0, 0, 0, 1); run('fill', gl.TRIANGLES); gl.uniform1f(un.shd, 0);
+      gl.useProgram(quad.pr); gl.uniform1f(quad.un.flat_, 1); gl.uniform1f(quad.un.amt, 0); gl.uniform1i(quad.un.tx, 0); gl.activeTexture(gl.TEXTURE0);
+      for (let i = 0; i < 4; i++) {
+        const src = i % 2, r = 3.2 / 2 / (i < 2 ? 1 : 2); gl.bindFramebuffer(gl.FRAMEBUFFER, G.T[1 - src].f); gl.bindTexture(gl.TEXTURE_2D, G.T[src].t);
+        gl.uniform2f(quad.un.st, src ? 0 : r / B[2], src ? r / B[3] : 0); square();
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(main.pr);
     }
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const eye = C.inv([0, 0, M.D]).map((v, i) => v + (V.at || M.T)[i]), KL = C.inv(norm([-0.35, 0.6, 0.72]));
+    gl.uniformMatrix4fv(un.M, false, mx); gl.uniform3f(un.key, ...KL);
+    gl.uniform1f(un.sel, V.part || -9); gl.uniform1f(un.hov, V.hover || -9); gl.uniform1f(un.peel, V.peel); gl.uniform1f(un.px, M.D / C.F);
+    gl.uniform1f(un.alpha, 1); gl.uniform4f(un.fixc, 0, 0, 0, 0);
+    if (floor != null) {
+      const above = eye[1] > floor;
+      // the mirror image in the polished floor, fading with the height; left out where the device cannot keep up
+      if (above && !V.lite) {
+        gl.disable(gl.BLEND); gl.uniform3f(un.eye, eye[0], 2 * floor - eye[1], eye[2]); gl.uniform1f(un.mir, 1); run('fill', gl.TRIANGLES); gl.uniform1f(un.mir, 0);
+      }
+      gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.useProgram(quad.pr); gl.uniform1f(quad.un.flat_, 0); gl.uniform1f(quad.un.amt, above ? 0.3 : 0.12); gl.uniform1i(quad.un.tx, 0); gl.uniform1f(quad.un.gy, floor);
+      gl.uniformMatrix4fv(quad.un.M, false, mx); gl.uniform4f(quad.un.box, ...G.box); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.T[0].t); square();
+      gl.useProgram(main.pr); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
+    }
+    gl.enable(gl.BLEND); gl.uniform3f(un.eye, eye[0], eye[1], eye[2]);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 2);
-    gl.uniform1f(un.alpha, 1); gl.uniform4f(un.fixc, 0, 0, 0, 0); gl.depthMask(true);
     run('fill', gl.TRIANGLES);
     gl.disable(gl.POLYGON_OFFSET_FILL);
-    gl.uniform4f(un.fixc, 0.2, 0.26, 0.31, 2); run('holes', gl.TRIANGLES);
+    gl.uniform4f(un.fixc, 0.2, 0.26, 0.31, 1); run('holes', gl.TRIANGLES);
     gl.depthMask(false);
-    gl.uniform4f(un.fixc, 0.043, 0.133, 0.2, 0.2); run('lines', gl.LINES);
+    gl.uniform4f(un.fixc, 0.043, 0.133, 0.2, 0.16); run('lines', gl.LINES);
     gl.uniform4f(un.fixc, 0, 0, 0, 0); gl.uniform1f(un.alpha, 0.45); run('caps', gl.TRIANGLES);
     gl.depthMask(true);
     // numbers and the name of the part
@@ -4504,7 +4751,7 @@ const H3D = (() => {
   }
   function size() {
     const cv = V.cv; if (!cv) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    const dpr = Math.min(V.lite > 1 ? 1.25 : 2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (w && h && (w !== cv.width || h !== cv.height)) { cv.width = w; cv.height = h; V.cw = w; V.ch = h; }
     if (V.ui && (V.ui.width !== cv.width || V.ui.height !== cv.height)) { V.ui.width = cv.width; V.ui.height = cv.height; }
     redraw();
@@ -4514,7 +4761,7 @@ const H3D = (() => {
     const M = V.M, cv = V.cv;
     V.nar = !!(M.narrow && cv && cv.clientWidth && cv.clientWidth / cv.clientHeight < 1.25);
     const H = V.nar ? M.narrow : M.home;
-    Object.assign(V, { yaw: H.yaw, pitch: H.pitch, zoom: 1, at: null });
+    Object.assign(V, { yaw: H.yaw, pitch: H.pitch, zoom: 1, zt: 1, vy: 0, vp: 0, at: null });
   }
   // a short turn when a model opens, so it is clear that it moves
   function spin() {
@@ -4524,11 +4771,11 @@ const H3D = (() => {
   }
   function attach(cv) {
     V.cv = cv; V.gl = setup(cv);
-    const pts = new Map(); let pinch = null, moved = 0;
+    const pts = new Map(); let pinch = null, moved = 0, last = 0;
     cv.addEventListener('pointerdown', (e) => {
       try { cv.setPointerCapture(e.pointerId); } catch (er) { /* a pointer the browser does not track */ } pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0;
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: V.zoom }; }
-      cv.style.cursor = 'grabbing';
+      V.held = true; V.vy = V.vp = 0; last = performance.now(); cv.style.cursor = 'grabbing';
     });
     cv.addEventListener('pointermove', (e) => {
       if (!pts.has(e.pointerId)) {
@@ -4539,10 +4786,11 @@ const H3D = (() => {
       pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 2 && pinch) {
         const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        V.zoom = Math.max(0.6, Math.min(5, pinch.z * d / pinch.d)); moved += 99;
+        zoomTo(pinch.z * d / pinch.d, true); V.vy = V.vp = 0; moved += 99;
       } else if (pts.size === 1) {
         moved += Math.abs(dx) + Math.abs(dy);
         V.yaw += dx * 0.009; V.pitch = Math.max(-0.25, Math.min(1.45, V.pitch + dy * 0.007));
+        const now = performance.now(), dt = Math.max(4, now - last); last = now; V.vy = V.vy * 0.5 + dx * 0.009 / dt * 0.5; V.vp = V.vp * 0.5 + dy * 0.007 / dt * 0.5;
       }
       redraw();
     });
@@ -4550,11 +4798,12 @@ const H3D = (() => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
       cv.style.cursor = 'grab';
+      if (!pts.size) { V.held = false; if (moved < 8 || performance.now() - last > 60 || STILL) V.vy = V.vp = 0; else glide(); }
       if (e.type === 'pointerup' && moved < 8 && !pts.size) { const n = hit(e); if (n) V.pick(n); }
     };
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     cv.addEventListener('pointerleave', () => { if (V.hover) { V.hover = 0; redraw(); } });
-    cv.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); V.zoom = Math.max(0.6, Math.min(5, V.zoom * Math.exp(-e.deltaY * 0.01))); redraw(); }, { passive: false });
+    cv.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoomTo(V.zt * Math.exp(-e.deltaY * 0.01)); }, { passive: false });
     if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
   }
   return {
@@ -4589,9 +4838,9 @@ const H3D = (() => {
       size();
       if (fresh && !STILL) spin();
     },
-    zoomBy(f) { V.zoom = f ? Math.max(0.6, Math.min(5, V.zoom * f)) : 1; redraw(); },
+    zoomBy(f) { zoomTo(f ? V.zt * f : 1); },
     reset() { if (V.M) home(); redraw(); },
-    turnTo(yaw, pitch, at) { V.yaw = yaw; V.pitch = pitch; V.at = at || null; redraw(); },
+    turnTo(yaw, pitch, at) { V.vy = V.vp = 0; V.yaw = yaw; V.pitch = pitch; V.at = at || null; redraw(); },
   };
 })();
 /*end H3D*/

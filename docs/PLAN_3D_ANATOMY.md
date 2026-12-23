@@ -38,3 +38,16 @@ improved and detailed, to the level of the game's trainer.
 - A 375 px phone screen for two models each session.
 - The new part-list test passes; `fly.test.mjs` and `deep.test.mjs` still pass.
 - The frame rate on a real phone is for the user to check, as with the game; say clearly when it was not.
+
+## Later: better light, fuselage and flight deck (December 2026)
+
+- **Hull:** `hullAt()` gives a point on the fuselage and its true normal. The skin, windows, doors and panels all use it
+  (`patch()` fills an outline, `rim()` runs a strip along it). Blunt noses are closed with a round cap in `refine(st, xe)`.
+- **Flight deck:** `deckPlan()` makes the six panes, their frames and the interior from `ck` (where the windows are) and
+  `dkY` (floor height). The skin is left open behind the panes, so the glass is clear. `ckOn` puts it on another hull
+  (the freighter's hump).
+- **Materials:** `MAT` is stored in the fraction of the plate's tag, so the vertex layout (23 floats, also read by the
+  game) is unchanged.
+- **Light:** `env()` in the shader is the sky and apron that the paint, metal and glass reflect. The floor has a blurred
+  shadow, made again only when the parts move apart, and a mirror image, which is left out on slow devices (`pace()`).
+- After `model3d.py`, run `tools/game/fly.py` too: it keeps the two scripts in the same order in the page.
