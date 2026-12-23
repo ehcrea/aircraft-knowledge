@@ -64,7 +64,6 @@ t3mdrb	Unit
 1c7r8bb	Try it
 195ydw1	Sources
 ykul4g	Back to the example values
-cqfuxd	Test yourself: Why and how
 bvazy7	How a wing makes lift
 1mjfh6a	The airfoil
 1v9ybe2	Cut through a wing and you see its airfoil: rounded at the front, thin and sharp at the back, and more curved on top than underneath. As the aircraft moves, air flows past it, above and below.
@@ -1166,17 +1165,18 @@ f739b8	The blade angle changes
 1rjqz7e	Forward
 bo226z	Air flows up
 1g23ywl	Like a maple seed
+1ch7ihv	Start here
+14vgvdd	Flying the aircraft
+2vt34f	Inside the machine
+i71d6o	{n} steps
+5cycm0	City bus
+1i84mn4	Person
 1lzxsaj	The {craft} is about as long as a football pitch ({len}).
 fezy7u	The {craft} is about {n} football pitches long ({len}).
 f18jao	The {craft} is about as long as a bus ({len}).
 1dzaal5	The {craft} is about {n} buses long ({len}).
-1mc44zd	This aircraft
-1iq85am	Football pitch
-1nox89l	Tennis court
-5cycm0	City bus
-1i84mn4	Person
-1ol0c1m	Length of this aircraft.
-1oeau3z	Typical length for this type of aircraft. The drawings are not to scale.
+1goho2c	Compare with
+3n40kr	Typical lengths, all drawn to the same scale here.
 1lue8p7	Taxi and take-off
 myeqgv	The plane stands at the start of the runway, pointing along it.
 15wur3f	Add full throttle: slide the throttle on the right all the way up
@@ -1316,6 +1316,7 @@ etvug1	Wind from the left: hold the stick a little left, into the wind, and keep
 1i62jjq	Wind from the left: the plane drifts right; point the nose a little left, into the wind
 3k3c0d	Wind from the right: the plane drifts left; point the nose a little right, into the wind
 1omqhoh	{i} of {n}
+qqul6f	See how it works: {x}
 1x6r6o2	Part {n} on the {craft}
 mbtrw5	Glossary
 cjza8h	Correct
@@ -1376,7 +1377,7 @@ onrqou	About
 1sskpig	Fly the two-seat trainer: take off, climb, turn, stall and land, and see how each control moves it. There are no scores, so take your time.
 nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
 1j9p8k1	What this site is, who made it, and where to find more.
-1crrafh	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the button takes you there.
+1q4zwg9	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the link takes you there.
 1snughp	Questions about why aircraft fly the way they do, from the lessons in How it works. Each answer links to the lesson step that explains it.
 xj94f5	Name parts, find them on the drawing, recognise aircraft from their outline and from above, and tell the nose from the tail.
 1t6oozh	Scroll the menu back
@@ -1407,6 +1408,7 @@ d8bual	Answer options
 s36fud	Size comparison
 1keh1vx	Sections
 q5w460	View
+gae6c4	Subjects
 1r2xdf8	Part
 6ikx1	Question
 ns6pt0	Next question
@@ -1481,7 +1483,24 @@ vmlhrg	The right trigger adds throttle and the left one takes it away; D-pad dow
 n14zic	The left button shows an exercise, the top button changes the view, Start pauses and Select starts again.
 1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
 1vnvcfb	Try it in Let's fly!
+15kkgn8	Get to know aircraft, part by part
+gpso09	Explore {craft} aircraft in drawings and 3D, watch how they fly in {lessons} short lessons, then take off yourself.
+1r2pg9t	Explore an airliner
+1lhu1w4	See how a wing makes lift
+1990nib	{n} aircraft to explore
+1amx11l	{n} parts
+wxak61	How does it work?
+1esghix	All {n} lessons
+si6p7t	A quick question
+lmehq8	Another question
+a9e8c8	Go to the quiz
+15ntjc0	Fly it yourself
+1snf0oe	Take off, turn and land a small two-seat trainer in 3D. There are no scores, so take your time.
+13k9e39	How big are they really?
+1p6fogk	Five aircraft, a bus and a person, all drawn to the same scale.
 84odjq	Lessons
+18r0ufn	Test yourself on this lesson
+1cyzehs	Next lesson: {x}
 1e75gtp	Show earlier lessons
 19b81dc	Show more lessons
 1mxszis	Steps
@@ -1499,7 +1518,7 @@ s1tolz	ehcrea.studio on Instagram (opens in a new tab)
 1gfkpsb	ehcrea.studio on Facebook (opens in a new tab)
 1pzdr75	Aircraft Knowledge is a free, interactive guide to the anatomy of aircraft. It shows aircraft as drawings you can explore part by part: from the side, from above, from the front and from behind. It is the sister site of Ship Knowledge.
 1c3kx31	A glossary explains the words pilots and aircraft engineers use, and a quiz helps you remember them: name the parts, find them on the drawing, tell the front from the rear. The site is in English, Turkish, Dutch and German.
-fm6uje	How it works explains flight in eight short animated lessons; each has a Go deeper part with the equations, a worked example and a calculator. In Let's fly! you fly a small two-seat trainer in 3D, in different weather and at any time of day, with guided exercises and no scores. It is a learning game, not a flight simulator for pilot training.
+1c36nsr	How it works explains flight in {n} short animated lessons; each has a Go deeper part with the equations, a worked example and a calculator. In Let's fly! you fly a small two-seat trainer in 3D, in different weather and at any time of day, with guided exercises and no scores. It is a learning game, not a flight simulator for pilot training.
 gz1f0w	It is made for students, people starting out in aviation, curious passengers and anyone who wants to know how an aircraft is put together. It runs entirely in your browser, with no account and no tracking; the only thing it remembers is your choice of language.
 rgxuoa	More from the author
 1c3bk3e	Other free tools, such as the Precision Engineering Calculators, are listed at
@@ -1511,6 +1530,8 @@ xl4dw2	Disclaimer
 1114cqu	The drawings are simplified schematics made for learning, drawn for this site and not copied from any manufacturer. They show where the main parts are and what they do, not the exact design of a particular aircraft, and they carry no airline colours or logos. Do not use this site for flying, maintenance, design or safety decisions.
 klio9l	See it on the {craft}
 jqwucl	See it on the {craft} ({view})
+e3alj	Lesson: {x}
+tshoxh	All words
 foo2qb	Link copied
 867cs4	Copy link to this part
 1uoq5jn	Aircraft
@@ -1773,9 +1794,6 @@ x5yx62	Business aviation
 i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
 1j7d4s3	Service ceiling
 13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
-nhu0bl	Airfoil
-12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
-7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
@@ -1808,6 +1826,9 @@ z4dmey	Rubber strips along the front edges of the wings and tail that are blown 
 1ivpgwe	The stick in front of a helicopter pilot. It changes the angle of each blade as it goes round, so the rotor tilts and the helicopter moves that way.
 f4slqf	Ground effect
 1n3zc09	Close to the ground, the air cannot be pushed down as freely, so a rotor or a wing needs less power for the same lift.
+nhu0bl	Airfoil
+12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
+7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

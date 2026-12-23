@@ -27,12 +27,12 @@ its learnings, and the plan for this site (part 6).
 | `icons/icon.svg`, `icons/favicon.svg` | The app icon (an airliner seen from the front) and a bolder version for browser tabs. After changing either, run `tools/make_icons.py` (needs `pymupdf` and `pillow`) to render `favicon.ico`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. `ship-icon.svg` is the ship site's icon, kept for reference |
 | `.claude/launch.json` | Local preview server on port 8766 |
 
-## Next steps
+## Pictures on the home page, in the lists and in the glossary
 
-1. Make `design/project/Main.dc.html` from `reference/ship-Main.dc.html`: keep the template, CSS, `Component` class and
-   helpers; empty the data (`SHIPS`, `GLOSS`, lessons, `KICK`, `NOUN`, `LEN`, `SVGT`, `I18N`); rename ship words in the UI.
-2. Build one complete aircraft (four views, parts, glossary terms, quiz, all languages), then the rest in batches.
-3. Create the GitHub repository `aircraft-knowledge`, push, and turn on GitHub Pages (main, root).
+There are no image files for these. `craftArt()`, `lessonArt()` and `closeUp()` in the page logic cut them from the drawings
+already in the template, so they follow every change to a drawing. A new aircraft needs its place in the side view added to `BOX`
+and its length to `LEN`; a new lesson needs its best step in `LESSON_PIC` and its place in `LESSON_GROUPS`. `PART_LESSON` says
+which lesson step explains a part.
 
 All drawings are original schematics. Reference books such as the PDF in this folder are for reading only:
 nothing is traced or copied from them, and `.gitignore` keeps them out of the repository.

@@ -139,6 +139,41 @@ def airfoil_path(af, a=0.0, b=1.0):
     return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + ' Z'
 
 
+def surface(af, x, side):
+    """The point on the upper (side 1) or lower (side 2) surface nearest chord fraction x."""
+    return min(af, key=lambda r: abs(r[0] - x))[side]
+
+
+def wing_defs(y, h, pid):
+    """Metal shading for a cut-through wing whose middle is at height y: use fill url(#<pid>)."""
+    return (f'<defs><linearGradient id="{pid}" gradientUnits="userSpaceOnUse" x1="0" y1="{y - h}" x2="0" y2="{y + h}"><stop offset="0" stop-color="#F7F5EF"></stop>'
+            f'<stop offset=".55" stop-color="#D5DCE0"></stop><stop offset="1" stop-color="#9FB0BA"></stop></linearGradient></defs>')
+
+
+def wing_inside(af, spars, tank=True):
+    """What the cut shows inside a wing: the spars, as I-beams, and the fuel tank between them."""
+    o = []
+    if tank:
+        a, b = spars[0], spars[-1]
+        up = [(u[0], u[1] + 9) for x, u, l in af if a <= x <= b]
+        lo = [(l[0], l[1] - 9) for x, u, l in af if a <= x <= b]
+        o.append('<path d="M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in up + list(reversed(lo))) + ' Z" fill="#E9A26B" fill-opacity=".38"></path>')
+    for x in spars:
+        (ux, uy), (lx, ly) = surface(af, x, 1), surface(af, x, 2)
+        o.append(f'<path d="M{ux:.1f},{uy + 3:.1f} V{ly - 3:.1f} M{ux - 9:.1f},{uy + 4:.1f} H{ux + 9:.1f} M{ux - 9:.1f},{ly - 4:.1f} H{ux + 9:.1f}" stroke="#5B7182" stroke-width="3.4" fill="none"></path>')
+    return ''.join(o)
+
+
+def beads(d, cls):
+    """Small dots of air that run along a streamline (see BEADS_CSS)."""
+    return f'<path class="bead {cls}" d="{d}" stroke="#4E86A6" stroke-width="6.5" fill="none" stroke-linecap="round"></path>'
+
+
+def beads_css(sel):
+    return (f'{sel} .bead{{stroke-dasharray:0 64;animation:an-bead 1.5s linear infinite}}{sel} .bead.fast{{animation-duration:.75s}}'
+            '@keyframes an-bead{to{stroke-dashoffset:-64}}')
+
+
 def wrap_svg(inner, h=440):
     return (f'<svg class="{{{{an.cls}}}}" viewBox="0 0 1000 {h}" role="img" aria-label="{{{{an.title}}}}" style="display: block; width: 100%; height: auto">'
             + inner + '</svg>')
