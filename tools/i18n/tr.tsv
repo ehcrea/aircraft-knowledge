@@ -1,6 +1,5 @@
 cegybp	Parçalar
 19g1wuo	Etkileşimli çizimleri ve animasyonları görmek için JavaScript'i açın.
-1iq85am	Futbol sahası
 5cycm0	Şehir otobüsü
 1i84mn4	İnsan
 1omqhoh	{i} / {n}
@@ -136,31 +135,26 @@ vl78al	Uçak Parçaları ve Uçaklar Nasıl Çalışır — Aircraft Knowledge
 nh69mu	Uçak parçaları için etkileşimli rehber: etiketli çizimlerde {craft} uçak, uçakların nasıl uçtuğunu anlatan {lessons} animasyonlu ders, bir sözlük ve bir test.
 1n3u13d	Uçak parçaları için etkileşimli rehber: yandan, üstten, önden ve arkadan etiketli çizimlerde {craft} uçak, bir sözlük ve bir test.
 1bknvid	Her uçağın yandan, üstten, önden ve arkadan görünüşlerindeki numaralı parçaların üzerine gel; kanatların, motorların, iniş takımlarının ve kumanda yüzeylerinin ne işe yaradığını öğren, terimlere sözlükten bak, sonra bir testle kendini dene.
-1lzxsaj	{craft} aşağı yukarı bir futbol sahası uzunluğunda ({len}).
-fezy7u	{craft} yaklaşık {n} futbol sahası uzunluğunda ({len}).
-f18jao	{craft} aşağı yukarı bir otobüs uzunluğunda ({len}).
-1dzaal5	{craft} yaklaşık {n} otobüs uzunluğunda ({len}).
-1mc44zd	Bu uçak
-1nox89l	Tenis kortu
-1ol0c1m	Bu uçağın uzunluğu.
-1oeau3z	Bu tür bir uçağın tipik uzunluğu. Çizimler ölçekli değildir.
-1x6r6o2	{craft}, {n} numaralı parça
+1lzxsaj	{Craft} aşağı yukarı bir futbol sahası uzunluğunda ({len}).
+fezy7u	{Craft} yaklaşık {n} futbol sahası uzunluğunda ({len}).
+f18jao	{Craft} aşağı yukarı bir otobüs uzunluğunda ({len}).
+1dzaal5	{Craft} yaklaşık {n} otobüs uzunluğunda ({len}).
+1x6r6o2	{Craft}, {n} numaralı parça
 x4rnxl	Hangi uçak?
 1yc5wfx	Üstten görülen bu uçak hangisi?
 164uj03	Bu siluet hangi uçağın?
-1vllf1f	{craft}: önüne mi, arkasına mı bakıyorsun?
+1vllf1f	{Craft}: önüne mi, arkasına mı bakıyorsun?
 11mssb2	Ön (burun)
 1hq34vk	Arka (kuyruk)
 j8ades	Önden burnu, kokpit camlarını ve motorların fanlarını görürsün. Önden bakınca sağ kanat (yeşil ışık) senin solunda kalır.
 1cxs0jp	Arkadan kuyruk konisini, motor egzozlarını ve kanatların firar kenarlarını görürsün. Arkadan bakınca sağ kanat (yeşil ışık) senin sağında kalır.
-8513lb	{craft}: işaretli parça hangisi?
+8513lb	{Craft}: işaretli parça hangisi?
 1en6mjy	Yandan, üstten, önden ve arkadan çizilmiş bir uçak. Ne olduğunu ve ne işe yaradığını görmek için bir parçaya dokun, sonra testte kendini dene.
 1m0iuq7	Yandan, üstten, önden ve arkadan çizilmiş {n} uçak. Ne olduğunu ve ne işe yaradığını görmek için bir parçaya dokun, sonra testte kendini dene.
 x2tdd7	Yandan, üstten, önden ve arkadan çizilmiş bir uçak. Ne olduğunu ve ne işe yaradığını görmek için fareyi bir parçanın üzerine getir, sonra testte kendini dene.
 c499ck	Yandan, üstten, önden ve arkadan çizilmiş {n} uçak. Ne olduğunu ve ne işe yaradığını görmek için fareyi bir parçanın üzerine getir, sonra testte kendini dene.
 1l15fpe	Uçakları keşfet
 nyel2i	Uçakların nasıl uçtuğunu, yön değiştirdiğini, kalkıp indiğini gösteren kısa animasyonlar. İzle ya da adım adım ilerle.
-1crrafh	Pilotların ve uçak mühendislerinin kullandığı terimler, sade bir dille. Bir terim çizimlerden birinde görülebiliyorsa, düğme seni oraya götürür.
 xj94f5	Parçaların adını bil, çizimde yerlerini bul, uçakları siluetlerinden ve üstten tanı, burnu kuyruktan ayırt et.
 rnzi9f	Bir uçak seç
 wo8bj0	Uçak listesini gizle
@@ -1863,8 +1857,6 @@ ipgfm0	Güneş doğuda, ufkun hemen üstünde
 goy62q	Güneş batıda, ufkun hemen üstünde
 1ivpa7a	Ay ışığı; pistin ve uçağın ışıkları yanıyor
 nv3fdd	Pist
-fm6uje	Nasıl çalışır bölümü uçuşu sekiz kısa animasyonlu derste anlatır; her dersin denklemler, çözümlü bir örnek ve bir hesaplayıcı içeren bir Daha derine in kısmı vardır. Haydi uçalım! bölümünde küçük, iki kişilik bir eğitim uçağını 3B olarak, farklı hava koşullarında ve günün her saatinde, puan olmadan, yönlendirmeli alıştırmalarla uçurursunuz. Bu bir öğrenme oyunudur, pilot eğitimi için bir uçuş simülatörü değildir.
-cqfuxd	Kendini sına: Neden ve nasıl
 7dli7w	Kanadın üstündeki hava neden daha hızlı akar?
 1q3z3qp	Kanadın biçimi ve açısı akışı büker; bu da üstteki basıncı düşürür.
 17dmjwu	Firar kenarında alttan gelen havayla yeniden buluşmak zorundadır.
@@ -2050,7 +2042,6 @@ q8hftz	Girdiğinden daha hızlı geriye atılan hava.
 tx4724	Egzozun arkadaki havayı itmesi.
 1oes21v	Fanın uçağı ileri emmesi.
 5l0yan	Alevin ısısı.
-vvs9tq	İtme, saniyedeki hava kütlesi çarpı havanın kazandığı hızdır: F = ṁ × (jet hızı − uçuş hızı).
 q6zk2a	Modern motorların fanları neden bu kadar büyüktür?
 1cpgjg	Çok havayı yavaşça itmek, az havayı hızla itmekten daha az enerji harcar.
 2o8t3g	Modern görünmek için.
@@ -2586,3 +2577,32 @@ z4dmey	Kanatların ve kuyruğun hücum kenarlarında, buzu çatlatmak için hava
 1ivpgwe	Helikopter pilotunun önündeki lövye. Her palanın açısını dönerken değiştirir; böylece rotor eğilir ve helikopter o yöne gider.
 f4slqf	Yer etkisi
 1n3zc09	Yere yakınken hava o kadar serbestçe aşağı itilemez; bu yüzden bir rotor veya kanat aynı kaldırma kuvveti için daha az güç ister.
+1ch7ihv	Buradan başla
+14vgvdd	Uçağı uçurmak
+2vt34f	Makinenin içi
+i71d6o	{n} adım
+1goho2c	Karşılaştır:
+3n40kr	Tipik uzunluklar; burada hepsi aynı ölçekte çizilmiştir.
+qqul6f	Nasıl çalıştığını gör: {x}
+1q4zwg9	Pilotların ve uçak mühendislerinin kullandığı terimler, sade bir dille. Bir terim çizimlerden birinde görülebiliyorsa, bağlantı seni oraya götürür.
+gae6c4	Konular
+15kkgn8	Uçakları parça parça tanı
+gpso09	{Craft} hava aracını çizimlerle ve 3B olarak keşfet, nasıl uçtuklarını {lessons} kısa derste izle, sonra kendin havalan.
+1r2pg9t	Bir yolcu uçağını keşfet
+1lhu1w4	Kanat nasıl taşıma üretir?
+1990nib	Keşfedilecek {n} hava aracı
+1amx11l	{n} parça
+wxak61	Nasıl çalışır?
+1esghix	{n} dersin tümü
+si6p7t	Kısa bir soru
+lmehq8	Başka bir soru
+a9e8c8	Teste git
+15ntjc0	Kendin uçur
+1snf0oe	Küçük, iki kişilik bir eğitim uçağıyla 3B olarak kalk, dön ve in. Puan yok, acele etme.
+13k9e39	Gerçekte ne kadar büyükler?
+1p6fogk	Beş hava aracı, bir otobüs ve bir insan, hepsi aynı ölçekte.
+18r0ufn	Bu derste kendini sına
+1cyzehs	Sonraki ders: {x}
+1c36nsr	Nasıl çalışır bölümü uçuşu {n} kısa animasyonlu derste anlatır; her dersin denklemler, çözümlü bir örnek ve bir hesaplayıcı içeren bir Daha derine in kısmı vardır. Haydi uçalım! bölümünde küçük, iki kişilik bir eğitim uçağını 3B olarak, farklı hava koşullarında ve günün her saatinde, puan olmadan, yönlendirmeli alıştırmalarla uçurursunuz. Bu bir öğrenme oyunudur, pilot eğitimi için bir uçuş simülatörü değildir.
+e3alj	Ders: {x}
+tshoxh	Tüm terimler

@@ -1,6 +1,5 @@
 cegybp	Teile
 19g1wuo	Aktiviere JavaScript, um die interaktiven Zeichnungen und Animationen zu sehen.
-1iq85am	Fußballfeld
 5cycm0	Stadtbus
 1i84mn4	Mensch
 1omqhoh	{i} von {n}
@@ -140,10 +139,6 @@ nh69mu	Interaktiver Leitfaden zu Flugzeugteilen: {craft} Flugzeuge in beschrifte
 fezy7u	{craft}: etwa {n} Fußballfelder lang ({len}).
 f18jao	{craft}: etwa so lang wie ein Bus ({len}).
 1dzaal5	{craft}: etwa {n} Busse lang ({len}).
-1mc44zd	Dieses Flugzeug
-1nox89l	Tennisplatz
-1ol0c1m	Länge dieses Flugzeugs.
-1oeau3z	Typische Länge für diese Art Flugzeug. Die Zeichnungen sind nicht maßstäblich.
 1x6r6o2	{craft}, Teil {n}
 x4rnxl	Welches Flugzeug?
 1yc5wfx	Welches Flugzeug ist das, von oben gesehen?
@@ -160,7 +155,6 @@ x2tdd7	Ein Flugzeug, gezeichnet von der Seite, von oben, von vorne und von hinte
 c499ck	{n} Flugzeuge, gezeichnet von der Seite, von oben, von vorne und von hinten. Fahre über ein Teil, um zu sehen, was es ist und was es tut, und teste dich dann im Quiz.
 1l15fpe	Flugzeuge entdecken
 nyel2i	Kurze Animationen darüber, wie Flugzeuge fliegen, steuern, starten und landen. Lass sie laufen oder geh Schritt für Schritt.
-1crrafh	Die Begriffe, die Piloten und Flugzeugtechniker verwenden, in einfacher Sprache. Wenn ein Begriff auf einer der Zeichnungen zu sehen ist, bringt dich der Knopf dorthin.
 xj94f5	Benenne Teile, finde sie auf der Zeichnung, erkenne Flugzeuge an ihrem Umriss und von oben und unterscheide die Nase vom Heck.
 rnzi9f	Wähle ein Flugzeug
 wo8bj0	Flugzeugliste ausblenden
@@ -1863,7 +1857,6 @@ ipgfm0	Die Sonne knapp über dem Horizont im Osten
 goy62q	Die Sonne knapp über dem Horizont im Westen
 1ivpa7a	Mondlicht; Piste und Flugzeug haben ihre Lichter an
 nv3fdd	Piste
-fm6uje	So funktioniert's erklärt das Fliegen in acht kurzen animierten Lektionen; jede hat einen Teil Tiefer einsteigen mit den Gleichungen, einem Rechenbeispiel und einem Rechner. In Los, wir fliegen! fliegst du ein kleines zweisitziges Schulflugzeug in 3D, bei verschiedenem Wetter und zu jeder Tageszeit, mit geführten Übungen und ohne Punkte. Es ist ein Lernspiel, kein Flugsimulator für die Pilotenausbildung.
 1w8lrps	Die Geschwindigkeit steigt auf das {k}-Fache, beim selben Anstellwinkel. Wie viel mehr Auftrieb erzeugt der Flügel?
 hezwx3	Der Auftrieb wächst mit dem Quadrat der Geschwindigkeit: doppelte Geschwindigkeit, vierfacher Auftrieb.
 1u92yzk	Die Flügelfläche wächst auf das {k}-Fache, bei gleicher Geschwindigkeit und gleichem Winkel. Wie viel mehr Auftrieb?
@@ -1902,7 +1895,6 @@ walln3	Die Kabine wird auf 8.000 ft gehalten, während das Flugzeug in {h} km H�
 1qfozqs	die Normatmosphäre in allen Rechnern
 xh8uwq	DHMİ: Havacılık Terimleri Sözlüğü (türkisches Luftfahrtwörterbuch)
 18fzmm8	für die türkischen Begriffe auf dieser Seite
-cqfuxd	Teste dich: Warum und wie
 7dli7w	Warum strömt die Luft über die Oberseite eines Flügels schneller?
 1q3z3qp	Form und Anstellung des Flügels lenken die Strömung um, und dadurch sinkt der Druck darüber.
 17dmjwu	Sie muss an der Hinterkante wieder mit der Luft von unten zusammentreffen.
@@ -2585,3 +2577,32 @@ z4dmey	Gummistreifen an den Vorderkanten von Flügeln und Leitwerk, die mit Luft
 1ivpgwe	Der Knüppel vor dem Hubschrauberpiloten. Er ändert den Winkel jedes Blatts während des Umlaufs, sodass sich der Rotor neigt und der Hubschrauber dorthin fliegt.
 f4slqf	Bodeneffekt
 1n3zc09	Nahe am Boden kann die Luft nicht so frei nach unten ausweichen, deshalb braucht ein Rotor oder Flügel weniger Leistung für denselben Auftrieb.
+1ch7ihv	Hier anfangen
+14vgvdd	Das Flugzeug fliegen
+2vt34f	Im Inneren der Maschine
+i71d6o	{n} Schritte
+1goho2c	Vergleichen mit
+3n40kr	Typische Längen, hier alle im selben Maßstab gezeichnet.
+qqul6f	So funktioniert es: {x}
+1q4zwg9	Die Begriffe, die Piloten und Flugzeugtechniker verwenden, in einfacher Sprache. Wenn ein Begriff auf einer der Zeichnungen zu sehen ist, bringt dich der Link dorthin.
+gae6c4	Themen
+15kkgn8	Lerne Flugzeuge kennen, Teil für Teil
+gpso09	Erkunde {craft} Luftfahrzeuge in Zeichnungen und 3D, sieh in {lessons} kurzen Lektionen, wie sie fliegen, und heb dann selbst ab.
+1r2pg9t	Ein Verkehrsflugzeug erkunden
+1lhu1w4	So erzeugt ein Flügel Auftrieb
+1990nib	{n} Luftfahrzeuge zum Erkunden
+1amx11l	{n} Teile
+wxak61	Wie funktioniert das?
+1esghix	Alle {n} Lektionen
+si6p7t	Eine kurze Frage
+lmehq8	Noch eine Frage
+a9e8c8	Zum Quiz
+15ntjc0	Flieg selbst
+1snf0oe	Starte, kurve und lande in 3D mit einem kleinen zweisitzigen Schulflugzeug. Es gibt keine Punkte, also lass dir Zeit.
+13k9e39	Wie groß sind sie wirklich?
+1p6fogk	Fünf Luftfahrzeuge, ein Bus und ein Mensch, alle im selben Maßstab.
+18r0ufn	Teste dich zu dieser Lektion
+1cyzehs	Nächste Lektion: {x}
+1c36nsr	So funktioniert's erklärt das Fliegen in {n} kurzen animierten Lektionen; jede hat einen Teil Tiefer einsteigen mit den Gleichungen, einem Rechenbeispiel und einem Rechner. In Los, wir fliegen! fliegst du ein kleines zweisitziges Schulflugzeug in 3D, bei verschiedenem Wetter und zu jeder Tageszeit, mit geführten Übungen und ohne Punkte. Es ist ein Lernspiel, kein Flugsimulator für die Pilotenausbildung.
+e3alj	Lektion: {x}
+tshoxh	Alle Begriffe

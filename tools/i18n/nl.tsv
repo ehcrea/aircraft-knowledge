@@ -1,6 +1,5 @@
 cegybp	Onderdelen
 19g1wuo	Zet JavaScript aan om de interactieve tekeningen en animaties te zien.
-1iq85am	Voetbalveld
 5cycm0	Stadsbus
 1i84mn4	Mens
 1omqhoh	{i} van {n}
@@ -136,31 +135,26 @@ vl78al	Vliegtuigonderdelen en hoe vliegtuigen werken — Aircraft Knowledge
 nh69mu	Interactieve gids over vliegtuigonderdelen: {craft} vliegtuigen in tekeningen met nummers, {lessons} geanimeerde lessen over hoe vliegtuigen vliegen, een woordenlijst en een quiz.
 1n3u13d	Interactieve gids over vliegtuigonderdelen: {craft} vliegtuigen in tekeningen met nummers, van opzij, van boven, van voren en van achteren, een woordenlijst en een quiz.
 1bknvid	Beweeg over de genummerde onderdelen van elk vliegtuig in zij-, boven-, voor- en achteraanzicht, ontdek wat de vleugels, motoren, het landingsgestel en de stuurvlakken doen, zoek de woorden op in de woordenlijst en test jezelf met een quiz.
-1lzxsaj	{craft}: ongeveer zo lang als een voetbalveld ({len}).
-fezy7u	{craft}: ongeveer {n} voetbalvelden lang ({len}).
-f18jao	{craft}: ongeveer zo lang als een bus ({len}).
-1dzaal5	{craft}: ongeveer {n} bussen lang ({len}).
-1mc44zd	Dit vliegtuig
-1nox89l	Tennisbaan
-1ol0c1m	Lengte van dit vliegtuig.
-1oeau3z	Gebruikelijke lengte voor dit soort vliegtuig. De tekeningen zijn niet op schaal.
-1x6r6o2	{craft}, onderdeel {n}
+1lzxsaj	{Craft}: ongeveer zo lang als een voetbalveld ({len}).
+fezy7u	{Craft}: ongeveer {n} voetbalvelden lang ({len}).
+f18jao	{Craft}: ongeveer zo lang als een bus ({len}).
+1dzaal5	{Craft}: ongeveer {n} bussen lang ({len}).
+1x6r6o2	{Craft}, onderdeel {n}
 x4rnxl	Welk vliegtuig?
 1yc5wfx	Welk vliegtuig is dit, van boven gezien?
 164uj03	Welk vliegtuig heeft deze omtrek?
-1vllf1f	{craft}: kijk je naar de voorkant of de achterkant?
+1vllf1f	{Craft}: kijk je naar de voorkant of de achterkant?
 11mssb2	Voorkant (neus)
 1hq34vk	Achterkant (staart)
 j8ades	Aan de voorkant zie je de neus, de cockpitramen en de fans van de motoren. Van voren gezien zit de rechtervleugel (groen licht) links van je.
 1cxs0jp	Aan de achterkant zie je de staartkegel, de uitlaten van de motoren en de achterranden van de vleugels. Van achteren gezien zit de rechtervleugel (groen licht) rechts van je.
-8513lb	{craft}: welk onderdeel is gemarkeerd?
+8513lb	{Craft}: welk onderdeel is gemarkeerd?
 1en6mjy	Een vliegtuig getekend van opzij, van boven, van voren en van achteren. Tik op een onderdeel om te zien wat het is en wat het doet, en test jezelf daarna in de quiz.
 1m0iuq7	{n} vliegtuigen getekend van opzij, van boven, van voren en van achteren. Tik op een onderdeel om te zien wat het is en wat het doet, en test jezelf daarna in de quiz.
 x2tdd7	Een vliegtuig getekend van opzij, van boven, van voren en van achteren. Beweeg over een onderdeel om te zien wat het is en wat het doet, en test jezelf daarna in de quiz.
 c499ck	{n} vliegtuigen getekend van opzij, van boven, van voren en van achteren. Beweeg over een onderdeel om te zien wat het is en wat het doet, en test jezelf daarna in de quiz.
 1l15fpe	Ontdek vliegtuigen
 nyel2i	Korte animaties over hoe vliegtuigen vliegen, sturen, opstijgen en landen. Laat ze afspelen of ga stap voor stap.
-1crrafh	De woorden die piloten en vliegtuigtechnici gebruiken, in gewone taal. Als een woord op een van de tekeningen te zien is, brengt de knop je erheen.
 xj94f5	Benoem onderdelen, vind ze op de tekening, herken vliegtuigen aan hun omtrek en van boven, en onderscheid de neus van de staart.
 rnzi9f	Kies een vliegtuig
 wo8bj0	Vliegtuiglijst verbergen
@@ -1863,7 +1857,6 @@ ipgfm0	De zon net boven de horizon in het oosten
 goy62q	De zon net boven de horizon in het westen
 1ivpa7a	Maanlicht; de baan en het vliegtuig hebben hun lichten aan
 nv3fdd	Baan
-fm6uje	Zo werkt het legt vliegen uit in acht korte geanimeerde lessen; elke les heeft een deel Verder verdiepen met de formules, een uitgewerkt voorbeeld en een rekenhulp. In Laten we vliegen! vlieg je een klein tweezits lesvliegtuig in 3D, bij verschillend weer en op elk moment van de dag, met begeleide oefeningen en zonder scores. Het is een leerspel, geen vluchtsimulator voor pilotenopleiding.
 1w8lrps	De snelheid wordt {k} keer zo groot, bij dezelfde invalshoek. Hoeveel keer meer lift maakt de vleugel?
 hezwx3	Lift groeit met het kwadraat van de snelheid: twee keer zo snel geeft vier keer zoveel lift.
 1u92yzk	Het vleugeloppervlak wordt {k} keer zo groot, bij dezelfde snelheid en hoek. Hoeveel keer meer lift?
@@ -1902,7 +1895,6 @@ walln3	De cabine wordt op 8.000 ft gehouden terwijl het vliegtuig op {h} km krui
 1qfozqs	de standaardatmosfeer in alle rekenhulpen
 xh8uwq	DHMİ: Havacılık Terimleri Sözlüğü (Turks luchtvaartwoordenboek)
 18fzmm8	voor de Turkse woorden op deze site
-cqfuxd	Test jezelf: Waarom en hoe
 7dli7w	Waarom stroomt de lucht over de bovenkant van een vleugel sneller?
 1q3z3qp	De vorm en de stand van de vleugel buigen de stroming af, waardoor de druk erboven daalt.
 17dmjwu	Ze moet de lucht van onderen bij de achterrand weer ontmoeten.
@@ -2585,3 +2577,32 @@ z4dmey	Rubberen stroken langs de voorranden van vleugels en staart die met lucht
 1ivpgwe	De stuurknuppel voor een helikopterpiloot. Hij verandert de hoek van elk blad tijdens het ronddraaien, zodat de rotor kantelt en de helikopter die kant op beweegt.
 f4slqf	Grondeffect
 1n3zc09	Dicht bij de grond kan de lucht minder vrij naar beneden worden geduwd, dus een rotor of vleugel heeft minder vermogen nodig voor dezelfde lift.
+1ch7ihv	Begin hier
+14vgvdd	Het vliegtuig vliegen
+2vt34f	Binnen in de machine
+i71d6o	{n} stappen
+1goho2c	Vergelijk met
+3n40kr	Typische lengtes, hier allemaal op dezelfde schaal getekend.
+qqul6f	Bekijk hoe het werkt: {x}
+1q4zwg9	De woorden die piloten en vliegtuigtechnici gebruiken, in gewone taal. Als een woord op een van de tekeningen te zien is, brengt de link je erheen.
+gae6c4	Onderwerpen
+15kkgn8	Leer vliegtuigen kennen, deel voor deel
+gpso09	Verken {craft} luchtvaartuigen in tekeningen en 3D, bekijk in {lessons} korte lessen hoe ze vliegen en stijg daarna zelf op.
+1r2pg9t	Verken een verkeersvliegtuig
+1lhu1w4	Zo maakt een vleugel draagkracht
+1990nib	{n} luchtvaartuigen om te verkennen
+1amx11l	{n} onderdelen
+wxak61	Hoe werkt het?
+1esghix	Alle {n} lessen
+si6p7t	Een korte vraag
+lmehq8	Nog een vraag
+a9e8c8	Naar de quiz
+15ntjc0	Vlieg zelf
+1snf0oe	Stijg op, draai en land in 3D met een klein tweezits lesvliegtuig. Er zijn geen scores, dus neem de tijd.
+13k9e39	Hoe groot zijn ze echt?
+1p6fogk	Vijf luchtvaartuigen, een bus en een mens, allemaal op dezelfde schaal.
+18r0ufn	Test jezelf over deze les
+1cyzehs	Volgende les: {x}
+1c36nsr	Zo werkt het legt vliegen uit in {n} korte geanimeerde lessen; elke les heeft een deel Verder verdiepen met de formules, een uitgewerkt voorbeeld en een rekenhulp. In Laten we vliegen! vlieg je een klein tweezits lesvliegtuig in 3D, bij verschillend weer en op elk moment van de dag, met begeleide oefeningen en zonder scores. Het is een leerspel, geen vluchtsimulator voor pilotenopleiding.
+e3alj	Les: {x}
+tshoxh	Alle woorden

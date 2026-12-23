@@ -3,7 +3,7 @@ air pushed down behind it, more lift with a higher angle of attack, and the stal
 
     python3 tools/drawings/lesson_lift.py
 """
-from lessonkit import N, AIR, BLUE, ORANGE, RED, RUST, WING, GREY, sky, labels, step_css, arrow, force, naca, airfoil_path, wrap_svg, install
+from lessonkit import N, AIR, BLUE, ORANGE, RED, RUST, GREY, sky, labels, step_css, arrow, force, naca, airfoil_path, wrap_svg, install, cloud, wing_defs, wing_inside, beads, beads_css
 
 PX, PY, C = 400, 228, 380          # pivot (about a third of the chord back) and chord; the nose is at x 250
 NOSE = 250
@@ -29,7 +29,8 @@ EDDIES = [(470, 170, 13), (545, 192, 15), (620, 220, 17), (705, 244, 16), (790, 
 
 def lines(top, bot, cls):
     return (f'<g class="{cls}">' + ''.join(f'<path class="flow lf-fast" d="{d}" stroke="{AIR}" stroke-width="2.4" fill="none"></path>' for d in top)
-            + ''.join(f'<path class="flow lf-slow" d="{d}" stroke="{AIR}" stroke-width="2.4" fill="none"></path>' for d in bot) + '</g>')
+            + ''.join(f'<path class="flow lf-slow" d="{d}" stroke="{AIR}" stroke-width="2.4" fill="none"></path>' for d in bot)
+            + ''.join(beads(d, 'fast') for d in top) + ''.join(beads(d, '') for d in bot) + '</g>')
 
 
 def eddy(x, y, r):
@@ -41,14 +42,17 @@ def svg():
     af = naca(NOSE, PY, C)
     sign = lambda x, y, txt, col: (f'<g><circle cx="{x}" cy="{y}" r="13" fill="{col}"></circle>'
                                    f'<path d="M{x - 6},{y} H{x + 6}' + (f' M{x},{y - 6} V{y + 6}' if txt == '+' else '') + '" stroke="#FFFFFF" stroke-width="2.6"></path></g>')
-    o = [sky(),
+    glow = lambda gid, col: f'<radialGradient id="{gid}"><stop offset="0" stop-color="{col}" stop-opacity=".62"></stop><stop offset="1" stop-color="{col}" stop-opacity="0"></stop></radialGradient>'
+    o = [sky(), wing_defs(PY - 10, 34, 'lfskin'), '<defs>' + glow('lflow', BLUE) + glow('lfhigh', ORANGE) + '</defs>',
+         cloud(110, 70, 1.5), cloud(820, 60, 1.9), cloud(690, 400, 1.3),
          ''.join(arrow(18, y, 58, y, color=GREY, w=2) for y in (100, 180, 300, 380)),
          lines(A_TOP, A_BOT, 'lf-A'), lines(B_TOP, B_BOT, 'lf-B'),
          '<g class="lf-C">' + lines(C_TOP, C_BOT, '') + ''.join(eddy(*e) for e in EDDIES) + '</g>',
          # the airflow's direction, to measure the angle of attack against
          f'<path class="k4" d="M{NOSE - 40},{PY} H{PX + 60}" stroke="{N}" stroke-width="1.6" stroke-dasharray="6 5" fill="none"></path>',
          '<g class="lf-wing">',
-         f'<path d="{airfoil_path(af)}" fill="{WING}" stroke="{N}" stroke-width="2.2"></path>',
+         f'<g class="k2 lf-press"><ellipse cx="410" cy="178" rx="200" ry="74" fill="url(#lflow)"></ellipse><ellipse cx="400" cy="262" rx="170" ry="50" fill="url(#lfhigh)"></ellipse></g>',
+         f'<path d="{airfoil_path(af)}" fill="url(#lfskin)" stroke="{N}" stroke-width="3" stroke-linejoin="round"></path>', wing_inside(af, (0.2, 0.62)),
          f'<path class="k4" d="M{NOSE - 40},{PY} H{NOSE + C}" stroke="{RUST}" stroke-width="1.8" stroke-dasharray="6 5" fill="none"></path>',
          '<g class="k2 lf-press">' + ''.join(sign(x, y, '-', BLUE) for x, y in ((330, 168), (420, 164), (510, 178))) + ''.join(sign(x, y, '+', ORANGE) for x, y in ((340, 262), (460, 260))) + '</g>',
          '</g>',
@@ -56,7 +60,7 @@ def svg():
          f'<g class="k3 lf-dw">{arrow(680, 236, 770, 288, color=RUST, w=3, head=11)}</g>']
     L = [(NOSE - 14, PY + 36, 'end', 1, 1, 'le'), (NOSE + C + 14, PY + 32, 'start', 1, 2, 'te'), (500, 418, 'middle', 1, 3, 'air'),
          (500, 36, 'middle', 2, 1, 'fast'), (500, 412, 'middle', 2, 3, 'slow'),
-         (440, 78, 'start', 3, 1, 'lift'), (780, 306, 'start', 3, 2.5, 'down'),
+         (440, 78, 'start', 3, 1, 'lift'), (988, 312, 'end', 3, 2.5, 'down'),
          (NOSE - 50, PY + 6, 'end', 4, 2, 'aoa'), (440, 50, 'start', 4, 2.5, 'more'),
          (500, 36, 'middle', 5, 2, 'stall'), (440, 150, 'start', 5, 3.5, 'lost')]
     o.append(labels('lf', L))
@@ -65,7 +69,7 @@ def svg():
 
 S = '.an.an-lift'
 CSS = ''.join([
-    step_css(S, 5),
+    step_css(S, 5), beads_css(S),
     f'{S} .lf-fast{{animation-duration:.3s}}{S} .lf-slow{{animation-duration:.85s}}',
     f'{S} .lf-wing,{S} .lf-lift{{transform-box:view-box}}{S} .lf-wing{{transform-origin:{PX}px {PY}px}}{S} .lf-lift{{transform-origin:420px 196px}}',
     # step 4: a higher angle of attack, more lift
@@ -78,6 +82,8 @@ CSS = ''.join([
     # which streamlines show
     f'{S}.r4 .lf-A{{opacity:0}}{S} .lf-B,{S} .lf-C{{opacity:0}}{S}.r4 .lf-B{{opacity:1}}{S}.c4 .lf-B{{animation:an-fade 1s 1.4s both}}',
     f'{S}.r5 .lf-B{{opacity:0}}{S}.r5 .lf-C{{opacity:1}}{S}.c5 .lf-C{{animation:an-fade 1s 1.8s both}}',
+    # the old streamlines stay until the new ones fade in
+    f'{S}.c4 .lf-A{{animation:an-fade 1s 1.4s reverse both}}{S}.c5 .lf-B{{animation:an-fade 1s 1.8s reverse both}}',
     f'{S} .lf-eddy{{transform-box:view-box;animation:lf-spin 1.4s linear infinite}}@keyframes lf-spin{{to{{transform:rotate(360deg)}}}}',
 ])
 
