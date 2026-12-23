@@ -482,8 +482,8 @@ const FLY = ((t) => {
   // degrees). Midday is the game's first light, so nothing changes unless the user picks another. At night the
   // "sun" is the moon: a small bright disc, and a dim blue light.
   const TOD = {
-    dawn: { az: 84, el: 2.5 }, morning: { az: 112, el: 22 }, midday: { v: SUN }, afternoon: { az: 238, el: 30 },
-    dusk: { az: 276, el: 2 }, night: { az: 205, el: 40, night: true },
+    dawn: { az: 84, el: 3.5 }, morning: { az: 112, el: 22 }, midday: { v: SUN }, afternoon: { az: 238, el: 30 },
+    dusk: { az: 276, el: 2.8 }, night: { az: 113, el: 17, night: true },
   };
   const TOD_IDS = ['dawn', 'morning', 'midday', 'afternoon', 'dusk', 'night'];
   // Sunlight crosses more air when the sun is low (the air mass, Kasten and Young's formula), and air scatters blue
@@ -498,54 +498,56 @@ const FLY = ((t) => {
     const D = TOD[id] || TOD.midday, rad = Math.PI / 180;
     if (D.night) {
       const e = D.el * rad, a = D.az * rad;
-      return { sun: [Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)], sc: [0.42, 0.46, 0.58], zt: [0.07, 0.1, 0.2], ht: [0.13, 0.15, 0.22],
-        at: [0.34, 0.37, 0.5], tod: [0, 1, 1, 1], sunK: 0 };
+      return { sun: [Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)], sc: [0.5, 0.54, 0.68], zt: [0.11, 0.13, 0.22], ht: [0.17, 0.2, 0.29],
+        at: [0.4, 0.45, 0.6], tod: [0, 1, 1, 1], sunK: 0 };
     }
     const sun = D.v || [Math.sin(D.az * rad) * Math.cos(D.el * rad), Math.sin(D.el * rad), -Math.cos(D.az * rad) * Math.cos(D.el * rad)];
     const el = Math.asin(sun[1]) / rad, elRef = Math.asin(SUN[1]) / rad, se = Math.max(Math.sin(el * rad), 0);
     const T = TAU.map((t) => Math.exp(-airmass(el) * t) / Math.exp(-airmass(elRef) * t)), sunK = sstep(-0.02, 0.05, se);
-    const b = clamp(0.4 + 0.6 * Math.sqrt(se / SUN[1]), 0, 1.05), low = 1 - sstep(0.02, 0.3, se);
+    const b = clamp(0.55 + 0.45 * Math.sqrt(se / SUN[1]), 0, 1.05), low = 1 - sstep(0.02, 0.3, se);
     const mix3 = (u, v, k) => u.map((x, i) => x + (v[i] - x) * k);
-    return { sun, sc: T.map((x) => x * sunK), zt: mix3([1, 1, 1], [0.5, 0.66, 1.0], low).map((x) => x * b), ht: mix3([1, 1, 1], [1.08, 0.9, 0.84], low).map((x) => x * b),
-      at: mix3([1, 1, 1], [0.95, 0.85, 0.9], low).map((x) => x * b), tod: [3 * low, 0, 0, low * 0.6], sunK };
+    return { sun, sc: T.map((x) => x * sunK), zt: mix3([1, 1, 1], [0.62, 0.72, 0.92], low).map((x) => x * b), ht: mix3([1, 1, 1], [1.08, 0.9, 0.84], low).map((x) => x * b),
+      at: mix3([1, 1, 1], [1.5, 1.24, 1.2], low).map((x) => x * b), tod: [3 * low, 0, 0, low * 0.6], sunK };
   }
   // The weather (wx): x, how grey the sky is (0 clear, 1 overcast); y, how strong the sunlight is; z, the fog
   // distance (m); w, rain, which darkens the haze
   // The time of day (sc, zt, ht, tod; see todLight) colours all of it.
   // dt: a fine, still pattern less than one step of colour strong, which hides the bands in a smooth sky
   const DITH = 'float dt(){return (fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;}';
-  const SKY = DITH + 'uniform vec4 wx,tod;uniform vec3 sc,zt,ht;vec3 haze(vec3 d){float s=max(dot(d,sun),0.);return mix(vec3(.86,.9,.92)*ht+vec3(1.,.93,.78)*sc*.22*(1.+tod.x)*pow(s,8.-5.*min(tod.x,1.)),vec3(.72,.75,.78)*ht,wx.x)*mix(1.,.8,wx.w);}'
-    + 'vec3 sky(vec3 d){float h=max(d.y,0.),s=max(dot(d,sun),0.);return mix(haze(d),mix(vec3(.42,.62,.8)*zt,vec3(.64,.68,.72)*ht,wx.x)*mix(1.,.82,wx.w),pow(h,.55))+vec3(1.,.95,.85)*sc*(.18*pow(s,60.)+.6*(1.+tod.z*5.)*pow(s,900.))*(1.-wx.x);}';
+  const SKY = DITH + 'uniform vec4 wx,tod;uniform vec3 sc,zt,ht;vec3 haze(vec3 d){float s=max(dot(d,sun),0.);return mix(vec3(.75,.84,.91)*ht+vec3(.2,.05,.09)*min(tod.x,1.)*(1.-s)*(1.-tod.y)+vec3(1.,.93,.78)*sc*.24*(1.+tod.x)*pow(s,8.-5.*min(tod.x,1.)),vec3(.72,.75,.78)*ht,wx.x)*mix(1.,.8,wx.w);}'
+    + 'vec3 sky(vec3 d){float h=max(d.y,0.),s=max(dot(d,sun),0.);return mix(haze(d),mix(vec3(.25,.47,.77)*zt,vec3(.64,.68,.72)*ht,wx.x)*mix(1.,.82,wx.w),pow(h,.5))+vec3(1.,.95,.85)*sc*(.18*pow(s,60.)+.6*(1.+tod.z*5.)*pow(s,900.))*(1.-wx.x);}';
   // io and ic are per-tree values when trees are drawn instanced (position and size; tint and stretch); everything
   // else draws with them held at (0, 0, 0, 1) and (1, 1, 1, 1)
-  const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;attribute vec4 io,ic;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa;uniform vec3 eye;uniform vec4 shd,gw;'
-    + 'varying vec3 vn,vco,vci,vw;varying float vd,vk;'
+  const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;attribute vec4 io,ic;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa,pb;uniform vec3 eye;uniform vec4 shd,gw;'
+    + 'varying vec3 vn,vco,vci,vw;varying float vk;'
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
     + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.5?df.w:pa;'
-    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);}if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
-    + 'vec4 w=Mo*vec4(q,1.);if(shd.x>.5){float b=io.y+(ch<.5?hp.y:0.);w.xz-=shd.yw/shd.z*(w.y-b);w.y=b+.3;}gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vd=length(w.xyz-eye);vk=ch;}';
+    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);if(pb>0.&&ch>4.5)q=mix(q,hp,pb);}if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
+    + 'vec4 w=Mo*vec4(q,1.);if(shd.x>.5){float b=io.y+(ch<.5?hp.y:0.);w.xz-=shd.yw/shd.z*(w.y-b);w.y=b+.3;}gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vk=ch;}';
   // Light from the sun, from the blue sky above and bounced warm off the ground; a little shine on the plane (spec);
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
   // and only where the device has the precision for it (det).
   const FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
-    + 'varying vec3 vn,vco,vci,vw;varying float vd,vk;uniform vec3 eye,sun,lld;uniform vec4 fixc,ll,cp;uniform sampler2D cs;uniform float spec,det;' + SKY
+    + 'varying vec3 vn,vco,vci,vw;varying float vk;uniform vec3 eye,sun,lld;uniform vec4 fixc,ll,cp;uniform sampler2D cs;uniform float spec,det;' + SKY
     + 'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'
     + 'float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}'
     // the farmland (kind 6, away from the airfields): fields in rows with bent edges, each its own colour, some with
     // furrows, and hedges between them; rough grass high up and on slopes; and the woods' dark floor (wd: see woods())
     + 'float wd(vec2 p){return sin(p.x*.0021+1.7)*sin(p.y*.0024-.6)+.45*sin(p.x*.0053-p.y*.0041)+.25*sin(p.y*.0091+p.x*.0037);}'
-    + 'vec3 land(vec3 c,vec3 w,float up,float vd){vec2 a=w.xz-vec2(6800.,-4600.);float m=smoothstep(40.,260.,length(max(abs(w.xz-vec2(390.,0.))-vec2(800.,240.),0.)))*smoothstep(750.,1000.,length(a));if(m<=0.)return c;'
+    + 'vec3 land(vec3 c,vec3 w,float up,float vd){vec2 a=w.xz-vec2(6800.,-4600.);float m=smoothstep(40.,260.,length(max(abs(w.xz-vec2(390.,0.))-vec2(800.,240.),0.)))*smoothstep(750.,1000.,length(a));'
+    // round the airfields, one meadow with soft patches
+    + 'if(m<1.)c=mix(c,mix(vec3(.55,.67,.4),vec3(.68,.71,.46),smoothstep(.3,.75,ns(w.xz*.013)*.7+ns(w.xz*.06)*.3)),.85);if(m<=0.)return c;'
     + 'vec2 g=w.xz+28.*vec2(sin(w.z*.0061+1.),sin(w.x*.0053));g=vec2(.94*g.x+.34*g.y,.94*g.y-.34*g.x);float r=floor(g.y/240.),wx1=210.+150.*hs(vec2(r,3.)),ax=g.x/wx1+hs(vec2(r,9.))*7.;'
     + 'vec2 id=vec2(floor(ax),r),q=vec2(fract(ax)*wx1,g.y-r*240.);float ed=min(min(q.x,wx1-q.x),min(q.y,240.-q.y)),h=hs(id+17.3);'
     + 'vec3 f=h<.28?vec3(.6,.7,.46):h<.52?vec3(.53,.64,.41):h<.7?vec3(.68,.73,.49):h<.87?vec3(.79,.73,.49):vec3(.64,.55,.42);'
     + 'if(h>.52)f*=1.+.07*sin((hs(id+41.7)<.5?q.x:q.y)*1.3)*(1.-smoothstep(200.,700.,vd));'
     + 'float e=1.5+vd*.0022;f=mix(f,vec3(.3,.4,.25),(1.-smoothstep(e,e+3.+vd*.002,ed))*.75*(1.-smoothstep(1500.,4500.,vd)));'
     + 'float nz=ns(w.xz*.009);f=mix(f,mix(vec3(.55,.61,.4),vec3(.65,.61,.43),nz),max(smoothstep(75.,125.,w.y+40.*(nz-.5)),smoothstep(.975,.94,up)));'
-    + 'f=mix(f,vec3(.3,.4,.26)*(.75+.5*ns(w.xz*.13)),smoothstep(.76,.84,wd(w.xz))*.9);return mix(c,f,m);}'
-    + 'uniform vec3 at;void main(){vec3 d=normalize(vw-eye),c;float al=1.;'
-    + 'if(fixc.a>0.){c=fixc.rgb;al=fixc.a;}else{bool f=gl_FrontFacing;vec3 nn=normalize(f?vn:-vn);c=f?vco:vci;'
+    + 'float cn=ns(w.xz*.12)*.6+ns(w.xz*.31+5.)*.4;f=mix(f,mix(vec3(.2,.31,.19),vec3(.42,.52,.3),cn),smoothstep(.76,.84,wd(w.xz)+(cn-.5)*.06)*.94);return mix(c,f,m);}'
+    + 'uniform vec3 at;void main(){vec3 d=vw-eye,c;float al=1.,vd=length(d);d/=vd;'
+    + 'if(fixc.a>0.){c=fixc.rgb;al=fixc.a;}else{bool f=gl_FrontFacing;vec3 nn=vk>11.5?vec3(0.,1.,0.):normalize(f?vn:-vn);c=f?vco:vci;'
     + 'if(vk>5.5&&vk<6.5){if(det>0.)c=land(c,vw,nn.y,vd);nn=normalize(nn*vec3(1.7,1.,1.7));}'
-    + 'if(vk>5.5&&vk<8.5&&det>0.){float fd=1.-smoothstep(250.,1400.,vd);vec2 q=vw.xz;c*=1.+((ns(q*.11)*.6+ns(q*.55)*.4)-.5)*.2*fd+(ns(q*.012)-.5)*.12;'
+    + 'if(vk>5.5&&vk<8.5&&det>0.){float fd=1.-smoothstep(250.,1400.,vd);vec2 q=vw.xz;c*=1.+((ns(q*.11)*.6+ns(q*.55)*.4)-.5)*.2*fd+(ns(q*.012)-.5)*.12;float nr=1.-smoothstep(25.,190.,vd);if(nr>0.)c*=1.+((ns(q*2.3)-.5)*.2+(ns(q*vec2(6.,5.))-.5)*.16)*nr;'
     + 'if(vk>6.5&&vk<7.5)c*=1.+.045*sign(sin(vw.z*.6283))*fd;}'
     // asphalt: a fine speckle and some broad patches of wear
     + 'if(vk>9.5&&vk<10.5&&det>0.){vec2 q=vw.xz;c*=1.+(ns(q*1.7)-.5)*.1*(1.-smoothstep(60.,500.,vd))+(ns(q*.08)-.5)*.12;}'
@@ -557,7 +559,7 @@ const FLY = ((t) => {
     + 'float l=max(dot(nn,sun),0.)*wx.y;if(cp.z>0.&&vw.y<cp.w&&(vk<7.5||vk>8.5))l*=1.-cp.z*texture2D(cs,(vw.xz+sun.xz/max(sun.y,.22)*(cp.w-vw.y)-cp.xy)/9000.).r;c*=vk>7.5&&vk<8.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)*at*mix(.72,1.,wx.y)+vec3(.08,.07,.05)*sc*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)*at*mix(1.3,1.,wx.y)+vec3(1.,.96,.88)*sc*.45*l;'
     // water (kind 11): small waves bend its surface; it mirrors the sky, more at a low angle, and the sun glints on it
     + 'if(vk>10.5&&vk<11.5){vec2 q=vw.xz*(det>0.?1.:.25);float wf=1.-smoothstep(150.,1200.,vd);vec3 wn=normalize(vec3(((ns(q*.35)-.5)*.14+(ns(q*1.3)-.5)*.05)*wf,1.,((ns(q*.29+7.)-.5)*.14+(ns(q*1.1+3.)-.5)*.05)*wf));'
-    + 'float fr=.08+.92*pow(1.-max(dot(-d,wn),0.),5.);c=mix(c,haze(reflect(d,wn)),clamp(fr*(1.-.4*wx.w)+.3,0.,1.))+sc*wx.y*.9*pow(max(dot(wn,normalize(sun-d)),0.),180.);}'
+    + 'float fr=.08+.92*pow(1.-max(dot(-d,wn),0.),5.);c=mix(vec3(.09,.23,.31)*at,sky(reflect(d,wn)),clamp(fr*(1.-.4*wx.w)+.24,0.,1.))+sc*wx.y*.9*pow(max(dot(wn,normalize(sun-d)),0.),180.);}'
     // the plane's paint, and more so its windows, reflect the sky, most at a glancing angle; less in rain
     + 'if(spec>0.){float fr=pow(1.-max(dot(-d,nn),0.),4.);c=mix(c,haze(reflect(d,nn)),(vk>8.5?.3+.6*fr:.12*fr)*(1.-.5*wx.w));}'
     + 'if(spec>0.&&l>0.)c+=spec*wx.y*(sc.r+sc.g+sc.b)/3.*pow(max(dot(nn,normalize(sun-d)),0.),40.);'
@@ -572,6 +574,13 @@ const FLY = ((t) => {
   const SFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform vec3 sun;varying vec3 d;' + SKY
     + 'void main(){vec3 n=normalize(d),c=sky(n);if(tod.y>0.&&n.y>0.){vec3 g=floor(n*220.),f=fract(n*220.)-.5;float h=fract(sin(dot(g,vec3(12.9898,78.233,37.719)))*43758.5453);'
     + 'c+=vec3(.9,.92,1.)*tod.y*step(.993,h)*(.4+.6*fract(h*97.))*smoothstep(.35,.08,length(f))*smoothstep(0.,.25,n.y)*(1.-wx.x);}gl_FragColor=vec4(c+dt(),1.);}';
+  // the clouds' pictures: bright where the sun falls, blue-grey underneath, glowing at thin edges near the sun
+  const CVS = 'attribute vec4 p,v;uniform mat4 VP;varying vec3 vw,vu;void main(){gl_Position=VP*vec4(p.xyz,1.);vw=p.xyz;vu=v.xyz;}';
+  const CFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec3 vw,vu;uniform vec3 eye,sun,at;uniform sampler2D tx;' + SKY
+    + 'void main(){vec4 q=texture2D(tx,vu.xy);float a=q.a*vu.z;if(a<.004)discard;vec3 d=vw-eye;float vd=length(d);d/=vd;'
+    + 'vec3 c=mix(vec3(.6,.66,.75),vec3(.84,.88,.93),q.g)*at*mix(.8,1.,wx.y)*(1.-.12*wx.x)+vec3(1.,.95,.86)*sc*wx.y*(.05+.3*q.r*q.r);'
+    + 'c+=vec3(1.,.9,.72)*sc*wx.y*(1.-q.a)*.6*pow(max(dot(d,sun),0.),6.);'
+    + 'float k=1.-exp(-pow(vd/wx.z,2.)*.75);gl_FragColor=vec4(mix(c,haze(d),k)+dt(),a);}';
   // the lamps (runway edges, the apron, the plane's navigation lights): points with a soft glow, added to the picture
   const GVS = 'attribute vec3 p;attribute vec4 c;uniform mat4 VP;uniform vec3 eye;uniform float ps,fog,mx;varying vec4 vc;'
     + 'void main(){gl_Position=VP*vec4(p,1.);float dd=length(p-eye);gl_PointSize=clamp(ps*c.a*420./max(dd,1.),1.5*ps,mx);vc=vec4(c.rgb*min(1.,6./max(gl_PointSize,1.)+.4),exp(-pow(dd/fog,2.)));}';
@@ -580,7 +589,7 @@ const FLY = ((t) => {
   // a soft darkening towards the corners
   const PVS = 'attribute vec2 a;varying vec2 u;void main(){gl_Position=vec4(a,0.,1.);u=a*.5+.5;}';
   const PFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' + DITH + 'uniform sampler2D tx;uniform float vg;varying vec2 u;'
-    + 'void main(){vec3 c=texture2D(tx,u).rgb;float l=dot(c,vec3(.299,.587,.114));c=clamp(mix(vec3(l),c,1.08),0.,1.);'
+    + 'void main(){vec3 c=texture2D(tx,u).rgb;float l=dot(c,vec3(.299,.587,.114));c=clamp(mix(vec3(l),c,1.14),0.,1.);'
     + 'c=mix(c,c*c*(3.-2.*c),.25);vec2 d=u-.5;c*=1.-vg*dot(d,d);gl_FragColor=vec4(c+dt(),1.);}';
   // Quality levels: Low, Medium, High. res is the most screen pixels per CSS pixel; msaa the samples of the off-screen
   // buffer (WebGL 2 only); det the ground pattern; lines the plane's outlines; trees how many trees (drawn instanced).
@@ -809,7 +818,7 @@ const FLY = ((t) => {
   // ---------------- the 3D cockpit (Medium and High): the cabin around the left seat, in the side view's units like
   // planeHD. The instrument panel's face is a picture drawn each frame (panelDraw); the yokes, the throttle and the
   // flap lever are small meshes of their own, moved when drawn. Low keeps the flat frame drawn on the HUD.
-  const CK = { pz0: 52, pz1: -52, py0: 155, py1: 207, px: 772, yoke: [742, 178], seatZ: 22.5 };
+  const CK = { pz0: 52, pz1: -52, py0: 155, py1: 207, px: 772, yoke: [746, 190], seatZ: 22.5 };
   function cockpitMesh() {
     const T = [], E = [700, 150, 0];
     const BN = (n) => norm([n[0], -n[1], -n[2]]);
@@ -827,7 +836,7 @@ const FLY = ((t) => {
     // the panel below its picture, and at its two ends; the glareshield over it, reaching forward to the windscreen
     q4([772, 207, 54], [772, 207, -54], [772, 224, -54], [772, 224, 54], PANEL);
     for (const s of [1, -1]) q4([772, 155, s * 52], [772, 155, s * 55], [772, 207, s * 55], [772, 207, s * 52], PANEL);
-    box(764, 793, 148, 155, -55, 55, DARK);
+    box(769, 793, 149, 155, -55, 55, DARK);
     q4([772, 224, 54], [772, 224, -54], [792, 256, -54], [792, 256, 54], DARK);
     // the floor, the side walls below the windows and their sills, the roof's lining
     q4([600, 254, 56], [600, 254, -56], [792, 254, -56], [792, 254, 56], FLOOR);
@@ -956,9 +965,11 @@ const FLY = ((t) => {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const base = hex(GREEN[0]); TREES = [];
     while (TREES.length < 4200) {
-      const wide = TREES.length >= 1400, x = 300 + (rnd() - 0.5) * (wide ? 14000 : 5200), z = (rnd() - 0.5) * (wide ? 14000 : 5200), wood = woods(x, z) > 0.8, keep = rnd(), hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, col = hex(GREEN[Math.floor(rnd() * GREEN.length)]), round = rnd() < (wood ? 0.35 : 0.75);
-      // most trees stand in the woods; in the fields, a few on their own
-      if (!wood && keep > 0.045) continue;
+      const wide = TREES.length >= 1400; let x = 300 + (rnd() - 0.5) * (wide ? 14000 : 5200), z = (rnd() - 0.5) * (wide ? 14000 : 5200); const wood = woods(x, z) > 0.8, keep = rnd(), hh = 7 + rnd() * 9, rr = 2 + rnd() * 2.4, col = hex(GREEN[Math.floor(rnd() * GREEN.length)]), round = rnd() < (wood ? 0.35 : 0.75);
+      // most trees stand in the woods; in the fields, a few on their own and more in rows along the long hedges, where
+      // the shader (land) draws them: the rows are 240 m apart, bent and turned the same way
+      if (!wood && keep > 0.062) continue;
+      if (!wood && keep > 0.015) for (let k = 0; k < 4; k++) { const gx = x + 28 * Math.sin(z * 0.0061 + 1), gy = 0.94 * (z + 28 * Math.sin(x * 0.0053)) - 0.34 * gx, d = Math.round(gy / 240) * 240 - gy; x -= 0.34 * d; z += 0.94 * d; }
       if (x > -760 && x < 1360 && z > -330 && z < 330 || Math.hypot(x - RWYS[1].c[0], z - RWYS[1].c[1]) < 950 || wide && Math.abs(x - 300) < 2600 && Math.abs(z) < 2600
         || Math.hypot(x - LAKE.c[0], z - LAKE.c[1]) < LAKE.r + 40 || Math.hypot(x - VILLAGE.c[0], z - VILLAGE.c[1]) < 420
         || scenery().roads.some((P) => distPoly(x, z, P) < 14) || distPoly(x, z, scenery().river) < 24) continue;
@@ -1035,8 +1046,9 @@ const FLY = ((t) => {
         for (const v of vs) T.push(...v, ...nn, ...cc, ...cc, 0, 0, 0, 0, 0, 0, 0);
       }
     };
-    // a far flat plain, then the hills on a 125 m grid, flat-shaded in patches of farmland
-    const FAR = 40000; quad([-FAR, -0.6, -FAR], [-FAR, -0.6, FAR], [FAR, -0.6, FAR], [FAR, -0.6, -FAR], '#A9BC8F', 6);
+    // a far flat plain all round, then the hills on a 125 m grid, flat-shaded in patches of farmland
+    const FAR = 40000, H2 = WORLD / 2, flat = (x0, x1, z0, z1) => quad([x0, -0.6, z0], [x0, -0.6, z1], [x1, -0.6, z1], [x1, -0.6, z0], '#A9BC8F', 6);
+    flat(-FAR, 300 - H2, -FAR, FAR); flat(300 + H2, FAR, -FAR, FAR); flat(300 - H2, 300 + H2, -FAR, -H2); flat(300 - H2, 300 + H2, H2, FAR);
     const PATCH = ['#A9BE8E', '#9CB383', '#B5C597', '#C9C28E', '#A3B98B', '#B9C79B'];
     // the slope at each corner, so the light runs smoothly over the hills
     const GN = new Map(), gN = (x, z) => { const k = x * 1e5 + z; let n = GN.get(k); if (!n) GN.set(k, n = norm([ground(x - 60, z) - ground(x + 60, z), 120, ground(x, z - 60) - ground(x, z + 60)])); return n; };
@@ -1190,43 +1202,50 @@ const FLY = ((t) => {
   // a cloud deck (its height, or 0; seen from below it is a flat grey ceiling, so it has no puffs under it), the fog distance (m; one can see about 1.7 times as far), how grey the sky is,
   // how strong the sunlight, rain, and the wind (from, kt 10 m up, gusts). 'few' is the calm day the game began with.
   const WX = {
-    clear: { n: 0, base: 1000, spread: 0, deck: 0, fog: 4000, ov: 0, sun: 1, rain: 0, wind: { from: 60, kt: 6 } },
-    few: { n: 40, base: 900, spread: 500, deck: 0, fog: 2600, ov: 0, sun: 1, rain: 0, wind: null },
-    scattered: { n: 110, base: 750, spread: 350, deck: 0, fog: 2600, ov: 0.12, sun: 0.95, rain: 0, wind: { from: 120, kt: 10 } },
-    broken: { n: 260, base: 600, spread: 250, deck: 0, fog: 2300, ov: 0.4, sun: 0.75, rain: 0, wind: { from: 70, kt: 14, gust: 6 } },
-    overcast: { n: 0, base: 470, spread: 30, deck: 520, fog: 2200, ov: 0.85, sun: 0.35, rain: 0, wind: { from: 40, kt: 12, gust: 4 } },
+    clear: { n: 0, base: 1000, spread: 0, deck: 0, fog: 7500, ov: 0, sun: 1, rain: 0, wind: { from: 60, kt: 6 } },
+    few: { n: 40, base: 900, spread: 500, deck: 0, fog: 6000, ov: 0, sun: 1, rain: 0, wind: null },
+    scattered: { n: 110, base: 750, spread: 350, deck: 0, fog: 5200, ov: 0.12, sun: 0.95, rain: 0, wind: { from: 120, kt: 10 } },
+    broken: { n: 260, base: 600, spread: 250, deck: 0, fog: 4200, ov: 0.4, sun: 0.75, rain: 0, wind: { from: 70, kt: 14, gust: 6 } },
+    overcast: { n: 0, base: 470, spread: 30, deck: 520, fog: 3000, ov: 0.85, sun: 0.35, rain: 0, wind: { from: 40, kt: 12, gust: 4 } },
     rain: { n: 0, base: 370, spread: 30, deck: 420, fog: 1500, ov: 1, sun: 0.2, rain: 1, wind: { from: 110, kt: 16, gust: 10 } },
     mist: { n: 0, base: 300, spread: 20, deck: 340, fog: 1730, ov: 0.75, sun: 0.3, rain: 0, wind: null },
   };
   const WX_IDS = Object.keys(WX);
   // the clouds: three shapes of cluster, a few soft puffs each, flat underneath, about 100 m across; and 420 places
   // for them over the valley, in random order, so any number of them spreads evenly
-  function ballInto(T, cx, cy, cz, r, sy, col, y0, seg, rings, kind) {
-    const cc = hex(col);
-    const pt = (i, j) => { const th = i / seg * 2 * Math.PI, ph = -Math.PI / 2 + j / rings * Math.PI, n = [Math.cos(ph) * Math.cos(th), Math.sin(ph), Math.cos(ph) * Math.sin(th)];
-      const y = cy + r * sy * n[1]; return [[cx + r * n[0], y0 != null ? Math.max(y0, y) : y, cz + r * n[2]], y0 != null && y <= y0 ? [n[0] * 0.3, -1, n[2] * 0.3] : [n[0], n[1] / sy, n[2]]]; };
-    const triN = (a, b, c, na, nb, nc) => {
-      if (dot(cross(sub(b, a), sub(c, a)), add(add(na, nb), nc)) < 0) { [b, c] = [c, b]; [nb, nc] = [nc, nb]; }
-      [[a, na], [b, nb], [c, nc]].forEach(([v, n]) => T.push(...v, ...norm(n), ...cc, ...cc, kind, 0, 0, 0, 0, 0, 0));
-    };
-    for (let i = 0; i < seg; i++) for (let j = 0; j < rings; j++) {
-      const [A, na] = pt(i, j), [B, nb] = pt(i + 1, j), [C3, nc] = pt(i + 1, j + 1), [D3, nd] = pt(i, j + 1);
-      if (j > 0) triN(A, B, C3, na, nb, nc); if (j < rings - 1) triN(A, C3, D3, na, nc, nd);
+  // The clouds are pictures that always face the camera: four heaps of round puffs, worked out once, pixel by pixel. In
+  // the picture, red is how much sun a spot gets, green how high in the cloud it is, and alpha how thick the cloud is.
+  const CW = 512, CH = 256;
+  function cloudPics() {
+    const out = new Uint8Array(CW * 2 * CH * 2 * 4); let seed = 77; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const H = new Float32Array(4096).map(() => rnd()), at = (x, y) => H[((y & 63) << 6) | (x & 63)];
+    const ns = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); const a = at(i, j), b = at(i, j + 1); return (a + (at(i + 1, j) - a) * u) * (1 - v) + (b + (at(i + 1, j + 1) - b) * u) * v; };
+    const fb = (x, y) => ns(x, y) * 0.5 + ns(x * 2.1, y * 2.1 + 9) * 0.27 + ns(x * 4.3 + 5, y * 4.3) * 0.15 + ns(x * 8.9, y * 8.9 + 3) * 0.08;
+    for (let q = 0; q < 4; q++) {
+      // the puffs: big ones along the base, higher towards the middle, and small ones on top of them
+      const P = [], base = 52, m = 6 + q % 3;
+      for (let i = 0; i < m; i++) { const u = (i + 0.5) / m * 2 - 1, r = 34 + 34 * (1 - u * u) * (0.75 + rnd() * 0.5); P.push([256 + u * 168 + (rnd() - 0.5) * 24, base + r * 0.62, r, 0]); }
+      for (let i = 0; i < 34; i++) { const b = P[Math.floor(rnd() * m)], a = rnd() * Math.PI, k = 0.6 + rnd() * 0.45; P.push([b[0] + Math.cos(a) * b[2] * k, b[1] + Math.sin(a) * b[2] * k, 11 + rnd() * 20, rnd() * 30]); }
+      const T = new Float32Array(CW * CH), W = new Float32Array(CW * CH), NX = new Float32Array(CW * CH), NY = new Float32Array(CW * CH);
+      for (const [cx, cy, r, z] of P) for (let y = Math.max(0, Math.floor(cy - r)); y < Math.min(CH, cy + r); y++) for (let x = Math.max(0, Math.floor(cx - r)); x < Math.min(CW, cx + r); x++) {
+        const dx = (x - cx) / r, dy = (y - cy) / r, d = 1 - dx * dx - dy * dy; if (d <= 0) continue;
+        const o = y * CW + x, w = d * Math.exp((Math.sqrt(d) * r + z) / 16); T[o] += d * (0.6 + r / 60); W[o] += w; NX[o] += w * dx; NY[o] += w * dy;
+      }
+      for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) {
+        // looked up a little to one side by noise, which frays the edges
+        const n1 = fb(x / 26, y / 26), n2 = fb(x / 26 + 31, y / 26 + 17), sx = clamp(Math.round(x + (n1 - 0.5) * 46), 0, CW - 1), sy = clamp(Math.round(y + (n2 - 0.5) * 40), 0, CH - 1), o = sy * CW + sx;
+        const w = W[o] || 1, nx = NX[o] / w, ny = NY[o] / w, flat = sstep(base - 16, base + 10, y + (n1 - 0.5) * 22), rimX = sstep(0, 26, x) * sstep(0, 26, CW - 1 - x) * sstep(0, 14, CH - 1 - y);
+        const a = sstep(0.08, 0.95, T[o] * (0.62 + 0.75 * n2)) * flat * rimX, k = (((q >> 1) * CH + y) * CW * 2 + (q & 1) * CW + x) * 4;
+        out[k] = 255 * clamp(0.5 + 0.42 * ny + 0.16 * nx + (n1 - 0.5) * 0.5, 0, 1); out[k + 1] = 255 * clamp((y - base + 12) / 120 + (n2 - 0.5) * 0.25, 0, 1); out[k + 2] = 0; out[k + 3] = 255 * a;
+      }
     }
-  }
-  function cloudMesh(v) {
-    const T = [], np = 3 + v; let seed = 31 + v; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let m = 0; m < np; m++) {
-      const ox = (m - (np - 1) / 2) * 90 + (rnd() - 0.5) * 40, oz = (rnd() - 0.5) * 80, r = 100 * (0.7 + rnd() * 0.5) * (m === Math.floor(np / 2) ? 1.25 : 1);
-      ballInto(T, ox, 0, oz, r, 0.62, '#FFFFFF', 0, 10, 5, 8);
-    }
-    return T;
+    return out;
   }
   let CLOUDS = null;
   function clouds() {
     if (CLOUDS) return CLOUDS;
     let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; CLOUDS = [];
-    for (let k = 0; k < 420; k++) CLOUDS.push({ x: 300 + rnd() * 9000, z: rnd() * 9000, s: 0.7 + rnd() * 0.7, j: rnd(), v: Math.floor(rnd() * 3) });
+    for (let k = 0; k < 420; k++) CLOUDS.push({ x: 300 + rnd() * 9000, z: rnd() * 9000, s: 0.7 + rnd() * 0.7, j: rnd(), v: Math.floor(rnd() * 4) });
     return CLOUDS;
   }
   // a box of six faces, into T (for the windsock)
@@ -1250,7 +1269,7 @@ const FLY = ((t) => {
   // ---------------- the running game
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
-    touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, what: { key: null, cand: null, since: 0 }, el: {},
+    touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, intro: true, what: { key: null, cand: null, since: 0 }, el: {},
     cdr: [0, 0], wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: new Set(), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
@@ -1278,7 +1297,7 @@ const FLY = ((t) => {
     // the final pass, WebGL 2 only
     const pp = two && prog(PVS, PFS), post = pp && { p: pp, a: gl.getAttribLocation(pp, 'a'), tx: gl.getUniformLocation(pp, 'tx'), vg: gl.getUniformLocation(pp, 'vg'), w: 0, h: 0, n: -1,
       max: gl.getParameter(gl.MAX_SAMPLES) || 0 };
-    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'eye', 'shd', 'gw', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld', 'cp', 'cs']) un[u] = gl.getUniformLocation(pr, u);
+    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'pb', 'eye', 'shd', 'gw', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld', 'cp', 'cs']) un[u] = gl.getUniformLocation(pr, u);
     // the ground pattern needs full precision in the fragment shader: some phones only have medium
     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), high = !!(hp && hp.precision > 0);
     const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return [b, arr.length / NF]; };
@@ -1286,8 +1305,8 @@ const FLY = ((t) => {
     // the spinning propeller's disc, in the plane's own coordinates
     const disc = [];
     if (pm.prop) {
-      const { c, a, r } = pm.prop, u = norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(a, u), at2 = (k) => add(c, add(mul(u, r * Math.cos(k / 24 * 2 * Math.PI)), mul(v, r * Math.sin(k / 24 * 2 * Math.PI))));
-      for (let k = 0; k < 24; k++) for (const P0 of [c, at2(k), at2(k + 1)]) disc.push(...P0, ...a, 60, 64, 70, 60, 64, 70, 0, 0, 0, 0, 0, 0, 0);
+      const { c, a, r } = pm.prop, u = norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(a, u), at2 = (k) => add(c, add(mul(u, r * Math.cos(k / 60 * 2 * Math.PI)), mul(v, r * Math.sin(k / 60 * 2 * Math.PI))));
+      for (let k = 0; k < 60; k++) for (const P0 of [c, at2(k), at2(k + 1)]) disc.push(...P0, ...a, 60, 64, 70, 60, 64, 70, 0, 0, 0, 0, 0, 0, 0);
     }
     // the trees' own meshes and, per tree, position and size, then tint and stretch: 8 floats an instance
     let tr = null;
@@ -1296,8 +1315,13 @@ const FLY = ((t) => {
         return { mesh: mk(treeMesh(round)), lo: mk(treeMesh(round, true)), ib: gl.createBuffer(), n: L.length, all, out: new Float32Array(all.length), near: 0, far: 0, b: 0 }; };
       tr = [one(false), one(true)];
     }
-    // the clouds' three shapes, each with its own instance buffer, filled for the weather in clouds2()
-    const cl = inst && [0, 1, 2].map((v) => ({ mesh: mk(cloudMesh(v)), ib: gl.createBuffer(), n: 0 }));
+    // the clouds' pictures and their own little program
+    const cq = prog(CVS, CFS), cl = cq && { p: cq, b: gl.createBuffer(), tx: gl.createTexture(), a: {}, u: {}, data: null };
+    if (cl) {
+      for (const a of ['p', 'v']) cl.a[a] = gl.getAttribLocation(cq, a); for (const u of ['VP', 'eye', 'sun', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'tx']) cl.u[u] = gl.getUniformLocation(cq, u);
+      gl.bindTexture(gl.TEXTURE_2D, cl.tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, CW * 2, CH * 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, cloudPics()); gl.generateMipmap(gl.TEXTURE_2D);
+      for (const [k2, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k2, v);
+    }
     // the clouds' shadow picture stays on texture unit 3; one black dot until the weather fills it
     const shTx = gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, shTx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.activeTexture(gl.TEXTURE0); gl.useProgram(pr); gl.uniform1i(un.cs, 3);
@@ -1384,8 +1408,8 @@ const FLY = ((t) => {
     if (G0.look) { const eye = add(S.p, G0.look); return { eye, at: S.p, up: [0, 1, 0] }; }
     if (G0.cam === 1) {
       // the left seat: the pilot's eyes, fixed to the plane, looking a little down over the nose
-      const eye = add(S.p, rot(S.q, [-0.05, 0.47, -0.21])); G0.eye = null;
-      const j = jolt(S); return { eye, at: add(eye, rot(S.q, [10, (G0.ck3 ? -1.75 : -0.6) + j[1] * 0.08, j[0] * 0.05])), up: rot(S.q, [0, 1, 0]), cockpit: true };
+      const eye = add(S.p, rot(S.q, G0.ck3 ? [-0.1, 0.54, -0.21] : [-0.05, 0.47, -0.21])); G0.eye = null;
+      const j = jolt(S); return { eye, at: add(eye, rot(S.q, [10, (G0.ck3 ? -1.5 : -0.6) + j[1] * 0.08, j[0] * 0.05])), up: rot(S.q, [0, 1, 0]), cockpit: true };
     }
     if (G0.cam === 2) { want = add(S.p, add(mul(side, -24), [0, 3, 0])); at = add(S.p, mul(fh, 2)); }
     else if (G0.cam === 3) { want = add(S.p, add(mul(fh, -34), [0, 9, 0])); at = add(S.p, mul(fh, 8)); }
@@ -1479,17 +1503,17 @@ const FLY = ((t) => {
     const to = Wd ? (Wd.from + 180) * Math.PI / 180 : 0.8, kt = Wd ? Wd.kt : 3, k = 0.05 + kt / 20 * 0.3, t = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
     gl.uniform4fv(un.gw, [STILL ? 0 : t * (0.6 + kt / 15), Math.sin(to) * k, -Math.cos(to) * k, 0.5]); drawInst(R, [R.gr], R.gr.n, R.gr.n); gl.uniform4fv(un.gw, [0, 0, 0, 0]);
   }
-  // one tuft: seven thin blades, leaning a little every way
+  // one tuft: thin blades leaning every way, lit like the ground they stand on
   function grassMesh() {
     const T = []; let sd = 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    for (let b = 0; b < 7; b++) { const a = rnd() * 2 * Math.PI, r = rnd() * 0.12, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.45 + rnd() * 0.4, lx = Math.cos(a) * h * 0.25, lz = Math.sin(a) * h * 0.25, w = 0.035;
-      const col = hex(['#7E9A5A', '#8FA866', '#6F8B4E', '#A3B276'][b % 4]), n = norm([Math.cos(a), 0.6, Math.sin(a)]);
-      for (const v of [[x - w * Math.sin(a), 0, z + w * Math.cos(a)], [x + w * Math.sin(a), 0, z - w * Math.cos(a)], [x + lx, h, z + lz]]) T.push(...v, ...n, ...col, ...col, 12, 0, 0, 0, 0, 0, 0); }
+    for (let b = 0; b < 12; b++) { const a = rnd() * 2 * Math.PI, f = rnd() * Math.PI, r = Math.sqrt(rnd()) * 0.42, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.16 + rnd() * 0.24, lx = Math.cos(f * 2) * h * 0.4, lz = Math.sin(f * 2) * h * 0.4, w = 0.022;
+      const hi = hex(['#A3B96F', '#B4C27C', '#93AE66', '#C6C486'][b % 4]), lo = hex('#86A05E'), n = [0, 1, 0];
+      for (const [v, col] of [[[x - w * Math.sin(f), 0, z + w * Math.cos(f)], lo], [[x + w * Math.sin(f), 0, z - w * Math.cos(f)], lo], [[x + lx, h, z + lz], hi]]) T.push(...v, ...n, ...col, ...col, 12, 0, 0, 0, 0, 0, 0); }
     return T;
   }
   function grassSpots() {
     let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, out = [];
-    for (const RW of RWYS) for (let i = 0; i < 2600; i++) { const u = -60 + rnd() * (RW.len + 120), v = (rnd() < 0.5 ? -1 : 1) * (RW.w / 2 + 4 + rnd() * 70);
+    for (const RW of RWYS) for (let i = 0; i < 5200; i++) { const u = -60 + rnd() * (RW.len + 120), v = (rnd() < 0.5 ? -1 : 1) * (RW.w / 2 + 3 + rnd() * rnd() * 80);
       const x = RW.A[0] + RW.dir[0] * u + RW.right[0] * v, z = RW.A[2] + RW.dir[2] * u + RW.right[2] * v; if (x > 100 && x < 400 && z < -55 && z > -170) continue;
       const g = 0.82 + rnd() * 0.3; out.push(x, ground(x, z), z, 0.8 + rnd() * 0.7, g, g * (0.95 + rnd() * 0.1), g * 0.9, 0.7 + rnd() * 0.6); }
     return out;
@@ -1526,29 +1550,42 @@ const FLY = ((t) => {
       c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 2 * Math.PI); c.fill(); c.restore(); }
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.shTx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.activeTexture(gl.TEXTURE0);
   }
-  // the weather's clouds: fill the instance buffers when the weather changes (position and size; tint and stretch)
-  function cloudsFor(R, W) {
-    const key = G0.wx; if (!R.cl || R.cloudKey === key) return; R.cloudKey = key; cloudShade(R, W);
-    const tint = W.deck ? 0.98 : 1 - 0.2 * W.ov, L = clouds().slice(0, W.n), { gl } = R;
-    for (const [v, C] of R.cl.entries()) {
-      const mine = L.filter((c) => c.v === v); C.n = mine.length;
-      gl.bindBuffer(gl.ARRAY_BUFFER, C.ib); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mine.flatMap((c) => [c.x, W.base + c.j * W.spread, c.z, c.s, tint, tint, tint * 1.01, 1])), gl.STATIC_DRAW);
-    }
+  // the clouds' shadow picture is made afresh when the weather changes
+  function cloudsFor(R, W) { if (R.cl && R.cloudKey !== G0.wx) { R.cloudKey = G0.wx; cloudShade(R, W); } }
+  function drawDeck(R, W) {
+    const { gl, un } = R; if (!W.deck) return;
+    gl.uniformMatrix4fv(un.Mo, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, W.deck, 0, 1]); gl.uniformMatrix3fv(un.Nm, false, ID3);
+    bind(R, R.deck); gl.drawArrays(gl.TRIANGLES, 0, R.deck[1]); gl.uniformMatrix4fv(un.Mo, false, ID);
   }
-  function drawSky2(R, W) {
-    const { gl, un } = R;
-    if (R.cl) {
-      cloudsFor(R, W); const all = R.cl.reduce((a, C) => a + C.n, 0), D = G0.cdr, e = sub(G0.eyeNow || [300, 0, 0], [D[0], 0, D[1]]);
-      const kx = Math.floor((e[0] - 300) / 9000 - 0.5), kz = Math.floor(e[2] / 9000 - 0.5);
-      if (all) for (const i of [kx, kx + 1]) for (const j of [kz, kz + 1]) {
-        gl.uniformMatrix4fv(un.Mo, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, i * 9000 + D[0], 0, j * 9000 + D[1], 1]); drawInst(R, R.cl, all, all);
+  // The clouds, after the sky and from far to near, each a picture turned to the camera. The 9 km square of clouds
+  // repeats in every direction; the clouds fade in at SEE metres, and fade out just before the camera flies through one.
+  const SEE = 8000;
+  function drawClouds(R, W, TL, WXU, eye, VP) {
+    const K = R.cl, { gl } = R; if (!K || !W.n) return;
+    const D = G0.cdr, L = [], T9 = 9000;
+    for (const c of clouds().slice(0, W.n)) {
+      const y = W.base + c.j * W.spread, x0 = c.x + D[0], z0 = c.z + D[1];
+      for (let i = Math.ceil((eye[0] - SEE - x0) / T9); x0 + i * T9 < eye[0] + SEE; i++) for (let j = Math.ceil((eye[2] - SEE - z0) / T9); z0 + j * T9 < eye[2] + SEE; j++) {
+        const x = x0 + i * T9, z = z0 + j * T9; if (VP[3] * x + VP[7] * y + VP[11] * z + VP[15] < -300) continue;
+        const d = Math.hypot(x - eye[0], y + 50 - eye[1], z - eye[2]), a = sstep(SEE, SEE * 0.7, d) * sstep(60, 260, d); if (a > 0.01) L.push([d, x, y, z, c, a]);
       }
-      gl.uniformMatrix4fv(un.Mo, false, ID);
     }
-    if (W.deck) {
-      gl.uniformMatrix4fv(un.Mo, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, W.deck, 0, 1]); gl.uniformMatrix3fv(un.Nm, false, ID3);
-      bind(R, R.deck); gl.drawArrays(gl.TRIANGLES, 0, R.deck[1]); gl.uniformMatrix4fv(un.Mo, false, ID);
+    if (!L.length) return; L.sort((a, b) => b[0] - a[0]);
+    const N = L.length * 48; if (!K.data || K.data.length < N) K.data = new Float32Array(N * 1.5 | 0); const B = K.data; let o = 0;
+    for (const [d, x, y, z, c, a] of L) {
+      // turned about the upright axis, and tipped part of the way when seen from below or above
+      const dx = x - eye[0], dz = z - eye[2], h = Math.hypot(dx, dz) || 1, rx = -dz / h, rz = dx / h, t = clamp((y + 50 - eye[1]) / d, -0.85, 0.85), up = Math.sqrt(1 - t * t), w = 330 * c.s, hh = 290 * c.s * (0.85 + c.j * 0.3);
+      const P = (u, v) => { B[o++] = x + rx * u * w - dx / h * t * (v - 0.2) * hh; B[o++] = y + up * (v - 0.2) * hh; B[o++] = z + rz * u * w - dz / h * t * (v - 0.2) * hh; B[o++] = 0; B[o++] = ((c.v & 1) + clamp((c.j > 0.5 ? u : -u) * 0.5 + 0.5, 0.004, 0.996)) / 2; B[o++] = ((c.v >> 1) + clamp(v, 0.006, 0.994)) / 2; B[o++] = a; B[o++] = 1; };
+      P(-1, 0); P(1, 0); P(1, 1); P(-1, 0); P(1, 1); P(-1, 1);
     }
+    gl.useProgram(K.p); for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
+    gl.uniformMatrix4fv(K.u.VP, false, VP); gl.uniform3fv(K.u.eye, eye); gl.uniform3fv(K.u.sun, TL.sun); gl.uniform4fv(K.u.wx, WXU); gl.uniform4fv(K.u.tod, TL.tod);
+    for (const k of ['sc', 'zt', 'ht', 'at']) gl.uniform3fv(K.u[k], TL[k]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, K.tx); gl.uniform1i(K.u.tx, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, K.b); gl.bufferData(gl.ARRAY_BUFFER, B.subarray(0, o), gl.DYNAMIC_DRAW);
+    for (const [k, off] of [['p', 0], ['v', 16]]) { gl.enableVertexAttribArray(K.a[k]); gl.vertexAttribPointer(K.a[k], 4, gl.FLOAT, false, 32, off); }
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, o / 8);
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.disableVertexAttribArray(K.a.p); gl.disableVertexAttribArray(K.a.v); gl.useProgram(R.pr);
   }
   // the windsock: it swings to point where the wind blows, and hangs down as the wind drops (straight out at 15 kt)
   function drawSock(R, S) {
@@ -1680,7 +1717,7 @@ const FLY = ((t) => {
     // in cloud the picture fades to grey over half a second
     G0.eyeNow = C.eye; const ic = inCloud(C.eye, W); G0.ic = G0.ic == null ? ic : G0.ic + (ic - G0.ic) * Math.min(1, (dt || 0) * 4);
     const WXU = [W.ov + (1 - W.ov) * G0.ic, W.sun * (1 - 0.7 * G0.ic), W.fog / (1 + 40 * G0.ic), W.rain];
-    const fov = C.cockpit ? (G0.ck3 ? 1.0 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : 1, 9000), look(C.eye, C.at, C.up));
+    const fov = C.cockpit ? (G0.ck3 ? 1.12 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : 1, 15000), look(C.eye, C.at, C.up));
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.VP, false, VP); gl.uniform3fv(un.eye, C.eye); gl.uniform3fv(un.sun, SUNd);
     gl.uniform4fv(un.tod, TL.tod); gl.uniform3fv(un.sc, TL.sc); gl.uniform3fv(un.zt, TL.zt); gl.uniform3fv(un.ht, TL.ht); gl.uniform3fv(un.at, TL.at);
@@ -1693,7 +1730,7 @@ const FLY = ((t) => {
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
     bind(R, R.world); gl.drawArrays(gl.TRIANGLES, 0, R.world[1]);
-    seeTrees(R, L.trees, VP, C.eye); drawTrees(R); if (G0.A.lvl === 2 && C.eye[1] < 350 && RWYS.some((r) => Math.hypot(C.eye[0] - r.c[0], C.eye[2] - r.c[1]) < r.len / 2 + 900)) drawGrass(R, S); drawShadows(R, L, SUNd, W, TL); drawSky2(R, W); drawSock(R, S);
+    seeTrees(R, L.trees, VP, C.eye); drawTrees(R); if (G0.A.lvl === 2 && C.eye[1] < 350 && RWYS.some((r) => Math.hypot(C.eye[0] - r.c[0], C.eye[2] - r.c[1]) < r.len / 2 + 900)) drawGrass(R, S); drawShadows(R, L, SUNd, W, TL); drawDeck(R, W); drawSock(R, S);
     // two trainers parked on the apron, nose to the runway, their propellers still
     if (L.lines) {
       gl.uniform1f(un.spec, 0.35);
@@ -1711,10 +1748,11 @@ const FLY = ((t) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, R.sky.b); gl.enableVertexAttribArray(R.sky.a); gl.vertexAttribPointer(R.sky.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.disableVertexAttribArray(R.sky.a); gl.useProgram(R.pr); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL);
     }
+    drawClouds(R, W, TL, WXU, C.eye, VP);
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
     const Mx = model(S), gy = ground(S.p[0], S.p[2]), ht = S.p[1] - gy;
-    gl.uniform4fv(un.df, [-S.el * 0.38, S.ai * 0.33, S.ru * 0.45, S.fl * 0.28]); gl.uniform1f(un.pa, S.prop);
+    gl.uniform4fv(un.df, [-S.el * 0.38, S.ai * 0.33, S.ru * 0.45, S.fl * 0.28]); gl.uniform1f(un.pa, S.prop); gl.uniform1f(un.pb, C.cockpit && S.thr > 0.2 ? 1 : 0);
     if (ht < 200 && !C.cockpit) {
       // a low sun is held at 12° here, so the shadow does not stretch away to nothing
       const sy = Math.max(SUNd[1], 0.2), g = gy + 0.15, kx = SUNd[0] / sy, kz = SUNd[2] / sy;
@@ -1885,16 +1923,6 @@ const FLY = ((t) => {
         c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#A9B8C3'; c.font = '600 ' + (small ? 10 : 11) + 'px ' + FONT;
         c.fillText(L.aoa, cx, y + (small ? 13 : 15), wd); c.fillStyle = '#F3F0E8'; c.font = '700 13px ' + FONT; c.fillText(deg(r.al) + '°', cx, cy + 15);
       } },
-      thr: { w: small ? 56 : 70, draw(x, y, hh) {
-        const bw = 10, bx = x, by = y + 10, bh = hh - 20;
-        c.fillStyle = 'rgba(255,255,255,.18)'; rr(c, bx, by, bw, bh, 4); c.fill();
-        c.fillStyle = '#E07B2A'; rr(c, bx, by + bh * (1 - r.thr), bw, bh * r.thr, 4); c.fill();
-        num(L.thr, Math.round(r.thr * 100) + ' %', '', this.w - 16).draw(x + 16, y, hh);
-      } },
-      fl: { w: small ? 66 : 84, draw(x, y, hh) {
-        num(L.flaps, [L.up, L.to, L.land][Math.round(S.fl)] || '', '', this.w).draw(x, y, hh);
-        for (let k = 0; k < 3; k++) { c.fillStyle = k <= Math.round(S.fl) && (k > 0 || S.fl < 0.5) ? '#F3F0E8' : 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(x + 5 + k * 14, y + hh - (small ? 9 : 12), 4, 0, 2 * Math.PI); c.fill(); }
-      } },
       hdg: num(L.hdg, String(Math.round(r.hdg) % 360).padStart(3, '0') + '°', L.bank + ' ' + Math.abs(deg(r.bank)) + '°', small ? 62 : 80),
       // the speed and direction over the ground; and the wind as a forecast gives it: where from, how strong 10 m up
       gs: num(L.gs, Math.round(r.gs) + ' kt', L.trk + ' ' + String(Math.round(r.trk) % 360).padStart(3, '0') + '°', small ? 70 : 92),
@@ -1902,8 +1930,8 @@ const FLY = ((t) => {
         : num(L.wind, L.calm, '', small ? 62 : 76),
     };
     // in a wind the ground speed and the wind matter more than the angle of attack gauge, on a narrow screen
-    const order = ['att', 'spd', 'gs', 'alt', 'vs', 'aoa', 'thr', 'fl', 'hdg', 'wind'];
-    const keep = S.wind ? ['spd', 'gs', 'alt', 'att', 'wind', 'aoa', 'thr', 'vs', 'fl', 'hdg'] : ['spd', 'alt', 'att', 'aoa', 'gs', 'thr', 'vs', 'fl', 'hdg', 'wind'];
+    const order = ['att', 'spd', 'gs', 'alt', 'vs', 'aoa', 'hdg', 'wind'];
+    const keep = S.wind ? ['spd', 'gs', 'alt', 'att', 'wind', 'aoa', 'vs', 'hdg'] : ['spd', 'alt', 'att', 'aoa', 'vs', 'hdg', 'gs', 'wind'];
     const gap = small ? 10 : 18, room = W - 24; let used = -gap; const on = new Set();
     for (const k of keep) { if (used + gap + cells[k].w <= room) { used += gap + cells[k].w; on.add(k); } }
     const shown = order.filter((k) => on.has(k)), extra = shown.length > 1 ? Math.min(40, (room - used) / (shown.length - 1)) : 0;
@@ -1965,7 +1993,7 @@ const FLY = ((t) => {
     const A9 = /^ap:/.test(Wd.key || '') && G0.ap; // a short screen shows the exercise step alone, and the way in to land
     // for the first seconds of a demonstration, where to look and how to take over; and a word when the user does
     const hint = msg ? '' : G0.demo && S.t < 8 ? L.watch : !G0.demo && performance.now() - G0.mineT < 2500 ? L.mine : '';
-    const line = hint || !msg && Wd.key && (A9 || !(X && T && H < 420)) && (A9 ? L.ap[Wd.key.slice(3)].replace('{r}', A9.id).replace('{d}', ((A9.d - AIM) / 1000).toFixed(1).replace('.', L.dec)) : L.w[Wd.key]);
+    const line = G0.intro || top && X && X.done ? '' : hint || !msg && Wd.key && (A9 || !(X && T && H < 420)) && (A9 ? L.ap[Wd.key.slice(3)].replace('{r}', A9.id).replace('{d}', ((A9.d - AIM) / 1000).toFixed(1).replace('.', L.dec)) : L.w[Wd.key]);
     if (line && !(G0.demo && !hint && top && H < 420)) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       // room for the four approach lights, drawn as they look from here: beside the words, or on a narrow picture
@@ -1990,10 +2018,11 @@ const FLY = ((t) => {
       c.font = '700 ' + (small ? 14 : 16) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       // (between the icons at both sides)
       const pd = W < 480 ? 12 : 18, ls = wrap(c, msg, Math.min(W - 2 * Math.max(LM, G0.rm || 12) - 2 * pd, 600)), lw = Math.max(...ls.map((l) => c.measureText(l).width)) + 2 * pd, lh = ls.length * 22 + 18;
-      const my = top ? H * 0.42 - lh / 2 : sy - lh - 14;
+      const my = top ? H * 0.42 - lh / 2 : sy - lh - (S.mode === 'stopped' ? 74 : 14); G0.goY = my + lh + 8;
       c.fillStyle = warn ? 'rgba(184,68,26,.94)' : 'rgba(11,34,51,.88)'; rr(c, (W - lw) / 2, my, lw, lh, 10); c.fill();
       c.fillStyle = '#FFFDF8'; ls.forEach((l, i) => c.fillText(l, W / 2, my + 9 + 11 + i * 22));
     }
+    if (S.mode !== 'stopped') G0.goY = X && X.done ? (top ? Math.min(H * 0.5, H - 200) : sy - 66) : null;
     if (mapOn()) { const B = mapBox(W, H, top, SH, qmBottom()); drawMap(c, W, B.x, B.y, B.sz, S, r, L, FONT); }
     if (G0.demo) {
       const y = H - (top ? 0 : SH) - 10 - DEMO_H, B = mapOn() && mapBox(W, H, top, SH, qmBottom());
@@ -2012,7 +2041,7 @@ const FLY = ((t) => {
   }
   function labels() {
     const tp = G0.touch; // on a touch screen the words name the buttons, not the keys
-    return { rudder: t('Rudder'), brakes: t('Brakes'), mine: t('You have control'),
+    return { go: { again: t('Try again'), next: t('Next exercise'), try: t('Now you try') }, rudder: t('Rudder'), brakes: t('Brakes'), mine: t('You have control'),
       watch: tp ? t('The autopilot is flying. Move a control to take over') : t('The autopilot is flying. Press a flying key to take over'),
       speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
       gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), rwy: t('Runway'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
@@ -2046,6 +2075,8 @@ const FLY = ((t) => {
   const KEYS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
     KeyQ: 'yl', KeyZ: 'yl', KeyE: 'yr', KeyX: 'yr', ShiftLeft: 'more', ShiftRight: 'more', KeyN: 'less', KeyB: 'brake', Equal: 'more', NumpadAdd: 'more', Minus: 'less', NumpadSubtract: 'less' };
   // keys or touch: the words change with it, so the page draws again
+  // the card that greets a newcomer goes away with the first control, or with any of its own choices
+  function begin() { if (!G0.intro) return; G0.intro = false; if (G0.onEx) G0.onEx(); }
   function setTouch(on) { if (G0.touch === on) return; G0.touch = on; if (G0.onEx) G0.onEx(); }
   // Show me: the autopilot flies the exercise from the beginning. Any control the user moves hands the plane over, and the
   // exercise goes on from there; one that was shown in part does not count as done until it is flown from the start.
@@ -2083,15 +2114,16 @@ const FLY = ((t) => {
     const k = KEYS[e.code];
     // with Cmd, Ctrl or Alt held, the key is the browser's (reload, find, close): let it through and let go of all keys
     if (e.metaKey || e.ctrlKey || e.altKey) { G0.keys = {}; return; }
-    if (k) { G0.keys[k] = down; e.preventDefault(); }
+    if (k) { G0.keys[k] = down; if (down) begin(); e.preventDefault(); }
     if (down && G0.touch && !COARSE) setTouch(false);
     if (!down) return;
-    if (/^Digit\d$/.test(e.code)) { mine(); G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
+    if (/^Digit\d$/.test(e.code)) { mine(); begin(); G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
     else if (e.code === 'KeyF') { mine(); G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
     else if (e.code === 'KeyG') { mine(); G0.ctl.flaps = Math.max(0, G0.ctl.flaps - 1); e.preventDefault(); }
     else if (e.code === 'KeyP' || e.code === 'Escape') { G0.paused = !G0.paused; e.preventDefault(); }
     else if (e.code === 'KeyH' && !e.repeat) { if (G0.ex) showMe(!G0.demo); e.preventDefault(); }
     else if (e.code === 'KeyR') { restart(); e.preventDefault(); }
+    else if (e.code === 'Enter' && goNow()) { goOn(); e.preventDefault(); }
     else if (e.code === 'KeyC') { G0.cam = (G0.cam + 1) % CAMS; e.preventDefault(); }
   }
   // the keys move the controls smoothly, so a tap gives a little and holding gives full
@@ -2199,6 +2231,8 @@ const FLY = ((t) => {
     }
     const p = Math.round(G0.ctl.thr * 100);
     if (E.thr && E.thr.getAttribute('aria-valuenow') !== String(p)) { E.thr.setAttribute('aria-valuenow', String(p)); E.thr.setAttribute('aria-valuetext', p + ' %'); if (E.fill) E.fill.style.height = p + '%'; }
+    if (E.pct && E.pct.textContent !== p + ' %') E.pct.textContent = p + ' %';
+    if (E.go) { const g = G0.goY == null ? null : goNow(); set(E.go, 'display', g ? 'inline-flex' : 'none'); if (g) { set(E.go, 'top', G0.goY + 'px'); const w = G0.L.go[g]; if (E.go.textContent !== w) E.go.textContent = w; } }
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
     if (E.flaps && E.flaps.textContent !== fl) E.flaps.textContent = fl;
     set(E.flaps, 'maxWidth', Wd < 480 ? '112px' : 'none'); // a long word takes two lines on a narrow picture
@@ -2212,23 +2246,23 @@ const FLY = ((t) => {
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
     const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: box.parentElement.querySelector('[data-fly-pause]'), snd: box.parentElement.querySelector('[data-fly-snd]'), live: G0.el.live, stick: q('stick'),
-      rud: q('rl') && q('rl').parentElement, col: q('flaps') && q('flaps').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), show: box.parentElement.querySelector('[data-fly-show]'), qm: box.parentElement.querySelector('[data-fly-qm]') };
+      rud: q('rl') && q('rl').parentElement, col: q('flaps') && q('flaps').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), show: box.parentElement.querySelector('[data-fly-show]'), go: box.parentElement.querySelector('[data-fly-go]'), pct: q('thrpct'), qm: box.parentElement.querySelector('[data-fly-qm]') };
     // with a mouse, the keys go back to the picture after a click on a control
     box.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && G0.cv) setTimeout(() => G0.cv.focus({ preventScroll: true }), 0); });
     const zone = q('stick'), rect = () => G0.ui.getBoundingClientRect();
     if (zone) {
-      zone.addEventListener('pointerdown', (e) => { const r = rect(); G0.stick = { id: e.pointerId, x0: e.clientX - r.left, y0: e.clientY - r.top, dx: 0, dy: 0 }; cap(zone, e); e.preventDefault(); });
+      zone.addEventListener('pointerdown', (e) => { begin(); const r = rect(); G0.stick = { id: e.pointerId, x0: e.clientX - r.left, y0: e.clientY - r.top, dx: 0, dy: 0 }; cap(zone, e); e.preventDefault(); });
       zone.addEventListener('pointermove', (e) => { const st = G0.stick; if (!st || st.id !== e.pointerId) return; const r = rect(); let dx = (e.clientX - r.left - st.x0) / STICK, dy = (e.clientY - r.top - st.y0) / STICK; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } st.dx = dx; st.dy = dy; });
       const end = (e) => { if (G0.stick && G0.stick.id === e.pointerId) G0.stick = null; };
       zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
     }
     if (E.thr) {
-      const set = (e) => { const r = E.thr.getBoundingClientRect(); mine(); G0.ctl.thr = clamp(1 - (e.clientY - r.top) / r.height, 0, 1); };
+      const set = (e) => { const r = E.thr.getBoundingClientRect(); mine(); begin(); G0.ctl.thr = clamp(1 - (e.clientY - r.top) / r.height, 0, 1); };
       E.thr.addEventListener('pointerdown', (e) => { cap(E.thr, e); set(e); e.preventDefault(); });
       E.thr.addEventListener('pointermove', (e) => { if (e.buttons || E.thr.hasPointerCapture(e.pointerId)) set(e); });
       E.thr.addEventListener('keydown', (e) => {
         const d = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1, PageUp: 0.25, PageDown: -0.25 }[e.key];
-        if (d || e.key === 'Home' || e.key === 'End') mine();
+        if (d || e.key === 'Home' || e.key === 'End') { mine(); begin(); }
         if (d) G0.ctl.thr = clamp(G0.ctl.thr + d, 0, 1); else if (e.key === 'Home') G0.ctl.thr = 0; else if (e.key === 'End') G0.ctl.thr = 1; else return;
         e.preventDefault();
       });
@@ -2244,7 +2278,8 @@ const FLY = ((t) => {
     hold(q('brake'), () => { G0.tb = true; }, () => { G0.tb = false; });
     hold(q('rl'), () => { G0.tr = -1; }, () => { G0.tr = 0; });
     hold(q('rr'), () => { G0.tr = 1; }, () => { G0.tr = 0; });
-    if (E.flaps) E.flaps.addEventListener('click', () => { mine(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
+    if (E.flaps) E.flaps.addEventListener('click', () => { mine(); begin(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
+    if (E.go) E.go.addEventListener('click', goOn);
     if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; if (G0.cv) G0.cv.focus({ preventScroll: true }); });
   }
   // the wind now: the exercise's own, or the weather's
@@ -2278,10 +2313,17 @@ const FLY = ((t) => {
   }
   if (typeof document !== 'undefined') { document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged); }
   function leave() { G0.ex = null; G0.demo = false; G0.tick = 0; G0.ctl.auto = true; G0.engineOff = false; }
+  // what the button in the middle does: after a stop, try again; after the last step of an exercise, the next one
+  const goNow = () => { const X = G0.ex; return G0.S && G0.S.mode === 'stopped' ? 'again' : X && X.done ? (G0.demo || X.shown ? 'try' : 'next') : null; };
+  function goOn() {
+    const g = goNow(), X = G0.ex; if (!g) return;
+    if (g === 'next') exercise(EX[(EX.findIndex((e) => e.id === X.id) + 1) % EX.length].id); else restart();
+    if (G0.cv) G0.cv.focus({ preventScroll: true });
+  }
   function restart() {
     G0.tick = 0; G0.demo = false; G0.mineT = -1e9;
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
-    G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; }
+    G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; G0.what = { key: null, cand: null, since: 0 }; }
   // the picture's height in full screen and on a phone held sideways: set by a style rule of its own, as the page
   // redraws the canvas's own style (to the usual height) whenever a menu changes, which would clear the picture
   function flyH(hh) {
@@ -2289,12 +2331,22 @@ const FLY = ((t) => {
     let st = document.getElementById('fly-size'); if (!st) { st = document.createElement('style'); st.id = 'fly-size'; document.head.appendChild(st); }
     st.textContent = hh ? 'canvas[data-fly]{height:' + hh + ' !important}' : '';
   }
+  function exercise(id) {
+    const d = id && EX.find((e) => e.id === id), was = G0.ex, S = G0.S; leave(); if (d) G0.intro = false;
+    // leaving an exercise in the air: the flight goes on from where it is, in the weather's own wind
+    if (!d && was && S && S.mode === 'fly') {
+      if (was.def.wind) { const W = WX[G0.wx].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
+      if (G0.onEx) G0.onEx(); return;
+    }
+    if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; if (d.wx) G0.wx = d.wx; }
+    restart(); if (G0.onEx) G0.onEx();
+  }
   function frame(t) {
     if (!G0.cv || !G0.cv.isConnected || (typeof document !== 'undefined' && document.hidden) || G0.offscreen) { G0.run = false; sound(); return; }
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
     pad(dt);
     if (!G0.paused) {
-      controls(dt); advance(G0.S, G0.demo ? G0.ctl : (s) => steady(s, G0.ctl), dt);
+      controls(dt); if (G0.intro && G0.ctl.thr > 0.05) begin(); advance(G0.S, G0.demo ? G0.ctl : (s) => steady(s, G0.ctl), dt);
       const X = G0.ex;
       if (X && exCheck(X, G0.S, G0.ctl)) {
         G0.tick = performance.now();
@@ -2311,7 +2363,7 @@ const FLY = ((t) => {
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', go);
   function mount(cv, ui) {
     G0.cv = cv; G0.ui = ui; G0.gl = setup(cv); G0.L = labels();
-    if (!G0.S) restart();
+    G0.intro = !G0.ex && !(G0.S && G0.S.t > 3 && G0.S.mode === 'fly'); if (!G0.S || G0.intro) restart();
     cv.addEventListener('keydown', (e) => onKey(e, true)); cv.addEventListener('keyup', (e) => onKey(e, false));
     cv.addEventListener('blur', () => { G0.keys = {}; });
     cv.addEventListener('pointerdown', (e) => { cv.focus(); if (e.pointerType === 'touch') setTouch(true); });
@@ -2336,18 +2388,10 @@ const FLY = ((t) => {
       if (cv !== G0.cv) mount(cv, document.querySelector('canvas[data-fly-ui]'));
       G0.L = labels(); go();
     },
-    restart(where) { if (where) { G0.start = where; const was = !!G0.ex; leave(); if (was && G0.onEx) G0.onEx(); } restart(); },
+    intro: () => G0.intro, begin,
+    restart(where) { begin(); if (where) { G0.start = where; const was = !!G0.ex; leave(); if (was && G0.onEx) G0.onEx(); } restart(); },
     // exercises: start one (or null for free flight), its progress, and the words for the canvas and the live region
-    exercise(id) {
-      const d = id && EX.find((e) => e.id === id), was = G0.ex, S = G0.S; leave();
-      // leaving an exercise in the air: the flight goes on from where it is, in the weather's own wind
-      if (!d && was && S && S.mode === 'fly') {
-        if (was.def.wind) { const W = WX[G0.wx].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
-        if (G0.onEx) G0.onEx(); return;
-      }
-      if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; if (d.wx) G0.wx = d.wx; }
-      restart(); if (G0.onEx) G0.onEx();
-    },
+    exercise,
     // the autopilot shows the exercise (true), or the user flies it from the beginning (false)
     show: showMe,
     progress: () => G0.ex && { id: G0.ex.id, i: G0.ex.i, done: G0.ex.done, m: G0.ex.m, demo: G0.demo, shown: !!G0.ex.shown },
