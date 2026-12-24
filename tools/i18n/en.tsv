@@ -715,11 +715,11 @@ ve6dmp	Inside a jet engine
 19v708b	Suck
 1m84ri6	A jet engine works in four strokes: suck, squeeze, bang, blow. First the big fan at the front draws in a huge amount of air, more than a tonne every second on a large engine at take-off.
 1nncv0n	Squeeze
-1gsgkda	Behind the fan, a small part of the air goes into the core. Rows of spinning compressor blades squeeze it into a smaller and smaller space, to around 40 times its pressure. Squeezing makes it hot too.
+pjjy28	Behind the fan, a small part of the air goes into the core. Rows of spinning blades push it on, and rows of fixed blades between them straighten it. Together they squeeze it to around 40 times its pressure, and that makes it hot too.
 15qv0lv	Bang
-3h7h0s	In the combustion chamber, fuel is sprayed into the squeezed air and burns without stopping, at around 1,500 °C: hotter than the metal around it could take without clever cooling.
+1vy95s4	In the combustion chamber, nozzles spray fuel into the squeezed air. It burns without stopping, at around 1,500 °C. Cooler air flows round the chamber and in through small holes, so that the metal survives.
 1ntoc3l	Blow
-1woy2zg	The hot gas rushes out through the turbine and spins it. A shaft joins the turbine to the compressor and the fan, so the engine keeps itself turning. The gas leaves as a fast, hot jet.
+118hg98	The hot gas rushes out through the turbine and spins it. Two shafts, one inside the other, carry that power forward to the compressor and the fan, so the engine keeps itself turning. The gas leaves as a fast, hot jet.
 11ucv9w	The bypass
 17wgugy	Most of the air the fan moves never enters the core: it flows around it through the bypass duct, up to ten times as much as goes through the core. This cooler, slower air makes most of the thrust, and it is quieter and saves fuel.
 1unea5t	The turboprop
@@ -1284,12 +1284,21 @@ czbvr0	Compressor
 ozcb88	Combustion chamber
 115tv5g	Turbine
 ar9mg3	Hot jet
+17yx916	Spinning blades
+1x1ubgs	Fixed blades
+1rj8ya0	About 40 times
+h9npz7	And much hotter
+1juo8d7	Fuel nozzle
+uslbyg	Burning fuel: around 1,500 °C
+qyuab5	Cooler air protects the metal
+9virpo	To the turbine
+1nicoe5	Inner shaft: turns the fan
+1760fl2	Outer shaft: turns the compressor
+17yt69r	Cooling holes
 17ljv5l	Bypass air
-qgbcwp	Suck: the fan draws air in
-1lljh5k	Squeeze: the compressor packs it tight
-f393qb	Bang: fuel burns in the squeezed air
-1baz9e1	Blow: the hot gas spins the turbine
-1o0zkc	Most of the air goes round the core
+z2b7nq	10 round, 1 through
+1vjte5a	Thrust from the bypass air
+jg9j4x	From the core
 1bcw6o8	Turboprop: the turbine turns a propeller
 2hov98	Propeller
 2gorxn	Gearbox
@@ -2043,14 +2052,14 @@ nhu0bl	Airfoil
 1y5ezj3	A system that flies the aircraft by itself, holding or changing the heading, altitude and speed the pilots set. The pilots watch it and can take over at any moment.
 qu43z3	Flight management system
 10zohv5	The flight computer that holds the route and the aircraft's performance. It works out the best speeds and heights and steers the autopilot along the route.
-1pmsr10	Hump speed
-1qfwnk2	The speed at which the water drag on a seaplane is highest, just before its floats or hull start to skim. Past it, the take-off gets easier.
-13vzxbi	Planing
-5kh8i3	Skimming over the water on the front part of the floats or hull, held up by the push of the moving water, like a speedboat. Pilots say the seaplane is on the step.
 1jfac6d	Ridge lift
 yqxale	Air that rises because the wind meets a slope and has to go over it. Gliders can fly along a ridge in it for hours, as long as the wind blows.
 1hufnbo	Sink rate
 na2tzt	How fast an aircraft loses height, in metres per second. A training glider sinks at about 0.7 m/s in still air, slower than you walk.
+1pmsr10	Hump speed
+1qfwnk2	The speed at which the water drag on a seaplane is highest, just before its floats or hull start to skim. Past it, the take-off gets easier.
+13vzxbi	Planing
+5kh8i3	Skimming over the water on the front part of the floats or hull, held up by the push of the moving water, like a speedboat. Pilots say the seaplane is on the step.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
