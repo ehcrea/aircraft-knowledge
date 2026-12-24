@@ -2637,3 +2637,217 @@ o6r	Brandpaneel
 1go1ai2	Eén beveiligde schakelaar voor elke motor, en één voor de kleine motor in de staart. Wie hem indrukt, sluit de brandstof, lucht en hydrauliek naar die motor af en maakt de brandblussers klaar.
 cue0pl	Trimwielen
 6ecafs	Twee wielen naast de gashendels die de hoek van het hoogtestabilo instellen, zodat het vliegtuig zijn stand houdt zonder voortdurend trekken of duwen. Normaal draaien ze vanzelf, en de piloten kunnen ze met de hand draaien als de elektrische trim uitvalt.
+1m9cxpk	liter
+e1oqdr	Een zweefvliegtuig met een glijgetal van {e} zit op {h} m hoogte in stille lucht. Hoe ver kan het glijden?
+lh8gj8	De afstand is de hoogte maal het glijgetal.
+1e4iwl6	Een blusvliegtuig neemt bij {v} m/s elke seconde {q} kg water op. Hoeveel extra weerstand is dat?
+4jhfed	F = q V: elke kilogram water moet op de snelheid van het vliegtuig worden gebracht.
+lr0feu	Hoe een zweefvliegtuig in de lucht blijft
+1ho1w4q	Altijd omlaag
+6b95q9	Een zweefvliegtuig heeft geen motor. Een klein vliegtuig of een lier trekt het omhoog; daarna glijdt het rustig omlaag door de lucht, en zijn gewicht doet het werk dat een motor zou doen.
+gmd52w	Een heel flauwe helling
+pwk20k	Een goed leszweefvliegtuig komt ongeveer 34 m vooruit voor elke meter die het daalt. Vanaf 1 km hoogte kan het in stille lucht zo'n 34 km glijden. Dat kan dankzij lange, dunne vleugels, want die verspillen weinig energie aan hun tippen.
+19vyeem	Lucht die stijgt
+1ivbqfs	De zon warmt sommige stukken grond meer op dan andere. Daar stijgt warme lucht op in een kolom, thermiek, vaak met een witte, bolle wolk erboven. Als de lucht sneller stijgt dan het zweefvliegtuig daalt, klimt het.
+1uss2vu	Rondjes draaien
+17deflp	Thermiekbellen zijn smal, vaak 150 tot 300 m breed, en in het midden het sterkst. De piloot helt over en draait daar rondjes. De variometer piept sneller naarmate het klimmen beter gaat.
+tbmrhe	Heuvels en bergen
+x6xktj	Wind die op een helling stuit, moet omhoog, dus kunnen zweefvliegtuigen langs de windkant van een bergrug vliegen. Achter bergen kan de lucht op en neer golven, in golven die zweefvliegtuigen tot boven 14 km hebben gebracht.
+1t7jyea	Op reis
+cjjau	Klim, glij naar de volgende wolk, klim weer. Tussen de thermiek vliegen piloten sneller, om eerder uit dalende lucht te zijn. Sommige zweefvliegtuigen hebben water in de vleugels om sneller te glijden, en lozen het voor de landing.
+1c7b9k8	E is L gedeeld door D, en dat is V gedeeld door w
+1fgoayi	In stille lucht is het ook de afstand gedeeld door de hoogte. V ÷ w klopt precies langs de vliegbaan en bijna precies over de grond, omdat de helling zo flauw is.
+1qtjr6l	Klimmen in stijgende lucht
+6drecp	V c is V a min w
+1r5vvz1	Het zweefvliegtuig daalt altijd door de lucht. Het wint alleen hoogte als de lucht sneller stijgt.
+ex7ey6	Glijgetal over de grond
+1h7yd5v	E g is V min V w, gedeeld door w min V a
+wrpph3	Beste glijsnelheid met waterballast
+zwxh29	V twee is V één maal de wortel van m twee gedeeld door m één
+1s7vpfd	Een zwaarder zweefvliegtuig heeft hetzelfde beste glijgetal, alleen bij een hogere snelheid. Het daalt ook sneller en heeft wijdere cirkels nodig, dus het klimt slechter in thermiek.
+7u17vc	geen eenheid
+ulld4y	Daalsnelheid door de lucht
+pa4ize	Snelheid van de lucht omhoog
+197fw1h	Tegenwind
+1gato7z	De polaire, in woorden: elk zweefvliegtuig heeft een kromme die laat zien hoe snel het daalt bij elke snelheid. Het daalt het minst bij een lage snelheid, net boven de overtreksnelheid; het glijdt het best bij een iets hogere snelheid. Nog sneller groeit de weerstand vlug en wordt de glijvlucht steiler. Piloten draaien rondjes dicht bij de eerste snelheid en reizen met de tweede of sneller.
+3ogtow	Rekenvoorbeeld: een tweepersoons leszweefvliegtuig, 600 kg, beste glijgetal 34 bij 90 km/h
+1c17drm	90 km/h is 25 m/s, dus het daalt met 25 ÷ 34 ≈ 0,74 m/s. Het gewicht is 5.886 N, dus de weerstand is maar zo'n 173 N.
+9yc44w	Het gewicht doet dus het werk van een motor van zo'n 4,3 kW, ongeveer wat twee waterkokers gebruiken.
+1yqq4yy	In lucht die met 3 m/s stijgt, en rondjes draaiend met een daalsnelheid van ongeveer 1 m/s, klimt het met 2 m/s: 1.000 m in iets meer dan 8 minuten.
+1jhij1d	Tegen 30 km/h wind in komt het vanaf 1 km hoogte maar zo'n 23 km ver, geen 34.
+ev2fn7	In lucht die met 1 m/s daalt, geeft dezelfde 90 km/h een glijgetal van maar zo'n 14.
+s2p8wx	Het glijgetal is hier vast; bij een echt zweefvliegtuig wordt het lager naast de beste snelheid. De waarden beginnen bij het rekenvoorbeeld.
+1ch86lx	Tegenwind (onder nul: meewind)
+1k5r0mk	Stijgende lucht (onder nul: dalend)
+pe1fdo	Klimt met
+1h568k1	Verliest hoogte met
+o4bu7y	Afstand over de grond
+olg0l9	geen grens zolang de lucht stijgt
+sos1b8	De lucht stijgt minstens zo snel als het zweefvliegtuig daalt, dus het komt niet omlaag.
+186b6yp	De wind is even snel als het zweefvliegtuig: het komt omlaag zonder vooruit te gaan.
+xw11bw	Het bereikt de grond na {m}.
+1q08wz0	FAA: Glider Flying Handbook (FAA-H-8083-13B, 2024; een bestand van 56 MB)
+14glvz5	glijgetal, de polaire, ballast, thermiek, hellingstijgwind en golven
+xeyii7	Alexander Schleicher: ASK 21
+19k5dhp	het glijgetal en de kleinste daalsnelheid van een veelgebruikt leszweefvliegtuig
+irogra	Een zweefvliegtuig klimt. Wat gebeurt er echt?
+1wpct5a	De lucht eromheen stijgt sneller dan het zweefvliegtuig daalt.
+7phma5	Het heeft een verborgen motor.
+ri20fp	Het is lichter dan lucht geworden.
+123r3to	De piloot trekt hard aan de stuurknuppel.
+1ep4uwz	Een zweefvliegtuig daalt altijd door de lucht. Het klimt alleen als de lucht zelf sneller stijgt.
+gq2ums	Waarom zijn de vleugels van een zweefvliegtuig zo lang en dun?
+lnp4y7	Ze verspillen minder energie aan hun tippen.
+iv6eyr	Om meer mensen mee te nemen.
+1yzdd2c	Om het zweefvliegtuig zwaarder te maken.
+zd4pkd	Zodat ze kunnen opvouwen.
+b6ujyw	Lucht krult om elke vleugeltip en neemt energie mee. Bij een lange, dunne vleugel is dat verlies klein.
+y43oy6	Waarom vliegt een zweefvlieger rondjes?
+rwhtk5	Om in de smalle kolom stijgende lucht te blijven.
+1a2xq1n	Om af te remmen.
+10ppemg	Om het vliegveld beter te zien.
+gi6plg	Om de accu op te laden.
+18r3rb3	Een thermiekbel is vaak maar 150 tot 300 m breed en in het midden het sterkst.
+7ocm2o	Waarom hebben sommige zweefvliegtuigen water in hun vleugels?
+y7va7p	Om onder dezelfde hoek sneller te glijden.
+154pkzg	Om de vleugels te koelen.
+16wku2a	Als drinkwater voor de piloot.
+43dyvw	Om steiler te glijden.
+1jhqwn7	Meer gewicht geeft hetzelfde beste glijgetal bij een hogere snelheid. Het water wordt voor de landing geloosd.
+3ypsij	Aan welke kant van een heuvel tilt de wind een zweefvliegtuig op?
+fhkev0	Aan de kant waar hij tegenaan waait.
+1eeq5e7	Aan de beschutte kant.
+umim25	Aan beide kanten evenveel.
+1jfmi3e	Alleen helemaal onderaan.
+sd5xpe	De helling duwt de wind omhoog. Aan de beschutte kant, dicht bij de heuvel, daalt de lucht.
+an2xaf	Hoe een watervliegtuig loskomt van het water
+1oadpln	Drijven
+qwl379	In rust duwen de drijvers evenveel water opzij als het hele vliegtuig weegt, net als een boot. Schotten verdelen elke drijver, zodat één lek hem niet laat zinken.
+sotdhi	Door het water ploegen
+x9g9h2	Met vermogen erop komt de neus omhoog en graaft de achterkant van de drijvers zich in. Dit is het zwaarste deel: de waterweerstand stijgt naar een piek die piloten de hump noemen.
+1ba99gb	Op de trede
+jw1mhq	Voorbij de hump duwt het water de drijvers omhoog, en ze scheren op hun voorste deel over het water als een speedboot. Een inkeping in de bodem, de trede, laat het water netjes loskomen, zodat het achterste deel vrij blijft.
+mpb6pl	Loskomen
+16euqfd	Hoe sneller het gaat, hoe meer de vleugels dragen en hoe minder het water. Kleine rimpels helpen. Op spiegelglad water tillen piloten soms eerst één drijver op, om de greep van het water te breken.
+buhy1q	Vullen zonder te stoppen
+1mv8xxl	Het blusvliegtuig raakt het water maar stopt niet. Het scheert met ongeveer 130 km/h over het water, laat twee kleine scheppen zakken, en zijn eigen snelheid perst in zo'n 12 seconden ongeveer 6 ton water in de tanks.
+y7dyrp	Veel zwaarder, en toch vliegen
+1058ns0	Het vliegtuig wordt elke seconde ongeveer een halve ton zwaarder, en het water remt het af. De piloten geven meer vermogen om de snelheid vast te houden, trekken de scheppen in en klimmen weg naar het vuur.
+3atie2	m is rho w maal U
+1s7iedo	De drijvers zakken in tot het water dat ze wegduwen dezelfde massa heeft als het vliegtuig. De drijvers zijn veel groter dan dat, zodat er ruim reserve is.
+15el43o	Deel van het gewicht op de vleugels
+1ehj7k8	L gedeeld door W is ongeveer V gedeeld door V L, in het kwadraat
+1v4ubuo	Bij een vaste invalshoek. Bij 70% van de loskomsnelheid dragen de vleugels al ongeveer de helft.
+10gngu8	Weerstand van het scheppen
+1rtgjz1	F is q maal V
+d11x6w	Elke kilogram water die aan boord komt, moet van stilstand op de snelheid van het vliegtuig worden gebracht.
+111lqe9	Hoe hoog snelheid water kan duwen
+l6cclu	h is V kwadraat gedeeld door twee g
+1laoqcw	Zonder wrijving. Het laat zien waarom er geen pomp nodig is.
+7q7le1	Massa van het vliegtuig
+ca1gyr	Dichtheid van water, ongeveer 1.000
+1ebghym	Volume onder water
+4yoegb	Loskomsnelheid
+1ukfqsp	Extra weerstand
+1iorlmb	Water dat elke seconde aan boord komt
+1o2ph3h	Zwaartekracht, 9,81
+ophmot	De hump, in woorden: bij sleeptankproeven met modelrompen in de jaren 30 was de last op de hump zo'n 4 tot 5 keer de waterweerstand. De weerstand kan daar dus bijna een kwart van het gewicht zijn, veel meer dan in de kruisvlucht. Daarom komt een zwaarbeladen watervliegtuig op een warme dag soms niet over de hump, hoe lang het meer ook is.
+739s8a	Rekenvoorbeeld: een blusvliegtuig neemt in 12 s 6.137 liter water op bij 130 km/h
+7e63cy	130 km/h is 36,1 m/s. Een liter water weegt één kilogram, dus elke seconde komt er 511 kg aan boord.
+8w7lj6	Dat water op snelheid brengen kost 511 × 36,1 ≈ 18,5 kN, evenveel als het gewicht van ongeveer 1,9 ton.
+1qp3pvh	De snelheid alleen al zou water zo'n 66 m omhoog kunnen duwen, dus voor een tank 2 m hoger is geen pomp nodig.
+74pb78	In 12 s legt het vliegtuig ongeveer 430 m af. Gepubliceerde cijfers geven zo'n 410 m, dus dat klopt goed.
+1nou4ke	Zonder verliezen zou een opening van maar zo'n 142 cm² genoeg zijn: een vierkant met zijden van 12 cm.
+1wzt7kj	Water scheppen bij een vaste snelheid. De waarden beginnen bij het rekenvoorbeeld.
+ld7pgg	Opgenomen water
+1q4eyv8	Tijd
+1gmonmr	Water per seconde
+1dag4yz	Afstand over het water
+1yfcqin	Kleinste opening
+1jwa1r5	Zo hoog kan de snelheid water duwen
+6n8eb1	Met dezelfde opening vult sneller vliegen de tanks eerder, maar de weerstand groeit met het kwadraat van de snelheid.
+7zuxih	FAA: Seaplane, Skiplane, and Float/Ski Equipped Helicopter Operations Handbook (FAA-H-8083-23; een bestand van 40 MB)
+o2u0qo	de start stap voor stap, de hump en spiegelglad water (hoofdstuk 4)
+2fy41a	NACA Technical Note 504 (1934)
+1h4s254	waterweerstand van een modelromp, gemeten in een sleeptank
+1guyyhq	Airport Technology: Bombardier Canadair 415
+m3xz2a	de tanks, de scheppen achter de trede en de 12 seconden
+9u7s1y	Aero Corner: Bombardier 415
+1622fbl	de lengte en snelheid van het scheppen
+1nryo11	Wat doet de trede in een drijver?
+1onkmpa	Hij laat het water loskomen, zodat de achterkant van de drijver vrij blijft.
+1dq5rff	Hij helpt mensen aan boord te klimmen.
+oil08z	Hij houdt de wielen vast.
+1uvvbl4	Hij maakt de drijver zwaarder.
+77as9w	Zonder de trede zou het water aan de hele bodem kleven en het vliegtuig tegenhouden.
+8g5ewr	Wanneer is de waterweerstand op een watervliegtuig het grootst?
+1v9xj2r	Vlak voordat de drijvers gaan scheren.
+1cx3bv2	Als het stilligt.
+1lpxawz	Op het moment van loskomen.
+istn78	Net nadat het van het water los is.
+hl9hiy	Piloten noemen deze piek de hump. Daarna komen de drijvers omhoog en daalt de weerstand.
+11cc3lx	Waarom is het moeilijker om op te stijgen van spiegelglad water?
+1aa3edo	Het kleeft aan de drijvers, zonder rimpels die het contact verbreken.
+1peq4dt	Het is kouder.
+1dyojz1	Het is dieper.
+8667gk	Het weerkaatst de zon in de motor.
+3jwtor	Kleine rimpels laten lucht onder de drijvers. Op spiegelglad water tillen piloten soms eerst één drijver op.
+1g20epj	Wat vult de tanks van het blusvliegtuig op een meer?
+2pjm59	Zijn eigen snelheid, die water door de scheppen omhoog duwt.
+qtkhpe	Een grote pomp.
+1fifiqv	Brandweerlieden met slangen.
+bt0bui	Een emmer aan een touw.
+1ai59l1	Bij 130 km/h heeft het water genoeg snelheid om veel hoger te komen dan de tanks.
+188rwbi	Waarom geven de piloten meer vermogen tijdens het scheppen?
+1hce7me	Het water dat aan boord komt, moet op de snelheid van het vliegtuig worden gebracht.
+1ijnqix	Om de motoren te koelen.
+easmv6	Om de scheppen omlaag te duwen.
+u6wc26	Om grotere golven te maken.
+1bqhe1e	Elke seconde komt er ongeveer een halve ton stilstaand water aan boord, en dat remt het vliegtuig af.
+24paar	Een deel trekt vooruit
+1ppaq3a	Een flauwe helling omlaag
+z8qya3	Lange, dunne vleugels: kleine wervels
+1nlaaa1	Korte vleugels: grote wervels
+12shymj	Zweefvliegtuig: 34 km
+1q6h8lw	Verkeersvliegtuig: zo'n 17 km
+3wuuhx	Klein vliegtuig: zo'n 9 km
+4izy6l	1 km hoog
+ubvalk	Hoogte en afstand op dezelfde schaal
+1v4mtgq	De zon warmt de grond op
+1vp2766	Warme lucht stijgt
+19vzdyb	Een wolk markeert de top
+g3vhc4	Lucht: 3 m/s omhoog
+1w5wfux	Daalt 1 m/s
+1y419do	Klimt 2 m/s
+2hcfqo	Hier het sterkst
+l05cxo	150 tot 300 m
+vdh7tm	De variometer toont het klimmen
+yzq77z	De heuvel duwt de lucht omhoog
+1bt2jar	Golven achter de berg
+1gqwrm0	Glijden naar de volgende wolk
+1bcwea0	Water lozen
+1heu9je	Het water duwt omhoog
+1f0ryb4	Schotten in de drijvers
+2z21uq	Waterweerstand
+1n6iwkx	De neus komt omhoog
+pkjtak	De vleugels dragen meer
+fidccm	De trede
+1shyc6c	Scheren
+9ywswj	Eerst één drijver
+1205qp4	Los van het water
+q8or69	De scheppen
+100159d	Ongeveer 130 km/h
+1m3bpmz	Ongeveer 6 ton in 12 seconden
+16pccgq	Het nieuwe water remt het af
+u3pmih	Meer vermogen
+1la3omh	Elke seconde een halve ton erbij
+pn9vj2	De hump
+1jfac6d	Hellingstijgwind
+yqxale	Lucht die stijgt omdat de wind op een helling stuit en eroverheen moet. Zweefvliegtuigen kunnen er urenlang mee langs een bergrug vliegen, zolang de wind waait.
+1hufnbo	Daalsnelheid
+na2tzt	Hoe snel een vliegtuig hoogte verliest, in meter per seconde. Een leszweefvliegtuig daalt in stille lucht met ongeveer 0,7 m/s, langzamer dan je loopt.
+1pmsr10	Humpsnelheid
+1qfwnk2	De snelheid waarbij de waterweerstand op een watervliegtuig het grootst is, vlak voordat de drijvers of de romp gaan scheren. Daarna gaat de start makkelijker.
+13vzxbi	Planeren
+5kh8i3	Op het voorste deel van de drijvers of de romp over het water scheren, omhooggehouden door de druk van het stromende water, als een speedboot. Piloten zeggen dat het watervliegtuig op de trede zit.
+1vgok50	Tegenwind maakt de glijvlucht over de grond steiler, en dalende lucht, die telt als stijgende lucht onder nul, ook.

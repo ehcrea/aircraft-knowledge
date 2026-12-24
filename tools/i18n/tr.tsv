@@ -2637,3 +2637,217 @@ o6r	Yangın paneli
 1go1ai2	Her motor için kapaklı bir düğme, bir de kuyruktaki küçük motor için. Basılınca o motora giden yakıtı, havayı ve hidroliği keser ve yangın söndürücüleri hazırlar.
 cue0pl	Yunuslama trim çarkları
 6ecafs	Gaz kollarının yanında, yatay kuyruğun açısını ayarlayan iki çark. Böylece uçak, sürekli çekip itmeye gerek kalmadan duruşunu korur. Normalde kendi kendilerine dönerler; elektrikli trim arızalanırsa pilotlar onları elle çevirebilir.
+1m9cxpk	litre
+e1oqdr	Süzülme oranı {e} olan bir planör, durgun havada {h} m yüksekte. Ne kadar uzağa süzülebilir?
+lh8gj8	Mesafe, yükseklik ile süzülme oranının çarpımıdır.
+1e4iwl6	Bir yangın söndürme uçağı {v} m/s hızla giderken her saniye {q} kg su alıyor. Bu ne kadar ek sürükleme yaratır?
+4jhfed	F = q V: suyun her kilogramının uçağın hızına çıkarılması gerekir.
+lr0feu	Bir planör havada nasıl kalır
+1ho1w4q	Hep aşağı doğru
+6b95q9	Planörün motoru yoktur. Küçük bir uçak ya da bir vinç onu yukarı çeker; sonra havanın içinde yavaşça aşağı süzülür ve bir motorun yapacağı işi ağırlığı yapar.
+gmd52w	Çok yatık bir eğim
+pwk20k	İyi bir eğitim planörü, alçaldığı her metre için yaklaşık 34 m ileri gider. Durgun havada 1 km yükseklikten yaklaşık 34 km süzülebilir. Bunu uzun, ince kanatlar sağlar, çünkü uçlarında az enerji kaybederler.
+19vyeem	Yükselen hava
+1ivbqfs	Güneş bazı yerleri diğerlerinden daha çok ısıtır. Oradan sıcak hava bir sütun halinde yükselir; buna termik denir ve çoğu zaman tepesinde beyaz, kabarık bir bulut olur. Hava, planörün alçaldığından daha hızlı yükselirse planör tırmanır.
+1uss2vu	Daire çizmek
+17deflp	Termikler dardır, çoğu zaman 150 ile 300 m genişliktedir ve ortada en güçlüdür. Pilot orada yatış yapıp daire çizer. Tırmanış iyileştikçe variometre daha hızlı bipler.
+tbmrhe	Tepeler ve dağlar
+x6xktj	Bir yamaca çarpan rüzgâr yukarı çıkmak zorundadır; bu yüzden planörler sırtın rüzgâr alan yanı boyunca uçabilir. Dağların arkasında hava, planörleri 14 km'nin üzerine taşımış olan dalgalar halinde inip çıkabilir.
+1t7jyea	Yol almak
+cjjau	Tırman, bir sonraki buluta süzül, yeniden tırman. Pilotlar termikler arasında, alçalan havadan daha çabuk çıkmak için daha hızlı uçar. Bazı planörler daha hızlı süzülmek için kanatlarında su taşır ve inişten önce onu boşaltır.
+1c7b9k8	E eşittir L bölü D, o da eşittir V bölü w
+1fgoayi	Durgun havada, mesafenin yüksekliğe bölümü de aynıdır. V ÷ w uçuş yolu boyunca tam olarak, yer boyunca ise neredeyse tam olarak geçerlidir, çünkü eğim çok yatıktır.
+1qtjr6l	Yükselen havada tırmanış
+6drecp	V c eşittir V a eksi w
+1r5vvz1	Planör havanın içinde hep alçalır. Yalnızca hava daha hızlı yükseldiğinde irtifa kazanır.
+ex7ey6	Yere göre süzülme oranı
+1h7yd5v	E g eşittir V eksi V w, bölü w eksi V a
+wrpph3	Su safrasıyla en iyi süzülme hızı
+zwxh29	V iki eşittir V bir çarpı karekök m iki bölü m bir
+1s7vpfd	Daha ağır bir planörün en iyi süzülme oranı aynıdır, yalnızca daha yüksek bir hızda. Ayrıca daha hızlı alçalır ve daha geniş daireler ister; bu yüzden termikte daha kötü tırmanır.
+7u17vc	birimsiz
+ulld4y	Havaya göre çökme hızı
+pa4ize	Havanın yukarı doğru hızı
+197fw1h	Baştan rüzgâr
+1gato7z	Polar eğrisi, sözle: her planörün, her hızda ne kadar çabuk alçaldığını gösteren bir eğrisi vardır. En az çökme, perdövites hızının hemen üstündeki düşük bir hızda olur; en iyi süzülüş ise biraz daha yüksek bir hızdadır. Daha hızlı uçulunca sürükleme çabuk artar ve süzülüş dikleşir. Pilotlar ilk hıza yakın daire çizer, ikincisinde ya da daha hızlı yol alır.
+3ogtow	Örnek hesap: iki kişilik bir eğitim planörü, 600 kg, 90 km/sa hızda en iyi süzülme oranı 34
+1c17drm	90 km/sa, 25 m/s eder; planör 25 ÷ 34 ≈ 0,74 m/s ile alçalır. Ağırlığı 5.886 N olduğuna göre sürükleme yalnızca yaklaşık 173 N'dir.
+9yc44w	Yani ağırlık, yaklaşık 4,3 kW veren bir motorun işini yapar; bu, iki elektrikli su ısıtıcısının harcadığı kadardır.
+1yqq4yy	3 m/s ile yükselen havada, yaklaşık 1 m/s çökme hızıyla daire çizerken 2 m/s ile tırmanır: 1.000 m, 8 dakikadan biraz uzun sürer.
+1jhij1d	30 km/sa rüzgâra karşı, 1 km yükseklikten 34 km değil, yalnızca yaklaşık 23 km gider.
+ev2fn7	1 m/s ile alçalan havada, aynı 90 km/sa yalnızca yaklaşık 14'lük bir süzülme oranı verir.
+s2p8wx	Süzülme oranı sabit alınmıştır; gerçek bir planörde en iyi hızdan uzaklaştıkça düşer. Değerler örnek hesapla başlar.
+1ch86lx	Baştan rüzgâr (sıfırın altı: arkadan rüzgâr)
+1k5r0mk	Yükselen hava (sıfırın altı: alçalan)
+pe1fdo	Tırmanma hızı
+1h568k1	İrtifa kaybetme hızı
+o4bu7y	Yere göre mesafe
+olg0l9	hava yükseldikçe sınırsız
+sos1b8	Hava en az planörün alçaldığı kadar hızlı yükseliyor; bu yüzden planör aşağı inmez.
+186b6yp	Rüzgâr planör kadar hızlı: planör ileri gitmeden aşağı iner.
+xw11bw	{m} sonra yere ulaşır.
+1q08wz0	FAA: Glider Flying Handbook (FAA-H-8083-13B, 2024; 56 MB'lık bir dosya)
+14glvz5	süzülme oranı, polar eğrisi, safra, termikler, yamaç kaldırması ve dalgalar
+xeyii7	Alexander Schleicher: ASK 21
+19k5dhp	yaygın bir eğitim planörünün süzülme oranı ve en az çökme hızı
+irogra	Bir planör tırmanıyor. Gerçekte ne oluyor?
+1wpct5a	Çevresindeki hava, planörün alçaldığından daha hızlı yükseliyor.
+7phma5	Gizli bir motoru var.
+ri20fp	Havadan hafif hale geldi.
+123r3to	Pilot kumanda kolunu sertçe çekiyor.
+1ep4uwz	Planör havanın içinde hep alçalır. Yalnızca hava daha hızlı yükseldiğinde tırmanır.
+gq2ums	Bir planörün kanatları neden bu kadar uzun ve incedir?
+lnp4y7	Uçlarında daha az enerji kaybederler.
+iv6eyr	Daha çok insan taşımak için.
+1yzdd2c	Planörü ağırlaştırmak için.
+zd4pkd	Katlanabilsinler diye.
+b6ujyw	Hava her kanat ucunun çevresinde kıvrılır ve enerji götürür. Uzun, ince bir kanatta bu kayıp küçüktür.
+y43oy6	Planör pilotu neden daireler çizer?
+rwhtk5	Dar yükselen hava sütununun içinde kalmak için.
+1a2xq1n	Yavaşlamak için.
+10ppemg	Havaalanını daha iyi görmek için.
+gi6plg	Aküyü şarj etmek için.
+18r3rb3	Bir termik çoğu zaman yalnızca 150 ile 300 m genişliktedir ve ortada en güçlüdür.
+7ocm2o	Bazı planörler neden kanatlarında su taşır?
+y7va7p	Aynı açıyla daha hızlı süzülmek için.
+154pkzg	Kanatları soğutmak için.
+16wku2a	Pilot içsin diye.
+43dyvw	Daha dik süzülmek için.
+1jhqwn7	Daha çok ağırlık, aynı en iyi süzülme oranını daha yüksek bir hızda verir. Su inişten önce boşaltılır.
+3ypsij	Rüzgâr bir planörü tepenin hangi yanında kaldırır?
+fhkev0	Rüzgârın çarptığı yanda.
+1eeq5e7	Rüzgâr almayan yanda.
+umim25	İki yanda da aynı.
+1jfmi3e	Yalnızca en altta.
+sd5xpe	Yamaç rüzgârı yukarı iter. Rüzgâr almayan yanda, tepeye yakın hava alçalır.
+an2xaf	Bir deniz uçağı sudan nasıl kalkar
+1oadpln	Yüzmek
+qwl379	Uçak dururken şamandıralar, tıpkı bir tekne gibi, bütün uçağın ağırlığı kadar suyu yana iter. İçerideki bölmeler her şamandırayı ayırır; böylece tek bir sızıntı onu batırmaz.
+sotdhi	Suyu yarmak
+x9g9h2	Güç verilince burun kalkar ve şamandıraların arkası suya gömülür. En zor kısım budur: su sürüklemesi, pilotların direnç tepesi dediği bir doruğa çıkar.
+1ba99gb	Basamağın üstünde
+jw1mhq	Direnç tepesi aşılınca su şamandıraları yukarı iter ve onlar bir sürat teknesi gibi ön kısımlarının üstünde kayar. Alttaki çentik, yani basamak, suyun temiz biçimde ayrılmasını sağlar; böylece arka kısım suya değmez.
+mpb6pl	Sudan ayrılmak
+16euqfd	Hız arttıkça kanatlar daha çok, su daha az taşır. Küçük dalgacıklar yardımcı olur. Cam gibi düz suda pilotlar, suyun tutuşunu kırmak için önce tek bir şamandırayı kaldırabilir.
+buhy1q	Durmadan doldurmak
+1mv8xxl	Yangın söndürme uçağı suya değer ama durmaz. Yaklaşık 130 km/sa hızla suyun üstünde kayarken iki küçük kepçe indirir ve kendi hızı, yaklaşık 12 saniyede 6 ton kadar suyu depolara iter.
+y7dyrp	Çok daha ağır, hâlâ uçuyor
+1058ns0	Uçak her saniye yaklaşık yarım ton ağırlaşır ve su onu geri çeker. Pilotlar hızı korumak için güç verir, kepçeleri kaldırır ve yangına doğru tırmanır.
+3atie2	m eşittir ro w çarpı U
+1s7iedo	Şamandıralar, yana ittikleri suyun kütlesi uçağınkine eşit olana kadar suya batar. Şamandıralar bundan çok daha büyük yapılır; böylece bolca pay kalır.
+15el43o	Ağırlığın kanatlardaki payı
+1ehj7k8	L bölü W, yaklaşık V bölü V L'nin karesidir
+1v4ubuo	Sabit bir hücum açısında. Sudan ayrılma hızının %70'inde kanatlar ağırlığın yaklaşık yarısını taşır.
+10gngu8	Su almanın sürüklemesi
+1rtgjz1	F eşittir q çarpı V
+d11x6w	Alınan suyun her kilogramının durgun halden uçağın hızına çıkarılması gerekir.
+111lqe9	Hız suyu ne kadar yükseğe itebilir
+l6cclu	h eşittir V kare bölü iki g
+1laoqcw	Sürtünme olmadan. Neden pompa gerekmediğini gösterir.
+7q7le1	Uçağın kütlesi
+ca1gyr	Suyun yoğunluğu, yaklaşık 1.000
+1ebghym	Su altındaki hacim
+4yoegb	Sudan ayrılma hızı
+1ukfqsp	Ek sürükleme
+1iorlmb	Her saniye alınan su
+1o2ph3h	Yerçekimi ivmesi, 9,81
+ophmot	Direnç tepesi, sözle: 1930'larda model gövdelerle yapılan havuz deneylerinde, tepedeki yük su sürüklemesinin yaklaşık 4 ila 5 katı ölçüldü. Yani oradaki sürükleme ağırlığın neredeyse dörtte biri olabilir; bu, düz uçuştakinden çok fazladır. Bu yüzden ağır yüklü bir deniz uçağı sıcak bir günde, göl ne kadar uzun olursa olsun, tepeyi aşamayabilir.
+739s8a	Örnek hesap: bir yangın söndürme uçağı 130 km/sa hızla 12 s içinde 6.137 litre su alıyor
+7e63cy	130 km/sa, 36,1 m/s eder. Bir litre su bir kilogramdır; yani her saniye 511 kg su alınır.
+8w7lj6	Bu suyu hızlandırmak 511 × 36,1 ≈ 18,5 kN ister; bu, yaklaşık 1,9 tonun ağırlığı kadardır.
+1qp3pvh	Yalnızca hız, suyu yaklaşık 66 m yukarı itebilir; bu yüzden 2 m yukarıdaki bir depoyu doldurmak için pompa gerekmez.
+74pb78	Uçak 12 saniyede yaklaşık 430 m gider. Yayımlanan rakamlar yaklaşık 410 m verir; ikisi iyi uyuşur.
+1nou4ke	Kayıplar sayılmazsa yalnızca yaklaşık 142 cm²'lik bir açıklık yeterdi: kenarı 12 cm olan bir kare.
+1wzt7kj	Sabit hızda su alma. Değerler örnek hesapla başlar.
+ld7pgg	Alınan su
+1q4eyv8	Süre
+1gmonmr	Her saniye su
+1dag4yz	Su üstündeki mesafe
+1yfcqin	En küçük açıklık
+1jwa1r5	Hızın suyu itebileceği yükseklik
+6n8eb1	Aynı açıklıkla daha hızlı uçmak depoları daha çabuk doldurur, ama sürükleme hızın karesiyle artar.
+7zuxih	FAA: Seaplane, Skiplane, and Float/Ski Equipped Helicopter Operations Handbook (FAA-H-8083-23; 40 MB'lık bir dosya)
+o2u0qo	adım adım kalkış, direnç tepesi ve cam gibi düz su (4. bölüm)
+2fy41a	NACA Technical Note 504 (1934)
+1h4s254	bir model gövdenin havuzda ölçülen su sürüklemesi
+1guyyhq	Airport Technology: Bombardier Canadair 415
+m3xz2a	depolar, basamağın arkasındaki kepçeler ve 12 saniye
+9u7s1y	Aero Corner: Bombardier 415
+1622fbl	su alma koşusunun uzunluğu ve hızı
+1nryo11	Şamandıradaki basamak ne işe yarar?
+1onkmpa	Suyun ayrılmasını sağlar; böylece şamandıranın arkası suya değmez.
+1dq5rff	İnsanların uçağa binmesine yardım eder.
+oil08z	Tekerlekleri tutar.
+1uvvbl4	Şamandırayı ağırlaştırır.
+77as9w	Basamak olmasa su bütün tabana yapışır ve uçağı geri tutardı.
+8g5ewr	Bir deniz uçağında su sürüklemesi ne zaman en yüksektir?
+1v9xj2r	Şamandıralar kaymaya başlamadan hemen önce.
+1cx3bv2	Suda hareketsiz dururken.
+1lpxawz	Sudan ayrıldığı anda.
+istn78	Sudan ayrıldıktan hemen sonra.
+hl9hiy	Pilotlar bu doruğa direnç tepesi der. Aşılınca şamandıralar yükselir ve sürükleme düşer.
+11cc3lx	Cam gibi düz sudan kalkmak neden daha zordur?
+1aa3edo	Su şamandıralara yapışır; teması kesecek dalgacıklar yoktur.
+1peq4dt	Daha soğuktur.
+1dyojz1	Daha derindir.
+8667gk	Güneşi motorun içine yansıtır.
+3jwtor	Küçük dalgacıklar şamandıraların altına hava sokar. Cam gibi düz suda pilotlar önce tek bir şamandırayı kaldırabilir.
+1g20epj	Yangın söndürme uçağının depolarını gölde ne doldurur?
+2pjm59	Suyu kepçelerden yukarı iten kendi hızı.
+qtkhpe	Büyük bir pompa.
+1fifiqv	Hortumlu itfaiyeciler.
+bt0bui	İpe bağlı bir kova.
+1ai59l1	130 km/sa hızda su, depolardan çok daha yükseğe çıkacak hıza sahiptir.
+188rwbi	Pilotlar su alırken neden güç verir?
+1hce7me	Alınan suyun uçağın hızına çıkarılması gerekir.
+1ijnqix	Motorları soğutmak için.
+easmv6	Kepçeleri aşağı itmek için.
+u6wc26	Daha büyük dalgalar yapmak için.
+1bqhe1e	Her saniye yaklaşık yarım ton durgun su alınır ve bu su uçağı geri çeker.
+24paar	Bir kısmı ileri çeker
+1ppaq3a	Hafif bir iniş eğimi
+z8qya3	Uzun, ince kanatlar: küçük girdaplar
+1nlaaa1	Kısa kanatlar: büyük girdaplar
+12shymj	Planör: 34 km
+1q6h8lw	Yolcu uçağı: yaklaşık 17 km
+3wuuhx	Hafif uçak: yaklaşık 9 km
+4izy6l	1 km yüksekte
+ubvalk	Yükseklik ve mesafe aynı ölçekte
+1v4mtgq	Güneş yeri ısıtır
+1vp2766	Sıcak hava yükselir
+19vzdyb	Tepesini bir bulut gösterir
+g3vhc4	Hava: 3 m/s yukarı
+1w5wfux	1 m/s alçalır
+1y419do	2 m/s tırmanır
+2hcfqo	En güçlü yer
+l05cxo	150 ile 300 m
+vdh7tm	Variometre tırmanışı gösterir
+yzq77z	Tepe havayı yukarı iter
+1bt2jar	Dağın arkasındaki dalgalar
+1gqwrm0	Sonraki buluta süzülüş
+1bcwea0	Suyu boşaltma
+1heu9je	Su yukarı iter
+1f0ryb4	Şamandıra içi bölmeler
+2z21uq	Su sürüklemesi
+1n6iwkx	Burun kalkar
+pkjtak	Kanatlar daha çok taşır
+fidccm	Basamak
+1shyc6c	Suda kayma
+9ywswj	Önce tek şamandıra
+1205qp4	Sudan kurtuldu
+q8or69	Kepçeler
+100159d	Yaklaşık 130 km/sa
+1m3bpmz	12 saniyede yaklaşık 6 ton
+16pccgq	Yeni su onu geri çeker
+u3pmih	Daha çok güç
+1la3omh	Her saniye yarım ton daha
+pn9vj2	Direnç tepesi
+1jfac6d	Yamaç kaldırması
+yqxale	Rüzgâr bir yamaca çarpıp üzerinden geçmek zorunda kaldığı için yükselen hava. Rüzgâr estiği sürece planörler onun içinde bir sırt boyunca saatlerce uçabilir.
+1hufnbo	Çökme hızı
+na2tzt	Bir hava aracının ne kadar çabuk irtifa kaybettiği, saniyede metre olarak. Bir eğitim planörü durgun havada yaklaşık 0,7 m/s ile alçalır; bu, yürüme hızından yavaştır.
+1pmsr10	Direnç tepesi hızı
+1qfwnk2	Bir deniz uçağında su sürüklemesinin en yüksek olduğu hız; şamandıralar ya da gövde kaymaya başlamadan hemen önceki hızdır. Aşılınca kalkış kolaylaşır.
+13vzxbi	Suda kayma (planing)
+5kh8i3	Şamandıraların ya da gövdenin ön kısmı üzerinde, akan suyun itişiyle taşınarak bir sürat teknesi gibi suyun üstünde kaymak. Pilotlar buna uçak basamağın üstünde der.
+1vgok50	Baştan rüzgâr yere göre süzülüşü dikleştirir; sıfırın altında yükselen hava sayılan alçalan hava da öyle.

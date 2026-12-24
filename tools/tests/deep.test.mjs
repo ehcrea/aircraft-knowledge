@@ -230,6 +230,19 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   near(big.p / r.p, 0.5, 1e-9, 'twice the diameter, half the power'); near(up.p / r.p, Math.sqrt(PHYS.rho(0) / PHYS.rho(3000)), 1e-9, 'power in thin air');
 }
 
+// Gliding
+{ const v = 25, r = PHYS.soar(1000, 34, v, 0, 0), wind = PHYS.soar(1000, 34, v, 30 / 3.6, 0), sinking = PHYS.soar(1000, 34, v, 0, -1);
+  near(r.sink, 0.735, 0.001, 'sink rate of the glider'); near(r.d, 34000, 1e-6, 'glide in still air'); near(600 * PHYS.g / 34, 173, 0.2, 'drag of the glider'); near(600 * PHYS.g * r.sink / 1000, 4.33, 0.01, 'power from the weight');
+  near(wind.d / 1000, 22.7, 0.05, 'glide against the wind'); near(sinking.d / 1000, 14.4, 0.05, 'glide in sinking air'); near(1000 / (3 - 1) / 60, 8.33, 0.01, 'minutes to climb 1,000 m');
+  n++; assert.equal(PHYS.soar(1000, 25, 25, 0, 1).d, Infinity, 'air rising as fast as the glider sinks: no limit'); n++; assert.equal(PHYS.soar(1000, 34, 25, 25, 0).d, 0, 'wind as fast as the glider: no distance');
+  const g0 = calc('glider'), up = calc('glider', { a: 3 }), stuck = calc('glider', { v: 70, w: 60 });
+  has(g0.rows[0][1], '0.74', 'glider calculator sink'); has(g0.rows[2][1], '34', 'glider calculator distance'); has(g0.rows[3][1], '34.0 : 1', 'glider calculator glide'); has(up.rows[1][0], 'Climbs', 'glider calculator climbs'); has(up.say, 'does not come down', 'glider calculator no limit');
+  n++; assert.ok(!/NaN|undefined|Infinity/.test(JSON.stringify([g0, up, stuck, calc('glider', { w: -40, a: 5 })])), 'glider calculator values'); }
+// Scooping
+{ const r = PHYS.scoop(130 / 3.6, 6137, 12);
+  near(r.q, 511, 0.5, 'water each second'); near(r.f / 1000, 18.5, 0.05, 'drag of scooping'); near(r.f / PHYS.g / 1000, 1.88, 0.01, 'the same as the weight of 1.9 t'); near(r.d, 433, 1, 'distance on the water'); near(r.a * 1e4, 141.6, 0.2, 'least opening'); near(r.h, 66.5, 0.1, 'height the speed could push water');
+  const s0 = calc('seaplane'); has(s0.rows[0][1], '511', 'scoop calculator flow'); has(s0.rows[1][1], '18.5', 'scoop calculator drag'); has(s0.rows[2][1], '433', 'scoop calculator distance'); has(s0.rows[3][1], '142', 'scoop calculator opening'); }
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;
@@ -266,6 +279,8 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
 {
   const T = inLang('en').numQs(), right = (lid, word, p) => T.find((x) => x.lid === lid && Object.keys(x.draw(() => 1)).join() === Object.keys(p).join() && x.make(p).q.includes(word)).make(p).right;
   has(right('axes', 'load factor', { b: 60 }), '2.00', 'load factor at 60°');
+  has(right('glider', 'glide', { h: 900, e: 40 }), '36 km', 'glide from 900 m at 40 to 1');
+  has(right('seaplane', 'drag', { q: 500, v: 35 }), '17.5 kN', 'drag of scooping 500 kg/s at 35 m/s');
   has(right('nav', 'how high', { d: 3 }), '950 ft', 'height 3 NM out on 3°');
   has(right('phases', 'dense', { h: 11 }), '30%', 'density at 11 km');
   has(right('flaps', 'share', { a: 1.5, b: 2.8 }), '73%', 'stall speed ratio with flaps');

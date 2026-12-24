@@ -19,7 +19,7 @@ sys.path.insert(0, _HERE)
 from narrowbody import gloss_line  # noqa: E402
 
 P = os.path.join(_HERE, '..', '..', 'design', 'project', 'Main.dc.html')
-ORDER = ['lift', 'forces', 'axes', 'flaps', 'instruments', 'phases', 'gear', 'nav', 'engines', 'press', 'weather', 'heli']
+ORDER = ['lift', 'forces', 'axes', 'flaps', 'instruments', 'phases', 'gear', 'nav', 'engines', 'press', 'weather', 'heli', 'glider', 'seaplane']
 
 N = '#0B2233'
 SKY, SKY2, CLOUD, GROUND = '#EEF3F5', '#BFD3DF', '#FFFFFF', '#C3CACC'

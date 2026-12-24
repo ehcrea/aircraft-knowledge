@@ -58,8 +58,8 @@ and distance scale. Step 4 is seen from above, circling in the core.
     (56 MB, say so). PDF page 28: glide ratio. Page 68: ballast. Pages 70–71: the polar, wind and sinking air. Page 173:
     thermals 500 to 1,000 ft across. Chapter 9: slope lift, and waves above 49,000 ft. This is the edition to cite; the
     2013 one (-13A) is replaced.
-  - Schleicher ASK 21 figures (34 at 90 km/h, 600 kg, least sink 0.65 m/s): seen in search summaries only. **Check** on
-    the EASA type certificate data sheet or the maker's page. Don't name the type in the lesson.
+  - Schleicher ASK 21 figures (34 at 90 km/h, 600 kg, least sink 0.65 m/s): checked 2026-12-24. The maker's page gives 34 and
+    0.65 m/s: `https://www.alexander-schleicher.de/en/flugzeuge/ask-21/`. Don't name the type in the lesson text.
 
 ### Why and how
 
@@ -120,8 +120,9 @@ show its tanks filling.
     (40 MB, say so)
   - NACA TN 504 (1934), load ÷ resistance about 4.5 at the hump for one hull (opened and read):
     `https://ntrs.nasa.gov/api/citations/19930081263/downloads/19930081263.pdf`
-  - Scooping, 6,137 litres in 12 s over about 410 m at 70 kt: seen in search summaries only. **Check** on a page that can
-    be opened before linking. The maker's data sheet confirms the tank size, but calls itself confidential: don't link it.
+  - Scooping, 6,137 litres in 12 s over about 410 m at 70 kt: checked 2026-12-24 on
+    `https://www.airport-technology.com/projects/bombardier_415/` (tanks, scoops, 12 s) and
+    `https://aerocorner.com/helicopter-airplane/Bombardier-415/87` (410 m at 70 kt). The maker's data sheet confirms the tank size, but calls itself confidential: don't link it.
 
 ### Why and how
 
