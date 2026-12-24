@@ -6,6 +6,7 @@ nh69mu	Interactive guide to aircraft parts: {craft} aircraft in labelled drawing
 cegybp	Parts
 19g1wuo	Turn on JavaScript to see the interactive drawings and animations.
 16xsu2q	km/h
+1m9cxpk	litres
 wmuhxg	ft/min
 1trsxg7	h
 1jxbmtz	min
@@ -48,6 +49,10 @@ walln3	The cabin is held at 8,000 ft while the aircraft cruises at {h} km. What 
 4iwun0	Ice takes away {l} of the most lift a wing can make. The clean stall speed is {v} kt. What is it now?
 17hd50c	A rotor sweeps {k} times the area and lifts the same weight. How does the least power to hover change?
 qzetx2	The least power goes with one over the square root of the area: moving a lot of air slowly takes less power.
+e1oqdr	A glider with a glide ratio of {e} is {h} m up in still air. How far can it glide?
+lh8gj8	The distance is the height times the glide ratio.
+1e4iwl6	A water bomber takes on {q} kg of water each second at {v} m/s. How much extra drag is that?
+4jhfed	F = q V: each kilogram of water has to be brought up to the speed of the aircraft.
 1i71j86	Used in several lessons
 85645	Standards and words
 18nfqcz	ICAO Doc 7488: Manual of the ICAO Standard Atmosphere
@@ -1027,6 +1032,170 @@ bii46t	Which of these needs the most power?
 18v6r5m	The doors would open.
 1pbe1lk	The tail is too long.
 iqbqh9	The faster it flies, the bigger the difference between the two sides of the rotor.
+lr0feu	How a glider stays up
+1ho1w4q	Always going down
+6b95q9	A glider has no engine. A small plane or a winch pulls it up; after that it slides gently downhill through the air, and its weight does the work an engine would do.
+gmd52w	A very flat slope
+pwk20k	A good training glider goes about 34 m forward for each metre it sinks. From 1 km up it can glide about 34 km in still air. Long, thin wings make this possible, because they waste little energy at their tips.
+19vyeem	Air that rises
+1ivbqfs	The sun warms some ground more than the rest. Warm air rises from it in a column, a thermal, often with a white, puffy cloud on top. If the air goes up faster than the glider sinks, the glider climbs.
+1uss2vu	Circling
+17deflp	Thermals are narrow, often 150 to 300 m across, and strongest in the middle. The pilot banks and circles there. The variometer beeps faster as the climb gets better.
+tbmrhe	Hills and mountains
+x6xktj	Wind that meets a slope has to go up, so gliders can fly along the windy side of a ridge. Behind mountains the air can swing up and down in waves that have carried gliders above 14 km.
+1t7jyea	Going somewhere
+cjjau	Climb, glide to the next cloud, climb again. Between thermals pilots fly faster, to leave sinking air sooner. Some gliders carry water in the wings to glide faster, and drop it before landing.
+152c8rx	Glide ratio
+1c7b9k8	E equals L divided by D, which equals V divided by w
+1fgoayi	In still air it is also the distance divided by the height. V ÷ w is exact along the path, and very nearly so along the ground, because the slope is so flat.
+1qtjr6l	Climb in rising air
+6drecp	V c equals V a minus w
+1r5vvz1	The glider always sinks through the air. It gains height only when the air goes up faster.
+ex7ey6	Glide over the ground
+1h7yd5v	E g equals V minus V w, divided by w minus V a
+1vgok50	A headwind makes the glide steeper over the ground, and so does sinking air, which counts as rising air below zero.
+wrpph3	Best glide speed with water ballast
+zwxh29	V two equals V one times the square root of m two divided by m one
+1s7vpfd	A heavier glider has the same best glide ratio, only at a higher speed. It also sinks faster and needs wider circles, so it climbs worse in a thermal.
+7u17vc	no unit
+ulld4y	Sink rate through the air
+pa4ize	Speed of the air upwards
+197fw1h	Headwind
+1gato7z	The polar curve, in words: every glider has a curve that shows how fast it sinks at each speed. The least sink comes at a low speed, just above the stall; the best glide comes at a somewhat higher speed. Faster than that, the drag grows quickly and the glide gets steeper. Pilots circle near the first speed and travel at the second or faster.
+3ogtow	Worked example: a two-seat training glider, 600 kg, best glide 34 at 90 km/h
+1c17drm	90 km/h is 25 m/s, so it sinks at 25 ÷ 34 ≈ 0.74 m/s. Its weight is 5,886 N, so the drag is only about 173 N.
+9yc44w	The weight therefore does the work of an engine giving about 4.3 kW, about what two electric kettles use.
+1yqq4yy	In air rising at 3 m/s, circling with a sink rate of about 1 m/s, it climbs at 2 m/s: 1,000 m in a little over 8 minutes.
+1jhij1d	Against a 30 km/h wind it reaches only about 23 km from 1 km up, not 34.
+ev2fn7	In air sinking at 1 m/s, the same 90 km/h gives a glide ratio of only about 14.
+s2p8wx	The glide ratio is taken as fixed; in a real glider it falls away from the best speed. The values start at the worked example.
+1ch86lx	Headwind (below zero: tailwind)
+1k5r0mk	Rising air (below zero: sinking)
+pe1fdo	Climbs at
+1h568k1	Loses height at
+o4bu7y	Distance over the ground
+olg0l9	no limit while the air rises
+sos1b8	The air goes up at least as fast as the glider sinks, so it does not come down.
+186b6yp	The wind is as fast as the glider: it comes down without moving forward.
+xw11bw	It reaches the ground after {m}.
+1q08wz0	FAA: Glider Flying Handbook (FAA-H-8083-13B, 2024; a 56 MB file)
+14glvz5	glide ratio, the polar curve, ballast, thermals, slope lift and waves
+xeyii7	Alexander Schleicher: ASK 21
+19k5dhp	the glide ratio and least sink of a common training glider
+irogra	A glider is climbing. What is really happening?
+1wpct5a	The air around it rises faster than the glider sinks.
+7phma5	It has a hidden engine.
+ri20fp	It has become lighter than air.
+123r3to	The pilot is pulling hard on the stick.
+1ep4uwz	A glider always sinks through the air. It climbs only when the air itself goes up faster.
+gq2ums	Why are a glider’s wings so long and thin?
+lnp4y7	They waste less energy at their tips.
+iv6eyr	To carry more people.
+1yzdd2c	To make the glider heavier.
+zd4pkd	So they can fold up.
+b6ujyw	Air curls round every wing tip and takes energy with it. On a long, thin wing that loss is small.
+y43oy6	Why does a glider pilot fly in circles?
+rwhtk5	To stay in the narrow column of rising air.
+1a2xq1n	To slow down.
+10ppemg	To see the airfield better.
+gi6plg	To charge the battery.
+18r3rb3	A thermal is often only 150 to 300 m across, and it is strongest in the middle.
+7ocm2o	Why do some gliders carry water in their wings?
+y7va7p	To glide faster at the same angle.
+154pkzg	To cool the wings.
+16wku2a	For the pilot to drink.
+43dyvw	To glide more steeply.
+1jhqwn7	More weight means the same best glide ratio at a higher speed. The water is dropped before landing.
+3ypsij	On which side of a hill does the wind lift a glider?
+fhkev0	The side it blows against.
+1eeq5e7	The sheltered side.
+umim25	Both sides the same.
+1jfmi3e	Only at the very bottom.
+sd5xpe	The slope pushes the wind up. On the sheltered side close to the hill, the air sinks.
+an2xaf	How a seaplane leaves the water
+1oadpln	Floating
+qwl379	At rest, the floats push aside as much water as the whole aircraft weighs, just as a boat does. Walls inside divide each float, so one leak doesn’t sink it.
+sotdhi	Pushing through
+x9g9h2	With power on, the nose rises and the back of the floats digs in. This is the hardest part: the water drag climbs to a peak that pilots call the hump.
+1ba99gb	On the step
+jw1mhq	Past the hump, the water pushes the floats up, and they skim on their front part like a speedboat. A notch in the bottom, the step, lets the water break away cleanly, so the back part runs clear.
+mpb6pl	Lifting off
+16euqfd	The faster it goes, the more the wings carry and the less the water has to hold. Small ripples help. On water as smooth as glass, pilots may lift one float out first to break its grip.
+buhy1q	Filling up on the move
+1mv8xxl	The water bomber touches down but doesn’t stop. Skimming at about 130 km/h, it lowers two small scoops, and its own speed forces about 6 t of water into the tanks in some 12 seconds.
+y7dyrp	Much heavier, still flying
+1058ns0	The aircraft gains about half a tonne every second, and the water drags it back. The pilots add power to hold the speed, raise the scoops and climb away to the fire.
+3atie2	m equals rho w times U
+1s7iedo	The floats sink in until the water they push aside has the same mass as the aircraft. The floats are made much bigger than that, so there is plenty in reserve.
+15el43o	Share of the weight on the wings
+1ehj7k8	L divided by W is about V divided by V L, squared
+1v4ubuo	At a fixed angle of attack. At 70% of the lift-off speed the wings already carry about half.
+10gngu8	Drag of scooping
+1rtgjz1	F equals q times V
+d11x6w	Every kilogram of water taken aboard has to be brought from rest to the speed of the aircraft.
+111lqe9	How high speed can push water
+l6cclu	h equals V squared divided by two g
+1laoqcw	Without friction. It shows why no pump is needed.
+7q7le1	Mass of the aircraft
+ca1gyr	Density of water, about 1,000
+1ebghym	Volume under water
+4yoegb	Lift-off speed
+1ukfqsp	Extra drag
+1iorlmb	Water taken on each second
+1o2ph3h	Gravity, 9.81
+ophmot	The hump, in words: tank tests of model hulls in the 1930s measured loads of about 4 to 5 times the water drag at the hump. The drag there can therefore be nearly a quarter of the weight, far more than in cruise flight. That is why a heavily loaded seaplane may not get past the hump on a hot day, however long the lake is.
+739s8a	Worked example: a water bomber takes on 6,137 litres in 12 s at 130 km/h
+7e63cy	130 km/h is 36.1 m/s. A litre of water weighs one kilogram, so 511 kg come aboard every second.
+8w7lj6	Bringing that water up to speed needs 511 × 36.1 ≈ 18.5 kN, as much as the weight of about 1.9 t.
+1qp3pvh	The speed alone could push water up about 66 m, so filling a tank 2 m up needs no pump.
+74pb78	In 12 s the aircraft covers about 430 m. Published figures give about 410 m, so the two agree well.
+1nou4ke	Before losses, an opening of only about 142 cm² would be enough: a square with 12 cm sides.
+1wzt7kj	Scooping at a steady speed. The values start at the worked example.
+ld7pgg	Water taken on
+1q4eyv8	Time
+1gmonmr	Water each second
+1dag4yz	Distance on the water
+1yfcqin	Least size of the opening
+1jwa1r5	Speed could push water up
+6n8eb1	With the same opening, flying faster fills the tanks sooner, but the drag grows with the square of the speed.
+7zuxih	FAA: Seaplane, Skiplane, and Float/Ski Equipped Helicopter Operations Handbook (FAA-H-8083-23; a 40 MB file)
+o2u0qo	the take-off step by step, the hump and glassy water (chapter 4)
+2fy41a	NACA Technical Note 504 (1934)
+1h4s254	water drag of a model hull, measured in a tank
+1guyyhq	Airport Technology: Bombardier Canadair 415
+m3xz2a	the tanks, the scoops behind the step and the 12 seconds
+9u7s1y	Aero Corner: Bombardier 415
+1622fbl	the length and speed of the scooping run
+1nryo11	What does the step in a float do?
+1onkmpa	It lets the water break away, so the back of the float runs clear.
+1dq5rff	It helps people climb aboard.
+oil08z	It holds the wheels.
+1uvvbl4	It makes the float heavier.
+77as9w	Without the step, the water would cling to the whole bottom and hold the aircraft back.
+8g5ewr	When is the water drag on a seaplane highest?
+1v9xj2r	Just before the floats start to skim.
+1cx3bv2	While it lies still.
+1lpxawz	At the moment of lift-off.
+istn78	Just after it leaves the water.
+hl9hiy	Pilots call this peak the hump. Past it, the floats rise and the drag falls.
+11cc3lx	Why is it harder to take off from water as smooth as glass?
+1aa3edo	It clings to the floats, with no ripples to break the contact.
+1peq4dt	It is colder.
+1dyojz1	It is deeper.
+8667gk	It reflects the sun into the engine.
+3jwtor	Small ripples let air in under the floats. On glassy water pilots may lift one float out first.
+1g20epj	What fills the tanks of the water bomber on a lake?
+2pjm59	Its own speed, which pushes water up the scoops.
+qtkhpe	A big pump.
+1fifiqv	Firefighters with hoses.
+bt0bui	A bucket on a rope.
+1ai59l1	At 130 km/h the water has enough speed to rise far higher than the tanks.
+188rwbi	Why do the pilots add power while scooping?
+1hce7me	The water taken aboard has to be brought up to the aircraft’s speed.
+1ijnqix	To cool the engines.
+easmv6	To push the scoops down.
+u6wc26	To make bigger waves.
+1bqhe1e	About half a tonne of still water comes aboard every second, and it drags the aircraft back.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -1165,6 +1334,44 @@ f739b8	The blade angle changes
 1rjqz7e	Forward
 bo226z	Air flows up
 1g23ywl	Like a maple seed
+24paar	Part of it pulls forward
+1ppaq3a	A gentle slope down
+z8qya3	Long, thin wings: small swirls
+1nlaaa1	Short wings: big swirls
+12shymj	Glider: 34 km
+1q6h8lw	Airliner: about 17 km
+3wuuhx	Light plane: about 9 km
+4izy6l	1 km up
+ubvalk	Height and distance to the same scale
+1v4mtgq	The sun warms the ground
+1vp2766	Warm air rises
+19vzdyb	A cloud marks the top
+g3vhc4	Air: 3 m/s up
+1w5wfux	Sinks 1 m/s
+1y419do	Climbs 2 m/s
+2hcfqo	Strongest here
+l05cxo	150 to 300 m
+vdh7tm	The variometer shows the climb
+yzq77z	The hill pushes the air up
+1bt2jar	Waves behind the mountain
+1gqwrm0	Glide to the next cloud
+1bcwea0	Dropping the water
+1heu9je	The water pushes up
+1f0ryb4	Walls inside the floats
+2z21uq	Water drag
+1n6iwkx	The nose rises
+pkjtak	The wings carry more
+fidccm	The step
+1shyc6c	Skimming
+9ywswj	One float first
+1205qp4	Free of the water
+q8or69	The scoops
+100159d	About 130 km/h
+1m3bpmz	About 6 t in 12 seconds
+16pccgq	The new water drags it back
+u3pmih	More power
+1la3omh	Half a tonne more every second
+pn9vj2	The hump
 1ch7ihv	Start here
 14vgvdd	Flying the aircraft
 2vt34f	Inside the machine
@@ -1755,7 +1962,6 @@ ndlpf2	Airdrop
 1fgdg4t	Delivering supplies or people by parachute from an aircraft in flight, usually through the open rear ramp or the side doors, where no runway is available.
 7ucr4w	Thermal
 1lgnx3y	A column of warm air rising from ground heated by the sun, such as a field or a town. Gliders circle inside it to climb, often several metres a second, then glide on to the next one.
-152c8rx	Glide ratio
 jx16vm	How far an aircraft glides forward for each metre of height it loses, without an engine. A good glider manages 40 to 60, so from 1 km up it can glide 40 km or more; an airliner manages about 17.
 1glgoel	Aerotow and winch launch
 1kczz8r	The two usual ways to launch a glider. In an aerotow a small aeroplane pulls it up on a rope to about 600 m; with a winch a long cable is wound in fast and the glider climbs steeply, like a kite, to about 400 m.
@@ -1837,6 +2043,14 @@ nhu0bl	Airfoil
 1y5ezj3	A system that flies the aircraft by itself, holding or changing the heading, altitude and speed the pilots set. The pilots watch it and can take over at any moment.
 qu43z3	Flight management system
 10zohv5	The flight computer that holds the route and the aircraft's performance. It works out the best speeds and heights and steers the autopilot along the route.
+1pmsr10	Hump speed
+1qfwnk2	The speed at which the water drag on a seaplane is highest, just before its floats or hull start to skim. Past it, the take-off gets easier.
+13vzxbi	Planing
+5kh8i3	Skimming over the water on the front part of the floats or hull, held up by the push of the moving water, like a speedboat. Pilots say the seaplane is on the step.
+1jfac6d	Ridge lift
+yqxale	Air that rises because the wind meets a slope and has to go over it. Gliders can fly along a ridge in it for hours, as long as the wind blows.
+1hufnbo	Sink rate
+na2tzt	How fast an aircraft loses height, in metres per second. A training glider sinks at about 0.7 m/s in still air, slower than you walk.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

@@ -2637,3 +2637,217 @@ o6r	Feuerlöschpanel
 1go1ai2	Ein gesicherter Schalter für jedes Triebwerk und einer für das kleine Triebwerk im Heck. Wird er gedrückt, sperrt er Kraftstoff, Luft und Hydraulik zu diesem Triebwerk ab und macht die Feuerlöscher bereit.
 cue0pl	Trimmräder
 6ecafs	Zwei Räder neben den Schubhebeln, die den Winkel des Höhenleitwerks einstellen, damit das Flugzeug seine Lage hält, ohne dass man ständig ziehen oder drücken muss. Normalerweise drehen sie sich von selbst; fällt die elektrische Trimmung aus, können die Piloten sie von Hand drehen.
+1m9cxpk	Liter
+e1oqdr	Ein Segelflugzeug mit der Gleitzahl {e} ist in ruhiger Luft {h} m hoch. Wie weit kann es gleiten?
+lh8gj8	Die Strecke ist die Höhe mal die Gleitzahl.
+1e4iwl6	Ein Löschflugzeug nimmt bei {v} m/s jede Sekunde {q} kg Wasser auf. Wie viel zusätzlicher Widerstand ist das?
+4jhfed	F = q V: Jedes Kilogramm Wasser muss auf die Geschwindigkeit des Flugzeugs gebracht werden.
+lr0feu	Wie ein Segelflugzeug oben bleibt
+1ho1w4q	Immer abwärts
+6b95q9	Ein Segelflugzeug hat keinen Motor. Ein kleines Flugzeug oder eine Winde zieht es hoch; danach gleitet es sanft abwärts durch die Luft, und sein Gewicht leistet die Arbeit, die sonst ein Motor täte.
+gmd52w	Ein sehr flacher Weg
+pwk20k	Ein gutes Schulsegelflugzeug kommt etwa 34 m voran, während es einen Meter sinkt. Aus 1 km Höhe kann es in ruhiger Luft rund 34 km weit gleiten. Lange, schmale Flügel machen das möglich, weil sie an den Spitzen wenig Energie verlieren.
+19vyeem	Luft, die aufsteigt
+1ivbqfs	Die Sonne erwärmt manche Stellen am Boden stärker als andere. Dort steigt warme Luft in einer Säule auf, die Thermik, oft mit einer weißen, bauschigen Wolke darüber. Steigt die Luft schneller, als das Segelflugzeug sinkt, gewinnt es Höhe.
+1uss2vu	Kreisen
+17deflp	Thermik ist schmal, oft 150 bis 300 m breit, und in der Mitte am stärksten. Dort legt der Pilot das Flugzeug schräg und kreist. Das Variometer piept schneller, je besser es steigt.
+tbmrhe	Hügel und Berge
+x6xktj	Wind, der auf einen Hang trifft, muss nach oben, deshalb können Segelflugzeuge an der Windseite eines Bergrückens entlangfliegen. Hinter Bergen kann die Luft in Wellen auf und ab schwingen, die Segelflugzeuge schon über 14 km hoch getragen haben.
+1t7jyea	Auf Strecke gehen
+cjjau	Steigen, zur nächsten Wolke gleiten, wieder steigen. Zwischen der Thermik fliegen Piloten schneller, um sinkende Luft eher zu verlassen. Manche Segelflugzeuge haben Wasser in den Flügeln, um schneller zu gleiten, und lassen es vor der Landung ab.
+1c7b9k8	E gleich L geteilt durch D, das ist gleich V geteilt durch w
+1fgoayi	In ruhiger Luft ist es auch die Strecke geteilt durch die Höhe. V ÷ w gilt genau entlang der Flugbahn und fast genau über dem Boden, weil der Weg so flach ist.
+1qtjr6l	Steigen in aufsteigender Luft
+6drecp	V c gleich V a minus w
+1r5vvz1	Das Segelflugzeug sinkt immer durch die Luft. Es gewinnt nur Höhe, wenn die Luft schneller steigt.
+ex7ey6	Gleitzahl über Grund
+1h7yd5v	E g gleich V minus V w, geteilt durch w minus V a
+wrpph3	Beste Gleitgeschwindigkeit mit Wasserballast
+zwxh29	V zwei gleich V eins mal die Wurzel aus m zwei geteilt durch m eins
+1s7vpfd	Ein schwereres Segelflugzeug hat dieselbe beste Gleitzahl, nur bei höherer Geschwindigkeit. Es sinkt aber auch schneller und braucht weitere Kreise, steigt also in der Thermik schlechter.
+7u17vc	ohne Einheit
+ulld4y	Sinkrate durch die Luft
+pa4ize	Geschwindigkeit der Luft nach oben
+197fw1h	Gegenwind
+1gato7z	Die Polare, in Worten: Jedes Segelflugzeug hat eine Kurve, die zeigt, wie schnell es bei jeder Geschwindigkeit sinkt. Am wenigsten sinkt es bei einer niedrigen Geschwindigkeit knapp über dem Strömungsabriss; am besten gleitet es etwas schneller. Darüber wächst der Widerstand rasch, und der Gleitflug wird steiler. Piloten kreisen nahe der ersten Geschwindigkeit und reisen mit der zweiten oder schneller.
+3ogtow	Rechenbeispiel: ein zweisitziges Schulsegelflugzeug, 600 kg, beste Gleitzahl 34 bei 90 km/h
+1c17drm	90 km/h sind 25 m/s, also sinkt es mit 25 ÷ 34 ≈ 0,74 m/s. Sein Gewicht beträgt 5.886 N, der Widerstand also nur etwa 173 N.
+9yc44w	Das Gewicht leistet also die Arbeit eines Motors mit etwa 4,3 kW, ungefähr so viel, wie zwei Wasserkocher brauchen.
+1yqq4yy	In Luft, die mit 3 m/s steigt, und beim Kreisen mit etwa 1 m/s Sinken steigt es mit 2 m/s: 1.000 m in gut 8 Minuten.
+1jhij1d	Gegen 30 km/h Wind kommt es aus 1 km Höhe nur etwa 23 km weit, nicht 34.
+ev2fn7	In Luft, die mit 1 m/s sinkt, ergeben dieselben 90 km/h nur eine Gleitzahl von etwa 14.
+s2p8wx	Die Gleitzahl ist hier fest; bei einem echten Segelflugzeug sinkt sie abseits der besten Geschwindigkeit. Die Werte beginnen beim Rechenbeispiel.
+1ch86lx	Gegenwind (unter null: Rückenwind)
+1k5r0mk	Steigende Luft (unter null: sinkend)
+pe1fdo	Steigt mit
+1h568k1	Verliert Höhe mit
+o4bu7y	Strecke über Grund
+olg0l9	keine Grenze, solange die Luft steigt
+sos1b8	Die Luft steigt mindestens so schnell, wie das Segelflugzeug sinkt, also kommt es nicht herunter.
+186b6yp	Der Wind ist so schnell wie das Segelflugzeug: Es kommt herunter, ohne voranzukommen.
+xw11bw	Es erreicht den Boden nach {m}.
+1q08wz0	FAA: Glider Flying Handbook (FAA-H-8083-13B, 2024; eine Datei mit 56 MB)
+14glvz5	Gleitzahl, die Polare, Ballast, Thermik, Hangaufwind und Wellen
+xeyii7	Alexander Schleicher: ASK 21
+19k5dhp	Gleitzahl und geringstes Sinken eines verbreiteten Schulsegelflugzeugs
+irogra	Ein Segelflugzeug steigt. Was passiert wirklich?
+1wpct5a	Die Luft um es herum steigt schneller, als das Segelflugzeug sinkt.
+7phma5	Es hat einen versteckten Motor.
+ri20fp	Es ist leichter als Luft geworden.
+123r3to	Der Pilot zieht kräftig am Steuerknüppel.
+1ep4uwz	Ein Segelflugzeug sinkt immer durch die Luft. Es steigt nur, wenn die Luft selbst schneller steigt.
+gq2ums	Warum sind die Flügel eines Segelflugzeugs so lang und schmal?
+lnp4y7	Sie verlieren an den Spitzen weniger Energie.
+iv6eyr	Um mehr Menschen zu befördern.
+1yzdd2c	Um das Segelflugzeug schwerer zu machen.
+zd4pkd	Damit man sie einklappen kann.
+b6ujyw	Um jede Flügelspitze wirbelt Luft und nimmt Energie mit. Bei einem langen, schmalen Flügel ist dieser Verlust klein.
+y43oy6	Warum fliegt ein Segelflieger im Kreis?
+rwhtk5	Um in der schmalen Säule aufsteigender Luft zu bleiben.
+1a2xq1n	Um langsamer zu werden.
+10ppemg	Um den Flugplatz besser zu sehen.
+gi6plg	Um die Batterie zu laden.
+18r3rb3	Thermik ist oft nur 150 bis 300 m breit und in der Mitte am stärksten.
+7ocm2o	Warum haben manche Segelflugzeuge Wasser in den Flügeln?
+y7va7p	Um im selben Winkel schneller zu gleiten.
+154pkzg	Um die Flügel zu kühlen.
+16wku2a	Als Trinkwasser für den Piloten.
+43dyvw	Um steiler zu gleiten.
+1jhqwn7	Mehr Gewicht bedeutet dieselbe beste Gleitzahl bei höherer Geschwindigkeit. Das Wasser wird vor der Landung abgelassen.
+3ypsij	Auf welcher Seite eines Hügels hebt der Wind ein Segelflugzeug an?
+fhkev0	Auf der Seite, gegen die er weht.
+1eeq5e7	Auf der geschützten Seite.
+umim25	Auf beiden Seiten gleich.
+1jfmi3e	Nur ganz unten.
+sd5xpe	Der Hang drückt den Wind nach oben. Auf der geschützten Seite sinkt die Luft nahe am Hügel.
+an2xaf	Wie ein Wasserflugzeug vom Wasser abhebt
+1oadpln	Schwimmen
+qwl379	In Ruhe verdrängen die Schwimmer so viel Wasser, wie das ganze Flugzeug wiegt, genau wie ein Boot. Wände teilen jeden Schwimmer, sodass ein einzelnes Leck ihn nicht versenkt.
+sotdhi	Durchs Wasser pflügen
+x9g9h2	Mit Leistung hebt sich die Nase, und das Heck der Schwimmer gräbt sich ein. Das ist der schwerste Teil: Der Wasserwiderstand steigt auf einen Höchstwert, den Piloten den Buckel nennen.
+1ba99gb	Auf der Stufe
+jw1mhq	Jenseits des Buckels drückt das Wasser die Schwimmer hoch, und sie gleiten auf ihrem vorderen Teil wie ein Schnellboot. Ein Absatz im Boden, die Stufe, lässt das Wasser sauber abreißen, sodass der hintere Teil frei bleibt.
+mpb6pl	Abheben
+16euqfd	Je schneller es wird, desto mehr tragen die Flügel und desto weniger das Wasser. Kleine Wellen helfen. Auf spiegelglattem Wasser heben Piloten manchmal zuerst einen Schwimmer an, damit das Wasser ihn loslässt.
+buhy1q	Tanken in voller Fahrt
+1mv8xxl	Das Löschflugzeug setzt auf, hält aber nicht an. Es gleitet mit etwa 130 km/h übers Wasser, senkt zwei kleine Schaufeln ab, und seine eigene Geschwindigkeit drückt in rund 12 Sekunden etwa 6 t Wasser in die Tanks.
+y7dyrp	Viel schwerer und doch in Fahrt
+1058ns0	Das Flugzeug wird jede Sekunde etwa eine halbe Tonne schwerer, und das Wasser bremst es. Die Piloten geben mehr Leistung, um die Geschwindigkeit zu halten, ziehen die Schaufeln ein und steigen zum Feuer davon.
+3atie2	m gleich Rho w mal U
+1s7iedo	Die Schwimmer sinken ein, bis das verdrängte Wasser dieselbe Masse hat wie das Flugzeug. Sie sind viel größer gebaut, damit reichlich Reserve bleibt.
+15el43o	Anteil des Gewichts auf den Flügeln
+1ehj7k8	L geteilt durch W ist etwa V geteilt durch V L, zum Quadrat
+1v4ubuo	Bei festem Anstellwinkel. Bei 70 % der Abhebegeschwindigkeit tragen die Flügel schon etwa die Hälfte.
+10gngu8	Widerstand beim Wasseraufnehmen
+1rtgjz1	F gleich q mal V
+d11x6w	Jedes aufgenommene Kilogramm Wasser muss aus der Ruhe auf die Geschwindigkeit des Flugzeugs gebracht werden.
+111lqe9	Wie hoch Geschwindigkeit Wasser drücken kann
+l6cclu	h gleich V Quadrat geteilt durch zwei g
+1laoqcw	Ohne Reibung. Es zeigt, warum keine Pumpe nötig ist.
+7q7le1	Masse des Flugzeugs
+ca1gyr	Dichte von Wasser, etwa 1.000
+1ebghym	Volumen unter Wasser
+4yoegb	Abhebegeschwindigkeit
+1ukfqsp	Zusätzlicher Widerstand
+1iorlmb	Wasseraufnahme pro Sekunde
+1o2ph3h	Schwerkraft, 9,81
+ophmot	Der Buckel, in Worten: Schleppversuche mit Modellrümpfen ergaben in den 1930er-Jahren am Buckel Lasten von etwa dem 4- bis 5-Fachen des Wasserwiderstands. Der Widerstand kann dort also fast ein Viertel des Gewichts betragen, weit mehr als im Reiseflug. Deshalb kommt ein schwer beladenes Wasserflugzeug an einem heißen Tag vielleicht nicht über den Buckel, egal wie lang der See ist.
+739s8a	Rechenbeispiel: Ein Löschflugzeug nimmt bei 130 km/h in 12 s 6.137 Liter Wasser auf
+7e63cy	130 km/h sind 36,1 m/s. Ein Liter Wasser wiegt ein Kilogramm, also kommen jede Sekunde 511 kg an Bord.
+8w7lj6	Dieses Wasser zu beschleunigen, kostet 511 × 36,1 ≈ 18,5 kN, so viel wie das Gewicht von etwa 1,9 t.
+1qp3pvh	Allein die Geschwindigkeit könnte Wasser etwa 66 m hoch drücken, für einen Tank in 2 m Höhe braucht es also keine Pumpe.
+74pb78	In 12 s legt das Flugzeug etwa 430 m zurück. Veröffentlichte Angaben nennen etwa 410 m, das passt gut zusammen.
+1nou4ke	Ohne Verluste würde eine Öffnung von nur etwa 142 cm² reichen: ein Quadrat mit 12 cm Seitenlänge.
+1wzt7kj	Wasseraufnahme bei gleichbleibender Geschwindigkeit. Die Werte beginnen beim Rechenbeispiel.
+ld7pgg	Aufgenommenes Wasser
+1q4eyv8	Zeit
+1gmonmr	Wasser pro Sekunde
+1dag4yz	Strecke auf dem Wasser
+1yfcqin	Kleinste Öffnung
+1jwa1r5	So hoch könnte die Geschwindigkeit Wasser drücken
+6n8eb1	Bei gleicher Öffnung füllen sich die Tanks schneller, je schneller man fliegt, aber der Widerstand wächst mit dem Quadrat der Geschwindigkeit.
+7zuxih	FAA: Seaplane, Skiplane, and Float/Ski Equipped Helicopter Operations Handbook (FAA-H-8083-23; eine Datei mit 40 MB)
+o2u0qo	der Start Schritt für Schritt, der Buckel und spiegelglattes Wasser (Kapitel 4)
+2fy41a	NACA Technical Note 504 (1934)
+1h4s254	Wasserwiderstand eines Modellrumpfs, gemessen im Schlepptank
+1guyyhq	Airport Technology: Bombardier Canadair 415
+m3xz2a	die Tanks, die Schaufeln hinter der Stufe und die 12 Sekunden
+9u7s1y	Aero Corner: Bombardier 415
+1622fbl	Länge und Geschwindigkeit der Wasseraufnahme
+1nryo11	Was bewirkt die Stufe in einem Schwimmer?
+1onkmpa	Sie lässt das Wasser abreißen, sodass der hintere Teil des Schwimmers frei bleibt.
+1dq5rff	Sie hilft den Leuten beim Einsteigen.
+oil08z	Sie hält die Räder.
+1uvvbl4	Sie macht den Schwimmer schwerer.
+77as9w	Ohne die Stufe würde das Wasser am ganzen Boden haften und das Flugzeug zurückhalten.
+8g5ewr	Wann ist der Wasserwiderstand eines Wasserflugzeugs am größten?
+1v9xj2r	Kurz bevor die Schwimmer zu gleiten beginnen.
+1cx3bv2	Wenn es still liegt.
+1lpxawz	Im Moment des Abhebens.
+istn78	Kurz nachdem es das Wasser verlassen hat.
+hl9hiy	Piloten nennen diesen Höchstwert den Buckel. Danach heben sich die Schwimmer, und der Widerstand sinkt.
+11cc3lx	Warum ist es schwerer, von spiegelglattem Wasser zu starten?
+1aa3edo	Es haftet an den Schwimmern, und keine Wellen unterbrechen den Kontakt.
+1peq4dt	Es ist kälter.
+1dyojz1	Es ist tiefer.
+8667gk	Es spiegelt die Sonne in den Motor.
+3jwtor	Kleine Wellen lassen Luft unter die Schwimmer. Auf spiegelglattem Wasser heben Piloten manchmal zuerst einen Schwimmer an.
+1g20epj	Was füllt auf einem See die Tanks des Löschflugzeugs?
+2pjm59	Seine eigene Geschwindigkeit, die Wasser durch die Schaufeln hochdrückt.
+qtkhpe	Eine große Pumpe.
+1fifiqv	Feuerwehrleute mit Schläuchen.
+bt0bui	Ein Eimer an einem Seil.
+1ai59l1	Bei 130 km/h hat das Wasser genug Geschwindigkeit, um weit höher zu steigen als die Tanks.
+188rwbi	Warum geben die Piloten beim Wasseraufnehmen mehr Leistung?
+1hce7me	Das aufgenommene Wasser muss auf die Geschwindigkeit des Flugzeugs gebracht werden.
+1ijnqix	Um die Triebwerke zu kühlen.
+easmv6	Um die Schaufeln nach unten zu drücken.
+u6wc26	Um größere Wellen zu machen.
+1bqhe1e	Jede Sekunde kommt etwa eine halbe Tonne stehendes Wasser an Bord und bremst das Flugzeug.
+24paar	Ein Teil zieht nach vorn
+1ppaq3a	Ein sanftes Gefälle
+z8qya3	Lange, schmale Flügel: kleine Wirbel
+1nlaaa1	Kurze Flügel: große Wirbel
+12shymj	Segelflugzeug: 34 km
+1q6h8lw	Verkehrsflugzeug: etwa 17 km
+3wuuhx	Kleinflugzeug: etwa 9 km
+4izy6l	1 km hoch
+ubvalk	Höhe und Strecke im selben Maßstab
+1v4mtgq	Die Sonne wärmt den Boden
+1vp2766	Warme Luft steigt auf
+19vzdyb	Eine Wolke zeigt das obere Ende
+g3vhc4	Luft: 3 m/s aufwärts
+1w5wfux	Sinkt 1 m/s
+1y419do	Steigt 2 m/s
+2hcfqo	Hier am stärksten
+l05cxo	150 bis 300 m
+vdh7tm	Das Variometer zeigt das Steigen
+yzq77z	Der Berg drückt die Luft hoch
+1bt2jar	Wellen hinter dem Berg
+1gqwrm0	Zur nächsten Wolke gleiten
+1bcwea0	Wasser ablassen
+1heu9je	Das Wasser drückt nach oben
+1f0ryb4	Wände im Schwimmer
+2z21uq	Wasserwiderstand
+1n6iwkx	Die Nase hebt sich
+pkjtak	Die Flügel tragen mehr
+fidccm	Die Stufe
+1shyc6c	Gleiten
+9ywswj	Erst ein Schwimmer
+1205qp4	Frei vom Wasser
+q8or69	Die Schaufeln
+100159d	Etwa 130 km/h
+1m3bpmz	Etwa 6 t in 12 Sekunden
+16pccgq	Das neue Wasser bremst es
+u3pmih	Mehr Leistung
+1la3omh	Jede Sekunde eine halbe Tonne mehr
+pn9vj2	Der Buckel
+1jfac6d	Hangaufwind
+yqxale	Luft, die aufsteigt, weil der Wind auf einen Hang trifft und darüber hinwegmuss. Segelflugzeuge können darin stundenlang an einem Bergrücken entlangfliegen, solange der Wind weht.
+1hufnbo	Sinkrate
+na2tzt	Wie schnell ein Luftfahrzeug Höhe verliert, in Metern pro Sekunde. Ein Schulsegelflugzeug sinkt in ruhiger Luft mit etwa 0,7 m/s, langsamer, als du gehst.
+1pmsr10	Buckelgeschwindigkeit
+1qfwnk2	Die Geschwindigkeit, bei der der Wasserwiderstand eines Wasserflugzeugs am größten ist, kurz bevor Schwimmer oder Rumpf zu gleiten beginnen. Danach wird der Start leichter.
+13vzxbi	Gleitfahrt
+5kh8i3	Auf dem vorderen Teil der Schwimmer oder des Rumpfs über das Wasser gleiten, getragen vom Druck des strömenden Wassers, wie ein Schnellboot. Piloten sagen, das Wasserflugzeug ist auf der Stufe.
+1vgok50	Gegenwind macht den Gleitflug über Grund steiler, ebenso sinkende Luft, die als steigende Luft unter null zählt.
