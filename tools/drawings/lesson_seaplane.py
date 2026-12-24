@@ -85,7 +85,7 @@ def svg():
          f'<g class="se-s6">{force(430, 356, 250, 356, RUST)}{force(716, 144, 880, 144, GREEN)}<path d="M900,{WL - 30} C880,{WL - 78} 936,{WL - 92} 910,{WL - 150} C900,{WL - 184} 946,{WL - 200} 940,{WL - 236}" stroke="#59666F" stroke-width="17" stroke-opacity=".38" stroke-linecap="round" fill="none"></path><path class="se-fire" d="M884,{WL - 6} C874,{WL - 28} 892,{WL - 32} 894,{WL - 52} C912,{WL - 36} 926,{WL - 26} 916,{WL - 6} Z" fill="{ORANGE}" stroke="{RUST}" stroke-width="2.4"></path></g>']
     L = [(405, 420, 'middle', 1, .4, 'push'), (24, 322, 'start', 1, 1.4, 'walls'),
          (24, 346, 'start', 2, .4, 'drag'), (690, 196, 'start', 2, 1.4, 'nose'),
-         (516, 30, 'start', 3, .4, 'wings'), (320, 384, 'middle', 3, 1.2, 'step'), (520, 394, 'start', 3, 2, 'skim'),
+         (516, 30, 'start', 3, .4, 'wings'), (320, 384, 'middle', 3, 1.2, 'step'), (500, 398, 'middle', 3, 2, 'skim'),
          (884, 236, 'middle', 4, 1.2, 'one'), (330, 352, 'middle', 4, .4, 'free'),
          (652, 342, 'start', 5, .4, 'scoop'), (500, 40, 'middle', 5, 1.2, 'speed'), (614, 402, 'middle', 5, 2, 'fill'),
          (340, 396, 'middle', 6, .4, 'back'), (800, 116, 'middle', 6, 1.2, 'power'), (500, 40, 'middle', 6, 2, 'heavy')]
