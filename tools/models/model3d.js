@@ -1,5 +1,5 @@
 // Aircraft in 3D, drawn with WebGL and no library: narrowbody(), widebody(), turboprop(), jumbo(), regionaljet(),
-// trainer(), glider(), helicopter(), airlifter() and tiltrotor() each build a whole aircraft from a short spec in the units of its
+// trainer(), glider(), floatplane(), helicopter(), airlifter() and tiltrotor() each build a whole aircraft from a short spec in the units of its
 // side view (tools/drawings/<id>.py), so part numbers match the drawings. The skin on the near side of the fuselage and
 // over the left wing's fuel tank peels away; Spread apart pulls the parts away from each other. Drag turns a model,
 // pinch or Ctrl + wheel zooms, a tap or click picks a part. Installed by model3d.py.
@@ -358,7 +358,7 @@ const H3D = (() => {
       if (cap) st.push([xe, (l[1] + l[2]) / 2 - 0.02, (l[1] + l[2]) / 2 + 0.02, 0.02]);
       const f = refine(st, cap ? xe : null);
       // stations just where the radome, a nose door and the peeled part begin
-      for (const x of [S.radome, S.nose && S.nose[0], ...S.cut]) if (x > f[0][0] && x < f[f.length - 1][0] && !f.some((r) => Math.abs(r[0] - x) < 0.02)) { const i = f.findIndex((r) => r[0] > x); f.splice(i, 0, [x, ...sec(f, x)]); }
+      for (const x of [S.radome, S.nose && S.nose[0], S.aft, ...S.cut]) if (x > f[0][0] && x < f[f.length - 1][0] && !f.some((r) => Math.abs(r[0] - x) < 0.02)) { const i = f.findIndex((r) => r[0] > x); f.splice(i, 0, [x, ...sec(f, x)]); }
       return f;
     })(), p = S.p;
     // the windows of the flight deck and other see-through panes, before the skin is made round them
@@ -374,10 +374,12 @@ const H3D = (() => {
       if (x > S.radome) return { n: p.radome, co: '#DFE3E5', ci: IN, tag, cut: near };
       // a nose that opens (a freighter's nose door) has its own part number
       if (S.nose && x > S.nose[0]) return { n: S.nose[1], co: S.skin || SKIN, ci: IN, tag, cut: near, m: MAT.skin };
-      return { n: p.fus, co: Math.sin(a) < -0.45 ? S.skin2 || SKIN2 : S.skin || SKIN, ci: IN, tag, cut: near, m: MAT.skin };
+      // aft of S.aft the skin belongs to no numbered part (the floatplane's list has a cabin, but no fuselage)
+      return { n: x < S.aft ? 0 : p.fus, co: Math.sin(a) < -0.45 ? S.skin2 || SKIN2 : S.skin || SKIN, ci: IN, tag, cut: near, m: MAT.skin };
     });
     disc(F[0][0], F[0].slice(1), 0, 14, { n: p.apu || p.fus, co: DARK });
-    if (F[F.length - 1][3] > 1) disc(F[F.length - 1][0], F[F.length - 1].slice(1), 0, 36, { n: p.radome, co: '#DFE3E5' });
+    // an open cowling (S.open) shows the engine through its front
+    if (F[F.length - 1][3] > 1 && !S.open) disc(F[F.length - 1][0], F[F.length - 1].slice(1), 0, 36, { n: p.radome, co: '#DFE3E5' });
     for (const f of S.fair || []) if (f.hull) hull(f.st, 60, (x, a) => ({ n: f.n, co: f.co, ci: f.ci || IN, tag: Math.cos(a) > 0.05 ? 1 : 0, cut: true, m: MAT.skin })); else loft(f.st, f.z, 18, (x, a) => ({ n: f.n, co: f.co || '#E2E6E3', ci: f.ci || IN, a: f.a, tag: f.peel && Math.cos(a) > 0.05 ? 1 : 0, cut: !!f.peel, nl: true }));
     // windows, doors and the flight deck windows, on both sides
     const nearTag = (sg) => (sg > 0 ? 1 : 0);
@@ -995,6 +997,120 @@ const H3D = (() => {
       ex: { 1: W1, 2: [0, 85, 70], 3: [-30, 50, 80], 10: [0, 25, 90], 16: W1, 4: [0, 60, 0], 17: [0, 75, 0], 5: [0, 0, 0], 6: [25, 25, 0], 7: [15, -30, 0], 8: [0, -45, 0], 9: [0, -35, 0],
         11: [-40, 30, 0], 12: [-75, 30, 0], 13: [-40, 65, 20], 14: [-75, 65, 20], 15: [15, 30, 0], 19: [0, 30, 0] },
       T: [500, 212, 0], cam: { home: { yaw: -0.72, pitch: 0.36 }, D: 3400, fw: 1330, fh: 720, narrow: { yaw: -0.52, pitch: 0.42, fw: 1130, fh: 1000 } },
+    });
+  }
+
+  // the floatplane: about 80 units to the metre, so the wing reaches 584 units out on each side (14.6 m from tip to tip)
+  function floatplane() {
+    const W1 = [0, 55, 50], FL = [0, -45, 25], ZF = 108, FLOATC = '#ECEAE2', wy = (z) => 101 - 12 * z / 584;
+    // a float: stations [x, deck, chine, keel, half-width], ahead of the step and behind it, where the bottom is higher
+    const FORE = refine([[560, 249.5, 281, 298, 29], [700, 249, 280, 298, 29], [780, 248.2, 277.5, 297, 28], [825, 248.8, 271, 289, 22], [848, 251.5, 265, 277, 13], [858, 255, 260.5, 267, 6], [862, 257.5, 258.5, 260, 0.6]]);
+    const AFT = refine([[262, 258.5, 261, 263, 4], [274, 255.5, 263, 268, 9], [310, 251.8, 267, 278, 16], [440, 250, 273, 284.5, 25], [560, 249.5, 276, 290, 29]]);
+    // one half of its section, from the middle of the deck round the shoulder and down the side to the keel
+    const half = ([x, d, c, k, w]) => [[0, d], [w * 0.55, d + 0.5], [w * 0.8, d + 1.6], [w * 0.95, d + 3.6], [w, d + Math.min(7, (c - d) * 0.5)], [w, c], [w * 0.5, (c + k) / 2 + (k - c) * 0.1], [0, k]];
+    const floatAt = (x) => { const st = x < 560 ? AFT : FORE; let i = 1; while (i < st.length - 1 && st[i][0] < x) i++; const a = st[i - 1], b = st[i], u = (x - a[0]) / (b[0] - a[0]); return a.map((v, j) => lerp(v, b[j], u)); };
+    return aircraft({
+      p: { radome: 14, deck: 15, cabin: 15, fus: 15, eng: 12, prop: 13, spin: 13, fin: 19, rud: 20, ant: 0 },
+      fus: [[194, 146.8, 169.5, 8], [275, 138, 182, 18], [385, 127.5, 199, 33], [496, 117.5, 215, 46], [560, 110.5, 223.5, 51.5], [600, 105.5, 226, 53], [745, 104, 220.5, 53], [765, 106.5, 218.5, 52.5],
+        [785, 118.5, 216.5, 51], [806, 132, 214, 48], [820, 135.5, 212.5, 45.5], [850, 136, 210, 41], [880, 138, 205.5, 36], [898, 142.5, 200, 30], [906, 147.5, 194.5, 24.5]],
+      hw: 53, radome: 812, cut: [196, 907], aft: 520, open: true,
+      doors: [], decks: [],
+      panels: [[16, [[704, 116], [757, 116], [757, 212], [704, 212]], 0.6, '#E4E9EB'], [16, [[711, 122], [750, 122], [750, 156], [711, 156]], 0.9],
+        [17, [[576, 118], [650, 118], [650, 217], [576, 217]], 0.6, '#E4E9EB'], [17, [[585, 124], [641, 124], [641, 156], [585, 156]], 0.9],
+        [15, [[660, 122], [696, 122], [696, 156], [660, 156]], 0.9], [15, [[531, 128], [566, 126], [566, 156], [531, 156]], 0.9]],
+      screen: [25, 768, 805, PI / 2 - 1.05, PI / 2 + 1.05],
+      boxes: [],
+      bh: { x: 814, n: 12 },
+      wing: { st: [[0, 736, 560, 101, 15], [556, 736, 560, wy(556), 13], [584, 720, 582, 89, 7]], br: [53, 70, 150, 244, 293, 320, 573], tank: { z0: 70, z1: 244, n: 18 }, tip: { n: 8, co: WINGC },
+        part: (z, u, up, sg) => {
+          if (u > 0.76) return span(53, 293, z) ? { n: 10, co: SURF, nl: true } : span(320, 573, z) ? { n: 11, co: SURF2, nl: true } : { n: 8, co: up ? WINGC : WINGL, nl: true };
+          return { n: 8, co: up ? WINGC : WINGL, nl: true, tag: up && sg > 0 && u > 0.12 && u < 0.6 && span(70, 244, z) ? 1 : 0 };
+        } },
+      props: [{ z: 0, y: 171, x: 922, r: 102, bl: 3, c: 8, r0: 15, spin: [[908, 16], [930, 11.5], [946, 0.5]] }],
+      fin: { fin: [[306, 156], [220, 50], [206, 50], [196, 164]], rud: [[206, 50], [184, 50], [172, 168], [196, 166]], hw: 3.4, co: '#D8DFE3', rco: '#C9D3DA' },
+      stab: { st: [[0, 310, 176, 163, 6], [160, 268, 180, 161, 4]], br: [12], tip: { n: 21, co: WINGC },
+        part: (z, u, up) => (u > 0.68 && z > 12 ? { n: 22, co: SURF, nl: true } : { n: 21, co: up ? WINGC : WINGL, nl: true }) },
+      gear: [],
+      lights: [[24, 198, 47.5, 0, RED], [23, 716, 88, 586, RED, 8], [23, 716, 88, -586, GREEN, 8], [23, 170, 160, 0, WHITE, 20]],
+      ant: [[[500, 120], [508, 102], [513, 102], [508, 120]]],
+      extra: ({ A, band, box, plate, rod, F, sec }) => {
+        const bar = (p0, p1, w, t, o) => {
+          const d = [0, p1[1] - p0[1], p1[2] - p0[2]], l = Math.hypot(d[1], d[2]), nv = [0, d[2] / l * t / 2, -d[1] / l * t / 2];
+          const c = (p, sx, sn) => [p[0] + sx * w / 2, p[1] + sn * nv[1], p[2] + sn * nv[2]], m = p0.map((v, i) => (v + p1[i]) / 2);
+          for (const [a, b] of [[[-1, 0], [0.2, 1]], [[0.2, 1], [1, 0]], [[1, 0], [0.2, -1]], [[0.2, -1], [-1, 0]]]) A([c(p0, ...a), c(p1, ...a), c(p1, ...b), c(p0, ...b)], Object.assign({ ref: m }, o));
+        };
+        for (const sg of [1, -1]) {
+          const z0 = ZF * sg, P = (x, [dz, y], sd) => [x, y, z0 + dz * sd];
+          // the float's skin; the outer side of the near float peels away and shows the watertight compartments
+          for (const [st, k0] of [[FORE, 0], [AFT, 1]]) for (let i = 1; i < st.length; i++) for (const sd of [1, -1]) {
+            const a = half(st[i - 1]), b = half(st[i]), xa = st[i - 1][0], xb = st[i][0], c = floatAt((xa + xb) / 2);
+            for (let j = 1; j < a.length; j++) {
+              const strip = j < 5 ? 1 : j === 5 ? 2 : 3;
+              A([P(xa, a[j - 1], sd), P(xb, b[j - 1], sd), P(xb, b[j], sd), P(xa, a[j], sd)], { n: 1, co: strip === 3 ? '#D5D3CA' : FLOATC, ci: IN, nl: true, sm: 9000 + (sg > 0 ? 0 : 100) + k0 * 20 + strip * 2 + (strip > 1 && sd > 0 ? 1 : 0) + (strip > 2 ? 10 : 0), tag: sg > 0 && sd > 0 && strip < 3 ? 1 : 0, ref: [(xa + xb) / 2, (c[1] + c[2]) / 2, z0] });
+            }
+          }
+          { const s = half(AFT[0]), q = s.map((r) => P(262, r, 1)).concat(s.slice(1, -1).reverse().map((r) => P(262, r, -1))); A(q, { n: 1, co: FLOATC, ref: [300, 260, z0] }); }
+          // the step: the bottom drops from the aft part to the deeper forward part
+          { const a = AFT[AFT.length - 1], b = FORE[0]; for (const sd of [1, -1]) A([[560, a[2], z0 + a[4] * sd], [560, a[3], z0], [560, b[3], z0], [560, b[2], z0 + b[4] * sd]], { n: 2, co: '#8A9399', ref: [600, 280, z0] });
+            for (const sd of [1, -1]) A([[560, b[2] + 0.3, z0 + b[4] * sd], [566, b[2] + 0.3, z0 + b[4] * sd], [566, b[3] + 0.3, z0], [560, b[3] + 0.3, z0]], { n: 2, co: '#8A9399', nl: true, ref: [563, 262, z0] }); }
+          // bulkheads between the compartments, and a pump-out cup on top of each compartment
+          for (const x of [360, 440, 520, 620, 700, 780]) { const s = half(floatAt(x)).map(([dz, y]) => [dz * 0.97, y + (y < 262 ? 0.8 : -0.8)]); A(s.map((r) => P(x, r, 1)).concat(s.slice(1, -1).reverse().map((r) => P(x, r, -1))), { n: 3, co: '#7FA3B8', m: MAT.matte, ref: [x - 9, 266, z0] }); }
+          for (const x of [325, 400, 480, 570, 660, 740, 812]) { const d = floatAt(x), z = z0 + d[4] * 0.45 * sg; rod([x, d[1] + 1.5, z], [x, d[1] - 1.6, z], 2.3, { n: 3, co: DARK }, 6, true); }
+          // a dark strip to walk on, and the cleats for the ropes
+          for (let x = 400; x < 790; x += 10) { const a = floatAt(x), b = floatAt(x + 9.99), w = 7; A([[x, a[1] - 0.35, z0 - w], [x + 10, b[1] - 0.35, z0 - w], [x + 10, b[1] - 0.35, z0 + w], [x, a[1] - 0.35, z0 + w]], { n: 1, co: '#6B747A', m: MAT.matte, nl: true, ref: [x, 270, z0] }); }
+          for (const x of [823, 323]) { const y = floatAt(x)[1]; for (const d of [-2.5, 2.5]) rod([x + d, y + 1, z0], [x + d, y - 4, z0], 1, { n: 7, co: LIP }, 5); rod([x - 7, y - 4.4, z0], [x + 7, y - 4.4, z0], 1.3, { n: 7, co: LIP }, 5, true); }
+          // the water rudder behind the float, lowered, and the cable that turns it
+          plate([[264, 256], [254, 258], [252, 286], [265, 288]], z0, 1.1, { n: 6, co: DARK });
+          rod([264, 255, z0], [264, 289, z0], 1.4, { n: 6, co: LIP }, 5, true);
+          rod([200, 163, 7 * sg], [262, 256, z0], 0.6, { n: 6, co: '#4A555D' }, 4);
+          // the struts between the floats and the fuselage, with plates where they meet the deck
+          const fz = 30 * sg, dz = (ZF - 4) * sg;
+          for (const [p0, p1] of [[[700, 212, fz], [704, 251, dz]], [[480, 201, fz], [474, 251, dz]], [[697, 212, fz], [482, 251, dz]]]) rod(p0, p1, 3, { n: 5, co: '#B4BEC4' }, 7);
+          for (const x of [704, 476]) box(x - 9, x + 9, 247.6, 250, dz - 6, dz + 6, { n: 5, co: LIP });
+          // the wing strut, and the step below the pilot's door
+          bar([650, 212, 38 * sg], [688, wy(320) + 5, 320 * sg], 11, 5, { n: 9, co: WINGC, nl: true });
+          for (const x of [724, 740]) rod([x, 206, 40 * sg], [x, 230, 60 * sg], 1.1, { n: 16, co: LIP }, 5); box(720, 744, 229.5, 231.5, Math.min(56 * sg, 66 * sg), Math.max(56 * sg, 66 * sg), { n: 16, co: DARK });
+          // the painted stripe, over the doors as well
+          const bz = (u) => { const v = 1 - u; return [160 * v * v * v + 900 * v * v * u + 1560 * v * u * u + 920 * u * u * u, 160 * v * v * v + 516 * v * v * u + 594 * v * u * u + 172 * u * u * u]; };
+          for (let i = 4; i < 95; i++) {
+            const [x0, y0] = bz(i / 96), [x1, y1] = bz((i + 1) / 96), x = (x0 + x1) / 2; if (x0 < 200 || x1 > 896) continue;
+            const n = x > 812 ? 14 : x < 520 ? 0 : x > 704 && x < 757 ? 16 : x > 576 && x < 650 ? 17 : 15;
+            band([[x0, y0 - 3], [x1, y1 - 3], [x1, y1 + 3], [x0, y0 + 3]], sg, n === 16 || n === 17 ? 0.5 : 0.4, { n, co: '#C4472D', tag: sg > 0 ? 1 : 0 });
+          }
+        }
+        // the bars between the floats
+        for (const x of [474, 704]) rod([x, 256, -ZF + 26], [x, 256, ZF - 26], 4, { n: 4, co: '#B4BEC4' }, 8);
+        // the radial engine: nine cylinders with cooling fins in a ring round the crankcase, and the exhaust pipe
+        rod([826, 171, 0], [862, 171, 0], 20, { n: 12, co: '#55636D' }, 10, true); rod([862, 171, 0], [902, 171, 0], 11, { n: 12, co: '#7D8A93' }, 10, true);
+        for (let i = 0; i < 9; i++) {
+          const a = i / 9 * 2 * PI + PI / 2, at = (r, x) => [x, 171 - r * Math.sin(a), r * Math.cos(a)];
+          rod(at(9, 882), at(27, 882), 5, { n: 12, co: '#8E9CA5' }, 5, true); for (const r of [14, 17.5, 21, 24.5]) rod(at(r - 0.6, 882), at(r + 0.6, 882), 6.6, { n: 12, co: '#55636D' }, 5, true);
+          rod(at(11, 890), at(25, 888), 0.9, { n: 12, co: LIP }, 4);
+        }
+        rod([846, 200, 14], [854, 221, 20], 4, { n: 12, co: '#6C7A84' }, 7, true);
+        // the cabin: a floor, the pilots' seats and two rows behind them, the instrument panel, control wheels and pedals
+        const fw = (x) => { const s = sec(F, x), yc = (s[0] + s[1]) / 2, ry = (s[1] - s[0]) / 2; return s[2] * Math.sqrt(Math.max(0, 1 - Math.pow((205 - yc) / ry, 2))) - 1.2; };
+        for (let x = 530; x < 800; x += 30) { const b = Math.min(808, x + 30); A([[x, 205, -fw(x)], [b, 205, -fw(b)], [b, 205, fw(b)], [x, 205, fw(x)]], { n: 15, co: FLOOR, ref: [x, 220, 0], nl: true }); }
+        const o = (co) => ({ n: 15, co, nl: true, m: MAT.matte });
+        for (const x of [716, 648, 590]) for (const sg of [1, -1]) {
+          const z = 19 * sg, w = 11;
+          box(x + 3, x + 22, 194, 205, z - 7, z + 7, o('#3A4A55'), 'bot');
+          plate([[x, 188], [x + 27, 186], [x + 29, 190], [x + 27, 194], [x, 194]], z, w, o('#3F6E8C'));
+          plate([[x - 1, 190], [x + 5, 188], [x + 0.5, 158], [x - 4, 156], [x - 7, 158]], z, w, o('#2C5068'));
+          plate([[x - 6.6, 155], [x - 2, 155.5], [x - 2.4, 146], [x - 5, 144.5], [x - 7.6, 146]], z, 6, o('#2C5068'));
+          if (x > 700) { rod([786, 176, z], [768, 173, z], 1.2, o(DARK), 5); rod([768, 173, z - 7], [768, 173, z + 7], 1.2, o(DARK), 5, true); for (const d of [-7, 7]) rod([768, 173, z + d], [767, 166, z + d], 1.2, o(DARK), 5, true); for (const d of [-5, 5]) box(792, 794, 192, 201, z + d - 3, z + d + 3, o(DARK)); }
+        }
+        box(784, 790, 150, 180, -36, 36, o('#2F3B44')); box(782, 798, 147, 150, -38, 38, o('#232D35'));
+        const dial = (x, y, z, r, co, m) => A(Array.from({ length: 16 }, (_, i) => { const a = i / 8 * PI; return [x, y - r * Math.sin(a), z + r * Math.cos(a)]; }), { n: 15, co, m, nl: true, ref: [x + 9, y, z] });
+        for (const sg of [1, -1]) for (const [y, k] of [[157.5, 0], [168.5, 1]]) for (const d of [-10, 0, 10]) { dial(783.8, y, 20 * sg + d, 4.3, '#E9ECEE', MAT.matte); dial(783.5, y, 20 * sg + d, 3.6, k && !d ? '#1F6F54' : '#0E1A22', MAT.matte); A([[783.2, y + 0.5, 20 * sg + d - 0.5], [783.2, y + 0.5, 20 * sg + d + 0.5], [783.2, y - 2.8, 20 * sg + d + 1.4]], { n: 15, co: '#F3F0E8', m: MAT.light, nl: true, ref: [799, y, 20 * sg + d] }); }
+        A([[783.6, 153, -5], [783.6, 153, 5], [783.6, 166, 5], [783.6, 166, -5]], { n: 15, co: '#2F6FA0', m: MAT.light, nl: true, ref: [799, 160, 0] });
+      },
+      anch: { 1: [640, 262, 137], 2: [560, 294, 112], 3: [660, 248, 122], 4: [474, 256, 0], 5: [590, 232, 70], 6: [258, 276, 108], 7: [823, 244, 108], 8: [690, 80, 440], 9: [669, 157, 180], 10: [580, 96, 180],
+        11: [580, 88, 445], 12: [882, 171, 0], 13: [922, 100, 8], 14: [850, 160, 44], 15: [678, 180, 52], 16: [730, 185, 52], 17: [612, 185, 53], 18: [680, 86, 150], 19: [240, 110, 0], 20: [190, 105, 0],
+        21: [260, 160, 95], 22: [190, 161, 105], 23: [716, 88, 586], 24: [198, 47, 0], 25: [787, 124, 14] },
+      ex: { 1: FL, 2: FL, 3: FL, 6: [-30, -45, 25], 7: FL, 4: [0, -35, 0], 5: [0, -20, 10], 8: W1, 10: W1, 11: W1, 18: W1, 23: W1, 9: [0, 25, 40], 12: [35, 0, 0], 13: [85, 0, 0], 14: [35, 0, 0], 16: [0, 0, 35], 17: [0, 0, 35],
+        25: [15, 30, 0], 19: [-40, 50, 0], 20: [-75, 50, 0], 24: [-40, 65, 0], 21: [-40, 10, 40], 22: [-65, 10, 40] },
+      T: [570, 178, 0], cam: { home: { yaw: -0.62, pitch: 0.3 }, D: 2800, fw: 1120, fh: 640, narrow: { yaw: -0.75, pitch: 0.38, fw: 1000, fh: 900 } },
     });
   }
 
@@ -1647,7 +1763,7 @@ const H3D = (() => {
     });
   }
 
-  const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, bizjet, freighter, fighter, trainer, glider, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
+  const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, bizjet, freighter, fighter, trainer, glider, floatplane, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
   const model = (id) => { if (!BUILT[id]) { const M = MODELS[id](); M.turns = M.polys.some((q) => q.rot); M.id = id; BUILT[id] = M; } return BUILT[id]; };
   const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {}, tm: 0, rotors: true, loop: false, t0: 0, vy: 0, vp: 0, zt: 1, held: false, gliding: false, lite: 0, ms: 16 };
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
