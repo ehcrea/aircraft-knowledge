@@ -2614,3 +2614,26 @@ mcjc7n	Pistin başındasın. Puan yok, süre yok: sadece dene.
 1f3fn4e	Önce izle
 7jwp6l	Havada başla
 uriq1d	Hava, günün saati ve ayarlar
+1wmidzw	Kokpit: bir yolcu uçağının kokpiti
+1ngiao6	Modern bir yolcu uçağının kokpiti, pilot koltuklarının arkasından öne doğru bakarak. İki pilotun ihtiyaç duyduğu hemen her şeye kalkmadan uzanılabilir: önde ekranlar, yukarıda sistemler, aralarında da motor kumandaları ve uçuş bilgisayarı.
+1k3lg2z	altı
+lqhfme	yan kumanda kolu (bazılarında kumanda simidi)
+gniyyk	Airbus A320, Airbus A330
+jax0yp	Ortadaki üst ekran; iki pilot da onu kullanır. Her motorun ne kadar çalıştığını, sıcaklıklarını ve yakıtı gösterir; varsa uyarıları ve ikazları kırmızı ve sarı renkte, onlarla başa çıkma adımlarıyla birlikte listeler.
+c2eatr	Yan kumanda kolları
+1ub6v35	Her pilotun yanında küçük bir kol: kaptanınki solda, ikinci pilotunki sağda. Burnu kaldırmak için geri çek, indirmek için it, yatış için yana eğ. Uçuş bilgisayarlarına elektrik sinyalleri gönderir. Diğer yolcu uçaklarında bunun yerine her pilotun önünde, bir kolonun üstünde direksiyona benzeyen bir kumanda simidi vardır.
+1tkt83b	Her motor için bir kol. Daha fazla itki için ileri, rölanti için geri; inişten sonra daha da geri çekilince ya da küçük ek kollarla itki ters çeviricileri açar. Otomatik gaz açıkken bazı yolcu uçaklarında kollar kendi kendine hareket eder; bazılarında ise bir çentikte durur ve itkiyi bilgisayarlar ayarlar.
+1jjzy34	Telsizleri ayarlamaya ve her pilotun hangisini duyacağını seçmeye yarayan paneller. Pilotlar hava trafik kontrolüyle bir frekanstan konuşur ve bir sonrakini beklemede hazır tutar. Radara uçağın kim olduğunu bildiren transponder daha arkadadır.
+1kjvl4t	Ağır bir kâğıt çantası yerine yan pencerenin yanında, bir kolun üstünde bir tablet: havalimanı haritaları, kartlar, el kitapları ve kalkış ile iniş hesapları.
+1xvct16	Sistem ekranı
+1ccyk6z	Ortadaki alt ekran. Her seferinde bir uçak sistemini basit bir şema olarak çizer: hidrolik, yakıt, elektrik ya da kapılar gibi. Bir şey arızalanırsa doğru sayfa kendiliğinden açılır.
+1k6vg7x	Motor ana şalterleri
+10r7sma	Gaz kollarının arkasında, her motor için bir şalter. Motoru çalıştırmak için yakıtı açar, durdurmak için keser. Pilotun hareket ettirmeden önce şalteri yukarı çekmesi gerekir; böylece kimse yanlışlıkla bir motoru durdurmaz.
+1wy9ywv	Katlanır masalar
+186gio9	Yan kumanda kolu olunca önde yer kaplayan bir kolon yoktur; her pilot evrak, kontrol listesi ya da yemek için ekranların altından küçük bir masa çekebilir.
+119g882	Oksijen maskesi kutusu
+lz5r6v	Her pilotun birkaç saniyede tek elle takabileceği bir maske. Kabin basıncını kaybederse ya da duman çıkarsa pilotlar önce kendi maskelerini takar; böylece uçağı güvenle alçaltabilirler.
+o6r	Yangın paneli
+1go1ai2	Her motor için kapaklı bir düğme, bir de kuyruktaki küçük motor için. Basılınca o motora giden yakıtı, havayı ve hidroliği keser ve yangın söndürücüleri hazırlar.
+cue0pl	Yunuslama trim çarkları
+6ecafs	Gaz kollarının yanında, yatay kuyruğun açısını ayarlayan iki çark. Böylece uçak, sürekli çekip itmeye gerek kalmadan duruşunu korur. Normalde kendi kendilerine dönerler; elektrikli trim arızalanırsa pilotlar onları elle çevirebilir.
