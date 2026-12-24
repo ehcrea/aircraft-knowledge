@@ -1738,11 +1738,6 @@ jq4v4c	Hub
 nhk4r9	The space under the cabin floor of an airliner, where the cargo holds are. On a wide-body it is high enough for standard containers.
 9o25d7	Honeycomb panel
 1djnt15	A light, stiff panel with a core of tiny six-sided cells, like a honeycomb, between two thin skins. The floors, bins and walls of a cabin are made of it.
-1q856ie	Glass cockpit
-1oh991y	A flight deck where screens show the flight instruments instead of rows of round dials. The screens can show only what matters at each moment.
-1y5ezj3	A system that flies the aircraft by itself, holding or changing the heading, altitude and speed the pilots set. The pilots watch it and can take over at any moment.
-qu43z3	Flight management system
-10zohv5	The flight computer that holds the route and the aircraft's performance. It works out the best speeds and heights and steers the autopilot along the route.
 l0du4n	Swashplate
 9az0xv	The pair of rings around a helicopter's rotor mast that pass the pilot's control movements to the spinning blades, changing the angle of each blade as it goes round.
 1h5nczg	Autorotation
@@ -1837,6 +1832,11 @@ f4slqf	Ground effect
 nhu0bl	Airfoil
 12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
 7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
+1q856ie	Glass cockpit
+1oh991y	A flight deck where screens show the flight instruments instead of rows of round dials. The screens can show only what matters at each moment.
+1y5ezj3	A system that flies the aircraft by itself, holding or changing the heading, altitude and speed the pilots set. The pilots watch it and can take over at any moment.
+qu43z3	Flight management system
+10zohv5	The flight computer that holds the route and the aircraft's performance. It works out the best speeds and heights and steers the autopilot along the route.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -2157,65 +2157,6 @@ i0xvsr	Standard containers shaped to fit the curve of the lower deck, two side b
 uos53k	The lowest part of the fuselage, under the cargo floor. Water that condenses on the cold skin runs down here and drains out through small valves in the belly, so it cannot collect and cause corrosion.
 lx2ohg	Floor path lighting
 x57xcb	Strips of small lights along the edges of the aisles. If smoke fills the cabin, passengers can still follow them to an exit, even crawling low on the floor.
-# ship wbcockpit
-1q3mjb0	Flight deck: the cockpit of a wide-body
-1obeqlv	The flight deck of a wide-body airliner, seen from behind the pilots’ seats, looking forward. Almost everything the two pilots need is within reach without getting up: the screens in front, the systems overhead, and the engine controls and the flight computer between them.
-634tco	Crew
-1go7nwc	two pilots
-1mft0st	Main screens
-1a6rgy	five or six
-ixlb5f	Flight controls
-wp74fb	yokes or sidesticks
-926t38	two, plus one or two for observers
-sj2lmf	Boeing 777, Airbus A350
-19i1iae	Windshield
-1j6inct	The two big front windows, made of layers of glass and plastic several centimetres thick. They are heated from inside, so no ice can form and the glass stays tough enough to stop a large bird at full speed.
-1c9nqbj	Side windows
-1cw86f6	Windows to the side and further back, for a wide view when taxiing and turning. On many airliners the window next to each pilot slides open on the ground, and in an emergency the pilots can climb out through it on a rope.
-t6f1ja	Windshield wipers
-5zzaqm	Like a car's, but stronger, to sweep heavy rain off the windshield at take-off and landing speed. They are only used low down: above the clouds there is no rain to wipe.
-19u0rg7	Overhead panel
-z0dgso	The panel above the pilots' heads, full of switches for the aircraft's systems: fuel pumps, electrics, hydraulics, air conditioning, pressurisation, anti-ice and lights. The switches are laid out like a map of each system, and when all is well no warning light is on.
-iu3yqu	Standby compass
-1aa3e31	A small magnetic compass on the centre window post, like a hiker's compass. It needs no power at all, so it still shows the heading if every screen goes dark.
-rv0e3l	Glareshield
-1o5psan	The brow above the instrument panel. It shades the screens from the sun, so they stay easy to read, and it carries the autopilot controls and the warning lights, right in front of the pilots' eyes.
-u95y3	Autopilot control panel
-oir228	The panel in the middle of the glareshield where the pilots set what the autopilot should do: the speed, heading, altitude and rate of climb. Turn a knob here, and the aircraft smoothly follows the new value.
-i5s9f6	EFIS control panels
-1vfdcb8	One panel in front of each pilot to set up their own screens: the range of the map, what it shows, such as weather, airports or other traffic, and the air pressure for the altimeter.
-1asespv	Primary flight display
-n3qrm0	The most important screen, right in front of each pilot. In the middle is the artificial horizon, which shows how the aircraft is pitched and banked; around it are the speed, altitude, heading and rate of climb or descent. It replaced half a dozen round dials.
-1te6opd	Navigation display
-wz5y43	The moving map next to each primary flight display. It shows the planned route in magenta, the waypoints, the weather radar picture and other aircraft nearby, all seen from above, with the aircraft at the bottom.
-1je2p0k	Engine and warning display
-c1njnp	The screen in the middle, shared by both pilots. It shows how hard each engine is working, its temperatures and the fuel, and lists any warnings and cautions, in red and amber, with the steps to deal with them.
-1jhqv2b	Standby instrument
-44u5u5	A small screen with its own battery that shows the attitude, speed and altitude. If the main screens fail, the pilots can still fly the aircraft safely with it.
-168fdoz	Landing gear lever
-1gx3qki	The lever that raises and lowers the landing gear. Its handle is shaped like a little wheel, so the pilots know it by touch alone. Three green lights next to it show that every leg is down and locked.
-15xwz97	Control yokes
-18d9n74	Each pilot has one: pull back to raise the nose, push to lower it, turn it like a wheel to roll. The two are linked, so each pilot feels what the other does. Some airliners have a small sidestick at the side instead.
-4j060	Rudder pedals
-14qzb3z	Two pedals at each pilot's feet, hidden here behind the seats. They move the rudder, and on the ground they also steer the nose wheels a little. Pressing the top of a pedal works the brakes on that side.
-1nnkhvo	Centre pedestal
-r92h7k	The console between the pilots, within reach of both. It holds the engine and flight controls they share, the keypads of the flight computer and the radios.
-9etqjo	Thrust levers
-3r80bx	One lever for each engine. Forward for more thrust, back for idle; after landing, small levers on them open the thrust reversers. On many airliners they move by themselves when the autothrottle is on.
-otbhcv	Speed brake lever
-12283cw	Raises the spoilers on top of the wings, to slow down or to come down faster. Armed before landing, it raises them by itself as soon as the wheels touch the runway, so the wings stop lifting and the brakes can grip.
-c8i5wy	Flap lever
-1giie6p	Sets the flaps and slats, one step at a time, for take-off and landing. The lever moves in a gate with notches, so each setting has its own place and none can be skipped by mistake.
-1uaze2j	Flight management keypads
-9c9mjv	Two keypads with small screens, one for each pilot, to set up the flight management system: the route, the weights and the speeds for take-off. With that, the aircraft can find its own way across the world.
-1vcp9zf	Radio panels
-ds5ij1	Panels to tune the radios and the transponder. The pilots talk to air traffic control on one frequency and keep the next one ready on standby.
-1p5mv0r	Nosewheel tiller
-1nzcwrs	A small handwheel on the side console next to each pilot. While taxiing it turns the nose wheels much further than the pedals can, so the aircraft can turn tightly on the ground.
-1ukoehh	Electronic flight bag
-1s19cff	A tablet on the side wall instead of a heavy bag of paper: airport maps, charts, manuals and the sums for take-off and landing.
-ots24b	Pilot seats
-1jgsnbv	The captain sits on the left, the first officer on the right. The seats slide and rise electrically until each pilot's eyes are at the same fixed point, from which they see both the instruments and the runway.
 # ship helicopter
 t2q3ft	Twin-engine helicopter
 agn05z	A helicopter flies on spinning rotor blades instead of fixed wings. It takes off straight up, hovers over one spot and lands on a roof, a ship or a mountainside. This one has two engines, two pilots and room for up to ten people, for rescue, police, medical or offshore flights.
@@ -2283,6 +2224,7 @@ wq5wn7	The skids stand wide apart, which keeps the helicopter steady on sloping 
 1xt9dtm	about 30 m
 1f3fwed	about 40 m
 88ptda	about 11.5 m
+634tco	Crew
 1erocr8	two pilots and a loadmaster
 1o034up	four turboprops
 18i2xc5	Payload
@@ -2377,6 +2319,7 @@ qgkn4z	Seen from ahead, the total energy probe is a small tube at the front of t
 1fihym7	about 20 m
 1h3c4gc	about 29 m
 1frwuiq	about 9 m
+1go7nwc	two pilots
 ufw06k	Water load
 135olki	about 6 t (6,000 litres)
 1m89r3a	Scoop run
@@ -2633,3 +2576,72 @@ nblxrw	A narrow tube, about 2.5 m wide, made for few people and for comfort. It 
 9i1onz	From above you see the two engines side by side at the back, close to the fuselage, and the wing in front of them clean.
 1en84xf	From ahead, the satellite antenna is the round dome on top of the tail.
 1hweldm	From behind you see the round exhausts of the two engines high on the sides of the tail, well clear of the ground.
+# ship wbcockpit
+1wmidzw	Flight deck: the cockpit of an airliner
+1ngiao6	The flight deck of a modern airliner, seen from behind the pilots’ seats, looking forward. Almost everything the two pilots need is within reach without getting up: the screens in front, the systems overhead, and the engine controls and the flight computer between them.
+1mft0st	Main screens
+1k3lg2z	six
+ixlb5f	Flight controls
+lqhfme	sidesticks (others have yokes)
+926t38	two, plus one or two for observers
+gniyyk	Airbus A320, Airbus A330
+19i1iae	Windshield
+1j6inct	The two big front windows, made of layers of glass and plastic several centimetres thick. They are heated from inside, so no ice can form and the glass stays tough enough to stop a large bird at full speed.
+1c9nqbj	Side windows
+1cw86f6	Windows to the side and further back, for a wide view when taxiing and turning. On many airliners the window next to each pilot slides open on the ground, and in an emergency the pilots can climb out through it on a rope.
+t6f1ja	Windshield wipers
+5zzaqm	Like a car's, but stronger, to sweep heavy rain off the windshield at take-off and landing speed. They are only used low down: above the clouds there is no rain to wipe.
+19u0rg7	Overhead panel
+z0dgso	The panel above the pilots' heads, full of switches for the aircraft's systems: fuel pumps, electrics, hydraulics, air conditioning, pressurisation, anti-ice and lights. The switches are laid out like a map of each system, and when all is well no warning light is on.
+iu3yqu	Standby compass
+1aa3e31	A small magnetic compass on the centre window post, like a hiker's compass. It needs no power at all, so it still shows the heading if every screen goes dark.
+rv0e3l	Glareshield
+1o5psan	The brow above the instrument panel. It shades the screens from the sun, so they stay easy to read, and it carries the autopilot controls and the warning lights, right in front of the pilots' eyes.
+u95y3	Autopilot control panel
+oir228	The panel in the middle of the glareshield where the pilots set what the autopilot should do: the speed, heading, altitude and rate of climb. Turn a knob here, and the aircraft smoothly follows the new value.
+i5s9f6	EFIS control panels
+1vfdcb8	One panel in front of each pilot to set up their own screens: the range of the map, what it shows, such as weather, airports or other traffic, and the air pressure for the altimeter.
+1asespv	Primary flight display
+n3qrm0	The most important screen, right in front of each pilot. In the middle is the artificial horizon, which shows how the aircraft is pitched and banked; around it are the speed, altitude, heading and rate of climb or descent. It replaced half a dozen round dials.
+1te6opd	Navigation display
+wz5y43	The moving map next to each primary flight display. It shows the planned route in magenta, the waypoints, the weather radar picture and other aircraft nearby, all seen from above, with the aircraft at the bottom.
+1je2p0k	Engine and warning display
+jax0yp	The upper screen in the middle, shared by both pilots. It shows how hard each engine is working, its temperatures and the fuel, and lists any warnings and cautions, in red and amber, with the steps to deal with them.
+1jhqv2b	Standby instrument
+44u5u5	A small screen with its own battery that shows the attitude, speed and altitude. If the main screens fail, the pilots can still fly the aircraft safely with it.
+168fdoz	Landing gear lever
+1gx3qki	The lever that raises and lowers the landing gear. Its handle is shaped like a little wheel, so the pilots know it by touch alone. Three green lights next to it show that every leg is down and locked.
+c2eatr	Sidesticks
+1ub6v35	A small stick at each pilot's side, on the left for the captain and on the right for the first officer. Pull back to raise the nose, push to lower it, tilt it to roll. It sends electrical signals to the flight computers. Other airliners have a control yoke, a kind of wheel on a column, in front of each pilot instead.
+4j060	Rudder pedals
+14qzb3z	Two pedals at each pilot's feet, hidden here behind the seats. They move the rudder, and on the ground they also steer the nose wheels a little. Pressing the top of a pedal works the brakes on that side.
+1nnkhvo	Centre pedestal
+r92h7k	The console between the pilots, within reach of both. It holds the engine and flight controls they share, the keypads of the flight computer and the radios.
+9etqjo	Thrust levers
+1tkt83b	One lever for each engine. Forward for more thrust, back for idle; pulled back further after landing, or with small extra levers, they open the thrust reversers. With the autothrottle on, some airliners move them by themselves; in others they stay in a notch while the computers set the thrust.
+otbhcv	Speed brake lever
+12283cw	Raises the spoilers on top of the wings, to slow down or to come down faster. Armed before landing, it raises them by itself as soon as the wheels touch the runway, so the wings stop lifting and the brakes can grip.
+c8i5wy	Flap lever
+1giie6p	Sets the flaps and slats, one step at a time, for take-off and landing. The lever moves in a gate with notches, so each setting has its own place and none can be skipped by mistake.
+1uaze2j	Flight management keypads
+9c9mjv	Two keypads with small screens, one for each pilot, to set up the flight management system: the route, the weights and the speeds for take-off. With that, the aircraft can find its own way across the world.
+1vcp9zf	Radio panels
+1jjzy34	Panels to tune the radios and to choose which ones each pilot hears. The pilots talk to air traffic control on one frequency and keep the next one ready on standby. The transponder, which tells the radar who the aircraft is, sits further back.
+1p5mv0r	Nosewheel tiller
+1nzcwrs	A small handwheel on the side console next to each pilot. While taxiing it turns the nose wheels much further than the pedals can, so the aircraft can turn tightly on the ground.
+1ukoehh	Electronic flight bag
+1kjvl4t	A tablet on an arm by the side window instead of a heavy bag of paper: airport maps, charts, manuals and the sums for take-off and landing.
+ots24b	Pilot seats
+1jgsnbv	The captain sits on the left, the first officer on the right. The seats slide and rise electrically until each pilot's eyes are at the same fixed point, from which they see both the instruments and the runway.
+1xvct16	System display
+1ccyk6z	The lower screen in the middle. It draws one aircraft system at a time as a simple diagram, such as the hydraulics, the fuel, the electrics or the doors. If something fails, the right page comes up by itself.
+1k6vg7x	Engine master switches
+10r7sma	One switch for each engine, behind the thrust levers. They turn the fuel on to start an engine and cut it off to stop it. The pilot has to lift the switch before it moves, so nobody stops an engine by accident.
+1wy9ywv	Folding tables
+186gio9	With a sidestick there is no column in the way, so each pilot can pull out a small table from under the screens, for papers, a checklist or lunch.
+119g882	Oxygen mask box
+lz5r6v	A mask each pilot can put on with one hand in a few seconds. If the cabin loses its pressure, or there is smoke, the pilots put on their masks first, so they can bring the aircraft down safely.
+o6r	Fire panel
+1go1ai2	One guarded switch for each engine, and one for the small engine in the tail. Pressing it shuts off the fuel, air and hydraulics to that engine and readies the fire extinguishers.
+cue0pl	Pitch trim wheels
+6ecafs	Two wheels beside the thrust levers that set the angle of the tailplane, so the aircraft holds its attitude without a constant push or pull. They normally turn by themselves, and the pilots can turn them by hand if the electric trim fails.

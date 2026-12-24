@@ -1561,97 +1561,301 @@ const H3D = (() => {
       { home: { yaw: -0.55, pitch: 0.22 }, D: 2600, fw: 560, fh: 400, narrow: { yaw: -0.5, pitch: 0.25, fw: 360, fh: 440 } });
   }
 
-  // the flight deck of a wide-body (tools/drawings/wbcockpit.py): the drawing's x and y, z from the seats (about +60)
-  // forward to the windshield (about -175). The cab around it (roof, walls, nose and glass) peels away.
+  // the flight deck of an airliner (tools/drawings/wbcockpit.py): six screens, sidesticks at the sides, in a nearly round
+  // fuselage. Its own units are centimetres, x to the right, y up from the middle of the fuselage, z aft from the pilots'
+  // eyes; KS world units to the centimetre. Everything inside is cut to the shape of the wall, so nothing sticks through.
   function wbcockpit() {
-    const CX = 500, CY = 200, sgn = (c) => (c[0] < 0 ? -1 : 1);
-    const K = kit(CX, CY, { 1: [0, 0, -110], 3: [0, 0, -150], 2: (c) => [sgn(c) * 110, 0, -30], 5: [0, 30, -70], 4: [0, 110, 0], 6: [0, 34, 0],
-      7: [0, 34, 36], 8: [0, 34, 36], 9: [0, 0, 46], 10: [0, 0, 46], 11: [0, 0, 46], 12: [0, 0, 46], 13: [0, 0, 70], 14: [0, 16, 90],
-      15: [0, -40, 0], 16: [0, -28, 0], 17: [0, 46, 0], 18: [0, 46, 0], 19: [0, 46, 0], 20: [0, 22, 0], 21: [0, 10, 0],
-      22: [0, 34, 0], 23: (c) => [sgn(c) * 70, 0, 0], 24: (c) => [sgn(c) * 80, 0, 110] });
-    const { A, prism, bx, done } = K;
-    const PANEL = '#4A5864', SCREEN = '#0E1A22', BROW = '#2F3C45', SEATC = '#33414B', SEAT2 = '#3F4A52', LINING = '#6C7A84', LIGHT = '#E9ECEE';
-    // the nose around the flight deck: a rounded, boxy section (a superellipse) at each station [z, half-width, top, bottom],
-    // narrowing to the tip. a is the angle round the section in degrees, 0 on top, positive to the right.
-    const ST = [[90, 470, -40, 420], [-60, 470, -40, 420], [-120, 450, -20, 415], [-170, 400, 30, 405], [-220, 330, 90, 390], [-270, 230, 150, 370], [-310, 120, 210, 340], [-332, 40, 255, 300]];
-    const SR = refine(ST.slice().reverse()).reverse(), stAt = (z) => { let i = 1; while (i < SR.length - 1 && SR[i][0] > z) i++; const a = SR[i - 1], b = SR[i], u = Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0]))); return [1, 2, 3].map((j) => lerp(a[j], b[j], u)); };
-    const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.77);
-    const NP = (z, a, k) => { const [hw, yt, yb] = stAt(z), yc = (yt + yb) / 2, b = (yb - yt) / 2, r = a * PI / 180; k = k || 1; return [CX + hw * k * sp(Math.sin(r)), yc - b * k * sp(Math.cos(r)), z]; };
-    // windows in the grid of the skin: [z front, z back, angle from, angle to] on the right, mirrored on the left
-    const WINS = [[1, -212, -160, 7.5, 37.5], [2, -150, -100, 45, 75], [2, -90, -45, 52.5, 75]];
-    const zs = [...new Set(ST.map((s) => s[0]).concat(WINS.flatMap((w) => [w[1], w[2]])).concat(Array.from({ length: 72 }, (_, i) => 90 - 6 * i)))].filter((z) => z >= -332).sort((a, b) => b - a);
-    const glassAt = (zm, am) => { for (const [n, z0, z1, a0, a1] of WINS) if (zm > z0 && zm < z1 && Math.abs(am) > a0 && Math.abs(am) < a1) return n; return 0; };
-    const SKIN0 = { n: 0, co: SKIN, ci: LINING, tag: 1, nl: true, sm: 1 };
-    for (let i = 1; i < zs.length; i++) for (let j = 0; j < 144; j++) {
-      const z0 = zs[i - 1], z1 = zs[i], a0 = -180 + j * 2.5, a1 = a0 + 2.5, g = glassAt((z0 + z1) / 2, (a0 + a1) / 2);
-      const o = g ? { n: g, co: '#9DBBD0', a: 0.5, tag: 1, nl: true, sm: 1 } : SKIN0;
-      A([NP(z0, a0), NP(z1, a0), NP(z1, a1), NP(z0, a1)], Object.assign({ ref: [CX, (stAt((z0 + z1) / 2)[1] + stAt((z0 + z1) / 2)[2]) / 2, (z0 + z1) / 2] }, o));
+    const KS = 2.4, sg1 = (c) => (c[0] < 0 ? -1 : 1), side = (x, y, z) => (c) => [sg1(c) * x, y, z];
+    const EX = { 1: [0, 40, -170], 2: side(130, 30, -40), 3: [0, 50, -230], 4: [0, 130, 0], 29: [0, 130, 0], 5: [0, 60, -90], 6: [0, 60, -40], 7: [0, 60, 0], 8: side(20, 60, 0), 9: side(20, 0, 50), 10: [0, 0, 50],
+      11: [0, 0, 50], 25: [0, 0, 50], 12: [0, 0, 50], 13: [0, 0, 60], 14: side(70, 60, 0), 15: [0, -20, -60], 17: [0, 70, 0], 18: [0, 60, 0], 19: [0, 60, 0], 20: [0, 40, 0], 21: [0, 40, 0], 26: [0, 45, 0], 30: [0, 55, 0],
+      22: side(80, 50, 0), 23: side(90, 40, 0), 24: side(0, 0, 150), 27: [0, 0, 40], 28: side(90, 30, 30) };
+    const { A, done } = kit(0, 0, EX);
+    const M = MAT.matte, Lt = MAT.light, PAN = '#5F7482', SUB = '#33414B', HOOD = '#262F36', BLK = '#0B141B', LINE = '#C5CCCB', CONS = '#74848E', FAB = '#3D5A70', FAB2 = '#2F4759', LEG = '#D7DEE2', GRN = '#4FD08A', AMB = '#F2B33E', CYA = '#58C4E8', MAG = '#D86AD8';
+    let sm = 100;
+    const plus = (a, b, k) => a.map((v, i) => v + b[i] * (k == null ? 1 : k)), mid = (q) => [0, 1, 2].map((j) => q.reduce((s, p) => s + p[j], 0) / q.length);
+    const Q = (p) => [p[0] * KS, -p[1] * KS, p[2] * KS];
+    // a flat polygon; out: the way it faces, or in: a point behind it
+    const G = (pts, o, out, inn, vn) => A(pts.map(Q), Object.assign({ nl: true, m: M }, o, { vn, ref: Q(inn || plus(mid(pts), out, -1)) }));
+    // a frame on a surface: origin, across, up; at(u, v, h) is a point h above it
+    const frame = (O, U, V) => { U = norm(U); V = norm(V); const N = cross(U, V); return { N, at: (u, v, h) => [0, 1, 2].map((j) => O[j] + U[j] * u + V[j] * v + N[j] * (h || 0)), dir: (u, v, h) => [0, 1, 2].map((j) => U[j] * u + V[j] * v + N[j] * h) }; };
+    const flat = (F, pts, h, o) => G(pts.map(([u, v]) => F.at(u, v, h)), o, F.N);
+    const rrect = (u0, v0, u1, v1, r, k) => { const q = [], c = [[u1 - r, v1 - r, 0], [u0 + r, v1 - r, 1], [u0 + r, v0 + r, 2], [u1 - r, v0 + r, 3]]; k = k || 3; for (const [a, b, i] of c) for (let j = 0; j <= k; j++) { const t = (i + j / k) * PI / 2; q.push([a + r * Math.cos(t), b + r * Math.sin(t)]); } return q; };
+    // a plate with rounded corners, from h0 up to h1, with a small bevel
+    function plate(F, u0, v0, u1, v1, h0, h1, r, o, k) {
+      const b = Math.min(0.25, r * 0.5, (h1 - h0) * 0.6), lo = rrect(u0, v0, u1, v1, r, k), hi = rrect(u0 + b, v0 + b, u1 - b, v1 - b, Math.max(0.05, r - b), k), c = F.at((u0 + u1) / 2, (v0 + v1) / 2, h0);
+      flat(F, hi, h1, o);
+      for (let i = 0; i < lo.length; i++) { const j = (i + 1) % lo.length, P = (q, h) => F.at(q[0], q[1], h); G([P(lo[i], h0), P(lo[j], h0), P(lo[j], h1 - b), P(lo[i], h1 - b)], o, null, c); G([P(lo[i], h1 - b), P(lo[j], h1 - b), P(hi[j], h1), P(hi[i], h1)], o, null, F.at((u0 + u1) / 2, (v0 + v1) / 2, h1 - 3 * b)); }
     }
-    { const r = []; for (let j = 0; j < 144; j++) r.push(NP(-332, -180 + j * 2.5)); A(r, { n: 0, co: '#D9DEE1', tag: 1, nl: true, ref: [CX, 277, 0] }); }
-    // the floor, wipers on the windshield, the standby compass on the inside of the centre post
-    A([[60, 340, -110], [940, 340, -110], [940, 340, 90], [60, 340, 90]], { n: 0, co: '#3A4650', ref: [500, 300, 0] });
-    for (const s of [1, -1]) { const p = (z, k) => NP(z, s * 22, k), q0 = p(-164, 1.01), q1 = p(-206, 1.01); A([[q0[0] - 1.5, q0[1], q0[2]], [q1[0] - 1.5, q1[1], q1[2]], [q1[0] + 1.5, q1[1], q1[2]], [q0[0] + 1.5, q0[1], q0[2]]], { n: 3, co: DARK, nl: true, tag: 1 }); }
-    { const c = NP(-188, 0, 0.97); bx(c[0] - 11, c[1] + 2, c[0] + 11, c[1] + 18, c[2] - 3, c[2] + 4, { n: 5, co: BROW, tag: 1 }); A([[c[0] - 5, c[1] + 6, c[2] + 4.2], [c[0] + 5, c[1] + 6, c[2] + 4.2], [c[0] + 5, c[1] + 14, c[2] + 4.2], [c[0] - 5, c[1] + 14, c[2] + 4.2]], { n: 5, co: '#E8E2D0', nl: true, tag: 1 }); }
-    // overhead panel, sloping up towards the back, with rows of switches
-    const oy = (z) => lerp(34, -10, (z + 150) / 160), ox = (z) => lerp(130, 148, (z + 150) / 160);
-    A([[CX - ox(-150), oy(-150), -150], [CX + ox(-150), oy(-150), -150], [CX + ox(10), oy(10), 10], [CX - ox(10), oy(10), 10]], { n: 4, co: PANEL, ref: [CX, -60, -70] });
-    for (let z = -136; z < 0; z += 26) for (let x = CX - ox(z) + 12, i = 0; x < CX + ox(z) - 12; x += 16, i++) {
-      const y = oy(z) + 0.6; A([[x, y, z], [x + 7, y, z], [x + 7, y, z + 5], [x, y, z + 5]], { n: 4, co: i % 5 ? '#C9D3DA' : i % 2 ? GREEN : '#F2C14E', nl: true, ref: [x, y - 10, z] });
+    // a box with round edges and corners, radius r
+    function rbox(F, u0, v0, u1, v1, h0, h1, r, o, k) {
+      const c = [(u0 + u1) / 2, (v0 + v1) / 2, (h0 + h1) / 2], H = [(u1 - u0) / 2, (v1 - v0) / 2, (h1 - h0) / 2]; r = Math.min(r, ...H); k = k || 2;
+      const kn = H.map((h) => { const q = []; for (let i = k; i > 0; i--) q.push(-(h - r) - r * Math.tan(i / k * PI / 4)); q.push(-(h - r)); if (h - r > 1e-3) q.push(h - r); for (let i = 1; i <= k; i++) q.push(h - r + r * Math.tan(i / k * PI / 4)); return q; });
+      for (let a = 0; a < 3; a++) for (const s of [-1, 1]) {
+        const b = (a + 1) % 3, d = (a + 2) % 3;
+        const pt = (x, y) => { const p = []; p[a] = s * H[a]; p[b] = x; p[d] = y; const q = p.map((v, i) => Math.max(-(H[i] - r), Math.min(H[i] - r, v))), n = norm(sub(p, q)); return [F.at(...q.map((v, i) => c[i] + v + r * n[i])), F.dir(...n)]; };
+        for (let i = 1; i < kn[b].length; i++) for (let j = 1; j < kn[d].length; j++) { const e = [pt(kn[b][i - 1], kn[d][j - 1]), pt(kn[b][i], kn[d][j - 1]), pt(kn[b][i], kn[d][j]), pt(kn[b][i - 1], kn[d][j])]; G(e.map((x) => x[0]), o, null, F.at(...c), e.map((x) => x[1])); }
+      }
     }
-    // glareshield, the autopilot and EFIS panels on its face, the instrument panel and its screens
-    bx(240, 110, 760, 136, -176, -104, { n: 6, co: BROW });
-    bx(410, 115, 590, 130, -104, -101, { n: 7, co: '#22323D' });
-    for (const x of [418, 461, 504, 547]) { A([[x, 118, -100.8], [x + 18, 118, -100.8], [x + 18, 126, -100.8], [x, 126, -100.8]], { n: 7, co: '#E07B2A', nl: true }); bx(x + 22, 119, x + 29, 126, -101, -97, { n: 7, co: '#8E9CA5', nl: true }); }
-    for (const x0 of [270, 650]) { bx(x0, 115, x0 + 80, 130, -104, -101, { n: 8, co: '#22323D' }); for (const dx of [10, 62]) bx(x0 + dx, 119, x0 + dx + 8, 126, -101, -97, { n: 8, co: '#8E9CA5', nl: true }); }
-    prism([[256, 136], [744, 136], [734, 206], [266, 206]], -114, -110, { n: 0, co: PANEL });
-    prism([[266, 206], [734, 206], [740, 340], [260, 340]], -116, -112, { n: 0, co: '#3A4650' });
-    const face = (x0, y0, x1, y1, z, o) => A([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], Object.assign({ nl: true }, o));
-    for (const [n, x] of [[9, 276], [10, 346], [11, 468], [10, 590], [9, 660]]) {
-      bx(x, 141, x + 64, 199, -110, -108.5, { n, co: SCREEN });
-      if (n === 9) { face(x + 14, 149, x + 50, 170, -108.3, { n, co: '#3B7CC4' }); face(x + 14, 170, x + 50, 191, -108.3, { n, co: '#8A5A2B' }); }
-      if (n === 10) { face(x + 30, 160, x + 34, 190, -108.3, { n, co: '#D04FD0' }); face(x + 12, 166, x + 22, 172, -108.3, { n, co: GREEN }); }
-      if (n === 11) for (let i = 0; i < 4; i++) face(x + 8, 173 + 5 * i, x + 8 + [34, 26, 40, 22][i], 175.4 + 5 * i, -108.3, { n, co: i ? (i === 3 ? GREEN : WHITE) : '#F2C14E' });
+    // a turned shape standing on a frame: pairs [radius, height]
+    function lathe(F, u, v, prof, o, m) {
+      m = m || 24; let id = ++sm; const R = prof.map(([r, h]) => Array.from({ length: m }, (_, i) => F.at(u + r * Math.cos(i / m * 2 * PI), v + r * Math.sin(i / m * 2 * PI), h)));
+      for (let k = 1; k < R.length; k++) {
+        if (k > 1) { const d = (i) => Math.atan2(prof[i][1] - prof[i - 1][1], prof[i][0] - prof[i - 1][0]); let t = Math.abs(d(k) - d(k - 1)); if (t > PI) t = 2 * PI - t; if (t > 0.7) id = ++sm; }
+        for (let i = 0; i < m; i++) { const j = (i + 1) % m, dr = prof[k][0] - prof[k - 1][0], dh = prof[k][1] - prof[k - 1][1], t = (i + 0.5) / m * 2 * PI; G([R[k - 1][i], R[k - 1][j], R[k][j], R[k][i]], Object.assign({ sm: id }, o), F.dir(dh * Math.cos(t), dh * Math.sin(t), -dr)); }
+      }
+      if (prof[prof.length - 1][0] > 0.05) G(R[R.length - 1], o, F.N);
     }
-    bx(420, 148, 442, 170, -110, -108.5, { n: 12, co: SCREEN }); face(424, 152, 438, 159, -108.3, { n: 12, co: '#3B7CC4' }); face(424, 159, 438, 166, -108.3, { n: 12, co: '#8A5A2B' });
-    bx(556, 144, 578, 196, -110, -108.5, { n: 13, co: '#3A4650' }); bx(565, 156, 569, 180, -108.5, -100, { n: 13, co: '#C9D3DA' }); bx(560, 178, 574, 190, -100, -94, { n: 13, co: LIGHT });
-    // the pedestal, sloping up towards the seats, and what sits on it
-    const ys = (z) => 226 + 0.25 * (z + 104), PX0 = 432, PX1 = 568;
-    A([[PX0, ys(-104), -104], [PX1, ys(-104), -104], [PX1, ys(40), 40], [PX0, ys(40), 40]], { n: 16, co: PANEL, ref: [CX, 300, -30] });
-    for (const x of [PX0, PX1]) A([[x, ys(-104), -104], [x, ys(40), 40], [x, 340, 40], [x, 340, -104]], { n: 16, co: PANEL, ref: [CX, 300, -30] });
-    A([[PX0, ys(40), 40], [PX1, ys(40), 40], [PX1, 340, 40], [PX0, 340, 40]], { n: 16, co: PANEL, ref: [CX, 300, -30] });
-    const lever = (n, x, z, y1, hx0, hx1, co) => { bx(x - 1.5, y1, x + 1.5, ys(z), z - 1.5, z + 1.5, { n, co: '#8E9CA5', nl: true }); bx(hx0, y1 - 6, hx1, y1, z - 5, z + 5, { n, co }); };
-    lever(17, 486, -80, 212, 477, 495, '#C9D3DA'); lever(17, 514, -80, 212, 505, 523, '#C9D3DA');
-    lever(18, 452, -86, 216, 445, 459, LIGHT); lever(19, 548, -82, 217, 541, 555, LIGHT);
-    const onTop = (x0, x1, z0, z1, o, lift) => A([[x0, ys(z0) - lift, z0], [x1, ys(z0) - lift, z0], [x1, ys(z1) - lift, z1], [x0, ys(z1) - lift, z1]], Object.assign({ ref: [x0, 340, z0] }, o));
-    for (const x0 of [446, 504]) { onTop(x0, x0 + 50, -64, -20, { n: 20, co: '#2F3C45' }, 0.6); onTop(x0 + 4, x0 + 46, -60, -46, { n: 20, co: SCREEN, nl: true }, 0.9); }
-    onTop(440, 560, -12, 30, { n: 21, co: '#2F3C45' }, 0.6);
-    for (const x of [448, 476, 504, 532]) onTop(x, x + 20, -6, 4, { n: 21, co: x < 500 ? GREEN : ORANGE, nl: true }, 0.9);
-    // yokes on their columns, rudder pedals, seats
-    for (const c of [330, 670]) {
-      bx(c - 4, 214, c + 4, 336, -72, -64, { n: 14, co: '#22323D' });
-      prism([[c - 46, 206], [c + 46, 206], [c + 46, 224], [c + 34, 226], [c + 31, 214], [c - 31, 214], [c - 34, 226], [c - 46, 224]], -66, -60, { n: 14, co: '#22323D' });
-      for (const dx of [-20, 6]) prism([[c + dx, 300], [c + dx + 14, 300], [c + dx + 14, 330], [c + dx, 330]], -104, -98, { n: 15, co: '#3A4650' });
-      bx(c - 30, 318, c + 30, 340, 10, 58, { n: 24, co: '#22323D' });
-      bx(c - 54, 296, c + 54, 318, 0, 64, { n: 24, co: SEATC });
-      bx(c - 54, 254, c + 54, 300, 60, 74, { n: 24, co: SEATC });
-      bx(c - 26, 230, c + 26, 256, 61, 72, { n: 24, co: SEAT2 });
-      for (const x of [c - 68, c + 56]) bx(x, 280, x + 12, 288, 8, 64, { n: 24, co: SEAT2 });
+    const knob = (F, u, v, r, h, n, co, top) => { lathe(F, u, v, [[r * 1.25, 0], [r * 1.25, h * 0.15], [r, h * 0.15], [r, h * 0.85], [r * 0.85, h]], { n, co: co || '#AEB9BF' }, 18); flat(F, [[u - r * 0.1, v], [u + r * 0.1, v], [u + r * 0.1, v + r * 0.8], [u - r * 0.1, v + r * 0.8]], h + 0.08, { n, co: top || '#20292F' }); };
+    // a push button with a lit legend on it
+    const btn = (F, u, v, w, h, n, lit) => { plate(F, u - w / 2, v - h / 2, u + w / 2, v + h / 2, 0, 0.55, Math.min(w, h) * 0.18, { n, co: '#1E272E' }, 1); if (lit) flat(F, [[u - w * 0.3, v - h * 0.12], [u + w * 0.3, v - h * 0.12], [u + w * 0.3, v + h * 0.14], [u - w * 0.3, v + h * 0.14]], 0.65, { n, co: lit, m: Lt }); };
+    // a skin over rings of points, each with the same number; caps close the ends (convex rings only)
+    function loft(R, o, caps, open) {
+      const id = ++sm; for (let k = 1; k < R.length; k++) { const c = mid(R[k - 1].concat(R[k])), m = R[k].length; for (let i = 0; i < (open ? m - 1 : m); i++) { const j = (i + 1) % m; G([R[k - 1][i], R[k - 1][j], R[k][j], R[k][i]], Object.assign({ sm: id }, o), null, c); } }
+      if (caps) { const c = mid(R.flat()); G(R[0], o, null, c); G(R[R.length - 1], o, null, c); }
     }
-    // side consoles with the tillers, tablets on the side walls
+    // round the corners of a convex outline
+    const soft = (pts, r, k) => pts.flatMap((b, i) => { const m = pts.length, to = (q) => { const l = Math.hypot(q[0] - b[0], q[1] - b[1]) || 1, t = Math.min(0.48, r / l); return [lerp(b[0], q[0], t), lerp(b[1], q[1], t)]; }, p = to(pts[(i + m - 1) % m]), q = to(pts[(i + 1) % m]); k = k || 5; return Array.from({ length: k + 1 }, (_, j) => { const t = j / k; return [0, 1].map((e) => (1 - t) * (1 - t) * p[e] + 2 * t * (1 - t) * b[e] + t * t * q[e]); }); });
+    // a cushion: an outline [z, y] carried across from x0 to x1, its side edges rounded by r
+    function cushion(pts, x0, x1, r, o) {
+      const m = pts.length, c = [0, 1].map((j) => pts.reduce((s, p) => s + p[j], 0) / m);
+      const nn = pts.map((p, i) => { const a = pts[(i + m - 1) % m], b = pts[(i + 1) % m]; let n = [b[1] - a[1], a[0] - b[0]]; const l = Math.hypot(...n) || 1; n = n.map((v) => v / l); return n[0] * (p[0] - c[0]) + n[1] * (p[1] - c[1]) < 0 ? n.map((v) => -v) : n; });
+      const ring = (x, d) => pts.map((p, i) => [x, p[1] - nn[i][1] * d, p[0] - nn[i][0] * d]), R = [];
+      for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; R.push(ring(x0 + r * (1 - Math.sin(t)), r * (1 - Math.cos(t)))); } R.reverse(); for (let i = 0; i <= 4; i++) { const t = i / 4 * PI / 2; R.push(ring(x1 - r * (1 - Math.sin(t)), r * (1 - Math.cos(t)))); }
+      // the rings run from the left cap to the right one
+      const L = R.slice(0, 5).reverse(); loft(L.concat(R.slice(5)), o, true);
+    }
+    // a round bar along a smooth curve through the points; r may change along it
+    function pipe(pts, r, o, m, caps) {
+      m = m || 12; const P = []; for (let i = 0; i < pts.length - 1; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(pts.length - 1, i + 2)], k = pts.length > 2 ? 6 : 1; for (let j = 0; j < k; j++) { const t = j / k; P.push([[0, 1, 2].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t * t + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t * t * t)), (i + t) / (pts.length - 1)]); } } P.push([pts[pts.length - 1], 1]);
+      let u = null; const R = P.map(([p, t], i) => { const d = norm(sub(P[Math.min(P.length - 1, i + 1)][0], P[Math.max(0, i - 1)][0])); if (!u) u = norm(cross(d, Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])); u = norm(plus(u, d, -dot(u, d))); const v = cross(d, u), rr = typeof r === 'function' ? r(t) : r; return Array.from({ length: m }, (_, k) => { const a = k / m * 2 * PI; return plus(plus(p, u, rr * Math.cos(a)), v, rr * Math.sin(a)); }); });
+      loft(R, o, caps !== false);
+    }
+
+    // ---- the nose of the fuselage: [distance ahead of the eyes, half-width, top, bottom]
+    const ST = refine([[-110, 197.5, 206, -206], [-60, 196.5, 192, -206], [-10, 191, 157, -205], [45, 177, 112, -201], [80, 163, 74, -196], [116, 145, 38, -188], [160, 117, 10, -172], [200, 82, -16, -148], [228, 48, -42, -120], [242, 20, -66, -98], [246, 0.05, -81.9, -82.1]], 246);
+    const at = (X) => { let i = 1; while (i < ST.length - 1 && ST[i][0] < X) i++; const a = ST[i - 1], b = ST[i], u = Math.max(0, Math.min(1, (X - a[0]) / (b[0] - a[0] || 1))); return [1, 2, 3].map((j) => lerp(a[j], b[j], u)); };
+    const TH0 = 7; // the thickness of the wall with its lining, cm
+    const S = (X, a, d) => { const [w, t, b] = at(X); d = d || 0; return [(w - d) * Math.sin(a), (t + b) / 2 + ((t - b) / 2 - d) * Math.cos(a), -X]; };
+    const Sn = (X, a) => { const u = sub(S(X, a + 0.01), S(X, a - 0.01)), v = sub(S(Math.min(245.9, X + 2), a), S(X - 2, a)), n = norm(cross(u, v)), p = S(X, a), [, t, b] = at(X); return dot(n, [p[0], p[1] - (t + b) / 2, 0]) + n[2] * -0.01 < 0 ? n.map((q) => -q) : n; };
+    // the inside of the lining: how far out it is at the height y, z cm aft of the eyes
+    const wall = (z, y) => { const [w, t, b] = at(-z), r = (t - b) / 2 - TH0; return (w - TH0) * Math.sqrt(Math.max(0, 1 - Math.pow((y - (t + b) / 2) / r, 2))); };
+    // window outlines as [X, angle] on the right side; the front one is given as seen from ahead (x, y), the others from the side (z, y)
+    const ahead = (x, y) => { let lo = 0, hi = 200; for (let i = 0; i < 40; i++) { const X = (lo + hi) / 2, [w, t, b] = at(X), u = (y - (t + b) / 2) / ((t - b) / 2); if (Math.abs(u) < 1 && w * Math.sqrt(1 - u * u) > x) lo = X; else hi = X; } const [, t, b] = at(lo); return [lo, Math.acos(Math.max(-1, Math.min(1, (y - (t + b) / 2) / ((t - b) / 2))))]; };
+    const abeam = (z, y) => { const [, t, b] = at(-z); return [-z, Math.acos((y - (t + b) / 2) / ((t - b) / 2))]; };
+    const cb = ahead(72, 29), ct = ahead(64, 74);
+    const WIN = [[1, [ahead(4, 41), cb, ct, ahead(4, 81)]], [2, [abeam(-cb[0] + 9, 27), abeam(-27, 21), abeam(-29, 66), abeam(-ct[0] + 9, 73)]], [2, [abeam(-19, 20), abeam(17, 22), abeam(12, 54), abeam(-21, 64)]]]
+      .map(([n, q]) => { const K0 = 100, e = soft(q.map(([X, a]) => [X, a * K0]), 7, 4), r = e.flatMap((a, i) => { const b = e[(i + 1) % e.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 9)); return Array.from({ length: k }, (_, j) => [lerp(a[0], b[0], j / k), lerp(a[1], b[1], j / k) / K0]); }); return { n, q: r, c: [0, 1].map((j) => r.reduce((s, p) => s + p[j], 0) / r.length) }; });
+    // take a window out of a cell of the skin: split it along each edge of the window and keep what lies outside
+    function cutOut(cell, W, emit) {
+      let q = cell; const m = W.q.length;
+      const xs = q.map((p) => p[0]), as = q.map((p) => p[1]), wx = W.q.map((p) => p[0]), wa = W.q.map((p) => p[1]);
+      if (Math.max(...xs) <= Math.min(...wx) || Math.min(...xs) >= Math.max(...wx) || Math.max(...as) <= Math.min(...wa) || Math.min(...as) >= Math.max(...wa)) { emit(q); return; }
+      for (let i = 0; i < m && q.length > 2; i++) {
+        const a = W.q[i], b = W.q[(i + 1) % m], f = (p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]), s = Math.sign(f(W.c)) || 1, inn = [], out = [];
+        for (let j = 0; j < q.length; j++) { const p = q[j], r = q[(j + 1) % q.length], fp = f(p) * s, fr = f(r) * s; (fp >= 0 ? inn : out).push(p); if ((fp > 0 && fr < 0) || (fp < 0 && fr > 0)) { const t = fp / (fp - fr), c = [lerp(p[0], r[0], t), lerp(p[1], r[1], t)]; inn.push(c); out.push(c); } }
+        if (out.length > 2) emit(out); q = inn;
+      }
+    }
+    const XS = []; for (let X = -110; X < 150; X += 6.5) XS.push(X); for (const r of ST) if (r[0] > 151) XS.push(r[0]);
+    const NA = 96;
+    for (let i = 1; i < XS.length; i++) for (let k = 0; k < NA; k++) {
+      const X0 = XS[i - 1], X1 = XS[i], a0 = -PI + k / NA * 2 * PI, a1 = a0 + 2 * PI / NA, s = a0 + a1 < 0 ? -1 : 1;
+      let cells = [[[X0, a0], [X1, a0], [X1, a1], [X0, a1]].map(([X, a]) => [X, a * s])];
+      for (const W of WIN) cells = cells.flatMap((c) => { const r = []; cutOut(c, W, (q) => r.push(q)); return r; });
+      for (const c of cells) {
+        const q = c.map(([X, a]) => [X, a * s]), [, t, b] = at((X0 + X1) / 2), cc = [0, (t + b) / 2, -(X0 + X1) / 2];
+        G(q.map(([X, a]) => S(X, a)), { n: 0, co: X0 > 168 ? '#DDE1E3' : SKIN, ci: LINE, tag: 1, m: MAT.skin }, null, cc, q.map(([X, a]) => Sn(X, a)));
+        if (X1 <= 125) G(q.map(([X, a]) => S(X, a, TH0)), { n: 0, co: LINE, tag: 1 }, null, plus(S((X0 + X1) / 2, (a0 + a1) / 2), Sn((X0 + X1) / 2, (a0 + a1) / 2), 5), q.map(([X, a]) => Sn(X, a).map((v) => -v)));
+      }
+    }
+    // the cut edge of the wall at the back: skin, insulation, lining
+    for (let k = 0; k < NA; k++) { const a0 = k / NA * 2 * PI, a1 = (k + 1) / NA * 2 * PI; for (const [d0, d1, co] of [[0, 0.8, '#AEB9BF'], [0.8, 5.6, '#D8C58E'], [5.6, TH0, '#9AA5AB']]) G([S(-110, a0, d0), S(-110, a1, d0), S(-110, a1, d1), S(-110, a0, d1)], { n: 0, co, tag: 1 }, [0, 0, 1]); }
+    // windows: the glass, a dark frame outside, the deep frame inside. The frames stay when the skin is peeled away
+    for (const W of WIN) for (const s of [1, -1]) {
+      const m = W.q.length, P = (p, d, g) => { const e = [0, 1].map((j) => W.c[j] + (p[j] - W.c[j]) * (g || 1)); return S(e[0], e[1] * s, d); }, o = { n: W.n, co: '#2B353D' }, cw = P(W.c, 30);
+      for (let i = 0; i < m; i++) {
+        const a = W.q[i], b = W.q[(i + 1) % m];
+        G([P(a, -0.5, 1.06), P(b, -0.5, 1.06), P(b, -0.5, 0.97), P(a, -0.5, 0.97)], o, null, cw);
+        G([P(a, TH0 + 0.4, 1.07), P(b, TH0 + 0.4, 1.07), P(b, TH0 + 0.4, 0.97), P(a, TH0 + 0.4, 0.97)], { n: W.n, co: '#46535C' }, null, P(W.c, -30));
+        G([P(a, -0.5, 0.97), P(b, -0.5, 0.97), P(b, TH0 + 0.4, 0.97), P(a, TH0 + 0.4, 0.97)], { n: W.n, co: '#39454E' }, null, P([lerp(W.c[0], a[0], 1.3), lerp(W.c[1], a[1], 1.3)], 3));
+      }
+      // the glass in strips from its middle, so that it follows the curve
+      for (let i = 0; i < m; i++) { const a = W.q[i], b = W.q[(i + 1) % m]; for (let k = 0; k < 4; k++) G([P(a, 0.6, 0.98 * k / 4 || 1e-4), P(b, 0.6, 0.98 * k / 4 || 1e-4), P(b, 0.6, 0.98 * (k + 1) / 4), P(a, 0.6, 0.98 * (k + 1) / 4)], { n: W.n, co: '#A9CBDD', a: 0.28, m: MAT.glass }, null, cw); }
+    }
+    // the wipers, parked along the foot of the windshield
+    for (const s of [1, -1]) { const w = (x, y, d) => { const [X, a] = ahead(x, y), p = S(X, a * s), n = Sn(X, a * s); return plus(p, n, d); }; pipe([w(9, 36, 1), w(18, 41, 3), w(34, 52, 2.6)], 0.8, { n: 3, co: '#1D262C', m: MAT.metal }, 8); pipe([w(18, 42, 1.5), w(34, 52, 1.5), w(50, 61, 1.5)], 0.55, { n: 3, co: '#0F1519' }, 8); lathe(frame(w(9, 36, -0.4), [1, 0, 0], cross(Sn(...ahead(9, 36)), [1, 0, 0])), 0, 0, [[2.2, 0], [2.2, 1.4], [1.6, 2]], { n: 3, co: '#1D262C' }, 14); }
+
+    // ---- floor, the wall ahead of the pedals, avionics racks under the floor
+    const FY = -75, ZF = -104, ZB = 109;
+    { const zs = []; for (let z = ZF; z < ZB; z += 7) zs.push(z); zs.push(ZB); const id = { n: 0, co: '#4C5963' };
+      for (let i = 1; i < zs.length; i++) for (const [y, u] of [[FY, 1], [FY - 5, -1]]) { const a = zs[i - 1], b = zs[i], wa = wall(a, y) - 0.6, wb = wall(b, y) - 0.6; G([[-wa, y, a], [wa, y, a], [wb, y, b], [-wb, y, b]], u > 0 ? id : { n: 0, co: '#7E8A91' }, [0, u, 0]); }
+      { const w = wall(ZB, FY) - 0.6, w1 = wall(ZB, FY - 5) - 0.6; G([[-w, FY, ZB], [w, FY, ZB], [w1, FY - 5, ZB], [-w1, FY - 5, ZB]], { n: 0, co: '#AEB9BF' }, [0, 0, 1]); }
+      for (const x of [-120, -60, 60, 120]) { const F = frame([x, FY - 5, 0], [1, 0, 0], [0, 0, 1]); rbox(F, -1.5, -98, 1.5, 107, 0, 8, 0.6, { n: 0, co: '#8E9CA5', m: MAT.metal }, 1); }
+      const ys = []; for (let y = FY; y <= 24; y += 9) ys.push(y); const E = ys.map((y) => [wall(ZF, y) - 0.6, y]); for (let i = 1; i < E.length; i++) G([[-E[i - 1][0], E[i - 1][1], ZF], [E[i - 1][0], E[i - 1][1], ZF], [E[i][0], E[i][1], ZF], [-E[i][0], E[i][1], ZF]], { n: 0, co: '#3A464F' }, [0, 0, 1]);
+      for (const [x, z] of [[-78, 60], [-26, 60], [26, 60], [78, 60], [-52, -10], [0, -10], [52, -10]]) { const F = frame([x, -146, z], [1, 0, 0], [0, 1, 0]); rbox(F, -22, -22, 22, 22, -22, 22, 2, { n: 0, co: '#59666F' }); for (let i = 0; i < 4; i++) { plate(F, -19 + i * 9.7, -18, -10.6 + i * 9.7, 18, 22, 23, 0.8, { n: 0, co: '#2E3940' }, 1); flat(F, [[-17 + i * 9.7, 12], [-13 + i * 9.7, 12], [-13 + i * 9.7, 13.5], [-17 + i * 9.7, 13.5]], 23.1, { n: 0, co: i % 2 ? GRN : AMB, m: Lt }); } }
+    }
+
+    // ---- drawing on a screen: s is its half-size, everything lies in thin layers above the glass
+    function screen(F, u, v, n, draw) {
+      const s = 9.2; plate(F, u - s - 1, v - s - 1, u + s + 1, v + s + 1, 0, 1, 1.6, { n, co: '#1A2228' }); plate(F, u - s, v - s, u + s, v + s, 0.9, 1.15, 0.9, { n, co: BLK, m: Lt });
+      const L = (h) => 1.2 + h * 0.09;
+      const T = { box: (a, b, c, d, co, h) => flat(F, [[u + a, v + b], [u + c, v + b], [u + c, v + d], [u + a, v + d]], L(h || 1), { n, co, m: Lt }), poly: (p, co, h) => flat(F, p.map(([a, b]) => [u + a, v + b]), L(h || 1), { n, co, m: Lt }),
+        line: (a, b, c, d, w, co, h) => { const l = Math.hypot(c - a, d - b) || 1, x = -(d - b) / l * w / 2, y = (c - a) / l * w / 2; T.poly([[a + x, b + y], [c + x, d + y], [c - x, d - y], [a - x, b - y]], co, h); },
+        arc: (a, b, r, t0, t1, w, co, h) => { const m = Math.max(2, Math.ceil(Math.abs(t1 - t0) / 9)), p = (i) => { const t = lerp(t0, t1, i / m) * PI / 180; return [Math.cos(t), Math.sin(t)]; }; for (let i = 0; i < m; i++) { const q = p(i), k = p(i + 1); T.poly([[a + q[0] * (r - w / 2), b + q[1] * (r - w / 2)], [a + q[0] * (r + w / 2), b + q[1] * (r + w / 2)], [a + k[0] * (r + w / 2), b + k[1] * (r + w / 2)], [a + k[0] * (r - w / 2), b + k[1] * (r - w / 2)]], co, h); } } };
+      draw(T);
+    }
+    const W0 = '#F2F5F6';
+    const pfd = (T) => {
+      T.box(-4.8, 0, 4.8, 5.2, '#2F80D0'); T.box(-4.8, -5.2, 4.8, 0, '#8F5B2E'); T.box(-4.8, -0.08, 4.8, 0.08, W0, 2);
+      for (const [y, w] of [[1.3, 0.9], [2.6, 1.8], [-1.3, 0.9], [-2.6, 1.8], [-3.9, 0.9]]) T.box(-w, y - 0.05, w, y + 0.05, W0, 2);
+      T.arc(0, 0, 4.7, 50, 130, 0.12, W0, 2); T.poly([[0, 4.6], [-0.4, 3.9], [0.4, 3.9]], AMB, 3);
+      for (const s of [1, -1]) { T.box(s > 0 ? 1.6 : -3.6, -0.22, s > 0 ? 3.6 : -1.6, 0.22, '#101010', 3); T.box(s > 0 ? 1.7 : -3.5, -0.12, s > 0 ? 3.5 : -1.7, 0.12, AMB, 4); }
+      T.box(-0.2, -0.2, 0.2, 0.2, AMB, 4); T.box(-1.7, -0.05, 1.7, 0.05, GRN, 5); T.box(-0.05, -1.7, 0.05, 1.7, GRN, 5);
+      for (const [a, b] of [[-8.4, -6], [6, 8.4]]) { T.box(a, -5.2, b, 5.2, '#4A565E'); for (let i = -4; i <= 4; i++) T.box(a > 0 ? a : b - 0.7, i * 1.15 - 0.05, a > 0 ? a + 0.7 : b, i * 1.15 + 0.05, W0, 2); T.box(a + 0.2, -0.75, b - 0.1, 0.75, BLK, 3); T.box(a + 0.5, -0.35, b - 0.5, 0.35, a > 0 ? GRN : W0, 4); }
+      T.box(-4.8, -8, 4.8, -6.4, '#4A565E'); for (let i = -4; i <= 4; i++) T.box(i - 0.05, -7, i + 0.05, -6.4, W0, 2);
+      for (let i = 0; i < 4; i++) T.box(-7.4 + i * 4, 6.9, -4.9 + i * 4, 7.4, i % 2 ? CYA : GRN);
+    };
+    const nd = (T) => {
+      T.arc(0, -5.6, 11.4, 45, 135, 0.14, W0); for (let a = 45; a <= 135; a += 7.5) { const c = Math.cos(a * PI / 180), q = Math.sin(a * PI / 180); T.line(c * 11.4, -5.6 + q * 11.4, c * 12.1, -5.6 + q * 12.1, 0.12, W0); }
+      for (const r of [3.8, 7.6]) for (let a = 35; a < 145; a += 12) T.arc(0, -5.6, r, a, a + 5, 0.1, W0);
+      T.poly([[-5.4, 0.4], [-3.6, 2.1], [-2.6, 1], [-3.4, -0.6]], '#3FA36B'); T.poly([[-4.6, 0.6], [-3.7, 1.4], [-3.2, 0.8], [-3.7, 0.1]], AMB, 2);
+      const R = [[0, -5], [0.5, -1.2], [2.6, 1.6], [2.9, 4.8]]; for (let i = 1; i < R.length; i++) T.line(...R[i - 1], ...R[i], 0.2, MAG, 3); for (const [a, b] of R.slice(1)) T.poly([[a, b + 0.55], [a + 0.55, b], [a, b - 0.55], [a - 0.55, b]], W0, 4);
+      T.line(0, -7, 0, -4.4, 0.22, AMB, 5); T.line(-1.3, -5.4, 1.3, -5.4, 0.22, AMB, 5); T.line(-0.6, -6.8, 0.6, -6.8, 0.2, AMB, 5);
+      T.box(-8.4, 7.6, -5, 8.1, W0); T.box(-8.4, 6.7, -6, 7.1, GRN); T.box(5, 7.6, 8.4, 8.1, GRN); T.box(6, 6.7, 8.4, 7.1, W0);
+    };
+    const ewd = (T) => {
+      for (const y of [4.9, 0.2]) for (const x of [-4.2, 4.2]) { T.arc(x, y, 2.2, -20, 200, 0.16, W0); T.arc(x, y, 2.2, -45, -20, 0.3, '#D0453A'); const t = y > 1 ? 1.1 : 1.6; T.line(x, y, x + 2 * Math.cos(t), y + 2 * Math.sin(t), 0.2, GRN, 2); T.box(x - 0.2, y - 1.4, x + 1.7, y - 0.5, GRN, 2); }
+      T.box(-0.7, 5, 0.7, 5.4, W0); T.box(-0.7, 0.3, 0.7, 0.7, W0); T.box(-8.6, -2.6, 8.6, -2.5, W0);
+      for (let i = 0; i < 4; i++) { T.box(-8, -4 - i * 1.25, -8 + [6, 4.6, 7, 3.8][i], -3.5 - i * 1.25, [AMB, W0, GRN, GRN][i]); T.box(2, -4 - i * 1.25, 2 + [4, 5.4, 3, 4.4][i], -3.5 - i * 1.25, GRN); }
+    };
+    const sdp = (T) => {
+      // the hydraulics: three systems side by side, with their pumps and pressures
+      for (const [x, c] of [[-5.6, GRN], [0, GRN], [5.6, GRN]]) { T.line(x, -4.6, x, 4.6, 0.22, c); T.box(x - 1.5, 5, x + 1.5, 6, '#4A565E'); T.box(x - 1.1, 5.3, x + 1.1, 5.7, W0, 2); T.box(x - 1, -0.9, x + 1, 1.1, BLK, 2); for (const [a, b, d, e] of [[-1, -0.9, 1, -0.9], [1, -0.9, 1, 1.1], [1, 1.1, -1, 1.1], [-1, 1.1, -1, -0.9]]) T.line(x + a, b, x + d, e, 0.18, c, 3); T.line(x, -0.6, x, 0.8, 0.2, c, 4); T.box(x - 0.9, -6.3, x + 0.9, -4.6, '#4A565E', 2); T.box(x - 0.6, -6.1, x + 0.6, -5.3, c, 3); T.poly([[x, 4.7], [x - 0.5, 3.8], [x + 0.5, 3.8]], c, 3); }
+      T.line(-4.6, 2.5, -1, 2.5, 0.2, W0); T.poly([[-2.4, 3], [-3.2, 2.5], [-2.4, 2]], W0, 2); T.box(-8.4, 7.4, -4, 8, W0); T.box(-8.6, -7.2, 8.6, -7.1, W0); for (const x of [-8, -1.5, 5]) T.box(x, -8.2, x + 3, -7.7, GRN);
+    };
+
+    // ---- the main instrument panel, leaning back a little, and what is on it
+    const MP = frame([0, 0, -74], [1, 0, 0], [0, Math.cos(0.12), -Math.sin(0.12)]);
+    plate(MP, -100, -14, 100, 18, -9, 0, 4, { n: 0, co: PAN }); plate(MP, -31, -23, 31, 18.2, -9, 0.7, 3, { n: 0, co: PAN });
+    for (const s of [1, -1]) { plate(MP, s * 55 - 24, -5.6, s * 55 + 24, 17.6, 0, 0.6, 2, { n: 0, co: '#53666F' }); for (const [u, v] of [[29.6, -12.6], [85, 13], [85, 1], [97, -11], [97, 15]]) lathe(MP, s * u, v, [[0.7, 0], [0.7, 0.25], [0.5, 0.35]], { n: 0, co: '#9AA5AB' }, 10); }
+    const MF = frame(MP.at(0, 0, 0.6), [1, 0, 0], [0, Math.cos(0.12), -Math.sin(0.12)]);
+    for (const s of [1, -1]) { screen(MF, s * 66.5, 6, 9, pfd); screen(MF, s * 44.5, 6, 10, nd); lathe(MF, s * 88, 7, [[4.6, 0], [4.6, 0.8], [3.6, 0.8], [3.6, 0.5]], { n: 0, co: '#2E3940' }); knob(MF, s * 82.6, -2.6, 1.1, 1.6, 0); knob(MF, s * 88, -2.6, 1.1, 1.6, 0); knob(MF, s * 93.4, -2.6, 1.1, 1.6, 0); for (let i = 0; i < 5; i++) flat(MF, [[s * 88 - 2.6, 4.4 + i * 1.1], [s * 88 + 2.6, 4.4 + i * 1.1], [s * 88 + 2.6, 4.8 + i * 1.1], [s * 88 - 2.6, 4.8 + i * 1.1]], 0.56, { n: 0, co: '#151C21' }); }
+    screen(MF, 0, 7.3, 11, ewd); screen(MF, 0, -13, 25, sdp);
+    // the standby instrument, and the landing gear lever with its three lights
+    plate(MF, -29, 1, -16, 14, 0, 1, 1.4, { n: 12, co: '#1A2228' }); { const b = (a, c, d, e, co, h) => flat(MF, [[a, c], [d, c], [d, e], [a, e]], 1.1 + h * 0.09, { n: 12, co, m: Lt }); b(-27.6, 3.4, -17.4, 12.8, BLK, 0); b(-25.4, 8, -19.6, 12, '#2F80D0', 1); b(-25.4, 4.2, -19.6, 8, '#8F5B2E', 1); b(-25.2, 7.8, -23.2, 8.1, AMB, 2); b(-21.8, 7.8, -19.8, 8.1, AMB, 2); b(-27.2, 4.2, -25.8, 12, '#4A565E', 1); b(-19.2, 4.2, -17.8, 12, '#4A565E', 1); for (const y of [9.4, 10.6, 6.6, 5.4]) b(-23.4, y, -21.6, y + 0.14, W0, 2); for (let i = 0; i < 4; i++) btn(MF, -27 + i * 3, 2.2, 1.6, 1.2, 12); }
+    plate(MF, 16, -4, 29, 14.6, 0, 0.7, 1.2, { n: 13, co: SUB }); for (const u of [18.8, 22.5, 26.2]) { plate(MF, u - 1.5, 10.9, u + 1.5, 13.6, 0.7, 1.2, 0.3, { n: 13, co: '#10181D' }, 1); flat(MF, [[u - 0.9, 11.6], [u + 0.9, 11.6], [u, 13]], 1.3, { n: 13, co: GRN, m: Lt }); }
+    plate(MF, 21.4, -2.6, 23.6, 9.6, 0.7, 0.8, 0.8, { n: 13, co: '#0F1519' }); pipe([MF.at(22.5, -0.6, 0.6), MF.at(22.5, -0.6, 6)], 0.8, { n: 13, co: '#C9D3DA', m: MAT.metal }, 10); { const w = frame(MF.at(20.7, -0.6, 7.6), MF.dir(0, 1, 0), MF.dir(0, 0, 1)); lathe(w, 0, 0, [[1.4, 0], [2.6, 0.3], [2.9, 1], [2.9, 2.6], [2.6, 3.3], [1.4, 3.6]], { n: 13, co: '#E9ECEE' }, 24); }
+    for (const [i, u] of [[0, 18], [1, 27]]) btn(MF, u, 5.6 - i, 3, 2.2, 13, i ? CYA : GRN);
+    // the folding tables under the screens, drawn out towards the pilots
+    for (const s of [1, -1]) { const F = frame([s * 55, -16.5, -58.5], [1, 0, 0], [0, 0.03, -1]); rbox(F, -18, -13, 18, 10.5, 0, 1.8, 0.8, { n: 27, co: '#A7B1B5' }); plate(F, -13, -10, 13, 7, 1.8, 2, 0.8, { n: 27, co: '#F3F0E8' }, 2); for (let i = 0; i < 6; i++) flat(F, [[-11, 4.6 - i * 2.3], [-11 + [20, 15, 22, 18, 12, 21][i], 4.6 - i * 2.3], [-11 + [20, 15, 22, 18, 12, 21][i], 5.1 - i * 2.3], [-11, 5.1 - i * 2.3]], 2.1, { n: 27, co: '#7B8890' }); }
+
+    // ---- the glareshield: a hood cut to the shape of the windows, with the control panels on its face
+    { const R = [], xs = []; for (let x = -106; x <= 106.1; x += 4) xs.push(x);
+      for (const x of xs) { let zf = -103; while (zf < -70 && wall(zf, 29) < Math.abs(x) + 2.5) zf += 1; const e = Math.max(0, (Math.abs(x) - 98) / 8), k = 1 - 0.5 * e * e, y0 = 19.6, y1 = y0 + 10.2 * k; R.push(soft([[-63.6 - 3 * e * e, y0], [-63.6 - 3 * e * e, y1 - 0.5], [Math.min(-67, zf + 4), y1 + 0.6], [Math.min(-66.6, zf), y0 + 2]], 2.2, 5).map(([z, y]) => [x, y, z])); }
+      loft(R, { n: 6, co: HOOD }, true); }
+    const FC = frame([0, 24.4, -63.5], [1, 0, 0], [0, 1, 0]);
+    plate(FC, -25, -4.3, 25, 4.3, 0, 1, 1, { n: 7, co: PAN }); const F1 = frame([0, 24.4, -62.5], [1, 0, 0], [0, 1, 0]);
+    plate(F1, -23.5, 0.7, 23.5, 3.6, 0, 0.2, 0.5, { n: 7, co: BLK, m: Lt }); for (const [u, w] of [[-18, 5], [-7.5, 5], [8, 6.6], [18.2, 5.4]]) for (let i = 0; i < 3; i++) flat(F1, [[u - w / 2 + i * w / 3, 1.3], [u - w / 2 + (i + 0.72) * w / 3, 1.3], [u - w / 2 + (i + 0.72) * w / 3, 3], [u - w / 2 + i * w / 3, 3]], 0.3, { n: 7, co: '#F2A33E', m: Lt });
+    for (const u of [-18, -7.5, 8, 18.2]) knob(F1, u, -1.7, 1.35, 2, 7); for (const [u, l] of [[-13, 0], [-2.8, GRN], [0.1, GRN], [3, GRN], [13, 0]]) btn(F1, u, -1.8, 2.2, 1.8, 7, l || W0);
+    for (const s of [1, -1]) { plate(FC, s * 35.5 - 9.5, -4.3, s * 35.5 + 9.5, 4.3, 0, 0.9, 1, { n: 8, co: PAN }); const F2 = frame([s * 35.5, 24.4, -62.6], [1, 0, 0], [0, 1, 0]); knob(F2, -1, -1.4, 1.5, 1.9, 8); knob(F2, 4.6, -1.4, 1.5, 1.9, 8); knob(F2, -6.6, -1.6, 1.2, 1.8, 8); plate(F2, -8.6, 1.4, -4.6, 3.4, 0, 0.2, 0.3, { n: 8, co: BLK, m: Lt }, 1); flat(F2, [[-8, 1.9], [-5.2, 1.9], [-5.2, 2.9], [-8, 2.9]], 0.3, { n: 8, co: '#F2A33E', m: Lt }); for (let i = 0; i < 5; i++) btn(F2, -2.6 + i * 2.4, 2.5, 1.9, 1.4, 8, i === 1 ? GRN : 0);
+      // the warning lights in front of each pilot
+      for (const [u, co] of [[52, '#E0483C'], [57, AMB]]) { plate(FC, s * u - 2, -1.6, s * u + 2, 2, 0, 0.9, 0.5, { n: 6, co: '#141B20' }, 2); flat(FC, [[s * u - 1.4, -1], [s * u + 1.4, -1], [s * u + 1.4, 1.4], [s * u - 1.4, 1.4]], 1, { n: 6, co, m: Lt }); } }
+    // the standby compass, hanging from the post between the windshields
+    { const [X, a] = ahead(0.01, 72), p = S(X, a, TH0 + 1), F = frame([0, p[1] - 5, p[2] + 6], [1, 0, 0], [0, 1, 0]); pipe([[0, p[1] - 1, p[2] - 1], [0, p[1] - 3, p[2] + 3]], 1, { n: 5, co: '#2B353D' }, 10); rbox(F, -4, -3.4, 4, 3.2, -4, 3, 1.4, { n: 5, co: '#1D262C' }, 3); plate(F, -2.8, -2, 2.8, 1.8, 2.8, 3.3, 0.7, { n: 5, co: '#E8E2D0', m: Lt }); for (let i = -2; i <= 2; i++) flat(F, [[i - 0.08, -0.8], [i + 0.08, -0.8], [i + 0.08, 0.7], [i - 0.08, 0.7]], 3.4, { n: 5, co: '#20292F' }); flat(F, [[-0.14, -1.7], [0.14, -1.7], [0.14, 1.5], [-0.14, 1.5]], 3.5, { n: 5, co: '#D0453A' }); }
+
+    // ---- the overhead panel, seen from below: a housing up to the ceiling, small panels with buttons, the fire panel
+    const oy = (z) => lerp(80, 92, (z + 42) / 80);
+    { const zs = [-42, -40, -20, 0, 20, 36, 38], top = (z) => Math.max(oy(z) + 6, at(-z)[1] - TH0 - 1.5), R = [], R2 = [];
+      for (const z of zs) { const e = z < -41 || z > 37 ? 1.5 : 0, y = oy(z), w = 39 - e, yt = top(z), h = Math.min(9, yt - y - 2);
+        R.push(soft([[-w, y + e], [w, y + e], [w - 2, y + h - e], [-w + 2, y + h - e]], 2.4, 4).map(([x, q]) => [x, q, z]));
+        const w1 = Math.max(12, Math.min(40, wall(z, yt - 4) - 2)); if (yt > y + 13) R2.push(soft([[-34, y + h], [34, y + h], [w1, yt - 4], [w1 * 0.5, yt], [-w1 * 0.5, yt], [-w1, yt - 4]], 2.4, 4).map(([x, q]) => [x, q, z])); }
+      loft(R, { n: 4, co: '#8C999F' }, true); if (R2.length > 1) loft(R2, { n: 0, co: LINE, tag: 1 }, true); }
+    const OH = frame([0, oy(-2), -2], [1, 0, 0], [0, 12 / 80, 1]);
+    plate(OH, -37, -38, 37, 38, 0, 0.6, 2, { n: 4, co: PAN });
+    const O1 = frame(OH.at(0, 0, 0.6), [1, 0, 0], [0, 12 / 80, 1]);
+    for (const [u0, u1] of [[-35.5, -13], [-11.5, 11.5], [13, 35.5]]) { const rows = u0 === -11.5 ? [[-37, -31], [-19.5, -11], [-10, 2], [3, 13], [14, 24], [25, 37]] : [[-37, -28], [-27, -18], [-17, -6], [-5, 6], [7, 17], [18, 27], [28, 37]];
+      rows.forEach(([v0, v1], r) => { plate(O1, u0, v0, u1, v1, 0, 0.5, 0.9, { n: 4, co: r % 2 ? '#51646F' : '#4A5C67' }, 2); const F = frame(O1.at((u0 + u1) / 2, (v0 + v1) / 2, 0.5), [1, 0, 0], [0, 12 / 80, 1]), h = v1 - v0, rn = h > 9.5 ? 2 : 1, cn = 5;
+        for (let j = 0; j < rn; j++) for (let i = 0; i < cn; i++) { const u = (i - 2) * 4.3, v = (j - (rn - 1) / 2) * 4.6; if (r === 0) { if (i % 2) knob(F, u, v, 1.1, 1.7, 4); else { lathe(F, u, v, [[0.9, 0], [0.9, 0.3], [0.45, 0.4], [0.45, 1], [0.6, 2.2], [0.4, 2.6]], { n: 4, co: LEG, m: MAT.metal }, 10); } } else btn(F, u, v, 2.9, 2.6, 4, (i * 3 + j * 5 + r * 2) % 7 === 0 ? CYA : (i + j + r) % 6 === 0 ? GRN : 0); }
+        if (rn === 2 && r > 1) { flat(F, [[-9, -0.12], [9, -0.12], [9, 0.12], [-9, 0.12]], 0.08, { n: 4, co: LEG }); } }); }
+    { plate(O1, -11.5, -30, 11.5, -20.5, 0, 0.9, 1, { n: 29, co: '#2A343B' }); const F = frame(O1.at(0, -25.2, 0.9), [1, 0, 0], [0, 12 / 80, 1]); for (const u of [-7.6, 0, 7.6]) { rbox(F, u - 2.6, -2.8, u + 2.6, 2.4, 0, 2, 0.6, { n: 29, co: '#C93A30' }, 2); flat(F, [[u - 1.7, -0.6], [u + 1.7, -0.6], [u + 1.7, 0.4], [u - 1.7, 0.4]], 2.08, { n: 29, co: '#FFE9E4', m: Lt }); pipe([F.at(u - 2.7, 3.2, 0.4), F.at(u - 2.7, 3.4, 3), F.at(u + 2.7, 3.4, 3), F.at(u + 2.7, 3.2, 0.4)], 0.22, { n: 29, co: '#D9A79F' }, 6); } }
+
+    // ---- the pedestal between the seats
+    const PY = -24, PW = 27;
+    { const R = []; for (const [z, e] of [[-67, 1.2], [-65.5, 0.3], [-64, 0], [40, 0], [43, 0.4], [45, 1.6]]) R.push(soft([[-PW + e, FY], [-PW + e, PY - e], [PW - e, PY - e], [PW - e, FY]], 2.4, 5).map(([x, y]) => [x, Math.max(FY, y), z])); loft(R, { n: 16, co: CONS }, true); }
+    const PD = frame([0, PY, 0], [1, 0, 0], [0, 0, -1]), PT = (z) => -z;
+    plate(PD, -PW + 1.5, -43, PW - 1.5, 63.5, 0, 0.5, 1.5, { n: 16, co: PAN }); const P1 = frame([0, PY + 0.5, 0], [1, 0, 0], [0, 0, -1]);
+    // the two keypads of the flight computer (their screens at the front), then the panel for the centre screens
+    for (const s of [1, -1]) { const u = s * 13; plate(P1, u - 11, 39, u + 11, 62.5, 0, 1.2, 1.2, { n: 20, co: SUB }); const F = frame([u, PY + 1.7, 0], [1, 0, 0], [0, 0, -1]); plate(F, -7.6, 51, 7.6, 61.5, 0, 0.25, 0.7, { n: 20, co: BLK, m: Lt });
+      for (let i = 0; i < 6; i++) { const v = 60 - i * 1.55; flat(F, [[-6.6, v - 0.35], [-6.6 + [7, 4, 5, 3.6, 5.5, 4.4][i], v - 0.35], [-6.6 + [7, 4, 5, 3.6, 5.5, 4.4][i], v + 0.35], [-6.6, v + 0.35]], 0.34, { n: 20, co: i % 2 ? GRN : W0, m: Lt }); if (i) flat(F, [[6.6 - [0, 3, 4, 2.4, 3.6, 5][i], v - 0.35], [6.6, v - 0.35], [6.6, v + 0.35], [6.6 - [0, 3, 4, 2.4, 3.6, 5][i], v + 0.35]], 0.34, { n: 20, co: i % 2 ? CYA : GRN, m: Lt }); }
+      for (const q of [1, -1]) for (let i = 0; i < 6; i++) btn(F, q * 9.2, 59.8 - i * 1.6, 1.8, 1, 20); for (let j = 0; j < 5; j++) for (let i = 0; i < 9; i++) if (!(j === 0 && i > 6)) plate(F, -9.4 + i * 2.15, 48.6 - j * 2.05, -7.8 + i * 2.15, 50 - j * 2.05, 0, 0.45, 0.25, { n: 20, co: i < 3 && j > 1 ? '#8C999F' : '#6B7A84' }, 1); }
+    plate(P1, -24, 32.6, 24, 38, 0, 0.8, 0.8, { n: 16, co: SUB }); { const F = frame([0, PY + 1.3, 0], [1, 0, 0], [0, 0, -1]); knob(F, -21, 35.3, 1.2, 1.6, 16); knob(F, 21, 35.3, 1.2, 1.6, 16); for (let i = 0; i < 12; i++) btn(F, -16 + i * 2.9, 35.3, 2.2, 1.9, 16, i === 4 ? GRN : 0); }
+    // radio and audio panels on both sides of the thrust levers
+    for (const s of [1, -1]) { plate(P1, s * 20 - 5.4, 5, s * 20 + 5.4, 18, 0, 0.8, 0.8, { n: 21, co: SUB }); plate(P1, s * 20 - 5.4, 19, s * 20 + 5.4, 31.6, 0, 0.8, 0.8, { n: 21, co: SUB }); const F = frame([s * 20, PY + 1.3, 0], [1, 0, 0], [0, 0, -1]); plate(F, -4.7, 27.6, 4.7, 30.4, 0, 0.2, 0.4, { n: 21, co: BLK, m: Lt }, 1); for (const u of [-4.2, 0.5]) for (let i = 0; i < 4; i++) flat(F, [[u + i, 28.3], [u + i + 0.7, 28.3], [u + i + 0.7, 29.8], [u + i, 29.8]], 0.3, { n: 21, co: '#F2A33E', m: Lt }); for (let i = 0; i < 4; i++) btn(F, -3.6 + i * 2.4, 25.6, 1.9, 1.5, 21, i ? 0 : GRN); knob(F, 1.8, 22, 1.6, 2, 21); btn(F, -3, 22, 2, 1.6, 21); for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) { const u = -3.7 + i * 2.45, v = 15.8 - j * 3.9; if (j === 0) btn(F, u, v, 1.9, 1.7, 21, i === 1 ? GRN : 0); else lathe(F, u, v, [[0.8, 0], [0.8, 1.1], [0.5, 1.4]], { n: 21, co: '#C9D3DA' }, 12); } }
+    // the thrust levers on their curved quadrant, a trim wheel on each side of it
+    { const m = 18, prof = Array.from({ length: m + 1 }, (_, i) => { const t = i / m * PI; return [-18 + 12.5 * Math.cos(t), PY + 0.4 + 5 * Math.sin(t)]; });
+      cushion(prof, -8.6, 8.6, 0.8, { n: 17, co: '#46545E' });
+      const top = (z) => PY + 0.4 + 5 * Math.sqrt(Math.max(0, 1 - Math.pow((z + 18) / 12.5, 2)));
+      for (const s of [1, -1]) {
+        for (let i = 3; i < m - 3; i++) { const a = prof[i], b = prof[i + 1]; G([[s * 3.6 - 0.7, a[1] + 0.12, a[0]], [s * 3.6 + 0.7, a[1] + 0.12, a[0]], [s * 3.6 + 0.7, b[1] + 0.12, b[0]], [s * 3.6 - 0.7, b[1] + 0.12, b[0]]], { n: 17, co: '#0F1519' }, [0, 1, 0]); }
+        const z0 = -21, p = [s * 3.6, top(z0) - 0.6, z0]; pipe([p, [s * 3.6, p[1] + 6, z0 - 1.6], [s * 3.6, p[1] + 11.4, z0 - 2]], 0.75, { n: 17, co: '#B9C3C8', m: MAT.metal }, 10);
+        const F = frame([s * 3.9, p[1] + 13.2, z0 - 2], [1, 0, 0], [0, 0.25, -1]); rbox(F, -3, -2.2, 3, 2.2, -2.1, 2.1, 1.7, { n: 17, co: '#DDE3E6' }, 3); rbox(F, -1.3, 2.4, 1.3, 4.6, -3.4, 0.4, 0.6, { n: 17, co: '#C0473A' }, 2);
+        // the trim wheel, half sunk into the pedestal
+        const w = frame([s * 11.8, PY + 0.4, -18], [0, 0, 1], [0, 1, 0]), N = 40, rr = 8.6; for (let i = 0; i < N; i++) { const a = i / N * PI, b = (i + 1) / N * PI, P = (t, r, h) => w.at(r * Math.cos(t), r * Math.sin(t) * 0.8, h); const co = Math.floor(i / 4) % 2 ? '#DDE3E6' : '#1A2228'; G([P(a, rr, -1.1), P(b, rr, -1.1), P(b, rr, 1.1), P(a, rr, 1.1)], { n: 30, co }, null, w.at(0, 0, 0)); for (const h of [-1.1, 1.1]) G([P(a, rr, h), P(b, rr, h), P(b, 0.01, h), P(a, 0.01, h)], { n: 30, co: '#2E3940' }, null, w.at(0, 1, 0)); }
+      } }
+    // speed brake lever, engine switches, flap lever
+    const gate = (u, v0, v1, n) => { plate(P1, u - 5, v0, u + 5, v1, 0, 0.9, 0.9, { n, co: SUB }); plate(P1, u - 0.8, v0 + 1.6, u + 0.8, v1 - 1.6, 0.9, 1, 0.6, { n, co: '#0A0F13' }, 2); for (let i = 0; i < 5; i++) flat(P1, [[u + 1.8, v0 + 3 + i * (v1 - v0 - 6) / 4 - 0.15], [u + 3.6, v0 + 3 + i * (v1 - v0 - 6) / 4 - 0.15], [u + 3.6, v0 + 3 + i * (v1 - v0 - 6) / 4 + 0.15], [u + 1.8, v0 + 3 + i * (v1 - v0 - 6) / 4 + 0.15]], 1, { n, co: LEG }); };
+    gate(-19, -20, 3, 18); gate(19, -20, 3, 19);
+    { const q = (u, v, h) => P1.at(u, v, h); pipe([q(-19, -1.4, 0.6), q(-19, -1.4, 5.4)], 0.6, { n: 18, co: '#C9D3DA', m: MAT.metal }, 10); rbox(frame(q(-19, -1.4, 6.4), [1, 0, 0], [0, 0, -1]), -3.2, -1.2, 3.2, 1.2, -1.2, 1.2, 0.9, { n: 18, co: '#E9ECEE' }, 3);
+      pipe([q(19, -1.4, 0.6), q(19, -1.4, 5.4)], 0.6, { n: 19, co: '#C9D3DA', m: MAT.metal }, 10); rbox(frame(q(19, -1.4, 6.6), [1, 0, 0], [0, 0, -1]), -3.4, -0.8, 3.4, 0.8, -1.8, 1.8, 0.7, { n: 19, co: '#E9ECEE' }, 3); }
+    plate(P1, -12.4, -20, 12.4, 3, 0, 0.8, 1, { n: 26, co: SUB }); { const F = frame([0, PY + 1.3, 0], [1, 0, 0], [0, 0, -1]); for (const u of [-6.4, 6.4]) { plate(F, u - 2.6, -7, u + 2.6, 0.6, 0, 0.4, 0.6, { n: 26, co: '#141B20' }, 2); pipe([F.at(u, -4, 0.3), F.at(u, -2.6, 3.2)], 0.55, { n: 26, co: '#C9D3DA', m: MAT.metal }, 10); rbox(frame(F.at(u, -2.3, 3.9), [1, 0, 0], [0, 0, -1]), -1.3, -0.8, 1.3, 0.8, -0.9, 0.9, 0.6, { n: 26, co: '#E9ECEE' }, 2); flat(F, [[u - 1.4, 1.4], [u + 1.4, 1.4], [u + 1.4, 2], [u - 1.4, 2]], 0.08, { n: 26, co: AMB, m: Lt }); } lathe(F, 0, -14, [[4, 0], [4, 0.5], [2.6, 0.7], [2.6, 2.4], [2.1, 2.9]], { n: 26, co: '#8E9CA5' }, 28); flat(F, [[-0.3, -14], [0.3, -14], [0.3, -11.7], [-0.3, -11.7]], 2.98, { n: 26, co: '#20292F' }); }
+    // the back of the pedestal: rudder trim, parking brake, transponder and a small printer
+    plate(P1, -24, -30.5, -1, -21.4, 0, 0.8, 0.8, { n: 16, co: SUB }); plate(P1, 1, -30.5, 24, -21.4, 0, 0.8, 0.8, { n: 21, co: SUB }); plate(P1, -24, -42, 24, -31.6, 0, 0.8, 0.8, { n: 16, co: '#4A5C67' });
+    { const F = frame([0, PY + 1.3, 0], [1, 0, 0], [0, 0, -1]); knob(F, -18, -26, 1.9, 2.4, 16); rbox(F, -10.4, -27.4, -4.4, -24.6, 0, 1.9, 0.8, { n: 16, co: '#C0473A' }, 2); plate(F, 3.4, -26, 11.6, -23.2, 0, 0.2, 0.3, { n: 21, co: BLK, m: Lt }, 1); for (let i = 0; i < 4; i++) flat(F, [[4.2 + i * 1.8, -25.5], [5.3 + i * 1.8, -25.5], [5.3 + i * 1.8, -23.7], [4.2 + i * 1.8, -23.7]], 0.3, { n: 21, co: GRN, m: Lt }); for (let i = 0; i < 4; i++) btn(F, 14.4 + i * 2.4, -24.6, 1.9, 1.7, 21); knob(F, 18, -28.2, 1, 1.4, 21); plate(F, -14, -38.6, 14, -34.4, 0, 0.15, 0.4, { n: 16, co: '#1A2228' }, 1); flat(F, [[-11, -36.8], [11, -36.8], [11, -41], [-11, -41]], 0.28, { n: 16, co: '#F3F0E8' }); }
+
+    // ---- the seats, with cushions, armrests and harness, on rails in the floor
     for (const s of [1, -1]) {
-      const m = (x) => (s > 0 ? x : 1000 - x);
-      bx(Math.min(m(100), m(236)), 250, Math.max(m(100), m(236)), 340, -100, 60, { n: 0, co: PANEL });
-      const ring = []; for (let i = 0; i < 12; i++) ring.push([m(200) + 12 * Math.cos(i * PI / 6), 249, -20 + 12 * Math.sin(i * PI / 6)]);
-      A(ring, { n: 22, co: '#22323D', ref: [m(200), 300, -20] }); bx(m(200) + 5 * s - 2, 241, m(200) + 5 * s + 2, 249, -29, -25, { n: 22, co: LIGHT });
-      bx(Math.min(m(156), m(160)), 210, Math.max(m(156), m(160)), 250, -62, -58, { n: 23, co: '#22323D' });
-      bx(Math.min(m(132), m(184)), 172, Math.max(m(132), m(184)), 210, -62, -57, { n: 23, co: '#22323D' });
-      A([[m(136), 176, -56.7], [m(180), 176, -56.7], [m(180), 206, -56.7], [m(136), 206, -56.7]], { n: 23, co: '#DCE6EA', nl: true });
+      const x = 55 * s, o = { n: 24, co: FAB }, fr = { n: 24, co: '#4B5A64' }, F = frame([x, FY, 0], [1, 0, 0], [0, 0, -1]);
+      for (const u of [-13, 13]) rbox(F, u - 1.6, -46, u + 1.6, 26, 0, 1.6, 0.5, { n: 24, co: '#9AA5AB', m: MAT.metal }, 1);
+      rbox(F, -16, -20, 16, 20, 1.8, 7, 2, fr); lathe(F, 0, 0, [[11, 7], [9, 10], [8, 14], [8, 25], [12, 28]], fr, 30); rbox(F, -20, -21, 20, 22, 27, 31.4, 2, fr);
+      cushion(soft([[-25, -42], [-24, -35.4], [-14, -33.6], [14, -36], [19, -37], [19, -43]], 4, 5), x - 22, x + 22, 3.4, o);
+      for (const u of [-1, 1]) cushion(soft([[-22, -40], [-19, -33.6], [12, -34], [16, -38], [14, -42], [-18, -42]], 4, 5), x + u * 19.5 - 4, x + u * 19.5 + 4, 2.6, { n: 24, co: FAB2 });
+      const bk = (d0, d1, y0, y1) => soft([[19 + (y0 + 36) * 0.2 - d0, y0], [19 + (y1 + 36) * 0.2 - d0, y1], [19 + (y1 + 36) * 0.2 + d1, y1], [19 + (y0 + 36) * 0.2 + d1, y0]], 5, 6);
+      cushion(bk(0, 8, -36, 28), x - 21, x + 21, 3.6, o); for (const u of [-1, 1]) cushion(bk(2.6, 5, -28, 20), x + u * 19 - 3.6, x + u * 19 + 3.6, 2.6, { n: 24, co: FAB2 }); cushion(bk(-6, 10.5, -34, 22), x - 17, x + 17, 2, fr);
+      cushion(bk(-0.5, 7.5, 32, 50), x - 12, x + 12, 3.4, { n: 24, co: FAB2 }); for (const u of [-6, 6]) pipe([[x + u, 26, 19 + 62 * 0.2 + 4], [x + u, 36, 19 + 72 * 0.2 + 4]], 0.8, { n: 24, co: '#C9D3DA', m: MAT.metal }, 10);
+      for (const u of [-1, 1]) { const ax = x + u * 25.6; cushion(soft([[-13, -14.6], [-14, -11.6], [18, -10.6], [22, -14.6]], 2, 5), ax - 2.6, ax + 2.6, 1.6, { n: 24, co: '#2A353D' }); pipe([[x + u * 20.4, -13.4, 26.5], [ax, -13.4, 24], [ax, -13.4, 19]], 1.2, fr, 10); }
+      // the harness: two straps over the back, two across the seat, one buckle
+      const zb = (y) => 19 + (y + 36) * 0.2 - 0.5, strap = (pts, w) => { for (let i = 1; i < pts.length; i++) { const [a, na] = pts[i - 1], [b, nb] = pts[i], sd = (p, q, n) => { const t = norm(cross(sub(b, a), n)); return [plus(p, t, w), plus(p, t, -w)]; }, A0 = sd(a, b, na), B0 = sd(b, a, nb); G([A0[0], A0[1], B0[1], B0[0]], { n: 24, co: '#C9B88A' }, na); } };
+      const nb = norm([0, 0.2, -1]); for (const u of [-1, 1]) { strap([26, 18, 8, -2, -12, -20, -26].map((y, i) => [[x + u * lerp(8, 2.2, Math.min(1, i / 5)), y, zb(y) - 0.2], nb]), 2.1); strap([[17.5, -32.9], [12, -32.8], [3.4, -31.9]].map(([d, y]) => [[x + u * d, y, 6], [0, 1, 0]]), 2.1); }
+      lathe(frame([x, -32.4, 6], [1, 0, 0], [0, 0, -1]), 0, 0, [[3.2, 0], [3.2, 1.2], [2.4, 1.8]], { n: 24, co: '#C0473A' }, 24);
+      // the rudder pedals ahead of the seat, hung from under the panel
+      for (const u of [-10, 10]) { const P0 = frame([x + u, -56, -90], [1, 0, 0], [0, 0.94, -0.34]); rbox(P0, -5, -8, 5, 8, -1.2, 1.2, 1, { n: 15, co: '#8E9CA5', m: MAT.metal }); for (let i = -2; i <= 2; i++) plate(P0, -4, i * 2.8 - 0.6, 4, i * 2.8 + 0.6, 1.2, 1.6, 0.4, { n: 15, co: '#1A2228' }, 1); pipe([P0.at(0, 5, -1), [x + u, -40, -98], [x + u, -26, -99]], 1.3, { n: 15, co: '#59666F', m: MAT.metal }, 10); }
+      pipe([[x - 16, -26, -99], [x + 16, -26, -99]], 1.5, { n: 15, co: '#59666F', m: MAT.metal }, 10);
     }
-    return done({ 1: NP(-186, -22, 1.02), 2: NP(-125, -60, 1.02), 3: NP(-198, 22, 1.03), 4: [560, 10, -60], 5: NP(-188, 0, 0.9), 6: [380, 112, -125], 7: [500, 122, -100],
-      8: [310, 122, -100], 9: [308, 170, -108], 10: [378, 170, -108], 11: [500, 170, -108], 12: [431, 159, -108], 13: [567, 184, -92], 14: [330, 210, -60],
-      15: [330, 302, -97], 16: [570, 300, -20], 17: [500, 206, -81], 18: [452, 208, -86], 19: [548, 208, -82], 20: [471, 241, -40], 21: [500, 253, 10],
-      22: [200, 245, -20], 23: [158, 191, -56], 24: [670, 236, 74] },
-      { home: { yaw: -0.5, pitch: 0.2 }, D: 2600, fw: 1080, fh: 600, narrow: { yaw: -0.4, pitch: 0.22, fw: 1050, fh: 900 } }, [0, 20, -100]);
+
+    // ---- the side consoles, cut to the wall, with the sidestick, tiller, oxygen mask box and a tablet
+    const CY = -20;
+    for (const s of [1, -1]) {
+      const R = []; for (let z = -66; z <= 66; z += 6) { const e = z === -66 || z === 66 ? 1 : 0, w = (y) => wall(z, y) - 1; R.push([[87 + e, FY], [87 + e, -50], [87 + e, CY - 2.4], [87.7 + e, CY - 0.7 - e], [89.4 + e, CY - e], [lerp(90, w(CY), 0.5), CY - e], [w(CY) - e, CY - e], [w(-34) - e, -34], [w(-48) - e, -48], [w(-62) - e, -62], [w(FY) - e, FY]].map(([x, y]) => [x * s, y, z])); }
+      loft(R, { n: 0, co: CONS }, true);
+      const F = frame([s * 98, CY, -24], [1, 0, 0], [0, 0, -1]);
+      plate(F, -8.6, -15, 8.6, 12, 0, 0.7, 2.4, { n: 14, co: SUB }); lathe(F, 0, 0, [[5.4, 0.7], [5, 1.5], [3.9, 2.2], [4, 2.8], [2.9, 3.4], [3, 4], [1.9, 4.8], [1.5, 6]], { n: 14, co: '#141B20' }, 24);
+      const g = (h, v, u) => F.at(-s * (u || 0), v, h); pipe([g(5, 0), g(8, 0.3), g(12, 0.9), g(16, 2.2), g(19.4, 4.4)], (t) => 1.6 + 0.75 * Math.sin(Math.min(1, t * 1.25) * PI) + (t > 0.7 ? (t - 0.7) * 1.6 : 0), { n: 14, co: '#2A343B' }, 18); lathe(frame(g(19.6, 3.4), [1, 0, 0], norm([0, 0.5, -1])), 0, 0, [[0.9, 0], [0.9, 1.3], [0.6, 1.6]], { n: 14, co: '#D0453A' }, 14); rbox(frame(g(16.2, 4.6), [1, 0, 0], [0, 0, -1]), -0.7, -0.7, 0.7, 0.9, -1.1, 1.1, 0.5, { n: 14, co: '#4B5A64' }, 2);
+      // a soft armrest beside the seat, behind the stick
+      cushion(soft([[-6, CY + 0.2], [-5, CY + 4.4], [18, CY + 5.2], [20, CY + 0.2]], 2.4, 5), Math.min(s * 91, s * 105), Math.max(s * 91, s * 105), 2.2, { n: 0, co: FAB2 });
+      lathe(frame([s * 110, CY, -52], [1, 0, 0], [0, 0, -1]), 0, 0, [[7, 0], [7, 0.5], [2, 0.8], [2, 2.4], [5.8, 2.5], [6.3, 3.1], [5.8, 3.8], [1.4, 4.2]], { n: 22, co: '#39454E' }, 32); lathe(frame([s * 110 - s * 3.8, CY + 3.8, -54.6], [1, 0, 0], [0, 0, -1]), 0, 0, [[0.7, 0], [0.7, 1.8], [1.5, 2.4], [1.7, 3.6], [1.1, 4.6]], { n: 22, co: '#E9ECEE' }, 16);
+      const B = frame([s * 122, CY, 34], [1, 0, 0], [0, 0, -1]); rbox(B, -13, -12, 13, 12, 0, 7, 1.6, { n: 28, co: '#5B6972' }, 3); plate(B, -11, -10, -0.4, 10, 7, 7.5, 0.8, { n: 28, co: '#8C999F' }); plate(B, 0.4, -10, 11, 10, 7, 7.5, 0.8, { n: 28, co: '#8C999F' }); plate(B, -3.4, -2.4, 3.4, 2.4, 7.5, 8, 0.7, { n: 28, co: '#D0453A' }); flat(B, [[-9.6, 6.6], [-3, 6.6], [-3, 7.6], [-9.6, 7.6]], 7.6, { n: 28, co: GRN, m: Lt });
+      // the tablet on an arm, turned towards the pilot
+      const E = frame([s * 124, 4, -44], norm([0.62, 0, 0.78 * s]), norm([-0.18 * s, 0.97, -0.14]));
+      pipe([[s * 130, CY - 0.4, -50], [s * 130, -10, -50.4], E.at(0, -2, -1)], 1.1, { n: 23, co: '#39454E', m: MAT.metal }, 12); lathe(frame([s * 130, CY, -50], [1, 0, 0], [0, 0, -1]), 0, 0, [[3.4, 0], [3.4, 0.8], [2, 1.4]], { n: 23, co: '#39454E' }, 18);
+      rbox(E, -13, -9.4, 13, 9.4, -0.9, 0.7, 0.8, { n: 23, co: '#1A2228' }, 3); plate(E, -11.8, -8.2, 11.8, 8.2, 0.7, 0.85, 0.5, { n: 23, co: '#EEF3F2', m: Lt }, 2);
+      { const l = (a, b, c, d, w, co, h) => { const n = Math.hypot(c - a, d - b), x = -(d - b) / n * w / 2, y = (c - a) / n * w / 2; flat(E, [[a + x, b + y], [c + x, d + y], [c - x, d - y], [a - x, b - y]], 0.95 + h * 0.08, { n: 23, co, m: Lt }); }; l(-11, 7.2, 11, 7.2, 1.2, '#2F6FA0', 0); l(-8, -6, 7, 3.6, 1.5, '#8C999F', 0); l(-9.4, -2.6, 6, 5, 0.6, '#C9B88A', 0); l(-3, -7, -5.4, -1, 0.6, '#C9B88A', 1); l(3, -7, 1, 0.2, 0.6, '#C9B88A', 1); l(-7, -5.4, 6, 3, 0.18, '#FFFFFF', 2); l(6, -5, 10, -5, 2.6, '#C9D3DA', 0); }
+    }
+
+    const sX = (n, x, y, z) => [x, y, z].map((v, i) => v * KS * (i === 1 ? -1 : 1)), pt = (p) => [p[0] * KS, -p[1] * KS, p[2] * KS], wp = (i, s) => pt(S(WIN[i].c[0], WIN[i].c[1] * s, -2));
+    return done({ 1: wp(0, 1), 2: wp(1, 1), 3: pt(plus(S(...ahead(36, 53)), [-72, 0, 0])), 4: pt(OH.at(22, 20, 2)), 5: sX(5, 0, 66, -70), 6: sX(6, 78, 26, -62), 7: pt(F1.at(0, 2, 2)), 8: sX(8, -36, 25, -60), 9: pt(MF.at(-66.5, 6, 3)), 10: pt(MF.at(-44.5, 6, 3)), 11: pt(MF.at(0, 9, 3)), 12: pt(MF.at(-22.5, 8, 3)),
+      13: pt(MF.at(22.5, -0.6, 12)), 14: sX(14, -98, -2, -28), 15: sX(15, -45, -54, -87), 16: sX(16, 27.6, -48, 10), 17: sX(17, 3.6, -5, -23), 18: sX(18, -19, -16, 1.4), 19: sX(19, 19, -16, 1.4), 20: sX(20, -13, -21, -56), 21: sX(21, 20, -21, -24), 22: sX(22, -110, -14, -54), 23: sX(23, -124, 5, -42),
+      24: sX(24, 55, 16, 30), 25: pt(MF.at(0, -13, 3)), 26: sX(26, 0, -19, 14), 27: sX(27, -55, -13, -52), 28: sX(28, 122, -11, 34), 29: pt(O1.at(0, -25, 4)), 30: sX(30, 12, -15, -18) },
+    { home: { yaw: -0.5, pitch: 0.24 }, D: 2600, fw: 1250, fh: 1010, narrow: { yaw: -0.35, pitch: 0.24, fw: 1040, fh: 1010 } }, [0, -14, -70]);
   }
 
   // ---------------- drawing: WebGL with a depth buffer, numbers and the part name on a 2D canvas above it
