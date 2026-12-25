@@ -2,6 +2,7 @@
 // Run: node tools/tests/fly.test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { record, file } from './fly.record.mjs';
 
 const src = fs.readFileSync(new URL('../game/fly.js', import.meta.url), 'utf8');
 const FLY0 = new Function('t', src + '; return FLY;')((x) => x), F = FLY0.sim;
@@ -317,6 +318,24 @@ for (const hz of [60, 90, 120, 144]) {
   const G = F.newState('runway'); for (let i = 0; i < 2 / F.STEP; i++) F.step(G, { thr: 0, auto: true }); ok(!G.touch && F.hear(G, 0, false).tyre < 0.01, 'standing still: no touchdown, no tyre noise');
   // dropped gently onto the runway: one touchdown
   const D = F.newState('runway'); D.p = [100, 1.5, 0]; D.v = [26, -0.6, 0]; D.flown = true; D.air = 1; for (let i = 0; i < 0.6 / F.STEP; i++) F.step(D, { thr: 0, auto: true }); ok(D.mode === 'fly' && D.touch === 1, 'one touchdown'); ok(F.hear(D, 0, false).tyre > 0.1, 'and the tyres are heard');
+}
+
+// The trainer flies exactly as recorded in fly.trainer.json, also after another aircraft has been flown; and another
+// aircraft uses its own numbers, exercises and links
+{
+  const FL = new Function('t', src + '; return FLY;')((x) => x), Q = FL.sim, want = JSON.parse(fs.readFileSync(file, 'utf8')), T = FL.PLANES.trainer;
+  const same = (when) => { const got = JSON.parse(JSON.stringify(record(Q))); for (const k in want) { n++; assert.deepEqual(got[k], want[k], `the trainer's recorded flight "${k}", ${when}`); } };
+  const is = (a, b, what) => { n++; assert.deepEqual(a, b, what); };
+  same('as it comes'); const v0 = Q.vstall(0);
+  is([FL.fromLink(), FL.fromLink('turn'), FL.fromLink('trainer', 'turn'), FL.fromLink('nothing')], [null, 'turn', 'turn', null].map((ex) => ({ plane: 'trainer', ex })), 'links to the trainer');
+  is([FL.fromLink('constructor'), FL.toLink('trainer', 'turn'), FL.toLink('trainer', null), FL.toLink(undefined, null)], [{ plane: 'trainer', ex: null }, '#fly/turn', '#fly', '#fly'], 'its links stay as they were');
+  // a made-up aircraft, twice as heavy, sitting higher, with one exercise
+  FL.PLANES.test = { ...T, id: 'test', m: 1500, W: 0, cg: 1.5, done: null, start: { ...T.start, V: 60, air: 500 }, ex: [T.ex[1]] };
+  is(FL.plane('nothing'), false, 'no such aircraft'); is(FL.plane('test'), true, 'the other aircraft'); is(FL.planeNow(), 'test', 'is the one flown');
+  near(Q.vstall(0) / v0, Math.SQRT2, 1e-9, 'twice the weight stalls √2 times as fast'); is(Q.EX.map((e) => e.id), ['pitch'], 'its own exercises'); is(FL.finished(), [], 'and none of them done yet');
+  const S = Q.newState('air'); near(Math.hypot(...S.v), 60, 1e-6, 'its own speed'); near(S.p[1], 500, 1e-6, 'its own height'); near(Q.newState('runway').p[1], 1.5, 1e-9, 'its own height on the wheels');
+  is([FL.fromLink('test', 'pitch'), FL.fromLink('test', 'turn'), FL.toLink('test', 'pitch'), FL.toLink('test')], [{ plane: 'test', ex: 'pitch' }, { plane: 'test', ex: null }, '#fly/test/pitch', '#fly/test'], 'links to it');
+  is(FL.plane('trainer'), true, 'back to the trainer'); same('after another aircraft');
 }
 
 console.log(`fly: ${n} checks passed`);

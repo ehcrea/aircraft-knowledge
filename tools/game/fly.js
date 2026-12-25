@@ -21,9 +21,13 @@ const FLY = ((t) => {
   const unrot = (q, v) => rot([q[0], -q[1], -q[2], -q[3]], v);
   const qaxis = (ax, a) => { const s = Math.sin(a / 2); return [Math.cos(a / 2), ax[0] * s, ax[1] * s, ax[2] * s]; };
 
-  // ---------------- the trainer: typical values for a two-seat trainer, not the data of any one type
-  const G = 9.81;
-  const P = {
+  // ---------------- the aircraft. Each has its own set: how it flies, how it sits on its wheels, where a flight starts, where
+  // the cameras stand, and (added further down) its models, exercises and autopilot. P is the set of the one being flown.
+  const G = 9.81, PLANES = {};
+  // the trainer: typical values for a two-seat trainer, not the data of any one type. fly.trainer.json holds its recorded
+  // flights: a change made for another aircraft must not alter them
+  PLANES.trainer = {
+    id: 'trainer',
     m: 750, S: 15, b: 10.2, e: 0.75, cd0: 0.045, a: 4.8,
     // per flap setting (up, take-off, landing): C_L at zero angle of attack, stall angle, extra drag
     cl0: [0.15, 0.32, 0.5], as: [0.262, 0.255, 0.244], cdf: [0, 0.012, 0.045], aneg: -0.2,
@@ -34,8 +38,28 @@ const FLY = ((t) => {
     // wheels and strike points, body metres from the centre of gravity
     mains: [[-0.70, -1.18, 1.38], [-0.70, -1.18, -1.38]], nose: [1.54, -1.18, 0], skid: [-5.53, -0.09, 0], k: 40000, c: 3000,
     strike: [[[-0.14, 0.82, 5.19], 'wing'], [[-0.14, 0.82, -5.19], 'wing'], [[2.23, -1.02, 0], 'prop'], [[0.6, -0.5, 0], 'belly']],
+    cg: 1.124, // height of the centre of gravity, standing on its wheels (m)
+    // the wheels: grip along and across (N per m/s, up to a share of the load), rolling drag, brakes, nose-wheel steering
+    // (rad), and the fastest touchdown they take (m/s)
+    tyre: { along: 3000, across: 8000, roll: 0.06, brake: 0.45, steer: 0.35, hard: 3.2 },
+    side: 0.6, // side force from sideslip
+    // turning, in rad/s²: the tail's pull to the angle of attack asked for, and its damping; how quickly it takes up a roll,
+    // and the dihedral; the fin, the rudder, the ailerons' adverse yaw, and the yaw damping
+    turn: { tail: 20, tailD: 6, tailD0: 0.5, roll: 5, dihedral: 2, fin: 6, rudder: 1.5, adverse: 0.4, yawD: 2, yawD0: 0.3 },
+    rate: { stick: 6, flaps: 0.5, thr: 1.5 }, // how quickly the surfaces, flaps and throttle follow the controls (per s)
+    spin: [55, 6], // the propeller's turning, with power and without
+    // speeds (m/s) in the air and on the approach, the approach's throttle and path (rad), and heights (m)
+    start: { V: 41.2, app: 33.4, appThr: 0.45, path: -0.05, air: 300, final: 150, high: 600, mist: 240 },
+    kts: { taxi: 45, rotate: 50 }, // where the hints on the runway change (kt)
+    sound: { air: 60, rpm: 45 }, // the speeds (m/s) that set the rush of air and the engine's pitch
+    // the cameras: the pilot's eyes (with the 3D cockpit, and without), how far behind and above, to the side, and high
+    // behind; and the speed at which the view from behind is neither wide nor narrow
+    cam: { eye: [-0.1, 0.54, -0.21], eye2: [-0.05, 0.47, -0.21], back: 13, up: 3.6, side: 24, far: 34, farUp: 9, V: 41 },
+    move: [0.38, 0.33, 0.45, 0.28], // how far the elevator, ailerons, rudder and flaps turn as drawn (rad)
   };
-  P.W = P.m * G; P.AR = P.b * P.b / P.S; P.k2 = 1 / (Math.PI * P.e * P.AR);
+  let P = PLANES.trainer;
+  const derive = (Q) => { Q.W = Q.m * G; Q.AR = Q.b * Q.b / Q.S; Q.k2 = 1 / (Math.PI * Q.e * Q.AR); return Q; };
+  derive(P);
   // the ICAO standard atmosphere, as in the app's PHYS.rho
   const rho = (h) => { if (h <= 11000) { const T = 288.15 - 0.0065 * h; return 1.225 * Math.pow(T / 288.15, 4.25588); } return 0.36392 * Math.exp(-(h - 11000) / 6341.62); };
   const clmax = (f) => P.cl0[f] + P.a * P.as[f];
@@ -160,15 +184,15 @@ const FLY = ((t) => {
   // the control surfaces as they are (el, ai, ru, fl), the throttle, the time; mode 'fly' or 'stopped' with why.
   // wind: { from, kt, gust } or none. 'mist' is a long final approach, off to the right of the centre line.
   function newState(where, wind) {
-    const S = { p: [0, 1.124, 0], v: [0, 0, 0], q: [1, 0, 0, 0], w: [0, 0, 0], el: 0, ai: 0, ru: 0, fl: 0, thr: 0, t: 0, mode: 'fly', why: '', prop: 0,
+    const S = { p: [0, P.cg, 0], v: [0, 0, 0], q: [1, 0, 0, 0], w: [0, 0, 0], el: 0, ai: 0, ru: 0, fl: 0, thr: 0, t: 0, mode: 'fly', why: '', prop: 0,
       al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0, wind: wind && (wind.kt > 0 || wind.gust > 0) ? Object.assign({ gust: 0 }, wind) : null, wt0: -99, wv: [0, 0, 0] };
     if (where === 'air' || where === 'final' || where === 'high' || where === 'mist') {
-      const app = where === 'final' || where === 'mist', h = where === 'final' ? 150 : where === 'mist' ? 240 : where === 'high' ? 600 : 300;
+      const app = where === 'final' || where === 'mist', B = P.start, h = B[where];
       const x = where === 'final' ? -2700 : where === 'mist' ? -4200 : -1500;
-      const V = app ? 33.4 : 41.2, a = trimAlpha(V, app ? 2 : 0, h);
-      S.p = [x, h, where === 'mist' ? 150 : 0]; S.v = [V * Math.cos(app ? -0.05 : 0), V * Math.sin(app ? -0.05 : 0), 0];
-      S.q = qaxis([0, 0, 1], a + (app ? -0.05 : 0)); S.fl = app ? 2 : 0;
-      S.thr = app ? 0.45 : trimThrottle(V, 0, h);
+      const V = app ? B.app : B.V, a = trimAlpha(V, app ? 2 : 0, h);
+      S.p = [x, h, where === 'mist' ? 150 : 0]; S.v = [V * Math.cos(app ? B.path : 0), V * Math.sin(app ? B.path : 0), 0];
+      S.q = qaxis([0, 0, 1], a + (app ? B.path : 0)); S.fl = app ? 2 : 0;
+      S.thr = app ? B.appThr : trimThrottle(V, 0, h);
       if (S.wind) S.v = add(S.v, S.wv = windAt(S, h - ground(x, S.p[2])));
     }
     return S;
@@ -185,13 +209,13 @@ const FLY = ((t) => {
   const STEP = 1 / 120;
   // C: the controls, each -1..1 (pitch up, roll right, yaw right) and thr 0..1, flaps 0..2, brake, auto (auto-rudder)
   function step(S, C) {
-    const dt = STEP;
+    const dt = STEP, Y = P.tyre, A = P.turn, Q = P.rate;
     S.t += dt;
     if (S.mode !== 'fly') return S;
     // the control surfaces follow the controls quickly but not at once; the flaps take about four seconds
     const toward = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
-    S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), 6); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), 6);
-    S.fl = toward(S.fl, clamp(C.flaps || 0, 0, 2), 0.5); S.thr = toward(S.thr, clamp(C.thr || 0, 0, 1), 1.5);
+    S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), Q.stick); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), Q.stick);
+    S.fl = toward(S.fl, clamp(C.flaps || 0, 0, 2), Q.flaps); S.thr = toward(S.thr, clamp(C.thr || 0, 0, 1), Q.thr);
     // the plane flies through the air: its airspeed, angle of attack and sideslip come from its velocity less the wind's
     const windy = S.wind || S.wold, wv = S.wv = windy ? windAt(S, S.p[1] - ground(S.p[0], S.p[2])) : [0, 0, 0];
     const vb = unrot(S.q, windy ? sub(S.v, wv) : S.v), V = len(vb), h = S.p[1], r0 = rho(h);
@@ -206,23 +230,23 @@ const FLY = ((t) => {
       const f0 = rot(S.q, [1, 0, 0]), hd = Math.atan2(f0[0], -f0[2]);
       if (S.h0 == null || Math.abs(C.yaw || 0) > 0.05) S.h0 = hd;
       rudAuto = C.auto ? 6 * S.w[1] - 2 * Math.asin(Math.sin(hd - S.h0)) : 0;
-    } else { S.h0 = null; rudAuto = C.auto && qn > 0.05 ? 0.27 * S.ai + 4 * be + (2 * sq + 0.3) * -S.w[1] / (1.5 * qn) : 0; }
-    S.ru = toward(S.ru, clamp((C.yaw || 0) + rudAuto, -1, 1), 6);
+    } else { S.h0 = null; rudAuto = C.auto && qn > 0.05 ? 0.27 * S.ai + 4 * be + (A.yawD * sq + A.yawD0) * -S.w[1] / (A.rudder * qn) : 0; }
+    S.ru = toward(S.ru, clamp((C.yaw || 0) + rudAuto, -1, 1), Q.stick);
     // forces in the body frame: lift across the airflow, drag along it, a side force from sideslip, thrust forward
     const K = coef(al, S.fl);
     let Fb = [thrust(S.thr, V), 0, 0];
     if (V > 0.5) {
       const vh = mul(vb, 1 / V), liftDir = norm(cross([0, 0, 1], vh));
       Fb = add(Fb, add(mul(liftDir, qbar * P.S * K.cl), mul(vh, -qbar * P.S * K.cd)));
-      Fb = add(Fb, [0, 0, -qbar * P.S * 0.6 * be]);
+      Fb = add(Fb, [0, 0, -qbar * P.S * P.side * be]);
     }
     // turning: the tail turns the nose towards the angle of attack the elevator asks for, the ailerons set a roll rate,
     // the fin turns the nose into the airflow; each is weaker at low speed. Accelerations in rad/s².
     const acmd = P.a0 + (S.el > 0 ? P.eUp : P.eDown) * S.el;
-    const accPitch = 20 * qn * (acmd - al) - (6 * sq + 0.5) * S.w[2];
-    const accRoll = (S.ai * P.roll * Math.min(1, Math.pow(qn, 0.7)) - S.w[0]) * 5 * Math.min(1, sq) - 2 * qn * be;
+    const accPitch = A.tail * qn * (acmd - al) - (A.tailD * sq + A.tailD0) * S.w[2];
+    const accRoll = (S.ai * P.roll * Math.min(1, Math.pow(qn, 0.7)) - S.w[0]) * A.roll * Math.min(1, sq) - A.dihedral * qn * be;
     const yawR = -S.w[1]; // yaw rate, nose right positive
-    const accYawR = 6 * qn * be + 1.5 * qn * S.ru - 0.4 * qn * S.ai - (2 * sq + 0.3) * yawR;
+    const accYawR = A.fin * qn * be + A.rudder * qn * S.ru - A.adverse * qn * S.ai - (A.yawD * sq + A.yawD0) * yawR;
     let Mb = [accRoll * P.I[0], -accYawR * P.I[1], accPitch * P.I[2]];
     // gravity and the wheels, in the world frame
     let F = add(rot(S.q, Fb), [0, -P.W, 0]);
@@ -232,17 +256,17 @@ const FLY = ((t) => {
       const pw = add(S.p, rot(S.q, r)), hg = ground(pw[0], pw[2]), pen = hg - pw[1];
       if (pen <= 0) return;
       const vp = add(S.v, rot(S.q, cross(S.w, r)));
-      if (S.v[1] < -3.2 && !isSkid) { stop(S, 'hard'); return; }
+      if (S.v[1] < -Y.hard && !isSkid) { stop(S, 'hard'); return; }
       if (isSkid) S.tail = S.t;
       const N = Math.max(0, P.k * pen - P.c * vp[1]);
-      const st = isNose ? 0.35 * S.ru : 0, fb = rot(S.q, [Math.cos(st), 0, Math.sin(st)]);
+      const st = isNose ? Y.steer * S.ru : 0, fb = rot(S.q, [Math.cos(st), 0, Math.sin(st)]);
       const fw = norm([fb[0], 0, fb[2]]), lw = cross(fw, up);
-      const vl = dot(vp, fw), vs = dot(vp, lw), mu = isSkid ? 0.5 : 0.06 + (!isNose && C.brake ? 0.45 : 0);
-      const Fl = -clamp(vl * 3000, -mu * N, mu * N), Fs = -clamp(vs * 8000, -0.8 * N, 0.8 * N);
+      const vl = dot(vp, fw), vs = dot(vp, lw), mu = isSkid ? 0.5 : Y.roll + (!isNose && C.brake ? Y.brake : 0);
+      const Fl = -clamp(vl * Y.along, -mu * N, mu * N), Fs = -clamp(vs * Y.across, -0.8 * N, 0.8 * N);
       const Fw = add(mul(up, N), add(mul(fw, Fl), mul(lw, Fs)));
       F = add(F, Fw); Mb = add(Mb, cross(r, unrot(S.q, Fw))); if (!isSkid) wheels++;
     };
-    P.mains.forEach((r) => wheel(r, false)); wheel(P.nose, true); wheel(P.skid, false, true);
+    P.mains.forEach((r) => wheel(r, false)); if (P.nose) wheel(P.nose, true); if (P.skid) wheel(P.skid, false, true);
     if (S.mode !== 'fly') return S;
     for (const [r, what] of P.strike) { const pw = add(S.p, rot(S.q, r)); if (pw[1] < ground(pw[0], pw[2])) { stop(S, what); return S; } }
     // integrate: velocity, then position (semi-implicit Euler); rates, then attitude
@@ -251,7 +275,7 @@ const FLY = ((t) => {
     S.w = [S.w[0] + Mb[0] / P.I[0] * dt, S.w[1] + Mb[1] / P.I[1] * dt, S.w[2] + Mb[2] / P.I[2] * dt];
     const dq = qmul(S.q, [0, S.w[0], S.w[1], S.w[2]]);
     S.q = S.q.map((v, i) => v + 0.5 * dq[i] * dt); const ql = Math.hypot(...S.q); S.q = S.q.map((v) => v / ql);
-    S.prop += (S.thr * 55 + (V > 3 ? 6 : 0)) * dt;
+    S.prop += (S.thr * P.spin[0] + (V > 3 ? P.spin[1] : 0)) * dt;
     // a touchdown: the wheels meet the ground after a moment in the air (a count, and how fast it was rolling)
     if (!wheels) S.air = (S.air || 0) + dt; else { if (S.air > 0.25 && S.flown && V > 8) { S.touch = (S.touch || 0) + 1; S.touchV = V; } S.air = 0; }
     S.al = al; S.be = be; S.V = V; S.wheels = wheels; S.stall = wheels === 0 && al > K.as - 0.035;
@@ -309,8 +333,8 @@ const FLY = ((t) => {
   // what one hears, as levels (0 to about 1) and pitches: the engine, the air rushing past (louder and brighter with
   // airspeed, and in a sideslip), the shaking near the stall, the tyres on the ground, rain, and the stall horn
   function hear(S, rain, off) {
-    const V = S.V || 0, a = clamp(V / 60, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
-    return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / 45, 0, 1.2), eng: off ? 0.006 : 0.03 + 0.05 * S.thr,
+    const V = S.V || 0, a = clamp(V / P.sound.air, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
+    return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / P.sound.rpm, 0, 1.2), eng: off ? 0.006 : 0.03 + 0.05 * S.thr,
       wind: 0.34 * Math.pow(a, 1.6) * (1 + 0.5 * slip), body: 260 + 900 * a * a, air: 900 + 1500 * a, hiss: 0.05 + 0.4 * a * a + 0.15 * slip,
       shake: 0.5 * buffet(S), tyre: 0.3 * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: 90 + 6 * gs, rain: 0.05 * (rain || 0), horn: S.stall ? 0.035 : 0 };
   }
@@ -321,8 +345,8 @@ const FLY = ((t) => {
     if (r.ground) {
       if (gv < 1 && thr < 0.1) return 'still';
       if (C.brake && gv > 1) return 'braking';
-      if (xw && gv > 3 && kt < 45) return xw > 0 ? 'xgL' : 'xgR';
-      if (thr > 0.5) return kt < 50 ? 'roll' : 'rotate';
+      if (xw && gv > 3 && kt < P.kts.taxi) return xw > 0 ? 'xgL' : 'xgR';
+      if (thr > 0.5) return kt < P.kts.rotate ? 'roll' : 'rotate';
       return 'taxi';
     }
     if (r.stall) return null;
@@ -363,7 +387,7 @@ const FLY = ((t) => {
   // A step's check gets the state S, the controls C, read(S) as r, and m, the exercise's own memory.
   const held = (m, k, ok, t, secs) => { if (!ok) { m[k] = null; return false; } if (m[k] == null) m[k] = t; return t - m[k] >= secs; };
   const onRunway = (S) => S.p[0] > -60 && S.p[0] < 840 && Math.abs(S.p[2]) < 16;
-  const EX = [
+  PLANES.trainer.ex = [
     { id: 'takeoff', start: 'runway', link: ['phases', 2], steps: [
       (S, C) => C.thr > 0.9,
       (S, C, r) => !r.ground && r.h > 3,
@@ -411,7 +435,8 @@ const FLY = ((t) => {
       (S, C, r, m) => { const path = (40 - S.p[0]) * Math.tan(3 * Math.PI / 180); return held(m, 'gp', S.p[0] < -500 && Math.abs(S.p[2]) < 40 && Math.abs(r.h - path) < Math.max(15, 0.25 * path) && r.vs < 0, S.t, 5); },
       (S, C, r) => r.ground && r.gs < 2 && onRunway(S)] },
   ];
-  const exNew = (id) => ({ id, def: EX.find((e) => e.id === id), i: 0, done: false, m: {}, hdg: null });
+  const exOf = (id) => P.ex.find((e) => e.id === id);
+  const exNew = (id) => ({ id, def: exOf(id), i: 0, done: false, m: {}, hdg: null });
   // check the current step; returns true when a step was just done
   function exCheck(X, S, C) {
     if (!X || X.done || S.mode !== 'fly') return false;
@@ -424,7 +449,8 @@ const FLY = ((t) => {
   }
   // ---------------- "Show me": a pilot that flies each exercise through the same controls as the user. fly() moves the
   // controls C towards what pilot() wants, no faster than the keys do, so one can follow what the hands are doing.
-  function pilot(S, X) {
+  const pilot = (S, X) => P.pilot(S, X);
+  PLANES.trainer.pilot = function (S, X) {
     const r = read(S), m = X.p || (X.p = {}), i = X.i, id = X.id, cl = (v, a = -1, b = 1) => clamp(v, a, b), T3 = Math.tan(3 * Math.PI / 180);
     const trim = () => { const a = trimAlpha(Math.max(S.V, 20), S.fl, S.p[1]) / Math.max(0.3, Math.cos(r.bank)); return (a - P.a0) / (a > P.a0 ? P.eUp : P.eDown); };
     // hold a vertical speed, or an airspeed; bank; fly a heading or a track; and keep to the line of runway 09
@@ -466,13 +492,13 @@ const FLY = ((t) => {
         return { thr: 0, flaps: r.h < 30 ? 2 : m.f || 0, roll: line(0.45), pitch: spd(65) }; }
     }
     return {};
-  }
+  };
   function fly(S, X, C, dt) {
     const go = (v, to, k) => v + clamp(to - v, -k * dt, k * dt), W = S.t < 1.5 ? { thr: S.thr, pitch: S.wheels ? 0 : pilot(S, X).pitch, flaps: C.flaps } : pilot(S, X);
     C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
     C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; C.brake = !!W.brake; return C;
   }
-  const sim = { between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), P, G, KT, STEP, what, windAt, adiff, EX, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  const sim = { between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -1270,7 +1296,7 @@ const FLY = ((t) => {
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
     touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, intro: true, what: { key: null, cand: null, since: 0 }, el: {},
-    cdr: [0, 0], wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: new Set(), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
+    cdr: [0, 0], wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: (P.done = new Set()), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
@@ -1301,13 +1327,6 @@ const FLY = ((t) => {
     // the ground pattern needs full precision in the fragment shader: some phones only have medium
     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), high = !!(hp && hp.precision > 0);
     const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return [b, arr.length / NF]; };
-    const pm = planeHD();
-    // the spinning propeller's disc, in the plane's own coordinates
-    const disc = [];
-    if (pm.prop) {
-      const { c, a, r } = pm.prop, u = norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(a, u), at2 = (k) => add(c, add(mul(u, r * Math.cos(k / 60 * 2 * Math.PI)), mul(v, r * Math.sin(k / 60 * 2 * Math.PI))));
-      for (let k = 0; k < 60; k++) for (const P0 of [c, at2(k), at2(k + 1)]) disc.push(...P0, ...a, 60, 64, 70, 60, 64, 70, 0, 0, 0, 0, 0, 0, 0);
-    }
     // the trees' own meshes and, per tree, position and size, then tint and stretch: 8 floats an instance
     let tr = null;
     if (inst) {
@@ -1352,7 +1371,22 @@ const FLY = ((t) => {
       for (const [k2, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k2, v);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([40, 46, 51, 255]));
       ck = { tp, a: gl.getAttribLocation(tp, 'p'), uv: gl.getAttribLocation(tp, 'uv'), u: { VP: gl.getUniformLocation(tp, 'VP'), Mo: gl.getUniformLocation(tp, 'Mo'), tx: gl.getUniformLocation(tp, 'tx'), lt: gl.getUniformLocation(tp, 'lt') },
-        cvs, c: cvs.getContext('2d'), tx, qb, n: 0, ext: mk(planeHD({ ck: true }).tri), cabin: mk(cockpitMesh()), yoke: mk(yokeMesh()), thr: mk(knobMesh('thr')), mix: mk(knobMesh('mix')), flap: mk(knobMesh('flap')) };
+        cvs, c: cvs.getContext('2d'), tx, qb, n: 0, drawn: false };
+    }
+    const R = { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends: null, shTx, sock: mk(sockMesh()), cloudKey: '', world: mk(wm), cast: wm.casters && wm.casters.length ? mk(wm.casters) : null, gr, plane: null, lines: null, disc: null, ck, mk, park: null, own: [] };
+    // the two trainers on the apron keep their mesh, whichever aircraft is flown
+    const tm = PLANES.trainer.model(); R.park = mk(tm.tri); loadPlane(R, P === PLANES.trainer && tm); return R;
+  }
+  // the meshes of the aircraft being flown: outside, edge lines, propeller disc and cockpit. The last one's are released first.
+  function loadPlane(R, made) {
+    const { gl } = R, trainer = P === PLANES.trainer, mk = (arr) => { const b = R.mk(arr); R.own.push(b[0]); return b; };
+    R.own.forEach((b) => gl.deleteBuffer(b)); R.own = [];
+    const pm = made || P.model();
+    // the spinning propeller's disc, in the plane's own coordinates
+    const disc = [];
+    if (pm.prop) {
+      const { c, a, r } = pm.prop, u = norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(a, u), at2 = (k) => add(c, add(mul(u, r * Math.cos(k / 60 * 2 * Math.PI)), mul(v, r * Math.sin(k / 60 * 2 * Math.PI))));
+      for (let k = 0; k < 60; k++) for (const P0 of [c, at2(k), at2(k + 1)]) disc.push(...P0, ...a, 60, 64, 70, 60, 64, 70, 0, 0, 0, 0, 0, 0, 0);
     }
     // where the plane's lights are, from its own shape: the wingtips, the tail and the top of the fin
     const ends = { L: null, R: null, T: null, B: null };
@@ -1361,8 +1395,11 @@ const FLY = ((t) => {
       if (!ends.L || q[2] < ends.L[2]) ends.L = q; if (!ends.R || q[2] > ends.R[2]) ends.R = q;
       if (!ends.T || q[0] < ends.T[0]) ends.T = q; if (!ends.B || q[1] > ends.B[1]) ends.B = q;
     }
-    return { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends, shTx, sock: mk(sockMesh()), cloudKey: '', world: mk(wm), cast: wm.casters && wm.casters.length ? mk(wm.casters) : null, gr, plane: mk(pm.tri), lines: mk(pm.lines), disc: mk(disc), ck };
+    R.plane = trainer ? R.park : mk(pm.tri); R.lines = mk(pm.lines); R.disc = mk(disc); R.ends = ends; R.id = P.id;
+    if (R.ck) { const K = P.cockpit(); R.ck.drawn = false; for (const k in K) R.ck[k] = mk(K[k]); }
   }
+  PLANES.trainer.model = planeHD;
+  PLANES.trainer.cockpit = () => ({ ext: planeHD({ ck: true }).tri, cabin: cockpitMesh(), yoke: yokeMesh(), thr: knobMesh('thr'), mix: knobMesh('mix'), flap: knobMesh('flap') });
   // the cockpit, drawn instead of the plane in the cockpit view on Medium and High
   const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
   const m3 = (a, b) => { const o = new Array(9).fill(0); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) o[j * 3 + i] += a[k * 3 + i] * b[j * 3 + k]; return o; };
@@ -1403,20 +1440,20 @@ const FLY = ((t) => {
   const ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], ID3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   function camera(S, dt) {
     const f = rot(S.q, [1, 0, 0]), fh = norm([f[0], 0, f[2]]), side = cross(fh, [0, 1, 0]);
-    let want, at;
+    const N = P.cam; let want, at;
     // a fixed look at the plane from an offset (metres), for checking the model with ?flydebug
     if (G0.look) { const eye = add(S.p, G0.look); return { eye, at: S.p, up: [0, 1, 0] }; }
     if (G0.cam === 1) {
       // the left seat: the pilot's eyes, fixed to the plane, looking a little down over the nose
-      const eye = add(S.p, rot(S.q, G0.ck3 ? [-0.1, 0.54, -0.21] : [-0.05, 0.47, -0.21])); G0.eye = null;
+      const eye = add(S.p, rot(S.q, G0.ck3 ? N.eye : N.eye2)); G0.eye = null;
       const j = jolt(S); return { eye, at: add(eye, rot(S.q, [10, (G0.ck3 ? -1.5 : -0.6) + j[1] * 0.08, j[0] * 0.05])), up: rot(S.q, [0, 1, 0]), cockpit: true };
     }
-    if (G0.cam === 2) { want = add(S.p, add(mul(side, -24), [0, 3, 0])); at = add(S.p, mul(fh, 2)); }
-    else if (G0.cam === 3) { want = add(S.p, add(mul(fh, -34), [0, 9, 0])); at = add(S.p, mul(fh, 8)); }
+    if (G0.cam === 2) { want = add(S.p, add(mul(side, -N.side), [0, N.side / 8, 0])); at = add(S.p, mul(fh, 2)); }
+    else if (G0.cam === 3) { want = add(S.p, add(mul(fh, -N.far), [0, N.farUp, 0])); at = add(S.p, mul(fh, 8)); }
     else {
       // from behind; on the way in to land it rises a little, so the runway shows above the plane
       const u = G0.apUp = (G0.apUp || 0) + ((G0.apOn ? 1 : 0) - (G0.apUp || 0)) * (1 - Math.exp(-dt * 0.8));
-      want = add(S.p, add(mul(fh, -13), [0, 3.6 + 2.6 * u - f[1] * 4, 0])); at = add(S.p, add(mul(fh, 5), [0, 1 + 1.8 * u, 0]));
+      want = add(S.p, add(mul(fh, -N.back), [0, N.up + 2.6 * u - f[1] * 4, 0])); at = add(S.p, add(mul(fh, 5), [0, 1 + 1.8 * u, 0]));
     }
     // the camera trails the point it wants by an exact solution for a point that moves evenly during the frame, so the
     // distance to the plane stays the same at any frame rate and when frames take unequal time
@@ -1429,7 +1466,7 @@ const FLY = ((t) => {
     if (STILL || G0.cam !== 0) return { eye: G0.eye, at, up: [0, 1, 0] };
     const bank = Math.asin(clamp(-rot(S.q, [0, 0, 1])[1], -1, 1)), e = (k) => 1 - Math.exp(-(dt || 0) * k), j = jolt(S);
     G0.lean = (G0.lean || 0) + (Math.sin(bank) * 0.22 - (G0.lean || 0)) * e(3);
-    G0.wide = (G0.wide || 0) + (clamp((S.V - 41) * 0.006, -0.05, 0.14) - (G0.wide || 0)) * e(1.2);
+    G0.wide = (G0.wide || 0) + (clamp((S.V - N.V) * 0.006, -0.05, 0.14) - (G0.wide || 0)) * e(1.2);
     const a = G0.lean + j[0] * 0.004;
     return { eye: add(G0.eye, [0, j[1] * 0.05, 0]), at, up: add(mul([0, 1, 0], Math.cos(a)), mul(side, Math.sin(a))), wide: G0.wide };
   }
@@ -1499,7 +1536,7 @@ const FLY = ((t) => {
   }
   // grass tufts beside the runways (High), swaying in the wind
   function drawGrass(R, S) {
-    if (!R.gr) return; const { gl, un } = R, Wd = (G0.ex && EX.find((e) => e.id === G0.ex.id) || {}).wind || WX[G0.wx].wind;
+    if (!R.gr) return; const { gl, un } = R, Wd = (G0.ex && exOf(G0.ex.id) || {}).wind || WX[G0.wx].wind;
     const to = Wd ? (Wd.from + 180) * Math.PI / 180 : 0.8, kt = Wd ? Wd.kt : 3, k = 0.05 + kt / 20 * 0.3, t = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
     gl.uniform4fv(un.gw, [STILL ? 0 : t * (0.6 + kt / 15), Math.sin(to) * k, -Math.cos(to) * k, 0.5]); drawInst(R, [R.gr], R.gr.n, R.gr.n); gl.uniform4fv(un.gw, [0, 0, 0, 0]);
   }
@@ -1734,8 +1771,8 @@ const FLY = ((t) => {
     // two trainers parked on the apron, nose to the runway, their propellers still
     if (L.lines) {
       gl.uniform1f(un.spec, 0.35);
-      for (const x of [250, 295]) { if (len(sub([x, 1, -80], C.eye)) > 2500) continue; gl.uniformMatrix4fv(un.Mo, false, [0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, x, 1.124, -80, 1]); gl.uniformMatrix3fv(un.Nm, false, [0, 0, 1, 0, 1, 0, -1, 0, 0]);
-        bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]); }
+      for (const x of [250, 295]) { if (len(sub([x, 1, -80], C.eye)) > 2500) continue; gl.uniformMatrix4fv(un.Mo, false, [0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, x, PLANES.trainer.cg, -80, 1]); gl.uniformMatrix3fv(un.Nm, false, [0, 0, 1, 0, 1, 0, -1, 0, 0]);
+        bind(R, R.park); gl.drawArrays(gl.TRIANGLES, 0, R.park[1]); }
       gl.uniform1f(un.spec, 0); gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     }
     // the sky after the world, at the far end of the depth range, so only the pixels nothing covers are worked out: each pixel's ray from the camera's forward, right and up directions
@@ -1752,7 +1789,7 @@ const FLY = ((t) => {
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
     const Mx = model(S), gy = ground(S.p[0], S.p[2]), ht = S.p[1] - gy;
-    gl.uniform4fv(un.df, [-S.el * 0.38, S.ai * 0.33, S.ru * 0.45, S.fl * 0.28]); gl.uniform1f(un.pa, S.prop); gl.uniform1f(un.pb, C.cockpit && S.thr > 0.2 ? 1 : 0);
+    gl.uniform4fv(un.df, [-S.el * P.move[0], S.ai * P.move[1], S.ru * P.move[2], S.fl * P.move[3]]); gl.uniform1f(un.pa, S.prop); gl.uniform1f(un.pb, C.cockpit && S.thr > 0.2 ? 1 : 0);
     if (ht < 200 && !C.cockpit) {
       // a low sun is held at 12° here, so the shadow does not stretch away to nothing
       const sy = Math.max(SUNd[1], 0.2), g = gy + 0.15, kx = SUNd[0] / sy, kz = SUNd[2] / sy;
@@ -2317,7 +2354,7 @@ const FLY = ((t) => {
   const goNow = () => { const X = G0.ex; return G0.S && G0.S.mode === 'stopped' ? 'again' : X && X.done ? (G0.demo || X.shown ? 'try' : 'next') : null; };
   function goOn() {
     const g = goNow(), X = G0.ex; if (!g) return;
-    if (g === 'next') exercise(EX[(EX.findIndex((e) => e.id === X.id) + 1) % EX.length].id); else restart();
+    if (g === 'next') exercise(P.ex[(P.ex.findIndex((e) => e.id === X.id) + 1) % P.ex.length].id); else restart();
     if (G0.cv) G0.cv.focus({ preventScroll: true });
   }
   function restart() {
@@ -2331,8 +2368,20 @@ const FLY = ((t) => {
     let st = document.getElementById('fly-size'); if (!st) { st = document.createElement('style'); st.id = 'fly-size'; document.head.appendChild(st); }
     st.textContent = hh ? 'canvas[data-fly]{height:' + hh + ' !important}' : '';
   }
+  // another aircraft: its numbers, models and exercises take over, and a new flight starts
+  function choose(id) {
+    const Q = PLANES[id]; if (!Q || Q === P) return false;
+    P = Q.W ? Q : derive(Q); leave(); G0.exDone = P.done || (P.done = new Set()); G0.start = 'runway'; G0.wide = 0;
+    if (G0.gl) loadPlane(G0.gl); G0.L = labels(); restart(); if (G0.onEx) G0.onEx(); return true;
+  }
+  // links: #fly/turn is the trainer's exercise, #fly/<aircraft> another aircraft and #fly/<aircraft>/<exercise> one of its own
+  function fromLink(a, b) {
+    const own = a !== 'trainer' && Object.prototype.hasOwnProperty.call(PLANES, a || ''), plane = own ? a : 'trainer', e = own || a === 'trainer' ? b : a;
+    return { plane, ex: PLANES[plane].ex.some((x) => x.id === e) ? e : null };
+  }
+  const toLink = (plane, ex) => '#fly' + (plane && plane !== 'trainer' ? '/' + plane : '') + (ex ? '/' + ex : '');
   function exercise(id) {
-    const d = id && EX.find((e) => e.id === id), was = G0.ex, S = G0.S; leave(); if (d) G0.intro = false;
+    const d = id && exOf(id), was = G0.ex, S = G0.S; leave(); if (d) G0.intro = false;
     // leaving an exercise in the air: the flight goes on from where it is, in the weather's own wind
     if (!d && was && S && S.mode === 'fly') {
       if (was.def.wind) { const W = WX[G0.wx].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
@@ -2389,6 +2438,8 @@ const FLY = ((t) => {
       G0.L = labels(); go();
     },
     intro: () => G0.intro, begin,
+    // the aircraft: choose one, which is flown now, and the ones there are
+    plane: choose, fromLink, toLink, planeNow: () => P.id, planes: () => Object.keys(PLANES), PLANES,
     restart(where) { begin(); if (where) { G0.start = where; const was = !!G0.ex; leave(); if (was && G0.onEx) G0.onEx(); } restart(); },
     // exercises: start one (or null for free flight), its progress, and the words for the canvas and the live region
     exercise,
