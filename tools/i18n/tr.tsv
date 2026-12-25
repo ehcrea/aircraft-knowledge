@@ -3196,3 +3196,51 @@ xnuaa	Büyük uçağın arkasında daha büyük boşluk
 1cdp84q	Bekleme paterni
 1pv1zp3	İniş sırasını bekleyen bir uçağın tekrar tekrar uçtuğu oval yol.
 1vw76ck	Resmi büyüt
+ipxjjb	En iyi süzülme
+1vqe5f9	600 m'desin (2.000 ft), doğuya uçuyorsun. Bu alıştırmada hava durgun: ne yükseliyor ne alçalıyor.
+culgsl	Burnu indir ve 75 kt'ın üstüne hızlan; variometrede ne hızla alçaldığına bak
+39lwpx	Burnu yavaşça kaldır, yaklaşık 50 kt'a yavaşla ve 5 saniye koru
+1ki0a5q	Yaklaşık 50 kt'ı koru ve 800 m daha süzül
+1ce3hjb	Planör, tek bir hızda yüksekliğine göre en uzağa gider: burada yaklaşık 50 kt. Daha hızlıda sürükleme çabuk büyür; daha yavaşta kanat daha çok zorlanır. İki durumda da uçtuğu her metre için daha çok alçalır.
+38ecm9	Termikte tırman
+1mch5oi	600 m'desin (2.000 ft). İleride, biraz sağdaki soluk çizgiler, bir bulutun altında yükselen havadır.
+d9uohj	Variometre tırmanış gösterene kadar çizgilerin içine uç
+fzwlbi	Yaklaşık 35° yatış yap ve yükselen havanın içinde tam bir daire çiz
+riqly8	150 m (500 ft) kazanana kadar, tırmanışın en iyi olduğu yerde daire çizmeye devam et
+4nj3wj	Planör, çevresindeki havaya göre yine alçalır. Tırmanmasının nedeni, o havanın planörün alçaldığından daha hızlı yükselmesidir. Dik ve düzgün bir dönüş onu termiğin güçlü ortasında tutar.
+yndse3	Hava frenleriyle in
+bau0vp	150 m'de (500 ft) son yaklaşmadasın, biraz yüksektesin, hava frenleri yarım açık. İkinci bir deneme için motor yok.
+17bhs1n	Burunla yaklaşık 55 kt'ı koru, yüksekliği Hava frenleri düğmesiyle ayarla: yüksekteysen aç, alçaktaysan kapat
+17baev5	Burunla yaklaşık 55 kt'ı koru, yüksekliği hava frenleriyle ayarla: yüksekteysen F ile daha çok aç, alçaktaysan G ile kapat
+15qghr6	Yere yaklaşınca burnu yavaşça kaldırıp alçalmayı yumuşat
+o2hmrt	Planör o kadar iyi süzülür ki pistin üstünden geçip giderdi. Hava frenleri kaldırmayı bozar ve sürüklemeyi artırır; böylece pilot ne kadar dik alçalacağını seçebilir. Planörler motorsuz olarak istedikleri yere böyle iner.
+19lq45d	Her metre yükseklik için {a} m ileri süzüldün.
+13aqo59	Motorsuz olarak {a} m'den {b} m'ye tırmandın.
+i0czwe	Kapalı
+o47ah0	Yarım
+3scfen	Açık
+12zpp46	Duruyorsun: uçuş bitti. Yeni bir uçuş için baştan başla
+1js129f	Yükselen hava: içinde kalıp tırmanmak için burada daire çiz
+qulnmx	Alçalan hava: çıkmak için düz uçmaya devam et
+nnbivw	Hava frenleri açık: kaldırmayı bozar ve sürüklemeyi artırırlar, planör daha dik alçalır
+1okjk5f	Süzülüş: ağırlığın bir parçası planörü ileri çeker, bu yüzden havanın içinde hep yavaşça alçalır
+11b9dwo	Yatışta: kaldırma kuvveti yana eğilir ve planörü döndürür
+1oityy4	Yalnızca hızla tırmanış: planör hızı yüksekliğe çeviriyor, bu yüzden yavaşlıyor
+13k3ag9	Bir planör uçur: en iyi süzülüşü bul, motorsuz tırmanmak için yükselen havada daire çiz ve hava frenleriyle in. Puan yok, acele etme.
+iqcoqe	Uçuştaki planör, arkadan görünüm. Buraya tıkla ya da dokun, sonra aşağıdaki tuşlarla uç.
+886chb	Uçağını seç
+yj8ddu	Eğitim uçağı
+12c46iu	İki kişilik, tek pervaneli
+xp10uu	Motorsuz, uzun kanatlı
+16c6zd6	Yükselen havayı göster
+1f03mpl	Süzülmeye hazır mısın?
+1z10inr	600 m'desin ve motorun yok. Süzül, yükselen havayı ara, istediğinde in. Puan yok, süre yok.
+1b9e6qr	Beni bir termiğe götür
+s5jzhm	Sadece süzül
+10dvwqa	Yüksekte
+o1w8ts	Hava frenlerini bir kademe aç, bir kademe kapat
+1km8s7o	Sağdaki düğmeler hava frenlerini, tekerlek frenini ve dümeni çalıştırır.
+11i5s3g	Yön tuşlarının aşağısı hava frenlerini açar, yukarısı kapatır; alttaki düğme tekerlek freni yapar.
+133fo3l	Tuşları alması için önce resme tıkla ya da dokun. Sonra bir bulutun altındaki soluk çizgileri ara, içlerine uç ve daire çiz.
+gy82vz	İki kişilik bir eğitim uçağıyla kalk, dön ve in ya da bir planörle yükselen havada tırman; hepsi 3B. Puan yok, acele etme.
+diuk06	Nasıl çalışır bölümü uçuşu {n} kısa animasyonlu derste anlatır; her dersin denklemler, çözümlü bir örnek ve bir hesaplayıcı içeren bir Daha derine in kısmı vardır. Haydi uçalım! bölümünde küçük, iki kişilik bir eğitim uçağını ya da bir planörü 3B olarak, farklı hava koşullarında ve günün her saatinde, puan olmadan, yönlendirmeli alıştırmalarla uçurursunuz. Bu bir öğrenme oyunudur, pilot eğitimi için bir uçuş simülatörü değildir.

@@ -45,7 +45,7 @@ const FLY = ((t) => {
     side: 0.6, // side force from sideslip
     // turning, in rad/s²: the tail's pull to the angle of attack asked for, and its damping; how quickly it takes up a roll,
     // and the dihedral; the fin, the rudder, the ailerons' adverse yaw, and the yaw damping
-    turn: { tail: 20, tailD: 6, tailD0: 0.5, roll: 5, dihedral: 2, fin: 6, rudder: 1.5, adverse: 0.4, yawD: 2, yawD0: 0.3 },
+    turn: { tail: 20, tailD: 6, tailD0: 0.5, roll: 5, dihedral: 2, fin: 6, rudder: 1.5, adverse: 0.4, yawD: 2, yawD0: 0.3, auto: 0.27 }, // auto: how much of the ailerons' yaw the auto-rudder takes out
     rate: { stick: 6, flaps: 0.5, thr: 1.5 }, // how quickly the surfaces, flaps and throttle follow the controls (per s)
     spin: [55, 6], // the propeller's turning, with power and without
     // speeds (m/s) in the air and on the approach, the approach's throttle and path (rad), and heights (m)
@@ -56,6 +56,26 @@ const FLY = ((t) => {
     // behind; and the speed at which the view from behind is neither wide nor narrow
     cam: { eye: [-0.1, 0.54, -0.21], eye2: [-0.05, 0.47, -0.21], back: 13, up: 3.6, side: 24, far: 34, farUp: 9, V: 41 },
     move: [0.38, 0.33, 0.45, 0.28], // how far the elevator, ailerons, rudder and flaps turn as drawn (rad)
+  };
+  // the glider: typical values for a two-seat training glider, the same as in the glider lesson (600 kg, best glide 34).
+  // It has no engine (ts: 0). Its three flap settings are the airbrakes: in, half out, fully out.
+  PLANES.glider = {
+    id: 'glider',
+    soar: true, brakes: true, // it feels the rising air; its flaps are airbrakes
+    m: 600, S: 17.5, b: 18, e: 0.97, cd0: 0.0122, a: 5.5,
+    cl0: [0.35, 0.3, 0.25], as: [0.2, 0.2, 0.2], cdf: [0, 0.04, 0.08], aneg: -0.2,
+    pow: 0, ts: 0, I: [2600, 3300, 900],
+    a0: 0.087, eUp: 0.22, eDown: 0.16, roll: 0.55, qref: 0.5 * 1.225 * 25.7 * 25.7,
+    // one wheel just behind the centre of gravity and a small one under the nose; the wingtips may touch at low speed
+    mains: [[-0.2, -1.05, 0]], nose: [1.9, -0.98, 0], skid: [-5.1, -0.55, 0], k: 40000, c: 3500,
+    tips: [[-0.1, 0.55, 8.95], [-0.1, 0.55, -8.95]], strike: [[[2.9, -0.55, 0], 'belly']],
+    cg: 0.95, tyre: { along: 2500, across: 7000, roll: 0.05, brake: 0.35, steer: 0.2, hard: 3 },
+    side: 0.5, turn: { tail: 20, tailD: 7, tailD0: 0.5, roll: 4, dihedral: 1.2, fin: 5, rudder: 1.5, adverse: 0.6, yawD: 2, yawD0: 0.3, auto: 0.4 },
+    rate: { stick: 6, flaps: 1.5, thr: 1.5 }, spin: [0, 0],
+    start: { first: 'high', V: 25.7, app: 28, appThr: 0, appFl: 1, path: -0.055, air: 300, final: 150, high: 600, mist: 240 },
+    kts: { taxi: 30, rotate: 38 }, sound: { air: 50, rpm: 45 },
+    cam: { eye: [1.72, 0.12, 0], eye2: [1.72, 0.12, 0], down: -2.1, back: 18, up: 4.2, side: 28, far: 44, farUp: 11, V: 26 },
+    move: [0.38, 0.3, 0.45, 0.5], // (the airbrakes slide: 0 in, 1 out)
   };
   let P = PLANES.trainer;
   const derive = (Q) => { Q.W = Q.m * G; Q.AR = Q.b * Q.b / Q.S; Q.k2 = 1 / (Math.PI * Q.e * Q.AR); return Q; };
@@ -96,6 +116,33 @@ const FLY = ((t) => {
     const up = clamp((S.t - S.wt0) / 8, 0, 1), z = [0, 0, 0];
     return up >= 1 ? a || z : add(mul(a || z, up), mul(b || z, 1 - up));
   }
+  // ---------------- rising air, for the aircraft that soar. A thermal stands under each of the first 40 clouds and moves with
+  // it: 4 m/s in the middle at midday, falling away with the distance r as e^−(r/R)² (R about 150 m), with gently sinking
+  // air around it. It starts near the ground and ends at the cloud's base. With a clear sky the thermals are there too, but
+  // weaker and unmarked. None under an overcast, in rain or mist, or when the sun is low.
+  const THERMALS = 40, HEAT = { morning: 0.7, midday: 1, afternoon: 1 };
+  function heat() { if (G0.ex && G0.ex.def.still) return 0; const W = WX[G0.wx]; return (HEAT[G0.tod] || 0) * (W.n ? W.sun : G0.wx === 'clear' ? 0.7 : 0); }
+  // the thermals within d metres of a point: middle, radius, the height they end at, and how strong they are (m/s)
+  function thermals(x, z, d) {
+    const k = 4 * heat(), W = WX[G0.wx], D = G0.cdr, T = 9000, out = []; if (!k) return out;
+    for (const c of clouds().slice(0, THERMALS)) {
+      const tx = c.x + D[0], tz = c.z + D[1], cx = tx + Math.round((x - tx) / T) * T, cz = tz + Math.round((z - tz) / T) * T;
+      if (Math.hypot(cx - x, cz - z) < d) out.push({ x: cx, z: cz, R: 150 * (0.8 + 0.2 * c.s), top: W.base + c.j * W.spread, w: k });
+    }
+    return out;
+  }
+  function rising(p) {
+    let w = 0; const g = ground(p[0], p[2]);
+    for (const q of thermals(p[0], p[2], 700)) {
+      const u = Math.hypot(p[0] - q.x, p[2] - q.z) / q.R, up = smooth((p[1] - g) / 120) * (1 - smooth((p[1] - q.top + 100) / 100));
+      w += q.w * up * (Math.exp(-u * u) - 0.15 * Math.exp(-Math.pow((u - 2) / 0.6, 2)));
+    }
+    return w;
+  }
+  // the variometer's sound for a climb of v m/s: beeps that get higher and faster the better the climb, a low steady tone
+  // in strong sink, and silence in between. rate 0 is a steady tone.
+  const beep = (v) => v > 0.2 ? { hz: 480 + 110 * Math.min(v, 6), rate: 1.6 + 1.1 * Math.min(v, 6), on: 1 } : v < -1.8 ? { hz: Math.max(180, 300 + 25 * v), rate: 0, on: 0.6 } : { hz: 480, rate: 0, on: 0 };
+
   // the difference between two directions, in degrees from −180 to 180
   const adiff = (a, b) => ((a - b + 540) % 360) - 180;
 
@@ -187,11 +234,11 @@ const FLY = ((t) => {
     const S = { p: [0, P.cg, 0], v: [0, 0, 0], q: [1, 0, 0, 0], w: [0, 0, 0], el: 0, ai: 0, ru: 0, fl: 0, thr: 0, t: 0, mode: 'fly', why: '', prop: 0,
       al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0, wind: wind && (wind.kt > 0 || wind.gust > 0) ? Object.assign({ gust: 0 }, wind) : null, wt0: -99, wv: [0, 0, 0] };
     if (where === 'air' || where === 'final' || where === 'high' || where === 'mist') {
-      const app = where === 'final' || where === 'mist', B = P.start, h = B[where];
+      const app = where === 'final' || where === 'mist', B = P.start, h = B[where], fa = B.appFl == null ? 2 : B.appFl;
       const x = where === 'final' ? -2700 : where === 'mist' ? -4200 : -1500;
-      const V = app ? B.app : B.V, a = trimAlpha(V, app ? 2 : 0, h);
+      const V = app ? B.app : B.V, a = trimAlpha(V, app ? fa : 0, h);
       S.p = [x, h, where === 'mist' ? 150 : 0]; S.v = [V * Math.cos(app ? B.path : 0), V * Math.sin(app ? B.path : 0), 0];
-      S.q = qaxis([0, 0, 1], a + (app ? B.path : 0)); S.fl = app ? 2 : 0;
+      S.q = qaxis([0, 0, 1], a + (app ? B.path : 0)); S.fl = app ? fa : 0;
       S.thr = app ? B.appThr : trimThrottle(V, 0, h);
       if (S.wind) S.v = add(S.v, S.wv = windAt(S, h - ground(x, S.p[2])));
     }
@@ -204,7 +251,7 @@ const FLY = ((t) => {
     for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (coef(m, f).cl < cl) lo = m; else hi = m; }
     return (lo + hi) / 2;
   }
-  function trimThrottle(V, f, h) { const a = trimAlpha(V, f, h), D = 0.5 * rho(h || 0) * V * V * P.S * coef(a, f).cd; return clamp(D / thrust(1, V), 0, 1); }
+  function trimThrottle(V, f, h) { if (!P.ts) return 0; const a = trimAlpha(V, f, h), D = 0.5 * rho(h || 0) * V * V * P.S * coef(a, f).cd; return clamp(D / thrust(1, V), 0, 1); }
 
   const STEP = 1 / 120;
   // C: the controls, each -1..1 (pitch up, roll right, yaw right) and thr 0..1, flaps 0..2, brake, auto (auto-rudder)
@@ -217,7 +264,8 @@ const FLY = ((t) => {
     S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), Q.stick); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), Q.stick);
     S.fl = toward(S.fl, clamp(C.flaps || 0, 0, 2), Q.flaps); S.thr = toward(S.thr, clamp(C.thr || 0, 0, 1), Q.thr);
     // the plane flies through the air: its airspeed, angle of attack and sideslip come from its velocity less the wind's
-    const windy = S.wind || S.wold, wv = S.wv = windy ? windAt(S, S.p[1] - ground(S.p[0], S.p[2])) : [0, 0, 0];
+    const windy = S.wind || S.wold || P.soar, wv = S.wv = windy ? windAt(S, S.p[1] - ground(S.p[0], S.p[2])) : [0, 0, 0];
+    if (P.soar) wv[1] += S.up = rising(S.p);
     const vb = unrot(S.q, windy ? sub(S.v, wv) : S.v), V = len(vb), h = S.p[1], r0 = rho(h);
     // (air from behind, as in a tailwind on the ground, gives no angle of attack)
     const al = V > 2 && vb[0] > 0 ? Math.atan2(-vb[1], vb[0]) : 0, be = V > 2 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
@@ -230,7 +278,7 @@ const FLY = ((t) => {
       const f0 = rot(S.q, [1, 0, 0]), hd = Math.atan2(f0[0], -f0[2]);
       if (S.h0 == null || Math.abs(C.yaw || 0) > 0.05) S.h0 = hd;
       rudAuto = C.auto ? 6 * S.w[1] - 2 * Math.asin(Math.sin(hd - S.h0)) : 0;
-    } else { S.h0 = null; rudAuto = C.auto && qn > 0.05 ? 0.27 * S.ai + 4 * be + (A.yawD * sq + A.yawD0) * -S.w[1] / (A.rudder * qn) : 0; }
+    } else { S.h0 = null; rudAuto = C.auto && qn > 0.05 ? A.auto * S.ai + 4 * be + (A.yawD * sq + A.yawD0) * -S.w[1] / (A.rudder * qn) : 0; }
     S.ru = toward(S.ru, clamp((C.yaw || 0) + rudAuto, -1, 1), Q.stick);
     // forces in the body frame: lift across the airflow, drag along it, a side force from sideslip, thrust forward
     const K = coef(al, S.fl);
@@ -268,6 +316,19 @@ const FLY = ((t) => {
     };
     P.mains.forEach((r) => wheel(r, false)); if (P.nose) wheel(P.nose, true); if (P.skid) wheel(P.skid, false, true);
     if (S.mode !== 'fly') return S;
+    // a glider on its one wheel: a wingtip may rest or slide on the grass, but not dig in at speed. A helper at the wingtip
+    // holds the wings level before the take-off, and the ailerons do while it still rolls; when it stops, one wing goes down
+    if (P.tips) {
+      const z = rot(S.q, [0, 0, 1])[1];
+      if (wheels && (!S.flown || len(S.v) > 4)) Mb[0] += (6 * Math.asin(clamp(z, -1, 1)) - 4 * S.w[0]) * P.I[0];
+      else if (wheels) Mb[0] += ((z > 0.002 ? -0.25 : 0.25) - 0.8 * S.w[0]) * P.I[0]; // nothing balances on one wheel
+      for (const r of P.tips) {
+        const pw = add(S.p, rot(S.q, r)), pen = ground(pw[0], pw[2]) - pw[1]; if (pen <= 0) continue;
+        if (V > 18) { stop(S, 'wing'); return S; }
+        const vp = add(S.v, rot(S.q, cross(S.w, r))), N = Math.max(0, 5000 * pen - 700 * vp[1]), vh = Math.hypot(vp[0], vp[2]), k = Math.min(0.25 * N, vh * 300) / (vh || 1);
+        const Fw = [-vp[0] * k, N, -vp[2] * k]; F = add(F, Fw); Mb = add(Mb, cross(r, unrot(S.q, Fw)));
+      }
+    }
     for (const [r, what] of P.strike) { const pw = add(S.p, rot(S.q, r)); if (pw[1] < ground(pw[0], pw[2])) { stop(S, what); return S; } }
     // integrate: velocity, then position (semi-implicit Euler); rates, then attitude
     const acc = mul(F, 1 / P.m);
@@ -278,6 +339,9 @@ const FLY = ((t) => {
     S.prop += (S.thr * P.spin[0] + (V > 3 ? P.spin[1] : 0)) * dt;
     // a touchdown: the wheels meet the ground after a moment in the air (a count, and how fast it was rolling)
     if (!wheels) S.air = (S.air || 0) + dt; else { if (S.air > 0.25 && S.flown && V > 8) { S.touch = (S.touch || 0) + 1; S.touchV = V; } S.air = 0; }
+    // the variometer: how fast the height and the speed together (the total energy) grow, smoothed over about a second, so
+    // that pulling up from a dive does not look like rising air
+    if (P.soar) { const E = S.p[1] + V * V / (2 * G); if (S.E != null) S.vario = (S.vario || 0) + ((E - S.E) / dt - (S.vario || 0)) * dt / 0.9; S.E = E; }
     S.al = al; S.be = be; S.V = V; S.wheels = wheels; S.stall = wheels === 0 && al > K.as - 0.035;
     S.n = V > 0.5 ? (qbar * P.S * K.cl) / P.W : 1;
     if (wheels) S.flown = S.flown || false; else S.flown = true;
@@ -323,7 +387,7 @@ const FLY = ((t) => {
     const gs = Math.hypot(S.v[0], S.v[2]), trk = gs > 0.5 ? (Math.atan2(S.v[0], -S.v[2]) * 180 / Math.PI + 360) % 360 : hdg;
     const hw = -(wv[0] * Math.sin(hr) - wv[2] * Math.cos(hr)), xw = wv[0] * Math.cos(hr) + wv[2] * Math.sin(hr);
     return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - ground(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0,
-      gs: gs / KT, trk, hw: hw / KT, xw: xw / KT, wind: S.wind };
+      gs: gs / KT, trk, hw: hw / KT, xw: xw / KT, wind: S.wind, vario: S.vario || 0 };
   }
   // how hard the plane shakes near the stall, 0 to 1: the air breaking away from the wing beats on the tail
   function buffet(S) {
@@ -334,9 +398,9 @@ const FLY = ((t) => {
   // airspeed, and in a sideslip), the shaking near the stall, the tyres on the ground, rain, and the stall horn
   function hear(S, rain, off) {
     const V = S.V || 0, a = clamp(V / P.sound.air, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
-    return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / P.sound.rpm, 0, 1.2), eng: off ? 0.006 : 0.03 + 0.05 * S.thr,
+    return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / P.sound.rpm, 0, 1.2), eng: !P.ts ? 0 : off ? 0.006 : 0.03 + 0.05 * S.thr,
       wind: 0.34 * Math.pow(a, 1.6) * (1 + 0.5 * slip), body: 260 + 900 * a * a, air: 900 + 1500 * a, hiss: 0.05 + 0.4 * a * a + 0.15 * slip,
-      shake: 0.5 * buffet(S), tyre: 0.3 * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: 90 + 6 * gs, rain: 0.05 * (rain || 0), horn: S.stall ? 0.035 : 0 };
+      shake: 0.5 * buffet(S), tyre: 0.3 * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: 90 + 6 * gs, rain: 0.05 * (rain || 0), horn: S.stall ? 0.035 : 0, beep: P.soar && !S.wheels ? beep(S.vario || 0) : null };
   }
   // what is happening, as the key of one calm sentence (labels() has the words); null while a warning says it instead
   function what(S, C) {
@@ -353,12 +417,14 @@ const FLY = ((t) => {
     const as = coef(0, S.fl).as, ab = Math.abs(r.bank);
     if (r.al > as - 0.09) return 'slow';
     if (ab > 0.8) return 'steep';
+    // in the glider: air that rises or sinks, and the airbrakes
+    if (P.soar && r.h > 15) { if (S.fl > 0.5) return 'brk'; if (S.up > 0.8) return 'lift'; if (S.up < -0.5) return 'sink'; }
     if (ab > 0.26) return 'bank';
     if (r.h < 15 && r.vs < -0.5) return 'flare';
     if (xw && r.h < 150) return xw > 0 ? 'xaL' : 'xaR';
     if (r.vs > 1.5) return thr < 0.35 ? 'zoom' : 'climb';
-    if (r.vs < -1.5) return thr < 0.08 ? 'glide' : 'descend';
-    return 'level';
+    if (r.vs < -1.5) return thr < 0.08 || !P.ts ? 'glide' : 'descend';
+    return P.ts ? 'level' : 'glide';
   }
   // ---------------- the approach: where the plane is against the 3° path to the runway it is heading for, or null.
   // d: to the aiming point, 100 m past the runway's start; lat: to the right of the centre line; ang: the angle of the
@@ -493,12 +559,52 @@ const FLY = ((t) => {
     }
     return {};
   };
+  // ---- the glider's exercises: the best glide speed, in air made still for it; a thermal; and landing with the airbrakes
+  PLANES.glider.ex = [
+    { id: 'best', start: 'high', wx: 'few', still: true, link: ['glider', 2], steps: [
+      (S, C, r) => r.kt > 75,
+      (S, C, r, m) => { const ok = held(m, 'bg', r.kt > 46 && r.kt < 55 && Math.abs(r.vs) < 1.6, S.t, 5); if (ok) { m.h0 = S.p[1] + S.V * S.V / 2 / G; m.d = 0; m.t = S.t; } return ok; },
+      // how far it glides through the air, and the height that takes (with the height its change of speed is worth)
+      (S, C, r, m) => { m.d += S.V * (S.t - m.t); m.t = S.t; const h = m.h0 - S.p[1] - S.V * S.V / 2 / G; if (m.d < 800 || h < 1) return false; m.ratio = m.d / h; return true; }] },
+    { id: 'soar', start: 'high', wx: 'few', tod: 'midday', link: ['glider', 4], steps: [
+      (S, C, r, m) => { const ok = held(m, 'in', S.up > 1, S.t, 1); if (ok) m.h0 = S.p[1]; return ok; },
+      (S, C, r, m) => Math.abs(m.turned || 0) > 2 * Math.PI,
+      (S, C, r, m) => { m.h1 = S.p[1]; m.lo = Math.min(m.lo == null ? m.h0 : m.lo, S.p[1]); return S.p[1] > m.lo + 150; }] },
+    { id: 'brakes', start: 'final', link: ['phases', 6], steps: [
+      (S, C, r) => S.fl > 0.8 && r.h < 100 && r.kt > 45 && r.kt < 65,
+      (S, C, r) => r.h < 4 && r.vs > -1.6,
+      (S, C, r) => r.ground && r.gs < 2 && onRunway(S)] },
+  ];
+  PLANES.glider.pilot = function (S, X) {
+    const r = read(S), m = X.p || (X.p = {}), i = X.i, cl = (v, a = -1, b = 1) => clamp(v, a, b);
+    const bank = (b) => cl((b - r.bank) * 2.5);
+    // the nose sets the speed (in knots): the trim for it, and a correction
+    const spd = (k) => { const V = k * KT, a = trimAlpha(V, S.fl, S.p[1]); return cl((a - P.a0) / (a > P.a0 ? P.eUp : P.eDown) + cl((S.V - V) * 0.05, -0.25, 0.25) - S.w[2] * 0.8 + (1 / Math.cos(r.bank) - 1) * 0.5, -0.6, 0.6); };
+    // round the middle of the nearest thermal, a little to its left, and a tighter turn when it drifts away
+    const circle = () => {
+      const L = thermals(S.p[0], S.p[2], 2500), d0 = (c) => Math.hypot(c.x - (m.g ? m.g.x : S.p[0]), c.z - (m.g ? m.g.z : S.p[2])); if (!L.length) return { roll: bank(0.3), pitch: spd(50) };
+      const g = m.g = L.sort((a, b) => d0(a) - d0(b))[0], dx = S.p[0] - g.x, dz = S.p[2] - g.z, d = Math.hypot(dx, dz), wv = S.wv || [0, 0, 0], trk = Math.atan2(S.v[2] - wv[2], S.v[0] - wv[0]), want = Math.atan2(dz, dx) + Math.PI / 2 + cl((d - 85) / 90, -1.35, 1.35);
+      const e = Math.atan2(Math.sin(want - trk), Math.cos(want - trk)); return { roll: bank(d < 260 ? cl(0.62 + e * 0.6, 0.2, 0.75) : cl(e * 1.2, -0.5, 0.5)), pitch: spd(51) };
+    };
+    // down to the runway: the airbrakes hold the path, the nose the speed; a little brake left in for the round-out
+    const land = () => {
+      const h = S.p[1] - P.cg, path = Math.max(0, 150 - S.p[0]) * 0.062, low = h < 7;
+      if (S.wheels) { m.dn = true; return { flaps: 2, brake: S.V < 18, roll: 0, yaw: S.V > 2 ? cl((90 - r.hdg) * 0.08 - S.p[2] * 0.06) : 0, pitch: cl((-0.35 - 0.16 * Math.max(0, h) - S.v[1]) * 0.4, -0.2, 0.9) }; }
+      return { flaps: low ? 1 : h > path + 6 ? 2 : h > path - 6 ? 1 : 0, roll: cl((cl(-(S.p[2] + S.v[2] * 6) * 0.012, -0.2, 0.2) - r.bank) * 2), pitch: low ? cl((-0.35 - 0.16 * Math.max(0, h) - S.v[1]) * 0.4, -0.2, 0.9) : cl((S.V - 28) * 0.05 - S.w[2] * 0.8, -0.4, 0.4) };
+    };
+    if (X.id === 'brakes') return land();
+    if (X.id === 'soar') return circle();
+    // faster and slower again a little at a time: the nose is held where that speed needs it, and a little up or down for the rest
+    const k = i === 0 && !X.done ? 82 : 50, dt = m.t == null ? 0 : Math.min(0.2, S.t - m.t); m.t = S.t; m.k = (m.k || 50) + clamp(k - (m.k || 50), -2 * dt, 3 * dt);
+    const V = m.k * KT, a = trimAlpha(V, S.fl, S.p[1]), q = coef(a, S.fl), th = a - q.cd / q.cl + cl((r.kt - m.k) * 0.012, -0.12, 0.12);
+    return { roll: bank(X.done ? 0.3 : 0), pitch: cl((a - P.a0) / (a > P.a0 ? P.eUp : P.eDown) + (th - r.pitch) * 2.5 - S.w[2] * 1.2 + (1 / Math.cos(r.bank) - 1) * 0.5, -0.6, 0.6) };
+  };
   function fly(S, X, C, dt) {
     const go = (v, to, k) => v + clamp(to - v, -k * dt, k * dt), W = S.t < 1.5 ? { thr: S.thr, pitch: S.wheels ? 0 : pilot(S, X).pitch, flaps: C.flaps } : pilot(S, X);
     C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
     C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; C.brake = !!W.brake; return C;
   }
-  const sim = { between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  const sim = { between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -548,7 +654,7 @@ const FLY = ((t) => {
     + 'varying vec3 vn,vco,vci,vw;varying float vk;'
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
     + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.5?df.w:pa;'
-    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);if(pb>0.&&ch>4.5)q=mix(q,hp,pb);}if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
+    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);if(pb>0.&&ch>4.5)q=mix(q,hp,pb);}if(ch>4.6&&ch<4.8)q=p-ha*dot(p-hp,ha)*(1.-df.w);if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
     + 'vec4 w=Mo*vec4(q,1.);if(shd.x>.5){float b=io.y+(ch<.5?hp.y:0.);w.xz-=shd.yw/shd.z*(w.y-b);w.y=b+.3;}gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vk=ch;}';
   // Light from the sun, from the blue sky above and bounced warm off the ground; a little shine on the plane (spec);
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
@@ -1296,7 +1402,7 @@ const FLY = ((t) => {
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
     touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, intro: true, what: { key: null, cand: null, since: 0 }, el: {},
-    cdr: [0, 0], wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: (P.done = new Set()), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
+    cdr: [0, 0], shimmer: true, wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: (P.done = new Set()), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
   const CAMS = 4; // behind, cockpit, side, high
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
@@ -1358,6 +1464,7 @@ const FLY = ((t) => {
       for (const u of ['VP', 'eye', 'ps', 'fog', 'mx']) lamps.u[u] = gl.getUniformLocation(lp, u);
       const F3 = lampsFixed(); lamps.nf = F3.length / 7; gl.bindBuffer(gl.ARRAY_BUFFER, lamps.fixed); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(F3), gl.STATIC_DRAW);
     }
+    const hq = prog(HVS, HFS), shim = hq && { p: hq, b: gl.createBuffer(), a: gl.getAttribLocation(hq, 'p'), v: gl.getAttribLocation(hq, 'v'), VP: gl.getUniformLocation(hq, 'VP'), data: null };
     // the cockpit: the outside of the plane seen from it, the cabin, the moving yokes and levers, and the panel's
     // picture on a textured quad with its own little program
     let ck = null;
@@ -1365,15 +1472,14 @@ const FLY = ((t) => {
       'precision mediump float;varying vec2 vu;uniform sampler2D tx;uniform vec3 lt;void main(){gl_FragColor=vec4(texture2D(tx,vu).rgb*lt,1.);}');
     if (tp && typeof document !== 'undefined') {
       const cvs = document.createElement('canvas'); cvs.width = 1024; cvs.height = 512;
-      const P = (z, y) => body(CK.px - 0.4, y, z), a = P(CK.pz0, CK.py0), b = P(CK.pz1, CK.py0), c2 = P(CK.pz1, CK.py1), d = P(CK.pz0, CK.py1), qb = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([...a, 0, 0, ...b, 1, 0, ...c2, 1, 1, ...a, 0, 0, ...c2, 1, 1, ...d, 0, 1]), gl.STATIC_DRAW);
+      const qb = gl.createBuffer();
       const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
       for (const [k2, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k2, v);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([40, 46, 51, 255]));
       ck = { tp, a: gl.getAttribLocation(tp, 'p'), uv: gl.getAttribLocation(tp, 'uv'), u: { VP: gl.getUniformLocation(tp, 'VP'), Mo: gl.getUniformLocation(tp, 'Mo'), tx: gl.getUniformLocation(tp, 'tx'), lt: gl.getUniformLocation(tp, 'lt') },
         cvs, c: cvs.getContext('2d'), tx, qb, n: 0, drawn: false };
     }
-    const R = { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends: null, shTx, sock: mk(sockMesh()), cloudKey: '', world: mk(wm), cast: wm.casters && wm.casters.length ? mk(wm.casters) : null, gr, plane: null, lines: null, disc: null, ck, mk, park: null, own: [] };
+    const R = { gl, two, pr, at, ia, un, sky, high, inst, post, tr, cl, deck, rain, lamps, ends: null, shTx, sock: mk(sockMesh()), cloudKey: '', shim, world: mk(wm), cast: wm.casters && wm.casters.length ? mk(wm.casters) : null, gr, plane: null, lines: null, disc: null, ck, mk, park: null, own: [] };
     // the two trainers on the apron keep their mesh, whichever aircraft is flown
     const tm = PLANES.trainer.model(); R.park = mk(tm.tri); loadPlane(R, P === PLANES.trainer && tm); return R;
   }
@@ -1396,10 +1502,199 @@ const FLY = ((t) => {
       if (!ends.T || q[0] < ends.T[0]) ends.T = q; if (!ends.B || q[1] > ends.B[1]) ends.B = q;
     }
     R.plane = trainer ? R.park : mk(pm.tri); R.lines = mk(pm.lines); R.disc = mk(disc); R.ends = ends; R.id = P.id;
-    if (R.ck) { const K = P.cockpit(); R.ck.drawn = false; for (const k in K) R.ck[k] = mk(K[k]); }
+    if (R.ck) {
+      const at = (z, y) => body(CK.px - 0.4, y, z), [a, b, c2, d] = P.face || [at(CK.pz0, CK.py0), at(CK.pz1, CK.py0), at(CK.pz1, CK.py1), at(CK.pz0, CK.py1)];
+      gl.bindBuffer(gl.ARRAY_BUFFER, R.ck.qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([...a, 0, 0, ...b, 1, 0, ...c2, 1, 1, ...a, 0, 0, ...c2, 1, 1, ...d, 0, 1]), gl.STATIC_DRAW);
+      const K = P.cockpit(); R.ck.drawn = false; for (const k in K) R.ck[k] = mk(K[k]); }
   }
   PLANES.trainer.model = planeHD;
   PLANES.trainer.cockpit = () => ({ ext: planeHD({ ck: true }).tri, cabin: cockpitMesh(), yoke: yokeMesh(), thr: knobMesh('thr'), mix: knobMesh('mix'), flap: knobMesh('flap') });
+  // ---------------- the glider: its shape and its cockpit, built in body metres (x forward, y up, z to the right, the
+  // centre of gravity at 0). kit() holds the same small tools as planeHD: curved surfaces with averaged normals.
+  function kit() {
+    const T = [], Ln = [], NOH = [0, [0, 0, 0], [0, 0, 0]];
+    const tri = (a, b, c, na, nb, nc, col, h = NOH) => {
+      if (dot(cross(sub(b, a), sub(c, a)), add(add(na, nb), nc)) < 0) { [b, c] = [c, b]; [nb, nc] = [nc, nb]; }
+      const glass = col === 'glass', cc = hex(glass ? GLASSC : col), ch = glass && !h[0] ? 9 : h[0];
+      for (const [p, n] of [[a, na], [b, nb], [c, nc]]) T.push(...p, ...n, ...cc, ...cc, ch, ...h[1], ...h[2]);
+    };
+    // a grid of points (i along, j around), facing away from ref(i, j), or to one side of it (ref 1 or -1); a cell whose colour is null is left out
+    const grid = (G, colOf, h, wrap, ref) => {
+      const I = G.length, J = G[0].length, col1 = typeof colOf === 'function' ? colOf : () => colOf;
+      const N = G.map((row, i) => row.map((p, j) => {
+        const a = G[Math.min(i + 1, I - 1)][j], b = G[Math.max(i - 1, 0)][j], c = row[wrap ? (j + 1) % J : Math.min(j + 1, J - 1)], d = row[wrap ? (j + J - 1) % J : Math.max(j - 1, 0)];
+        const n = norm(cross(sub(a, b), sub(c, d))), q = typeof ref === 'number' ? ref : dot(n, sub(p, ref(i, j))); return q < 0 ? mul(n, -1) : n;
+      }));
+      for (let i = 0; i < I - 1; i++) for (let j = 0; j < (wrap ? J : J - 1); j++) {
+        const j1 = (j + 1) % J, a = G[i][j], b = G[i + 1][j], c = G[i + 1][j1], d = G[i][j1], col = col1(mul(add(add(a, b), add(c, d)), 0.25), i, j); if (!col) continue;
+        tri(a, b, c, N[i][j], N[i + 1][j], N[i + 1][j1], col, h); tri(a, c, d, N[i][j], N[i + 1][j1], N[i][j1], col, h);
+      }
+    };
+    const cap = (R, col, out, h) => { const c = mul(R.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / R.length), n = norm(out); for (let k = 0; k < R.length; k++) tri(c, R[k], R[(k + 1) % R.length], n, n, n, col, h); };
+    const line = (P0) => { for (let k = 0; k + 1 < P0.length; k++) for (const p of [P0[k], P0[k + 1]]) Ln.push(...p, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); };
+    const box = (x0, x1, y0, y1, z0, z1, col, h) => {
+      const Q = (i, j, k) => [i ? x1 : x0, j ? y1 : y0, k ? z1 : z0];
+      for (const [n, q] of [[[-1, 0, 0], [Q(0, 0, 0), Q(0, 1, 0), Q(0, 1, 1), Q(0, 0, 1)]], [[1, 0, 0], [Q(1, 0, 0), Q(1, 1, 0), Q(1, 1, 1), Q(1, 0, 1)]], [[0, -1, 0], [Q(0, 0, 0), Q(1, 0, 0), Q(1, 0, 1), Q(0, 0, 1)]],
+        [[0, 1, 0], [Q(0, 1, 0), Q(1, 1, 0), Q(1, 1, 1), Q(0, 1, 1)]], [[0, 0, -1], [Q(0, 0, 0), Q(1, 0, 0), Q(1, 1, 0), Q(0, 1, 0)]], [[0, 0, 1], [Q(0, 0, 1), Q(1, 0, 1), Q(1, 1, 1), Q(0, 1, 1)]]]) { tri(q[0], q[1], q[2], n, n, n, col, h); tri(q[0], q[2], q[3], n, n, n, col, h); }
+    };
+    // a round bar through points, each with its own radius
+    const bar = (P0, r, col, m = 8, h) => {
+      const G = P0.map((p, i) => { const d = norm(sub(P0[Math.min(i + 1, P0.length - 1)], P0[Math.max(i - 1, 0)])), u = norm(cross(d, Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(d, u), q = r[i] == null ? r : r[i];
+        return Array.from({ length: m }, (_, k) => add(p, add(mul(u, Math.cos(k / m * 2 * Math.PI) * q), mul(v, Math.sin(k / m * 2 * Math.PI) * q)))); });
+      grid(G, col, h, true, (i) => P0[i]); cap(G[0], col, sub(P0[0], P0[1]), h); cap(G[G.length - 1], col, sub(P0[P0.length - 1], P0[P0.length - 2]), h);
+    };
+    // a wheel with a rounded tread and a light hub
+    const wheel = (x, y, r, w) => {
+      const G = Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + i / 8 * Math.PI, q = r * (0.72 + 0.28 * Math.cos(a)); return Array.from({ length: 24 }, (_, k) => [x + q * Math.cos(k / 12 * Math.PI), y + q * Math.sin(k / 12 * Math.PI), Math.sin(a) * w / 2]); });
+      grid(G, TIRE, undefined, true, () => [x, y, 0]);
+      for (const [e, s] of [[0, -1], [8, 1]]) { cap(G[e], '#3A4147', [0, 0, s]); cap(G[e].map((p) => [x + (p[0] - x) * 0.62, y + (p[1] - y) * 0.62, p[2] + s * 0.004]), '#C9D0D4', [0, 0, s]); }
+    };
+    return { T, Ln, tri, grid, cap, line, box, bar, wheel };
+  }
+  const GL = (() => {
+    // the fuselage: x, top, bottom, half width, from the tail to the nose; the canopy bulges out of its front half
+    const F0 = [[-5.27, -0.27, -0.42, 0.045], [-4.99, -0.265, -0.435, 0.062], [-4.44, -0.247, -0.463, 0.1], [-3.39, -0.195, -0.53, 0.137], [-2.34, -0.142, -0.6, 0.174], [-1.49, -0.084, -0.656, 0.22], [-0.86, -0.02, -0.7, 0.274],
+      [-0.44, 0.03, -0.73, 0.31], [-0.02, 0.07, -0.765, 0.337], [0.35, 0.125, -0.806, 0.35], [0.72, 0.235, -0.84, 0.355], [1.26, 0.325, -0.866, 0.355], [1.66, 0.31, -0.87, 0.35], [1.96, 0.245, -0.858, 0.337], [2.32, 0.115, -0.822, 0.305],
+      [2.57, -0.015, -0.77, 0.27], [2.72, -0.1, -0.725, 0.235], [2.84, -0.185, -0.66, 0.185], [2.92, -0.265, -0.595, 0.13], [2.97, -0.345, -0.525, 0.07], [2.985, -0.42, -0.45, 0.012]];
+    const sec = (x) => { let i = 1; while (i < F0.length - 1 && F0[i][0] < x) i++;
+      // a smooth curve through the stations (each one's slope is taken from its neighbours)
+      const a = F0[i - 1], b = F0[i], p = F0[Math.max(0, i - 2)], n = F0[Math.min(F0.length - 1, i + 1)], h = b[0] - a[0], u = clamp((x - a[0]) / h, 0, 1), u2 = u * u, u3 = u2 * u;
+      return [1, 2, 3].map((k) => { const s = (b[k] - a[k]) / h, sa = a === p ? s : ((a[k] - p[k]) / (a[0] - p[0]) + s) / 2, sb = b === n ? s : ((n[k] - b[k]) / (n[0] - b[0]) + s) / 2;
+        return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * h * sa + (3 * u2 - 2 * u3) * b[k] + (u3 - u2) * h * sb; }); };
+    const E = 2.15, pt = (x, a, k = 1) => { const [t, b, w] = sec(x), c = Math.cos(a), s = Math.sin(a); return [x, (t + b) / 2 + (t - b) / 2 * k * Math.sign(s) * Math.pow(Math.abs(s), 2 / E), w * k * Math.sign(c) * Math.pow(Math.abs(c), 2 / E)]; };
+    // the canopy's edge, as an angle round the section: low at the sides, closing to a rounded point at both ends
+    const C0 = 0.3, C1 = 2.66, rim = (x) => { const u = clamp((x - C0) / (C1 - C0), 0, 1), e = Math.pow(Math.abs(2 * u - 1), 3.2); return 0.5 + (Math.PI / 2 - 0.5) * (1 - Math.sqrt(1 - Math.min(1, e))); };
+    return { sec, pt, rim, C0, C1 };
+  })();
+  function gliderHD(opt = {}) {
+    const K = kit(), { grid, cap, line, bar, wheel } = K, UP = '#F6F5F1', LOW = '#E4E8EA', GAP = 0.004;
+    // ---- the fuselage; its rows of points follow the canopy's edge and the stripe, so both have clean outlines
+    const xs = []; for (let x = -5.27; x < 0.3; x += 0.2) xs.push(x); for (let x = GL.C0; x < GL.C1 - 0.01; x += 0.059) xs.push(x); xs.push(GL.C1, 2.7, 2.75, 2.8, 2.84, 2.88, 2.915, 2.94, 2.96, 2.975, 2.985);
+    const ring = (x) => { const r = GL.rim(x), A = [], put = (a, b, n) => { for (let k = 0; k < n; k++) A.push(a + (b - a) * k / n); };
+      put(Math.PI / 2, r, 5); put(r, 0.03, 4); put(0.03, -0.11, 1); put(-0.11, -Math.PI / 2, 8); const L = A.slice(1).reverse().map((a) => Math.PI - a);
+      return A.concat([-Math.PI / 2], L).map((a) => GL.pt(x, a)); };
+    const G = xs.map(ring), J = G[0].length;
+    grid(G, (p, i, j) => { const k = Math.min(j, J - 1 - j), glass = k < 5 && p[0] > GL.C0 && p[0] < GL.C1;
+      if (opt.ck && p[0] > 0.2) return null;
+      if (glass) return Math.abs(p[0] - 1.16) < 0.03 ? UP : 'glass';
+      return p[0] > 2.86 ? ORANGE : k === 9 && p[0] > -4.6 ? NAVY : k > 13 ? LOW : UP; }, undefined, true, (i) => { const [t, b] = GL.sec(xs[i]); return [xs[i] - 0.05, (t + b) / 2, 0]; });
+    cap(G[0], LOW, [-1, 0, 0]);
+    if (!opt.ck) for (const s of [0, 1]) line(xs.filter((x) => x >= GL.C0 && x <= GL.C1).map((x) => GL.pt(x, s ? Math.PI - GL.rim(x) : GL.rim(x), 1.006)));
+    // ---- wings and tailplane: stations [z, leading edge, trailing edge, height, thickness], as smooth sections
+    const st = (S0, z) => { let i = 1; while (i < S0.length - 1 && S0[i][0] < z) i++; const a = S0[i - 1], b = S0[i], u = clamp((z - a[0]) / (b[0] - a[0]), 0, 1); return a.map((v, k) => v + (b[k] - v) * u); };
+    const foil = (S0, u, z, up) => { const [, l, t, y, d] = st(S0, Math.abs(z)), yt = 5 * d * (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4); return [l + (t - l) * u, y + 0.12 * d * 4 * u * (1 - u) + (up ? yt : -yt), z]; };
+    const piece = (S0, z0, z1, u0, u1, sg, colOf, h, dz = 0.45) => {
+      const n = u0 ? 5 : 11, cu = (f) => (1 - Math.cos(Math.PI * f)) / 2, m = Math.max(1, Math.ceil((z1 - z0) / dz)), zs = Array.from({ length: m + 1 }, (_, k) => sg * (z0 + (z1 - z0) * k / m));
+      const Gw = zs.map((z) => { const r = []; for (let k = 0; k <= n; k++) r.push(foil(S0, u1 - (u1 - u0) * cu(k / n), z, true)); for (let k = u0 ? 0 : 1; k <= n; k++) r.push(foil(S0, u0 + (u1 - u0) * cu(k / n), z, false)); return r; });
+      grid(Gw, colOf, h, true, (i) => mul(add(foil(S0, (u0 + u1) / 2, zs[i], true), foil(S0, (u0 + u1) / 2, zs[i], false)), 0.5));
+      cap(Gw[0], colOf(Gw[0][0]), [0, 0, -sg], h); cap(Gw[m], colOf(Gw[m][0]), [0, 0, sg], h);
+    };
+    // the wing rises and bends up a little towards its tips
+    const wy = (z) => -0.02 + 0.045 * z + 0.0028 * z * z, W0 = []; for (const [z, l, t, d] of [[0, 0.33, -0.71, 0.155], [1.5, 0.325, -0.69, 0.15], [3.3, 0.3, -0.64, 0.135], [5.2, 0.255, -0.57, 0.115], [6.8, 0.2, -0.48, 0.09], [8, 0.135, -0.385, 0.068], [8.6, 0.07, -0.32, 0.045], [8.86, -0.02, -0.29, 0.028], [8.97, -0.13, -0.27, 0.012]]) W0.push([z, l, t, wy(z), d]);
+    const wing = []; for (let z = 0; z <= 8.6; z += 0.4) wing.push([z, ...st(W0, z).slice(1, 3), wy(z), st(W0, z)[4]]); wing.push(...W0.slice(-3));
+    const wc = (p) => Math.abs(p[2]) > 8.02 ? ORANGE : UP, onHinge = (S0, z, u) => mul(add(foil(S0, u, z, true), foil(S0, u, z, false)), 0.5);
+    for (const sg of [1, -1]) {
+      piece(wing, 0, 8.97, 0, 0.78, sg, wc);
+      piece(wing, 0, 5.1, 0.78, 1, sg, wc); piece(wing, 8.32, 8.97, 0.78, 1, sg, wc);
+      // the aileron: its hinge runs along the wing, pointing inwards, as the trainer's do
+      const a = onHinge(wing, 5.12 * sg, 0.78), b = onHinge(wing, 8.3 * sg, 0.78);
+      piece(wing, 5.12, 8.3, 0.79, 1, sg, wc, [2, a, norm(sub(a, b))]);
+      line([foil(wing, 0.78, 5.1 * sg, true), foil(wing, 0.78, 8.32 * sg, true)].map((p) => add(p, [0, GAP, 0]))); line([foil(wing, 0.78, 5.1 * sg, true), foil(wing, 1, 5.1 * sg, true)].map((p) => add(p, [0, GAP, 0])));
+      // the airbrake: a tall slotted blade that slides up out of the wing, with a strip of wing skin as its cap
+      for (const top of [true, false]) {
+        const dir = [0, top ? 1 : -1, 0], hh = top ? 0.2 : 0.13, u = top ? 0.5 : 0.56, N = 6;
+        for (let k = 0; k < N; k++) {
+          const z0 = 1.75 + k * 0.27, z1 = z0 + 0.27, p0 = foil(wing, u, z0 * sg, top), p1 = foil(wing, u, z1 * sg, top), h = [4.7, sub(mul(add(p0, p1), 0.5), mul(dir, 0.004)), dir];
+          const Q = (p, q, x) => add(p, add(mul(dir, q * hh - 0.004), [x, 0, 0])), face = (A, B, y0, y1, col) => { for (const x of [0.008, -0.008]) { const n = [Math.sign(x), 0, 0], a1 = Q(A, y0, x), b1 = Q(B, y0, x), c1 = Q(B, y1, x), d1 = Q(A, y1, x); K.tri(a1, b1, c1, n, n, n, col, h); K.tri(a1, c1, d1, n, n, n, col, h); } };
+          const mid = (f) => add(mul(p0, 1 - f), mul(p1, f)); face(p0, p1, 0, 0.3, '#B7C2C8'); face(p0, p1, 0.62, 0.96, '#B7C2C8'); face(mid(0), mid(0.14), 0.3, 0.62, '#B7C2C8'); face(mid(0.86), mid(1), 0.3, 0.62, '#B7C2C8');
+          const a1 = Q(p0, 1, 0.035), b1 = Q(p1, 1, 0.035), c1 = Q(p1, 1, -0.035), d1 = Q(p0, 1, -0.035); K.tri(a1, b1, c1, dir, dir, dir, top ? '#DDE3E6' : LOW, h); K.tri(a1, c1, d1, dir, dir, dir, top ? '#DDE3E6' : LOW, h);
+        }
+        const e = [0, dir[1] * GAP, 0], q0 = foil(wing, u, 1.75 * sg, top), q1 = foil(wing, u, 3.37 * sg, top); for (const x of [0.036, -0.036]) line([add(q0, add(e, [x, 0, 0])), add(q1, add(e, [x, 0, 0]))]);
+      }
+      // the small skid under the wingtip
+      { const p = foil(wing, 0.45, 8.62 * sg, false); bar([add(p, [0.1, 0.005, 0]), add(p, [0.03, -0.045, 0]), add(p, [-0.1, -0.045, 0]), add(p, [-0.14, 0.005, 0])], 0.012, '#3A4147', 6); }
+    }
+    // ---- the fin and the rudder, thick smooth sections too, standing up: height, leading and trailing edge, thickness
+    const fin = [[-0.32, -3.62, -5.2, 0.1], [-0.18, -3.95, -5.2, 0.1], [0.05, -4.2, -5.19, 0.1], [0.5, -4.42, -5.17, 0.092], [1, -4.6, -5.14, 0.08], [1.4, -4.72, -5.12, 0.07]];
+    const up1 = (y, u, s) => { const [, l, t, d] = st(fin, y), yt = 5 * d * (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4); return [l + (t - l) * u, y, s * yt]; };
+    const upright = (y0, y1, u0, u1, colOf, h) => { const n = u0 ? 5 : 10, Gf = Array.from({ length: 10 }, (_, i) => { const y = y0 + (y1 - y0) * i / 9, r = []; for (let k = 0; k <= n; k++) r.push(up1(y, u1 - (u1 - u0) * k / n, 1)); for (let k = u0 ? 0 : 1; k <= n; k++) r.push(up1(y, u0 + (u1 - u0) * k / n, -1)); return r; });
+      grid(Gf, colOf, h, true, (i) => { const y = y0 + (y1 - y0) * i / 9, a = up1(y, (u0 + u1) / 2, 1); return [a[0], y, 0]; }); cap(Gf[0], colOf(Gf[0][0]), [0, -1, 0], h); cap(Gf[9], colOf(Gf[9][0]), [0, 1, 0], h); };
+    upright(-0.32, 1.4, 0, 0.66, () => UP);
+    { const a = up1(-0.3, 0.66, 0), b = up1(1.36, 0.66, 0); upright(-0.36, 1.36, 0.67, 1, () => ORANGE, [3, a, norm(sub(b, a))]); }
+    // ---- the tailplane on top of the fin, with a rounded fairing, and its elevator
+    const tail = [[0, -4.5, -5.17, 1.43, 0.075], [1.1, -4.56, -5.09, 1.43, 0.058], [1.42, -4.63, -5.03, 1.43, 0.04], [1.55, -4.75, -4.98, 1.43, 0.018]];
+    for (const sg of [1, -1]) { piece(tail, 0, 1.55, 0, 0.7, sg, () => UP, undefined, 0.2); piece(tail, 0.01, 1.42, 0.71, 1, sg, () => UP, [1, onHinge(tail, 0, 0.7), [0, 0, 1]], 0.2); line([foil(tail, 0.7, 0, true), foil(tail, 0.7, 1.42 * sg, true)].map((p) => add(p, [0, GAP, 0]))); }
+    bar([[-4.4, 1.43, 0], [-4.46, 1.43, 0], [-4.62, 1.43, 0], [-4.85, 1.43, 0], [-5.02, 1.43, 0]], [0.006, 0.03, 0.05, 0.045, 0.012], UP, 12);
+    // the thin tube on the fin that feeds the variometer
+    bar([[-4.55, 1.12, 0], [-4.25, 1.14, 0], [-4.19, 1.19, 0]], 0.007, '#6C7A84', 6);
+    // ---- the wheels, half sunk into the belly, in shallow fairings; the skid at the tail
+    if (!opt.ck) {
+      wheel(-0.2, -0.85, 0.2, 0.13); wheel(1.9, -0.855, 0.125, 0.085);
+      const pod = (x, y, l, h, w) => { const Gp = Array.from({ length: 11 }, (_, i) => { const a = -Math.PI / 2 + i / 10 * Math.PI; return Array.from({ length: 16 }, (_, j) => [x + l * Math.sin(a), y + h * Math.cos(a) * Math.sin(j / 8 * Math.PI), w * Math.cos(a) * Math.cos(j / 8 * Math.PI)]); }); grid(Gp, LOW, undefined, true, () => [x, y, 0]); };
+      pod(-0.22, -0.74, 0.42, 0.13, 0.12); pod(1.86, -0.83, 0.27, 0.085, 0.085);
+    }
+    bar([[-4.75, -0.42, 0], [-4.95, -0.5, 0], [-5.1, -0.52, 0], [-5.2, -0.5, 0]], [0.02, 0.032, 0.03, 0.015], '#3A4147', 8);
+    return { tri: K.T, lines: K.Ln, prop: null };
+  }
+  // ---- the cockpit, seen from the front seat: the tub and its sills, the instruments on a pod between the knees, the
+  // stick, the blue airbrake lever on the left, the yellow knob that lets go of the tow cable, and the yaw string
+  const GP = { x: 2.3, y0: -0.05, y1: -0.255, z: 0.205, stick: [2.14, -0.57, 0], brk: [2.2, -0.21, -0.262], str: [2.46, 0.052, 0] };
+  function gliderTub() {
+    const K = kit(), xs = []; for (let x = 0.5; x < 2.65; x += 0.06) xs.push(x); xs.push(2.65);
+    const DK = '#2C3237', TRIM = '#ECE9E1', TUB = '#9AA3A8';
+    // one surface on each side: the rounded sill along the opening, then the wall down to the middle of the floor
+    for (const s of [1, -1]) {
+      K.grid(xs.map((x) => { const r = GL.rim(x), o = GL.pt(x, r), q = GL.pt(x, r, 0.88), R = [o, add(mul(add(o, q), 0.5), [0, 0.012, 0]), add(q, [0, 0.008, 0])];
+        for (let j = 0; j <= 10; j++) R.push(GL.pt(x, r - 0.05 + (-Math.PI / 2 - r + 0.05) * j / 10, 0.88)); return R.map((p) => [p[0], p[1], s * p[2]]); }), (p, i, j) => (j < 4 ? TRIM : p[1] < -0.55 ? '#5E676D' : TUB), undefined, false, s);
+      K.bar(xs.map((x) => { const p = GL.pt(x, GL.rim(x), 0.99); return [p[0], p[1] + 0.012, s * p[2]]; }), 0.011, DK, 6);
+    }
+    { const R = Array.from({ length: 24 }, (_, j) => GL.pt(2.65, j / 12 * Math.PI, 0.96)); K.cap(R, '#3B4349', [-1, 0, 0]); }
+    // the dark cover over the instruments, from one sill to the other and forward to the canopy's front edge
+    { const X2 = [2.25, 2.26, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.645]; K.grid(X2.map((x, i) => { const e = GL.pt(x, GL.rim(x), 0.985), y = GP.y0 + 0.03 - (i ? 0 : 0.02); return Array.from({ length: 17 }, (_, j) => { const u = j / 8 - 1; return [x, y + (e[1] + 0.012 - y) * Math.pow(Math.abs(u), 2.6), u * e[2]]; }); }), DK, undefined, false, -1); }
+    // the pod around the picture of the instruments, narrower below, on its stand
+    for (const s of [1, -1]) K.box(GP.x - 0.012, GP.x + 0.12, GP.y1 - 0.012, GP.y0 + 0.004, s > 0 ? GP.z : -GP.z - 0.014, s > 0 ? GP.z + 0.014 : -GP.z, DK);
+    K.box(GP.x - 0.012, GP.x + 0.12, GP.y1 - 0.016, GP.y1, -GP.z - 0.014, GP.z + 0.014, DK); K.box(GP.x + 0.05, GP.x + 0.13, -0.78, GP.y1 - 0.016, -0.06, 0.06, '#4A5359'); K.bar([[2.14, -0.6, 0], [2.14, -0.52, 0], [2.14, -0.46, 0]], [0.09, 0.06, 0.018], '#4A4038', 14);
+    // the airbrake lever's slot, the green trim lever and the tow release
+    K.box(1.8, 2.36, -0.215, -0.205, -0.31, -0.262, '#4A5359'); K.bar([[2.0, -0.3, -0.29], [2.03, -0.25, -0.27]], [0.008, 0.018], '#3FA36B'); K.bar([[2.36, -0.3, -0.25], [2.32, -0.3, -0.24], [2.305, -0.3, -0.24]], [0.006, 0.006, 0.024], '#F2C14E', 12);
+    return K.T;
+  }
+  const gliderStick = () => { const K = kit(); K.bar([[0, 0, 0], [0.01, 0.15, 0], [-0.01, 0.27, 0]], 0.011, '#8C9298'); K.bar([[-0.01, 0.26, 0], [-0.014, 0.29, 0], [-0.02, 0.35, 0], [-0.026, 0.4, 0], [-0.03, 0.415, 0]], [0.014, 0.019, 0.021, 0.02, 0.01], '#1D2124', 12); K.bar([[-0.045, 0.385, 0], [-0.054, 0.387, 0]], 0.007, '#C2462A', 8); return K.T; };
+  const gliderLever = () => { const K = kit(); K.bar([[0, -0.03, -0.02], [0, 0.02, 0]], 0.008, '#8C9298'); K.bar([[-0.038, 0.022, 0.004], [-0.034, 0.024, 0.004], [0.034, 0.024, 0.004], [0.038, 0.022, 0.004]], [0.007, 0.012, 0.012, 0.007], '#2F6FD0', 12); return K.T; };
+  // the string lies back along the canopy, which rises towards the pilot, so it seems to stand up
+  const gliderString = () => { const K = kit(), P0 = []; for (let i = 0; i <= 5; i++) { const x = GP.str[0] - i * 0.032; P0.push([-i * 0.032, GL.sec(x)[0] - 0.004 - GP.str[1], 0]); } K.bar(P0, 0.0035, '#D8352A', 5); K.box(-0.004, 0.018, P0[0][1] - 0.004, P0[0][1] + 0.002, -0.012, 0.012, '#ECE9E1'); return K.T; };
+  function gliderPanel(c, S) {
+    const W = 1024, H = 512, r = read(S), FONT = 'Inter, system-ui, sans-serif', PI2 = 2 * Math.PI;
+    c.setTransform(1, 0, 0, 1, 0, 0); const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#363D43'); g.addColorStop(1, '#272C31'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const face = (x, y, R) => { c.fillStyle = '#5B636A'; c.beginPath(); c.arc(x, y, R + 9, 0, PI2); c.fill(); c.fillStyle = '#0E1114'; c.beginPath(); c.arc(x, y, R + 6, 0, PI2); c.fill(); c.fillStyle = '#16191C'; c.beginPath(); c.arc(x, y, R, 0, PI2); c.fill(); };
+    const pt = (x, y, a, d) => [x + Math.sin(a) * d, y - Math.cos(a) * d], tick = (x, y, a, r0, r1, w, col = '#F1EFEA') => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...pt(x, y, a, r0)); c.lineTo(...pt(x, y, a, r1)); c.stroke(); };
+    const txt = (s, x, y, sz, col = '#F1EFEA') => { c.fillStyle = col; c.font = '700 ' + sz + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y); };
+    const needle = (x, y, a, n, w, col = '#F6F4EF') => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = col; c.beginPath(); c.moveTo(-w, 16); c.lineTo(0, -n); c.lineTo(w, 16); c.closePath(); c.fill(); c.restore(); c.fillStyle = '#3A4046'; c.beginPath(); c.arc(x, y, 10, 0, PI2); c.fill(); };
+    const arc = (x, y, d, a0, a1, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(x, y, d, a0 - Math.PI / 2, a1 - Math.PI / 2); c.stroke(); };
+    const R = 132, Y = 162;
+    // airspeed in knots: green for normal flight, yellow for smooth air only, the red line; the best glide in blue
+    { const x = 172, A = (v) => (20 + clamp(v, 0, 160) / 160 * 320) * Math.PI / 180; face(x, Y, R); arc(x, Y, R - 6, A(41), A(97), 11, '#3FA34D'); arc(x, Y, R - 6, A(97), A(140), 11, '#E5C02E'); tick(x, Y, A(140), R - 24, R, 7, '#D8352A');
+      for (let v = 30; v <= 150; v += 10) { tick(x, Y, A(v), R - (v % 20 ? 20 : 28), R - 1, 4); if (v % 20 === 0) txt(String(v), ...pt(x, Y, A(v), R - 50), 28); } tick(x, Y, A(50), R - 28, R + 2, 7, '#6FB0E8'); txt('KT', x, Y + 48, 22, '#B9BEC2'); needle(x, Y, A(r.kt), R - 14, 8); }
+    // the variometer, the largest: 0 points left, a climb turns it up and over, sink turns it down; metres a second
+    { const x = 512, y = 176, R2 = 156, v = clamp(S.vario || 0, -5, 5), A = (k) => (-90 + k / 5 * 150) * Math.PI / 180; face(x, y, R2); arc(x, y, R2 - 7, A(0), A(5), 12, '#3FA34D'); arc(x, y, R2 - 7, A(-5), A(0), 12, '#7A858D');
+      for (let k = -5; k <= 5; k += 0.5) { tick(x, y, A(k), R2 - (k % 1 ? 20 : 30), R2 - 1, k % 1 ? 3 : 5); if (k % 1 === 0) txt(String(Math.abs(k)), ...pt(x, y, A(k), R2 - 52), 32); }
+      txt('+', x - 42, y - 44, 40, '#7CF29A'); txt('−', x - 42, y + 40, 40, '#C9D3DA'); txt('m/s', x + 58, y + 2, 24, '#B9BEC2'); needle(x, y, A(v), R2 - 16, 9, '#F5A04A'); }
+    // the altimeter, feet
+    { const x = 852, ft = Math.max(0, S.p[1] * 3.281); face(x, Y, R); for (let i = 0; i < 50; i++) tick(x, Y, i / 50 * PI2, R - (i % 5 ? 13 : 26), R - 1, i % 5 ? 3 : 5); for (let i = 0; i < 10; i++) txt(String(i), ...pt(x, Y, i / 10 * PI2, R - 46), 30); txt('FT', x, Y + 44, 22, '#B9BEC2'); needle(x, Y, ft / 10000 * PI2, R - 62, 11); needle(x, Y, ft / 1000 * PI2, R - 14, 7); }
+    // below: the slip ball, the compass as a strip that slides, and the radio
+    c.fillStyle = '#0A0C0E'; c.strokeStyle = '#5B636A'; c.lineWidth = 5; for (const [x, w] of [[52, 240], [342, 340], [732, 240]]) { rr(c, x, 384, w, 88, 14); c.fill(); c.stroke(); }
+    { c.fillStyle = '#E9E6DF'; c.beginPath(); c.arc(172 + clamp(-(S.be || 0) * 420, -84, 84), 428, 24, 0, PI2); c.fill(); c.strokeStyle = '#B9BEC2'; c.lineWidth = 4; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(172 + s * 32, 394); c.lineTo(172 + s * 32, 462); c.stroke(); } }
+    { c.save(); c.beginPath(); c.rect(346, 388, 332, 80); c.clip(); for (let d = -60; d <= 60; d += 1) { const q = Math.round(r.hdg / 10) * 10 + d; if (q % 10) continue; const x = 512 + (q - r.hdg) * 4.4, h = ((q % 360) + 360) % 360; c.fillStyle = '#F1EFEA'; c.fillRect(x - 2, 390, 4, q % 30 ? 14 : 24); if (q % 30 === 0) txt({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' }[h] || String(h / 10), x, 442, 34, h % 90 ? '#F1EFEA' : '#F5A04A'); }
+      c.fillStyle = '#F5A04A'; c.fillRect(509, 388, 6, 80); c.restore(); }
+    txt('123.45', 852, 430, 46, '#7CF29A');
+  }
+  PLANES.glider.model = gliderHD; PLANES.glider.cockpit = () => ({ ext: gliderHD({ ck: true }).tri, cabin: gliderTub(), stick: gliderStick(), lever: gliderLever(), string: gliderString() });
+  PLANES.glider.panel = gliderPanel; PLANES.glider.face = [[GP.x - 0.013, GP.y0, -GP.z], [GP.x - 0.013, GP.y0, GP.z], [GP.x - 0.013, GP.y1, GP.z], [GP.x - 0.013, GP.y1, -GP.z]];
+  // what moves in the cockpit: the stick with the elevator and the ailerons, the lever back as the airbrakes come out, and
+  // the string with the air that comes from one side
+  PLANES.glider.hands = (S) => {
+    const a = (S.el || 0) * 0.3, b = (S.ai || 0) * 0.35, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), y = clamp(-(S.be || 0) * 2.2, -0.9, 0.9), cy = Math.cos(y), sy = Math.sin(y);
+    return [['stick', GP.stick, [ca, sa, 0, -sa * cb, ca * cb, sb, sa * sb, -ca * sb, cb]], ['lever', add(GP.brk, [-0.1 * S.fl, 0, 0]), ID3], ['string', GP.str, [cy, 0, sy, 0, 1, 0, -sy, 0, cy]]];
+  };
   // the cockpit, drawn instead of the plane in the cockpit view on Medium and High
   const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
   const m3 = (a, b) => { const o = new Array(9).fill(0); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) o[j * 3 + i] += a[k * 3 + i] * b[j * 3 + k]; return o; };
@@ -1413,12 +1708,15 @@ const FLY = ((t) => {
     }
     gl.clear(gl.DEPTH_BUFFER_BIT);
     put(Mx.M, Mx.N, K.cabin);
+    if (P.hands) for (const [k, o, m] of P.hands(S)) put(mm(Mx.M, mm(T4(o[0], o[1], o[2]), [m[0], m[1], m[2], 0, m[3], m[4], m[5], 0, m[6], m[7], m[8], 0, 0, 0, 0, 1])), m3(Mx.N, m), K[k]);
+    else {
     // the yokes: back for nose up, turned for a roll; the throttle in for power; the flap lever down a step at a time
     const th = (S.ai || 0) * 1.1, co = Math.cos(th), si = Math.sin(th), Rx = [1, 0, 0, 0, 0, co, si, 0, 0, -si, co, 0, 0, 0, 0, 1], N = m3(Mx.N, [1, 0, 0, 0, co, si, 0, -si, co]);
     for (const z of [CK.seatZ, -CK.seatZ]) { const o = body(CK.yoke[0], CK.yoke[1], z); put(mm(Mx.M, mm(T4(o[0] - (S.el || 0) * 0.065, o[1], o[2]), Rx)), N, K.yoke); }
     put(mm(Mx.M, T4(S.thr * 0.07, 0, 0)), Mx.N, K.thr); put(Mx.M, Mx.N, K.mix); put(mm(Mx.M, T4(0, -S.fl * 6 / UPM, 0)), Mx.N, K.flap);
+    }
     // the panel's picture, drawn afresh every other frame
-    if ((K.n = (K.n + 1) % 2) === 0 || !K.drawn) { panelDraw(K.c, S, G0.ctl); gl.bindTexture(gl.TEXTURE_2D, K.tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, K.cvs); K.drawn = true; }
+    if ((K.n = (K.n + 1) % 2) === 0 || !K.drawn) { (P.panel || panelDraw)(K.c, S, G0.ctl); gl.bindTexture(gl.TEXTURE_2D, K.tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, K.cvs); K.drawn = true; }
     gl.useProgram(K.tp); for (const a in R.at) gl.disableVertexAttribArray(R.at[a]);
     const day = clamp(0.3 + 0.7 * (TL ? TL.ht[1] : 1), 0, 1), lamp = TL ? TL.tod[3] : 0;
     gl.uniformMatrix4fv(K.u.VP, false, VP); gl.uniformMatrix4fv(K.u.Mo, false, Mx.M); gl.uniform1i(K.u.tx, 0);
@@ -1446,7 +1744,7 @@ const FLY = ((t) => {
     if (G0.cam === 1) {
       // the left seat: the pilot's eyes, fixed to the plane, looking a little down over the nose
       const eye = add(S.p, rot(S.q, G0.ck3 ? N.eye : N.eye2)); G0.eye = null;
-      const j = jolt(S); return { eye, at: add(eye, rot(S.q, [10, (G0.ck3 ? -1.5 : -0.6) + j[1] * 0.08, j[0] * 0.05])), up: rot(S.q, [0, 1, 0]), cockpit: true };
+      const j = jolt(S); return { eye, at: add(eye, rot(S.q, [10, (G0.ck3 ? N.down || -1.5 : -0.6) + j[1] * 0.08, j[0] * 0.05])), up: rot(S.q, [0, 1, 0]), cockpit: true };
     }
     if (G0.cam === 2) { want = add(S.p, add(mul(side, -N.side), [0, N.side / 8, 0])); at = add(S.p, mul(fh, 2)); }
     else if (G0.cam === 3) { want = add(S.p, add(mul(fh, -N.far), [0, N.farUp, 0])); at = add(S.p, mul(fh, 8)); }
@@ -1593,6 +1891,32 @@ const FLY = ((t) => {
     const { gl, un } = R; if (!W.deck) return;
     gl.uniformMatrix4fv(un.Mo, false, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, W.deck, 0, 1]); gl.uniformMatrix3fv(un.Nm, false, ID3);
     bind(R, R.deck); gl.drawArrays(gl.TRIANGLES, 0, R.deck[1]); gl.uniformMatrix4fv(un.Mo, false, ID);
+  }
+  // The rising air made visible, for the aircraft that soar: faint streaks drift upwards inside each thermal near the camera,
+  // and stand still for readers who ask for less motion. They fade out close by, so they never fill the view.
+  const HVS = 'attribute vec4 p;attribute vec2 v;uniform mat4 VP;varying vec2 u;varying float a;void main(){u=v;a=p.w;gl_Position=VP*vec4(p.xyz,1.);}';
+  const HFS = 'precision mediump float;varying vec2 u;varying float a;void main(){float x=1.-u.x*u.x,y=1.-u.y*u.y;gl_FragColor=vec4(1.,.97,.88,a*x*x*y);}';
+  function drawShimmer(R, S, eye, VP) {
+    const K = R.shim, { gl } = R; if (!K || !P.soar || !G0.shimmer) return;
+    const L = thermals(eye[0], eye[2], 3200), n = [30, 50, 70][G0.A.lvl], fr = (v) => v - Math.floor(v), t = STILL ? 0 : S.t; if (!L.length) return;
+    const N = L.length * n * 36; if (!K.data || K.data.length < N) K.data = new Float32Array(N); const B = K.data; let o = 0;
+    for (const q of L) {
+      const y0 = ground(q.x, q.z), H = q.top - y0 - 60;
+      for (let i = 0; i < n; i++) {
+        const f = fr(i * 0.381966 + t * q.w * 0.9 / H), an = i * 2.39996 + t * 0.12, r = q.R * 0.95 * Math.sqrt(fr(i * 0.754878 + 0.13));
+        const x = q.x + Math.cos(an) * r, z = q.z + Math.sin(an) * r, y = y0 + f * H, dx = x - eye[0], dz = z - eye[2], h = Math.hypot(dx, dz) || 1, d = Math.hypot(h, y - eye[1]);
+        const a = 0.42 * sstep(3200, 1800, d) * sstep(20, 100, d) * sstep(0, 0.12, f) * sstep(1, 0.88, f) * (0.65 + 0.35 * Math.sin(t * 0.9 + i * 1.7)); if (a < 0.005) continue;
+        // about as wide as a pixel or two far away, so the streaks do not break up
+        const w = Math.max(5, d * 0.0075), hh = 42 + 30 * fr(i * 0.57), rx = -dz / h * w, rz = dx / h * w;
+        for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { B[o++] = x + rx * u; B[o++] = y + hh * v; B[o++] = z + rz * u; B[o++] = a; B[o++] = u; B[o++] = v; }
+      }
+    }
+    if (!o) return;
+    gl.useProgram(K.p); for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
+    gl.uniformMatrix4fv(K.VP, false, VP); gl.bindBuffer(gl.ARRAY_BUFFER, K.b); gl.bufferData(gl.ARRAY_BUFFER, B.subarray(0, o), gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(K.a); gl.vertexAttribPointer(K.a, 4, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(K.v); gl.vertexAttribPointer(K.v, 2, gl.FLOAT, false, 24, 16);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, o / 6);
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.disableVertexAttribArray(K.a); gl.disableVertexAttribArray(K.v); gl.useProgram(R.pr);
   }
   // The clouds, after the sky and from far to near, each a picture turned to the camera. The 9 km square of clouds
   // repeats in every direction; the clouds fade in at SEE metres, and fade out just before the camera flies through one.
@@ -1785,7 +2109,7 @@ const FLY = ((t) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, R.sky.b); gl.enableVertexAttribArray(R.sky.a); gl.vertexAttribPointer(R.sky.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.disableVertexAttribArray(R.sky.a); gl.useProgram(R.pr); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL);
     }
-    drawClouds(R, W, TL, WXU, C.eye, VP);
+    drawClouds(R, W, TL, WXU, C.eye, VP); drawShimmer(R, S, C.eye, VP);
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
     const Mx = model(S), gy = ground(S.p[0], S.p[2]), ht = S.p[1] - gy;
@@ -1947,7 +2271,7 @@ const FLY = ((t) => {
       } },
       spd: num(L.speed, Math.round(r.kt) + ' kt', Math.round(r.kmh) + ' ' + L.kmh, small ? 66 : 84),
       alt: num(L.height, Math.round(r.h * 3.281) + ' ft', Math.round(r.h) + ' m', small ? 66 : 84),
-      vs: num(L.vs, (vsFt > 0 ? '+' : vsFt < 0 ? '−' : '') + Math.abs(vsFt), 'ft/min · ' + (r.vs >= 0 ? '+' : '−') + Math.abs(r.vs).toFixed(1) + ' m/s', small ? 70 : 104),
+      vs: P.soar ? num(L.vs, (S.vario >= 0 ? '+' : '−') + Math.abs(S.vario).toFixed(1).replace('.', L.dec) + ' m/s', (vsFt > 0 ? '+' : vsFt < 0 ? '−' : '') + Math.abs(vsFt) + ' ft/min', small ? 78 : 104) : num(L.vs, (vsFt > 0 ? '+' : vsFt < 0 ? '−' : '') + Math.abs(vsFt), 'ft/min · ' + (r.vs >= 0 ? '+' : '−') + Math.abs(r.vs).toFixed(1) + ' m/s', small ? 70 : 104),
       aoa: { w: small ? 78 : 104, draw(x, y, hh) {
         // the angle of attack gauge: an arc from −5° to 20°, red from 2° below the stall angle
         const wd = this.w, cx = x + wd / 2, cy = y + hh * 0.72, R = Math.min(wd / 2 - 6, hh * 0.5), a2 = (v) => Math.PI * (1 + (v + 5) / 25);
@@ -1968,7 +2292,7 @@ const FLY = ((t) => {
     };
     // in a wind the ground speed and the wind matter more than the angle of attack gauge, on a narrow screen
     const order = ['att', 'spd', 'gs', 'alt', 'vs', 'aoa', 'hdg', 'wind'];
-    const keep = S.wind ? ['spd', 'gs', 'alt', 'att', 'wind', 'aoa', 'vs', 'hdg'] : ['spd', 'alt', 'att', 'aoa', 'vs', 'hdg', 'gs', 'wind'];
+    const keep = P.soar ? (S.wind ? ['spd', 'vs', 'alt', 'att', 'wind', 'gs', 'hdg', 'aoa'] : ['spd', 'vs', 'alt', 'att', 'hdg', 'aoa', 'gs', 'wind']) : S.wind ? ['spd', 'gs', 'alt', 'att', 'wind', 'aoa', 'vs', 'hdg'] : ['spd', 'alt', 'att', 'aoa', 'vs', 'hdg', 'gs', 'wind'];
     const gap = small ? 10 : 18, room = W - 24; let used = -gap; const on = new Set();
     for (const k of keep) { if (used + gap + cells[k].w <= room) { used += gap + cells[k].w; on.add(k); } }
     const shown = order.filter((k) => on.has(k)), extra = shown.length > 1 ? Math.min(40, (room - used) / (shown.length - 1)) : 0;
@@ -2041,7 +2365,7 @@ const FLY = ((t) => {
       const ls = wrap(c, body, (low ? Math.min(W - 390 - lx0, 560) : Math.min(W - 24 - 2 * LM, 560)) - pl), lw = Math.max(nar ? c.measureText(hd).width + 72 : 0, ...ls.map((l) => c.measureText(l).width)) + 28 + pl, lh = ls.length * 19 + 14 + ht;
       const lx = low ? lx0 : X && T ? LM : Math.max(LM, (W - lw) / 2); if (low) wy = H - lh - 12;
       // it gives way where it would run under the touch buttons
-      const col = top && !low && G0.el.col, hid = !!col && wy + lh > G0.ui.clientHeight - 12 - col.offsetHeight && lx + lw > W - 78 - col.offsetWidth;
+      const col = top && !low && G0.el.col, hid = !!col && wy + lh > G0.ui.clientHeight - 12 - col.offsetHeight && lx + lw > W - (P.ts ? 78 : 12) - col.offsetWidth;
       if (!hid) {
       c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, lx, wy, lw, lh, 10); c.fill();
       c.fillStyle = '#0B2233'; if (nar) c.textAlign = 'left';
@@ -2078,7 +2402,7 @@ const FLY = ((t) => {
   }
   function labels() {
     const tp = G0.touch; // on a touch screen the words name the buttons, not the keys
-    return { go: { again: t('Try again'), next: t('Next exercise'), try: t('Now you try') }, rudder: t('Rudder'), brakes: t('Brakes'), mine: t('You have control'),
+    const L = { go: { again: t('Try again'), next: t('Next exercise'), try: t('Now you try') }, rudder: t('Rudder'), brakes: t('Brakes'), mine: t('You have control'),
       watch: tp ? t('The autopilot is flying. Move a control to take over') : t('The autopilot is flying. Press a flying key to take over'),
       speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
       gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), rwy: t('Runway'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
@@ -2106,6 +2430,14 @@ const FLY = ((t) => {
         xgR: t('Wind from the right: hold the stick a little right, into the wind, and keep straight with the rudder'),
         xaL: t('Wind from the left: the plane drifts right; point the nose a little left, into the wind'),
         xaR: t('Wind from the right: the plane drifts left; point the nose a little right, into the wind') } };
+    // an aircraft without an engine has words of its own
+    if (!P.ts) {
+      Object.assign(L, { flaps: t('Airbrakes'), up: t('In'), to: t('Half'), land: t('Out'), vs: t('Variometer') });
+      Object.assign(L.w, { still: t('Standing still: the flight is over. Start again for another'), lift: t('Rising air: circle here to stay in it and climb'), sink: t('Sinking air: fly straight on to leave it'),
+        brk: t('Airbrakes out: they spoil the lift and add drag, so the glider comes down more steeply'), glide: t('Gliding: part of the weight pulls the glider along, so it always sinks slowly through the air'),
+        bank: t('Banked: the lift leans over and turns the glider'), zoom: t('Climbing on speed alone: the glider trades speed for height, so it slows down') });
+    }
+    return L;
   }
 
   // keyboard: only while the game has focus
@@ -2204,6 +2536,9 @@ const FLY = ((t) => {
     to(A.e1.frequency, 32 + 60 * h.rpm, 0.1); to(A.e2.frequency, 16 + 30 * h.rpm, 0.1); to(A.eg.gain, h.eng, 0.08);
     to(A.wl.frequency, h.body, 0.12); to(A.wb.frequency, h.air, 0.12); to(A.wh.gain, h.hiss, 0.12); to(A.wg.gain, h.wind, 0.12);
     to(A.sg.gain, h.shake, 0.06); to(A.tl.frequency, h.tyreF, 0.08); to(A.tg.gain, h.tyre, 0.05); to(A.rg.gain, h.rain, 0.5); to(A.hg.gain, h.horn, 0.03);
+    // the variometer: each beep sounds for the first half of its turn, and the next one starts at the pitch of the moment
+    const b = h.beep || { hz: 480, rate: 0, on: 0 }, was = A.vp; A.vp = b.rate ? (A.vp + b.rate * Math.min(0.1, now - (A.vt || now))) % 1 : 0; A.vt = now;
+    if (!b.rate || A.vp < was) to(A.vo.frequency, b.hz, 0.01); to(A.vg.gain, 0.05 * b.on * (A.vp < 0.5 ? 1 : 0), b.rate ? 0.008 : 0.15);
   }
   function chirp(A, k) {
     const { ctx } = A, t = ctx.currentTime, one = (buf, type, f0, f1, g0, len) => {
@@ -2238,7 +2573,8 @@ const FLY = ((t) => {
       const sg = gain(0, out), sm = gain(0.55, sg), sl = filt('lowpass', 110, 0.9, sm); osc('sine', 11, gain(0.45, sm.gain)); loop(pink, 0.7, sl);
       const tg = gain(0, out), tl = filt('lowpass', 120, 0.8, tg); loop(pink, 1.9, tl);
       const rg = gain(0, out), rf = filt('highpass', 2600, 0.7, rg); loop(white, 0.4, rf);
-      G0.au = { ctx, out, white, pink, e1, e2, eg, hg, wg, wl, wh, wb, sg, tg, tl, rg, S: null, touch: 0 };
+      const vg = gain(0, out), vo = osc('triangle', 480, vg); // the variometer
+      G0.au = { ctx, out, white, pink, e1, e2, eg, hg, wg, wl, wh, wb, sg, tg, tl, rg, vg, vo, vp: 0, S: null, touch: 0 };
     }
     if (G0.au) { if (on) G0.au.ctx.resume(); else G0.au.ctx.suspend(); }
   }
@@ -2266,6 +2602,7 @@ const FLY = ((t) => {
       set(E.col, 'flexDirection', two ? 'row' : 'column'); set(E.col, 'flexWrap', two ? 'wrap' : 'nowrap'); set(E.col, 'alignItems', two ? 'center' : 'flex-end');
       set(E.col, 'justifyContent', two ? 'flex-end' : 'flex-start'); set(E.col, 'maxWidth', two ? '300px' : 'none');
     }
+    set(E.thr, 'display', P.ts ? '' : 'none'); set(E.col, 'right', P.ts ? '78px' : '12px');
     const p = Math.round(G0.ctl.thr * 100);
     if (E.thr && E.thr.getAttribute('aria-valuenow') !== String(p)) { E.thr.setAttribute('aria-valuenow', String(p)); E.thr.setAttribute('aria-valuetext', p + ' %'); if (E.fill) E.fill.style.height = p + '%'; }
     if (E.pct && E.pct.textContent !== p + ' %') E.pct.textContent = p + ' %';
@@ -2349,7 +2686,7 @@ const FLY = ((t) => {
     if (G0.onFs) G0.onFs(on);
   }
   if (typeof document !== 'undefined') { document.addEventListener('fullscreenchange', fsChanged); document.addEventListener('webkitfullscreenchange', fsChanged); }
-  function leave() { G0.ex = null; G0.demo = false; G0.tick = 0; G0.ctl.auto = true; G0.engineOff = false; }
+  function leave() { G0.ex = null; G0.demo = false; G0.tick = 0; G0.ctl.auto = true; G0.engineOff = !P.ts; }
   // what the button in the middle does: after a stop, try again; after the last step of an exercise, the next one
   const goNow = () => { const X = G0.ex; return G0.S && G0.S.mode === 'stopped' ? 'again' : X && X.done ? (G0.demo || X.shown ? 'try' : 'next') : null; };
   function goOn() {
@@ -2357,9 +2694,15 @@ const FLY = ((t) => {
     if (g === 'next') exercise(P.ex[(P.ex.findIndex((e) => e.id === X.id) + 1) % P.ex.length].id); else restart();
     if (G0.cv) G0.cv.focus({ preventScroll: true });
   }
+  // a glider's flight starts with a good cloud about 40 s ahead, a little to the right of its path
+  function nearCloud() {
+    const c = clouds().slice(0, THERMALS).reduce((a, b) => (b.s > a.s ? b : a)), at = [-1500 + 1000, 180], m = (v) => ((v % 9000) + 9000) % 9000;
+    G0.cdr[0] = m(at[0] - c.x); G0.cdr[1] = m(at[1] - c.z);
+  }
   function restart() {
     G0.tick = 0; G0.demo = false; G0.mineT = -1e9;
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
+    if (P.soar && G0.start === 'high') nearCloud();
     G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl }); G0.eye = null; G0.paused = false; G0.what = { key: null, cand: null, since: 0 }; }
   // the picture's height in full screen and on a phone held sideways: set by a style rule of its own, as the page
   // redraws the canvas's own style (to the usual height) whenever a menu changes, which would clear the picture
@@ -2371,12 +2714,12 @@ const FLY = ((t) => {
   // another aircraft: its numbers, models and exercises take over, and a new flight starts
   function choose(id) {
     const Q = PLANES[id]; if (!Q || Q === P) return false;
-    P = Q.W ? Q : derive(Q); leave(); G0.exDone = P.done || (P.done = new Set()); G0.start = 'runway'; G0.wide = 0;
+    P = Q.W ? Q : derive(Q); leave(); G0.exDone = P.done || (P.done = new Set()); G0.start = P.start.first || 'runway'; G0.wide = 0;
     if (G0.gl) loadPlane(G0.gl); G0.L = labels(); restart(); if (G0.onEx) G0.onEx(); return true;
   }
   // links: #fly/turn is the trainer's exercise, #fly/<aircraft> another aircraft and #fly/<aircraft>/<exercise> one of its own
   function fromLink(a, b) {
-    const own = a !== 'trainer' && Object.prototype.hasOwnProperty.call(PLANES, a || ''), plane = own ? a : 'trainer', e = own || a === 'trainer' ? b : a;
+    const own = a !== 'trainer' && Object.prototype.hasOwnProperty.call(PLANES, a || '') && (!PLANES[a].soon || /flydebug/.test(QS)), plane = own ? a : 'trainer', e = own || a === 'trainer' ? b : a;
     return { plane, ex: PLANES[plane].ex.some((x) => x.id === e) ? e : null };
   }
   const toLink = (plane, ex) => '#fly' + (plane && plane !== 'trainer' ? '/' + plane : '') + (ex ? '/' + ex : '');
@@ -2387,7 +2730,7 @@ const FLY = ((t) => {
       if (was.def.wind) { const W = WX[G0.wx].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
       if (G0.onEx) G0.onEx(); return;
     }
-    if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false; if (d.wx) G0.wx = d.wx; }
+    if (d) { G0.start = d.start; G0.ex = exNew(id); G0.ctl.auto = d.auto !== false; G0.engineOff = d.engine === false || !P.ts; if (d.wx) G0.wx = d.wx; if (d.tod) G0.tod = d.tod; }
     restart(); if (G0.onEx) G0.onEx();
   }
   function frame(t) {
@@ -2439,7 +2782,7 @@ const FLY = ((t) => {
     },
     intro: () => G0.intro, begin,
     // the aircraft: choose one, which is flown now, and the ones there are
-    plane: choose, fromLink, toLink, planeNow: () => P.id, planes: () => Object.keys(PLANES), PLANES,
+    plane: choose, fromLink, toLink, planeNow: () => P.id, startNow: () => G0.start, planes: () => Object.keys(PLANES).filter((k) => !PLANES[k].soon), PLANES,
     restart(where) { begin(); if (where) { G0.start = where; const was = !!G0.ex; leave(); if (was && G0.onEx) G0.onEx(); } restart(); },
     // exercises: start one (or null for free flight), its progress, and the words for the canvas and the live region
     exercise,
@@ -2465,6 +2808,8 @@ const FLY = ((t) => {
       if (!WX[id]) return; G0.wx = id; const S = G0.S;
       if (S && !(G0.ex && G0.ex.def.wind)) { const W = WX[id].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
     },
+    // the streaks that show the rising air: on or off, and whether they are on
+    shimmer(on) { G0.shimmer = !!on; }, shimmerNow: () => G0.shimmer,
     weatherNow: () => G0.wx, WX, WX_IDS,
     look(v) { G0.look = /flydebug/.test(QS) && v ? v : null; },
     // the time of day: one of TOD_IDS

@@ -2,8 +2,9 @@
 
 Written on 2026-12-25, after the user asked for more planes in the game.
 
-**Status:** session 1 is built (2026-12-25): `PLANES.trainer` holds everything about the trainer, `FLY.plane(id)` changes
-aircraft, and `fly.trainer.json` holds the recorded flights. Session 2 (glider flight) is next.
+**Status, 2026-12-25:** session 1 shipped (PR #74). Sessions 2 and 3 (the glider: flight, rising air, shape, cockpit, three
+exercises, picker, texts in four languages) shipped 2026-12-25. Session 4, the floatplane, is next.
+Left out of the glider: lift along hillsides, and a start behind a tow plane.
 
 **Order:** make room for several aircraft → glider → floatplane → airliner. Each aircraft ships on its own, so the user
 can fly it before the next one starts.
@@ -62,7 +63,7 @@ Tried in the game's own flight model on 2026-12-25:
 | Best glide ratio | 34 at 50 kt | 9.5 at 59 kt |
 | Least sink | 0.66 m/s at 39 kt | 2.8 m/s |
 | Stall, wings level | 38 kt | about 46 kt |
-| Airbrakes out | glide ratio about 11 | – |
+| Airbrakes half and fully out | glide ratio about 12 and 7 | – |
 | Circling at 40° of bank | 74 m radius, 19 s a turn, sinks 1.0 m/s | – |
 | From 600 m in still air | about 20 km, or 15 minutes | about 6 km |
 
@@ -70,9 +71,9 @@ Left alone for a minute it stayed steady at a ratio of about 33. The least-sink 
 beginner, so the exercises circle at about 45 to 50 kt.
 
 **Rising air**
-- Thermals: columns about 250 m across, strongest in the middle (about 3 to 4 m/s), with gently sinking air around
+- Thermals: columns about 300 m across, strongest in the middle (4 m/s at midday, less in the morning or in clear weather), with gently sinking air around
   them. Each stands under a puffy cloud and moves with it in the wind. They reach the cloud's base.
-- A hill with the wind on it gives a band of lift along its slope. This comes second and can be left out.
+- A hill with the wind on it gives a band of lift along its slope. Left out for now.
 - Rising air acts only in glider flights, so the trainer's flights stay the same.
 - A help for beginners, which can be switched off: a faint shimmer shows the column.
 
