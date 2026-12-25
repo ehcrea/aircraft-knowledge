@@ -2923,6 +2923,7 @@ const FLY = ((t) => {
   const hudH = (W, H) => H < 420 ? 86 : W < 620 ? 128 : 122;
   const FD = { bg: 'rgba(8,20,30,.86)', tape: 'rgba(30,45,57,.95)', line: 'rgba(255,255,255,.16)', wh: '#F6F4EE', dim: '#A9B8C3', am: '#FFB547', gr: '#5BD27C', cy: '#7FD6F2', red: '#F0533C' };
   function flightDisplay(c, W, H, sy, SH, S, r, L, FONT) {
+    G0.hudL = 0; // where the display and its gauges begin on the left: the map goes beside them if it fits
     const top = G0.touch, nar = W < 620, low = SH < 100, row = nar && !low ? 26 : 0, D = Math.PI / 180, kt = r.kt, ft = r.h * 3.281;
     const txt = (s, x, y, sz, col = FD.wh, al = 'center', wt = 700, wd) => { c.fillStyle = col; c.font = wt + ' ' + sz + 'px ' + FONT; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y, wd); };
     const seg = (x0, y0, x1, y1, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); };
@@ -3001,8 +3002,9 @@ const FLY = ((t) => {
         const y = py + bh * 0.83; if (!S.wind) txt(L.calm, cx, y, low ? 12 : 14, FD.wh, 'center', 700, w - 12); else { arrow(x + 17, y - 2, low ? 7 : 10, windTo); txt(windKt, x + 32, y, low ? 12 : 14, FD.wh, 'left', 700, w - 38); } }],
     };
     const put = (names, side) => { let room = (W - pw) / 2 - 12 - (side > 0 && !top && W >= 1100 ? 185 : 0), x = side > 0 ? px + pw + 8 : px - 8;
-      for (const n of names) { const q = mods[n]; if (!q || q[0] > room) continue; const X = side > 0 ? x : x - q[0]; if (!top) box(X, py, q[0], ph, 12); q[1](X, q[0]); x += side * (q[0] + 8); room -= q[0] + 8; } };
+      for (const n of names) { const q = mods[n]; if (!q || q[0] > room) continue; const X = side > 0 ? x : x - q[0]; if (!top) box(X, py, q[0], ph, 12); q[1](X, q[0]); x += side * (q[0] + 8); room -= q[0] + 8; left = Math.min(left, X); } }; let left = px;
     put(['aoa', 'nav'], 1); put(['cfg', 'pow'], -1);
+    G0.hudL = left;
   }
   // the instruments are drawn 30 times a second: they read the same, and a large 2D picture costs the device nearly as
   // much to renew as the world behind it
@@ -3042,6 +3044,7 @@ const FLY = ((t) => {
     }
     // the flight display; in the 3D cockpit the panel has the instruments, so at the bottom it steps aside
     // (and on a touch screen the start card stands in its place)
+    G0.hudL = W;
     if (!(cockpit && G0.ck3 && !top) && !((top || small) && G0.intro)) flightDisplay(c, W, H, sy, SH, S, r, L, FONT);
     // the warnings (stopped, stall, tail, paused) and, below them in importance, the "what is happening" line
     let msg = '', warn = false;
@@ -3127,10 +3130,14 @@ const FLY = ((t) => {
       c.fillStyle = '#FFFDF8'; ls.forEach((l, i) => c.fillText(l, W / 2, my + 9 + 11 + i * 22));
     }
     if (S.mode !== 'stopped') G0.goY = X && X.done ? (top ? Math.min(H * 0.5, H - 200) : sy - 66) : null;
-    if (mapOn()) { const B = mapBox(W, H, top, SH, qmBottom()); drawMap(c, W, B.x, B.y, B.sz, S, r, L, FONT); }
+    // the map: in the corner where the display leaves room for it, else just above the display
+    const MB = mapOn() && (() => { const B = mapBox(W, H, top, 0, qmBottom()); return top || B.x + B.sz + 12 <= G0.hudL ? B : mapBox(W, H, top, SH, qmBottom()); })();
+    if (MB) { const B = MB; drawMap(c, W, B.x, B.y, B.sz, S, r, L, FONT); }
     if (G0.demo) {
-      const y = H - (top ? 0 : SH) - 10 - DEMO_H, B = mapOn() && mapBox(W, H, top, SH, qmBottom());
-      let x = B ? B.x + B.sz + 10 : y - 10 < qmBottom() ? 66 : 10; const b = G0.el.show;
+      // the autopilot's hands: beside the map, or above it where the display is in the way
+      const B = MB, bx = B ? B.x + B.sz + 10 : 10, side = top || bx + DEMO_W + 12 <= G0.hudL, over = B && !side && B.y - 10 - DEMO_H > qmBottom() + 6;
+      const y = over ? B.y - 10 - DEMO_H : H - (side ? 0 : SH) - 10 - DEMO_H;
+      let x = over ? B.x : B ? bx : y - 10 < qmBottom() ? 66 : 10; const b = G0.el.show;
       if (b && b.offsetWidth && b.offsetTop + b.offsetHeight > y && b.offsetLeft + b.offsetWidth > x) x = b.offsetLeft + b.offsetWidth + 8;
       drawHands(c, x, y, L, FONT);
     }
@@ -3370,6 +3377,10 @@ const FLY = ((t) => {
     if (E.gear && P.gear) { two(E.gear, G0.ctl.gear === false ? G0.L.wIn : G0.L.wOut); }
     set(E.rud, 'display', desk || thin ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
+    // the five buttons at the top left shrink a little on a picture too short for them
+    if (E.qm && G0.ui) { const bs = E.qm.querySelectorAll(':scope > div > button'), n = bs.length, av = G0.ui.clientHeight - (G0.touch ? SH + 10 : 10) - 10, fit = n * 54 - 8 <= av, z = (fit ? 46 : Math.max(38, Math.floor((av - 5 * (n - 1)) / n))) + 'px';
+      set(E.qm, 'height', av + 'px'); // (an open menu may fill this height, and scrolls beyond it)
+      set(E.qm, 'gap', fit ? '8px' : '5px'); bs.forEach((b) => { set(b, 'minHeight', z); set(b, 'height', z); }); }
     const t0 = G0.touch ? SH + 10 : 10, fs = E.fsx && E.fsx.style.display !== 'none';
     // the icons at the top right: full screen, start again, pause and sound, one under the other, with the throttle below them.
     // On a short picture they stand two by two, and on a very short one all in a row, so the throttle keeps its length
