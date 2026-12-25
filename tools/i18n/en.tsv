@@ -959,7 +959,7 @@ llxag3	In falling snow the fluid is used up, and take-off must be made with clea
 o1foz4	Why there is a tail rotor
 8v6us6	The engine turns the rotor one way, so the body wants to turn the other way. The small tail rotor pushes sideways to stop it. The pedals change that push, and so turn the nose.
 pwuxwz	Three controls
-14k7h4o	The collective lever changes the angle of all the blades together, to go up or down. The cyclic stick changes each blade’s angle as it goes round, which tilts the rotor and moves the helicopter that way. The pedals turn the nose.
+1ewe1j	The collective lever changes the angle of all the blades together, to go up or down. The cyclic stick changes each blade’s angle as it goes round, which tilts the rotor and moves the helicopter that way. Both work through the swashplate: its lower half stays still, its upper half turns with the blades. The pedals turn the nose.
 1f1jepj	Flying forward
 1c6s9rd	The blade moving forward meets faster air than the one moving back, so one side would lift more. The blades rise and fall on hinges, or by bending, to even it out. This also limits how fast a helicopter can go.
 xkshlr	Hovering is hard work
@@ -1341,6 +1341,9 @@ dr9o1q	The tail rotor pushes
 1draocy	Cyclic
 l975hs	Pedals
 f739b8	The blade angle changes
+14a8opr	Turning half
+1lg5qye	Still half
+1nxb65z	Blades rise and fall
 14c4mxk	Faster air
 1rkcf0v	Slower air
 10q8hbn	Power needed
@@ -2040,10 +2043,6 @@ agbsuu	De-icing boots
 z4dmey	Rubber strips along the front edges of the wings and tail that are blown up with air to crack off the ice. Common on turboprops.
 6yls7v	Bleed air
 1p6z3t8	Hot, squeezed air taken from the compressor of a jet engine. It is used to keep the wings free of ice and, on many aircraft, to fill the cabin.
-1co9tks	The lever at a helicopter pilot’s left hand. It changes the angle of all the main rotor blades at the same time, to climb or descend.
-1ivpgwe	The stick in front of a helicopter pilot. It changes the angle of each blade as it goes round, so the rotor tilts and the helicopter moves that way.
-f4slqf	Ground effect
-1n3zc09	Close to the ground, the air cannot be pushed down as freely, so a rotor or a wing needs less power for the same lift.
 nhu0bl	Airfoil
 12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
 7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
@@ -2067,6 +2066,10 @@ ct5z40	A system that feels when a braked wheel is about to lock and eases that b
 yoh1bu	Engine air turned forward after touchdown to help slow the aircraft. On a turbofan, usually only the bypass air is turned.
 1qwgdfi	Aquaplaning
 1hajww	When a tyre rides up on a layer of water and loses its grip. It can happen at high speed on a wet runway. Also called hydroplaning.
+1co9tks	The lever at a helicopter pilot’s left hand. It changes the angle of all the main rotor blades at the same time, to climb or descend.
+1ivpgwe	The stick in front of a helicopter pilot. It changes the angle of each blade as it goes round, so the rotor tilts and the helicopter moves that way.
+f4slqf	Ground effect
+1n3zc09	Close to the ground, the air cannot be pushed down as freely, so a rotor or a wing needs less power for the same lift.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
