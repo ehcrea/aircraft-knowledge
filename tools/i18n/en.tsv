@@ -1563,6 +1563,7 @@ x2lqjr	The radar sees the rain
 1sxdgev	The way round
 lh1qda	The current stays in the skin
 jdfvcs	Safe inside
+vie80g	Thin metal in the skin
 r5f3cc	A blade is a wing
 5usw5y	Air is pushed down
 xem5w	The rotor turns
@@ -2422,12 +2423,6 @@ x5yx62	Business aviation
 i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
 1j7d4s3	Service ceiling
 13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
-630j4r	Supercooled water
-jt847x	Water that is still liquid although it is colder than 0 °C. Small cloud drops do this often, and freeze as soon as they touch something such as a wing.
-agbsuu	De-icing boots
-z4dmey	Rubber strips along the front edges of the wings and tail that are blown up with air to crack off the ice. Common on turboprops.
-6yls7v	Bleed air
-1p6z3t8	Hot, squeezed air taken from the compressor of a jet engine. It is used to keep the wings free of ice and, on many aircraft, to fill the cabin.
 nhu0bl	Airfoil
 12h7rkn	The shape of a wing seen in cross-section: rounded at the leading edge, sharp at the trailing edge and usually more curved on top. Propeller blades and tail surfaces have airfoils too.
 7c83iu	The angle between the wing and the air flowing towards it. A bigger angle makes more lift, up to the stall, when the airflow breaks away from the top of the wing.
@@ -2493,6 +2488,12 @@ thhkln	A valve near the tail that lets cabin air out all the time. Opening and c
 xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
 1frccuh	Instrument landing system (ILS)
 1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
+630j4r	Supercooled water
+jt847x	Water that is still liquid although it is colder than 0 °C. Small cloud drops do this often, and freeze as soon as they touch something such as a wing.
+agbsuu	De-icing boots
+z4dmey	Rubber strips along the front edges of the wings and tail that are blown up with air to crack off the ice. Common on turboprops.
+6yls7v	Bleed air
+1p6z3t8	Hot, squeezed air taken from the compressor of a jet engine. It is used to keep the wings free of ice and, on many aircraft, to fill the cabin.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
