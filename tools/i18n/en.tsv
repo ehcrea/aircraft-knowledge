@@ -1621,7 +1621,8 @@ u3pmih	More power
 pn9vj2	The hump
 1ch7ihv	Start here
 14vgvdd	Flying the aircraft
-2vt34f	Inside the machine
+y11v2b	The machine and the weather
+1gpv7f9	Other ways to fly
 i71d6o	{n} steps
 5cycm0	City bus
 1i84mn4	Person
@@ -1889,6 +1890,9 @@ nnbivw	Airbrakes out: they spoil the lift and add drag, so the glider comes down
 qqul6f	See how it works: {x}
 1x6r6o2	Part {n} on the {craft}
 mbtrw5	Glossary
+1lrzbkg	How it works
+16ng01e	Aircraft anatomy
+1amx11l	{n} parts
 cjza8h	Correct
 978jqg	Your answer
 1478gr2	{p} correct · streak {s} · best {b}
@@ -1940,7 +1944,6 @@ c499ck	{n} aircraft drawn from the side, from above, and from the front and rear
 1j0itop	Search
 gtv2os	Let's fly!
 onrqou	About
-1lrzbkg	How it works
 1m6nthw	Quiz
 1l15fpe	Explore aircraft
 13k3ag9	Fly a glider: find the best glide, circle in rising air to climb without an engine, and land with the airbrakes. There are no scores, so take your time.
@@ -1952,6 +1955,7 @@ nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them 
 1q4zwg9	The words pilots and aircraft engineers use, in plain language. Where a word can be seen on one of the drawings, the link takes you there.
 1snughp	Questions about why aircraft fly the way they do, from the lessons in How it works. Each answer links to the lesson step that explains it.
 xj94f5	Name parts, find them on the drawing, recognise aircraft from their outline and from above, and tell the nose from the tail.
+1i847u7	Interactive guide
 1t6oozh	Scroll the menu back
 191kstc	Show more of the menu
 11kkp8c	Scroll the views back
@@ -1969,7 +1973,6 @@ r953rm	Zoom
 19blqjd	Zoom in
 110wpq2	Zoom out
 1g8wpm7	Back to 100%
-1i847u7	Interactive guide
 e7hy47	Aircraft Knowledge
 16binjc	Search all parts
 11qt5n	e.g. flaps, winglet, landing gear
@@ -1992,7 +1995,6 @@ e9bumu	Drawings are simplified schematics, not to scale.
 1onprzi	Turn the aircraft one way
 1lunaeb	Turn the aircraft the other way
 16us7mj	Language
-16ng01e	Aircraft anatomy
 iqcoqe	The glider in flight, seen from behind. Click or tap here, then fly with the keys listed below.
 70pxjc	The floatplane, seen from behind. Click or tap here, then fly with the keys listed below.
 1v3c6g	The airliner, seen from behind. Click or tap here, then fly with the keys listed below.
@@ -2094,12 +2096,12 @@ n14zic	The left button shows an exercise, the top button changes the view, Start
 iz6d8r	First click or tap the picture so it takes the keys. To take off: press F for take-off flaps and 9 for full throttle, raise the nose slowly at about 140 kt, then press L to fold the wheels away.
 1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
 1vnvcfb	Try it in Let's fly!
+klio9l	See it on the {craft}
 15kkgn8	Get to know aircraft, part by part
 gpso09	Explore {craft} aircraft in drawings and 3D, watch how they fly in {lessons} short lessons, then take off yourself.
 1r2pg9t	Explore an airliner
 1lhu1w4	See how a wing makes lift
 1990nib	{n} aircraft to explore
-1amx11l	{n} parts
 wxak61	How does it work?
 1esghix	All {n} lessons
 si6p7t	A quick question
@@ -2130,7 +2132,7 @@ s1tolz	ehcrea.studio on Instagram (opens in a new tab)
 1gfkpsb	ehcrea.studio on Facebook (opens in a new tab)
 1pzdr75	Aircraft Knowledge is a free, interactive guide to the anatomy of aircraft. It shows aircraft as drawings you can explore part by part: from the side, from above, from the front and from behind. It is the sister site of Ship Knowledge.
 1c3kx31	A glossary explains the words pilots and aircraft engineers use, and a quiz helps you remember them: name the parts, find them on the drawing, tell the front from the rear. The site is in English, Turkish, Dutch and German.
-diuk06	How it works explains flight in {n} short animated lessons; each has a Go deeper part with the equations, a worked example and a calculator. In Let's fly! you fly a small two-seat trainer or a glider in 3D, in different weather and at any time of day, with guided exercises and no scores. It is a learning game, not a flight simulator for pilot training.
+522897	How it works explains flight in {n} short animated lessons; each has a Go deeper part with the equations, a worked example and a calculator. In Let's fly! you fly a trainer, a glider, a floatplane or an airliner in 3D, in different weather and at any time of day, with guided exercises and no scores. It is a learning game, not a flight simulator for pilot training.
 gz1f0w	It is made for students, people starting out in aviation, curious passengers and anyone who wants to know how an aircraft is put together. It runs entirely in your browser, with no account and no tracking; the only thing it remembers is your choice of language.
 rgxuoa	More from the author
 1c3bk3e	Other free tools, such as the Precision Engineering Calculators, are listed at
@@ -2140,10 +2142,11 @@ yfcdep	Read the license
 6homid	Source code on GitHub
 xl4dw2	Disclaimer
 1114cqu	The drawings are simplified schematics made for learning, drawn for this site and not copied from any manufacturer. They show where the main parts are and what they do, not the exact design of a particular aircraft, and they carry no airline colours or logos. Do not use this site for flying, maintenance, design or safety decisions.
-klio9l	See it on the {craft}
 jqwucl	See it on the {craft} ({view})
 e3alj	Lesson: {x}
 tshoxh	All words
+1kdp4pt	Find one of the {n} words
+pxfni	No word found. Try a shorter one, or pick a subject.
 1cgb96x	4th and 5th generation fighters
 x0blpz	4th generation
 1r26r1e	5th generation
@@ -2483,13 +2486,13 @@ sieedg	The instrument that shows whether the nose is up or down and whether the 
 4260o5	A very thin layer in which air is suddenly squeezed, warmed and slowed down. It forms where something moves through the air faster than sound.
 12sqyxe	Sonic boom
 1cippb7	The bang you hear when the shock waves of a supersonic aircraft pass over you. It follows the aircraft along its whole supersonic flight, and often sounds like two bangs close together.
+zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
+thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 1gk617e	Waypoint
 11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
 xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
 1frccuh	Instrument landing system (ILS)
 1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
-zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
-thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
