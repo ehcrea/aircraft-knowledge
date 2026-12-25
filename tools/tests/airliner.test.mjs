@@ -18,6 +18,9 @@ const fly = (S, C, secs, each) => { for (let i = 0; i < secs * 120 && S.mode ===
 near(R.len, 2500, 0, 'the runway, m');
 for (let u = -9000; u <= 11500; u += 100) for (const v of [-150, 0, 150]) near(F.ground(R.A[0] + R.dir[0] * u + R.right[0] * v, R.A[2] + R.dir[2] * u + R.right[2] * v), 0, 0.001, `flat at ${u}, ${v}`);
 for (let u = 0; u <= 2500; u += 100) for (let v = 0; v <= 760; v += 95) near(F.ground(R.A[0] + R.dir[0] * u + R.right[0] * v, R.A[2] + R.dir[2] * u + R.right[2] * v), 0, 0.001, `flat for the buildings at ${u}, ${v}`);
+// the ground as drawn, not only as computed, is flat under the paving and mown grass of all three fields, so no field shows through
+for (const [i, u0, u1, v0, v1] of [[2, -300, 2800, -150, 760], [1, -40, 1140, -40, 130], [0, -40, 940, -140, 40]]) { const W = F.RWYS[i]; let top = 0;
+  for (let u = u0; u <= u1; u += 20) for (let v = v0; v <= v1; v += 10) top = Math.max(top, Math.abs(FL.meshH(W.A[0] + W.dir[0] * u + W.right[0] * v, W.A[2] + W.dir[2] * u + W.right[2] * v))); near(top, 0, 0.001, `flat as drawn, runway ${W.ids[0]}`); }
 ok(FL.scenery().river.every(([x, z]) => Math.hypot(x - R.c[0], z - R.c[1]) > 2500), 'the river keeps away');
 ok(FL.trees().every((T) => { const x = T.x - R.A[0], z = T.z - R.A[2], u = x * R.dir[0] + z * R.dir[2], v = x * R.right[0] + z * R.right[2]; return Math.hypot(x, z) > 6000 || v < -300 || v > 500; }), 'no trees on the runway or among the buildings');
 
