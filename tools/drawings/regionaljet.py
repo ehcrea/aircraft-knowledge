@@ -76,7 +76,7 @@ def side():
           rect(517, 280, 6, 14, GREY, N, .8), circ(520, 302, 13, DARK, N, 1), circ(520, 302, 5, LG, N, .8),
           poly([(612, 268), (430, 246), (400, 244), (494, 274)], WING, N, 1.3),
           '<path d="M606 267 L436 247" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.4"></path>',
-          poly([(404, 245), (392, 216), (402, 215), (426, 247)], WING, N, 1.1), light(400, 243, RED, 2.6)]
+          poly([(404, 245), (392, 216), (402, 215), (426, 247)], WING, N, 1.1), light(400, 243, GREEN, 2.6)]
     # the engine on the rear fuselage: pylon, nacelle, inlet lip, core exhaust
     o += [poly([(306, 224), (350, 224), (354, 231), (302, 231)], '#B9C3C9', N, 1),
           path('M390 192 C396 200 396 220 390 228 L290 226 C272 224 262 218 258 212 L258 206 C262 200 272 196 290 194 Z', NAC, N, 1.4),

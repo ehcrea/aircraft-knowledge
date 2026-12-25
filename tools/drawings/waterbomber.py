@@ -67,7 +67,7 @@ def side():
     # wing pylon, the wing end-on, the near wingtip float and its struts, then the near engine and propeller
     o += [path('M520 186 Q540 150 580 146 L640 146 Q668 150 680 186 Z', SKIN2, N, 1.2),
           path('M540 150 C560 140 610 134 650 134 C668 135 670 148 656 150 C620 156 580 156 540 150 Z', WING, N, 1.3),
-          path('M542 150 L562 150', 'none', SURF, 3), light(664, 138, RED, 2.4),
+          path('M542 150 L562 150', 'none', SURF, 3), light(664, 138, GREEN, 2.4),
           path('M600 156 L606 206 M630 156 L626 206', 'none', GREY, 3),
           path('M560 212 Q566 203 590 203 L640 205 Q658 210 650 216 L590 223 Q566 223 560 212 Z', '#E2E6E3', N, 1.1),
           path('M700 150 C692 140 678 134 660 134 L590 134 C582 140 578 152 580 164 C594 172 620 172 650 170 L692 166 Z', NAC, N, 1.4),

@@ -100,7 +100,7 @@ def side():
     # the near wing and its fence, then the outboard and the inboard engine under it
     o += [poly([(648, 276), (380, 252), (340, 249), (472, 284)], WING, N, 1.3),
           '<path d="M642 275 L386 253" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.4"></path>',
-          poly([(344, 250), (336, 229), (345, 228), (366, 252)], WING, N, 1.1), light(342, 248, RED, 2.6),
+          poly([(344, 250), (336, 229), (345, 228), (366, 252)], WING, N, 1.1), light(342, 248, GREEN, 2.6),
           engine(-118, -8), engine(22, 2)]
     # nose gear, beacons, antennas, pitot tubes
     o += [rect(870, 276, 6, 22, GREY, N, .8), path('M873 284 L883 292', 'none', GREY, 2),

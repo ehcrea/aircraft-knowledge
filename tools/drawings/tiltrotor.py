@@ -66,7 +66,7 @@ def side():
           f'<ellipse cx="602" cy="82" rx="197" ry="7" fill="{BLUR}" fill-opacity=".3"></ellipse>',
           path('M405 80 L598 80 L598 84 L405 84 Z', DARK, 'none', 0, ' fill-opacity=".8"'),
           path('M606 80 L700 80 L700 84 L606 84 Z', DARK, 'none', 0, ' fill-opacity=".8"'),
-          light(578, 186, RED, 2.6)]
+          light(578, 186, GREEN, 2.6)]
     # refuelling probe, beacons, antenna, the landing gear
     o += [path('M846 236 L930 228', 'none', GREY, 3), light(470, 196, RED, 2.8), light(760, 290, RED, 2.4),
           poly([(396, 197), (402, 186), (407, 186), (406, 197)], GREY, N, .8),

@@ -87,7 +87,7 @@ def side():
     # the high wing end-on on its roof fairing, then the near engine nacelle and propeller
     o += [path('M500 178 Q540 164 600 160 Q660 160 700 178 Z', '#E2E6E3', N, 1.1),
           path('M540 172 C566 164 610 156 650 156 C668 157 672 168 660 172 C626 178 580 178 540 172 Z', WING, N, 1.3),
-          path('M542 172 L560 172', 'none', SURF, 3), light(664, 160, RED, 2.6),
+          path('M542 172 L560 172', 'none', SURF, 3), light(664, 160, GREEN, 2.6),
           path('M720 194 C712 182 698 176 680 176 L626 176 C612 180 604 196 606 210 C620 216 650 218 680 216 L712 212 Z', NAC, N, 1.4),
           path('M690 178 L690 215', 'none', GREY, .9), f'<ellipse cx="626" cy="207" rx="8" ry="5" fill="{DARK}" stroke="{N}" stroke-width=".8"></ellipse>',
           f'<ellipse cx="728" cy="195" rx="7" ry="56" fill="#8E9CA5" fill-opacity=".25"></ellipse>',

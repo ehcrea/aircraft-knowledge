@@ -78,7 +78,7 @@ def side():
     # the wing strut, then the high wing seen end-on with its tip light and the pitot tube under it
     o += [poly([(690, 128), (698, 128), (668, 258), (660, 258)], WING, N, 1.1),
           path('M570 116 C600 104 650 96 700 96 C728 96 744 102 744 110 C744 118 720 122 690 124 C650 126 600 124 570 118 Z', WING, N, 1.3),
-          path('M574 117 L612 118', 'none', SURF, 3), light(736, 104, RED, 2.6),
+          path('M574 117 L612 118', 'none', SURF, 3), light(736, 104, GREEN, 2.6),
           poly([(640, 96), (646, 92), (652, 96)], DARK, N, .7),
           path('M722 122 L722 132 L748 132', 'none', N, 1.8)]
     # horizontal stabiliser and elevator, edge-on, and the trim tab

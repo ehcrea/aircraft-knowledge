@@ -84,7 +84,7 @@ def side():
     o += [path('M476 176 C500 167 538 159 560 162 C572 164 573 177 562 180 C532 183 500 181 476 176 Z', WING, N, 1.3),
           path('M478 176 L492 176', 'none', SURF, 3),
           path('M563 163 C571 166 572 175 563 179', 'none', BOOT, 3.5, ' stroke-linecap="round"'),
-          light(556, 162, RED, 2.6)]
+          light(556, 162, GREEN, 2.6)]
     # beacons, antennas, pitot tubes
     o += [light(380, 183, RED, 3), light(600, 277, RED, 2.6),
           poly([(694, 183), (700, 170), (705, 170), (703, 183)], GREY, N, .8), poly([(326, 183), (331, 174), (335, 174), (333, 183)], GREY, N, .8),

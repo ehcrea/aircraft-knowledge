@@ -85,7 +85,7 @@ def side():
           poly([(886, 262), (896, 280), (900, 278), (892, 260)], GREY, N, .8),
           path('M902 222 L924 222 M900 230 L920 230', 'none', N, 1.8),
           poly([(416, 180), (424, 164), (429, 164), (428, 179)], GREY, N, .8),
-          light(480, 172, RED, 3), light(640, 274, RED, 2.6), light(272, 194, RED, 2.2),
+          light(480, 172, RED, 3), light(640, 274, RED, 2.6), light(272, 194, GREEN, 2.2),
           text(16, 334, 'dashed: hidden from view', 11, fill='#F3F0E8'), '</svg>']
     return ''.join(o)
 

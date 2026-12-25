@@ -146,7 +146,7 @@ def side():
           poly([(604, 262), (420, 226), (392, 228), (452, 268)], WING, N, 1.3),
           '<path d="M598 262 L424 228" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.4"></path>',
           path('M420 226 Q416 200 408 178 L400 178 Q398 205 392 228 Z', WING, N, 1.2),
-          light(398, 224, RED, 2.6), circ(404, 180, 1.8, WHITE, N, .6)]
+          light(398, 224, GREEN, 2.6), circ(404, 180, 1.8, WHITE, N, .6)]
     # pylon, engine and its exhaust
     o += [poly([(706, 256), (676, 242), (566, 246), (590, 260)], '#B9C3C9', N, 1.1),
           path('M716 254 C722 268 722 292 716 306 L650 303 C625 300 608 296 600 292 L600 266 C608 262 625 258 650 256 Z', NAC, N, 1.4),
