@@ -3078,3 +3078,120 @@ x8kfdv	Art yakıcı açık: Mach 1'i aşıyor
 4260o5	Havanın bir anda sıkıştığı, ısındığı ve yavaşladığı çok ince bir katman. Bir şey havada sesten hızlı hareket ettiğinde oluşur.
 12sqyxe	Ses patlaması
 1cippb7	Sesten hızlı bir uçağın şok dalgaları üzerinden geçerken duyduğun patlama. Uçağı sesten hızlı uçuşu boyunca izler ve çoğu zaman art arda iki patlama gibi duyulur.
+np2d04	Uçaklar 120 kt yer süratiyle, aralarında {d} deniz mili olacak şekilde art arda iniyor. İki iniş arasında ne kadar süre geçer?
+1snrbbe	120 kt, dakikada 2 deniz mili demektir; yani her deniz mili 30 saniye sürer.
+tg82on	Hava trafik kontrolü
+a1oxgt	Uçuş elden ele geçer
+11xrghv	Yerdeki hava trafik kontrolörleri her yolcu uçağına yol boyunca rehberlik eder. Her biri yerin ya da gökyüzünün bir parçasına bakar: yer, kule, yaklaşma ve saha kontrolü. Parçanın sınırında pilot telsiz frekansını değiştirir ve sıradaki kontrolöre selam verir.
+1jftwqu	Yer ve kule
+1t4jzw5	Yer kontrolörü uçakları taksi yollarında yönlendirir. Pist ise kuleye aittir. Her uçak pistten önce bir çizgide, bekleme noktasında durur. Çizgiyi ancak kule izin verince geçebilir; örneğin başka bir uçak indikten sonra.
+5jps1d	Söyle ve tekrarla
+1o7atpb	Her uçuşun telsizde bir adı vardır: çağrı işareti. Pilot her önemli talimatı tekrarlar, kontrolör de yanlış var mı diye dinler. Ülkeler arasında sabit kalıplarla İngilizce konuşurlar ve harfleri kelimelerle söylerler: Alfa, Bravo, Charlie.
+1p28kxg	Kontrolör ne görür
+y72kdv	Dönen bir radar anteni sorar: orada kim var? Uçaktaki transponder bir kod ve yüksekliğiyle cevap verir. Ekranda her uçağın bir etiketi olur: adı, yüz feet cinsinden yüksekliği ve knot cinsinden hızı. 080, 8.000 feet demektir.
+dqza38	Aralarını korumak
+udvs91	İki uçak, yükseklikte ya da yanda birbirinden yeterince uzak olmalıdır. Yükseklikte bu genellikle en az 1.000 feet, yani 300 metredir. Yoksa yanda çoğu zaman 5 deniz mili, yani yaklaşık 9 km gerekir. Yolları çok yakın kesişecekse kontrolör birini döndürür.
+ovcjuf	İniş için sıraya girmek
+45qnmc	Yoğun bir havalimanının yakınında yaklaşma kontrolörü, her yönden gelen uçakları piste giden tek bir sıraya sokar; aralarında çoğu zaman 3 deniz mili ya da daha fazlası olur. Büyük bir uçağın arkasında, bıraktığı girdaplar yüzünden boşluk daha büyüktür. Çok yoğun olursa uçaklar oval çizerek sıra bekler.
+tzbgsn	Yaklaşmada yer sürati
+1s7i4wy	V g eşittir V eksi W
+drrjn3	Uçaklar rüzgâra karşı iner. Baştan esen W rüzgârı yere göre hızı azaltır, hava hızını değil.
+18cvyy	İki iniş arasındaki süre
+ykaxzn	t eşittir d bölü V g
+l754un	İki uçak da aynı hızdayken. Baştan kuvvetli rüzgârda aynı mesafe daha uzun sürer; bu yüzden daha az uçak inebilir.
+qstynf	Bir pistte saatteki iniş sayısı
+e8ur71	N eşittir 3600 bölü t
+1b88k5l	t saniye cinsindendir. Bu en iyi durumdur: bütün boşluklar tam olması gerektiği gibidir.
+wroph7	Radarla ölçülen mesafe
+110komf	r eşittir c çarpı delta t bölü iki
+gh1js6	Sinyal gidip geri döner; bu yüzden mesafe, aldığı yolun yarısıdır. Transponderdeki kısa ve sabit gecikme önce çıkarılır.
+1u4g1m7	Telsiz ne kadar uzağa ulaşır
+1ixwwex	D yaklaşık 1,23 çarpı karekök h
+xyvuk5	Yere yakın bir anten için D deniz mili, h feet cinsindendir. Bu radyo dalgaları neredeyse düz gider; sınırı Dünya'nın eğriliği koyar.
+hlaptq	İki uçak arasındaki mesafe
+1x3e5og	Saatteki iniş sayısı
+1fsjcpu	saatte
+3x4i5l	Radardan uzaklık
+1hbczml	Işık hızı
+eu0v3z	Cevap gelene kadar geçen süre
+535r95	Telsizin menzili
+3n2o4y	Uçağın yüksekliği
+wo531n	Mesafeler her yerde aynı değildir. Hava sahasına, radara ve ülkenin kurallarına bağlıdır: yolda 5, havalimanlarının yakınında 3 deniz mili yaygındır; radarın olmadığı okyanuslarda çok daha fazlası gerekebilir. İnce havada altimetreler daha az hassas olduğu için 29.000 feet'in üstünde eskiden 2.000 feet yükseklik farkı gerekirdi. Daha iyi altimetreli uçaklar artık 41.000 feet'e kadar 1.000 feet kullanabilir.
+1xq1fd4	Örnek hesap: aralarında 4 deniz mili olan inişler
+n4x8xi	Uçaklar 140 kt hızla, 20 kt baştan rüzgâra karşı uçuyor; yer süratleri 120 kt, yani dakikada 2 deniz mili.
+1nd553x	4 ÷ 120 = 0,0333 saat = iki iniş arasında 120 saniye.
+bhwjzi	3600 ÷ 120 = saatte 30 iniş. Rüzgâr olmasa 35 olurdu.
+jweffy	Radar: 100 km uzaktaki bir uçak için sinyalin gidip dönmesi 2 × 100.000 ÷ 300.000.000 ≈ 0,00067 s sürer.
+1xhawfe	Telsiz: 35.000 ft yükseklikte yaklaşık 1,23 × √35.000 ≈ 230 deniz miline, yani 426 km uzağa ulaşır.
+1gffm1b	Bütün uçaklar aynı hızda ve boşluklar tam doğru kabul edilir. Değerler örnek hesapla başlar.
+1uqha4l	Rüzgâr olmasa saatte {n} iniş olurdu.
+1inanj2	SKYbrary: Hava trafik kontrolü nasıl çalışır
+zxjnq9	uçuşun hangi bölümüne kim bakar
+16j985b	SKYbrary: Tekrarlama ve dinleme
+1uidf5z	talimatların tekrarlanması
+ws5nih	SKYbrary: İkincil gözetim radarı
+1edcp1g	soru ve cevap
+7s9p1c	SKYbrary: Ayırma standartları
+6c2crp	yükseklikteki mesafeler
+3l6icb	FAA: Radarla ayırma (JO 7110.65, bölüm 5-5)
+nlw92n	3 ve 5 mil, büyük uçakların arkasında daha fazlası
+ogctwk	Bir uçağın piste ne zaman girebileceğine kim karar verir?
+ubbgjp	Kule.
+1ny4cot	Yer kontrolörü.
+1297pap	Yolcular.
+qtihxp	Saha kontrolü.
+pi6b5q	Yer kontrolörü uçakları taksi yollarında yönlendirir. Pist kuleye aittir.
+1y7lu96	Pilot talimatı neden tekrarlar?
+w6o1rm	Kontrolör doğru anlaşılıp anlaşılmadığını duyabilsin diye.
+qhf4n5	İngilizce çalışmak için.
+1tc96rj	Yolcular duyabilsin diye.
+xymg3k	Telsiz yalnızca tek yönde çalıştığı için.
+1asvz9h	Yanlış bir yükseklik ya da yanlış bir pist hemen düzeltilebilir.
+7bhh30	Radar ekranındaki bir etikette 350 yazıyor. Uçak ne kadar yüksekte?
+1gbg35n	35.000 feet.
+wq621	350 feet.
+1v7ct27	3.500 feet.
+1dzki8l	350.000 feet.
+160feo7	Yükseklik yüz feet cinsinden gösterilir; bu yüzden iki sıfır ekle.
+15x3tes	İki uçak tam üst üste geçiyor. Bu ne zaman sorun olmaz?
+p20m3g	Aralarında en az 1.000 feet varsa.
+1lcklxh	Hiçbir zaman.
+178v8xz	Yalnızca aynı hızda uçuyorlarsa.
+1iga8en	Yalnızca birbirlerini görebiliyorlarsa.
+1u75gge	Yükseklikte ya da yanda yeterli mesafe: ikisinden biri yeter.
+1yvb7oz	Büyük bir uçağın arkasındaki boşluk neden daha büyüktür?
+fpdkmv	Havada güçlü girdaplar bırakır.
+15wi7n7	Daha yavaş iner.
+1m3oa59	Telsizi daha gürültülüdür.
+1e63fa0	İki piste ihtiyacı vardır.
+kqtwd5	Kanat uçlarının arkasındaki girdaplar daha küçük bir uçağı yatırabilir; bu yüzden o daha geride kalır.
+1qwiu8u	Yer
+1xia3gi	Kule
+1tvf74p	Yaklaşma
+lt9bch	Saha kontrolü
+1cap0xi	Telsizle hep bağlantıda
+al359t	Yer: taksi yolları
+1kz3zq5	Kule: pist
+u6zxom	Bekleme noktası
+md358o	Önce iniş, sonra kalkış
+w72hhq	Pebble 25
+lds16l	8.000 feet'e tırman
+ytzpe9	8.000 feet'e tırmanıyorum
+1jqi502	Telsiz alfabesi
+ui8ily	Radar sorar
+1mkswr1	Transponder cevap verir
+19mk6fc	Ad, yükseklik, hız
+h120g3	Biri diğerinin üstünde
+1lhzfyy	Yanda, yukarıdan görünüş
+1jkutv3	1.000 ft (300 m)
+1owixkx	5 deniz mili (9 km)
+m9m3p1	İkisinden biri yeter
+r9nzla	Oval çizerek bekleme
+xnuaa	Büyük uçağın arkasında daha büyük boşluk
+1df6fv2	Uçaklara telsizle rehberlik eden ve havalimanında da havada da aralarında güvenli mesafe tutan yerdeki kontrolörler.
+1a48pug	Çağrı işareti
+1fquuh8	Bir uçuşun telsizdeki adı; çoğu zaman havayolunun adı ve bir numara. Aynı bölgedeki iki uçuşun çağrı işareti aynı olmamalıdır.
+127ef3p	Ayırma
+8oqfxh	Kontrolörlerin iki uçak arasında, yükseklikte ya da yanda koruduğu en küçük mesafe.
+1cdp84q	Bekleme paterni
+1pv1zp3	İniş sırasını bekleyen bir uçağın tekrar tekrar uçtuğu oval yol.

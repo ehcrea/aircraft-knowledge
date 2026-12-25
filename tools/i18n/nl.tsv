@@ -3078,3 +3078,120 @@ x8kfdv	Naverbrander aan: door Mach 1
 4260o5	Een heel dun laagje waarin lucht plotseling wordt samengedrukt, opgewarmd en afgeremd. Het ontstaat waar iets sneller dan het geluid door de lucht beweegt.
 12sqyxe	Supersone knal
 1cippb7	De knal die je hoort als de schokgolven van een supersoon vliegtuig over je heen gaan. Hij volgt het vliegtuig tijdens de hele supersone vlucht en klinkt vaak als twee knallen kort na elkaar.
+np2d04	Vliegtuigen landen na elkaar, {d} zeemijl uit elkaar, met een grondsnelheid van 120 kt. Hoeveel tijd zit er tussen twee landingen?
+1snrbbe	120 kt is 2 zeemijl per minuut, dus elke zeemijl duurt 30 seconden.
+tg82on	Luchtverkeersleiding
+a1oxgt	Een vlucht gaat van hand tot hand
+11xrghv	Luchtverkeersleiders op de grond begeleiden elk verkeersvliegtuig de hele weg. Ieder let op een stuk van de grond of de lucht: grond, toren, nadering en gebiedsverkeersleiding. Aan de rand van zo'n stuk kiest de piloot een andere radiofrequentie en begroet de volgende verkeersleider.
+1jftwqu	Grond en toren
+1t4jzw5	De grondverkeersleider leidt vliegtuigen over de taxibanen. De baan is van de toren. Voor de baan stopt elk vliegtuig bij een streep, het wachtpunt. Het mag er pas overheen als de toren dat zegt, bijvoorbeeld nadat een ander vliegtuig is geland.
+5jps1d	Zeg het, en zeg het terug
+1o7atpb	Elke vlucht heeft een naam op de radio: de roepnaam. De piloot herhaalt elke belangrijke opdracht en de verkeersleider luistert of er een fout in zit. Tussen landen spreken ze Engels, met vaste zinnen, en spellen ze letters met woorden: Alfa, Bravo, Charlie.
+1p28kxg	Wat de verkeersleider ziet
+y72kdv	Een draaiende radarantenne vraagt: wie is daar? De transponder in het vliegtuig antwoordt met een code en de hoogte. Op het scherm krijgt elk vliegtuig een label met zijn naam, zijn hoogte in honderden voeten en zijn snelheid in knopen. 080 betekent 8.000 voet.
+dqza38	Uit elkaar houden
+udvs91	Twee vliegtuigen moeten ver genoeg uit elkaar zijn, in hoogte of opzij. In hoogte is dat meestal minstens 1.000 voet, ofwel 300 m. Anders is het vaak 5 zeemijl, ongeveer 9 km, opzij. Zouden hun routes elkaar te dicht kruisen, dan laat de verkeersleider er een draaien.
+ovcjuf	In de rij om te landen
+45qnmc	Bij een druk vliegveld leidt de naderingsverkeersleider vliegtuigen van alle kanten naar één rij voor de baan, vaak 3 zeemijl of meer uit elkaar. Achter een groot vliegtuig is het gat groter, vanwege de wervelende lucht die het achterlaat. Wordt het te druk, dan vliegen toestellen ovalen en wachten op hun beurt.
+tzbgsn	Grondsnelheid tijdens de nadering
+1s7i4wy	V g is V min W
+drrjn3	Vliegtuigen landen tegen de wind in. Een tegenwind W verlaagt de snelheid over de grond, maar niet de luchtsnelheid.
+18cvyy	Tijd tussen twee landingen
+ykaxzn	t is d gedeeld door V g
+l754un	Als beide vliegtuigen even snel zijn. Bij sterke tegenwind duurt dezelfde afstand langer, dus kunnen er minder vliegtuigen landen.
+qstynf	Landingen per uur op één baan
+e8ur71	N is 3600 gedeeld door t
+1b88k5l	t is in seconden. Dit is het gunstigste geval, met elk gat precies goed.
+wroph7	Afstand gemeten met radar
+110komf	r is c maal delta t gedeeld door twee
+gh1js6	Het signaal gaat heen en terug, dus de afstand is de helft van de afgelegde weg. De korte, vaste vertraging in de transponder wordt er eerst afgetrokken.
+1u4g1m7	Hoe ver de radio reikt
+1ixwwex	D is ongeveer 1,23 maal de wortel uit h
+xyvuk5	D is in zeemijl en h in voet, voor een antenne vlak bij de grond. Deze radiogolven gaan bijna rechtdoor, dus de kromming van de aarde bepaalt de grens.
+hlaptq	Afstand tussen twee vliegtuigen
+1x3e5og	Landingen per uur
+1fsjcpu	per uur
+3x4i5l	Afstand tot de radar
+1hbczml	Lichtsnelheid
+eu0v3z	Tijd tot het antwoord aankomt
+535r95	Bereik van de radio
+3n2o4y	Hoogte van het vliegtuig
+wo531n	De afstanden zijn niet overal gelijk. Ze hangen af van het luchtruim, de radar en de regels van het land: 5 zeemijl is gebruikelijk onderweg, 3 bij vliegvelden, en boven oceanen zonder radar kan het veel meer zijn. Boven 29.000 voet was vroeger 2.000 voet hoogteverschil nodig, omdat hoogtemeters in ijle lucht minder nauwkeurig zijn. Vliegtuigen met betere hoogtemeters mogen nu 1.000 voet gebruiken, tot 41.000 voet.
+1xq1fd4	Uitgewerkt voorbeeld: landingen met 4 zeemijl ertussen
+n4x8xi	De vliegtuigen vliegen 140 kt tegen 20 kt wind in, dus hun grondsnelheid is 120 kt, ofwel 2 zeemijl per minuut.
+1nd553x	4 ÷ 120 = 0,0333 uur = 120 seconden tussen twee landingen.
+bhwjzi	3600 ÷ 120 = 30 landingen per uur. Zonder wind zouden het er 35 zijn.
+jweffy	Radar: voor een vliegtuig op 100 km doet het signaal er heen en terug 2 × 100.000 ÷ 300.000.000 ≈ 0,00067 s over.
+1xhawfe	Radio: op 35.000 ft reikt die ongeveer 1,23 × √35.000 ≈ 230 zeemijl, ofwel 426 km.
+1gffm1b	Alle vliegtuigen zijn even snel en de gaten kloppen precies. De waarden beginnen bij het voorbeeld.
+1uqha4l	Zonder wind zouden het {n} landingen per uur zijn.
+1inanj2	SKYbrary: Hoe luchtverkeersleiding werkt
+zxjnq9	wie op welk deel van een vlucht let
+16j985b	SKYbrary: Teruglezen en meeluisteren
+1uidf5z	opdrachten herhalen
+ws5nih	SKYbrary: Secundaire radar
+1edcp1g	de vraag en het antwoord
+7s9p1c	SKYbrary: Separatienormen
+6c2crp	afstanden in hoogte
+3l6icb	FAA: Radarseparatie (JO 7110.65, paragraaf 5-5)
+nlw92n	3 en 5 mijl, en meer achter grote vliegtuigen
+ogctwk	Wie beslist wanneer een vliegtuig de baan op mag?
+ubbgjp	De toren.
+1ny4cot	De grondverkeersleider.
+1297pap	De passagiers.
+qtihxp	De gebiedsverkeersleiding.
+pi6b5q	De grondverkeersleider leidt vliegtuigen over de taxibanen. De baan is van de toren.
+1y7lu96	Waarom herhaalt de piloot een opdracht?
+w6o1rm	Zodat de verkeersleider hoort of die goed begrepen is.
+qhf4n5	Om Engels te oefenen.
+1tc96rj	Zodat de passagiers het horen.
+xymg3k	Omdat de radio maar één kant op werkt.
+1asvz9h	Een verkeerde hoogte of een verkeerde baan kan meteen worden rechtgezet.
+7bhh30	Op een label op het radarscherm staat 350. Hoe hoog vliegt het toestel?
+1gbg35n	35.000 voet.
+wq621	350 voet.
+1v7ct27	3.500 voet.
+1dzki8l	350.000 voet.
+160feo7	De hoogte staat in honderden voeten, dus zet er twee nullen achter.
+15x3tes	Twee vliegtuigen kruisen precies boven elkaar. Wanneer is dat goed?
+p20m3g	Als er minstens 1.000 voet tussen zit.
+1lcklxh	Nooit.
+178v8xz	Alleen als ze even snel vliegen.
+1iga8en	Alleen als ze elkaar kunnen zien.
+1u75gge	Genoeg afstand in hoogte of opzij: een van de twee is genoeg.
+1yvb7oz	Waarom is het gat achter een groot vliegtuig groter?
+fpdkmv	Het laat sterke wervels in de lucht achter.
+15wi7n7	Het landt langzamer.
+1m3oa59	Zijn radio is luider.
+1e63fa0	Het heeft twee banen nodig.
+kqtwd5	De wervels achter de vleugeltips kunnen een kleiner vliegtuig laten rollen, dus dat blijft verder achter.
+1qwiu8u	Grond
+1xia3gi	Toren
+1tvf74p	Nadering
+lt9bch	Gebiedsverkeersleiding
+1cap0xi	Altijd in contact via de radio
+al359t	Grond: de taxibanen
+1kz3zq5	Toren: de baan
+u6zxom	Wachtpunt
+md358o	Eerst de landing, dan de start
+w72hhq	Pebble 25
+lds16l	Klim naar 8.000 voet
+ytzpe9	Ik klim naar 8.000 voet
+1jqi502	Het radioalfabet
+ui8ily	De radar vraagt
+1mkswr1	De transponder antwoordt
+19mk6fc	Naam, hoogte, snelheid
+h120g3	Boven elkaar
+1lhzfyy	Opzij, van boven gezien
+1jkutv3	1.000 ft (300 m)
+1owixkx	5 zeemijl (9 km)
+m9m3p1	Een van de twee is genoeg
+r9nzla	Wachten in een ovaal
+xnuaa	Een groter gat achter een groot vliegtuig
+1df6fv2	De verkeersleiders op de grond die vliegtuigen via de radio begeleiden en veilig uit elkaar houden, op het vliegveld en in de lucht.
+1a48pug	Roepnaam
+1fquuh8	De naam van een vlucht op de radio, vaak de naam van de maatschappij en een nummer. Twee vluchten in hetzelfde gebied horen niet dezelfde te hebben.
+127ef3p	Separatie
+8oqfxh	De kleinste afstand die verkeersleiders tussen twee vliegtuigen aanhouden, in hoogte of opzij.
+1cdp84q	Wachtpatroon
+1pv1zp3	Een ovale route die een vliegtuig steeds opnieuw vliegt terwijl het op zijn beurt wacht om te landen.
