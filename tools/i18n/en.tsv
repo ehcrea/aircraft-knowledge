@@ -1316,6 +1316,11 @@ g11s5z	11 km: a quarter of the air pressure
 odq562	Cooled, clean air flows in
 7esnx1	Outflow valve
 1apqi3v	Cabin kept at about 2,400 m
+60xabe	Sea level
+1ghzy0n	Hot air from the engine
+17587z8	Outside
+h2l2cy	Cabin
+sjn8ok	Pressure bulkhead
 120bzyc	About 5 tonnes on every square metre
 regom3	Masks drop, the pilots descend fast
 1e5se8q	Liquid, but below 0 °C
@@ -1843,7 +1848,6 @@ nffo5r	The skeleton of the fuselage: ring-shaped frames about half a metre apart
 szz46n	The tail unit: the fin with the rudder and the horizontal stabiliser with the elevators. The word comes from the French for the feathers on an arrow.
 sl4vm3	Wing box
 b2mo05	The strong core of the wing: a front and a rear spar joined by ribs and by the upper and lower skins. Sealed, it also serves as the fuel tank.
-sjn8ok	Pressure bulkhead
 krm7k1	A wall across the fuselage that closes off the pressurised part. The one at the back is dome-shaped, so it can carry the pressure with thin material.
 10r2bww	Wings and controls
 vkfjdq	The upward force made by the wings as air flows over them. More speed, a bigger wing or a steeper angle gives more lift, until the wing stalls.
@@ -2035,8 +2039,6 @@ sieedg	The instrument that shows whether the nose is up or down and whether the 
 xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
 1frccuh	Instrument landing system (ILS)
 1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
-zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
-thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 630j4r	Supercooled water
 jt847x	Water that is still liquid although it is colder than 0 °C. Small cloud drops do this often, and freeze as soon as they touch something such as a wing.
 agbsuu	De-icing boots
@@ -2070,6 +2072,8 @@ yoh1bu	Engine air turned forward after touchdown to help slow the aircraft. On a
 1ivpgwe	The stick in front of a helicopter pilot. It changes the angle of each blade as it goes round, so the rotor tilts and the helicopter moves that way.
 f4slqf	Ground effect
 1n3zc09	Close to the ground, the air cannot be pushed down as freely, so a rotor or a wing needs less power for the same lift.
+zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
+thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -2419,7 +2423,6 @@ dubog0	Two pilot seats side by side at the front, with large windows all round a
 1tcdedj	The big curved front windows, reaching down past the pilots' feet. In a hover close to the ground, the view down and to the sides matters as much as the view ahead.
 1mph0xh	Cyclic and collective
 r7s49r	The two main controls. The cyclic, a stick between the knees, tilts the rotor disc to fly forwards, backwards or sideways. The collective, a lever at the left hand, changes the angle of all the blades at once, to climb or descend.
-h2l2cy	Cabin
 15hk2ef	The space behind the pilots, with seats for up to about ten people that can be taken out to carry a stretcher or cargo. The flat floor sits low, so people can climb in from the ground.
 4b943	Sliding door
 12cc4e5	A large door on each side that slides back along the fuselage. It can be opened in flight, for rescue with the hoist or for loading while the rotor keeps turning.
