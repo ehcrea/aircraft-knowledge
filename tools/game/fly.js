@@ -2861,7 +2861,7 @@ const FLY = ((t) => {
   const qmBottom = () => { const q = G0.el && G0.el.qm, b = q && q.querySelectorAll(':scope > div > button'); if (!b || !b.length) return 0; const l = b[b.length - 1]; return l.offsetTop + l.offsetHeight + (q.offsetTop || 0); };
   function drawMap(c, W, x0, y0, sz, S, r, L, FONT) {
     const cx = x0 + sz / 2, cy = y0 + sz / 2, R0 = sz / 2 - 4, k = R0 / (P.map || 4000), mp = (x, z) => [cx + (x - S.p[0]) * k, cy + (z - S.p[2]) * k];
-    c.save(); rr(c, x0, y0, sz, sz, 12); c.fillStyle = 'rgba(11,34,51,.74)'; c.fill(); c.clip();
+    c.save(); rr(c, x0, y0, sz, sz, 12); c.fillStyle = 'rgba(8,20,30,.78)'; c.fill(); c.clip();
     const hc = mp(300, 0); c.strokeStyle = 'rgba(169,190,142,.55)'; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.beginPath(); c.arc(hc[0], hc[1], HILLS * k, 0, 2 * Math.PI); c.stroke();
     c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.arc(cx, cy, (P.map || 4000) / 2 * k, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]);
     // the lake and the river, the roads, the village
@@ -2874,12 +2874,12 @@ const FLY = ((t) => {
     const hg = mp(140, -140); c.fillStyle = '#A9B8C3'; c.fillRect(hg[0], hg[1], Math.max(2, 100 * k), Math.max(2, 40 * k));
     c.fillStyle = '#A9B8C3'; c.font = '700 11px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('N', cx, y0 + 14);
     // each runway's middle: off the map, an arrow on the edge points to it, with its number; the nearest counts below
-    let d = 1e9, near = RWYS[0];
+    let d = 1e9, near = RWYS[0]; const put = []; // (a number that would land on another is left out)
     for (const RW of RWYS) {
       const dx = RW.c[0] - S.p[0], dz = RW.c[1] - S.p[2], dd = Math.hypot(dx, dz); if (dd < d && (!P.home || RW.big)) { d = dd; near = RW; }
       if (dd * k > R0 - 10) { const an = Math.atan2(dz, dx), ax = cx + Math.cos(an) * (R0 - 10), ay = cy + Math.sin(an) * (R0 - 10);
         c.save(); c.translate(ax, ay); c.rotate(an); c.fillStyle = '#E9E2D3'; c.beginPath(); c.moveTo(7, 0); c.lineTo(-5, -5); c.lineTo(-5, 5); c.closePath(); c.fill(); c.restore();
-        c.fillStyle = '#E9E2D3'; c.font = '600 9px ' + FONT; c.textAlign = 'center'; c.fillText(RW.ids.join('/'), ax - Math.cos(an) * 16, ay - Math.sin(an) * 12 + 3); }
+        c.fillStyle = '#E9E2D3'; c.font = '600 9px ' + FONT; c.textAlign = 'center'; const lx = ax - Math.cos(an) * 16, ly = ay - Math.sin(an) * 12 + 3; if (!put.some((q) => Math.abs(q[0] - lx) < 30 && Math.abs(q[1] - ly) < 11)) { put.push([lx, ly]); c.fillText(RW.ids.join('/'), lx, ly); } }
     }
     c.save(); c.translate(cx, cy); c.rotate(r.hdg * Math.PI / 180); c.fillStyle = '#F5A04A'; c.strokeStyle = '#0B2233'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(0, -9); c.lineTo(6, 7); c.lineTo(0, 3.5); c.lineTo(-6, 7); c.closePath(); c.fill(); c.stroke(); c.restore();
@@ -2907,7 +2907,7 @@ const FLY = ((t) => {
   const DEMO_W = 100, DEMO_H = 132;
   function drawHands(c, x, y, L, FONT) {
     const C = G0.ctl, sg = G0.invert ? -1 : 1, R = 36, cx = x + DEMO_W / 2, cy = y + 46, ry = y + 106;
-    c.fillStyle = 'rgba(11,34,51,.84)'; rr(c, x, y, DEMO_W, DEMO_H, 12); c.fill();
+    c.fillStyle = 'rgba(8,20,30,.84)'; rr(c, x, y, DEMO_W, DEMO_H, 12); c.fill();
     c.strokeStyle = 'rgba(255,253,248,.55)'; c.lineWidth = 1.5; rr(c, cx - R, cy - R, 2 * R, 2 * R, 10); c.stroke();
     c.strokeStyle = 'rgba(255,253,248,.28)'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - R, cy); c.lineTo(cx + R, cy); c.moveTo(cx, cy - R); c.lineTo(cx, cy + R); c.stroke();
     const kx = cx + clamp(C.roll, -1, 1) * (R - 9), ky = cy - clamp(C.pitch, -1, 1) * sg * (R - 9);
@@ -2916,6 +2916,93 @@ const FLY = ((t) => {
     c.fillStyle = 'rgba(255,255,255,.2)'; rr(c, cx - R, ry - 12, 2 * R, 8, 4); c.fill();
     c.fillStyle = '#F5A04A'; c.strokeStyle = '#FFFDF8'; rr(c, cx + clamp(C.yaw, -1, 1) * (R - 7) - 7, ry - 15, 14, 14, 5); c.fill(); c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 11px ' + FONT; c.fillStyle = C.brake ? '#F5C38A' : '#C9D3DA'; c.fillText(C.brake ? L.brakes : L.rudder, cx, y + DEMO_H - 14, DEMO_W - 10);
+  }
+  // ---------------- the flight display, set out as in a modern cockpit: a sliding speed scale on the left, the horizon
+  // with the bank marks above it and the compass below, a sliding height scale on the right with the climb rate beside
+  // it. Next to it, where there is room, the power, the flaps and wheels, the angle of attack and the wind.
+  const hudH = (W, H) => H < 420 ? 86 : W < 620 ? 128 : 122;
+  const FD = { bg: 'rgba(8,20,30,.86)', tape: 'rgba(30,45,57,.95)', line: 'rgba(255,255,255,.16)', wh: '#F6F4EE', dim: '#A9B8C3', am: '#FFB547', gr: '#5BD27C', cy: '#7FD6F2', red: '#F0533C' };
+  function flightDisplay(c, W, H, sy, SH, S, r, L, FONT) {
+    const top = G0.touch, nar = W < 620, low = SH < 100, row = nar && !low ? 26 : 0, D = Math.PI / 180, kt = r.kt, ft = r.h * 3.281;
+    const txt = (s, x, y, sz, col = FD.wh, al = 'center', wt = 700, wd) => { c.fillStyle = col; c.font = wt + ' ' + sz + 'px ' + FONT; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y, wd); };
+    const seg = (x0, y0, x1, y1, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); };
+    const box = (x, y, w, h, q) => { rr(c, x, y, w, h, q); c.fillStyle = FD.bg; c.fill(); c.strokeStyle = FD.line; c.lineWidth = 1; c.stroke(); };
+    const clip = (x, y, w, h, f) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); f(); c.restore(); };
+    const signed = (v, n) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(n || 0).replace('.', L.dec), three = (v) => String(Math.round(v) % 360).padStart(3, '0') + '°';
+    // the panel: on a phone the whole width, elsewhere a rounded one in the middle
+    const full = nar || top, pw = nar ? W : low ? 340 : 390, px = nar ? 0 : Math.round((W - pw) / 2), py = full ? sy : sy + 2, ph = SH - row - (full ? 0 : 12);
+    if (full) { c.fillStyle = FD.bg; c.fillRect(0, sy, W, SH); seg(0, top ? sy + SH - 0.5 : sy + 0.5, W, top ? sy + SH - 0.5 : sy + 0.5, FD.line, 1); } else box(px, py, pw, ph, 12);
+    const m = 5, x0 = px + m, y0 = py + m, h = ph - 2 * m, ws = nar ? 58 : 66, wa = nar ? 62 : 70, wv = nar ? 42 : 48, g = 4, wc = pw - 2 * m - ws - wa - wv - 3 * g, hd = low ? 12 : 14, ty = y0 + hd, th = h - 2 * hd, my = ty + th / 2;
+    c.save(); rr(c, x0, y0, pw - 2 * m, h, 8); c.clip();
+    // one sliding scale: marks each `st`, numbers each `big`, `k` pixels a unit; and the number itself in a box
+    const tape = (x, w, v, st, big, k, right, bands) => { c.fillStyle = FD.tape; c.fillRect(x, ty, w, th);
+      const Y = (q) => my - (q - v) * k, e = right ? x : x + w, sg = right ? 1 : -1;
+      clip(x, ty, w, th, () => { if (bands) for (const [a, b, col] of bands) { c.fillStyle = col; const yb = Y(b); c.fillRect(right ? x : x + w - 4, yb, 4, Y(a) - yb); }
+        for (let q = Math.max(0, Math.ceil((v - th / 2 / k) / st) * st); q <= v + th / 2 / k + st; q += st) { const B = q % big === 0; seg(e + sg * 4, Y(q), e + sg * (B ? 11 : 8), Y(q), FD.wh, 1.3); if (B && Math.abs(Y(q) - my) > 15 && Math.abs(Y(q) - my) < th / 2 - 6) txt(String(q), e + sg * 14, Y(q), 11, '#DDE4E8', right ? 'left' : 'right', 600); } }); };
+    const readout = (x, w, v, unit) => { rr(c, x, my - 11, w, 22, 4); c.fillStyle = '#05090D'; c.fill(); c.strokeStyle = FD.am; c.lineWidth = 1.5; c.stroke();
+      c.font = '500 9px ' + FONT; const u = c.measureText(unit).width; txt(unit, x + w - 4, my + 2, 9, FD.dim, 'right', 500); txt(v, x + w - 7 - u, my + 0.5, 16, FD.wh, 'right', 700, w - 11 - u); };
+    const head = (x, w, a, b) => { txt(a, x + w / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, w - 4); txt(b, x + w / 2, y0 + h - hd / 2, 10, '#DDE4E8', 'center', 600, w - 4); };
+    // the speed: red below the stall, amber close to it, green for normal flight, yellow for smooth air only
+    { const big = P.id === 'airliner', lim = big ? [320, 350] : P.soar ? [97, 140] : [(P.arcs || [0, 0, 0, 110])[3], 150], vs = vstall(Math.round(S.fl), S.p[1]) / KT;
+      tape(x0, ws, kt, big ? 10 : 5, big ? 20 : 10, big ? 1.1 : 1.8, false, [[0, vs, FD.red], [vs, vs * 1.12, FD.am], [vs * 1.12, lim[0], FD.gr], [lim[0], lim[1], '#F2DB4A'], [lim[1], 999, FD.red]]);
+      readout(x0 + 1, ws - 6, String(Math.round(kt)), 'kt'); head(x0, ws, L.speed, Math.round(r.kmh) + ' ' + L.kmh); }
+    // the horizon, the marks for the bank above it, and the compass strip below
+    const cx0 = x0 + ws + g, hh = low ? 15 : 19, ah = h - hh - 2, ax = cx0 + wc / 2, ay = y0 + ah / 2 + (low ? 3 : 5), k = ah / 34;
+    clip(cx0, y0, wc, ah, () => {
+      c.save(); c.translate(ax, ay); c.rotate(-r.bank); const o = clamp(r.pitch / D, -45, 45) * k, B = 420;
+      const s1 = c.createLinearGradient(0, o - 80, 0, o); s1.addColorStop(0, '#2C6FB4'); s1.addColorStop(1, '#6FB4E4'); c.fillStyle = s1; c.fillRect(-B, o - B, 2 * B, B);
+      const s2 = c.createLinearGradient(0, o, 0, o + 80); s2.addColorStop(0, '#9A6B3E'); s2.addColorStop(1, '#5E3D22'); c.fillStyle = s2; c.fillRect(-B, o, 2 * B, B); seg(-B, o, B, o, '#FFFFFF', 1.8);
+      for (let d = -40; d <= 40; d += 5) { const y = o - d * k; if (!d || Math.abs(y) > ah / 2 - 9) continue; const q = d % 10 ? 9 : 20; seg(-q, y, q, y, 'rgba(255,255,255,.92)', 1.4); if (d % 10 === 0 && !low && Math.abs(y) < ah / 2 - 24) { txt(String(Math.abs(d)), -q - 9, y, 9); txt(String(Math.abs(d)), q + 9, y, 9); } }
+      c.restore();
+      const R = ah / 2 + (low ? 0 : 1);
+      for (const d of [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60]) { const a = d * D, q = d % 30 ? 4 : 7; seg(ax + Math.sin(a) * R, ay - Math.cos(a) * R, ax + Math.sin(a) * (R - q), ay - Math.cos(a) * (R - q), '#FFFFFF', d % 30 ? 1.2 : 1.8); }
+      c.save(); c.translate(ax, ay); c.rotate(-clamp(r.bank, -1.2, 1.2)); c.fillStyle = FD.am; c.beginPath(); c.moveTo(0, -R + 8); c.lineTo(-5, -R + 16); c.lineTo(5, -R + 16); c.closePath(); c.fill(); c.restore();
+      // our own aircraft, which stays put
+      for (const [col, w] of [['#0A0F13', 5.5], [FD.am, 3]]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); for (const q of [-1, 1]) { c.moveTo(ax + q * 42, ay); c.lineTo(ax + q * 19, ay); c.lineTo(ax + q * 15, ay + 6); } c.moveTo(ax, ay); c.lineTo(ax, ay + 0.1); c.stroke(); } c.lineCap = 'butt';
+      if (G0.demo) { c.fillStyle = 'rgba(5,9,13,.75)'; rr(c, cx0 + 5, y0 + 5, 26, 15, 4); c.fill(); txt('AP', cx0 + 18, y0 + 13, 10, FD.gr); }
+    });
+    { const yh = y0 + h - hh, q = 2.4; c.fillStyle = FD.tape; c.fillRect(cx0, yh, wc, hh);
+      clip(cx0, yh, wc, hh, () => { for (let d = Math.ceil((r.hdg - wc / 2 / q) / 10) * 10; d <= r.hdg + wc / 2 / q; d += 10) { const x = ax + (d - r.hdg) * q, a = ((d % 360) + 360) % 360; seg(x, yh, x, yh + (d % 30 ? 4 : 6), FD.wh, 1.2); if (d % 30 === 0 && Math.abs(x - ax) > 29 && Math.abs(x - ax) < wc / 2 - 5) txt({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' }[a] || String(a / 10), x, yh + hh / 2 + 2.5, 10, a % 90 ? '#DDE4E8' : FD.am); } });
+      rr(c, ax - 21, yh + 0.5, 42, hh - 1, 4); c.fillStyle = '#05090D'; c.fill(); c.strokeStyle = FD.am; c.lineWidth = 1.2; c.stroke(); txt(three(r.hdg), ax + 1, yh + hh / 2 + 0.5, low ? 11 : 13); }
+    // the height, and the climb or descent
+    { const x = cx0 + wc + g, big = P.id === 'airliner'; tape(x, wa, ft, big ? 100 : 50, big ? 200 : 100, big ? 0.1 : 0.19, true); readout(x + 5, wa - 6, String(Math.round(ft)), 'ft'); head(x, wa, L.height, Math.round(r.h) + ' m');
+      const xv = x + wa + g, so = P.soar, v = so ? S.vario || 0 : r.vs * 196.85, lim = so ? 5 : big ? 2500 : 1200, R = th / 2 - 7, y = my - clamp(v / lim, -1, 1) * R, col = v < 0 ? FD.cy : FD.gr;
+      c.fillStyle = FD.tape; c.fillRect(xv, ty, wv, th); for (const q of [-1, -0.5, 0, 0.5, 1]) seg(xv + 5, my - q * R, xv + (q % 1 ? 10 : 13), my - q * R, FD.wh, 1.2);
+      c.fillStyle = col; c.fillRect(xv + 16, Math.min(y, my), 7, Math.max(1.5, Math.abs(y - my))); c.beginPath(); c.moveTo(xv + 25, y); c.lineTo(xv + 34, y - 5); c.lineTo(xv + 34, y + 5); c.closePath(); c.fill();
+      txt(so ? 'm/s' : 'ft/min', xv + wv / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, wv - 2); txt(so ? signed(v, 1) : signed(Math.round(v / 10) * 10), xv + wv / 2, y0 + h - hd / 2, 12, FD.wh, 'center', 700, wv - 2); }
+    c.restore();
+    // ---- the angle of attack: green, amber near the stall, red at it
+    const al = r.al / D, sd = coef(0, S.fl).as / D, windTo = S.wind && (S.wind.from + 180 - r.hdg) * D, windKt = S.wind && Math.round(S.wind.kt) + (S.wind.gust ? '–' + Math.round(S.wind.kt + S.wind.gust) : '') + ' kt';
+    const arrow = (x, y, R, a) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = FD.cy; c.beginPath(); c.moveTo(0, -R); c.lineTo(R * 0.6, R * 0.15); c.lineTo(R * 0.2, R * 0.05); c.lineTo(R * 0.2, R); c.lineTo(-R * 0.2, R); c.lineTo(-R * 0.2, R * 0.05); c.lineTo(-R * 0.6, R * 0.15); c.closePath(); c.fill(); c.restore(); };
+    if (row) { // on a phone held upright: a line under the display
+      const y = sy + ph + row / 2 - 2, bx = 104, bw = Math.min(88, W * 0.24), X = (v) => bx + clamp((v + 5) / 25, 0, 1) * bw;
+      txt(L.aoa, 8, y, 11, FD.dim, 'left', 600, 90); for (const [a, b, col] of [[-5, sd - 5, FD.gr], [sd - 5, sd - 2, FD.am], [sd - 2, 20, FD.red]]) { c.fillStyle = col; c.fillRect(X(a), y - 3, X(b) - X(a), 6); }
+      c.fillStyle = '#FFFFFF'; rr(c, X(al) - 2, y - 7, 4, 14, 2); c.fill(); txt(Math.round(al) + '°', bx + bw + 7, y, 12, FD.wh, 'left');
+      const x1 = W - 8; if (S.wind) { arrow(x1 - 6, y, 8, windTo); txt(windKt, x1 - 19, y, 12, FD.wh, 'right'); c.font = '700 12px ' + FONT; const w = c.measureText(windKt).width; txt(L.wind, x1 - 24 - w, y, 11, FD.dim, 'right', 600, 44); }
+      else { const s = Math.round(r.gs) + ' kt'; txt(s, x1, y, 12, FD.wh, 'right'); c.font = '700 12px ' + FONT; const w = c.measureText(s).width; txt(L.gs, x1 - w - 5, y, 11, FD.dim, 'right', 600, Math.max(40, x1 - w - 12 - bx - bw - 34)); }
+      return;
+    }
+    if (nar) return;
+    // ---- the small gauges at both sides of the display, as many as fit
+    const bh = ph, cap = (x, w, s) => txt(s, x + w / 2, py + (low ? 11 : 14), 11, FD.dim, 'center', 600, w - 12);
+    const dial = (x, w, name, f, val, zones, col) => { const R = low ? 24 : 32, cx = x + w / 2, cy = py + bh - (low ? 24 : 32), A = (q) => Math.PI * (1 + clamp(q, 0, 1)); cap(x, w, name);
+      for (const [a, b, z] of zones) { c.strokeStyle = z; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, R, A(a), A(b)); c.stroke(); }
+      const a = A(f); c.lineCap = 'round'; seg(cx + Math.cos(a) * 9, cy + Math.sin(a) * 9, cx + Math.cos(a) * (R + 1), cy + Math.sin(a) * (R + 1), FD.wh, 2.6); c.lineCap = 'butt'; txt(val, cx, cy + (low ? 11 : 15), low ? 13 : 15, col || FD.wh); };
+    const mods = {
+      aoa: [100, (x, w) => { const f = (v) => (v + 5) / 25; dial(x, w, L.aoa, f(al), Math.round(al) + '°', [[0, f(sd - 5), FD.gr], [f(sd - 5), f(sd - 2), FD.am], [f(sd - 2), 1, FD.red]], al > sd - 2 ? FD.red : FD.wh); }],
+      pow: P.ts ? [92, (x, w) => { const v = clamp(S.thr, 0, 1); dial(x, w, L.thr, v, Math.round(v * 100) + ' %', [[0, v, FD.am], [v, 1, 'rgba(255,255,255,.2)']]); }] : null,
+      // the wing from the side with its flap where it is now; and the wheels: three green lights when they are out
+      cfg: [100, (x, w) => { cap(x, w, L.flaps); const y = py + bh * (P.gear ? 0.42 : 0.52), cx = x + w / 2, f = S.fl / 2; c.fillStyle = '#DDE4E8';
+        c.beginPath(); c.moveTo(cx - 30, y); c.quadraticCurveTo(cx - 28, y - 7, cx - 10, y - 6); c.lineTo(cx + 12, y - 2); c.lineTo(cx + 12, y + 3); c.lineTo(cx - 24, y + 4); c.quadraticCurveTo(cx - 30, y + 3, cx - 30, y); c.fill();
+        c.save(); c.translate(cx + 14, y); c.rotate(P.brakes ? 0 : f * 0.7); c.fillStyle = f > 0.05 ? FD.am : '#DDE4E8'; if (P.brakes) { c.fillRect(-1, -1.5, 18, 3.5); if (f > 0.05) c.fillRect(-20, -5 - 12 * f, 3, 12 * f); } else { c.beginPath(); c.moveTo(0, -2.5); c.lineTo(19, 0.5); c.lineTo(0, 3); c.closePath(); c.fill(); } c.restore();
+        txt([L.up, L.to, L.land][G0.ctl.flaps] || '', cx, y + (low ? 15 : 20), low ? 11 : 13, FD.wh, 'center', 700, w - 10);
+        if (P.gear) { const out = G0.ctl.gear !== false, yy = py + bh - (low ? 9 : 16); for (const q of [-1, 0, 1]) { c.beginPath(); c.arc(cx + q * 15, yy - (q || low ? 0 : 5), low ? 3.5 : 4.5, 0, 7); c.fillStyle = out ? FD.gr : 'rgba(255,255,255,.14)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1; c.stroke(); } } }],
+      nav: [104, (x, w) => { const cx = x + w / 2, a = py + (low ? 0.42 : 0.4) * bh, b = py + bh * 0.64; cap(x, w, L.gs); txt(Math.round(r.gs) + ' kt', cx, a, low ? 14 : 17); txt(L.wind, cx, b, 11, FD.dim, 'center', 600, w - 12);
+        const y = py + bh * 0.83; if (!S.wind) txt(L.calm, cx, y, low ? 12 : 14, FD.wh, 'center', 700, w - 12); else { arrow(x + 17, y - 2, low ? 7 : 10, windTo); txt(windKt, x + 32, y, low ? 12 : 14, FD.wh, 'left', 700, w - 38); } }],
+    };
+    const put = (names, side) => { let room = (W - pw) / 2 - 12 - (side > 0 && !top && W >= 1100 ? 185 : 0), x = side > 0 ? px + pw + 8 : px - 8;
+      for (const n of names) { const q = mods[n]; if (!q || q[0] > room) continue; const X = side > 0 ? x : x - q[0]; if (!top) box(X, py, q[0], ph, 12); q[1](X, q[0]); x += side * (q[0] + 8); room -= q[0] + 8; } };
+    put(['aoa', 'nav'], 1); put(['cfg', 'pow'], -1);
   }
   // the instruments are drawn 30 times a second: they read the same, and a large 2D picture costs the device nearly as
   // much to renew as the world behind it
@@ -2929,7 +3016,7 @@ const FLY = ((t) => {
     if (ui.width !== w || ui.height !== h) { ui.width = w; ui.height = h; }
     const c = ui.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
     const r = read(S), W = ui.clientWidth, H = ui.clientHeight, L = G0.L, small = W < 620, top = G0.touch;
-    const SH = small ? 66 : 82, sy = top ? 0 : H - SH, FONT = 'Inter, system-ui, sans-serif';
+    const SH = hudH(W, H), sy = top ? 0 : H - SH, FONT = 'Inter, system-ui, sans-serif';
     // in the cockpit: the dark top of the instrument panel (the glareshield) along the bottom of the windscreen
     if (cockpit) {
       const gy = H - (top ? 70 : SH + 26);
@@ -2953,62 +3040,9 @@ const FLY = ((t) => {
       for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(W / 2 + sg * W * 0.36, H * 0.08); c.lineTo(W / 2 + sg * W * 0.47, gy + 14); c.stroke(); }
       }
     }
-    // the cells of the strip, in the order they are shown; the narrow screen keeps the ones that matter most
-    const deg = (a) => Math.round(a * 180 / Math.PI), as = coef(0, S.fl).as;
-    const vsFt = Math.round(r.vs * 196.85 / 10) * 10;
-    const num = (k, v, sub, wd) => ({ w: wd, draw(x, y, hh) {
-      c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-      c.fillStyle = '#A9B8C3'; c.font = '600 ' + (small ? 10 : 11) + 'px ' + FONT; c.fillText(k, x, y + (small ? 15 : 19), wd);
-      c.fillStyle = '#F3F0E8'; c.font = '700 ' + (small ? 17 : 21) + 'px ' + FONT; c.fillText(v, x, y + (small ? 36 : 45), wd);
-      if (sub) { c.fillStyle = '#C9D3DA'; c.font = '500 ' + (small ? 10 : 11) + 'px ' + FONT; c.fillText(sub, x, y + (small ? 52 : 63), wd); }
-    } });
-    const cells = {
-      att: { w: SH - 8, draw(x, y, hh) {
-        // the artificial horizon: sky and ground turn with the bank and slide with the pitch; the little plane stays put
-        const R = hh / 2 - 7, cx = x + R + 2, cy = y + hh / 2;
-        c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.clip();
-        c.translate(cx, cy); c.rotate(-r.bank); const off = clamp(r.pitch, -0.6, 0.6) * R * 2.2; c.translate(0, off);
-        c.fillStyle = '#6E9CC2'; c.fillRect(-2 * R, -4 * R, 4 * R, 4 * R); c.fillStyle = '#9A7650'; c.fillRect(-2 * R, 0, 4 * R, 4 * R);
-        c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-2 * R, 0); c.lineTo(2 * R, 0); c.stroke();
-        c.lineWidth = 1; for (const k of [-2, -1, 1, 2]) { const yy = -k * (10 / 57.3) * R * 2.2, hw = R * (k % 2 ? 0.22 : 0.36); c.beginPath(); c.moveTo(-hw, yy); c.lineTo(hw, yy); c.stroke(); }
-        c.restore();
-        c.strokeStyle = '#0B2233'; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
-        c.strokeStyle = '#F5A04A'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx - R * 0.6, cy); c.lineTo(cx - R * 0.2, cy); c.lineTo(cx - R * 0.08, cy + 4); c.moveTo(cx + R * 0.6, cy); c.lineTo(cx + R * 0.2, cy); c.lineTo(cx + R * 0.08, cy + 4); c.stroke();
-        c.fillStyle = '#F5A04A'; c.beginPath(); c.arc(cx, cy, 2.5, 0, 2 * Math.PI); c.fill();
-      } },
-      spd: num(L.speed, Math.round(r.kt) + ' kt', Math.round(r.kmh) + ' ' + L.kmh, small ? 66 : 84),
-      alt: num(L.height, Math.round(r.h * 3.281) + ' ft', Math.round(r.h) + ' m', small ? 66 : 84),
-      vs: P.soar ? num(L.vs, (S.vario >= 0 ? '+' : '−') + Math.abs(S.vario).toFixed(1).replace('.', L.dec) + ' m/s', (vsFt > 0 ? '+' : vsFt < 0 ? '−' : '') + Math.abs(vsFt) + ' ft/min', small ? 78 : 104) : num(L.vs, (vsFt > 0 ? '+' : vsFt < 0 ? '−' : '') + Math.abs(vsFt), 'ft/min · ' + (r.vs >= 0 ? '+' : '−') + Math.abs(r.vs).toFixed(1) + ' m/s', small ? 70 : 104),
-      aoa: { w: small ? 78 : 104, draw(x, y, hh) {
-        // the angle of attack gauge: an arc from −5° to 20°, red from 2° below the stall angle
-        const wd = this.w, cx = x + wd / 2, cy = y + hh * 0.72, R = Math.min(wd / 2 - 6, hh * 0.5), a2 = (v) => Math.PI * (1 + (v + 5) / 25);
-        const arc = (v0, v1, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.arc(cx, cy, R, a2(v0), a2(v1)); c.stroke(); };
-        const sd = as * 57.3;
-        arc(-5, sd - 5, '#5E7F5A', 6); arc(sd - 5, sd - 2, '#E0B341', 6); arc(sd - 2, 20, '#C2462A', 6);
-        const v = clamp(r.al * 57.3, -5, 20), an = a2(v);
-        c.strokeStyle = '#FFFFFF'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(an) * (R + 2), cy + Math.sin(an) * (R + 2)); c.stroke();
-        c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(cx, cy, 3, 0, 2 * Math.PI); c.fill();
-        c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#A9B8C3'; c.font = '600 ' + (small ? 10 : 11) + 'px ' + FONT;
-        c.fillText(L.aoa, cx, y + (small ? 13 : 15), wd); c.fillStyle = '#F3F0E8'; c.font = '700 13px ' + FONT; c.fillText(deg(r.al) + '°', cx, cy + 15);
-      } },
-      hdg: num(L.hdg, String(Math.round(r.hdg) % 360).padStart(3, '0') + '°', L.bank + ' ' + Math.abs(deg(r.bank)) + '°', small ? 62 : 80),
-      // the speed and direction over the ground; and the wind as a forecast gives it: where from, how strong 10 m up
-      gs: num(L.gs, Math.round(r.gs) + ' kt', L.trk + ' ' + String(Math.round(r.trk) % 360).padStart(3, '0') + '°', small ? 70 : 92),
-      wind: S.wind ? num(L.wind, String(Math.round(S.wind.from) % 360 || 360).padStart(3, '0') + '°', Math.round(S.wind.kt) + (S.wind.gust ? '–' + Math.round(S.wind.kt + S.wind.gust) : '') + ' kt', small ? 62 : 76)
-        : num(L.wind, L.calm, '', small ? 62 : 76),
-    };
-    // in a wind the ground speed and the wind matter more than the angle of attack gauge, on a narrow screen
-    const order = ['att', 'spd', 'gs', 'alt', 'vs', 'aoa', 'hdg', 'wind'];
-    const keep = P.soar ? (S.wind ? ['spd', 'vs', 'alt', 'att', 'wind', 'gs', 'hdg', 'aoa'] : ['spd', 'vs', 'alt', 'att', 'hdg', 'aoa', 'gs', 'wind']) : S.wind ? ['spd', 'gs', 'alt', 'att', 'wind', 'aoa', 'vs', 'hdg'] : ['spd', 'alt', 'att', 'aoa', 'vs', 'hdg', 'gs', 'wind'];
-    const gap = small ? 10 : 18, room = W - 24; let used = -gap; const on = new Set();
-    for (const k of keep) { if (used + gap + cells[k].w <= room) { used += gap + cells[k].w; on.add(k); } }
-    const shown = order.filter((k) => on.has(k)), extra = shown.length > 1 ? Math.min(40, (room - used) / (shown.length - 1)) : 0;
-    // in the 3D cockpit the panel has the instruments, so the strip at the bottom steps aside (at the top it stays)
-    if (!(cockpit && G0.ck3 && !top)) {
-      c.fillStyle = cockpit ? '#1E2327' : 'rgba(11,34,51,.84)'; c.fillRect(0, sy, W, SH);
-      let x = 12 + Math.max(0, (room - used - extra * (shown.length - 1)) / 2);
-      for (const k of shown) { cells[k].draw(x, sy + 2, SH - 4); x += cells[k].w + gap + extra; }
-    }
+    // the flight display; in the 3D cockpit the panel has the instruments, so at the bottom it steps aside
+    // (and on a touch screen the start card stands in its place)
+    if (!(cockpit && G0.ck3 && !top) && !((top || small) && G0.intro)) flightDisplay(c, W, H, sy, SH, S, r, L, FONT);
     // the warnings (stopped, stall, tail, paused) and, below them in importance, the "what is happening" line
     let msg = '', warn = false;
     if (S.mode === 'stopped') { msg = L[S.why] || L.hard; warn = true; }
@@ -3027,7 +3061,7 @@ const FLY = ((t) => {
         body += ' · ' + L.gp.replace('{d}', d.toFixed(1).replace('.', L.dec)).replace('{m}', Math.round(pm)).replace('{f}', Math.round(pm * 3.281 / 10) * 10); }
       c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT;
       const ls = wrap(c, body, maxW - 24 - (wide ? X1 : 0)), top2 = wide ? 26 : 50, bh = top2 + ls.length * 19 + 10, N = T.steps.length;
-      c.fillStyle = X.done ? 'rgba(47,111,62,.94)' : 'rgba(11,34,51,.88)'; rr(c, LM, wy, maxW, bh, 10); c.fill();
+      c.fillStyle = X.done ? 'rgba(47,111,62,.94)' : 'rgba(8,20,30,.86)'; rr(c, LM, wy, maxW, bh, 10); c.fill();
       c.fillStyle = '#F5C38A'; c.font = '700 ' + (small ? 11 : 12) + 'px ' + FONT; c.fillText(head.toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en'), LM + 12, wy + 16, maxW - 24 - X1 - (wide ? N * 21 + 8 : 0));
       c.fillStyle = '#FFFDF8'; c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; ls.forEach((l, i) => c.fillText(l, LM + 12, wy + top2 + 10 + i * 19));
       // a step just done: for a moment its mark grows and the box has a green edge (the edge alone, for less motion)
@@ -3069,13 +3103,15 @@ const FLY = ((t) => {
       const lamps = A9 && !hint && !P.float, nar = lamps && W < 480, cut = line.indexOf(': '), hd = nar ? line.slice(0, cut) : '', body = nar ? line.charAt(cut + 2).toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en') + line.slice(cut + 3) : line, pl = lamps && !nar ? 76 : 0, ht = nar ? 24 : 0;
       // on a short picture held sideways it goes to the bottom, between the map and the buttons, clear of the runway
       const low = A9 && !hint && top && H < 420 && !nar, lx0 = mapOn() ? 176 : LM;
-      const ls = wrap(c, body, (low ? Math.min(W - 390 - lx0, 560) : Math.min(W - 24 - 2 * LM, 560)) - pl), lw = Math.max(nar ? c.measureText(hd).width + 72 : 0, ...ls.map((l) => c.measureText(l).width)) + 28 + pl, lh = ls.length * 19 + 14 + ht;
-      const lx = low ? lx0 : X && T ? LM : Math.max(LM, (W - lw) / 2); if (low) wy = H - lh - 12;
+      // (and while the autopilot flies there, the hint stands to the right of its hands)
+      const sb = G0.el.show, beside = top && H < 420 && G0.demo && hint && sb && sb.offsetWidth ? sb.offsetLeft + sb.offsetWidth + DEMO_W + 24 : 0; if (beside) wy -= 48;
+      const ls = wrap(c, body, beside ? W - beside - (G0.rm || 12) - 34 : (low ? Math.min(W - 390 - lx0, 560) : Math.min(W - 24 - 2 * LM, 560)) - pl), lw = Math.max(nar ? c.measureText(hd).width + 72 : 0, ...ls.map((l) => c.measureText(l).width)) + 28 + pl, lh = ls.length * 19 + 14 + ht;
+      const lx = beside || (low ? lx0 : X && T ? LM : Math.max(LM, (W - lw) / 2)); if (low) wy = H - lh - 12;
       // it gives way where it would run under the touch buttons
       const col = top && !low && G0.el.col, hid = !!col && wy + lh > G0.ui.clientHeight - 12 - col.offsetHeight && lx + lw > W - (P.ts ? 78 : 12) - col.offsetWidth;
       if (!hid) {
-      c.fillStyle = 'rgba(255,253,248,.9)'; rr(c, lx, wy, lw, lh, 10); c.fill();
-      c.fillStyle = '#0B2233'; if (nar) c.textAlign = 'left';
+      c.fillStyle = 'rgba(8,20,30,.82)'; rr(c, lx, wy, lw, lh, 10); c.fill(); c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1; c.stroke();
+      c.fillStyle = '#F6F4EE'; if (nar) c.textAlign = 'left';
       ls.forEach((l, i) => c.fillText(l, nar ? lx + 10 : lx + pl + (lw - pl) / 2, wy + ht + 7 + 9.5 + i * 19)); if (nar) c.fillText(hd, lx + 86, wy + 17);
       const ly = nar ? wy + 17 : wy + lh / 2;
       if (lamps) { c.fillStyle = '#0B2233'; rr(c, lx + 8, ly - 10, 70, 20, 6); c.fill();
@@ -3319,13 +3355,19 @@ const FLY = ((t) => {
   // ---------------- touch: the left stick (a ring under the thumb), the throttle slider, and hold or tap buttons
   const COARSE = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches);
   const STICK = 56; // px from the centre of the ring to full deflection
+  // a button with a small name above its setting ("Flaps", "Up"), as on a cockpit switch
+  function two(el, text) {
+    if (!el) return; const i = text.indexOf(': '), a = text.slice(0, i), b = text.slice(i + 2); if (i < 0) { if (el.textContent !== text) el.textContent = text; return; }
+    if (el.textContent === a + b && el.children.length === 2) return; el.textContent = ''; el.setAttribute('aria-label', text);
+    for (const [q, st] of [[a, 'display:block;font-size:11px;font-weight:600;color:#A9B8C3;line-height:1.25'], [b, 'display:block;font-size:14px;line-height:1.25']]) { const e = document.createElement('span'); e.style.cssText = st; e.textContent = q; el.appendChild(e); }
+  }
   function touchUi() {
     const E = G0.el; if (!E.box) return;
-    if (E.box.style.display !== '') E.box.style.display = '';
-    const desk = !G0.touch, Wd = G0.ui ? G0.ui.clientWidth : 800, SH = Wd < 620 ? 66 : 82, bot = desk ? SH + 12 + 'px' : '12px', set = (el, k, v) => { if (el && el.style[k] !== v) el.style[k] = v; };
+    { const d = G0.intro ? 'none' : ''; if (E.box.style.display !== d) E.box.style.display = d; } // (nothing shows through the start card)
+    const desk = !G0.touch, Wd = G0.ui ? G0.ui.clientWidth : 800, SH = hudH(Wd, G0.ui ? G0.ui.clientHeight : 500), bot = desk && Wd < 1100 ? SH + 12 + 'px' : '12px', set = (el, k, v) => { if (el && el.style[k] !== v) el.style[k] = v; };
     set(E.stick, 'display', desk ? 'none' : ''); const thin = P.gear && G0.demo && Wd < 480; // (no room for four rows while the autopilot flies: its hands show the brakes and the rudder)
     set(E.brk, 'display', P.float || thin ? 'none' : ''); set(E.gear, 'display', P.gear ? '' : 'none');
-    if (E.gear && P.gear) { const w = G0.ctl.gear === false ? G0.L.wIn : G0.L.wOut; if (E.gear.textContent !== w) E.gear.textContent = w; }
+    if (E.gear && P.gear) { two(E.gear, G0.ctl.gear === false ? G0.L.wIn : G0.L.wOut); }
     set(E.rud, 'display', desk || thin ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
     const t0 = G0.touch ? SH + 10 : 10, fs = E.fsx && E.fsx.style.display !== 'none';
@@ -3346,16 +3388,17 @@ const FLY = ((t) => {
     set(E.thr, 'display', P.ts ? '' : 'none'); set(E.col, 'right', P.ts ? '78px' : '12px');
     const p = Math.round(G0.ctl.thr * 100);
     if (E.thr && E.thr.getAttribute('aria-valuenow') !== String(p)) { E.thr.setAttribute('aria-valuenow', String(p)); E.thr.setAttribute('aria-valuetext', p + ' %'); if (E.fill) E.fill.style.height = p + '%'; }
+    set(E.pct, 'bottom', p < 40 ? 'calc(' + Math.max(8, p) + '% + 5px)' : '6px'); // (clear of the handle)
     if (E.pct && E.pct.textContent !== p + ' %') E.pct.textContent = p + ' %';
     if (E.go) { const g = G0.goY == null ? null : goNow(); set(E.go, 'display', g ? 'inline-flex' : 'none'); if (g) { set(E.go, 'top', G0.goY + 'px'); const w = G0.L.go[g]; if (E.go.textContent !== w) E.go.textContent = w; } }
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
-    if (E.flaps && E.flaps.textContent !== fl) E.flaps.textContent = fl;
+    two(E.flaps, fl); set(E.brk, 'backgroundColor', G0.ctl.brake ? 'rgba(224, 123, 42, 0.88)' : 'rgba(8, 20, 30, 0.62)');
     // a long word takes two lines on a narrow picture, and where the buttons stand in two rows
     { const mw = Wd < 480 || (E.col && E.col.style.flexDirection === 'row') ? '118px' : 'none'; set(E.flaps, 'maxWidth', mw); set(E.gear, 'maxWidth', mw); }
     // pause shows two bars, and while paused an orange play sign
     if (E.pause) {
       const lb = G0.paused ? G0.L.flyOn : G0.L.pause, im = E.pause.children; set(im[0], 'display', G0.paused ? 'none' : 'block'); set(im[1], 'display', G0.paused ? 'block' : 'none');
-      set(E.pause, 'backgroundColor', G0.paused ? 'rgba(224, 123, 42, 0.88)' : 'rgba(11, 34, 51, 0.42)');
+      set(E.pause, 'backgroundColor', G0.paused ? 'rgba(224, 123, 42, 0.88)' : 'rgba(8, 20, 30, 0.62)');
       if (E.pause.getAttribute('aria-label') !== lb) { E.pause.setAttribute('aria-label', lb); E.pause.title = lb; }
     }
   }
