@@ -238,7 +238,7 @@ tbvzow	Nothing, so it slows down all the time.
 4gat1l	Like a ball rolling down a gentle hill, the weight makes up for the drag.
 9u1bqs	Pitch, roll and yaw
 1bssmll	The three axes
-1m043iv	An aircraft can turn about three axes, all running through its centre of gravity. Each panel here looks straight along one of them: pitch from the side, roll from the front and yaw from above.
+1448bqv	An aircraft can turn about three axes, all running through its centre of gravity. Each panel here looks straight along one of them: pitch from the side, roll from behind and yaw from above.
 xe6ekx	Pitch
 lbwheg	The elevators on the tail move up or down. When the pilot pulls back, they rise: the tail is pushed down and the nose comes up. Push forward and the nose drops.
 15xzubi	Roll
@@ -1222,6 +1222,8 @@ x6byow	Vertical axis
 1t61zso	Ailerons
 bstdv6	Nose left, nose right
 1ffbu7j	Rudder
+17f2752	Sidestick
+l975hs	Pedals
 ojiq2s	A little nose up
 1d9xke	Bank: the lift leans over
 162udsp	The heading swings round
@@ -1348,7 +1350,6 @@ lkma5a	The body wants to turn back
 dr9o1q	The tail rotor pushes
 13yp4nh	Collective
 1draocy	Cyclic
-l975hs	Pedals
 f739b8	The blade angle changes
 14a8opr	Turning half
 1lg5qye	Still half
@@ -2028,7 +2029,6 @@ x5yx62	Business aviation
 i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
 1j7d4s3	Service ceiling
 13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
-ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
 sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
 1mocluu	Gyro
@@ -2076,6 +2076,7 @@ f4slqf	Ground effect
 zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
 thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
+ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
