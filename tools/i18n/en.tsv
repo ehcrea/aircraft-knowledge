@@ -540,7 +540,7 @@ hx2p6n	To see the airport better.
 1ckc1x	A long, shallow descent trades height for distance with almost no thrust.
 1d0hq56	Landing gear and brakes
 el0vli	Legs that give
-1dujrme	Each leg is a tube sliding inside another tube, with gas and oil inside. On touchdown the gas is squeezed like a spring, and the oil, forced through a small hole, stops the aircraft bouncing.
+8otzer	Each leg is a tube sliding inside another tube, with gas and oil inside. On touchdown the gas is squeezed like a spring, and the oil, forced through a small hole, stops the aircraft bouncing. Two hinged links keep the wheels pointing straight ahead.
 xzvgjc	Folding away
 o1pksl	Wheels in the wind make a lot of drag, so hydraulics fold them into bays after take-off. Three green lights tell the pilots that every leg is down and locked. If the hydraulics fail, the legs can still drop by their own weight.
 1gl2t0k	Touchdown
@@ -550,7 +550,7 @@ iy2f0a	The tyres go from standing still to landing speed in a moment, which is t
 1c9kchw	A wet runway
 1wxbka7	At speed, water can lift the tyre off the surface, like a water-ski. The brakes then do almost nothing. Grooves in the tyres and in many runways let the water out.
 c7f110	Hot brakes
-ysqb9z	Most of the energy of movement turns to heat in the brake discs. After a hard stop they can glow, so crews let them cool. If a wheel gets too hot, plugs in it melt and let the tyre down gently before it can burst.
+1j31dj6	Pistons press discs that turn with the wheel against discs that stay still, and most of the energy of movement turns to heat there. After a hard stop the discs can glow, so crews let them cool. If a wheel gets too hot, plugs in it melt and let the tyre down gently before it can burst.
 1soagv5	Energy to take out
 1lym96i	E equals one half m V squared
 1cgfbof	The energy grows with the square of the speed, so a landing 10% faster must lose 21% more energy.
@@ -1258,6 +1258,13 @@ accuk6	Touchdown at about 250 km/h
 w76ay8	Gas: the spring
 ah6xnf	Oil
 1p36bul	Forced through a small hole
+1kjbx5d	Hinged links
+1e99025	Hydraulic rams pull the legs in
+a6i77v	Brake pressure
+9iqbz5	Anti-skid at work
+1a1aa6x	Pistons
+1pdz2lg	Turning discs
+1wkgnkr	Fixed discs
 1xgrqad	The legs fold into the belly
 947tlq	Down and locked
 1cwvs7p	Tyres spin up
@@ -2020,13 +2027,6 @@ sieedg	The instrument that shows whether the nose is up or down and whether the 
 3acbx	A wheel that spins so fast that it keeps pointing the same way while the aircraft turns around it. Modern aircraft use sensors with laser light or tiny vibrating parts for the same job.
 1qtlnip	Cruising altitude
 4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
-1ypa8x9	Shock absorber
-1jnlb6h	The part of a landing gear leg that softens the touchdown: one tube slides in another, squeezing gas like a spring while oil passes through a small hole and stops the bounce.
-9r93sr	Anti-skid
-ct5z40	A system that feels when a braked wheel is about to lock and eases that brake for a moment, so the tyre keeps its grip.
-yoh1bu	Engine air turned forward after touchdown to help slow the aircraft. On a turbofan, usually only the bypass air is turned.
-1qwgdfi	Aquaplaning
-1hajww	When a tyre rides up on a layer of water and loses its grip. It can happen at high speed on a wet runway. Also called hydroplaning.
 1gk617e	Waypoint
 11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
 xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
@@ -2060,6 +2060,13 @@ na2tzt	How fast an aircraft loses height, in metres per second. A training glide
 1qfwnk2	The speed at which the water drag on a seaplane is highest, just before its floats or hull start to skim. Past it, the take-off gets easier.
 13vzxbi	Planing
 5kh8i3	Skimming over the water on the front part of the floats or hull, held up by the push of the moving water, like a speedboat. Pilots say the seaplane is on the step.
+1ypa8x9	Shock absorber
+1jnlb6h	The part of a landing gear leg that softens the touchdown: one tube slides in another, squeezing gas like a spring while oil passes through a small hole and stops the bounce.
+9r93sr	Anti-skid
+ct5z40	A system that feels when a braked wheel is about to lock and eases that brake for a moment, so the tyre keeps its grip.
+yoh1bu	Engine air turned forward after touchdown to help slow the aircraft. On a turbofan, usually only the bypass air is turned.
+1qwgdfi	Aquaplaning
+1hajww	When a tyre rides up on a layer of water and loses its grip. It can happen at high speed on a wet runway. Also called hydroplaning.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
