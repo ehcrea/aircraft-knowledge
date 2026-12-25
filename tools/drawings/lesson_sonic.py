@@ -225,7 +225,7 @@ def svg():
          (151, 38, 'middle', 4, .3, 'trace'), (104, 102, 'start', 4, 1, 'nose'), (252, 70, 'end', 4, 1.4, 'tail'), (976, 424, 'end', 4, 1.8, 'sweep'),
          (168, 34, 'middle', 5, .3, 'old'), (502, 34, 'middle', 5, 1, 'new'), (168, 394, 'middle', 5, .6, 'out'), (502, 394, 'middle', 5, 1.3, 'in'), (832, 70, 'middle', 5, 1.8, 'drag'), (789, 340, 'middle', 5, 2, 'x1'), (964, 340, 'end', 5, 2, 'x2'),
          (868, 164, 'middle', 6, .3, 'mach')]
-    o.append(labels('sn', L, {k: 'sm' for k in ('car', 'liner', 'sound', 'jet', 'trace', 'nose', 'tail', 'c12', 'c2', 'x1', 'x2', 'drag', 'mach')} | {'mach': 'sm sn-inv'}))
+    o.append(labels('sn', L, {k: 'sm' for k in ('car', 'liner', 'sound', 'jet', 'trace', 'nose', 'tail', 'c12', 'c2', 'x1', 'x2', 'drag', 'mach')} | {'mach': 'sm sn-inv'}, {'nose': 19, 'tail': 19}))
     o.append('<g class="sn-on">' + labels('sn', [(330, 396, 'middle', 6, .3, 'on')]) + '</g><g class="sn-off">' + labels('sn', [(330, 396, 'middle', 6, .3, 'off')]) + '</g>')
     return wrap_svg(''.join(o))
 

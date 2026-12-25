@@ -1966,6 +1966,7 @@ a9e8c8	Go to the quiz
 1mxszis	Steps
 1xwuz9h	Words in this lesson:
 nf59k0	The animations are simplified to show the idea. They are not to scale, and they are no substitute for proper training.
+1vw76ck	Enlarge the picture
 1mot8sa	Previous step
 1bhqoze	Next step
 1ywsgdu	Replay
@@ -2268,15 +2269,6 @@ x5yx62	Business aviation
 i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
 1j7d4s3	Service ceiling
 13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
-5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
-sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
-1mocluu	Gyro
-3acbx	A wheel that spins so fast that it keeps pointing the same way while the aircraft turns around it. Modern aircraft use sensors with laser light or tiny vibrating parts for the same job.
-1gk617e	Waypoint
-11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
-xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
-1frccuh	Instrument landing system (ILS)
-1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
 630j4r	Supercooled water
 jt847x	Water that is still liquid although it is colder than 0 °C. Small cloud drops do this often, and freeze as soon as they touch something such as a wing.
 agbsuu	De-icing boots
@@ -2295,10 +2287,6 @@ qu43z3	Flight management system
 yqxale	Air that rises because the wind meets a slope and has to go over it. Gliders can fly along a ridge in it for hours, as long as the wind blows.
 1hufnbo	Sink rate
 na2tzt	How fast an aircraft loses height, in metres per second. A training glider sinks at about 0.7 m/s in still air, slower than you walk.
-1pmsr10	Hump speed
-1qfwnk2	The speed at which the water drag on a seaplane is highest, just before its floats or hull start to skim. Past it, the take-off gets easier.
-13vzxbi	Planing
-5kh8i3	Skimming over the water on the front part of the floats or hull, held up by the push of the moving water, like a speedboat. Pilots say the seaplane is on the step.
 1ypa8x9	Shock absorber
 1jnlb6h	The part of a landing gear leg that softens the touchdown: one tube slides in another, squeezing gas like a spring while oil passes through a small hole and stops the bounce.
 9r93sr	Anti-skid
@@ -2310,12 +2298,8 @@ yoh1bu	Engine air turned forward after touchdown to help slow the aircraft. On a
 1ivpgwe	The stick in front of a helicopter pilot. It changes the angle of each blade as it goes round, so the rotor tilts and the helicopter moves that way.
 f4slqf	Ground effect
 1n3zc09	Close to the ground, the air cannot be pushed down as freely, so a rotor or a wing needs less power for the same lift.
-zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
-thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
-1qtlnip	Cruising altitude
-4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
 7jlfgr	Afterburner
 zqx2ns	A part behind a jet engine where extra fuel is burned in the exhaust. It gives a lot more thrust for a short time, for take-off or to fly faster than sound, but burns fuel several times as fast.
 p0mpx5	Ejection seat
@@ -2328,10 +2312,6 @@ cqk93z	Faster than sound, above Mach 1, about 1,200 km/h near the ground and abo
 1mnpznx	Building an aircraft so that it is very hard to find, above all with radar. Slanted surfaces, matching edges, closed bays and special coatings keep radar waves from going back to where they came from. It makes the aircraft harder to see, not invisible.
 1f3ykw7	Supercruise
 1aku46g	Flying faster than sound for a long time without the afterburner. It saves a lot of fuel compared with flying supersonic with the afterburner lit.
-1pwow42	Shock wave
-4260o5	A very thin layer in which air is suddenly squeezed, warmed and slowed down. It forms where something moves through the air faster than sound.
-12sqyxe	Sonic boom
-1cippb7	The bang you hear when the shock waves of a supersonic aircraft pass over you. It follows the aircraft along its whole supersonic flight, and often sounds like two bangs close together.
 1df6fv2	The controllers on the ground who guide aircraft by radio and keep them safely apart, at the airport and in the air.
 1a48pug	Callsign
 1fquuh8	The name of a flight on the radio, often the name of the airline and a number. No two flights in the same area should have the same one.
@@ -2339,6 +2319,27 @@ cqk93z	Faster than sound, above Mach 1, about 1,200 km/h near the ground and abo
 8oqfxh	The smallest distance that controllers keep between two aircraft, in height or to the side.
 1cdp84q	Holding pattern
 1pv1zp3	An oval path that an aircraft flies again and again while it waits for its turn to land.
+1pmsr10	Hump speed
+1qfwnk2	The speed at which the water drag on a seaplane is highest, just before its floats or hull start to skim. Past it, the take-off gets easier.
+13vzxbi	Planing
+5kh8i3	Skimming over the water on the front part of the floats or hull, held up by the push of the moving water, like a speedboat. Pilots say the seaplane is on the step.
+5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
+sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
+1mocluu	Gyro
+3acbx	A wheel that spins so fast that it keeps pointing the same way while the aircraft turns around it. Modern aircraft use sensors with laser light or tiny vibrating parts for the same job.
+1qtlnip	Cruising altitude
+4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
+1pwow42	Shock wave
+4260o5	A very thin layer in which air is suddenly squeezed, warmed and slowed down. It forms where something moves through the air faster than sound.
+12sqyxe	Sonic boom
+1cippb7	The bang you hear when the shock waves of a supersonic aircraft pass over you. It follows the aircraft along its whole supersonic flight, and often sounds like two bangs close together.
+1gk617e	Waypoint
+11mzh0o	A named point on the map, often five letters long like a made-up word, that routes are built from. The flight computer flies the aircraft from one waypoint to the next.
+xfcsio	Heading is where the nose points; track is the path the aircraft really makes over the ground. In a crosswind they differ, and the aircraft flies a little crabbed into the wind.
+1frccuh	Instrument landing system (ILS)
+1m6a9c5	Radio beams from the runway that guide an aircraft down in cloud or fog. The localizer shows left and right of the centre line, the glide slope above or below a path about 3 degrees steep.
+zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
+thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

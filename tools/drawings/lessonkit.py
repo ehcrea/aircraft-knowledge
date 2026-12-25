@@ -39,13 +39,14 @@ def cloud(x, y, s=1.0, cls=''):
             f'c{14 * s:.1f},{-6 * s:.1f} {26 * s:.1f},{6 * s:.1f} {20 * s:.1f},{14 * s:.1f} Z" fill="{CLOUD}" fill-opacity=".85"></path></g>')
 
 
-def labels(pfx, L, cls=None):
-    """L: (x, y, anchor, step, delay, key). Text is {{an.l.<pfx>_<key>}}. cls: {key: 'extra classes'}."""
+def labels(pfx, L, cls=None, mx=None):
+    """L: (x, y, anchor, step, delay, key). Text is {{an.l.<pfx>_<key>}}. cls: {key: 'extra classes'}. mx: {key: largest size on a phone}."""
     cls = cls or {}
     out = []
     for x, y, a, st, d, k in L:
         extra = (' ' + cls[k]) if k in cls else ''
-        out.append(f'<text x="{x}" y="{y}" text-anchor="{a}" class="o{st}{extra}" style="--d: {d}s">{{{{an.l.{pfx}_{k}}}}}</text>')
+        big = f' data-mx="{mx[k]}"' if mx and k in mx else ''
+        out.append(f'<text x="{x}" y="{y}" text-anchor="{a}"{big} class="o{st}{extra}" style="--d: {d}s">{{{{an.l.{pfx}_{k}}}}}</text>')
     return ''.join(out)
 
 

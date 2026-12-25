@@ -90,7 +90,7 @@ def svg():
          (652, 342, 'start', 5, .4, 'scoop'), (500, 40, 'middle', 5, 1.2, 'speed'), (614, 402, 'middle', 5, 2, 'fill'),
          (340, 396, 'middle', 6, .4, 'back'), (800, 116, 'middle', 6, 1.2, 'power'), (500, 40, 'middle', 6, 2, 'heavy')]
     o.append(labels('se', L))
-    o.append(''.join(f'<text x="{x}" y="{y}" text-anchor="{a}" class="sm se-ch">{{{{an.l.se_{k}}}}}</text>' for x, y, a, k in ((666, 330, 'start', 'cdrag'), (810, 428, 'middle', 'cspeed'), (780, 374, 'middle', 'chump'))))
+    o.append(''.join(f'<text x="{x}" y="{y}" text-anchor="{a}" class="sm se-ch" data-mx="{23 if k == 'cdrag' else 19}">{{{{an.l.se_{k}}}}}</text>' for x, y, a, k in ((666, 330, 'start', 'cdrag'), (810, 428, 'middle', 'cspeed'), (792, 392, 'middle', 'chump'))))
     return wrap_svg(''.join(o))
 
 
@@ -110,7 +110,7 @@ CSS = ''.join([
     f'{S} .se-fill{{transform-box:fill-box;transform-origin:bottom;animation:se-fill 9s linear both}}@keyframes se-fill{{from{{transform:scaleY(.04)}}to{{transform:none}}}}{S}:not(.c5) .se-fill{{animation:none}}{S}.c5 .se-fill{{transform:scaleY(.6)}}',
     f'{S} .se-skim{{animation:se-skim 1.6s ease-in-out infinite}}@keyframes se-skim{{50%{{transform:translateY(-2.5px)}}}}',
     f'{S} .se-fire{{transform-box:fill-box;transform-origin:bottom;animation:se-fire .5s ease-in-out infinite alternate}}@keyframes se-fire{{to{{transform:scaleY(1.18)}}}}',
-    f'@media (max-width:600px){{{S} text.sm{{font-size:17px}}}}',
+    f'@media (max-width:600px){{{S} text.sm{{font-size:18px}}}}',
 ])
 
 ENTRY = """{ id: 'seaplane', cls: 'an-sea', ms: 10000, words: ['float', 'hull-step', 'hump-speed', 'planing', 'step-taxiing', 'scooping', 'amphibian'], title: t('How a seaplane leaves the water'), steps: [

@@ -146,7 +146,7 @@ CSS = ''.join([
     step_css(S, 6),
     f'{S} .in-n{{font-size:15px;font-weight:700;fill:{CREAM};stroke:none}}{S} .in-k{{font-size:14px;font-weight:700;fill:{N};stroke:none}}{S} .in-t{{font-size:15px;fill:{CREAM};stroke:{PANEL}}}',
     f'{S} text.in-bl{{fill:#2A6592}}{S} text.in-gr{{fill:#2E7049}}{S} text.in-or{{fill:{RUST}}}',
-    f'@media (max-width:600px){{{S} .in-t{{font-size:19px}}{S} .in-n{{font-size:18px}}{S} .in-k{{font-size:16px}}}}',
+    f'@media (max-width:600px){{{S} .in-t{{font-size:19px}}{S} .in-n{{font-size:18px}}{S} .in-k{{font-size:18px}}}}',
     show('in-s1', [1]), show('in-s2', [2]), show('in-s3', [3, 4]), show('in-s5', [5]), show('in-s6', [6]), show('in-pfd', [6]),
     f'{S} .in-six{{transition:opacity .7s}}{S}.c6 .in-six{{opacity:0}}',
     f'{S} .in-d{{transition:opacity .7s}}',
