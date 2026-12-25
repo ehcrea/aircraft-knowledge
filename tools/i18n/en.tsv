@@ -51,6 +51,8 @@ walln3	The cabin is held at 8,000 ft while the aircraft cruises at {h} km. What 
 qzetx2	The least power goes with one over the square root of the area: moving a lot of air slowly takes less power.
 e1oqdr	A glider with a glide ratio of {e} is {h} m up in still air. How far can it glide?
 lh8gj8	The distance is the height times the glide ratio.
+xqci9u	High up, sound travels at about 1,062 km/h. How fast is a jet at Mach {m}?
+1eexrt7	The Mach number is the speed divided by the speed of sound, so multiply the two.
 1e4iwl6	A water bomber takes on {q} kg of water each second at {v} m/s. How much extra drag is that?
 4jhfed	F = q V: each kilogram of water has to be brought up to the speed of the aircraft.
 1i71j86	Used in several lessons
@@ -792,6 +794,88 @@ ngu4nh	The flame is hotter than the metal can stand. How does the engine survive
 1uljwfj	It burns no fuel.
 139guou	The propeller drives the turbine.
 1vwhid8	The gearbox slows the turbine’s fast spin down to the propeller’s speed.
+1u11f78	Faster than sound
+ip9zhk	Sound has a speed
+2djxmq	Sound is a small push that travels from air to air, like a ripple on a pond. Near the ground it covers about 1,225 km/h. High up the air is colder and sound is slower, about 1,060 km/h. That speed is called Mach 1.
+1s9tihh	Catching up with your own sound
+1fmkg33	An aircraft sends its sound out in all directions. Below Mach 1 the sound runs ahead. At Mach 1 the aircraft keeps up with it and the pushes pile up at the nose. Above Mach 1 it leaves its sound behind, inside a cone.
+1lyqmy3	The shock wave
+73zhg1	Faster than sound, nothing warns the air ahead. It is squeezed all at once, in a layer thinner than a hair: a shock wave. Behind it the air is denser, warmer and slower. The faster the aircraft, the narrower the cone.
+1km34e3	The sonic boom
+1q22oaq	The cone sweeps over the ground behind the aircraft. You see the jet pass in silence, and when the cone reaches you, you hear a bang, often a double one: from the nose and from the tail. It booms all the way, not only when it passes Mach 1.
+1c816d9	A shape for speed
+16kp20j	Shock waves cost a lot of energy, so drag jumps close to Mach 1. Fast jets have a sharp nose, thin wings and swept edges, so that the wings stay inside the cone from the nose. A thick, straight wing makes strong shock waves of its own.
+1pxw32i	Power to get through
+5a69pf	Many jets light the afterburner to push through the high drag near Mach 1, and burn fuel several times as fast. A few have engines strong enough to stay supersonic without it. That is called supercruise.
+329haq	Speed of sound
+16n80oj	a equals the square root of gamma times R times T
+jnzmuu	In air it depends only on the temperature, not on the pressure. γ is 1.4 and R is 287 J/(kg·K).
+whclht	Mach number
+11kyly	M equals V divided by a
+1n4e4	The same speed is a higher Mach number in cold air.
+yeiovn	Mach angle
+dipbil	sine of mu equals one divided by M
+6pqsj0	Half the opening of the cone for a very slender aircraft. Close to a real aircraft the shock wave is a little steeper.
+dwka8l	How far behind the aircraft the boom lands
+tydi6r	x equals h times the square root of M squared minus one
+1x9m253	Taken with the same speed of sound all the way down. In real air, which is warmer below, the path of the sound bends.
+1flcx0y	Temperature where the air is stopped
+1ag4bs	T zero equals T times one plus 0.2 M squared
+13kuyqp	Air brought to rest at the nose heats up. Above about Mach 2.2 ordinary aluminium alloys get too warm to stay strong for long.
+1esykqh	Ratio of specific heats of air
+7u17vc	no unit
+1mhfyzv	Gas constant of air
+m8xuyx	Temperature of the air
+1ktfvp4	Temperature of the stopped air
+l8733b	Height above the ground
+2z5ctx	Distance behind the aircraft
+hyg40x	How wide the boom is: NASA gives a rule of thumb of about 1 mile of width on the ground for every 1,000 feet of height. A jet at 15 km therefore draws a strip about 80 km wide along its whole supersonic path. This is why flying supersonic over land has long been restricted, and why the airliners that flew at Mach 2 did it over the sea. NASA is now flying a long, thin test aircraft that is meant to turn the bang into a soft thump.
+2an1mq	Worked example: a jet at Mach 1.8, 12 km up
+1gyrbbf	The air there is at 216.65 K (−56.5 °C), so sound travels at √(1.4 × 287 × 216.65) ≈ 295 m/s.
+om59h	Its speed is 1.8 × 295 ≈ 531 m/s, about 1,912 km/h.
+3m1ahx	sin μ = 1 ÷ 1.8 = 0.556, so the Mach angle is about 33.7°.
+1mfm08q	The boom lands 12 × √(1.8^2 − 1) ≈ 18 km behind the jet: you hear it about 34 seconds after the jet has passed overhead.
+c810ml	Where the air is stopped it reaches 216.65 × 1.648 ≈ 357 K, about 84 °C, although it is −56.5 °C outside.
+nucq2b	Standard air. The delay is worked out with the speed of sound at the height of the aircraft all the way down. The values start at the worked example.
+8nrkqz	The boom lands behind the aircraft by
+tw78m6	You hear the boom {s} seconds after the jet has passed overhead.
+cj481a	NASA Glenn: Mach angle
+d3c133	the cone and its angle
+18golra	NASA Glenn: Mach number
+4m43kw	the speed of sound and temperature
+10m9kfj	NASA: Sonic booms (fact sheet FS-016)
+18e1ld6	the double bang and the width of the boom
+wgky5q	NASA: first supersonic flight of the X-59
+1ekqjb2	the quiet test aircraft
+d3duxj	A supersonic jet flies over you. When do you hear the boom?
+rn32fk	After it has passed.
+16vjouz	Before it arrives.
+1c6flt4	Exactly when it is overhead.
+6w8m7m	Only when it lands.
+1c35xyj	The jet is faster than its own sound. The cone trails behind it and reaches you later.
+gun2l9	Why does sound travel more slowly at cruising height?
+1oxgttn	The air is colder there.
+ycxg0h	The aircraft are louder there.
+6dl66c	There is more wind.
+1lnyqwi	Clouds hold it back.
+13gr3t9	In air, the speed of sound depends only on the temperature.
+vg5g12	What happens to the cone when the jet flies faster?
+ggow7f	It gets narrower.
+dma9nk	It gets wider.
+s8wkhg	It disappears.
+ve00md	It turns round and points forward.
+1e6nd6a	At a higher Mach number the jet gets further ahead before the sound has spread.
+343vbb	When does a supersonic jet make its boom?
+cctlgj	All the time it flies faster than sound.
+18ue6u3	Only at the moment it passes Mach 1.
+1uhkng3	Only when the afterburner is lit.
+mo2udi	Only when it slows down.
+hzwpra	The cone travels along with the jet, so people all along its path hear the boom one after the other.
+yf3b75	Why do many jets light the afterburner near Mach 1?
+1n6too6	Drag jumps there, so they need extra thrust.
+iqsu8w	To warm the wings.
+p7zokp	To make less noise.
+1412gy9	Shock waves take a lot of energy. Once past the peak, some jets can carry on without the afterburner.
 13vmqai	Air to breathe up high
 p99jpu	Thin air
 fxowak	At a cruising height of 11 km the air is thin and cold: about a quarter of the pressure at sea level and around −55 °C. Higher than the tallest mountains, it is far too thin to breathe for long.
@@ -1057,7 +1141,6 @@ ex7ey6	Glide over the ground
 wrpph3	Best glide speed with water ballast
 zwxh29	V two equals V one times the square root of m two divided by m one
 1s7vpfd	A heavier glider has the same best glide ratio, only at a higher speed. It also sinks faster and needs wider circles, so it climbs worse in a thermal.
-7u17vc	no unit
 ulld4y	Sink rate through the air
 pa4ize	Speed of the air upwards
 197fw1h	Headwind
@@ -1315,6 +1398,31 @@ jg9j4x	From the core
 1bcw6o8	Turboprop: the turbine turns a propeller
 2hov98	Propeller
 2gorxn	Gearbox
+fssk1l	Small pushes of air
+ltt2fq	Heard a moment later
+1wm2k4d	Car: 100 km/h
+100am77	Airliner: 850 km/h
+147csbw	Sound: 1,060 km/h high up, 1,225 km/h near the ground
+m16f2n	Fast fighter: 1,900 km/h
+hpe8xp	Mach 0.5
+1h8tucj	Mach 1
+1hitg1i	Mach 2
+1dope4e	The sound runs ahead
+3dj7tz	It piles up at the nose
+2x01uk	It stays inside a cone
+eg1vnw	Undisturbed air
+1bifrkl	Squeezed air
+8m6dsv	Mach 1.2
+1p5wcqa	Air pressure at your ear
+1kissty	Bang!
+radmdu	The boom travels with the jet
+q6bp54	Straight, thick wings
+1asltnb	Thin, swept wings
+1tiwltv	Wing tips outside the cone
+9o292p	Wings inside the cone
+c2hbs0	Mach
+x8kfdv	Afterburner on: through Mach 1
+1l6a0i8	Afterburner off: supercruise
 za0ugw	Highest mountains: about 8.8 km
 g11s5z	11 km: a quarter of the air pressure
 1xkinw	About −55 °C outside
@@ -1792,7 +1900,6 @@ gds3sx	Inside the body, behind closed doors, when it needs to stay hidden
 143ff3s	Sensors
 vdyqxf	Radar and other sensors on separate displays; the pilot puts the picture together
 lgv7bc	Computers combine all the sensors, and data from other aircraft, into one picture
-1u11f78	Faster than sound
 1oyx0in	Usually only with the afterburner lit, so for a few minutes
 fsyfxj	Some can keep it up without the afterburner, which is called supercruise
 1muoeu6	Flying
@@ -1936,7 +2043,6 @@ zrincp	Jet bridge
 bab95j	Taxiing
 aghymp	Moving the aircraft on the ground under its own power, between the stand and the runway.
 1eugp7u	Size and speed
-whclht	Mach number
 jzrejb	Speed as a share of the speed of sound. Airliners cruise at about Mach 0.78 to 0.85, some 830 to 900 km/h at cruising height.
 e6zx3e	Wingspan
 1jx62t1	The distance from one wingtip to the other. It decides which gates and taxiways an aircraft can use.
@@ -2112,6 +2218,10 @@ cqk93z	Faster than sound, above Mach 1, about 1,200 km/h near the ground and abo
 1mnpznx	Building an aircraft so that it is very hard to find, above all with radar. Slanted surfaces, matching edges, closed bays and special coatings keep radar waves from going back to where they came from. It makes the aircraft harder to see, not invisible.
 1f3ykw7	Supercruise
 1aku46g	Flying faster than sound for a long time without the afterburner. It saves a lot of fuel compared with flying supersonic with the afterburner lit.
+1pwow42	Shock wave
+4260o5	A very thin layer in which air is suddenly squeezed, warmed and slowed down. It forms where something moves through the air faster than sound.
+12sqyxe	Sonic boom
+1cippb7	The bang you hear when the shock waves of a supersonic aircraft pass over you. It follows the aircraft along its whole supersonic flight, and often sounds like two bangs close together.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

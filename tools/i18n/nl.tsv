@@ -271,7 +271,7 @@ bab95j	Taxiën
 aghymp	Het vliegtuig op eigen kracht over de grond bewegen, tussen de standplaats en de baan.
 1eugp7u	Grootte en snelheid
 whclht	Machgetal
-jzrejb	Snelheid als deel van de geluidssnelheid. Verkeersvliegtuigen kruisen op ongeveer Mach 0,78 tot 0,85, zo'n 830 tot 900 km/h op kruishoogte.
+jzrejb	Snelheid als deel van de geluidssnelheid. Verkeersvliegtuigen kruisen op ongeveer Mach 0,78 tot 0,85, zo'n 830 tot 900 km/u op kruishoogte.
 e6zx3e	Spanwijdte
 1jx62t1	De afstand van de ene vleugeltip tot de andere. Die bepaalt welke gates en taxibanen een vliegtuig kan gebruiken.
 ff9jki	MTOW
@@ -285,7 +285,7 @@ mzav6s	ongeveer 34 tot 36 m
 1v6l9kr	ongeveer 150 tot 240
 1stg7vj	twee turbofans
 1hy2ugp	Kruissnelheid
-10ldudx	ongeveer 830 km/h (Mach 0,78)
+10ldudx	ongeveer 830 km/u (Mach 0,78)
 198uyr6	Bereik
 1tmwtw9	ongeveer 5.000 tot 7.000 km
 i7ttrv	ongeveer 70 tot 90 t
@@ -394,7 +394,7 @@ vdpff5	ongeveer 60 tot 65 m
 13ajmhw	ongeveer 17 tot 19 m
 1vpon7i	ongeveer 250 tot 400
 6gnqqc	twee grote turbofans
-hsbowd	ongeveer 900 km/h (Mach 0,85)
+hsbowd	ongeveer 900 km/u (Mach 0,85)
 hlzpnc	ongeveer 12.000 tot 15.000 km
 g980hz	ongeveer 220 tot 350 t
 17bp91r	Airbus A350, Boeing 787, Boeing 777
@@ -2495,7 +2495,7 @@ hs8mij	Uitgewerkt voorbeeld: een helikopter van 3,5 t met een rotor van 11 m
 8ay341	v ≈ √(34.300 ÷ (2 × 1,225 × 95)) ≈ 12 m/s door de rotor, en ongeveer 24 m/s verder naar beneden.
 1y5scku	Het minimale vermogen is ongeveer 417 kW. Met een echte rotor is het eerder 600 kW, en de staartrotor heeft ook nog wat nodig.
 116i4vx	Neem 390 omwentelingen per minuut, een ronde waarde voor dit formaat: het koppel is ongeveer 14,6 kN·m. Met de staartrotor 6,6 m naar achteren moet die met ongeveer 2,2 kN duwen.
-1ps7pfs	De bladtippen bewegen met ongeveer 225 m/s. Bij 240 km/h krijgt de tip die naar voren gaat lucht van 291 m/s en de tip die terugkomt 158 m/s: bij dezelfde hoek 3,4 keer zoveel lift. Dat moeten de scharnieren gelijkmaken.
+1ps7pfs	De bladtippen bewegen met ongeveer 225 m/s. Bij 240 km/u krijgt de tip die naar voren gaat lucht van 291 m/s en de tip die terugkomt 158 m/s: bij dezelfde hoek 3,4 keer zoveel lift. Dat moeten de scharnieren gelijkmaken.
 1r8zuz6	Een hoverende helikopter, ver van de grond. De waarden beginnen bij het uitgewerkte voorbeeld.
 rschoj	Met een echte rotor ongeveer
 gsik92	De ijlere lucht hier vraagt {p} meer vermogen dan op zeeniveau, en de motoren leveren minder.
@@ -2670,12 +2670,12 @@ ulld4y	Daalsnelheid door de lucht
 pa4ize	Snelheid van de lucht omhoog
 197fw1h	Tegenwind
 1gato7z	De polaire, in woorden: elk zweefvliegtuig heeft een kromme die laat zien hoe snel het daalt bij elke snelheid. Het daalt het minst bij een lage snelheid, net boven de overtreksnelheid; het glijdt het best bij een iets hogere snelheid. Nog sneller groeit de weerstand vlug en wordt de glijvlucht steiler. Piloten draaien rondjes dicht bij de eerste snelheid en reizen met de tweede of sneller.
-3ogtow	Rekenvoorbeeld: een tweepersoons leszweefvliegtuig, 600 kg, beste glijgetal 34 bij 90 km/h
-1c17drm	90 km/h is 25 m/s, dus het daalt met 25 ÷ 34 ≈ 0,74 m/s. Het gewicht is 5.886 N, dus de weerstand is maar zo'n 173 N.
+3ogtow	Rekenvoorbeeld: een tweepersoons leszweefvliegtuig, 600 kg, beste glijgetal 34 bij 90 km/u
+1c17drm	90 km/u is 25 m/s, dus het daalt met 25 ÷ 34 ≈ 0,74 m/s. Het gewicht is 5.886 N, dus de weerstand is maar zo'n 173 N.
 9yc44w	Het gewicht doet dus het werk van een motor van zo'n 4,3 kW, ongeveer wat twee waterkokers gebruiken.
 1yqq4yy	In lucht die met 3 m/s stijgt, en rondjes draaiend met een daalsnelheid van ongeveer 1 m/s, klimt het met 2 m/s: 1.000 m in iets meer dan 8 minuten.
-1jhij1d	Tegen 30 km/h wind in komt het vanaf 1 km hoogte maar zo'n 23 km ver, geen 34.
-ev2fn7	In lucht die met 1 m/s daalt, geeft dezelfde 90 km/h een glijgetal van maar zo'n 14.
+1jhij1d	Tegen 30 km/u wind in komt het vanaf 1 km hoogte maar zo'n 23 km ver, geen 34.
+ev2fn7	In lucht die met 1 m/s daalt, geeft dezelfde 90 km/u een glijgetal van maar zo'n 14.
 s2p8wx	Het glijgetal is hier vast; bij een echt zweefvliegtuig wordt het lager naast de beste snelheid. De waarden beginnen bij het rekenvoorbeeld.
 1ch86lx	Tegenwind (onder nul: meewind)
 1k5r0mk	Stijgende lucht (onder nul: dalend)
@@ -2730,7 +2730,7 @@ jw1mhq	Voorbij de hump duwt het water de drijvers omhoog, en ze scheren op hun v
 mpb6pl	Loskomen
 16euqfd	Hoe sneller het gaat, hoe meer de vleugels dragen en hoe minder het water. Kleine rimpels helpen. Op spiegelglad water tillen piloten soms eerst één drijver op, om de greep van het water te breken.
 buhy1q	Vullen zonder te stoppen
-1mv8xxl	Het blusvliegtuig raakt het water maar stopt niet. Het scheert met ongeveer 130 km/h over het water, laat twee kleine scheppen zakken, en zijn eigen snelheid perst in zo'n 12 seconden ongeveer 6 ton water in de tanks.
+1mv8xxl	Het blusvliegtuig raakt het water maar stopt niet. Het scheert met ongeveer 130 km/u over het water, laat twee kleine scheppen zakken, en zijn eigen snelheid perst in zo'n 12 seconden ongeveer 6 ton water in de tanks.
 y7dyrp	Veel zwaarder, en toch vliegen
 1058ns0	Het vliegtuig wordt elke seconde ongeveer een halve ton zwaarder, en het water remt het af. De piloten geven meer vermogen om de snelheid vast te houden, trekken de scheppen in en klimmen weg naar het vuur.
 3atie2	m is rho w maal U
@@ -2752,8 +2752,8 @@ ca1gyr	Dichtheid van water, ongeveer 1.000
 1iorlmb	Water dat elke seconde aan boord komt
 1o2ph3h	Zwaartekracht, 9,81
 ophmot	De hump, in woorden: bij sleeptankproeven met modelrompen in de jaren 30 was de last op de hump zo'n 4 tot 5 keer de waterweerstand. De weerstand kan daar dus bijna een kwart van het gewicht zijn, veel meer dan in de kruisvlucht. Daarom komt een zwaarbeladen watervliegtuig op een warme dag soms niet over de hump, hoe lang het meer ook is.
-739s8a	Rekenvoorbeeld: een blusvliegtuig neemt in 12 s 6.137 liter water op bij 130 km/h
-7e63cy	130 km/h is 36,1 m/s. Een liter water weegt één kilogram, dus elke seconde komt er 511 kg aan boord.
+739s8a	Rekenvoorbeeld: een blusvliegtuig neemt in 12 s 6.137 liter water op bij 130 km/u
+7e63cy	130 km/u is 36,1 m/s. Een liter water weegt één kilogram, dus elke seconde komt er 511 kg aan boord.
 8w7lj6	Dat water op snelheid brengen kost 511 × 36,1 ≈ 18,5 kN, evenveel als het gewicht van ongeveer 1,9 ton.
 1qp3pvh	De snelheid alleen al zou water zo'n 66 m omhoog kunnen duwen, dus voor een tank 2 m hoger is geen pomp nodig.
 74pb78	In 12 s legt het vliegtuig ongeveer 430 m af. Gepubliceerde cijfers geven zo'n 410 m, dus dat klopt goed.
@@ -2797,7 +2797,7 @@ hl9hiy	Piloten noemen deze piek de hump. Daarna komen de drijvers omhoog en daal
 qtkhpe	Een grote pomp.
 1fifiqv	Brandweerlieden met slangen.
 bt0bui	Een emmer aan een touw.
-1ai59l1	Bij 130 km/h heeft het water genoeg snelheid om veel hoger te komen dan de tanks.
+1ai59l1	Bij 130 km/u heeft het water genoeg snelheid om veel hoger te komen dan de tanks.
 188rwbi	Waarom geven de piloten meer vermogen tijdens het scheppen?
 1hce7me	Het water dat aan boord komt, moet op de snelheid van het vliegtuig worden gebracht.
 1ijnqix	Om de motoren te koelen.
@@ -2836,7 +2836,7 @@ fidccm	De trede
 9ywswj	Eerst één drijver
 1205qp4	Los van het water
 q8or69	De scheppen
-100159d	Ongeveer 130 km/h
+100159d	Ongeveer 130 km/u
 1m3bpmz	Ongeveer 6 ton in 12 seconden
 16pccgq	Het nieuwe water remt het af
 u3pmih	Meer vermogen
@@ -2931,7 +2931,7 @@ ykgi6k	Gevechtsvliegtuig: KAAN
 11xyumf	5 m
 1fnfegf	één
 1ras3t	twee turbofans met naverbrander, elk ongeveer 129 kN
-160idgz	Mach 1,8 (ongeveer 1.900 km/h op grote hoogte)
+160idgz	Mach 1,8 (ongeveer 1.900 km/u op grote hoogte)
 1ii3x0v	Grootste hoogte
 1rygt0q	ongeveer 16.800 m
 1n0km2u	Bochten tot
@@ -2968,3 +2968,113 @@ gtmve1	De brede romp met vlakke zijden bevat de radar, de cockpit, brandstof, de
 1dto482	Van boven zijn de richtingsroeren de achterranden van de twee kielvlakken.
 1oblhh9	Van voren kijk je in de twee schuine luchtinlaten, één aan elke kant van de neus.
 16wk03	Van voren is het stabilo bijna onzichtbaar: het ligt recht achter de vleugel.
+xqci9u	Hoog in de lucht gaat geluid ongeveer 1.062 km/u. Hoe snel is een straaljager bij Mach {m}?
+1eexrt7	Het machgetal is de snelheid gedeeld door de geluidssnelheid, dus vermenigvuldig de twee.
+ip9zhk	Geluid heeft een snelheid
+2djxmq	Geluid is een klein duwtje dat zich door de lucht voortplant, als een rimpel in een vijver. Vlak bij de grond gaat het ongeveer 1.225 km/u. Hoog in de lucht is het kouder en is geluid langzamer, ongeveer 1.060 km/u. Die snelheid heet Mach 1.
+1s9tihh	Je eigen geluid inhalen
+1fmkg33	Een vliegtuig stuurt zijn geluid alle kanten op. Onder Mach 1 loopt het geluid vooruit. Bij Mach 1 houdt het vliegtuig het bij en hopen de duwtjes zich op bij de neus. Boven Mach 1 laat het zijn geluid achter zich, binnen een kegel.
+1lyqmy3	De schokgolf
+73zhg1	Sneller dan het geluid krijgt de lucht ervoor geen waarschuwing. Ze wordt in één klap samengedrukt, in een laagje dunner dan een haar: een schokgolf. Erachter is de lucht dichter, warmer en langzamer. Hoe sneller het vliegtuig, hoe smaller de kegel.
+1km34e3	De supersone knal
+1q22oaq	De kegel strijkt achter het vliegtuig over de grond. Je ziet de straaljager in stilte voorbijgaan, en als de kegel je bereikt, hoor je een knal, vaak een dubbele: van de neus en van de staart. Het knalt de hele weg, niet alleen bij het passeren van Mach 1.
+1c816d9	Een vorm voor snelheid
+16kp20j	Schokgolven kosten veel energie, dus de weerstand schiet omhoog vlak bij Mach 1. Snelle toestellen hebben een scherpe neus, dunne vleugels en schuine randen, zodat de vleugels binnen de kegel van de neus blijven. Een dikke, rechte vleugel maakt zelf sterke schokgolven.
+1pxw32i	Kracht om erdoorheen te komen
+5a69pf	Veel straaljagers zetten de naverbrander aan om door de hoge weerstand bij Mach 1 te duwen, en verbruiken dan enkele keren zoveel brandstof. Een paar hebben motoren die sterk genoeg zijn om zonder naverbrander supersoon te blijven. Dat heet supercruise.
+329haq	Geluidssnelheid
+16n80oj	a is de wortel uit gamma maal R maal T
+jnzmuu	In lucht hangt ze alleen af van de temperatuur, niet van de druk. γ is 1,4 en R is 287 J/(kg·K).
+11kyly	M is V gedeeld door a
+1n4e4	Dezelfde snelheid is in koude lucht een hoger machgetal.
+yeiovn	Machhoek
+dipbil	sinus mu is één gedeeld door M
+6pqsj0	De halve opening van de kegel bij een heel slank vliegtuig. Dicht bij een echt vliegtuig staat de schokgolf iets steiler.
+dwka8l	Hoe ver achter het vliegtuig de knal de grond bereikt
+tydi6r	x is h maal de wortel uit M kwadraat min één
+1x9m253	Gerekend met dezelfde geluidssnelheid tot aan de grond. In echte lucht, die onderin warmer is, buigt de weg van het geluid af.
+1flcx0y	Temperatuur waar de lucht wordt gestopt
+1ag4bs	T nul is T maal één plus 0,2 M kwadraat
+13kuyqp	Lucht die bij de neus tot stilstand komt, warmt op. Boven ongeveer Mach 2,2 worden gewone aluminiumlegeringen te warm om lang sterk te blijven.
+1esykqh	Verhouding van de soortelijke warmtes van lucht
+1mhfyzv	Gasconstante van lucht
+m8xuyx	Temperatuur van de lucht
+1ktfvp4	Temperatuur van de gestopte lucht
+l8733b	Hoogte boven de grond
+2z5ctx	Afstand achter het vliegtuig
+hyg40x	Hoe breed de knal is: NASA geeft als vuistregel ongeveer 1 mijl breedte op de grond voor elke 1.000 voet hoogte. Een straaljager op 15 km trekt dus langs zijn hele supersone route een strook van ongeveer 80 km breed. Daarom is supersoon vliegen boven land lang beperkt geweest, en vlogen de verkeersvliegtuigen die Mach 2 haalden zo snel boven zee. NASA vliegt nu met een lang, dun testvliegtuig dat de knal in een zachte plof moet veranderen.
+2an1mq	Uitgewerkt voorbeeld: een straaljager bij Mach 1,8 op 12 km hoogte
+1gyrbbf	De lucht is daar 216,65 K (−56,5 °C), dus geluid gaat √(1,4 × 287 × 216,65) ≈ 295 m/s.
+om59h	De snelheid is 1,8 × 295 ≈ 531 m/s, ongeveer 1.912 km/u.
+3m1ahx	sin μ = 1 ÷ 1,8 = 0,556, dus de machhoek is ongeveer 33,7°.
+1mfm08q	De knal bereikt de grond 12 × √(1,8^2 − 1) ≈ 18 km achter het toestel: je hoort hem ongeveer 34 seconden nadat het recht over je heen is gevlogen.
+c810ml	Waar de lucht wordt gestopt, wordt het 216,65 × 1,648 ≈ 357 K, ongeveer 84 °C, terwijl het buiten −56,5 °C is.
+nucq2b	Standaardlucht. De vertraging is berekend met de geluidssnelheid op de hoogte van het vliegtuig, tot aan de grond. De waarden beginnen bij het voorbeeld.
+8nrkqz	De knal bereikt de grond achter het vliegtuig op
+tw78m6	Je hoort de knal {s} seconden nadat het toestel recht over je heen is gevlogen.
+cj481a	NASA Glenn: machhoek
+d3c133	de kegel en zijn hoek
+18golra	NASA Glenn: machgetal
+4m43kw	de geluidssnelheid en temperatuur
+10m9kfj	NASA: Supersone knallen (informatieblad FS-016)
+18e1ld6	de dubbele knal en de breedte van de knal
+wgky5q	NASA: eerste supersone vlucht van de X-59
+1ekqjb2	het stille testvliegtuig
+d3duxj	Een supersone straaljager vliegt over je heen. Wanneer hoor je de knal?
+rn32fk	Nadat hij voorbij is.
+16vjouz	Voordat hij er is.
+1c6flt4	Precies als hij recht boven je is.
+6w8m7m	Alleen als hij landt.
+1c35xyj	De straaljager is sneller dan zijn eigen geluid. De kegel sleept achter hem aan en bereikt je later.
+gun2l9	Waarom gaat geluid langzamer op kruishoogte?
+1oxgttn	De lucht is daar kouder.
+ycxg0h	Vliegtuigen maken daar meer lawaai.
+6dl66c	Er is daar meer wind.
+1lnyqwi	Wolken houden het tegen.
+13gr3t9	In lucht hangt de geluidssnelheid alleen af van de temperatuur.
+vg5g12	Wat gebeurt er met de kegel als de straaljager sneller vliegt?
+ggow7f	Hij wordt smaller.
+dma9nk	Hij wordt breder.
+s8wkhg	Hij verdwijnt.
+ve00md	Hij draait om en wijst naar voren.
+1e6nd6a	Bij een hoger machgetal is de straaljager verder vooruit voordat het geluid zich heeft verspreid.
+343vbb	Wanneer maakt een supersone straaljager zijn knal?
+cctlgj	De hele tijd dat hij sneller dan het geluid vliegt.
+18ue6u3	Alleen op het moment dat hij Mach 1 passeert.
+1uhkng3	Alleen als de naverbrander aan is.
+mo2udi	Alleen als hij afremt.
+hzwpra	De kegel reist met de straaljager mee, dus mensen langs de hele route horen de knal na elkaar.
+yf3b75	Waarom zetten veel straaljagers de naverbrander aan bij Mach 1?
+1n6too6	De weerstand schiet daar omhoog, dus ze hebben extra stuwkracht nodig.
+iqsu8w	Om de vleugels te verwarmen.
+p7zokp	Om minder lawaai te maken.
+1412gy9	Schokgolven kosten veel energie. Eenmaal voorbij de piek kunnen sommige toestellen zonder naverbrander verder.
+fssk1l	Kleine duwtjes lucht
+ltt2fq	Even later te horen
+1wm2k4d	Auto: 100 km/u
+100am77	Verkeersvliegtuig: 850 km/u
+147csbw	Geluid: 1.060 km/u hoog, 1.225 km/u bij de grond
+m16f2n	Snelle jager: 1.900 km/u
+hpe8xp	Mach 0,5
+1h8tucj	Mach 1
+1hitg1i	Mach 2
+8m6dsv	Mach 1,2
+c2hbs0	Mach
+1dope4e	Het geluid loopt vooruit
+3dj7tz	Het hoopt zich op bij de neus
+2x01uk	Het blijft binnen een kegel
+eg1vnw	Ongestoorde lucht
+1bifrkl	Samengedrukte lucht
+1p5wcqa	Luchtdruk bij je oor
+1kissty	Knal!
+radmdu	De knal reist met het toestel mee
+q6bp54	Rechte, dikke vleugels
+1asltnb	Dunne pijlvleugels
+1tiwltv	Vleugeltips buiten de kegel
+9o292p	Vleugels binnen de kegel
+x8kfdv	Naverbrander aan: door Mach 1
+1l6a0i8	Naverbrander uit: supercruise
+1pwow42	Schokgolf
+4260o5	Een heel dun laagje waarin lucht plotseling wordt samengedrukt, opgewarmd en afgeremd. Het ontstaat waar iets sneller dan het geluid door de lucht beweegt.
+12sqyxe	Supersone knal
+1cippb7	De knal die je hoort als de schokgolven van een supersoon vliegtuig over je heen gaan. Hij volgt het vliegtuig tijdens de hele supersone vlucht en klinkt vaak als twee knallen kort na elkaar.

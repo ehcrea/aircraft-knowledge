@@ -2968,3 +2968,113 @@ gtmve1	Geniş, düz yanlı gövde radarı, kokpiti, yakıtı, yuvaları ve iki m
 1dto482	Üstten bakınca istikamet dümenleri, iki dikey stabilizenin arka kenarlarıdır.
 1oblhh9	Önden bakınca burnun iki yanındaki iki eğik hava girişinin içini görürsün.
 16wk03	Önden bakınca yatay kuyruk neredeyse görünmez: kanadın tam arkasındadır.
+xqci9u	Yüksekte ses yaklaşık 1.062 km/sa hızla yayılır. Mach {m} ile uçan bir jet ne kadar hızlıdır?
+1eexrt7	Mach sayısı, hızın ses hızına bölümüdür; bu yüzden ikisini çarp.
+ip9zhk	Sesin bir hızı var
+2djxmq	Ses, göldeki bir dalga gibi havadan havaya geçen küçük bir itmedir. Yere yakın yaklaşık 1.225 km/sa hızla yayılır. Yüksekte hava daha soğuktur ve ses daha yavaştır: yaklaşık 1.060 km/sa. Bu hıza Mach 1 denir.
+1s9tihh	Kendi sesine yetişmek
+1fmkg33	Uçak sesini her yöne gönderir. Mach 1'in altında ses önden gider. Mach 1'de uçak sesine yetişir ve itmeler burnunda yığılır. Mach 1'in üstünde sesini geride, bir koninin içinde bırakır.
+1lyqmy3	Şok dalgası
+73zhg1	Sesten hızlı uçarken öndeki havaya hiçbir şey haber vermez. Hava, saç telinden ince bir katmanda bir anda sıkışır: bu bir şok dalgasıdır. Arkasındaki hava daha yoğun, daha sıcak ve daha yavaştır. Uçak hızlandıkça koni daralır.
+1km34e3	Ses patlaması
+1q22oaq	Koni, uçağın arkasından yeri süpürür. Jetin sessizce geçtiğini görürsün; koni sana ulaşınca bir patlama duyarsın. Çoğu zaman çifttir: biri burundan, biri kuyruktan. Patlama yalnızca Mach 1 geçilirken değil, bütün yol boyunca oluşur.
+1c816d9	Hız için bir biçim
+16kp20j	Şok dalgaları çok enerji harcatır; bu yüzden Mach 1'e yaklaşınca sürükleme birden artar. Hızlı jetlerin burnu sivri, kanatları ince, kenarları geriye eğiktir; böylece kanatlar burundan çıkan koninin içinde kalır. Kalın ve düz bir kanat kendi güçlü şok dalgalarını oluşturur.
+1pxw32i	Aşmak için güç
+5a69pf	Birçok jet, Mach 1 yakınındaki yüksek sürüklemeyi aşmak için art yakıcıyı açar ve yakıtı birkaç kat hızlı tüketir. Birkaçının motoru, art yakıcı olmadan da sesten hızlı kalacak kadar güçlüdür. Buna süper seyir denir.
+329haq	Ses hızı
+16n80oj	a eşittir karekök içinde gama çarpı R çarpı T
+jnzmuu	Havada yalnızca sıcaklığa bağlıdır, basınca değil. γ 1,4; R ise 287 J/(kg·K) değerindedir.
+11kyly	M eşittir V bölü a
+1n4e4	Aynı hız, soğuk havada daha yüksek bir Mach sayısıdır.
+yeiovn	Mach açısı
+dipbil	sinüs mü eşittir bir bölü M
+6pqsj0	Çok ince bir uçakta koni açıklığının yarısı. Gerçek bir uçağın yakınında şok dalgası biraz daha diktir.
+dwka8l	Patlamanın yere ulaştığı nokta uçağın ne kadar gerisinde
+tydi6r	x eşittir h çarpı karekök içinde M kare eksi bir
+1x9m253	Ses hızı aşağıya kadar aynı kabul edilmiştir. Gerçekte aşağıdaki hava daha sıcaktır ve sesin yolu bükülür.
+1flcx0y	Havanın durduğu yerdeki sıcaklık
+1ag4bs	T sıfır eşittir T çarpı, bir artı 0,2 M kare
+13kuyqp	Burunda duran hava ısınır. Yaklaşık Mach 2,2'nin üstünde sıradan alüminyum alaşımları uzun süre sağlam kalamayacak kadar ısınır.
+1esykqh	Havanın özgül ısı oranı
+1mhfyzv	Havanın gaz sabiti
+m8xuyx	Hava sıcaklığı
+1ktfvp4	Duran havanın sıcaklığı
+l8733b	Yerden yükseklik
+2z5ctx	Uçağın gerisindeki mesafe
+hyg40x	Patlama ne kadar geniş bir alanda duyulur: NASA'nın pratik kuralına göre her 1.000 feet yükseklik için yerde yaklaşık 1 mil genişlik. Yani 15 km yükseklikteki bir jet, sesten hızlı uçtuğu yol boyunca yaklaşık 80 km genişliğinde bir şerit çizer. Karaların üstünde sesten hızlı uçuşun uzun süredir kısıtlanmasının ve Mach 2 ile uçan yolcu uçaklarının bunu deniz üstünde yapmasının nedeni budur. NASA şimdi patlamayı hafif bir gümlemeye çevirmesi amaçlanan uzun, ince bir deneme uçağını uçuruyor.
+2an1mq	Örnek hesap: 12 km yükseklikte, Mach 1,8 hızında bir jet
+1gyrbbf	Orada hava 216,65 K (−56,5 °C) sıcaklıktadır; ses √(1,4 × 287 × 216,65) ≈ 295 m/s hızla yayılır.
+om59h	Hızı 1,8 × 295 ≈ 531 m/s, yani yaklaşık 1.912 km/sa.
+3m1ahx	sin μ = 1 ÷ 1,8 = 0,556; yani Mach açısı yaklaşık 33,7°.
+1mfm08q	Patlama, jetin 12 × √(1,8^2 − 1) ≈ 18 km gerisinde yere ulaşır: onu, jet tependen geçtikten yaklaşık 34 saniye sonra duyarsın.
+c810ml	Havanın durduğu yerde sıcaklık 216,65 × 1,648 ≈ 357 K, yani yaklaşık 84 °C olur; oysa dışarısı −56,5 °C.
+nucq2b	Standart hava. Gecikme, uçağın yüksekliğindeki ses hızı yere kadar aynıymış gibi hesaplanır. Değerler örnek hesapla başlar.
+8nrkqz	Patlama uçağın şu kadar gerisinde yere ulaşır
+tw78m6	Patlamayı, jet tependen geçtikten {s} saniye sonra duyarsın.
+cj481a	NASA Glenn: Mach açısı
+d3c133	koni ve açısı
+18golra	NASA Glenn: Mach sayısı
+4m43kw	ses hızı ve sıcaklık
+10m9kfj	NASA: Ses patlamaları (bilgi sayfası FS-016)
+18e1ld6	çift patlama ve patlamanın genişliği
+wgky5q	NASA: X-59'un sesten hızlı ilk uçuşu
+1ekqjb2	sessiz deneme uçağı
+d3duxj	Sesten hızlı bir jet üstünden geçiyor. Patlamayı ne zaman duyarsın?
+rn32fk	Geçtikten sonra.
+16vjouz	Gelmeden önce.
+1c6flt4	Tam tependeyken.
+6w8m7m	Yalnızca indiğinde.
+1c35xyj	Jet kendi sesinden hızlıdır. Koni arkasından gelir ve sana daha sonra ulaşır.
+gun2l9	Ses, seyir yüksekliğinde neden daha yavaş yayılır?
+1oxgttn	Orada hava daha soğuktur.
+ycxg0h	Orada uçaklar daha gürültülüdür.
+6dl66c	Orada daha çok rüzgâr vardır.
+1lnyqwi	Bulutlar sesi yavaşlatır.
+13gr3t9	Havada ses hızı yalnızca sıcaklığa bağlıdır.
+vg5g12	Jet daha hızlı uçunca koniye ne olur?
+ggow7f	Daralır.
+dma9nk	Genişler.
+s8wkhg	Kaybolur.
+ve00md	Ters döner ve öne bakar.
+1e6nd6a	Mach sayısı arttıkça, ses yayılana kadar jet daha çok uzaklaşır.
+343vbb	Sesten hızlı bir jet ne zaman ses patlaması yapar?
+cctlgj	Sesten hızlı uçtuğu sürece, hep.
+18ue6u3	Yalnızca Mach 1'i geçtiği anda.
+1uhkng3	Yalnızca art yakıcı açıkken.
+mo2udi	Yalnızca yavaşlarken.
+hzwpra	Koni jetle birlikte ilerler; bu yüzden yol boyunca insanlar patlamayı birbiri ardına duyar.
+yf3b75	Birçok jet Mach 1 yakınında neden art yakıcıyı açar?
+1n6too6	Orada sürükleme birden artar; ek itki gerekir.
+iqsu8w	Kanatları ısıtmak için.
+p7zokp	Daha az gürültü yapmak için.
+1412gy9	Şok dalgaları çok enerji harcatır. En yüksek nokta aşılınca bazı jetler art yakıcı olmadan devam edebilir.
+fssk1l	Havanın küçük itmeleri
+ltt2fq	Bir an sonra duyulur
+1wm2k4d	Araba: 100 km/sa
+100am77	Yolcu uçağı: 850 km/sa
+147csbw	Ses: yüksekte 1.060 km/sa, yere yakın 1.225 km/sa
+m16f2n	Hızlı savaş uçağı: 1.900 km/sa
+hpe8xp	Mach 0,5
+1h8tucj	Mach 1
+1hitg1i	Mach 2
+8m6dsv	Mach 1,2
+c2hbs0	Mach
+1dope4e	Ses önden gider
+3dj7tz	Burunda yığılır
+2x01uk	Bir koninin içinde kalır
+eg1vnw	Dokunulmamış hava
+1bifrkl	Sıkışmış hava
+1p5wcqa	Kulağındaki hava basıncı
+1kissty	Bam!
+radmdu	Patlama jetle birlikte ilerler
+q6bp54	Düz, kalın kanatlar
+1asltnb	İnce, geriye eğik kanatlar
+1tiwltv	Kanat uçları koninin dışında
+9o292p	Kanatlar koninin içinde
+x8kfdv	Art yakıcı açık: Mach 1'i aşıyor
+1l6a0i8	Art yakıcı kapalı: süper seyir
+1pwow42	Şok dalgası
+4260o5	Havanın bir anda sıkıştığı, ısındığı ve yavaşladığı çok ince bir katman. Bir şey havada sesten hızlı hareket ettiğinde oluşur.
+12sqyxe	Ses patlaması
+1cippb7	Sesten hızlı bir uçağın şok dalgaları üzerinden geçerken duyduğun patlama. Uçağı sesten hızlı uçuşu boyunca izler ve çoğu zaman art arda iki patlama gibi duyulur.
