@@ -294,8 +294,8 @@ for (const hz of [60, 90, 120, 144]) {
     for (let s = 300; s <= 5000; s += 50) for (const v of [-100, 0, 100]) { const k = -len / 2 - s; low = Math.min(low, s * Math.tan(3 * Math.PI / 180) - FLY.meshH(c[0] + d[0] * k - d[1] * v, c[1] + d[1] * k + d[0] * v)); }
     within(low, 8, 400, `the ground stays below the path to runway ${ids[e]}`);
   }
-  const T = FLY.trees(), inW = T.filter((x) => F.woods(x.x, x.z) > 0.8).length / T.length;
-  n++; assert.equal(T.length, 4200, 'as many trees as the High level draws'); within(inW, 0.6, 0.9, 'most trees stand in the woods');
+  const T = FLY.trees(), first = T.slice(0, 4200), inW = first.filter((x) => F.woods(x.x, x.z) > 0.8).length / first.length;
+  n++; assert.ok(T.length > 4200 && T.length < 4700, 'the High level draws them all, with the clumps round the large airport last'); within(inW, 0.6, 0.9, 'most trees stand in the woods');
   n++; assert.ok(T.every((x) => Math.hypot(x.x + 400, x.z - 2900) > 460 && !(x.x > -760 && x.x < 1360 && Math.abs(x.z) < 330)), 'no tree in the lake or on the airfield');
   // the shader's copy of the woods gives the same numbers
   const g = FLY.FS.match(/float wd\(vec2 p\)\{return (.*?);\}/)[1].replace(/p\.x/g, 'x').replace(/p\.y/g, 'z').replace(/sin/g, 'Math.sin'), wd = new Function('x', 'z', 'return ' + g);
