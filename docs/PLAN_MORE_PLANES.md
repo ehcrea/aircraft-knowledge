@@ -6,8 +6,12 @@ Written on 2026-12-25, after the user asked for more planes in the game.
 exercises, picker, texts in four languages) shipped 2026-12-25 (PR #75). Session 4 (the floatplane's water: floating, the hump,
 take-off from and landing on the lake, spray and wake, hints, `floatplane.test.mjs`) and session 5
 (its shape and cockpit, jetty with a second floatplane, exercises `hump`, `splash` and `circuit`, guidance to the lake, picker, texts
-in four languages) shipped 2026-12-25. Session 6, the airliner's flight, is next if the user wants it.
-Left out of the glider: lift along hillsides, and a start behind a tow plane.
+in four languages) shipped 2026-12-25. Session 6 (the airliner's flight:
+large airport with runway 05/23, slow engines, fly-by-wire, folding wheels, spoilers, reverse thrust, hints in four languages,
+`airliner.test.mjs`) and session 7 (its shape with folding wheels and
+spoilers, cockpit with five screens, exercises `depart`, `wide` and `arrive`, wheels button for touch and controller, picker,
+airliners parked at the terminal, texts in four languages) shipped 2026-12-25. With them came
+"Fly freely" on every aircraft's start card. All seven sessions are done.
 
 **Order:** make room for several aircraft → glider → floatplane → airliner. Each aircraft ships on its own, so the user
 can fly it before the next one starts.

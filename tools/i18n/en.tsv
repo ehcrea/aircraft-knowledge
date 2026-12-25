@@ -1719,6 +1719,27 @@ fl9y05	Take off and climb to 200 m (650 ft)
 9vh3q8	Turn right until you fly the other way, and go back past the lake, keeping it on your right
 1p4oll9	Fly on for about 2 km, turn right again to line up, and land on the lake
 1sodigf	Pilots join a take-off and a landing with a rectangle round the landing place, called a circuit. It gives time to look at the water, the wind and other boats before coming down.
+1rf3xq8	Take-off in an airliner
+jz1dyv	At the start of a runway 2,500 m long, with the engines idling. They need about seven seconds to reach full power.
+1rw5zv5	Tap the Flaps button once for take-off flaps, slide the throttle all the way up, and wait for 100 kt
+1vea7zy	Press F once for take-off flaps and 9 for full throttle, and wait for 100 kt
+1vpu33k	At about 140 kt raise the nose slowly. Once you are climbing, tap the Wheels button to fold them away
+j1ly0w	At about 140 kt raise the nose slowly. Once you are climbing, press L to fold the wheels away
+m8li2z	Past about 170 kt take the flaps in, and climb to 300 m (1,000 ft)
+4sqhfg	A heavy aircraft needs a lot of speed before its wings can carry it, so the run is long. In the air the wheels and flaps only make drag, so pilots put them away as soon as they can.
+11o3hnk	A turn planned ahead
+14z0dtu	In the air at 900 m (3,000 ft) and 210 kt, heading 050°. The new heading is 140°, a quarter turn to the right.
+ihrsq0	Roll right to about 27° of bank, then let go: the computers hold the bank and the height
+1jcyaya	Wait while the heading comes round; there is time to look outside
+89r8zz	At about 130°, start to level the wings, and hold 140° for 5 seconds
+vl0z48	At this speed the turn is more than 2 km in radius, and rolling level again takes time. So airliner pilots begin each turn, and end it, well before the point they want to reach.
+16lpx4x	Land an airliner
+ul5rny	On final approach at 330 m (1,100 ft), wheels and flaps out, lined up with the long runway.
+twuom0	Keep about 138 kt down to 100 m (330 ft), with small movements: two white lights and two red ones are exactly right
+sl77s5	Close to the ground, raise the nose a little and close the throttle
+16yfmii	Touch down and hold Brakes: the spoilers rise by themselves, and the engines blow forward
+7oscza	Touch down and hold B to brake: the spoilers rise by themselves, and the engines blow forward
+102fras	On landing the spoilers take the lift off the wings, so the weight presses on the tyres and the brakes can grip. Reverse thrust helps most while the plane is still fast.
 ipxjjb	The best glide
 1vqe5f9	At 600 m (2,000 ft), heading east. For this one the air is still: nothing rises or sinks.
 culgsl	Lower the nose and speed up past 75 kt; see how fast the variometer says you sink
@@ -1772,6 +1793,8 @@ e6l5x2	Calm
 198vl9y	Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)
 1r0tbvi	Lake
 ikr0w0	Up
+lxcwys	Wheels: in
+zd85v5	Wheels: out
 1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
 j4z771	Pause
 1hkk1tr	Fly on
@@ -1833,6 +1856,23 @@ bs27kf	Floating: there are no brakes, so the wind pushes you along. Add throttle
 68kkzn	Nose too high: the backs of the floats drag in the water. Ease the stick forward
 opbcpv	Nose too low: the front of the floats may dig in. Ease the stick back
 ndt0z3	Slowing down: the floats sink back into the water, which brakes them
+1gehjtt	The airliner touched the ground without its wheels. Tap the round arrow to try again
+1arv5ij	The airliner touched the ground without its wheels. Press R to try again
+1kjls6w	The tail touched the runway: raise the nose more slowly
+1kvh9k	Set the flaps for take-off first: without them the wing needs far more speed
+1f6ra94	The engines are speeding up: they take several seconds, so think ahead
+lpp9tr	Take-off roll: 64 tonnes gather speed; at about 140 kt, raise the nose slowly
+1uxftse	Climbing: fold the wheels away
+v5tkxi	Climbing: press L to fold the wheels away
+8hj108	Low, and the wheels are still folded away: lower them
+hrmcsa	Low, and the wheels are still folded away: press L to lower them
+eb0zqm	Fast enough to fly without flaps: bring them in
+hsh2u8	Too fast for landing: ease the throttle back, towards about 140 kt
+18yg2qn	Too slow: the computers lower the nose to keep the wing from stalling. Add throttle
+kujbo2	Spoilers up: they spoil the lift, so the weight presses on the wheels and the brakes grip
+1duvws	Reverse thrust and brakes: the engines push air forwards to help slow the plane
+73z1gm	Banked: the lift leans over and turns the plane; the computers keep the height
+1m1vttl	Level flight: let go of the stick, and the computers keep the path
 1qokbxn	Airbrakes
 i0czwe	In
 o47ah0	Half
@@ -1905,6 +1945,7 @@ onrqou	About
 1l15fpe	Explore aircraft
 13k3ag9	Fly a glider: find the best glide, circle in rising air to climb without an engine, and land with the airbrakes. There are no scores, so take your time.
 yxfsvm	Fly a floatplane: push over the hump, lift off the lake and land on the water again. There are no scores, so take your time.
+lfh6z3	Fly an airliner: slow engines, wide turns, wheels that fold away and computers that help you. There are no scores, so take your time.
 1sskpig	Fly the two-seat trainer: take off, climb, turn, stall and land, and see how each control moves it. There are no scores, so take your time.
 nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
 1j9p8k1	What this site is, who made it, and where to find more.
@@ -1954,24 +1995,27 @@ e9bumu	Drawings are simplified schematics, not to scale.
 16ng01e	Aircraft anatomy
 iqcoqe	The glider in flight, seen from behind. Click or tap here, then fly with the keys listed below.
 70pxjc	The floatplane, seen from behind. Click or tap here, then fly with the keys listed below.
+1v3c6g	The airliner, seen from behind. Click or tap here, then fly with the keys listed below.
 lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with the keys listed below.
 886chb	Choose your aircraft
 yj8ddu	Trainer
 1crijk	Glider
 eipxkl	Floatplane
+dmg1p1	Airliner
 12c46iu	Two seats, one propeller
 xp10uu	No engine, long wings
 1w7wri5	Two floats, no wheels
+ccekv9	Two jet engines
 16c6zd6	Show rising air
 1f03mpl	Ready to glide?
 1z10inr	You are at 600 m, with no engine. Glide, look for rising air and land when you like. No score, no timer.
 1b9e6qr	Guide me into a thermal
 1f3fn4e	Watch the autopilot first
-s5jzhm	Just glide
 1bwpycx	Ready to fly?
 1mh9m0o	You are floating on the lake, with open water ahead. No score, no timer: just try it.
 15oay6k	Guide me through a take-off
 7jwp6l	Start in the air
+wcvye9	You are at the start of a long runway. Everything takes longer in a big plane, so plan ahead. No score, no timer.
 mcjc7n	You are at the start of the runway. No score, no timer: just try it.
 uriq1d	Weather, time of day and settings
 30xvgf	Start
@@ -2025,6 +2069,8 @@ o20emq	Rudder left, right; steers on the ground
 o1w8ts	Airbrakes out a step, in a step
 98p3ld	More or less throttle; 0 is idle, 9 is full
 7s1g9g	Flaps down a step, up a step
+n02r4d	Wheels in or out
+1gknr3g	Brakes and reverse thrust (hold)
 1h7gtw7	Brakes (hold)
 11wttcx	Change the view: behind, cockpit, side, high
 eg3b50	Show me: the autopilot flies the exercise
@@ -2033,16 +2079,19 @@ m1krhr	Drag on the left half of the picture to steer: down for nose up, sideways
 16oxc9o	Drag on the left half of the picture to steer: up for nose up, sideways to roll.
 1km8s7o	The buttons on the right work the airbrakes, the wheel brake and the rudder.
 12nw9x	Slide the throttle on the right; the buttons beside it work the flaps and the rudder.
+1bkubf9	Slide the throttle on the right; the buttons beside it work the flaps, the wheels, the brakes and the rudder.
 1lptfb0	Slide the throttle on the right; the buttons beside it work the flaps, the brakes and the rudder.
 135rjw1	Turn the phone sideways for a bigger view.
 1dgpxnk	With a game controller
 1tff96i	Press any button on it to connect. The left stick steers; the right stick or the shoulder buttons move the rudder.
 11i5s3g	D-pad down and up move the airbrakes out and in, and the bottom button brakes the wheel.
 18akti3	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps.
+3zhx6k	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps, the right-hand button folds the wheels, and the bottom button brakes.
 vmlhrg	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps, and the bottom button brakes.
 n14zic	The left button shows an exercise, the top button changes the view, Start pauses and Select starts again.
 133fo3l	First click or tap the picture so it takes the keys. Then look for the pale streaks under a cloud, fly into them and circle.
 117j16l	First click or tap the picture so it takes the keys. To take off: press F for take-off flaps and 9 for full throttle, hold the nose up a little, and lift off at about 55 kt.
+iz6d8r	First click or tap the picture so it takes the keys. To take off: press F for take-off flaps and 9 for full throttle, raise the nose slowly at about 140 kt, then press L to fold the wheels away.
 1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
 1vnvcfb	Try it in Let's fly!
 15kkgn8	Get to know aircraft, part by part
@@ -2057,7 +2106,7 @@ si6p7t	A quick question
 lmehq8	Another question
 a9e8c8	Go to the quiz
 15ntjc0	Fly it yourself
-gy82vz	Take off, turn and land a two-seat trainer, or climb in rising air with a glider, all in 3D. There are no scores, so take your time.
+tm53rx	Fly a trainer, a glider, a floatplane or an airliner, all in 3D. There are no scores, so take your time.
 13k9e39	How big are they really?
 1p6fogk	Five aircraft, a bus and a person, all drawn to the same scale.
 84odjq	Lessons
