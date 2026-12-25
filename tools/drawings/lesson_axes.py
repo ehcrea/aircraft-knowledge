@@ -1,133 +1,242 @@
-"""How it works: pitch, roll and yaw (an-axes). Three panels, each looking straight along one axis: the side view
-pitches (elevator), the front view rolls (ailerons), the top view yaws (rudder). Then a turn: bank, a little nose up,
-and the heading swinging round.
+"""How it works: pitch, roll and yaw (an-axes). Step 1 the three axes side by side; steps 2 to 4 one movement each, with
+the pilot's control, the surface it moves cut through in the air, and the aircraft answering; step 5 a turn, seen from
+behind with the lift leaning over, and from above going round the circle.
+
+Control, surface, force and aircraft are worked out from one table of moments (stick()), so they always agree. The
+still picture (reduced motion) is the control held over and the aircraft answering it. Seen from behind and from above,
+right is right on the screen.
 
     python3 tools/drawings/lesson_axes.py
 """
 import math
 
-from lessonkit import N, SKIN, WING, NAC, FIN, BLUE, RUST, ORANGE, sky, labels, keep, step_css, force, wrap_svg, install
+from lessonkit import N, NAC, FIN, BLUE, RED, GREEN, RUST, ORANGE, sky, cloud, labels, step_css, force, naca, wrap_svg, install
 
-P1, P2, P3 = (170, 230), (500, 230), (833, 235)      # the axis of each panel, through the centre of gravity
+CUT, DARK, CARD = '#C3CDD4', '#33495A', '#F7F9F9'
+NS = 40                                 # samples in one round of the movement
+SIDE, REAR, TOP = (400, 184), (360, 172), (330, 226)     # the centre of gravity in steps 2, 3 and 4
+TURN = (770, 246, 128)                  # the circle of step 5
 
 
-def turn_arrow(cx, cy, r, a0, a1, color=RUST):
+def P(d, fill='none', st=N, w=2.2, extra=''):
+    return f'<path d="{d}" fill="{fill}"' + (f' stroke="{st}" stroke-width="{w}"' if w else '') + f' {extra}></path>'
+
+
+def Q(x, y, w, h, fill, rx=0, sw=2, st=N, extra=''):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"' + (f' stroke="{st}" stroke-width="{sw}"' if sw else '') + f' {extra}></rect>'
+
+
+def C(x, y, r, fill, sw=2, st=N, extra=''):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"' + (f' stroke="{st}" stroke-width="{sw}"' if sw else '') + f' {extra}></circle>'
+
+
+# ---- the movement
+def stick(t):
+    """The control at moment t (0 to 1) of a round: over, back to the middle, over the other way for twice as long, and back."""
+    K = [(0, 0), (.04, 0), (.09, 1), (.20, 1), (.25, 0), (.33, 0), (.38, -1), (.65, -1), (.70, 0), (.78, 0), (.83, 1), (.94, 1), (.99, 0), (1, 0)]
+    for (a, u), (b, v) in zip(K, K[1:]):
+        if t <= b:
+            f = (t - a) / (b - a) if b > a else 0
+            f = f * f * (3 - 2 * f)
+            return u + (v - u) * f
+    return 0
+
+
+def banked(t, n=400):
+    """Pitch and roll: the aircraft keeps turning while the control is over, and stays there when it is let go."""
+    return sum(stick(t * (i + .5) / n) for i in range(n)) * t / n / .16
+
+
+def swung(t, tau=.045, n=500):
+    """Yaw: the nose follows the pedals, a little late, and comes back by itself."""
+    y = 0
+    for i in range(2 * n):
+        s = i / n
+        if s > 1 + t:
+            break
+        y += (stick(s % 1) - y) / (tau * n)
+    return y
+
+
+def anim(name, f, css):
+    """Keyframes of css(value), sampled over one round."""
+    out, last = [], None
+    vals = [round(f(i / NS), 3) for i in range(NS + 1)]
+    for i, v in enumerate(vals):
+        if 0 < i < NS and vals[i - 1] == v == vals[i + 1]:
+            continue
+        out.append(f'{100 * i / NS:g}%{{transform:{css(v)}}}')
+    return f'@keyframes {name}{{{"".join(out)}}}'
+
+
+def defs():
+    lin = lambda i, v, *st: f'<linearGradient id="{i}" x1="0" y1="0" x2="{0 if v else 1}" y2="{1 if v else 0}">' + ''.join(f'<stop offset="{o}" stop-color="{c}"></stop>' for o, c in st) + '</linearGradient>'
+    rad = lambda i, *st: f'<radialGradient id="{i}" cx=".42" cy=".35" r=".7">' + ''.join(f'<stop offset="{o}" stop-color="{c}"></stop>' for o, c in st) + '</radialGradient>'
+    return ('<defs>' + lin('axbody', 1, (0, '#E3E8EA'), (.25, '#FFFFFF'), (.6, '#EEEDE7'), (1, '#A3B2BB')) + lin('axbodyh', 0, (0, '#A9B7BF'), (.3, '#FFFFFF'), (.62, '#F1F0EB'), (1, '#A3B2BB')) + lin('axwing', 1, (0, '#E8EDEF'), (1, '#93A5B0'))
+            + lin('axfin', 0, (0, '#27506B'), (1, '#152F42')) + lin('axgrip', 0, (0, '#1D2A33'), (.35, '#5C6D79'), (1, '#18232B')) + lin('axmetal', 0, (0, '#6F8290'), (.3, '#F4F7F8'), (1, '#64798A')) + rad('axtail', (0, '#FFFFFF'), (.6, '#E8E9E5'), (1, '#9FB0BA')) + '</defs>')
+
+
+# ---- the aircraft, each drawn round its centre of gravity at (0, 0)
+def side():
+    """From the side, nose right, x -274 to 314. The elevator hinges at (-241, -14)."""
+    win = ''.join(Q(x, 222, 8, 13, FIN, 4, 0) for x in range(342, 676, 16) if x not in (502, 518))
+    door = ''.join(Q(x, 214, 15, 34, 'none', 3, 1.4, '#7F929F') for x in (314, 682))
+    e = 470
+    return ('<g transform="translate(-450,-240)">' + P('M236,206 L196,104 H236 L312,198 Z', 'url(#axfin)', w=2.6) + P('M216,108 L254,202', st='#5C7C92', w=1.8)
+            + P('M202,212 C240,196 290,192 340,192 H660 C710,192 752,216 764,240 C760,262 716,278 660,280 H380 C310,278 240,240 202,224 Z', 'url(#axbody)', w=2.8) + P('M208,228 C300,262 330,262 380,262 H680 C720,262 744,256 760,246', st='#5F8FB2', w=3) + door + win
+            + P('M392,262 L352,264 L324,286 L334,289 L376,274 Z', '#B9C6CE', w=1.8) + P('M522,270 L388,252 L352,257 L374,268 L472,284 Z', 'url(#axwing)', w=2.4) + P('M352,257 L334,232 L342,232 L366,254 Z', 'url(#axfin)', w=1.8)
+            + P(f'M{e + 20},282 L{e + 34},266 H{e + 84} L{e + 78},284 Z', NAC, w=1.8) + P(f'M{e - 16},297 L{e + 18},290 V318 L{e - 16},311 Z', '#7F929F', w=1.8) + P(f'M{e + 88},282 H{e + 24} Q{e + 4},284 {e},290 V316 Q{e + 4},324 {e + 24},326 H{e + 88} Q{e + 100},303 {e + 88},282 Z', 'url(#axbody)', w=2.4)
+            + P(f'M{e + 78},283 Q{e + 90},303 {e + 78},325 H{e + 88} Q{e + 100},303 {e + 88},282 Z', '#8FA1AD', w=1.6) + P('M706,204 L740,221 L729,232 L698,223 Z', FIN, w=1.6) + P('M722,213 L714,227', st='#E3E8EA', w=2)
+            + '<g class="ax-elev">' + P('M209,221 L176,225 V228 L209,231 Z', ORANGE, w=1.8, extra='stroke-linejoin="round"') + '</g>' + P('M208,220 L266,218 L252,232 H208 Z', 'url(#axwing)', w=2) + '</g>')
+
+
+def rear():
+    """From behind, half span 130; right is the aircraft's right. Ailerons between 82 and 114 from the middle."""
+    y = lambda x: 9 - 15 * (x - 18) / 110
+    o = []
+    for s in (-1, 1):
+        o.append(P(f'M{s * 16},2 L{s * 126},{y(126) - 5:.1f} L{s * 131},{y(126) - 24:.1f} L{s * 133},{y(126) - 23:.1f} L{s * 129},{y(126) + 1:.1f} L{s * 16},{y(16) + 5:.1f} Z', 'url(#axwing)', w=1.6))
+        o.append(P(f'M{s * 82},{y(82) - 1.5:.1f} L{s * 114},{y(114) - 2.5:.1f}', st=ORANGE, w=3.4))
+        o.append(f'<g class="ax-ail{"R" if s > 0 else "L"}" style="transform-origin: {s * 98}px {y(98) - 2:.1f}px">' + P(f'M{s * 82},{y(82) - 2:.1f} L{s * 114},{y(114) - 3:.1f} L{s * 113},{y(114) - 15:.1f} L{s * 83},{y(82) - 14:.1f} Z', ORANGE, w=1.4) + '</g>')
+        o.append(P(f'M{s * 47},4 V14', w=4) + C(s * 47, 22, 12.5, 'url(#axtail)', 1.6) + C(s * 47, 22, 8, DARK, 1) + C(s * 47, 22, 3.4, CUT, .8))
+    o.append(C(0, 0, 22, 'url(#axtail)', 1.8) + ''.join(P(f'M{s * 8},-12 L{s * 50},-19 L{s * 51},-16 L{s * 8},-5 Z', 'url(#axwing)', w=1.5) for s in (-1, 1)) + P('M-4.5,-14 L-2,-80 H2 L4.5,-14 Z', 'url(#axfin)', w=1.6) + P('M0,-20 V-74', st='#5C7C92', w=1.2) + C(0, -5, 8, '#D5DCE0', 1.4) + C(0, -5, 3.4, DARK, 0))
+    return ''.join(o)
+
+
+def top():
+    """From above, nose up, y -110 to 108. The rudder hinges at (0, 84)."""
+    wing = lambda s: (P(f'M{s * 10},-26 L{s * 96},24 L{s * 101},33 L{s * 92},33 L{s * 40},17 L{s * 10},18 Z', 'url(#axwing)', w=1.6) + P(f'M{s * 16},12 L{s * 40},11 L{s * 88},27', st='#7F929F', w=1.1) + P(f'M{s * 66},19 L{s * 68},25 M{s * 40},11 V17', st='#7F929F', w=1.1)
+                      + P(f'M{s * 32},-26 Q{s * 37},-30 {s * 42},-26 V-2 H{s * 32} Z', 'url(#axbodyh)', w=1.4) + P(f'M{s * 32},-21 H{s * 42}', st='#7F929F', w=1.4)
+                      + P(f'M{s * 7},68 L{s * 40},86 L{s * 41},92 L{s * 7},87 Z', 'url(#axwing)', w=1.5) + P(f'M{s * 9},82 L{s * 39},88.5', st='#7F929F', w=1.1))
+    return (wing(-1) + wing(1) + P('M0,-110 C8,-108 12,-96 12,-82 V56 C12,72 6,90 0,98 C-6,90 -12,72 -12,56 V-82 C-12,-96 -8,-108 0,-110 Z', 'url(#axbodyh)', w=1.8) + P('M-7,-97 Q0,-102 7,-97 L6,-91 Q0,-95 -6,-91 Z', FIN, w=1) + P('M0,-86 V48', st='#C9D3DA', w=1)
+            + '<g class="ax-rud">' + P('M-2.6,84 H2.6 L.8,110 H-.8 Z', ORANGE, w=1.2, extra='stroke-linejoin="round"') + '</g>' + P('M-1,44 Q0,42 1,44 L3,85 H-3 Z', 'url(#axfin)', w=1.2))
+
+
+def turn_arrow(cx, cy, r, a0, a1, color=RUST, w=2.8):
     """A curved double arrow round (cx, cy) from angle a0 to a1 (degrees, clockwise from the right)."""
     p = lambda a: (cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
-    x0, y0 = p(a0)
-    x1, y1 = p(a1)
+    (x0, y0), (x1, y1) = p(a0), p(a1)
 
     def head(a, sgn):
         x, y = p(a)
         tx, ty = -math.sin(math.radians(a)) * sgn, math.cos(math.radians(a)) * sgn
         bx, by = x - 11 * tx, y - 11 * ty
-        nx, ny = -ty, tx
-        return f'<path d="M{bx + 6 * nx:.1f},{by + 6 * ny:.1f} L{x:.1f},{y:.1f} L{bx - 6 * nx:.1f},{by - 6 * ny:.1f}" stroke="{color}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>'
-    big = 1 if (a1 - a0) % 360 > 180 else 0
-    return (f'<path d="M{x0:.1f},{y0:.1f} A{r},{r} 0 {big} 1 {x1:.1f},{y1:.1f}" stroke="{color}" stroke-width="2.6" fill="none" stroke-linecap="round"></path>'
-            + head(a1, 1) + head(a0, -1))
+        return P(f'M{bx - 6 * ty:.1f},{by + 6 * tx:.1f} L{x:.1f},{y:.1f} L{bx + 6 * ty:.1f},{by - 6 * tx:.1f}', st=color, w=w, extra='stroke-linecap="round" stroke-linejoin="round"')
+    return P(f'M{x0:.1f},{y0:.1f} A{r},{r} 0 {1 if (a1 - a0) % 360 > 180 else 0} 1 {x1:.1f},{y1:.1f}', st=color, w=w, extra='stroke-linecap="round"') + head(a1, 1) + head(a0, -1)
 
 
-def axis_dot(cx, cy):
-    return (f'<circle cx="{cx}" cy="{cy}" r="8" fill="#FFFFFF" stroke="{RUST}" stroke-width="2.6"></circle>'
-            f'<circle cx="{cx}" cy="{cy}" r="2.6" fill="{RUST}"></circle>')
+def axis_dot(cx=0, cy=0, r=8):
+    return C(cx, cy, r, '#FFFFFF', 2.6, RUST) + C(cx, cy, r * .33, RUST, 0)
 
 
-def side():
-    """Side view, nose right; the elevator hinges at (60, 230)."""
-    return ''.join([
-        f'<path d="M66,224 L50,184 L68,184 L100,219 Z" fill="{FIN}" stroke="{N}" stroke-width="1.8"></path>',
-        f'<path d="M62,226 C72,221 84,218 102,218 L252,218 C270,218 282,224 284,230 C282,236 270,242 252,242 L108,242 C86,242 72,236 62,230 Z" fill="{SKIN}" stroke="{N}" stroke-width="2"></path>',
-        ''.join(f'<circle cx="{x}" cy="226" r="2.4" fill="{FIN}"></circle>' for x in range(118, 246, 11)),
-        f'<path d="M256,224 L268,225 L273,230 L259,230 Z" fill="{FIN}"></path>',
-        f'<path d="M60,228 L98,228 L101,232 L60,232 Z" fill="{FIN}" stroke="{N}" stroke-width="1.4"></path>',
-        f'<g class="ax-elev"><path d="M60,228 L60,232 L36,231 Z" fill="{ORANGE}" stroke="{N}" stroke-width="1.4" stroke-linejoin="round"></path></g>',
-        f'<path d="M140,240 C150,234 186,235 200,240 C186,244 150,245 140,240 Z" fill="{WING}" stroke="{N}" stroke-width="1.6"></path>',
-        f'<rect x="150" y="244" width="44" height="16" rx="8" fill="{NAC}" stroke="{N}" stroke-width="1.6"></rect>'])
+at = lambda c, k, inner, cls, under='': f'<g transform="translate({c[0]},{c[1]})"><g class="{cls}">{under}<g transform="scale({k})">{inner}</g>{axis_dot()}</g></g>'
 
 
-def front():
-    """Front view, centred on (500, 230); the ailerons are near the tips."""
-    cx, cy = P2
-    w = lambda s: f'M{cx + s * 18},{cy + 6} L{cx + s * 128},{cy - 2} L{cx + s * 128},{cy + 4} L{cx + s * 18},{cy + 14} Z'
-    ail = lambda s, cls: (f'<g class="{cls}"><rect x="{cx + s * 104 - (22 if s > 0 else 0)}" y="{cy - 2}" width="22" height="6" rx="1.5" fill="{ORANGE}" stroke="{N}" stroke-width="1.2"></rect></g>')
-    return ''.join([
-        f'<path d="M{cx - 3},{cy - 20} L{cx - 2},{cy - 74} L{cx + 2},{cy - 74} L{cx + 3},{cy - 20} Z" fill="{FIN}" stroke="{N}" stroke-width="1.6"></path>',
-        f'<path d="M{cx - 46},{cy - 14} L{cx + 46},{cy - 14} L{cx + 46},{cy - 10} L{cx - 46},{cy - 10} Z" fill="{FIN}" stroke="{N}" stroke-width="1.4"></path>',
-        f'<path d="{w(-1)}" fill="{WING}" stroke="{N}" stroke-width="1.8"></path><path d="{w(1)}" fill="{WING}" stroke="{N}" stroke-width="1.8"></path>',
-        ail(-1, 'ax-ail ax-ailL'), ail(1, 'ax-ail ax-ailR'),
-        ''.join(f'<circle cx="{cx + s * 50}" cy="{cy + 24}" r="11" fill="{NAC}" stroke="{N}" stroke-width="1.8"></circle><circle cx="{cx + s * 50}" cy="{cy + 24}" r="5" fill="{FIN}"></circle>' for s in (-1, 1)),
-        f'<circle cx="{cx}" cy="{cy}" r="21" fill="{SKIN}" stroke="{N}" stroke-width="2"></circle>',
-        f'<path d="M{cx - 11},{cy - 8} Q{cx},{cy - 14} {cx + 11},{cy - 8}" stroke="{FIN}" stroke-width="4" fill="none" stroke-linecap="round"></path>'])
+# ---- the controls and the close-ups
+def grip(cls):
+    """A sidestick on its box, seen from the side or from behind; it hinges at (868, 288)."""
+    return (P('M806,316 L820,284 H916 L930,316 Z', 'url(#axwing)', w=2.4) + f'<g class="{cls}">' + P('M862,290 V252 H874 V290 Z', 'url(#axmetal)', w=1.8) + P('M852,256 C846,226 850,196 854,176 Q868,164 882,176 C886,196 890,226 884,256 Q868,264 852,256 Z', 'url(#axgrip)', w=2.4)
+            + P('M852,206 Q868,212 884,206 M851,222 Q868,228 885,222 M851,238 Q868,244 885,238', st='#7C8E9A', w=2) + C(868, 184, 5.4, RED, 1.6) + '</g>' + P('M838,292 Q868,274 898,292 L904,300 H832 Z', DARK, w=2))
 
 
-def top():
-    """Top view, nose up, centred on (833, 235); the rudder hinges at (833, 322)."""
-    cx = P3[0]
-    wing = lambda s: f'M{cx + s * 12},{212} L{cx + s * 100},{258} L{cx + s * 100},{266} L{cx + s * 12},{248} Z'
-    stab = lambda s: f'M{cx + s * 10},{306} L{cx + s * 42},{322} L{cx + s * 42},{327} L{cx + s * 10},{322} Z'
-    return ''.join([
-        f'<path d="{wing(-1)}" fill="{WING}" stroke="{N}" stroke-width="1.8"></path><path d="{wing(1)}" fill="{WING}" stroke="{N}" stroke-width="1.8"></path>',
-        f'<path d="{stab(-1)}" fill="{WING}" stroke="{N}" stroke-width="1.6"></path><path d="{stab(1)}" fill="{WING}" stroke="{N}" stroke-width="1.6"></path>',
-        f'<rect x="{cx - 45}" y="226" width="12" height="26" rx="5" fill="{NAC}" stroke="{N}" stroke-width="1.4"></rect><rect x="{cx + 33}" y="226" width="12" height="26" rx="5" fill="{NAC}" stroke="{N}" stroke-width="1.4"></rect>',
-        f'<path d="M{cx},128 C{cx + 9},128 {cx + 12},140 {cx + 12},152 L{cx + 12},300 C{cx + 12},312 {cx + 6},320 {cx},324 C{cx - 6},320 {cx - 12},312 {cx - 12},300 L{cx - 12},152 C{cx - 12},140 {cx - 9},128 {cx},128 Z" fill="{SKIN}" stroke="{N}" stroke-width="2"></path>',
-        f'<path d="M{cx - 2},286 L{cx + 2},286 L{cx + 2},318 L{cx - 2},318 Z" fill="{FIN}"></path>',
-        f'<g class="ax-rud"><path d="M{cx - 2.5},318 L{cx + 2.5},318 L{cx},342 Z" fill="{ORANGE}" stroke="{N}" stroke-width="1.2" stroke-linejoin="round"></path></g>'])
+def pedals():
+    foot = lambda s, cls: f'<g class="{cls}">' + P(f'M{868 + s * 40},294 V236', st=N, w=9) + P(f'M{868 + s * 40},294 V236', st=CUT, w=5) + Q(868 + s * 40 - 25, 180, 50, 66, 'url(#axgrip)', 8, 2.4) + P(''.join(f'M{868 + s * 40 - 16},{yy} h32 ' for yy in (194, 206, 218, 230)), st='#7C8E9A', w=3) + '</g>'
+    return foot(-1, 'ax-pedL') + foot(1, 'ax-pedR') + Q(812, 276, 112, 38, 'url(#axwing)', 6, 2.4)
+
+
+card = lambda inner: Q(756, 132, 224, 200, CARD, 14, 2.6) + inner
+
+
+def section(x, y, r, cid, cls, arrows, turn=0, c=1.0):
+    """A close-up: a surface cut through, its front to the right, the orange part hinged; streams of air pass it."""
+    af = naca(0, 0, 128 * c, m=0, t=.17)
+    cut = .56
+    up = [u for k, u, l in af if k <= cut]
+    lo = [l for k, u, l in af if k <= cut]
+    X = lambda p: (64 * c - p[0], p[1])
+    pts = [X(p) for p in reversed(up)] + [X(p) for p in lo[1:]]
+    hx = 64 * c - 128 * c * (cut + .03)
+    tail = [X(u) for k, u, l in af if k >= cut + .03] + [X(l) for k, u, l in reversed(af) if k >= cut + .03]
+    path = lambda L: 'M' + ' L'.join(f'{a:.1f},{b:.1f}' for a, b in L) + ' Z'
+    h = r * .56
+    wind = ''.join(f'<path class="flow" d="M{r},{s * h:.0f} H{-r}" stroke="#5E93B4" stroke-width="2.6" fill="none"></path>' for s in (-1, 1))
+    return (f'<clipPath id="{cid}"><circle cx="{x}" cy="{y}" r="{r}"></circle></clipPath><g clip-path="url(#{cid})">' + C(x, y, r, '#DCE8EE', 0) + f'<g transform="translate({x},{y}) rotate({turn})">{wind}{arrows}'
+            + f'<g class="{cls}" style="transform-origin: {hx:.1f}px 0px">' + P(path(tail), ORANGE, w=2.2, extra='stroke-linejoin="round"') + '</g>' + P(path(pts), 'url(#axwing)', w=2.4, extra='stroke-linejoin="round"') + C(round(hx, 1), 0, 4.4 * c, '#FFFFFF', 1.8) + '</g></g>' + C(x, y, r, 'none', 4))
+
+
+dash = lambda d: P(d, w=1.6, extra='stroke-dasharray="6 5"')
 
 
 def svg():
-    title = lambda x, k: f'<text x="{x}" y="46" text-anchor="middle">{{{{an.l.ax_{k}}}}}</text>'
-    o = [sky(),
-         ''.join(f'<path d="M{x},20 V420" stroke="#FFFFFF" stroke-width="2" opacity=".7"></path>' for x in (333, 667)),
-         '<g class="ax-p1"><g class="ax-pitch">', side(), f'<g class="k1">{axis_dot(*P1)}{turn_arrow(*P1, 56, 200, 340)}</g>', '</g>',
-         keep('ax', 170, 402, 'middle', 1, 'lat'), title(170, 'pitch'), '</g>',
-         '<g class="ax-p2"><g class="ax-roll">', front(), f'<g class="k5">{force(500, 214, 500, 112, BLUE)}</g>',
-         f'<g class="k1">{axis_dot(*P2)}{turn_arrow(*P2, 64, 40, 140)}</g>', '</g>',
-         keep('ax', 500, 402, 'middle', 1, 'lon'), title(500, 'roll'), '</g>',
-         '<g class="ax-p3"><g class="ax-yaw">', top(), f'<g class="k1">{axis_dot(*P3)}{turn_arrow(*P3, 58, -150, -30)}</g>', '</g>',
-         keep('ax', 833, 402, 'middle', 1, 'ver'), title(833, 'yaw'), '</g>']
-    L = [(170, 96, 'middle', 2, .6, 'nose'), (40, 290, 'start', 2, 1.2, 'elev'),
-         (500, 96, 'middle', 3, .6, 'wings'), (500, 330, 'middle', 3, 1.2, 'ail'),
-         (833, 96, 'middle', 4, .6, 'swing'), (850, 372, 'start', 4, 1.2, 'rud'),
-         (170, 96, 'middle', 5, 1.4, 'up'), (500, 96, 'middle', 5, .6, 'bank'), (833, 96, 'middle', 5, 2.2, 'head')]
+    o = [sky(), defs()]
+    # step 1
+    o.append('<g class="ax-s1">' + ''.join(P(f'M{x},20 V420', st='#FFFFFF', w=2, extra='opacity=".7"') for x in (333, 667))
+             + at((166, 226), .44, side(), 'ax-g1') + turn_arrow(166, 226, 66, 205, 335) + at((500, 226), 1.1, rear(), 'ax-g2') + turn_arrow(500, 226, 70, 40, 140) + at((833, 226), 1.1, top(), 'ax-g3') + turn_arrow(833, 226, 66, -150, -30) + '</g>')
+    clouds = lambda L: ''.join(cloud(*c) for c in L)
+    # step 2
+    o.append('<g class="ax-s2">' + clouds(((40, 80, 1.3), (610, 110, 1.2), (400, 360, 1.5), (600, 420, 1.1))) + at(SIDE, .92, side(), 'ax-pitch', dash('M-236,-8 L-268,154'))
+             + section(132, 338, 90, 'axc2', 'ax-sec', f'<g class="ax-push">{force(-14, 8, -14, 78, BLUE)}</g>', c=1.2) + card(grip('ax-stickP')) + '</g>')
+    # step 3: the lift on each wing in its own close-up, below that wing
+    lift = lambda cls: f'<g class="{cls}">{force(8, -6, 8, -54, BLUE)}</g>'
+    o.append('<g class="ax-s3">' + clouds(((30, 60, 1.2), (560, 60, 1.3), (330, 400, 1.2))) + at(REAR, 1.85, rear(), 'ax-roll')
+             + section(140, 354, 74, 'axc3', 'ax-secL', lift('ax-liftL'), c=.98) + section(580, 354, 74, 'axc4', 'ax-secR', lift('ax-liftR'), c=.98) + card(grip('ax-stickR')) + '</g>')
+    # step 4
+    o.append('<g class="ax-s4">' + clouds(((60, 100, 1.4), (90, 360, 1.3), (500, 120, 1.2))) + at(TOP, 1.72, top(), 'ax-yaw', dash('M2,184 L288,120'))
+             + section(618, 346, 84, 'axc5', 'ax-secY', f'<g class="ax-pushY">{force(-14, -8, -14, -76, BLUE)}</g>', turn=-90, c=1.1) + card(pedals()) + '</g>')
+    # step 5
+    bx, by, L, b = 232, 262, 158, math.radians(25)
+    tx, ty = bx + L * math.sin(b), by - L * math.cos(b)
+    cx, cy, r = TURN
+    o.append('<g class="ax-s5">' + clouds(((20, 150, 1.2), (590, 90, 1.1))) + P(f'M{bx},{by} V{ty:.1f}', st=BLUE, w=3, extra='stroke-dasharray="7 6"') + at((bx, by), 1.3, rear(), 'ax-bank') + force(bx, by, tx, ty, BLUE) + force(bx, by + 10, bx, by + 10 + L * math.cos(b), RED)
+             + force(bx, ty, tx - 2, ty, GREEN) + axis_dot(bx, by)
+             + C(cx, cy, r, '#FFFFFF', 0, extra='opacity=".35"') + C(cx, cy, r, 'none', 3, '#FFFFFF', extra='stroke-dasharray="10 9"') + C(cx, cy, 5, GREEN, 0)
+             + f'<g class="ax-round" style="transform-origin: {cx}px {cy}px">{force(cx - r + 14, cy, cx - r + 78, cy, GREEN)}<g transform="translate({cx - r},{cy}) scale(.5)">{top()}</g></g>'
+             + P('M420,352 H590', st='#FFFFFF', w=2.4, extra='stroke-dasharray="7 6"') + f'<g transform="translate(505,352) rotate(-5) scale(.24)">{side()}</g></g>')
+    title = [(166, 46, 'middle', 1, 0, 'pitch'), (500, 46, 'middle', 1, 0, 'roll'), (833, 46, 'middle', 1, 0, 'yaw'), (166, 402, 'middle', 1, .4, 'lat'), (500, 402, 'middle', 1, .8, 'lon'), (833, 402, 'middle', 1, 1.2, 'ver')]
+    L = title + [(984, 72, 'end', 2, .6, 'nose'), (236, 412, 'start', 2, 1.2, 'elev'), (868, 362, 'middle', 2, 0, 'stick'),
+                 (984, 72, 'end', 3, .6, 'wings'), (360, 362, 'middle', 3, 1.2, 'ail'), (868, 362, 'middle', 3, 0, 'stick'),
+                 (984, 72, 'end', 4, .6, 'swing'), (714, 418, 'start', 4, 1.2, 'rud'), (868, 362, 'middle', 4, 0, 'ped'),
+                 (232, 40, 'middle', 5, .6, 'bank'), (770, 40, 'middle', 5, 2.2, 'head'), (505, 410, 'middle', 5, 1.4, 'up')]
     o.append(labels('ax', L))
     return wrap_svg(''.join(o))
 
 
 S = '.an.an-axes'
-x1, y1 = P1
-x2, y2 = P2
-x3, y3 = P3
+VB = 'transform-box:view-box;'
+show = lambda cls, steps: f'{S} .{cls}{{opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}}' + ','.join(f'{S}.c{k} .{cls}' for k in steps) + '{opacity:1;visibility:visible}'
+rot = lambda deg: (lambda v: f'rotate({v * deg:.2f}deg)')
+STILL = .9                              # how far the aircraft has answered in the still picture
+
+
+def move(step, cls, name, f, css, origin=None):
+    """An element that follows the movement in its step; f is stick, banked or swung."""
+    o = f'transform-origin:{origin[0]}px {origin[1]}px;' if origin else ''
+    return (f'{S} .{cls}{{{VB}{o}}}{S}.c{step} .{cls}{{transform:{css(1 if f is stick else STILL)};animation:{name} 9s linear infinite}}' + anim(name, f, css))
+
+
 CSS = ''.join([
-    step_css(S, 5),
-    f'{S} .ax-pitch,{S} .ax-roll,{S} .ax-yaw,{S} .ax-elev,{S} .ax-rud,{S} .ax-ail{{transform-box:view-box}}',
-    f'{S} .ax-pitch{{transform-origin:{x1}px {y1}px}}{S} .ax-roll{{transform-origin:{x2}px {y2}px}}{S} .ax-yaw{{transform-origin:{x3}px {y3}px}}',
-    f'{S} .ax-elev{{transform-origin:60px 230px}}{S} .ax-rud{{transform-origin:{x3}px 318px}}',
-    f'{S} .ax-p1,{S} .ax-p2,{S} .ax-p3{{transition:opacity .6s}}',
-    f'{S}.c2 .ax-p2,{S}.c2 .ax-p3,{S}.c3 .ax-p1,{S}.c3 .ax-p3,{S}.c4 .ax-p1,{S}.c4 .ax-p2{{opacity:.35}}',
-    # pitch: nose up with the elevator up, then nose down
-    f'{S}.c2 .ax-pitch{{animation:ax-pt 4s ease-in-out infinite}}{S}.c2 .ax-elev{{animation:ax-el 4s ease-in-out infinite}}',
-    '@keyframes ax-pt{0%,100%{transform:none}25%{transform:rotate(-14deg)}50%{transform:none}75%{transform:rotate(10deg)}}',
-    '@keyframes ax-el{0%,100%{transform:none}10%,22%{transform:rotate(24deg)}36%,60%{transform:none}64%,76%{transform:rotate(-20deg)}88%{transform:none}}',
-    # roll: right wing (on the viewer's left) down; its aileron goes up, the other one down
-    f'{S}.c3 .ax-roll{{animation:ax-ro 4s ease-in-out infinite}}{S}.c3 .ax-ailL{{animation:ax-al 4s ease-in-out infinite}}{S}.c3 .ax-ailR{{animation:ax-ar 4s ease-in-out infinite}}',
-    '@keyframes ax-ro{0%,100%{transform:none}25%{transform:rotate(-24deg)}50%{transform:none}75%{transform:rotate(24deg)}}',
-    '@keyframes ax-al{0%,100%{transform:none}10%,22%{transform:translateY(-7px)}36%,60%{transform:none}64%,76%{transform:translateY(7px)}88%{transform:none}}',
-    '@keyframes ax-ar{0%,100%{transform:none}10%,22%{transform:translateY(7px)}36%,60%{transform:none}64%,76%{transform:translateY(-7px)}88%{transform:none}}',
-    # yaw: nose right with the rudder to the right, then left
-    f'{S}.c4 .ax-yaw{{animation:ax-ya 4s ease-in-out infinite}}{S}.c4 .ax-rud{{animation:ax-ru 4s ease-in-out infinite}}',
-    '@keyframes ax-ya{0%,100%{transform:none}25%{transform:rotate(16deg)}50%{transform:none}75%{transform:rotate(-16deg)}}',
-    '@keyframes ax-ru{0%,100%{transform:none}10%,22%{transform:rotate(-28deg)}36%,60%{transform:none}64%,76%{transform:rotate(28deg)}88%{transform:none}}',
-    # the turn: bank right and hold, a little nose up, the heading swinging round
-    f'{S}.r5 .ax-roll{{transform:rotate(-25deg)}}{S}.c5 .ax-roll{{animation:ax-bk 1.6s ease-in-out both}}@keyframes ax-bk{{from{{transform:none}}to{{transform:rotate(-25deg)}}}}',
-    f'{S}.r5 .ax-ailL{{transform:translateY(-3px)}}{S}.r5 .ax-ailR{{transform:translateY(3px)}}',
-    f'{S}.r5 .ax-pitch{{transform:rotate(-4deg)}}{S}.r5 .ax-elev{{transform:rotate(10deg)}}{S}.c5 .ax-pitch{{animation:ax-nu 1.4s .8s ease-in-out both}}@keyframes ax-nu{{from{{transform:none}}to{{transform:rotate(-4deg)}}}}',
-    f'{S}.c5 .ax-yaw{{animation:ax-hd 14s 1.6s linear infinite}}@keyframes ax-hd{{to{{transform:rotate(360deg)}}}}',
-    f'{S}.r5 .ax-p1 .k1,{S}.r5 .ax-p2 .k1,{S}.r5 .ax-p3 .k1{{opacity:.25}}',
+    step_css(S, 5), *(show(f'ax-s{k}', [k]) for k in range(1, 6)),
+    ''.join(f'{S} .ax-g{i}{{animation:ax-g 6s ease-in-out {-d}s infinite}}' for i, d in ((1, 0), (2, 2), (3, 4))) + '@keyframes ax-g{0%,50%,100%{transform:none}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}',
+    f'{S} .ax-ailL,{S} .ax-ailR{{transform:scaleY(0)}}',
+    # pitch: stick back, elevator up, tail pushed down, nose up
+    move(2, 'ax-stickP', 'ax-kp', stick, rot(-17), (868, 292)), move(2, 'ax-elev', 'ax-ke', stick, rot(24), (209, 226)), move(2, 'ax-sec', 'ax-ks', stick, rot(22)),
+    move(2, 'ax-push', 'ax-kf', stick, lambda v: f'scaleY({v:g})', (0, 0)), move(2, 'ax-pitch', 'ax-kn', banked, rot(-11), (0, 0)),
+    # roll: stick right, right aileron up and left one down, less lift on the right
+    move(3, 'ax-stickR', 'ax-kr', stick, rot(17), (868, 292)), move(3, 'ax-ailR', 'ax-ku', stick, lambda v: f'scaleY({v:g})'), move(3, 'ax-ailL', 'ax-kd', stick, lambda v: f'scaleY({-v:g})'),
+    move(3, 'ax-secR', 'ax-ks2', stick, rot(20)), move(3, 'ax-secL', 'ax-ks3', stick, rot(-20)),
+    move(3, 'ax-liftR', 'ax-kl', stick, lambda v: f'scaleY({.78 - .26 * v:.3f})', (0, 0)), move(3, 'ax-liftL', 'ax-km', stick, lambda v: f'scaleY({.78 + .26 * v:.3f})', (0, 0)),
+    move(3, 'ax-roll', 'ax-kb', banked, rot(16), (0, 0)),
+    # yaw: right pedal forward, rudder to the right, tail pushed left, nose right
+    move(4, 'ax-pedR', 'ax-k1', stick, lambda v: f'translateY({-16 * v:.1f}px)'), move(4, 'ax-pedL', 'ax-k2', stick, lambda v: f'translateY({16 * v:.1f}px)'),
+    move(4, 'ax-rud', 'ax-k3', stick, rot(-26), (0, 84)), move(4, 'ax-secY', 'ax-k4', stick, rot(-22)), move(4, 'ax-pushY', 'ax-k5', stick, lambda v: f'scaleY({v:g})', (0, 0)),
+    move(4, 'ax-yaw', 'ax-k6', swung, rot(13), (0, 0)),
+    # the turn
+    f'{S} .ax-bank{{transform:rotate(25deg)}}{S}.c5 .ax-bank{{animation:ax-bk 1.6s ease-in-out both}}@keyframes ax-bk{{from{{transform:none}}to{{transform:rotate(25deg)}}}}',
+    f'{S} .ax-round{{{VB}animation:ax-hd 16s linear infinite}}@keyframes ax-hd{{to{{transform:rotate(360deg)}}}}',
 ])
 
 ENTRY = """{ id: 'axes', cls: 'an-axes', ms: 9000, words: ['roll-pitch-yaw', 'control-surfaces', 'centre-of-gravity', 'bank'], title: t('Pitch, roll and yaw'), steps: [
-      [t('The three axes'), t('An aircraft can turn about three axes, all running through its centre of gravity. Each panel here looks straight along one of them: pitch from the side, roll from the front and yaw from above.')],
+      [t('The three axes'), t('An aircraft can turn about three axes, all running through its centre of gravity. Each panel here looks straight along one of them: pitch from the side, roll from behind and yaw from above.')],
       [t('Pitch'), t('The elevators on the tail move up or down. When the pilot pulls back, they rise: the tail is pushed down and the nose comes up. Push forward and the nose drops.')],
       [t('Roll'), t('The ailerons near the wingtips move opposite ways: up on one wing, down on the other. The wing with the lowered aileron makes more lift and rises, so the aircraft rolls.')],
       [t('Yaw'), t('The rudder on the fin swings the nose left or right, like the rudder of a boat. Pilots work it with pedals, mostly on the runway, in a crosswind and if an engine fails.')],
@@ -137,7 +246,7 @@ LABELS = ("ax_pitch: t('Pitch'), ax_roll: t('Roll'), ax_yaw: t('Yaw'), "
           "ax_lat: t('Lateral axis'), ax_lon: t('Longitudinal axis'), ax_ver: t('Vertical axis'), "
           "ax_nose: t('Nose up, nose down'), ax_elev: t('Elevator'), ax_wings: t('One wing up, one down'), ax_ail: t('Ailerons'), "
           "ax_swing: t('Nose left, nose right'), ax_rud: t('Rudder'), "
-          "ax_up: t('A little nose up'), ax_bank: t('Bank: the lift leans over'), ax_head: t('The heading swings round')")
+          "ax_stick: t('Sidestick'), ax_ped: t('Pedals'), ax_up: t('A little nose up'), ax_bank: t('Bank: the lift leans over'), ax_head: t('The heading swings round')")
 
 TERMS = [
     ('bank', 'Wings and controls', 'Bank', 'Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.', None, ['bank', 'banks', 'banking', 'banked']),
