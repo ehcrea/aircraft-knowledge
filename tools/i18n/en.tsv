@@ -152,11 +152,11 @@ atb3yx	A stall is about the angle of attack, not the engines, and it can happen 
 w82xqr	Only a smaller angle of attack lets the air follow the wing again; then the pilot adds power and climbs away.
 1w6fq6g	The four forces
 15hgy0w	Gravity pulls the aircraft down. Its whole weight, passengers, cargo and fuel included, can be thought of as acting at one point: the centre of gravity.
-1avp6rp	The wings make lift, pushing up against the weight. The faster the aircraft flies, the more lift its wings make.
+1i1lhc8	The wings make lift, pushing up against the weight. The faster the aircraft flies, the more lift its wings make: at the same angle, twice the speed gives four times the lift.
 ceb3io	Thrust and drag
 1jglyet	The engines make thrust, pulling the aircraft forward. The air rubbing and pushing against it makes drag, holding it back.
 1y3xqlq	In balance
-qhxltb	In steady cruise the forces balance: lift equals weight and thrust equals drag. The aircraft keeps the same speed and height, even at more than 800 km/h.
+3y4p8e	In steady cruise the forces balance: lift equals weight and thrust equals drag. The aircraft keeps the same speed and height, even at more than 800 km/h. The two pairs are far from equal, though: lift is about 17 times the drag.
 1v9xa8m	Climbing
 l1yzzm	To climb, the pilots add thrust and raise the nose. The extra thrust is what carries the aircraft upwards, so a climb needs a lot more fuel than cruise.
 1ne9cgr	Descending
@@ -1206,6 +1206,10 @@ zwy1zp	More lift
 1k1v4wt	Too steep: the air breaks away
 wux1c2	Lift is lost
 1yi2y9l	Centre of gravity
+1rkcf0v	Slower air
+14c4mxk	Faster air
+1q4euqu	Drawn to scale
+e44hda	Part of the weight
 1rnsajc	Lift = weight, thrust = drag: steady flight
 11vbtyr	More thrust, nose up: climbing
 99bym7	Less thrust, nose down: descending
@@ -1349,8 +1353,6 @@ f739b8	The blade angle changes
 14a8opr	Turning half
 1lg5qye	Still half
 1nxb65z	Blades rise and fall
-14c4mxk	Faster air
-1rkcf0v	Slower air
 10q8hbn	Power needed
 9tm7q8	Throwing air down all the time
 1gq8xlp	High
@@ -2026,7 +2028,6 @@ x5yx62	Business aviation
 i9rycn	Flying people on private or company aircraft, on their own schedule, often to smaller airports close to where they need to be. It has its own terminals, called FBOs, where passengers board in minutes.
 1j7d4s3	Service ceiling
 13dt4zw	The greatest height an aircraft can climb to and still keep climbing a little. Business jets reach about 13 to 15.5 km, above airliners, where the air is calmer and there is less traffic.
-10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
 sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
@@ -2074,6 +2075,7 @@ f4slqf	Ground effect
 1n3zc09	Close to the ground, the air cannot be pushed down as freely, so a rotor or a wing needs less power for the same lift.
 zo3ea6	The height whose air pressure the cabin is kept at in flight, usually about 2,400 m (8,000 ft) or lower on newer aircraft. Keeping it below sea-level pressure eases the load on the fuselage.
 thhkln	A valve near the tail that lets cabin air out all the time. Opening and closing it is how the cabin pressure is controlled; after landing it opens wide.
+10wsul9	The point where all of the aircraft's weight can be thought to act. It has to stay within set limits, so passengers, cargo and fuel are loaded with care: too far forward or back and the aircraft gets hard to control.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
