@@ -1423,6 +1423,9 @@ sr8u9s	Climbing 500 feet a minute
 dt7tyx	The aircraft banks
 1or75db	The gyro stays level
 pqw6dv	One screen for everything
+yrpyp6	The capsule swells with speed
+1u37q5f	A sealed capsule swells
+5yselx	A tiny hole slows the air
 148ke6h	Taxi
 1nify6t	Descent
 zug6d5	Gate to runway: a few minutes
@@ -2471,10 +2474,6 @@ cqk93z	Faster than sound, above Mach 1, about 1,200 km/h near the ground and abo
 1qfwnk2	The speed at which the water drag on a seaplane is highest, just before its floats or hull start to skim. Past it, the take-off gets easier.
 13vzxbi	Planing
 5kh8i3	Skimming over the water on the front part of the floats or hull, held up by the push of the moving water, like a speedboat. Pilots say the seaplane is on the step.
-5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
-sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
-1mocluu	Gyro
-3acbx	A wheel that spins so fast that it keeps pointing the same way while the aircraft turns around it. Modern aircraft use sensors with laser light or tiny vibrating parts for the same job.
 1qtlnip	Cruising altitude
 4qchkh	The height an airliner flies at for most of a trip, usually 10 to 12 km. The air there is thin, so there is less drag and the engines burn less fuel for the distance; it is also above most of the weather.
 1pwow42	Shock wave
@@ -2494,6 +2493,10 @@ agbsuu	De-icing boots
 z4dmey	Rubber strips along the front edges of the wings and tail that are blown up with air to crack off the ice. Common on turboprops.
 6yls7v	Bleed air
 1p6z3t8	Hot, squeezed air taken from the compressor of a jet engine. It is used to keep the wings free of ice and, on many aircraft, to fill the cabin.
+5vufh8	The instrument that shows height. It measures the air pressure outside, which falls as the aircraft climbs, and must be set to the sea-level pressure of the day.
+sieedg	The instrument that shows whether the nose is up or down and whether the wings are level, even when the real horizon is hidden by cloud. Also called the attitude indicator.
+1mocluu	Gyro
+3acbx	A wheel that spins so fast that it keeps pointing the same way while the aircraft turns around it. Modern aircraft use sensors with laser light or tiny vibrating parts for the same job.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
