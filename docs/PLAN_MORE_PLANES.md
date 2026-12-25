@@ -3,7 +3,10 @@
 Written on 2026-12-25, after the user asked for more planes in the game.
 
 **Status, 2026-12-25:** session 1 shipped (PR #74). Sessions 2 and 3 (the glider: flight, rising air, shape, cockpit, three
-exercises, picker, texts in four languages) shipped 2026-12-25. Session 4, the floatplane, is next.
+exercises, picker, texts in four languages) shipped 2026-12-25 (PR #75). Session 4 (the floatplane's water: floating, the hump,
+take-off from and landing on the lake, spray and wake, hints, `floatplane.test.mjs`) and session 5
+(its shape and cockpit, jetty with a second floatplane, exercises `hump`, `splash` and `circuit`, guidance to the lake, picker, texts
+in four languages) shipped 2026-12-25. Session 6, the airliner's flight, is next if the user wants it.
 Left out of the glider: lift along hillsides, and a start behind a tow plane.
 
 **Order:** make room for several aircraft → glider → floatplane → airliner. Each aircraft ships on its own, so the user

@@ -77,6 +77,31 @@ const FLY = ((t) => {
     cam: { eye: [1.72, 0.12, 0], eye2: [1.72, 0.12, 0], down: -2.1, back: 18, up: 4.2, side: 28, far: 44, farUp: 11, V: 26 },
     move: [0.38, 0.3, 0.45, 0.5], // (the airbrakes slide: 0 in, 1 out)
   };
+  // the floatplane: typical values for a single-engine floatplane, not the data of any one type. It has no wheels and no
+  // brakes: two floats carry it, and small rudders at their ends steer it at low speed (see water() below).
+  PLANES.floatplane = {
+    id: 'floatplane',
+    m: 2000, S: 24, b: 14.6, e: 0.75, cd0: 0.05, a: 4.8,
+    cl0: [0.33, 0.8, 1.0], as: [0.275, 0.268, 0.26], cdf: [0, 0.015, 0.055], aneg: -0.2,
+    pow: 195000, ts: 6800, I: [3000, 4800, 3400],
+    a0: 0.067, eUp: 0.30, eDown: 0.22, roll: 0.8, qref: 0.5 * 1.225 * 46 * 46,
+    mains: [], nose: null, skid: null, k: 0, c: 0,
+    strike: [[[-0.14, 1.3, 7.3], 'wing'], [[-0.14, 1.3, -7.3], 'wing'], [[3.4, -0.75, 0], 'prop']], arcs: [47, 95, 55, 120],
+    cg: 1.42, // height of the centre of gravity above the water, afloat (m)
+    tyre: { along: 0, across: 0, roll: 0, brake: 0, steer: 0, hard: 2.8 },
+    // each float: how far it stands to the side, and points along its keel [x, y] in body metres, from the bow to the stern;
+    // step: the notch the water breaks away from (x). k: buoyancy per point (N per m of depth), up to depth d; push: how
+    // strongly moving water lifts the bottom; side: grip sideways; hump: the drag at its highest, as a share of the weight on
+    // the water, the speed it comes at and how wide it is (m/s); trim: the best nose-up angle for skimming (rad)
+    float: { z: 1.35, pts: [[3.1, -1.42], [2.1, -1.72], [1.1, -1.85], [0.1, -1.86], [-1.0, -1.74], [-2.1, -1.61], [-3.1, -1.48]], step: 0,
+      k: 6400, d: 0.75, c: 900, push: 1500, side: 900, hump: [0.17, 9.5, 4.2], trim: 0.1, wash: 1.7, rudder: 0.7 },
+    side: 0.6, turn: { tail: 20, tailD: 6, tailD0: 0.5, roll: 4.5, dihedral: 1.8, fin: 5, rudder: 1.5, adverse: 0.4, yawD: 2, yawD0: 0.3, auto: 0.3 },
+    rate: { stick: 6, flaps: 0.5, thr: 1.2 }, spin: [50, 5],
+    start: { first: 'lake', V: 46, app: 33.4, appThr: 0.4, path: -0.05, air: 300, final: 150, high: 600, mist: 240 },
+    kts: { taxi: 45, rotate: 48 }, sound: { air: 60, rpm: 50 },
+    cam: { eye: [0.774, 0.873, -0.21], eye2: [0.8, 0.86, -0.21], back: 16, up: 4.4, side: 28, far: 40, farUp: 10, V: 46 },
+    move: [0.38, 0.33, 0.45, 0.28],
+  };
   let P = PLANES.trainer;
   const derive = (Q) => { Q.W = Q.m * G; Q.AR = Q.b * Q.b / Q.S; Q.k2 = 1 / (Math.PI * Q.e * Q.AR); return Q; };
   derive(P);
@@ -158,6 +183,13 @@ const FLY = ((t) => {
   const smooth = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   // the lake (its water at height 0, the ground around it eased down to meet it) and the village's middle
   const LAKE = { c: [-400, 2900], r: 430 }, VILLAGE = { c: [1500, -3000] };
+  // the line for taking off from the lake and landing on it: towards the north-north-east, where the ground beyond the shore
+  // rises least; about 1,100 m of water. T: just off the southern shore; dir and right as for a runway
+  const LANE = ((h) => { const a = h * Math.PI / 180, dir = [Math.sin(a), 0, -Math.cos(a)]; return { hdg: h, len: 1080, dir, right: [Math.cos(a), 0, Math.sin(a)], T: [LAKE.c[0] - dir[0] * 425, 0, LAKE.c[1] - dir[2] * 425] }; })(25);
+  // the jetty to the left of its start (the river leaves the lake on the right), in metres along that line (u) and to the right of it (v); at: where a floatplane is tied up.
+  // Afloat, a wing, the nose or a float that comes into the space around the two stops the flight.
+  const JETTY = { u0: -29, u1: 22, v0: -57.9, v1: -55.1, at: [6, -53.1] };
+  const docked = (S) => [[3.4, 0, 0], [0, 0, 7.3], [0, 0, -7.3], [3.5, 0, 1.35], [3.5, 0, -1.35], [-3.5, 0, 1.35], [-3.5, 0, -1.35]].some((b) => { const p = add(S.p, rot(S.q, b)), x = p[0] - LANE.T[0], z = p[2] - LANE.T[2], u = x * LANE.dir[0] + z * LANE.dir[2], v = x * LANE.right[0] + z * LANE.right[2]; return u > -30 && u < 23 && v < -44.5 && v > -61; });
   // rolling hills, and from 5 km out a higher range behind them
   const hillH = (x, z) => 55 + 50 * Math.sin(x / 640 + 1.3) * Math.cos(z / 820 - 0.4) + 32 * Math.sin(x / 300 + z / 410) + 16 * Math.cos(x / 170 - z / 230)
     + 110 * smooth((Math.hypot(x - 300, z) - 5000) / 2500) * Math.max(0, 0.35 + 0.65 * Math.sin(x / 1300 + 0.6) * Math.cos(z / 1500 + 0.9));
@@ -170,6 +202,9 @@ const FLY = ((t) => {
       const cap = out * 0.022 + 60 * smooth((out - 5000) / 1500); if (h <= cap) continue;
       const w = 1 - smooth((Math.abs(ex * RW.right[0] + ez * RW.right[2]) - 130) / 450); h += (Math.min(h, cap) - h) * w * (1 - smooth((out - 5500) / 1000));
     }
+    // and south of the lake, in line with its landing line
+    { const ex = x - LANE.T[0], ez = z - LANE.T[2], out = -(ex * LANE.dir[0] + ez * LANE.dir[2]) - 30;
+      if (out > 0 && out < 4000) { const cap = 1.2 + out * 0.022, w = 1 - smooth((Math.abs(ex * LANE.right[0] + ez * LANE.right[2]) - 130) / 450); if (h > cap) h += (cap - h) * w * (1 - smooth((out - 3000) / 1000)); } }
     return h;
   }
   function ground0(x, z) {
@@ -184,6 +219,10 @@ const FLY = ((t) => {
     if (m <= 0) return 0;
     return m * Math.max(0, hillH(x, z));
   }
+
+  // is this point on the lake, and the height of what lies below: its water (at 0) or the ground
+  const onLake = (x, z) => Math.hypot(x - LAKE.c[0], z - LAKE.c[1]) < LAKE.r + 320 && ground(x, z) < 0;
+  const surf = (x, z) => { const g = ground(x, z); return g < 0 && Math.hypot(x - LAKE.c[0], z - LAKE.c[1]) < LAKE.r + 320 ? 0 : g; };
 
   // the ground as drawn: the triangles of the 125 m grid near the field (250 m further out), so that roads and the
   // river lie on it rather than floating above or sinking into it
@@ -240,9 +279,53 @@ const FLY = ((t) => {
       S.p = [x, h, where === 'mist' ? 150 : 0]; S.v = [V * Math.cos(app ? B.path : 0), V * Math.sin(app ? B.path : 0), 0];
       S.q = qaxis([0, 0, 1], a + (app ? B.path : 0)); S.fl = app ? fa : 0;
       S.thr = app ? B.appThr : trimThrottle(V, 0, h);
-      if (S.wind) S.v = add(S.v, S.wv = windAt(S, h - ground(x, S.p[2])));
-    }
+      if (P.float) onLane(S);
+      if (S.wind) S.v = add(S.v, S.wv = windAt(S, h - surf(S.p[0], S.p[2])));
+    } else if (P.float) { S.p = [40, P.cg, 0]; onLane(S); S.flown = false; }
     return S;
+  }
+  // a start in line with the runway, moved to the same place in line with the lake
+  function onLane(S) {
+    const q = qaxis([0, 1, 0], (90 - LANE.hdg) * Math.PI / 180); S.p = add(LANE.T, [LANE.dir[0] * S.p[0] + LANE.right[0] * S.p[2], S.p[1], LANE.dir[2] * S.p[0] + LANE.right[2] * S.p[2]]);
+    S.v = rot(q, S.v); S.q = qmul(q, S.q);
+  }
+  // ---------------- the water. Each float is a row of points along its keel. A point under water is pushed up by its depth
+  // (buoyancy), and by the water it moves through, which lifts the bottom when the nose is up. As the speed grows, that
+  // second push takes over: the floats rise and skim. The drag climbs to a peak, the hump, and falls once they skim; with the
+  // nose too high or too low it stays high. Returns the force (world) and the turning force (body), or null out of the water.
+  const wave = (S, x, z) => {
+    const W = S.wind; if (!W || W.kt < 3) return 0;
+    const a = Math.min(0.13, 0.009 * W.kt), D = W.from * Math.PI / 180, u = -Math.sin(D) * x + Math.cos(D) * z, c = Math.cos(D) * x + Math.sin(D) * z;
+    return a * (0.65 * Math.sin(0.7 * u - 2.6 * S.t) + 0.35 * Math.sin(1.1 * u + 0.5 * c - 3.3 * S.t + 1));
+  };
+  function water(S, C, V) {
+    if (S.p[1] < 4.5 && docked(S)) { stop(S, 'dock'); return null; }
+    const L = P.float, fw3 = rot(S.q, [1, 0, 0]), up3 = rot(S.q, [0, 1, 0]), fw = norm([fw3[0], 0, fw3[2]]), rt = [-fw[2], 0, fw[0]];
+    const U = dot(S.v, fw), trim = Math.asin(clamp(fw3[1], -1, 1)), n = L.pts.length, deep = [0, 0]; let F = [0, 0, 0], M = [0, 0, 0], load = 0, wet = 0;
+    for (const sd of [-1, 1]) for (let i = 0; i < n; i++) {
+      const r = [L.pts[i][0], L.pts[i][1], sd * L.z], pw = add(S.p, rot(S.q, r)), pen = wave(S, pw[0], pw[2]) - pw[1];
+      if (pen <= 0) continue;
+      if (ground(pw[0], pw[2]) > pw[1]) { stop(S, 'shore'); return null; }
+      const vp = add(S.v, rot(S.q, cross(S.w, r)));
+      if (vp[1] < -P.tyre.hard && !(S.wheels > 0)) { stop(S, 'hard'); return null; }
+      // the bow going under at speed: the floats dig in
+      if (U > 9 && (i === 0 && pen > 0.35 && trim < -0.04 || U > 15 && trim < -0.03)) { stop(S, 'bow'); return null; }
+      const d = Math.min(pen, L.d), j = Math.min(i, n - 2), a = L.pts[j], b = L.pts[j + 1], sl = Math.atan2(a[1] - b[1], a[0] - b[0]) + trim;
+      // the bottom's own slope to the water flowing under it; behind the step the water has broken away at speed
+      const run = Math.max(0, U) * Math.sin(clamp(sl, -0.05, 0.4)) - vp[1], aft = r[0] < L.step ? 1 - 0.75 * clamp((U - 8) / 6, 0, 1) : 1;
+      const N = Math.max(0, L.k * d - L.c * vp[1] + L.push * Math.min(pen, 0.3) * Math.max(0, U) * run * aft), vs = dot(vp, rt);
+      const f = add(mul(up3, N), mul(rt, -clamp(vs * (1 + Math.abs(vs)) * L.side * d, -0.6 * P.W / n, 0.6 * P.W / n)));
+      F = add(F, f); M = add(M, cross(r, unrot(S.q, f))); load += N; wet += d; deep[sd < 0 ? 0 : 1] += d;
+    }
+    if (!wet) { S.hy = null; return null; }
+    // the drag, on the weight the water carries: rubbing, the hump, and the price of a wrong nose angle
+    const sh = Math.min(load / P.W, 1.3), au = Math.abs(U), off = (trim - L.trim) / 0.1, h = Math.exp(-Math.pow((au - L.hump[1]) / L.hump[2], 2));
+    const D = P.W * sh * (0.012 * Math.min(1, au) + L.hump[0] * h + 0.52 * clamp((au - 6) / 4, 0, 1) * Math.min(1, Math.max(0, Math.abs(off) - 0.45))) + 2.2 * au * au * wet / 3;
+    F = add(F, mul(fw, -Math.sign(U) * Math.min(D, au * P.m * 4)));
+    // the small rudders at the floats' ends work while they are in the water; the propeller's wind on the tail helps
+    M[1] -= S.ru * (L.rudder * clamp(au / 1.2, 0, 1) * (1 - clamp((au - 8) / 6, 0, 1)) + 0.1 * S.thr) * P.I[1]; M[1] -= 0.6 * S.w[1] * P.I[1]; M[0] -= 1.5 * S.w[0] * P.I[0]; M[2] -= 3 * S.w[2] * P.I[2];
+    S.hy = { U, trim, load: load / P.W, wet, deep };
+    return { F, M };
   }
   // the angle of attack that carries the weight at speed V, and the throttle that holds that speed level
   function trimAlpha(V, f, h) {
@@ -264,11 +347,12 @@ const FLY = ((t) => {
     S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), Q.stick); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), Q.stick);
     S.fl = toward(S.fl, clamp(C.flaps || 0, 0, 2), Q.flaps); S.thr = toward(S.thr, clamp(C.thr || 0, 0, 1), Q.thr);
     // the plane flies through the air: its airspeed, angle of attack and sideslip come from its velocity less the wind's
-    const windy = S.wind || S.wold || P.soar, wv = S.wv = windy ? windAt(S, S.p[1] - ground(S.p[0], S.p[2])) : [0, 0, 0];
+    const windy = S.wind || S.wold || P.soar, wv = S.wv = windy ? windAt(S, S.p[1] - surf(S.p[0], S.p[2])) : [0, 0, 0];
     if (P.soar) wv[1] += S.up = rising(S.p);
     const vb = unrot(S.q, windy ? sub(S.v, wv) : S.v), V = len(vb), h = S.p[1], r0 = rho(h);
     // (air from behind, as in a tailwind on the ground, gives no angle of attack)
-    const al = V > 2 && vb[0] > 0 ? Math.atan2(-vb[1], vb[0]) : 0, be = V > 2 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
+    // afloat, the wind may blow straight from the side: its small part from ahead must not count as a steep angle
+    const al = V > 2 && vb[0] > 0 ? Math.atan2(-vb[1], P.float && S.wheels ? Math.hypot(vb[0], vb[2]) : vb[0]) : 0, be = V > 2 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
     const qbar = 0.5 * r0 * V * V, qn = Math.min(qbar / P.qref, 2.5), sq = Math.sqrt(qn);
     // the auto-rudder keeps turns coordinated: it cancels the ailerons' adverse yaw, the yaw damping and any sideslip
     // on the ground it steers instead: it damps the swing and holds the heading the roll began on, which a
@@ -291,7 +375,9 @@ const FLY = ((t) => {
     // turning: the tail turns the nose towards the angle of attack the elevator asks for, the ailerons set a roll rate,
     // the fin turns the nose into the airflow; each is weaker at low speed. Accelerations in rad/s².
     const acmd = P.a0 + (S.el > 0 ? P.eUp : P.eDown) * S.el;
-    const accPitch = A.tail * qn * (acmd - al) - (A.tailD * sq + A.tailD0) * S.w[2];
+    // on the water the propeller's wind over the tail lets the elevator work before there is speed
+    const qt = P.float && S.wheels ? qn + P.float.wash * S.thr : qn;
+    const accPitch = A.tail * qt * (acmd - al) - (A.tailD * sq + A.tailD0) * S.w[2];
     const accRoll = (S.ai * P.roll * Math.min(1, Math.pow(qn, 0.7)) - S.w[0]) * A.roll * Math.min(1, sq) - A.dihedral * qn * be;
     const yawR = -S.w[1]; // yaw rate, nose right positive
     const accYawR = A.fin * qn * be + A.rudder * qn * S.ru - A.adverse * qn * S.ai - (A.yawD * sq + A.yawD0) * yawR;
@@ -315,6 +401,9 @@ const FLY = ((t) => {
       F = add(F, Fw); Mb = add(Mb, cross(r, unrot(S.q, Fw))); if (!isSkid) wheels++;
     };
     P.mains.forEach((r) => wheel(r, false)); if (P.nose) wheel(P.nose, true); if (P.skid) wheel(P.skid, false, true);
+    if (P.float) { const H = water(S, C, V); if (H) { F = add(F, H.F); Mb = add(Mb, H.M); wheels = 2; } }
+    // an aircraft with wheels does not float
+    else if (S.p[1] < P.cg * 0.6 && onLake(S.p[0], S.p[2])) { stop(S, 'wet'); return S; }
     if (S.mode !== 'fly') return S;
     // a glider on its one wheel: a wingtip may rest or slide on the grass, but not dig in at speed. A helper at the wingtip
     // holds the wings level before the take-off, and the ailerons do while it still rolls; when it stops, one wing goes down
@@ -329,7 +418,8 @@ const FLY = ((t) => {
         const Fw = [-vp[0] * k, N, -vp[2] * k]; F = add(F, Fw); Mb = add(Mb, cross(r, unrot(S.q, Fw)));
       }
     }
-    for (const [r, what] of P.strike) { const pw = add(S.p, rot(S.q, r)); if (pw[1] < ground(pw[0], pw[2])) { stop(S, what); return S; } }
+    for (const [r, what] of P.strike) { const pw = add(S.p, rot(S.q, r)); if (pw[1] < surf(pw[0], pw[2])) { stop(S, !P.float && onLake(pw[0], pw[2]) ? 'wet' : what); return S; } }
+    if (P.float && S.p[1] - surf(S.p[0], S.p[2]) < 8) for (const sd of [-1, 1]) for (const i of [0, 3, 6]) { const pw = add(S.p, rot(S.q, [...P.float.pts[i], sd * P.float.z])); if (pw[1] < surf(pw[0], pw[2]) && !onLake(pw[0], pw[2])) { stop(S, 'shore'); return S; } }
     // integrate: velocity, then position (semi-implicit Euler); rates, then attitude
     const acc = mul(F, 1 / P.m);
     S.v = add(S.v, mul(acc, dt)); S.p = add(S.p, mul(S.v, dt));
@@ -386,7 +476,7 @@ const FLY = ((t) => {
     // over the ground: speed and track; and the wind's parts along the heading (headwind +) and across it (from the left +)
     const gs = Math.hypot(S.v[0], S.v[2]), trk = gs > 0.5 ? (Math.atan2(S.v[0], -S.v[2]) * 180 / Math.PI + 360) % 360 : hdg;
     const hw = -(wv[0] * Math.sin(hr) - wv[2] * Math.cos(hr)), xw = wv[0] * Math.cos(hr) + wv[2] * Math.sin(hr);
-    return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - ground(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0,
+    return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - surf(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0,
       gs: gs / KT, trk, hw: hw / KT, xw: xw / KT, wind: S.wind, vario: S.vario || 0 };
   }
   // how hard the plane shakes near the stall, 0 to 1: the air breaking away from the wing beats on the tail
@@ -400,12 +490,21 @@ const FLY = ((t) => {
     const V = S.V || 0, a = clamp(V / P.sound.air, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
     return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / P.sound.rpm, 0, 1.2), eng: !P.ts ? 0 : off ? 0.006 : 0.03 + 0.05 * S.thr,
       wind: 0.34 * Math.pow(a, 1.6) * (1 + 0.5 * slip), body: 260 + 900 * a * a, air: 900 + 1500 * a, hiss: 0.05 + 0.4 * a * a + 0.15 * slip,
-      shake: 0.5 * buffet(S), tyre: 0.3 * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: 90 + 6 * gs, rain: 0.05 * (rain || 0), horn: S.stall ? 0.035 : 0, beep: P.soar && !S.wheels ? beep(S.vario || 0) : null };
+      shake: 0.5 * buffet(S), tyre: (P.float ? 0.38 : 0.3) * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: P.float ? 260 + 34 * gs : 90 + 6 * gs, // (on floats: the rush of water)
+       rain: 0.05 * (rain || 0), horn: S.stall ? 0.035 : 0, beep: P.soar && !S.wheels ? beep(S.vario || 0) : null };
   }
   // what is happening, as the key of one calm sentence (labels() has the words); null while a warning says it instead
   function what(S, C) {
     const r = read(S), kt = r.kt, thr = C.thr, gv = len(S.v), xw = Math.abs(r.xw) > 4 ? Math.sign(r.xw) : 0;
     if (S.mode !== 'fly') return null;
+    // on the water: floating, pushing up to the hump, skimming, or slowing down after a landing
+    if (r.ground && P.float) {
+      const U = S.hy ? S.hy.U : gv, deg = r.pitch * 180 / Math.PI;
+      if (thr < 0.3) return U > 6 ? 'wslow' : U > 1.5 || thr > 0.05 ? 'wtaxi' : 'float';
+      if (U > 8 && deg > 8.7) return 'whigh'; if (U > 12 && deg < 1.5) return 'wlow';
+      if (U < 7) return 'plough'; if (U < 13) return thr > 0.85 ? 'hump' : 'whalf';
+      return kt < P.kts.rotate ? 'skim' : 'rotate';
+    }
     if (r.ground) {
       if (gv < 1 && thr < 0.1) return 'still';
       if (C.brake && gv > 1) return 'braking';
@@ -440,7 +539,8 @@ const FLY = ((t) => {
   function approach(S) {
     const r = read(S); let best = null;
     if (S.mode !== 'fly' || r.ground || r.h < 15 || r.vs > 1.5) return null;
-    for (const E of ends()) {
+    // (a floatplane is guided to the lake instead, from the south, where the shore is low)
+    for (const E of P.float ? [{ id: '', hdg: LANE.hdg, dir: LANE.dir, right: LANE.right, w: 80, aim: add(LANE.T, mul(LANE.dir, AIM)) }] : ends()) {
       const { d, lat, ang } = fromEnd(S, E), off = adiff(r.trk, E.hdg);
       if (d < 150 || d > 6000 || Math.abs(off) > 40 || Math.abs(lat) > Math.max(120, 0.25 * d) || ang < 0.7 || ang > 9 || (best && best.d < d)) continue;
       // already turned towards the centre line: no need to say so
@@ -604,7 +704,44 @@ const FLY = ((t) => {
     C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
     C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; C.brake = !!W.brake; return C;
   }
-  const sim = { between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  // ---- the floatplane's exercises: over the hump and off the water, landing on the lake, and a circuit that joins the two
+  const laneOf = (S) => { const x = S.p[0] - LANE.T[0], z = S.p[2] - LANE.T[2]; return [x * LANE.dir[0] + z * LANE.dir[2], x * LANE.right[0] + z * LANE.right[2]]; };
+  const downOnLake = (S, C, r) => r.ground && r.gs < 5 && (S.touch || 0) > 0 && onLake(S.p[0], S.p[2]);
+  PLANES.floatplane.ex = [
+    { id: 'hump', start: 'lake', link: ['seaplane', 2], steps: [
+      (S, C, r) => r.ground && C.thr > 0.9 && !!S.hy && S.hy.U > 13.5,
+      (S, C, r) => !r.ground && r.h > 4,
+      (S) => S.p[1] > 100] },
+    { id: 'splash', start: 'final', link: ['seaplane', 3], steps: [
+      (S, C, r) => S.p[1] < 60 && r.kt > 55 && r.kt < 75 && Math.abs(laneOf(S)[1]) < 120,
+      (S, C, r) => r.h < 4 && r.vs > -1.6 && onLake(S.p[0], S.p[2]),
+      downOnLake] },
+    { id: 'circuit', start: 'lake', link: ['seaplane', 4], steps: [
+      (S) => S.p[1] > 200,
+      (S, C, r) => Math.abs(adiff(LANE.hdg + 180, r.hdg)) < 35 && laneOf(S)[0] < 0,
+      downOnLake] },
+  ];
+  PLANES.floatplane.pilot = function (S, X) {
+    const r = read(S), m = X.p || (X.p = {}), id = X.id, cl = (v, a = -1, b = 1) => clamp(v, a, b), [u, lat] = laneOf(S);
+    const trim = () => { const a = trimAlpha(Math.max(S.V, 26), S.fl, S.p[1]) / Math.max(0.3, Math.cos(r.bank)); return (a - P.a0) / (a > P.a0 ? P.eUp : P.eDown); };
+    const bank = (b) => cl((b - r.bank) * 2.5), vs = (v) => cl(trim() + 0.2 * (v - r.vs) - S.w[2] * 0.4), alt = (h) => vs(cl((h - S.p[1]) * 0.08, -3, 3.5)), head = (h, mx = 0.45) => bank(cl(adiff(h, r.trk) * 0.025, -mx, mx));
+    const keep = (kt) => cl(0.5 + (kt - r.kt) * 0.05, 0, 1);
+    // off the water: the nose up while it pushes through, down a little to skim, and up again to lift off
+    const off = () => r.ground ? { thr: 1, flaps: 1, pitch: S.V < 10 ? 0.7 : S.V < 25 ? 0 : 0.35, roll: bank(0), yaw: cl(adiff(LANE.hdg, r.hdg) * 0.05 + S.w[1] * 1.2, -0.6, 0.6) }
+      : { thr: 1, flaps: r.h > 60 ? 0 : 1, roll: r.h > 15 ? head(LANE.hdg, 0.2) : bank(0), pitch: vs(r.kt < 62 ? 2 : 4.5) };
+    // down to the lake: the throttle for the speed, the nose for the path; near the water the descent dies away
+    const down = () => { m.dn = true; const low = r.h < 11, vl = S.v[0] * LANE.right[0] + S.v[2] * LANE.right[2], want = low ? -0.4 - 0.13 * Math.max(0, r.h - 1.4) : cl(-0.055 * Math.hypot(S.v[0], S.v[2]) + ((180 - u) * 0.055 - S.p[1]) * 0.12, -4, 1);
+      return { flaps: 2, thr: S.wheels ? 0 : low ? 0.12 : cl(0.4 + (29.5 + cl((r.h - 11) / 40, 0, 1) * 3 - S.V) * 0.08, 0, 1), pitch: S.wheels ? 0.15 : cl((want - S.v[1]) * 0.35 - S.w[2] * 0.8 + 0.1, -0.6, 1), roll: cl((cl(-(lat + vl * 6) * 0.01, -0.3, 0.3) - r.bank) * 2) }; };
+    if (id === 'splash') return down();
+    if (id === 'hump') return X.done ? { thr: S.p[1] < 240 ? 1 : 0.72, flaps: 0, roll: bank(0.25), pitch: alt(260) } : off();
+    // the circuit: out over the shore, right round to fly back past the lake, right round again and down
+    if (!m.leg) m.leg = 1;
+    if (m.leg === 1) { if (!r.ground && S.p[1] > 205) m.leg = 2; return off(); }
+    if (m.leg === 2) { if (u < -1500) m.leg = 3; const back = LANE.hdg + 180; return { thr: keep(85), flaps: 0, roll: Math.abs(adiff(back, r.trk)) > 60 ? bank(0.45) : head(back + cl((lat - 900) * 0.05, -20, 20)), pitch: alt(230) }; }
+    if (m.leg === 3) { if (Math.abs(adiff(LANE.hdg, r.trk)) < 25) m.leg = 4; return { thr: keep(72), flaps: 1, roll: bank(0.42), pitch: alt(160) }; }
+    return down();
+  };
+  const sim = { surf, onLake, LANE, JETTY, laneOf, LAKE, wave, between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -1034,7 +1171,7 @@ const FLY = ((t) => {
     const arc = (x, y, rr, a0, a1, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(x, y, rr, a0 - Math.PI / 2, a1 - Math.PI / 2); c.stroke(); };
     // airspeed, knots: white arc for the flaps, green for normal, yellow for smooth air only, a red line
     { const x = cols[0], y = rows[0], A = (v) => (20 + clamp(v, 0, 170) / 170 * 320) * Math.PI / 180; face(x, y);
-      arc(x, y, R - 6, A(41), A(85), 5, '#F1EFEA'); arc(x, y, R - 2, A(46), A(110), 5, '#3FA34D'); arc(x, y, R - 2, A(110), A(150), 5, '#E5C02E'); tick(x, y, A(150), R - 9, R, 3, '#D8352A');
+      const q = P.arcs || [41, 85, 46, 110]; arc(x, y, R - 6, A(q[0]), A(q[1]), 5, '#F1EFEA'); arc(x, y, R - 2, A(q[2]), A(q[3]), 5, '#3FA34D'); arc(x, y, R - 2, A(q[3]), A(150), 5, '#E5C02E'); tick(x, y, A(150), R - 9, R, 3, '#D8352A');
       for (let v = 40; v <= 160; v += 10) { tick(x, y, A(v), R - (v % 20 ? 7 : 11), R - 1); if (v % 40 === 0) txt(String(v), x + Math.sin(A(v)) * (R - 20), y - Math.cos(A(v)) * (R - 20), 11); }
       txt('KT', x, y + 16, 10, '#B9BEC2'); needle(x, y, A(r.kt), R - 6, 3); }
     // attitude: the horizon tilts with the bank and moves with the pitch, behind a fixed little aircraft
@@ -1308,6 +1445,15 @@ const FLY = ((t) => {
         const P = (s, t) => [tx + Math.cos(0.15) * s * 3.6 - Math.sin(0.15) * t * 3.6, b + 22, tz + Math.sin(0.15) * s * 3.6 + Math.cos(0.15) * t * 3.6], tip = [tx, b + 33, tz];
         for (const [s0b, t0, s1, t1] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) tri(P(s0b, t0), P(s1, t1), tip, '#4E5A5E', true);
         castFrom(s0, b); }
+      // the jetty on its posts, a lamp at its end, and the boathouse on the shore behind it
+      { const { T: T0, dir, right: rt } = LANE, W = (u0, u1, v0, v1, y0, y1, col) => OB(T0, dir, rt, u0, u1, v0, v1, y0, y1, col), { u0, u1, v0, v1 } = JETTY; let s0 = T.length;
+        for (let u = u0; u < u1; u += 2) W(u, Math.min(u1, u + 1.92), v0, v1, 0.92, 1.1, (u - u0) % 4 ? '#A48A67' : '#937856');
+        for (let u = -14; u <= u1; u += 7) for (const v of [v0, v1 - 0.24]) W(u, u + 0.24, v, v + 0.24, -3, 1.55, '#6B553C');
+        for (const v of [v0 + 0.25, v1 - 0.45]) W(u0, u1, v, v + 0.2, 0.72, 0.92, '#6B553C');
+        W(u1 - 0.5, u1 - 0.38, v1 - 0.7, v1 - 0.58, 1.1, 3.6, '#5B6166'); W(u1 - 0.62, u1 - 0.26, v1 - 0.82, v1 - 0.46, 3.6, 3.95, '#F2E6BE'); castFrom(s0, 0);
+        s0 = T.length; W(-45, -34, -71, -62, 0, 4.4, '#8C4A37'); W(-34, -33.9, -69.8, -63.2, 1.2, 4, '#3A4A54'); W(-34, -33.86, -66.6, -66.4, 1.2, 4, '#E9E2D3');
+        const p = (u, v, y) => at(T0, dir, rt, u, v, y); for (const [a, b] of [[-61.4, -66.5], [-71.6, -66.5]]) quad(p(-45.6, a, 4.2), p(-33.2, a, 4.2), p(-33.2, b, 7.2), p(-45.6, b, 7.2), '#4E5A5E');
+        for (const u of [-45, -34]) tri(p(u, -62, 4.4), p(u, -71, 4.4), p(u, -66.5, 7), '#8C4A37', true); castFrom(s0, 1.2); }
       for (const A of [homeCast, farCast]) for (let i = 0; i < A.length; i++) CS.push(A[i]);
     }
     // trees, when the device cannot draw them instanced: the first 260, baked into the world
@@ -1464,7 +1610,7 @@ const FLY = ((t) => {
       for (const u of ['VP', 'eye', 'ps', 'fog', 'mx']) lamps.u[u] = gl.getUniformLocation(lp, u);
       const F3 = lampsFixed(); lamps.nf = F3.length / 7; gl.bindBuffer(gl.ARRAY_BUFFER, lamps.fixed); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(F3), gl.STATIC_DRAW);
     }
-    const hq = prog(HVS, HFS), shim = hq && { p: hq, b: gl.createBuffer(), a: gl.getAttribLocation(hq, 'p'), v: gl.getAttribLocation(hq, 'v'), VP: gl.getUniformLocation(hq, 'VP'), data: null };
+    const hq = prog(HVS, HFS), shim = hq && { p: hq, b: gl.createBuffer(), a: gl.getAttribLocation(hq, 'p'), v: gl.getAttribLocation(hq, 'v'), VP: gl.getUniformLocation(hq, 'VP'), cl: gl.getUniformLocation(hq, 'cl'), data: null };
     // the cockpit: the outside of the plane seen from it, the cabin, the moving yokes and levers, and the panel's
     // picture on a textured quad with its own little program
     let ck = null;
@@ -1687,6 +1833,150 @@ const FLY = ((t) => {
       c.fillStyle = '#F5A04A'; c.fillRect(509, 388, 6, 80); c.restore(); }
     txt('123.45', 852, 430, 46, '#7CF29A');
   }
+  // ---------------- the floatplane, drawn from the anatomy page's own shape: a high wing on struts, two long floats, a
+  // three-bladed propeller. Its fuselage is given in the side view's units, as in tools/drawings/floatplane.py.
+  const FP = (() => {
+    const X = (x) => (x - 650) / 80, Y = (y) => (195 - y) / 80;
+    const F0 = [[194, 146.8, 169.5, 8], [275, 138, 182, 18], [385, 127.5, 199, 33], [496, 117.5, 215, 46], [560, 110.5, 223.5, 51.5], [600, 105.5, 226, 53], [745, 104, 220.5, 53], [765, 106.5, 218.5, 52.5],
+      [785, 118.5, 216.5, 51], [806, 132, 214, 48], [820, 135.5, 212.5, 45.5], [850, 136, 210, 41], [880, 138, 205.5, 36], [898, 142.5, 200, 30], [906, 147.5, 194.5, 24.5]];
+    const lin = (x) => { let i = 1; while (i < F0.length - 1 && F0[i][0] < x) i++; const a = F0[i - 1], b = F0[i], u = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return a.map((v, k) => v + (b[k] - v) * u); };
+    // [top, bottom, half width] in metres at x (drawing units), the corners between stations rounded off
+    const sec = (x) => { const a = lin(x - 7), b = lin(x), c = lin(x + 7), m = [1, 2, 3].map((k) => (a[k] + 2 * b[k] + c[k]) / 4); return [Y(m[0]), Y(m[1]), m[2] / 80]; };
+    const E = 2.7, pt = (x, a, k = 1) => { const [t, b, w] = sec(x), c = Math.cos(a), s = Math.sin(a); return [X(x), (t + b) / 2 + (t - b) / 2 * k * Math.sign(s) * Math.pow(Math.abs(s), 2 / E), w * k * Math.sign(c) * Math.pow(Math.abs(c), 2 / E)]; };
+    // the angle round the section where it reaches a height
+    const ang = (x, y) => { const [t, b] = sec(x), q = clamp((y - (t + b) / 2) / ((t - b) / 2), -1, 1); return Math.asin(Math.sign(q) * Math.pow(Math.abs(q), E / 2)); };
+    return { X, Y, sec, pt, ang, prop: [3.4, 0.3, 0], z: 1.35 };
+  })();
+  function floatHD(opt = {}) {
+    const K = kit(), { grid, cap, line, bar, box } = K, { X, Y, sec, pt, ang } = FP, UP = '#F6F5F1', LOW = '#DDE2E4', DARK = '#3A4147', STRUT = '#C3CBD0', GAP = 0.004;
+    // ---- the fuselage: its rows follow the windows' edges and the stripe, so these have clean outlines
+    const WIN = [[531, 566], [585, 641], [660, 696], [711, 750]], XS = new Set([194, 906, 768, 806]); for (const w of WIN) w.forEach((x) => XS.add(x)); for (let x = 200; x < 906; x += 9) if (![...XS].some((v) => Math.abs(v - x) < 4)) XS.add(x); for (const x of [896, 901]) XS.add(x);
+    const xs = [...XS].sort((a, b) => a - b), stripe = (x) => 172 - 9 * smooth((560 - x) / 360) + 4 * smooth((x - 700) / 200);
+    const N = [3, 4, 2, 1, 6], J = N.reduce((a, b) => a + b, 0);
+    const ring = (x) => {
+      const top = Math.PI / 2, wt = x > 767 ? 1.05 : Math.min(ang(x, Y(123)), 1.2), a1 = Math.min(top - 0.12, wt), a2 = Math.min(a1 - 0.1, ang(x, Y(x > 767 ? 152 : 156))), a3 = Math.min(a2 - 0.03, ang(x, Y(stripe(x) - 5))), a4 = Math.min(a3 - 0.03, ang(x, Y(stripe(x) + 5))), L = [top, a1, a2, a3, a4, -top], A = [];
+      N.forEach((n, i) => { for (let k = 0; k < n; k++) A.push(L[i] + (L[i + 1] - L[i]) * k / n); }); return A.concat([-top], A.slice(1).reverse().map((a) => Math.PI - a)).map((a) => pt(x, a)); };
+    const G = xs.map(ring), JJ = G[0].length;
+    grid(G, (p, i, j) => { const x = (xs[i] + xs[i + 1]) / 2, k = Math.min(j, JJ - 1 - j), scr = x > 768 && x < 806 && k < N[0] + N[1], win = k >= N[0] && k < N[0] + N[1] && WIN.some((w) => x > w[0] && x < w[1]);
+      if (opt.ck && x < 806) return null;
+      return scr || win ? 'glass' : k === 9 && x > 210 ? ORANGE : k > 12 ? LOW : UP; }, undefined, true, (i) => { const [t, b] = sec(xs[i]); return [X(xs[i]) - (i ? 0.02 : -0.05), (t + b) / 2, 0]; });
+    cap(G[0], UP, [-1, 0, 0]); cap(G[G.length - 1], '#2E3A42', [1, 0, 0]);
+    if (!opt.ck) for (const s of [1, -1]) {
+      const sd = (x, y) => { const p = pt(x, ang(x, Y(y)), 1.006); return [p[0], p[1], s * p[2]]; }, seg = (a, b) => { const r = []; for (let k = 0; k <= 8; k++) r.push(sd(a[0] + (b[0] - a[0]) * k / 8, a[1] + (b[1] - a[1]) * k / 8)); line(r); };
+      for (const [a, b] of [[704, 757], [576, 650]]) { seg([a, 119], [a, 212]); seg([b, 119], [b, 212]); seg([a, 212], [b, 212]); }
+    }
+    for (const x of [806, 868]) line(Array.from({ length: 33 }, (_, j) => pt(x, j / 16 * Math.PI, 1.005)));
+    // the exhaust pipe, below the cowling on the right
+    bar([[X(846), Y(207), 0.24], [X(838), Y(216), 0.27], [X(822), Y(221), 0.28]], 0.05, '#6B6F72', 10);
+    // ---- wings and tail: smooth sections through stations [z, leading edge, trailing edge, height, thickness]
+    const st = (S0, z) => { let i = 1; while (i < S0.length - 1 && S0[i][0] < z) i++; const a = S0[i - 1], b = S0[i], u = clamp((z - a[0]) / (b[0] - a[0]), 0, 1); return a.map((v, k) => v + (b[k] - v) * u); };
+    const half = (d, u) => 5 * d * (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4);
+    const foil = (S0, u, z, up) => { const [, l, t, y, d] = st(S0, Math.abs(z)); return [l + (t - l) * u, y + 0.48 * d * u * (1 - u) + (up ? 1 : -1) * half(d, u), z]; };
+    const mid = (S0, u, z) => mul(add(foil(S0, u, z, true), foil(S0, u, z, false)), 0.5);
+    const piece = (S0, z0, z1, u0, u1, sg, col, h, dz = 0.5) => {
+      const n = u0 ? 5 : 11, cu = (f) => (1 - Math.cos(Math.PI * f)) / 2, m = Math.max(1, Math.ceil((z1 - z0) / dz)), zs = Array.from({ length: m + 1 }, (_, k) => sg * (z0 + (z1 - z0) * k / m));
+      const Gw = zs.map((z) => { const r = []; for (let k = 0; k <= n; k++) r.push(foil(S0, u1 - (u1 - u0) * cu(k / n), z, true)); for (let k = u0 ? 0 : 1; k <= n; k++) r.push(foil(S0, u0 + (u1 - u0) * cu(k / n), z, false)); return r; });
+      grid(Gw, col, h, true, (i) => mid(S0, (u0 + u1) / 2, zs[i])); cap(Gw[0], col, [0, 0, -sg], h); cap(Gw[m], col, [0, 0, sg], h);
+    };
+    const wy = (z) => 1.19 + 0.0205 * z, W0 = [[0, 1.075, -1.125, wy(0), 0.25], [6.7, 1.075, -1.125, wy(6.7), 0.23], [7.05, 1.03, -1.1, wy(7.05), 0.18], [7.22, 0.9, -1.02, wy(7.22), 0.11], [7.3, 0.7, -0.9, wy(7.3), 0.04]], H = 0.755;
+    const T0 = [[0, X(310), X(178), 0.4, 0.115], [1.75, X(275), X(180), 0.42, 0.08], [1.93, X(266), X(184), 0.42, 0.055], [2, X(252), X(192), 0.42, 0.02]], HT = 0.66;
+    for (const s of [1, -1]) {
+      const z0 = opt.ck ? 0.7 : 0;
+      piece(W0, z0, 6.7, 0, H, s, UP); piece(W0, 6.7, 7.3, 0, H, s, ORANGE, undefined, 0.09); piece(W0, 6.7, 7.3, H, 1, s, ORANGE, undefined, 0.09); if (!opt.ck) piece(W0, 0, 0.7, H, 1, s, UP);
+      piece(W0, 0.72, 3.66, H + 0.01, 1, s, UP, [4, mid(W0, H, 0.72 * s), [0, 0, 1]]);
+      { const a = mid(W0, H, 3.7 * s), b = mid(W0, H, 6.68 * s); piece(W0, 3.7, 6.68, H + 0.01, 1, s, UP, [2, a, norm(sub(a, b))]); }
+      line([0.7, 6.7].map((z) => add(foil(W0, H, z * s, true), [0, GAP, 0]))); for (const z of [0.71, 3.68, 6.69]) line([H, 1].map((u) => add(foil(W0, u, z * s, true), [0, GAP, 0])));
+      // the strut of the wing, flattened like a small wing, from the fuselage to the middle of the wing's underside
+      const a = [0.02, Y(211), 0.5 * s], b = [0.42, foil(W0, 0.3, 4 * s, false)[1] + 0.02, 4 * s], d = norm(sub(b, a)), nn = norm(cross(d, [1, 0, 0]));
+      const Gs = [0, 1].map((f) => Array.from({ length: 14 }, (_, k) => { const q = k / 7 * Math.PI; return add(add(a, mul(sub(b, a), f)), add([Math.cos(q) * 0.085, 0, 0], mul(nn, Math.sin(q) * 0.028))); })); grid(Gs, UP, undefined, true, (i) => i ? b : a);
+      // ---- the tailplane and its elevator
+      piece(T0, 0, 2, 0, HT, s, UP, undefined, 0.12); piece(T0, 0.17, 1.96, HT + 0.012, 1, s, UP, [1, mid(T0, HT, 0), [0, 0, 1]], 0.12); line([0.15, 1.96].map((z) => add(foil(T0, HT, z * s, true), [0, GAP, 0])));
+    }
+    // ---- the fin and the rudder, standing up: height, leading edge, trailing edge, thickness
+    const V0 = [[0.34, X(318), X(170), 0.12], [0.66, X(294), X(172), 0.115], [1.6, X(232), X(181), 0.08], [1.76, X(222), X(184), 0.055], [1.82, X(214), X(190), 0.02]], HF = 0.6;
+    const vp = (y, u, s) => { const [, l, t, d] = st(V0, y); return [l + (t - l) * u, y, s * half(d, u)]; };
+    const upright = (y0, y1, u0, u1, col, h) => { const n = u0 ? 5 : 10, M = 14, ys = Array.from({ length: M + 1 }, (_, i) => y0 + (y1 - y0) * (1 - (1 - i / M) ** 1.5)), Gf = ys.map((y) => { const r = []; for (let k = 0; k <= n; k++) r.push(vp(y, u1 - (u1 - u0) * k / n, 1)); for (let k = u0 ? 0 : 1; k <= n; k++) r.push(vp(y, u0 + (u1 - u0) * k / n, -1)); return r; });
+      grid(Gf, col, h, true, (i) => [vp(ys[i], (u0 + u1) / 2, 1)[0], ys[i], 0]); cap(Gf[0], col, [0, -1, 0], h); cap(Gf[M], col, [0, 1, 0], h); };
+    upright(0.34, 1.82, 0, HF, UP); { const a = vp(0.66, HF, 0), b = vp(1.8, HF, 0); upright(0.66, 1.8, HF + 0.012, 1, ORANGE, [3, a, norm(sub(b, a))]); }
+    // ---- the propeller: three twisted blades and a pointed spinner, turning together
+    { const [cx, cy] = FP.prop, h = [5, FP.prop, [1, 0, 0]];
+      for (let b = 0; b < 3; b++) { const f = b / 3 * 2 * Math.PI + 0.3, er = [0, Math.cos(f), Math.sin(f)], et = [0, -Math.sin(f), Math.cos(f)];
+        const R0 = [[0.1, 0.05, 1.1, 0.05], [0.22, 0.075, 0.95, 0.034], [0.4, 0.095, 0.72, 0.022], [0.7, 0.092, 0.46, 0.015], [0.95, 0.075, 0.34, 0.01], [1.05, 0.03, 0.3, 0.005]];
+        const Gp = R0.map(([r, w, th, d]) => { const c = add(mul(et, Math.cos(th)), [Math.sin(th), 0, 0]), n = add(mul(et, -Math.sin(th)), [Math.cos(th), 0, 0]); return Array.from({ length: 12 }, (_, k) => { const q = k / 6 * Math.PI; return add(FP.prop, add(mul(er, r), add(mul(c, Math.cos(q) * w), mul(n, Math.sin(q) * d)))); }); });
+        grid(Gp, (p) => Math.hypot(p[1] - cy, p[2]) > 0.93 ? ORANGE : '#2F363B', h, true, (i) => add(FP.prop, mul(er, R0[i][0]))); cap(Gp[5], ORANGE, er, h); }
+      const Sp = [[3.2, 0.2], [3.3, 0.205], [3.42, 0.185], [3.54, 0.14], [3.62, 0.085], [3.665, 0.03], [3.675, 0.004]].map(([x, r]) => Array.from({ length: 24 }, (_, k) => [x, cy + r * Math.cos(k / 12 * Math.PI), r * Math.sin(k / 12 * Math.PI)])); grid(Sp, ORANGE, h, true, (i) => [Sp[i][0][0] - 0.05, cy, 0]); cap(Sp[0], '#2E3A42', [-1, 0, 0], h); }
+    // ---- the floats: a flat deck with round shoulders, upright sides, a V-shaped bottom, and the step in the middle
+    const FX = (x) => (x - 556) / 85, FY = (y) => -1.87 + (298 - y) / 80;
+    const FORE = [[560, 249.5, 281, 298, 29], [700, 249, 280, 298, 29], [780, 248.2, 277.5, 297, 28], [825, 248.8, 271, 289, 22], [848, 251.5, 265, 277, 13], [858, 255, 260.5, 267, 6], [862, 257.5, 258.5, 260, 0.6]], AFT = [[262, 258.5, 261, 263, 4], [274, 255.5, 263, 268, 9], [310, 251.8, 267, 278, 16], [440, 250, 273, 284.5, 25], [560, 249.5, 276, 290, 29]];
+    const cub = (Q, x) => { let i = 1; while (i < Q.length - 1 && Q[i][0] < x) i++; const a = Q[i - 1], b = Q[i], p = Q[Math.max(0, i - 2)], n = Q[Math.min(Q.length - 1, i + 1)], h = b[0] - a[0], u = clamp((x - a[0]) / h, 0, 1), u2 = u * u, u3 = u2 * u;
+      return a.map((v, k) => { if (!k) return x; const s = (b[k] - v) / h, sa = a === p ? s : ((v - p[k]) / (a[0] - p[0]) + s) / 2, sb = b === n ? s : ((n[k] - b[k]) / (n[0] - b[0]) + s) / 2; return (2 * u3 - 3 * u2 + 1) * v + (u3 - 2 * u2 + u) * h * sa + (3 * u2 - 2 * u3) * b[k] + (u3 - u2) * h * sb; }); };
+    const deck = (x) => FY(cub(x < 560 ? AFT : FORE, x)[1]);
+    for (const s of [1, -1]) {
+      const z = FP.z * s;
+      for (const Q of [FORE, AFT]) {
+        const A0 = Q[0][0], A1 = Q[Q.length - 1][0], M = 26, R = Array.from({ length: M + 1 }, (_, i) => cub(Q, A0 + (A1 - A0) * (Q === FORE ? 1 - (1 - i / M) ** 1.7 : (i / M) ** 1.6))), W = (i) => [FX(R[i][0]) - 0.02, (FY(R[i][1]) + FY(R[i][3])) / 2, z];
+        // over the deck from side to side; then on each side the bottom, from the sharp edge to the keel
+        grid(R.map(([x, d, c, , w]) => { const e = Math.min(7, (c - d) * 0.5), P1 = [[1, c - d], [1, e], [0.95, 3.6], [0.8, 1.6], [0.55, 0.5]].map(([a, b]) => [a, Math.min(b, c - d)]); return [...P1.map(([a, b]) => [FX(x), FY(d + b), z - a * w / 80]), [FX(x), FY(d), z], ...P1.slice().reverse().map(([a, b]) => [FX(x), FY(d + b), z + a * w / 80])]; }), (p, i, j) => j > 3 && j < 6 && p[0] > -1.8 && p[0] < 2.7 ? '#79838A' : UP, undefined, false, W);
+        for (const e of [1, -1]) grid(R.map(([x, , c, k, w]) => [0, 0.25, 0.5, 0.75, 1].map((f) => [FX(x), FY(c + (k - c) * (f + 0.2 * f * (1 - f))), z + e * (1 - f) * w / 80])), LOW, undefined, false, W);
+      }
+      // the step itself, and the end of the stern
+      const face = (q, out) => { const L = [[-1, q[2]], [0, q[3]], [1, q[2]], [0.95, q[1] + 3.6], [0, q[1]], [-0.95, q[1] + 3.6]].map(([a, y]) => [FX(q[0]), FY(y), z + a * q[4] / 80]); cap(L, '#A9B2B7', out); }; face(FORE[0], [-1, 0, 0]); face(AFT[0], [-1, 0, 0]);
+      // the small water rudder behind it, two cleats, and the lids over the compartments
+      box(FX(248), FX(262), FY(290), FY(258), z - 0.013, z + 0.013, DARK); bar([[FX(263), FY(254), z], [FX(263), FY(289), z]], 0.018, STRUT, 8);
+      for (const x of [812, 330]) { const y = deck(x); bar([[FX(x) - 0.09, y + 0.055, z], [FX(x) + 0.09, y + 0.055, z]], 0.014, STRUT, 6); bar([[FX(x), y - 0.02, z], [FX(x), y + 0.055, z]], 0.016, STRUT, 6); }
+      for (const x of [400, 480, 660, 740]) { const y = deck(x), q = z + 0.21 * s; bar([[FX(x), y - 0.04, q], [FX(x), y + 0.004, q]], 0.032, DARK, 10); }
+      // the struts down to the float, each from the fuselage's lower edge, with a plate where it meets the deck
+      const f0 = [X(716), Y(213), 0.42 * s], r0 = [X(520), Y(211), 0.38 * s], f1 = [f0[0] + 0.1, deck(690), z - 0.05 * s], r1 = [r0[0] - 0.1, deck(440), z - 0.05 * s];
+      f1[1] = deck(f1[0] * 85 + 556); r1[1] = deck(r1[0] * 85 + 556);
+      for (const [a, b] of [[f0, f1], [r0, r1], [add(f0, [-0.12, 0, 0]), add(r1, [0.16, 0.01, 0])]]) bar([a, b], 0.036, STRUT, 10);
+      for (const p of [f1, r1]) box(p[0] - 0.13, p[0] + 0.13, p[1] - 0.02, p[1] + 0.022, p[2] - 0.075, p[2] + 0.075, '#98A3AA');
+      // the step below the pilot's door
+      const q = [X(735), Y(236), 0.72 * s]; for (const d of [-0.1, 0.1]) bar([[q[0] + d, Y(212), 0.5 * s], [q[0] + d, q[1], q[2]]], 0.013, STRUT, 6); box(q[0] - 0.16, q[0] + 0.16, q[1] - 0.012, q[1] + 0.012, q[2] - 0.06, q[2] + 0.06, DARK);
+    }
+    // the bars that hold the floats apart
+    for (const x of [1.05, -1.35]) bar([[x, deck(x * 85 + 556) - 0.06, -1.05], [x, deck(x * 85 + 556) - 0.06, 1.05]], 0.032, STRUT, 10);
+    // the aerial on the roof
+    if (!opt.ck) bar([[X(505), Y(118), 0], [X(498), Y(100), 0]], [0.02, 0.008], DARK, 6);
+    return { tri: K.T, lines: K.Ln, prop: { c: FP.prop, a: [1, 0, 0], r: 1.05 } };
+  }
+  // ---- the cockpit from the left seat: wide, with windows all round, the panel, two yokes and the engine's three levers
+  const FC = { of: [0.874, 0.333, 0], x: 1.5, y0: 0.66, y1: 0.174, z: 0.486 }; // of: from the trainer's panel to this one
+  function floatCabin() {
+    const K = kit(), { grid, bar, box } = K, PANEL = '#4A5258', DK = '#2F363B', TRIM = '#D8D4CA', ROOF = '#EFEBE1', WALL = '#C9C6BC', FLOOR = '#5E666C', W = 0.625, { x, y0, y1, z } = FC;
+    // the panel around its picture, down to the pedestal, and the rounded cover above it reaching to the windscreen
+    for (const s of [1, -1]) box(x, x + 0.04, y1, y0 + 0.012, Math.min(s * z, s * W), Math.max(s * z, s * W), PANEL);
+    box(x, x + 0.04, 0.03, y1, -W, W, PANEL); box(x, x + 0.04, y0, y0 + 0.012, -z, z, PANEL);
+    { const L = [[1.47, 0.655], [1.44, 0.665], [1.432, 0.68], [1.445, 0.697], [1.5, 0.71], [1.7, 0.725], [1.94, 0.735]]; grid(L.map(([a, b]) => Array.from({ length: 21 }, (_, j) => { const u = j / 10 - 1; return [a, b - 0.05 * Math.pow(Math.abs(u), 6), u * W]; })), DK, undefined, false, () => [1.7, 0.4, 0]); }
+    grid([-0.5, 1.5].map((a) => [-W, 0, W].map((c) => [a, -0.34, c])), FLOOR, undefined, false, () => [0, -1, 0]);
+    for (const s of [1, -1]) {
+      // the wall below the window, its rounded sill, the armrest and the door's handle
+      const R = [[-0.34, 0.6], [-0.1, 0.63], [0.2, 0.64], [0.4, 0.635], [0.455, 0.62], [0.48, 0.595], [0.485, 0.57], [0.465, 0.56]]; grid([-0.5, 0.2, 0.9, 1.54].map((a) => R.map(([b, c]) => [a, b, c * s])), (p) => p[1] > 0.42 ? TRIM : WALL, undefined, false, () => [0.5, 0.2, 1.2 * s]);
+      bar([[0.55, 0.3, 0.6 * s], [0.6, 0.3, 0.565 * s], [1.05, 0.3, 0.565 * s], [1.1, 0.3, 0.6 * s]], 0.028, '#6F6B64', 10); bar([[1.18, 0.36, 0.6 * s], [1.28, 0.36, 0.585 * s]], 0.012, '#C9C4B8', 8);
+      // the posts: behind the pilot, ahead of the door, and the windscreen's, slanting down to the cover's front corner
+      bar([[0.14, 0.46, 0.6 * s], [0.14, 0.9, 0.595 * s], [0.14, 1.05, 0.56 * s]], 0.045, TRIM, 10);
+      bar([[1.4, 1.06, 0.575 * s], [1.6, 0.94, 0.59 * s], [1.93, 0.72, 0.6 * s]], 0.028, DK, 10); bar([[1.41, 1.04, 0.585 * s], [1.4, 0.75, 0.6 * s], [1.4, 0.46, 0.605 * s]], 0.022, TRIM, 10);
+      bar([[-0.5, 1.045, 0.575 * s], [0.4, 1.045, 0.575 * s], [1.42, 1.055, 0.575 * s]], 0.035, TRIM, 10);
+      // the sun visor, folded up
+      box(1.22, 1.4, 1.035, 1.047, s > 0 ? 0.08 : -0.46, s > 0 ? 0.46 : -0.08, '#7B8389');
+      // the seats
+      box(0.05, 0.62, -0.05, 0.1, s > 0 ? 0.07 : -0.44, s > 0 ? 0.44 : -0.07, '#56708A'); box(-0.06, 0.09, 0.05, 0.72, s > 0 ? 0.09 : -0.42, s > 0 ? 0.42 : -0.09, '#56708A');
+    }
+    grid([-0.5, 0.4, 1.42].map((a) => Array.from({ length: 13 }, (_, j) => { const u = j / 6 - 1; return [a, 1.085 - 0.035 * u * u, u * 0.6]; })), ROOF, undefined, false, () => [0.5, 2, 0]);
+    bar([[1.42, 1.055, -0.58], [1.43, 1.075, 0], [1.42, 1.055, 0.58]], 0.03, TRIM, 10);
+    // the compass on the windscreen's top edge; the pedestal, with the trim wheel; the handle that lifts the water rudders
+    bar([[1.445, 1.03, 0], [1.445, 0.985, 0]], 0.012, DK, 8); box(1.41, 1.48, 0.935, 0.99, -0.035, 0.035, '#4A5056'); box(1.406, 1.41, 0.945, 0.98, -0.024, 0.024, '#E9E2CC');
+    box(1.24, 1.54, -0.34, 0.06, -0.09, 0.09, '#3B4349'); K.wheel(1.235, -0.1, 0.09, 0.03);
+    bar([[0.95, -0.32, 0.02], [1.0, -0.12, 0.02]], 0.01, '#8C9298', 8); bar([[1.0, -0.12, -0.02], [1.0, -0.12, 0.06]], 0.016, '#2F6FD0', 10);
+    return K.T;
+  }
+  const floatKnob = () => { const K = kit(); K.bar([[0.02, 0, 0], [-0.06, 0, 0]], 0.009, '#8C9298'); K.bar([[-0.055, 0, 0], [-0.065, 0, 0], [-0.095, 0, 0], [-0.105, 0, 0]], [0.012, 0.024, 0.024, 0.012], '#2F6FD0', 12); return K.T; };
+  PLANES.floatplane.model = floatHD;
+  PLANES.floatplane.cockpit = () => ({ ext: floatHD({ ck: true }).tri, cabin: floatCabin(), yoke: yokeMesh(), thr: knobMesh('thr'), mix: knobMesh('mix'), flap: knobMesh('flap'), pitch: floatKnob() });
+  PLANES.floatplane.face = [[FC.x - 0.004, FC.y0, -FC.z], [FC.x - 0.004, FC.y0, FC.z], [FC.x - 0.004, FC.y1, FC.z], [FC.x - 0.004, FC.y1, -FC.z]];
+  PLANES.floatplane.hands = (S) => {
+    const th = (S.ai || 0) * 1.1, co = Math.cos(th), si = Math.sin(th), o = body(CK.yoke[0], CK.yoke[1], 0), F = FC.of, y = (z) => ['yoke', [o[0] + F[0] - (S.el || 0) * 0.065, o[1] + F[1], z], [1, 0, 0, 0, co, si, 0, -si, co]];
+    return [y(-CK.seatZ / UPM), y(CK.seatZ / UPM), ['thr', add(F, [S.thr * 0.07, 0, 0]), ID3], ['mix', F, ID3], ['pitch', [FC.x, FC.y0 - 0.523, -0.065], ID3], ['flap', add(F, [0, -S.fl * 6 / UPM, 0]), ID3]];
+  };
   PLANES.glider.model = gliderHD; PLANES.glider.cockpit = () => ({ ext: gliderHD({ ck: true }).tri, cabin: gliderTub(), stick: gliderStick(), lever: gliderLever(), string: gliderString() });
   PLANES.glider.panel = gliderPanel; PLANES.glider.face = [[GP.x - 0.013, GP.y0, -GP.z], [GP.x - 0.013, GP.y0, GP.z], [GP.x - 0.013, GP.y1, GP.z], [GP.x - 0.013, GP.y1, -GP.z]];
   // what moves in the cockpit: the stick with the elevator and the ailerons, the lever back as the airbrakes come out, and
@@ -1758,7 +2048,7 @@ const FLY = ((t) => {
     const k = STILL ? 2.5 : 5, w0 = G0.want && G0.wcam === G0.cam ? G0.want : want; G0.want = want; G0.wcam = G0.cam;
     if (!G0.eye) G0.eye = want;
     else if (dt > 0) { const lag = mul(sub(want, w0), 1 / (dt * k)); G0.eye = add(sub(want, lag), mul(add(sub(G0.eye, w0), lag), Math.exp(-dt * k))); }
-    G0.eye[1] = Math.max(G0.eye[1], ground(G0.eye[0], G0.eye[2]) + 1.5);
+    G0.eye[1] = Math.max(G0.eye[1], surf(G0.eye[0], G0.eye[2]) + 1.5);
     // seen from behind, the view leans a little into a turn, widens as the plane speeds up, and shakes near the stall;
     // none of it for readers who ask for less motion
     if (STILL || G0.cam !== 0) return { eye: G0.eye, at, up: [0, 1, 0] };
@@ -1895,7 +2185,7 @@ const FLY = ((t) => {
   // The rising air made visible, for the aircraft that soar: faint streaks drift upwards inside each thermal near the camera,
   // and stand still for readers who ask for less motion. They fade out close by, so they never fill the view.
   const HVS = 'attribute vec4 p;attribute vec2 v;uniform mat4 VP;varying vec2 u;varying float a;void main(){u=v;a=p.w;gl_Position=VP*vec4(p.xyz,1.);}';
-  const HFS = 'precision mediump float;varying vec2 u;varying float a;void main(){float x=1.-u.x*u.x,y=1.-u.y*u.y;gl_FragColor=vec4(1.,.97,.88,a*x*x*y);}';
+  const HFS = 'precision mediump float;varying vec2 u;varying float a;uniform vec3 cl;void main(){float x=1.-u.x*u.x,y=1.-u.y*u.y;gl_FragColor=vec4(cl,a*x*x*y);}';
   function drawShimmer(R, S, eye, VP) {
     const K = R.shim, { gl } = R; if (!K || !P.soar || !G0.shimmer) return;
     const L = thermals(eye[0], eye[2], 3200), n = [30, 50, 70][G0.A.lvl], fr = (v) => v - Math.floor(v), t = STILL ? 0 : S.t; if (!L.length) return;
@@ -1911,12 +2201,61 @@ const FLY = ((t) => {
         for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { B[o++] = x + rx * u; B[o++] = y + hh * v; B[o++] = z + rz * u; B[o++] = a; B[o++] = u; B[o++] = v; }
       }
     }
-    if (!o) return;
+    softly(R, B, o, VP, [1, 0.97, 0.88]);
+  }
+  // soft-edged patches in one colour: o numbers of B, six a corner (place, how solid, place in the patch from -1 to 1)
+  function softly(R, B, o, VP, col) {
+    if (!o) return; const K = R.shim, { gl } = R;
     gl.useProgram(K.p); for (const k in R.at) gl.disableVertexAttribArray(R.at[k]);
-    gl.uniformMatrix4fv(K.VP, false, VP); gl.bindBuffer(gl.ARRAY_BUFFER, K.b); gl.bufferData(gl.ARRAY_BUFFER, B.subarray(0, o), gl.DYNAMIC_DRAW);
+    gl.uniformMatrix4fv(K.VP, false, VP); gl.uniform3fv(K.cl, col); gl.bindBuffer(gl.ARRAY_BUFFER, K.b); gl.bufferData(gl.ARRAY_BUFFER, B.subarray(0, o), gl.DYNAMIC_DRAW);
     gl.enableVertexAttribArray(K.a); gl.vertexAttribPointer(K.a, 4, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(K.v); gl.vertexAttribPointer(K.v, 2, gl.FLOAT, false, 24, 16);
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, o / 6);
     gl.depthMask(true); gl.disable(gl.BLEND); gl.disableVertexAttribArray(K.a); gl.disableVertexAttribArray(K.v); gl.useProgram(R.pr);
+  }
+  // ---------------- the water a floatplane throws up: a wake of foam behind each float, two bow waves that spread, and spray
+  // beside the floats. The spray is strongest at the hump and is left out for readers who ask for less motion.
+  const FOAM = 110, DROPS = [70, 160, 280];
+  function splash(S, dt) {
+    let X = G0.fx; if (!X || X.S !== G0.S) X = G0.fx = { S: G0.S, trail: [], drops: [], due: 0, touch: S.touch || 0, k: 0 };
+    const H = S.hy, f = rot(S.q, [1, 0, 0]), fl = Math.hypot(f[0], f[2]) || 1, fw = [f[0] / fl, 0, f[2] / fl], rt = [-fw[2], 0, fw[0]], rnd = () => { X.k = (X.k * 16807 + 11) % 2147483647; return X.k / 2147483647; };
+    for (const d of X.drops) { d.t += dt; d.v[1] -= 9.8 * dt; for (let i = 0; i < 3; i++) d.p[i] += d.v[i] * dt; } X.drops = X.drops.filter((d) => d.t < d.T && d.p[1] > -0.3);
+    X.trail = X.trail.filter((q) => S.t - q.t < 16);
+    const last = X.trail[X.trail.length - 1], at = add(S.p, mul(fw, -2.4)), U = H ? Math.abs(H.U) : 0, on = H && U > 0.8;
+    if (on ? !last || last.gap || Math.hypot(at[0] - last.x, at[2] - last.z) > Math.max(0.8, U * 0.16) : last && !last.gap) {
+      X.trail.push({ x: at[0], z: at[2], rx: rt[0], rz: rt[2], t: S.t, U, w: on ? clamp(U / 7, 0.15, 1) * (0.45 + 0.55 * Math.min(1, H.load * 1.4)) : 0, gap: !on }); if (X.trail.length > FOAM) X.trail.shift(); }
+    if (STILL || !dt) { if (STILL) X.drops = []; return X; }
+    const throwUp = (n, k, burst) => { for (let i = 0; i < n && X.drops.length < DROPS[G0.A.lvl]; i++) {
+      const sd = i % 2 ? 1 : -1, bow = burst ? 2.4 - 4 * rnd() : (U < 13 ? 2.2 : 0.8) - 1.6 * rnd(), out = (1.6 + 2.6 * rnd()) * k, up = (1.4 + 2.6 * rnd()) * k, b = add(S.p, rot(S.q, [bow, 0, sd * (P.float.z + 0.45)]));
+      X.drops.push({ p: [b[0], 0.1, b[2]], v: [rt[0] * sd * out + S.v[0] * (0.35 + 0.3 * rnd()), up, rt[2] * sd * out + S.v[2] * (0.35 + 0.3 * rnd())], t: 0, T: 0.55 + 0.6 * rnd(), s: 0.22 + 0.3 * rnd() }); } };
+    if (H && U > 3) { const k = clamp(U / 11, 0, 1.1) * (0.4 + 0.6 * Math.min(1, H.load * 1.3)); X.due += dt * DROPS[G0.A.lvl] * 1.3 * k; const n = Math.floor(X.due); X.due -= n; throwUp(n, k); }
+    if ((S.touch || 0) > X.touch) { X.touch = S.touch; throwUp(50, 1.15, true); }
+    return X;
+  }
+  const foamCol = (TL) => TL.at.map((v, i) => Math.min(1, 0.72 * v + 0.26 * TL.sc[i] * (TL.sunK || 0)));
+  function drawWake(R, S, VP, TL, X) {
+    const K = R.shim, L = X.trail; if (!K || L.length < 2) return;
+    const N = L.length * 4 * 36; if (!K.data || K.data.length < N) K.data = new Float32Array(N); const B = K.data; let o = 0;
+    // one strip: how far to the side its middle is, how wide, how solid, for each place along the wake
+    const strip = (side, half, solid) => { for (let i = 0; i + 1 < L.length; i++) {
+      const a = L[i], b = L[i + 1]; if (a.gap || !a.w) continue;
+      const c = (q, u) => { const age = S.t - q.t, m = side(q, age), h = half(q, age) * u; return [q.x + q.rx * (m + h), 0.07, q.z + q.rz * (m + h), solid(q, age)]; };
+      for (const [q, u] of [[a, -1], [a, 1], [b, 1], [a, -1], [b, 1], [b, -1]]) { const v = c(q, u); B[o++] = v[0]; B[o++] = v[1]; B[o++] = v[2]; B[o++] = Math.max(0, v[3]); B[o++] = u; B[o++] = 0; }
+    } };
+    const z = P.float.z, fade = (age, T) => Math.pow(clamp(1 - age / T, 0, 1), 1.5);
+    for (const sd of [-1, 1]) {
+      strip(() => sd * z, (q, age) => 0.55 + 0.32 * Math.min(age, 7), (q, age) => 0.75 * q.w * fade(age, 13));
+      strip((q, age) => sd * (z + 0.7 + Math.min(1.6, q.U * 0.22) * age), (q, age) => 0.3 + 0.1 * age, (q, age) => 0.42 * q.w * fade(age, 9));
+    }
+    softly(R, B, o, VP, foamCol(TL));
+  }
+  function drawSpray(R, S, eye, VP, TL, X) {
+    const K = R.shim, L = X.drops; if (!K || !L.length) return;
+    const N = L.length * 36; if (!K.data || K.data.length < N) K.data = new Float32Array(N); const B = K.data; let o = 0;
+    for (const d of L) {
+      const u = d.t / d.T, z = norm(sub(eye, d.p)), x = norm(cross([0, 1, 0], z)), y = cross(z, x), w = d.s * (0.7 + 2.2 * u), a = 0.62 * Math.min(1, u * 8) * (1 - u);
+      for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { for (let i = 0; i < 3; i++) B[o++] = d.p[i] + (x[i] * p + y[i] * q) * w; B[o++] = a; B[o++] = p; B[o++] = q; }
+    }
+    softly(R, B, o, VP, foamCol(TL));
   }
   // The clouds, after the sky and from far to near, each a picture turned to the camera. The 9 km square of clouds
   // repeats in every direction; the clouds fade in at SEE metres, and fade out just before the camera flies through one.
@@ -2030,7 +2369,7 @@ const FLY = ((t) => {
   // motion past the camera, so they slant as the plane flies. Fewer on lower quality.
   function drawRain(R, S, eye, W, lvl, dt) {
     const { gl, un } = R, Rn = R.rain, n = Math.round(W.rain * [400, 850, 1400][lvl]); if (!n) return;
-    const B = 24, wv = S.wind || S.wold ? windAt(S, S.p[1] - ground(S.p[0], S.p[2])) : [0, 0, 0], fall = STILL ? 5 : 9;
+    const B = 24, wv = S.wind || S.wold ? windAt(S, S.p[1] - surf(S.p[0], S.p[2])) : [0, 0, 0], fall = STILL ? 5 : 9;
     if (!Rn.pos) { Rn.pos = new Float32Array(Rn.n * 3); let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < Rn.pos.length; i++) Rn.pos[i] = eye[i % 3] + (rnd() * 2 - 1) * B; }
     const dv = [wv[0], -fall, wv[2]], rel = sub(dv, S.v), rl = len(rel), k = Math.min(STILL ? 0.03 : 0.07, 4 / Math.max(rl, 1e-3)), P3 = Rn.pos;
     for (let i = 0; i < n; i++) {
@@ -2097,6 +2436,9 @@ const FLY = ((t) => {
       gl.uniform1f(un.spec, 0.35);
       for (const x of [250, 295]) { if (len(sub([x, 1, -80], C.eye)) > 2500) continue; gl.uniformMatrix4fv(un.Mo, false, [0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, x, PLANES.trainer.cg, -80, 1]); gl.uniformMatrix3fv(un.Nm, false, [0, 0, 1, 0, 1, 0, -1, 0, 0]);
         bind(R, R.park); gl.drawArrays(gl.TRIANGLES, 0, R.park[1]); }
+      // the floatplane's twin, tied up at the jetty
+      if (P.float) { const { dir: d, right: rt, T: T0 } = LANE, q = [T0[0] + d[0] * JETTY.at[0] + rt[0] * JETTY.at[1], P.cg - 0.02, T0[2] + d[2] * JETTY.at[0] + rt[2] * JETTY.at[1]];
+        if (len(sub(q, C.eye)) < 2500) { gl.uniformMatrix4fv(un.Mo, false, [d[0], 0, d[2], 0, 0, 1, 0, 0, rt[0], 0, rt[2], 0, ...q, 1]); gl.uniformMatrix3fv(un.Nm, false, [d[0], 0, d[2], 0, 1, 0, rt[0], 0, rt[2]]); bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]); } }
       gl.uniform1f(un.spec, 0); gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     }
     // the sky after the world, at the far end of the depth range, so only the pixels nothing covers are worked out: each pixel's ray from the camera's forward, right and up directions
@@ -2110,9 +2452,10 @@ const FLY = ((t) => {
       gl.disableVertexAttribArray(R.sky.a); gl.useProgram(R.pr); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL);
     }
     drawClouds(R, W, TL, WXU, C.eye, VP); drawShimmer(R, S, C.eye, VP);
+    const FX = P.float ? splash(S, G0.paused ? 0 : dt || 0) : null; if (FX) drawWake(R, S, VP, TL, FX);
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
-    const Mx = model(S), gy = ground(S.p[0], S.p[2]), ht = S.p[1] - gy;
+    const Mx = model(S), gy = surf(S.p[0], S.p[2]), ht = S.p[1] - gy;
     gl.uniform4fv(un.df, [-S.el * P.move[0], S.ai * P.move[1], S.ru * P.move[2], S.fl * P.move[3]]); gl.uniform1f(un.pa, S.prop); gl.uniform1f(un.pb, C.cockpit && S.thr > 0.2 ? 1 : 0);
     if (ht < 200 && !C.cockpit) {
       // a low sun is held at 12° here, so the shadow does not stretch away to nothing
@@ -2124,7 +2467,7 @@ const FLY = ((t) => {
       gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     // the plane, its moving surfaces, and its edge lines
-    if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawPapi(R, S, VP, C.eye, WXU[2]); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); panel(true, R); return; }
+    if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawPapi(R, S, VP, C.eye, WXU[2]); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); panel(true, R); return; }
     gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N); gl.uniform1f(un.spec, 0.35);
     bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -2135,7 +2478,7 @@ const FLY = ((t) => {
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
-    drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], true); drawPapi(R, S, VP, C.eye, WXU[2]);
+    if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], true); drawPapi(R, S, VP, C.eye, WXU[2]);
     drawRain(R, S, C.eye, W, G0.A.lvl, dt);
     finish(R, w, h); panel(false, R);
   }
@@ -2178,7 +2521,8 @@ const FLY = ((t) => {
     c.save(); c.translate(cx, cy); c.rotate(r.hdg * Math.PI / 180); c.fillStyle = '#F5A04A'; c.strokeStyle = '#0B2233'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(0, -9); c.lineTo(6, 7); c.lineTo(0, 3.5); c.lineTo(-6, 7); c.closePath(); c.fill(); c.stroke(); c.restore();
     c.fillStyle = '#F3F0E8'; c.font = '600 11px ' + FONT; c.textBaseline = 'alphabetic';
-    c.textAlign = 'center'; c.fillText(L.rwy + ' ' + near.ids.join('/') + ' ' + (d / 1000).toFixed(1).replace('.', L.dec) + ' km', cx, y0 + sz - 8, sz - 12);
+    c.textAlign = 'center'; if (P.float) d = Math.hypot(LAKE.c[0] - S.p[0], LAKE.c[1] - S.p[2]);
+    c.fillText((P.float ? L.lake : L.rwy + ' ' + near.ids.join('/')) + ' ' + (d / 1000).toFixed(1).replace('.', L.dec) + ' km', cx, y0 + sz - 8, sz - 12);
     c.restore();
   }
   function wrap(c, text, maxW) {
@@ -2345,7 +2689,7 @@ const FLY = ((t) => {
     if (!G0.paused) {
       let k = what(S, G0.ctl);
       // on the way in to land, the line tells where the glide path is (an engine-off glide and the mist have their own)
-      const ap = G0.engineOff || (X && X.id !== 'landing') || k == null || /^(slow|steep|climb|zoom|flare)$/.test(k) ? null : approach(S);
+      const ap = G0.engineOff || (X && !/^(landing|splash|circuit)$/.test(X.id)) || k == null || /^(slow|steep|climb|zoom|flare)$/.test(k) ? null : approach(S);
       if (ap && !(ap.say === 'on' && /^xa/.test(k))) k = 'ap:' + ap.say;
       if (ap) G0.ap = ap; G0.apOn = !!ap;
       if (k !== Wd.cand) { Wd.cand = k; Wd.since = S.t; }
@@ -2359,7 +2703,7 @@ const FLY = ((t) => {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       // room for the four approach lights, drawn as they look from here: beside the words, or on a narrow picture
       // above them, with the runway and its distance
-      const nar = A9 && !hint && W < 480, cut = line.indexOf(': '), hd = nar ? line.slice(0, cut) : '', body = nar ? line.charAt(cut + 2).toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en') + line.slice(cut + 3) : line, pl = A9 && !hint && !nar ? 76 : 0, ht = nar ? 24 : 0;
+      const lamps = A9 && !hint && !P.float, nar = lamps && W < 480, cut = line.indexOf(': '), hd = nar ? line.slice(0, cut) : '', body = nar ? line.charAt(cut + 2).toLocaleUpperCase(typeof LANG !== 'undefined' ? LANG : 'en') + line.slice(cut + 3) : line, pl = lamps && !nar ? 76 : 0, ht = nar ? 24 : 0;
       // on a short picture held sideways it goes to the bottom, between the map and the buttons, clear of the runway
       const low = A9 && !hint && top && H < 420 && !nar, lx0 = mapOn() ? 176 : LM;
       const ls = wrap(c, body, (low ? Math.min(W - 390 - lx0, 560) : Math.min(W - 24 - 2 * LM, 560)) - pl), lw = Math.max(nar ? c.measureText(hd).width + 72 : 0, ...ls.map((l) => c.measureText(l).width)) + 28 + pl, lh = ls.length * 19 + 14 + ht;
@@ -2371,7 +2715,7 @@ const FLY = ((t) => {
       c.fillStyle = '#0B2233'; if (nar) c.textAlign = 'left';
       ls.forEach((l, i) => c.fillText(l, nar ? lx + 10 : lx + pl + (lw - pl) / 2, wy + ht + 7 + 9.5 + i * 19)); if (nar) c.fillText(hd, lx + 86, wy + 17);
       const ly = nar ? wy + 17 : wy + lh / 2;
-      if (A9 && !hint) { c.fillStyle = '#0B2233'; rr(c, lx + 8, ly - 10, 70, 20, 6); c.fill();
+      if (lamps) { c.fillStyle = '#0B2233'; rr(c, lx + 8, ly - 10, 70, 20, 6); c.fill();
         A9.white.forEach((w, k) => { c.fillStyle = w ? '#FFFFFF' : '#E5402A'; c.beginPath(); c.arc(lx + 18 + k * 16.7, ly, 5.5, 0, 2 * Math.PI); c.fill(); }); }
       }
     }
@@ -2405,12 +2749,13 @@ const FLY = ((t) => {
     const L = { go: { again: t('Try again'), next: t('Next exercise'), try: t('Now you try') }, rudder: t('Rudder'), brakes: t('Brakes'), mine: t('You have control'),
       watch: tp ? t('The autopilot is flying. Move a control to take over') : t('The autopilot is flying. Press a flying key to take over'),
       speed: t('Speed'), height: t('Height'), vs: t('Climb or descent'), thr: t('Throttle'), flaps: t('Flaps'), aoa: t('Angle of attack'), bank: t('Bank'), hdg: t('Heading'), gs: t('Ground speed'), calm: t('Calm'), trk: t('Track'), wind: t('Wind'),
-      gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), rwy: t('Runway'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
+      gp: t('Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)'), rwy: t('Runway'), lake: t('Lake'), dec: (1.5).toLocaleString(typeof LANG !== 'undefined' ? LANG : 'en').charAt(1),
       up: t('Up'), to: t('Take-off'), land: t('Landing'), kmh: t('km/h'), stall: t('Stall! Lower the nose to get the air flowing over the wing again'),
       pause: t('Pause'), flyOn: t('Fly on'), paused: tp ? t('Paused. Tap the play button to fly on') : t('Paused. Press P to fly on'), hard: tp ? t('Hard landing: the wheels hit the ground too fast. Tap the round arrow to try again') : t('Hard landing: the wheels hit the ground too fast. Press R to try again'),
       wing: tp ? t('A wingtip touched the ground. Tap the round arrow to try again') : t('A wingtip touched the ground. Press R to try again'), tail: t('The tail touched the ground: raise the nose more gently'),
       prop: tp ? t('The propeller touched the ground. Tap the round arrow to try again') : t('The propeller touched the ground. Press R to try again'),
       belly: tp ? t('The plane touched the ground. Tap the round arrow to try again') : t('The plane touched the ground. Press R to try again'),
+      wet: tp ? t('The plane came down in the water. Tap the round arrow to try again') : t('The plane came down in the water. Press R to try again'),
       ap: { on: t('Runway {r}, {d} km: on the 3° glide path'), hi: t('Runway {r}, {d} km: above the glide path; reduce the throttle a little'),
         lo: t('Runway {r}, {d} km: below the glide path; add a little throttle'), L: t('Runway {r}, {d} km: the centre line is to your left; turn gently towards it'),
         R: t('Runway {r}, {d} km: the centre line is to your right; turn gently towards it') },
@@ -2430,6 +2775,20 @@ const FLY = ((t) => {
         xgR: t('Wind from the right: hold the stick a little right, into the wind, and keep straight with the rudder'),
         xaL: t('Wind from the left: the plane drifts right; point the nose a little left, into the wind'),
         xaR: t('Wind from the right: the plane drifts left; point the nose a little right, into the wind') } };
+    if (P.float) {
+      const again = (a, b) => tp ? a : b;
+      Object.assign(L, { hard: again(t('Hard landing: the floats hit the water too fast. Tap the round arrow to try again'), t('Hard landing: the floats hit the water too fast. Press R to try again')),
+        bow: again(t('The front of the floats dug into the water. Tap the round arrow to try again'), t('The front of the floats dug into the water. Press R to try again')),
+        shore: again(t('The floats ran onto the land. Tap the round arrow to try again'), t('The floats ran onto the land. Press R to try again')),
+        dock: again(t('The floatplane hit the jetty. Tap the round arrow to try again'), t('The floatplane hit the jetty. Press R to try again')) });
+      L.ap = { on: t('The lake, {d} km: on the 3° glide path'), hi: t('The lake, {d} km: above the glide path; reduce the throttle a little'), lo: t('The lake, {d} km: below the glide path; add a little throttle'),
+        L: t('The lake, {d} km: it is to your left; turn gently towards it'), R: t('The lake, {d} km: it is to your right; turn gently towards it') };
+      Object.assign(L.w, { float: t('Floating: there are no brakes, so the wind pushes you along. Add throttle to move off'), wtaxi: t('Moving slowly on the water: steer with the rudder'),
+        plough: t('Pushing through the water: full throttle, and hold the nose up a little'), hump: t('At the hump: the water drag is at its highest. Keep full throttle'),
+        whalf: t('Stuck below the hump: the water drag is as strong as the propeller. Give full throttle'), skim: t('Skimming on the floats: the water drag falls and the speed builds up'),
+        whigh: t('Nose too high: the backs of the floats drag in the water. Ease the stick forward'), wlow: t('Nose too low: the front of the floats may dig in. Ease the stick back'),
+        wslow: t('Slowing down: the floats sink back into the water, which brakes them') });
+    }
     // an aircraft without an engine has words of its own
     if (!P.ts) {
       Object.assign(L, { flaps: t('Airbrakes'), up: t('In'), to: t('Half'), land: t('Out'), vs: t('Variometer') });
@@ -2530,7 +2889,7 @@ const FLY = ((t) => {
     to(A.out.gain, on ? 0.8 : 0, 0.06); if (!S) return;
     // a chirp and a soft thump as the tyres spin up at touchdown
     if (A.S !== S) { A.S = S; A.touch = S.touch || 0; }
-    if ((S.touch || 0) > A.touch) { A.touch = S.touch; if (on) chirp(A, clamp(S.touchV / 30, 0.3, 1)); }
+    if ((S.touch || 0) > A.touch) { A.touch = S.touch; if (on) chirp(A, clamp(S.touchV / 30, 0.3, 1), P.float); }
     if (!on) return;
     const h = hear(S, WX[G0.wx].rain, G0.engineOff);
     to(A.e1.frequency, 32 + 60 * h.rpm, 0.1); to(A.e2.frequency, 16 + 30 * h.rpm, 0.1); to(A.eg.gain, h.eng, 0.08);
@@ -2540,11 +2899,12 @@ const FLY = ((t) => {
     const b = h.beep || { hz: 480, rate: 0, on: 0 }, was = A.vp; A.vp = b.rate ? (A.vp + b.rate * Math.min(0.1, now - (A.vt || now))) % 1 : 0; A.vt = now;
     if (!b.rate || A.vp < was) to(A.vo.frequency, b.hz, 0.01); to(A.vg.gain, 0.05 * b.on * (A.vp < 0.5 ? 1 : 0), b.rate ? 0.008 : 0.15);
   }
-  function chirp(A, k) {
+  function chirp(A, k, wet) {
     const { ctx } = A, t = ctx.currentTime, one = (buf, type, f0, f1, g0, len) => {
       const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = buf; f.type = type; f.Q.value = type === 'bandpass' ? 6 : 0.7;
       f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(g0, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
       n.connect(f); f.connect(g); g.connect(A.out); n.start(t, Math.random()); n.stop(t + len + 0.02); };
+    if (wet) { one(A.white, 'lowpass', 2600, 380, 0.8 * k, 0.75); one(A.pink, 'lowpass', 220, 80, 0.9 * k, 0.3); return; } // a splash
     one(A.white, 'bandpass', 1500, 850, 1.4 * k, 0.16); one(A.pink, 'lowpass', 160, 70, 0.9 * k, 0.22);
   }
   // three seconds of noise that loops without a seam: white, or pink (softer, as wind is)
@@ -2585,7 +2945,7 @@ const FLY = ((t) => {
     const E = G0.el; if (!E.box) return;
     if (E.box.style.display !== '') E.box.style.display = '';
     const desk = !G0.touch, Wd = G0.ui ? G0.ui.clientWidth : 800, SH = Wd < 620 ? 66 : 82, bot = desk ? SH + 12 + 'px' : '12px', set = (el, k, v) => { if (el && el.style[k] !== v) el.style[k] = v; };
-    set(E.stick, 'display', desk ? 'none' : ''); set(E.rud, 'display', desk ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
+    set(E.stick, 'display', desk ? 'none' : ''); set(E.brk, 'display', P.float ? 'none' : '');  set(E.rud, 'display', desk ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
     const t0 = G0.touch ? SH + 10 : 10, fs = E.fsx && E.fsx.style.display !== 'none';
     // the icons at the top right: full screen, start again, pause and sound, one under the other, with the throttle below them.
@@ -2619,7 +2979,7 @@ const FLY = ((t) => {
   }
   function wireTouch(box) {
     const cap = (el, e) => { try { el.setPointerCapture(e.pointerId); } catch (x) { /* a pointer that has already gone */ } };
-    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: box.parentElement.querySelector('[data-fly-pause]'), snd: box.parentElement.querySelector('[data-fly-snd]'), live: G0.el.live, stick: q('stick'),
+    const q = (n) => box.querySelector('[data-fly-' + n + ']'), E = G0.el = { box, brk: q('brake'), thr: q('thr'), fill: q('thrfill'), flaps: q('flaps'), pause: box.parentElement.querySelector('[data-fly-pause]'), snd: box.parentElement.querySelector('[data-fly-snd]'), live: G0.el.live, stick: q('stick'),
       rud: q('rl') && q('rl').parentElement, col: q('flaps') && q('flaps').parentElement, fsx: box.parentElement.querySelector('[data-fly-fsx]'), again: box.parentElement.querySelector('[data-fly-again]'), free: box.parentElement.querySelector('[data-fly-free]'), show: box.parentElement.querySelector('[data-fly-show]'), go: box.parentElement.querySelector('[data-fly-go]'), pct: q('thrpct'), qm: box.parentElement.querySelector('[data-fly-qm]') };
     // with a mouse, the keys go back to the picture after a click on a control
     box.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && G0.cv) setTimeout(() => G0.cv.focus({ preventScroll: true }), 0); });

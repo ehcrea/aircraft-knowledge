@@ -1701,6 +1701,24 @@ bco7o	Low cloud and mist: you can see about 3 km. The runway is about 4 km ahead
 1ilh1ej	Follow the 3° glide path, about 50 m lower for each kilometre (300 ft for each nautical mile), for 5 seconds
 1twfsft	Land on the runway and stop
 1f2dh0m	When the ground is hard to see, pilots find the runway by instruments: a track to fly along its line, and a 3° glide path down to it. An ILS shows both, with a needle for each.
+uersa6	Off the water
+1e1lpff	Floating on the lake, facing the open water. Take-off flaps first, then the throttle.
+1tsckyi	Tap the Flaps button once and slide the throttle all the way up. Hold the nose up a little until the plane is over the hump, at about 25 kt
+cs73is	Press F once for take-off flaps and 9 for full throttle. Hold the nose up a little until the plane is over the hump, at about 25 kt
+myqkah	Ease off and let it skim. At about 55 kt, raise the nose gently: it lifts off
+1fjpcz5	Below the hump the floats push the water aside, and the drag grows with the speed. Above it the water carries them from below: they rise, skim and speed up quickly.
+qislxx	Land on the lake
+1xvbq1g	On final approach at 150 m (500 ft), with the flaps down, lined up with the lake.
+pa1std	Keep about 65 kt down to 60 m (200 ft), aiming just past the near shore
+2ur8vt	Close to the water, take off most of the throttle and raise the nose gently
+gx2fz3	Touch down with the nose a little up, close the throttle and let the water slow you down
+ulk4ur	The floats must touch with the nose a little up. If their front goes in first, it digs in. There are no brakes: once the floats sink back into the water, its drag stops the plane.
+1sx1tqg	Out and back to the lake
+ktgxwx	Floating on the lake. This one joins a take-off, a wide circle and a landing, and takes about five minutes.
+fl9y05	Take off and climb to 200 m (650 ft)
+9vh3q8	Turn right until you fly the other way, and go back past the lake, keeping it on your right
+1p4oll9	Fly on for about 2 km, turn right again to line up, and land on the lake
+1sodigf	Pilots join a take-off and a landing with a rectangle round the landing place, called a circuit. It gives time to look at the water, the wind and other boats before coming down.
 ipxjjb	The best glide
 1vqe5f9	At 600 m (2,000 ft), heading east. For this one the air is still: nothing rises or sinks.
 culgsl	Lower the nose and speed up past 75 kt; see how fast the variometer says you sink
@@ -1752,6 +1770,7 @@ dp7pq5	Throttle
 e6l5x2	Calm
 95ckws	Track
 198vl9y	Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)
+1r0tbvi	Lake
 ikr0w0	Up
 1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
 j4z771	Pause
@@ -1767,6 +1786,8 @@ n01a9i	The propeller touched the ground. Tap the round arrow to try again
 msg1sc	The propeller touched the ground. Press R to try again
 1j9e1it	The plane touched the ground. Tap the round arrow to try again
 wdbwm7	The plane touched the ground. Press R to try again
+kzsxr0	The plane came down in the water. Tap the round arrow to try again
+qyj01i	The plane came down in the water. Press R to try again
 pumj76	Runway {r}, {d} km: on the 3° glide path
 tw46zc	Runway {r}, {d} km: above the glide path; reduce the throttle a little
 57odik	Runway {r}, {d} km: below the glide path; add a little throttle
@@ -1790,6 +1811,28 @@ etvug1	Wind from the left: hold the stick a little left, into the wind, and keep
 1t4bs8v	Wind from the right: hold the stick a little right, into the wind, and keep straight with the rudder
 1i62jjq	Wind from the left: the plane drifts right; point the nose a little left, into the wind
 3k3c0d	Wind from the right: the plane drifts left; point the nose a little right, into the wind
+xkktyt	Hard landing: the floats hit the water too fast. Tap the round arrow to try again
+vmjp0f	Hard landing: the floats hit the water too fast. Press R to try again
+uac91n	The front of the floats dug into the water. Tap the round arrow to try again
+say89	The front of the floats dug into the water. Press R to try again
+1wdppbx	The floats ran onto the land. Tap the round arrow to try again
+tmw5af	The floats ran onto the land. Press R to try again
+1s5bjgl	The floatplane hit the jetty. Tap the round arrow to try again
+t9p5e7	The floatplane hit the jetty. Press R to try again
+1tl31yc	The lake, {d} km: on the 3° glide path
+bm9ggu	The lake, {d} km: above the glide path; reduce the throttle a little
+fwfkti	The lake, {d} km: below the glide path; add a little throttle
+tsaxx	The lake, {d} km: it is to your left; turn gently towards it
+xy1gr6	The lake, {d} km: it is to your right; turn gently towards it
+bs27kf	Floating: there are no brakes, so the wind pushes you along. Add throttle to move off
+1z0mkaw	Moving slowly on the water: steer with the rudder
+15b0w27	Pushing through the water: full throttle, and hold the nose up a little
+3hg3ao	At the hump: the water drag is at its highest. Keep full throttle
+13h3lz0	Stuck below the hump: the water drag is as strong as the propeller. Give full throttle
+1aj2l08	Skimming on the floats: the water drag falls and the speed builds up
+68kkzn	Nose too high: the backs of the floats drag in the water. Ease the stick forward
+opbcpv	Nose too low: the front of the floats may dig in. Ease the stick back
+ndt0z3	Slowing down: the floats sink back into the water, which brakes them
 1qokbxn	Airbrakes
 i0czwe	In
 o47ah0	Half
@@ -1861,6 +1904,7 @@ onrqou	About
 1m6nthw	Quiz
 1l15fpe	Explore aircraft
 13k3ag9	Fly a glider: find the best glide, circle in rising air to climb without an engine, and land with the airbrakes. There are no scores, so take your time.
+yxfsvm	Fly a floatplane: push over the hump, lift off the lake and land on the water again. There are no scores, so take your time.
 1sskpig	Fly the two-seat trainer: take off, climb, turn, stall and land, and see how each control moves it. There are no scores, so take your time.
 nyel2i	Short animations of how aircraft fly, steer, take off and land. Let them play, or go step by step.
 1j9p8k1	What this site is, who made it, and where to find more.
@@ -1909,12 +1953,15 @@ e9bumu	Drawings are simplified schematics, not to scale.
 16us7mj	Language
 16ng01e	Aircraft anatomy
 iqcoqe	The glider in flight, seen from behind. Click or tap here, then fly with the keys listed below.
+70pxjc	The floatplane, seen from behind. Click or tap here, then fly with the keys listed below.
 lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with the keys listed below.
 886chb	Choose your aircraft
 yj8ddu	Trainer
 1crijk	Glider
+eipxkl	Floatplane
 12c46iu	Two seats, one propeller
 xp10uu	No engine, long wings
+1w7wri5	Two floats, no wheels
 16c6zd6	Show rising air
 1f03mpl	Ready to glide?
 1z10inr	You are at 600 m, with no engine. Glide, look for rising air and land when you like. No score, no timer.
@@ -1922,11 +1969,13 @@ xp10uu	No engine, long wings
 1f3fn4e	Watch the autopilot first
 s5jzhm	Just glide
 1bwpycx	Ready to fly?
-mcjc7n	You are at the start of the runway. No score, no timer: just try it.
+1mh9m0o	You are floating on the lake, with open water ahead. No score, no timer: just try it.
 15oay6k	Guide me through a take-off
 7jwp6l	Start in the air
+mcjc7n	You are at the start of the runway. No score, no timer: just try it.
 uriq1d	Weather, time of day and settings
 30xvgf	Start
+1ozzdru	On the lake
 1i0srz9	On the runway
 1n83q39	In the air
 nhbz78	On final approach
@@ -1971,6 +2020,7 @@ qolp7x	Keys
 1fj3itr	Nose down, nose up (pitch)
 1c1r2s1	Nose up, nose down (pitch)
 1d038zi	Roll left, roll right
+138oe24	Rudder left, right; steers on the water
 o20emq	Rudder left, right; steers on the ground
 o1w8ts	Airbrakes out a step, in a step
 98p3ld	More or less throttle; 0 is idle, 9 is full
@@ -1982,14 +2032,17 @@ eg3b50	Show me: the autopilot flies the exercise
 m1krhr	Drag on the left half of the picture to steer: down for nose up, sideways to roll.
 16oxc9o	Drag on the left half of the picture to steer: up for nose up, sideways to roll.
 1km8s7o	The buttons on the right work the airbrakes, the wheel brake and the rudder.
+12nw9x	Slide the throttle on the right; the buttons beside it work the flaps and the rudder.
 1lptfb0	Slide the throttle on the right; the buttons beside it work the flaps, the brakes and the rudder.
 135rjw1	Turn the phone sideways for a bigger view.
 1dgpxnk	With a game controller
 1tff96i	Press any button on it to connect. The left stick steers; the right stick or the shoulder buttons move the rudder.
 11i5s3g	D-pad down and up move the airbrakes out and in, and the bottom button brakes the wheel.
+18akti3	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps.
 vmlhrg	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps, and the bottom button brakes.
 n14zic	The left button shows an exercise, the top button changes the view, Start pauses and Select starts again.
 133fo3l	First click or tap the picture so it takes the keys. Then look for the pale streaks under a cloud, fly into them and circle.
+117j16l	First click or tap the picture so it takes the keys. To take off: press F for take-off flaps and 9 for full throttle, hold the nose up a little, and lift off at about 55 kt.
 1ys73id	First click or tap the picture so it takes the keys. To take off: press 9 for full throttle, and at about 55 kt raise the nose gently with the up arrow.
 1vnvcfb	Try it in Let's fly!
 15kkgn8	Get to know aircraft, part by part
@@ -2900,7 +2953,6 @@ w6nlv9	From above, the floats are hidden under the wingtips, far out, where they
 1wzc9ln	From ahead you see the V-shaped bottom of the hull, which cuts into the water like the bow of a boat.
 1xjni38	From behind you see the round engine exhausts under the wing, with the propellers turning in front of them.
 # ship floatplane
-eipxkl	Floatplane
 6tvfc0	Floatplane (bush plane on floats)
 x5f73i	A sturdy high-wing aircraft standing on two floats instead of wheels, so it takes off and lands on lakes, rivers and calm sea. It carries people and supplies to places with no road and no runway, from the lakes of Canada to the islands of the Maldives.
 1cn94xb	about 9 to 11 m
