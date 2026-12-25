@@ -124,7 +124,7 @@ def outflow():
     zoom = (Q(x - r, y - r, 2 * r, 2 * r, '#E9E4D6', 0, 0) + Q(x - r, y + 6, 2 * r, r, '#C9DDE8', 0, 0) + ''.join(P(d, 'url(#prtubeh)', w=2.2) for d in (f'M{x - r},{y - 2} H{x - 30} V{y + 14} H{x - r} Z', f'M{x + 30},{y - 2} H{x + r} V{y + 14} H{x + 30} Z'))
             + ''.join(F(f'M{x + a},{y - 76} C{x + a},{y - 30} {x + 8 + a * .16:.0f},{y - 22} {x + 6 + a * .14:.0f},{y + 14} S{x - 20 + a * .3:.0f},{y + 50} {x - 40 + a * .3:.0f},{y + 80}', BLUE, 4) for a in (-46, 0, 46)) + door + C(x - 26, y + 6, 5.5, CUT, 1.8))
     base = 402
-    bar = lambda bx, h, fill, k: Q(bx, base - h, 62, h, fill, 4, 2) + f'<text x="{bx + 31}" y="{base + 20}" text-anchor="middle" class="sm">{{{{an.l.pr_{k}}}}}</text>'
+    bar = lambda bx, h, fill, k: Q(bx, base - h, 62, h, fill, 4, 2) + f'<text data-mx="20" x="{bx + 31}" y="{base + 20}" text-anchor="middle" class="sm">{{{{an.l.pr_{k}}}}}</text>'
     return (''.join(F(f'M{x0},219 L{x0 - 8},224 H300 Q276,226 268,262 L256,298', BLUE, 3.4) for x0 in (840, 500)) + P('M254,262 L282,267', st=RUST, w=6) + P(f'M262,270 L{x + 30},{y - 76} M270,272 L{x + 72},{y + 40}', w=1.6, extra='stroke-dasharray="6 5"')
             + f'<clipPath id="provz"><circle cx="{x}" cy="{y}" r="{r}"></circle></clipPath><g clip-path="url(#provz)">{zoom}</g>' + C(x, y, r, 'none', 4)
             + Q(744, 288, 242, 144, '#F7F9F9', 14, 2.6) + P(f'M762,{base} H970', w=2.6) + bar(786, 99, 'url(#prcold)', 'outs') + bar(884, 22, YELLOW, 'cabs') + f'<text x="858" y="314" class="sm">11 km</text>')

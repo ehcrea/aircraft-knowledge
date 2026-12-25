@@ -154,7 +154,7 @@ def dial():
     x, y, r = 896, 128, 62
     ang = lambda v: math.radians(135 + v / 350 * 270)
     ticks = ''.join(P(f'M{x + (r - 5) * math.cos(ang(v)):.1f},{y + (r - 5) * math.sin(ang(v)):.1f} L{x + (r - (16 if v % 100 == 0 else 11)) * math.cos(ang(v)):.1f},{y + (r - (16 if v % 100 == 0 else 11)) * math.sin(ang(v)):.1f}', st='#FFFFFF', w=3 if v % 100 == 0 else 1.6) for v in range(0, 351, 50))
-    nums = ''.join(f'<text x="{x + 31 * math.cos(ang(v)):.0f}" y="{y + 34 * math.sin(ang(v)) + 5:.0f}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:13px">{v}</text>' for v in (100, 200, 300))
+    nums = ''.join(f'<text x="{x + 31 * math.cos(ang(v)):.0f}" y="{y + 34 * math.sin(ang(v)) + 5:.0f}" text-anchor="middle" class="ph-n" data-mx="18">{v}</text>' for v in (100, 200, 300))
     return ('<g class="ph-dial">' + Q(x - 78, y - 78, 156, 156, '#2B3A45', 16, 3) + C(x, y, r, '#141E26', 3, CUT) + ticks + nums + P(f'M{x + 46 * math.cos(ang(240)):.1f},{y + 46 * math.sin(ang(240)):.1f} A46,46 0 0 1 {x + 46 * math.cos(ang(290)):.1f},{y + 46 * math.sin(ang(290)):.1f}', st='#4FD07F', w=5)
             + f'<g class="ph-needle" style="transform-origin: {x}px {y}px">' + P(f'M{x - 12},{y - 3} L{x + 50},{y} L{x - 12},{y + 3} Z', ORANGE, w=0) + '</g>' + C(x, y, 7, CUT, 1.6) + '</g>')
 
@@ -213,6 +213,7 @@ CSS = ''.join([
     # step 1
     move(1, 'ph-taxi', lambda t: tr(*route(t)), 90), move(1, 'ph-tug', op(curve((.25, 1), (.28, 0)))), move(1, 'ph-jet', op(curve((.01, 1), (.05, .35), (1, .35)))),
     # the airliner
+    f'{S} .ph-n{{fill:#fff;stroke:none;font-size:13px}}@media (max-width:600px){{{S} .ph-n{{font-size:18px}}{S} text.sm{{font-size:23px}}}}',
     f'{S} .ph-spoil{{transform:scale(0)}}{S} .ph-rev{{opacity:0}}{S} .ph-dark{{opacity:0}}',
     ''.join(move(k, 'ph-plane', lambda t, k=k: tr(*pose(k, t))) for k in range(2, 7)),
     ''.join(move(k, 'ph-gear', lambda t, k=k: f'transform:scaleY({GEAR[k](t):.3f})') + move(k, 'ph-flap', lambda t, k=k: f'transform:scale({FLAP[k](t):.3f})') for k in range(2, 7)),

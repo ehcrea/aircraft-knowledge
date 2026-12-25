@@ -73,8 +73,8 @@ def svg():
          '<g class="nv-plane">', top_plane(s=1.05),
          f'<g class="o2"><path d="M0,-34 V-190" stroke="{BLUE}" stroke-width="2.6" stroke-dasharray="8 6"></path></g>', '</g>']
     L = [(500, 108, 'middle', 1, 1, 'wp'),
-         (480, 128, 'middle', 2, 1.2, 'hdg'), (470, 252, 'middle', 2, 1.8, 'trk'), (840, 56, 'start', 2, .6, 'wind'),
-         (520, 100, 'middle', 3, 1, 'gps'), (P3[0], P3[1] + 70, 'middle', 3, 1.8, 'ins'),
+         (480, 128, 'middle', 2, 1.2, 'hdg'), (440, 292, 'middle', 2, 1.8, 'trk'), (840, 56, 'start', 2, .6, 'wind'),
+         (520, 100, 'middle', 3, 1, 'gps'), (P3[0], P3[1] + 98, 'middle', 3, 1.8, 'ins'),
          (640, 400, 'middle', 4, 1, 'loc'), (190, 304, 'middle', 4, 1.8, 'gs')]
     o.append(labels('nv', L))
     return wrap_svg(''.join(o))
