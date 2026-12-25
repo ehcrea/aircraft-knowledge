@@ -243,6 +243,12 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   near(r.q, 511, 0.5, 'water each second'); near(r.f / 1000, 18.5, 0.05, 'drag of scooping'); near(r.f / PHYS.g / 1000, 1.88, 0.01, 'the same as the weight of 1.9 t'); near(r.d, 433, 1, 'distance on the water'); near(r.a * 1e4, 141.6, 0.2, 'least opening'); near(r.h, 66.5, 0.1, 'height the speed could push water');
   const s0 = calc('seaplane'); has(s0.rows[0][1], '511', 'scoop calculator flow'); has(s0.rows[1][1], '18.5', 'scoop calculator drag'); has(s0.rows[2][1], '433', 'scoop calculator distance'); has(s0.rows[3][1], '142', 'scoop calculator opening'); }
 
+// Faster than sound
+{ const r = PHYS.sonic(1.8, 12000);
+  near(r.a, 295.07, 0.05, 'speed of sound at 12 km'); near(PHYS.sonic(1.1, 0).a * 3.6, 1225, 0.5, 'speed of sound at sea level km/h'); near(r.v * 3.6, 1912, 1, 'Mach 1.8 in km/h'); near(r.mu * 180 / Math.PI, 33.75, 0.01, 'Mach angle');
+  near(r.x / 1000, 17.96, 0.01, 'boom behind the jet'); near(r.t, 33.8, 0.05, 'delay of the boom'); near(r.t0 - 273.15, 83.9, 0.1, 'stopped air °C');
+  const s0 = calc('sonic'); has(s0.rows[2][1], '33.7', 'sonic calculator angle'); has(s0.rows[3][1], '18', 'sonic calculator distance'); has(s0.say, '34', 'sonic calculator delay'); }
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;
@@ -280,6 +286,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   const T = inLang('en').numQs(), right = (lid, word, p) => T.find((x) => x.lid === lid && Object.keys(x.draw(() => 1)).join() === Object.keys(p).join() && x.make(p).q.includes(word)).make(p).right;
   has(right('axes', 'load factor', { b: 60 }), '2.00', 'load factor at 60°');
   has(right('glider', 'glide', { h: 900, e: 40 }), '36 km', 'glide from 900 m at 40 to 1');
+  has(right('sonic', 'Mach', { m: 2 }), '2,120 km/h', 'speed at Mach 2');
   has(right('seaplane', 'drag', { q: 500, v: 35 }), '17.5 kN', 'drag of scooping 500 kg/s at 35 m/s');
   has(right('nav', 'how high', { d: 3 }), '950 ft', 'height 3 NM out on 3°');
   has(right('phases', 'dense', { h: 11 }), '30%', 'density at 11 km');

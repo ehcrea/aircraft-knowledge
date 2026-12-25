@@ -2968,3 +2968,113 @@ gtmve1	Der breite Rumpf mit flachen Seiten nimmt Radar, Cockpit, Treibstoff, die
 1dto482	Von oben sind die Seitenruder die Hinterkanten der beiden Seitenleitwerke.
 1oblhh9	Von vorn blickst du in die beiden schrägen Lufteinläufe, einen auf jeder Seite der Nase.
 16wk03	Von vorn ist das Höhenleitwerk fast verdeckt: Es liegt direkt hinter dem Flügel.
+xqci9u	In großer Höhe ist der Schall etwa 1.062 km/h schnell. Wie schnell ist ein Jet bei Mach {m}?
+1eexrt7	Die Machzahl ist die Geschwindigkeit geteilt durch die Schallgeschwindigkeit, also multipliziere die beiden.
+ip9zhk	Schall hat eine Geschwindigkeit
+2djxmq	Schall ist ein kleiner Stoß, der sich durch die Luft fortpflanzt, wie eine Welle auf einem Teich. In Bodennähe schafft er etwa 1.225 km/h. Weit oben ist die Luft kälter und der Schall langsamer, etwa 1.060 km/h. Diese Geschwindigkeit heißt Mach 1.
+1s9tihh	Den eigenen Schall einholen
+1fmkg33	Ein Flugzeug sendet seinen Schall in alle Richtungen. Unter Mach 1 läuft der Schall voraus. Bei Mach 1 hält das Flugzeug mit, und die Stöße stauen sich an der Nase. Über Mach 1 lässt es seinen Schall hinter sich, in einem Kegel.
+1lyqmy3	Die Stoßwelle
+73zhg1	Schneller als der Schall wird die Luft davor durch nichts gewarnt. Sie wird schlagartig zusammengedrückt, in einer Schicht dünner als ein Haar: einer Stoßwelle. Dahinter ist die Luft dichter, wärmer und langsamer. Je schneller das Flugzeug, desto schmaler der Kegel.
+1km34e3	Der Überschallknall
+1q22oaq	Der Kegel streicht hinter dem Flugzeug über den Boden. Du siehst den Jet lautlos vorbeifliegen, und wenn der Kegel dich erreicht, hörst du einen Knall, oft einen doppelten: von der Nase und vom Heck. Es knallt auf der ganzen Strecke, nicht nur beim Überschreiten von Mach 1.
+1c816d9	Eine Form für Tempo
+16kp20j	Stoßwellen kosten viel Energie, deshalb steigt der Widerstand nahe Mach 1 sprunghaft an. Schnelle Jets haben eine spitze Nase, dünne Flügel und gepfeilte Kanten, damit die Flügel im Kegel der Nase bleiben. Ein dicker, gerader Flügel erzeugt eigene starke Stoßwellen.
+1pxw32i	Kraft zum Durchbrechen
+5a69pf	Viele Jets zünden den Nachbrenner, um den hohen Widerstand nahe Mach 1 zu überwinden, und verbrauchen dann ein Mehrfaches an Treibstoff. Einige wenige haben Triebwerke, die stark genug sind, um ohne ihn im Überschall zu bleiben. Das nennt man Supercruise.
+329haq	Schallgeschwindigkeit
+16n80oj	a gleich Wurzel aus Gamma mal R mal T
+jnzmuu	In Luft hängt sie nur von der Temperatur ab, nicht vom Druck. γ ist 1,4 und R ist 287 J/(kg·K).
+11kyly	M gleich V geteilt durch a
+1n4e4	Dieselbe Geschwindigkeit ist in kalter Luft eine höhere Machzahl.
+yeiovn	Machscher Winkel
+dipbil	Sinus von My gleich eins geteilt durch M
+6pqsj0	Die halbe Öffnung des Kegels bei einem sehr schlanken Flugzeug. Nahe an einem echten Flugzeug steht die Stoßwelle etwas steiler.
+dwka8l	Wie weit hinter dem Flugzeug der Knall ankommt
+tydi6r	x gleich h mal Wurzel aus M Quadrat minus eins
+1x9m253	Gerechnet mit derselben Schallgeschwindigkeit bis zum Boden. In echter Luft, die unten wärmer ist, krümmt sich der Weg des Schalls.
+1flcx0y	Temperatur, wo die Luft gestoppt wird
+1ag4bs	T null gleich T mal eins plus 0,2 M Quadrat
+13kuyqp	Luft, die an der Nase zum Stillstand kommt, erwärmt sich. Über etwa Mach 2,2 werden gewöhnliche Aluminiumlegierungen zu warm, um lange fest zu bleiben.
+1esykqh	Verhältnis der spezifischen Wärmen von Luft
+1mhfyzv	Gaskonstante der Luft
+m8xuyx	Temperatur der Luft
+1ktfvp4	Temperatur der gestoppten Luft
+l8733b	Höhe über dem Boden
+2z5ctx	Abstand hinter dem Flugzeug
+hyg40x	Wie breit der Knall ist: Die NASA nennt als Faustregel etwa 1 Meile Breite am Boden je 1.000 Fuß Höhe. Ein Jet in 15 km Höhe zieht also entlang seiner ganzen Überschallstrecke einen rund 80 km breiten Streifen. Deshalb war Überschallflug über Land lange eingeschränkt, und deshalb flogen die Verkehrsflugzeuge, die Mach 2 erreichten, so schnell über dem Meer. Die NASA fliegt jetzt ein langes, schlankes Versuchsflugzeug, das den Knall in ein sanftes Wummern verwandeln soll.
+2an1mq	Rechenbeispiel: ein Jet bei Mach 1,8 in 12 km Höhe
+1gyrbbf	Die Luft hat dort 216,65 K (−56,5 °C), der Schall ist also √(1,4 × 287 × 216,65) ≈ 295 m/s schnell.
+om59h	Seine Geschwindigkeit ist 1,8 × 295 ≈ 531 m/s, etwa 1.912 km/h.
+3m1ahx	sin μ = 1 ÷ 1,8 = 0,556, der Machsche Winkel ist also etwa 33,7°.
+1mfm08q	Der Knall kommt 12 × √(1,8^2 − 1) ≈ 18 km hinter dem Jet an: Du hörst ihn etwa 34 Sekunden, nachdem der Jet über dich hinweggeflogen ist.
+c810ml	Wo die Luft gestoppt wird, erreicht sie 216,65 × 1,648 ≈ 357 K, etwa 84 °C, obwohl es draußen −56,5 °C hat.
+nucq2b	Standardluft. Die Verzögerung ist mit der Schallgeschwindigkeit in Flughöhe bis zum Boden gerechnet. Die Werte beginnen beim Rechenbeispiel.
+8nrkqz	Der Knall erreicht den Boden hinter dem Flugzeug um
+tw78m6	Du hörst den Knall {s} Sekunden, nachdem der Jet über dich hinweggeflogen ist.
+cj481a	NASA Glenn: Machscher Winkel
+d3c133	der Kegel und sein Winkel
+18golra	NASA Glenn: Machzahl
+4m43kw	Schallgeschwindigkeit und Temperatur
+10m9kfj	NASA: Überschallknalle (Infoblatt FS-016)
+18e1ld6	der doppelte Knall und die Breite des Knalls
+wgky5q	NASA: erster Überschallflug der X-59
+1ekqjb2	das leise Versuchsflugzeug
+d3duxj	Ein Überschalljet fliegt über dich hinweg. Wann hörst du den Knall?
+rn32fk	Nachdem er vorbei ist.
+16vjouz	Bevor er da ist.
+1c6flt4	Genau wenn er über dir ist.
+6w8m7m	Nur wenn er landet.
+1c35xyj	Der Jet ist schneller als sein eigener Schall. Der Kegel zieht hinter ihm her und erreicht dich später.
+gun2l9	Warum ist Schall in Reiseflughöhe langsamer?
+1oxgttn	Dort ist die Luft kälter.
+ycxg0h	Dort sind die Flugzeuge lauter.
+6dl66c	Dort ist mehr Wind.
+1lnyqwi	Wolken bremsen ihn.
+13gr3t9	In Luft hängt die Schallgeschwindigkeit nur von der Temperatur ab.
+vg5g12	Was passiert mit dem Kegel, wenn der Jet schneller fliegt?
+ggow7f	Er wird schmaler.
+dma9nk	Er wird breiter.
+s8wkhg	Er verschwindet.
+ve00md	Er dreht sich um und zeigt nach vorn.
+1e6nd6a	Bei höherer Machzahl ist der Jet weiter voraus, bevor sich der Schall ausgebreitet hat.
+343vbb	Wann erzeugt ein Überschalljet seinen Knall?
+cctlgj	Die ganze Zeit, die er schneller als der Schall fliegt.
+18ue6u3	Nur in dem Moment, in dem er Mach 1 überschreitet.
+1uhkng3	Nur wenn der Nachbrenner an ist.
+mo2udi	Nur wenn er langsamer wird.
+hzwpra	Der Kegel wandert mit dem Jet mit, deshalb hören die Menschen entlang der Strecke den Knall nacheinander.
+yf3b75	Warum zünden viele Jets nahe Mach 1 den Nachbrenner?
+1n6too6	Dort steigt der Widerstand sprunghaft, sie brauchen also mehr Schub.
+iqsu8w	Um die Flügel zu wärmen.
+p7zokp	Um leiser zu sein.
+1412gy9	Stoßwellen kosten viel Energie. Ist die Spitze überwunden, können manche Jets ohne Nachbrenner weiterfliegen.
+fssk1l	Kleine Luftstöße
+ltt2fq	Kurz darauf zu hören
+1wm2k4d	Auto: 100 km/h
+100am77	Verkehrsflugzeug: 850 km/h
+147csbw	Schall: 1.060 km/h weit oben, 1.225 km/h am Boden
+m16f2n	Schneller Kampfjet: 1.900 km/h
+hpe8xp	Mach 0,5
+1h8tucj	Mach 1
+1hitg1i	Mach 2
+8m6dsv	Mach 1,2
+c2hbs0	Mach
+1dope4e	Der Schall läuft voraus
+3dj7tz	Er staut sich an der Nase
+2x01uk	Er bleibt in einem Kegel
+eg1vnw	Ungestörte Luft
+1bifrkl	Zusammengedrückte Luft
+1p5wcqa	Luftdruck an deinem Ohr
+1kissty	Knall!
+radmdu	Der Knall wandert mit dem Jet mit
+q6bp54	Gerade, dicke Flügel
+1asltnb	Dünne, gepfeilte Flügel
+1tiwltv	Flügelspitzen außerhalb
+9o292p	Flügel im Kegel
+x8kfdv	Nachbrenner an: durch Mach 1
+1l6a0i8	Nachbrenner aus: Supercruise
+1pwow42	Stoßwelle
+4260o5	Eine sehr dünne Schicht, in der Luft schlagartig zusammengedrückt, erwärmt und gebremst wird. Sie entsteht, wo sich etwas schneller als der Schall durch die Luft bewegt.
+12sqyxe	Überschallknall
+1cippb7	Der Knall, den du hörst, wenn die Stoßwellen eines Überschallflugzeugs über dich hinwegziehen. Er folgt dem Flugzeug auf dem ganzen Überschallflug und klingt oft wie zwei Knalle kurz hintereinander.
