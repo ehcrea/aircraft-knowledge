@@ -51,6 +51,8 @@ walln3	The cabin is held at 8,000 ft while the aircraft cruises at {h} km. What 
 qzetx2	The least power goes with one over the square root of the area: moving a lot of air slowly takes less power.
 e1oqdr	A glider with a glide ratio of {e} is {h} m up in still air. How far can it glide?
 lh8gj8	The distance is the height times the glide ratio.
+np2d04	Aircraft land one after another, {d} nautical miles apart, at a ground speed of 120 kt. How much time is there between two landings?
+1snrbbe	120 kt is 2 nautical miles a minute, so each nautical mile takes 30 seconds.
 xqci9u	High up, sound travels at about 1,062 km/h. How fast is a jet at Mach {m}?
 1eexrt7	The Mach number is the speed divided by the speed of sound, so multiply the two.
 1e4iwl6	A water bomber takes on {q} kg of water each second at {v} m/s. How much extra drag is that?
@@ -713,6 +715,92 @@ oya1w3	On a 3° glide path, how high is the aircraft 3 NM from the runway?
 10qorxr	About 300 ft.
 57mdi1	About 9,000 ft.
 j0thf	A 3° path drops about 318 ft for each nautical mile: 3 × 318 ≈ 950 ft.
+tg82on	Air traffic control
+a1oxgt	A flight is passed from hand to hand
+11xrghv	Air traffic controllers on the ground guide each airliner all the way. Each one looks after a piece of the ground or the sky: ground, tower, approach and area control. At the edge of a piece the pilot changes the radio frequency and greets the next controller.
+1jftwqu	Ground and tower
+1t4jzw5	The ground controller guides aircraft along the taxiways. The runway belongs to the tower. Before the runway every aircraft stops at a line, the holding point. It may only cross it when the tower says so, for example after another aircraft has landed.
+5jps1d	Say it, and say it back
+1o7atpb	Every flight has a name on the radio: its callsign. The pilot repeats each important instruction, and the controller listens for mistakes. Between countries they speak English, with fixed phrases, and spell letters with words: Alfa, Bravo, Charlie.
+1p28kxg	What the controller sees
+y72kdv	A turning radar antenna asks: who is there? The transponder in the aircraft answers with a code and its height. On the screen every aircraft gets a label with its name, its height in hundreds of feet and its speed in knots. 080 means 8,000 feet.
+dqza38	Keeping them apart
+udvs91	Two aircraft must be far enough apart in height or to the side. Usually that is at least 1,000 feet, or 300 m, up or down. Otherwise it is often 5 nautical miles, about 9 km, to the side. If their paths would cross too closely, the controller turns one of them.
+ovcjuf	Lining up to land
+45qnmc	Near a busy airport the approach controller turns aircraft from all sides into one line for the runway, often 3 nautical miles or more apart. Behind a large aircraft the gap is bigger, because of the swirling air it leaves. If it gets too busy, aircraft fly ovals and wait their turn.
+tzbgsn	Ground speed on the approach
+1s7i4wy	V g equals V minus W
+drrjn3	Aircraft land into the wind. A headwind W lowers the speed over the ground, but not the airspeed.
+18cvyy	Time between two landings
+ykaxzn	t equals d divided by V g
+l754un	With both aircraft at the same speed. In strong headwinds the same distance takes longer, so fewer aircraft can land.
+qstynf	Landings per hour on one runway
+e8ur71	N equals 3600 divided by t
+1b88k5l	t is in seconds. This is the best case, with every gap exactly right.
+wroph7	Distance measured by radar
+110komf	r equals c times delta t divided by two
+gh1js6	The signal goes there and back, so the distance is half of the way it travels. The short, fixed delay in the transponder is taken off first.
+1u4g1m7	How far the radio reaches
+1ixwwex	D is about 1.23 times the square root of h
+xyvuk5	D is in nautical miles and h in feet, for an antenna near the ground. These radio waves travel almost in straight lines, so the curve of the Earth sets the limit.
+197fw1h	Headwind
+hlaptq	Distance between two aircraft
+1x3e5og	Landings per hour
+1fsjcpu	per hour
+3x4i5l	Distance from the radar
+1hbczml	Speed of light
+eu0v3z	Time until the answer arrives
+535r95	Reach of the radio
+3n2o4y	Height of the aircraft
+wo531n	The distances are not the same everywhere. They depend on the airspace, on the radar and on the rules of the country: 5 nautical miles is common on the way, 3 near airports, and over oceans without radar it can be much more. Above 29,000 feet 2,000 feet of height used to be needed, because altimeters are less exact in thin air. Aircraft with better altimeters may now use 1,000 feet up to 41,000 feet.
+1xq1fd4	Worked example: landings with 4 nautical miles between them
+n4x8xi	The aircraft fly at 140 kt into a headwind of 20 kt, so their ground speed is 120 kt, or 2 nautical miles a minute.
+1nd553x	4 ÷ 120 = 0.0333 hours = 120 seconds between two landings.
+bhwjzi	3600 ÷ 120 = 30 landings per hour. Without wind it would be 35.
+jweffy	Radar: for an aircraft 100 km away the signal needs 2 × 100,000 ÷ 300,000,000 ≈ 0.00067 s there and back.
+1xhawfe	Radio: at 35,000 ft it reaches about 1.23 × √35,000 ≈ 230 nautical miles, or 426 km.
+1gffm1b	All aircraft are at the same speed and the gaps are exactly right. The values start at the worked example.
+1uqha4l	Without wind it would be {n} landings per hour.
+1inanj2	SKYbrary: How air traffic control works
+zxjnq9	who looks after which part of a flight
+16j985b	SKYbrary: Read-back or hear-back
+1uidf5z	repeating instructions
+ws5nih	SKYbrary: Secondary surveillance radar
+1edcp1g	the question and the answer
+7s9p1c	SKYbrary: Separation standards
+6c2crp	distances in height
+3l6icb	FAA: Radar separation (JO 7110.65, section 5-5)
+nlw92n	3 and 5 miles, and more behind large aircraft
+ogctwk	Who decides when an aircraft may enter the runway?
+ubbgjp	The tower.
+1ny4cot	The ground controller.
+1297pap	The passengers.
+qtihxp	Area control.
+pi6b5q	The ground controller guides aircraft on the taxiways. The runway belongs to the tower.
+1y7lu96	Why does the pilot repeat an instruction?
+w6o1rm	So that the controller can hear whether it was understood correctly.
+qhf4n5	To practise English.
+1tc96rj	So that the passengers can hear it.
+xymg3k	Because the radio only works one way.
+1asvz9h	A wrong height or a wrong runway can be put right at once.
+7bhh30	A label on the radar screen says 350. How high is the aircraft?
+1gbg35n	35,000 feet.
+wq621	350 feet.
+1v7ct27	3,500 feet.
+1dzki8l	350,000 feet.
+160feo7	The height is shown in hundreds of feet, so add two zeros.
+15x3tes	Two aircraft cross exactly one above the other. When is that all right?
+p20m3g	When there are at least 1,000 feet between them.
+1lcklxh	Never.
+178v8xz	Only when they fly equally fast.
+1iga8en	Only when they can see each other.
+1u75gge	Enough distance in height or to the side: one of the two is enough.
+1yvb7oz	Why is the gap behind a large aircraft bigger?
+fpdkmv	It leaves strong swirls in the air.
+15wi7n7	It lands more slowly.
+1m3oa59	Its radio is louder.
+1e63fa0	It needs two runways.
+kqtwd5	The swirls behind the wing tips could roll a smaller aircraft, so it stays further back.
 ve6dmp	Inside a jet engine
 19v708b	Suck
 1m84ri6	A jet engine works in four strokes: suck, squeeze, bang, blow. First the big fan at the front draws in a huge amount of air, more than a tonne every second on a large engine at take-off.
@@ -1143,7 +1231,6 @@ zwxh29	V two equals V one times the square root of m two divided by m one
 1s7vpfd	A heavier glider has the same best glide ratio, only at a higher speed. It also sinks faster and needs wider circles, so it climbs worse in a thermal.
 ulld4y	Sink rate through the air
 pa4ize	Speed of the air upwards
-197fw1h	Headwind
 1gato7z	The polar curve, in words: every glider has a curve that shows how fast it sinks at each speed. The least sink comes at a low speed, just above the stall; the best glide comes at a somewhat higher speed. Faster than that, the drag grows quickly and the glide gets steeper. Pilots circle near the first speed and travel at the second or faster.
 3ogtow	Worked example: a two-seat training glider, 600 kg, best glide 34 at 90 km/h
 1c17drm	90 km/h is 25 m/s, so it sinks at 25 ÷ 34 ≈ 0.74 m/s. Its weight is 5,886 N, so the drag is only about 173 N.
@@ -1375,6 +1462,31 @@ zmg5jl	Track: where it really goes
 1i6rk3n	Inertial: gyros feel every move
 12sxtvs	Localizer: left and right
 1lgcoic	Glide slope: about 3 degrees
+1qwiu8u	Ground
+1xia3gi	Tower
+1tvf74p	Approach
+lt9bch	Area control
+1cap0xi	Always in touch by radio
+al359t	Ground: the taxiways
+1kz3zq5	Tower: the runway
+u6zxom	Holding point
+md358o	First the landing, then the take-off
+w72hhq	Pebble 25
+lds16l	Climb to 8,000 feet
+ytzpe9	Climbing to 8,000 feet
+1tb0hlc	Correct!
+1jqi502	The radio alphabet
+ui8ily	The radar asks
+1mkswr1	The transponder answers
+19mk6fc	Name, height, speed
+h120g3	One above the other
+1lhzfyy	To the side, seen from above
+1jkutv3	1,000 ft (300 m)
+1owixkx	5 nautical miles (9 km)
+m9m3p1	One of the two is enough
+r9nzla	Waiting in an oval
+xnuaa	A bigger gap behind a large aircraft
+nv3fdd	Runway
 3715hu	Fan
 czbvr0	Compressor
 ozcb88	Combustion chamber
@@ -1620,7 +1732,6 @@ dp7pq5	Throttle
 e6l5x2	Calm
 95ckws	Track
 198vl9y	Runway {d} km ahead: the 3° glide path is at {m} m ({f} ft)
-nv3fdd	Runway
 ikr0w0	Up
 1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
 j4z771	Pause
@@ -1678,7 +1789,6 @@ x4rnxl	Which aircraft?
 t19wic	From above
 wrxa2m	Front or rear?
 1m9dbiq	Why and how
-1tb0hlc	Correct!
 lhrdqo	Not quite
 1h2dlx	Choose a lesson
 14vr5xw	With numbers: on
@@ -2222,6 +2332,13 @@ cqk93z	Faster than sound, above Mach 1, about 1,200 km/h near the ground and abo
 4260o5	A very thin layer in which air is suddenly squeezed, warmed and slowed down. It forms where something moves through the air faster than sound.
 12sqyxe	Sonic boom
 1cippb7	The bang you hear when the shock waves of a supersonic aircraft pass over you. It follows the aircraft along its whole supersonic flight, and often sounds like two bangs close together.
+1df6fv2	The controllers on the ground who guide aircraft by radio and keep them safely apart, at the airport and in the air.
+1a48pug	Callsign
+1fquuh8	The name of a flight on the radio, often the name of the airline and a number. No two flights in the same area should have the same one.
+127ef3p	Separation
+8oqfxh	The smallest distance that controllers keep between two aircraft, in height or to the side.
+1cdp84q	Holding pattern
+1pv1zp3	An oval path that an aircraft flies again and again while it waits for its turn to land.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

@@ -3078,3 +3078,120 @@ x8kfdv	Nachbrenner an: durch Mach 1
 4260o5	Eine sehr dünne Schicht, in der Luft schlagartig zusammengedrückt, erwärmt und gebremst wird. Sie entsteht, wo sich etwas schneller als der Schall durch die Luft bewegt.
 12sqyxe	Überschallknall
 1cippb7	Der Knall, den du hörst, wenn die Stoßwellen eines Überschallflugzeugs über dich hinwegziehen. Er folgt dem Flugzeug auf dem ganzen Überschallflug und klingt oft wie zwei Knalle kurz hintereinander.
+np2d04	Flugzeuge landen nacheinander, {d} Seemeilen voneinander entfernt, mit einer Geschwindigkeit über Grund von 120 kt. Wie viel Zeit liegt zwischen zwei Landungen?
+1snrbbe	120 kt sind 2 Seemeilen pro Minute, jede Seemeile dauert also 30 Sekunden.
+tg82on	Flugsicherung
+a1oxgt	Ein Flug geht von Hand zu Hand
+11xrghv	Fluglotsen am Boden begleiten jedes Verkehrsflugzeug auf dem ganzen Weg. Jeder ist für ein Stück des Bodens oder des Himmels zuständig: Rollkontrolle, Turm, Anflug und Streckenkontrolle. Am Rand eines Stücks wechselt der Pilot die Funkfrequenz und begrüßt den nächsten Lotsen.
+1jftwqu	Rollkontrolle und Turm
+1t4jzw5	Der Rolllotse führt die Flugzeuge über die Rollwege. Die Piste gehört dem Turm. Vor der Piste hält jedes Flugzeug an einer Linie, dem Rollhalt. Es darf sie erst überqueren, wenn der Turm es erlaubt, zum Beispiel nachdem ein anderes Flugzeug gelandet ist.
+5jps1d	Sagen und wiederholen
+1o7atpb	Jeder Flug hat im Funk einen Namen: das Rufzeichen. Der Pilot wiederholt jede wichtige Anweisung, und der Lotse achtet auf Fehler. Zwischen den Ländern sprechen sie Englisch mit festen Redewendungen und buchstabieren mit Wörtern: Alfa, Bravo, Charlie.
+1p28kxg	Was der Lotse sieht
+y72kdv	Eine drehende Radarantenne fragt: Wer ist da? Der Transponder im Flugzeug antwortet mit einem Code und seiner Höhe. Auf dem Bildschirm bekommt jedes Flugzeug ein Etikett mit Namen, Höhe in Hundert Fuß und Geschwindigkeit in Knoten. 080 bedeutet 8.000 Fuß.
+dqza38	Auf Abstand halten
+udvs91	Zwei Flugzeuge müssen weit genug voneinander entfernt sein, in der Höhe oder zur Seite. In der Höhe sind das meist mindestens 1.000 Fuß, also 300 m. Sonst sind es oft 5 Seemeilen, etwa 9 km, zur Seite. Würden sich ihre Wege zu nah kreuzen, lässt der Lotse eines abdrehen.
+ovcjuf	Aufreihen zur Landung
+45qnmc	Nahe einem belebten Flughafen führt der Anfluglotse Flugzeuge aus allen Richtungen in eine Reihe zur Piste, oft mit 3 Seemeilen Abstand oder mehr. Hinter einem großen Flugzeug ist die Lücke größer, wegen der Luftwirbel, die es hinterlässt. Wird es zu voll, fliegen die Flugzeuge Ovale und warten, bis sie dran sind.
+tzbgsn	Geschwindigkeit über Grund im Anflug
+1s7i4wy	V g gleich V minus W
+drrjn3	Flugzeuge landen gegen den Wind. Ein Gegenwind W verringert die Geschwindigkeit über Grund, nicht aber die Fluggeschwindigkeit.
+18cvyy	Zeit zwischen zwei Landungen
+ykaxzn	t gleich d geteilt durch V g
+l754un	Wenn beide Flugzeuge gleich schnell sind. Bei starkem Gegenwind dauert dieselbe Strecke länger, es können also weniger Flugzeuge landen.
+qstynf	Landungen pro Stunde auf einer Piste
+e8ur71	N gleich 3600 geteilt durch t
+1b88k5l	t steht in Sekunden. Das ist der beste Fall, bei dem jede Lücke genau stimmt.
+wroph7	Mit Radar gemessene Entfernung
+110komf	r gleich c mal Delta t geteilt durch zwei
+gh1js6	Das Signal läuft hin und zurück, die Entfernung ist also die Hälfte des Weges. Die kurze, feste Verzögerung im Transponder wird vorher abgezogen.
+1u4g1m7	Wie weit der Funk reicht
+1ixwwex	D ist etwa 1,23 mal Wurzel aus h
+xyvuk5	D steht in Seemeilen und h in Fuß, für eine Antenne nahe am Boden. Diese Funkwellen laufen fast geradeaus, deshalb setzt die Erdkrümmung die Grenze.
+hlaptq	Abstand zwischen zwei Flugzeugen
+1x3e5og	Landungen pro Stunde
+1fsjcpu	pro Stunde
+3x4i5l	Entfernung vom Radar
+1hbczml	Lichtgeschwindigkeit
+eu0v3z	Zeit, bis die Antwort ankommt
+535r95	Reichweite des Funks
+3n2o4y	Höhe des Flugzeugs
+wo531n	Die Abstände sind nicht überall gleich. Sie hängen vom Luftraum, vom Radar und von den Regeln des Landes ab: Unterwegs sind 5 Seemeilen üblich, in Flughafennähe 3, und über Ozeanen ohne Radar kann es viel mehr sein. Über 29.000 Fuß waren früher 2.000 Fuß Höhenabstand nötig, weil Höhenmesser in dünner Luft ungenauer sind. Flugzeuge mit besseren Höhenmessern dürfen heute bis 41.000 Fuß mit 1.000 Fuß auskommen.
+1xq1fd4	Rechenbeispiel: Landungen mit 4 Seemeilen Abstand
+n4x8xi	Die Flugzeuge fliegen 140 kt bei 20 kt Gegenwind, ihre Geschwindigkeit über Grund ist also 120 kt oder 2 Seemeilen pro Minute.
+1nd553x	4 ÷ 120 = 0,0333 Stunden = 120 Sekunden zwischen zwei Landungen.
+bhwjzi	3600 ÷ 120 = 30 Landungen pro Stunde. Ohne Wind wären es 35.
+jweffy	Radar: Für ein Flugzeug in 100 km Entfernung braucht das Signal hin und zurück 2 × 100.000 ÷ 300.000.000 ≈ 0,00067 s.
+1xhawfe	Funk: In 35.000 ft Höhe reicht er etwa 1,23 × √35.000 ≈ 230 Seemeilen oder 426 km weit.
+1gffm1b	Alle Flugzeuge sind gleich schnell, und die Lücken stimmen genau. Die Werte beginnen beim Rechenbeispiel.
+1uqha4l	Ohne Wind wären es {n} Landungen pro Stunde.
+1inanj2	SKYbrary: Wie Flugsicherung funktioniert
+zxjnq9	wer für welchen Teil eines Flugs zuständig ist
+16j985b	SKYbrary: Zurücklesen und Mithören
+1uidf5z	das Wiederholen von Anweisungen
+ws5nih	SKYbrary: Sekundärradar
+1edcp1g	die Frage und die Antwort
+7s9p1c	SKYbrary: Staffelungsregeln
+6c2crp	Abstände in der Höhe
+3l6icb	FAA: Radarstaffelung (JO 7110.65, Abschnitt 5-5)
+nlw92n	3 und 5 Meilen, und mehr hinter großen Flugzeugen
+ogctwk	Wer entscheidet, wann ein Flugzeug auf die Piste darf?
+ubbgjp	Der Turm.
+1ny4cot	Der Rolllotse.
+1297pap	Die Passagiere.
+qtihxp	Die Streckenkontrolle.
+pi6b5q	Der Rolllotse führt die Flugzeuge auf den Rollwegen. Die Piste gehört dem Turm.
+1y7lu96	Warum wiederholt der Pilot eine Anweisung?
+w6o1rm	Damit der Lotse hört, ob sie richtig verstanden wurde.
+qhf4n5	Um Englisch zu üben.
+1tc96rj	Damit die Passagiere es hören.
+xymg3k	Weil der Funk nur in eine Richtung funktioniert.
+1asvz9h	Eine falsche Höhe oder eine falsche Piste lässt sich sofort berichtigen.
+7bhh30	Auf einem Etikett auf dem Radarschirm steht 350. Wie hoch ist das Flugzeug?
+1gbg35n	35.000 Fuß.
+wq621	350 Fuß.
+1v7ct27	3.500 Fuß.
+1dzki8l	350.000 Fuß.
+160feo7	Die Höhe steht in Hundert Fuß, also hänge zwei Nullen an.
+15x3tes	Zwei Flugzeuge kreuzen sich genau übereinander. Wann ist das in Ordnung?
+p20m3g	Wenn mindestens 1.000 Fuß dazwischenliegen.
+1lcklxh	Nie.
+178v8xz	Nur wenn sie gleich schnell fliegen.
+1iga8en	Nur wenn sie einander sehen können.
+1u75gge	Genug Abstand in der Höhe oder zur Seite: Eines von beiden reicht.
+1yvb7oz	Warum ist die Lücke hinter einem großen Flugzeug größer?
+fpdkmv	Es hinterlässt starke Wirbel in der Luft.
+15wi7n7	Es landet langsamer.
+1m3oa59	Sein Funkgerät ist lauter.
+1e63fa0	Es braucht zwei Pisten.
+kqtwd5	Die Wirbel hinter den Flügelspitzen könnten ein kleineres Flugzeug ins Rollen bringen, deshalb bleibt es weiter zurück.
+1qwiu8u	Boden
+1xia3gi	Turm
+1tvf74p	Anflug
+lt9bch	Streckenkontrolle
+1cap0xi	Immer über Funk in Kontakt
+al359t	Boden: die Rollwege
+1kz3zq5	Turm: die Piste
+u6zxom	Rollhalt
+md358o	Erst die Landung, dann der Start
+w72hhq	Pebble 25
+lds16l	Steigen Sie auf 8.000 Fuß
+ytzpe9	Steige auf 8.000 Fuß
+1jqi502	Das Funkalphabet
+ui8ily	Das Radar fragt
+1mkswr1	Der Transponder antwortet
+19mk6fc	Name, Höhe, Geschwindigkeit
+h120g3	Übereinander
+1lhzfyy	Zur Seite, von oben gesehen
+1jkutv3	1.000 ft (300 m)
+1owixkx	5 Seemeilen (9 km)
+m9m3p1	Eines von beiden reicht
+r9nzla	Warten im Oval
+xnuaa	Größere Lücke hinter einem großen Flugzeug
+1df6fv2	Die Lotsen am Boden, die Flugzeuge über Funk führen und sicher auf Abstand halten, am Flughafen und in der Luft.
+1a48pug	Rufzeichen
+1fquuh8	Der Name eines Flugs im Funk, oft der Name der Fluggesellschaft und eine Nummer. Zwei Flüge im selben Gebiet sollten nicht dasselbe haben.
+127ef3p	Staffelung
+8oqfxh	Der kleinste Abstand, den Lotsen zwischen zwei Flugzeugen einhalten, in der Höhe oder zur Seite.
+1cdp84q	Warteschleife
+1pv1zp3	Ein ovaler Weg, den ein Flugzeug immer wieder fliegt, während es darauf wartet, landen zu dürfen.

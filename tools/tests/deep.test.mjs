@@ -249,6 +249,12 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   near(r.x / 1000, 17.96, 0.01, 'boom behind the jet'); near(r.t, 33.8, 0.05, 'delay of the boom'); near(r.t0 - 273.15, 83.9, 0.1, 'stopped air °C');
   const s0 = calc('sonic'); has(s0.rows[2][1], '33.7', 'sonic calculator angle'); has(s0.rows[3][1], '18', 'sonic calculator distance'); has(s0.say, '34', 'sonic calculator delay'); }
 
+// Air traffic control: landings one after another
+{ const r = PHYS.landings(4, 140, 20);
+  near(r.g, 120, 1e-9, 'ground speed on the approach'); near(r.t, 120, 1e-9, 'seconds between landings'); near(r.n, 30, 1e-9, 'landings per hour'); near(PHYS.landings(4, 140, 0).n, 35, 1e-9, 'landings per hour without wind');
+  near(1.23 * Math.sqrt(35000), 230, 0.2, 'reach of the radio');
+  const a0 = calc('atc'); has(a0.rows[1][1], '120 s', 'atc calculator time'); has(a0.rows[2][1], '30.0', 'atc calculator landings'); has(a0.say, '35.0', 'atc calculator without wind'); }
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;
@@ -286,6 +292,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   const T = inLang('en').numQs(), right = (lid, word, p) => T.find((x) => x.lid === lid && Object.keys(x.draw(() => 1)).join() === Object.keys(p).join() && x.make(p).q.includes(word)).make(p).right;
   has(right('axes', 'load factor', { b: 60 }), '2.00', 'load factor at 60°');
   has(right('glider', 'glide', { h: 900, e: 40 }), '36 km', 'glide from 900 m at 40 to 1');
+  has(right('atc', 'Aircraft', { d: 4 }), '120 s', 'time between landings');
   has(right('sonic', 'Mach', { m: 2 }), '2,120 km/h', 'speed at Mach 2');
   has(right('seaplane', 'drag', { q: 500, v: 35 }), '17.5 kN', 'drag of scooping 500 kg/s at 35 m/s');
   has(right('nav', 'how high', { d: 3 }), '950 ft', 'height 3 NM out on 3°');
