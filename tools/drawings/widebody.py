@@ -85,7 +85,7 @@ def side():
     # near wing with its raked tip
     o += [poly([(612, 268), (360, 229), (326, 226), (452, 274)], WING, N, 1.3),
           '<path d="M606 267 L366 230" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.4"></path>',
-          light(330, 226, RED, 2.6)]
+          light(330, 226, GREEN, 2.6)]
     # pylon, engine and its exhaust
     o += [poly([(598, 260), (574, 250), (518, 252), (536, 262)], '#B9C3C9', N, 1.1),
           path('M600 256 C606 268 606 290 600 302 L548 300 C524 298 512 294 504 290 L504 266 C512 262 524 258 548 256 Z', NAC, N, 1.4),

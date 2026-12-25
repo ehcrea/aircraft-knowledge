@@ -74,7 +74,7 @@ def side():
     # the high wing end-on with the strut; cowling front, exhaust, spinner and the big propeller
     o += [poly([(646, 222), (654, 222), (692, 104), (684, 104)], WING, N, 1.1),
           path('M560 100 C590 88 650 82 700 82 C726 82 736 90 734 96 C732 104 700 106 670 106 C620 108 590 106 560 102 Z', WING, N, 1.3),
-          path('M564 101 L600 102', 'none', SURF, 3), light(726, 92, RED, 2.6),
+          path('M564 101 L600 102', 'none', SURF, 3), light(726, 92, GREEN, 2.6),
           f'<ellipse cx="910" cy="170" rx="6" ry="34" fill="#E2E6E3" stroke="{N}" stroke-width="1"></ellipse>',
           path('M846 208 L852 220 L860 220 L856 207 Z', GREY, N, .9),
           f'<ellipse cx="922" cy="170" rx="7" ry="102" fill="#8E9CA5" fill-opacity=".22"></ellipse>',
