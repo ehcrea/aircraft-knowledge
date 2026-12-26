@@ -9,7 +9,9 @@ too slowly; the rotor stores more spin (J 6,000); and with the help on, raising 
 touchdown needs. **For session 3:** the lever's middle (hold the height) is hard to find with keys, so give it a notch or let it spring back; hide
 the flaps and the angle-of-attack gauge; words for the `h…` hints, `blade` and `tip`; a button for the help (`C.raw`) and one for the engines (`C.off`). Earlier the same day the user chose the T625 GÖKBEY as the model for it: see the next section.
 
-**Session 3, 2026-12-26:** built. The helicopter is in the aircraft list, with its own display (power, rotor, slide line), a lever that springs back to the height hold, hints, three exercises with "Show me", links from the lesson and the anatomy page, and all four languages. Next: session 4, the GÖKBEY anatomy page.
+**Session 3, 2026-12-26:** built. The helicopter is in the aircraft list, with its own display (power, rotor, slide line), a lever that springs back to the height hold, hints, three exercises with "Show me", links from the lesson and the anatomy page, and all four languages. Shipped the same day (PR #86).
+
+**Session 4, 2026-12-26:** built on branch `gokbey`: the GÖKBEY page in Aircraft anatomy (`tools/drawings/gokbey.py`, `gokbey()` in model3d.js), 27 parts in four views and 3D, all four languages. All four sessions are done.
 
 ## The pattern: T625 GÖKBEY
 

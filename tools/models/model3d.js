@@ -379,6 +379,7 @@ const H3D = (() => {
     const xa = (st, pts, sg) => soften(st, onHull(st, pts, sg).filter((q, i, l) => { const a = l[(i + l.length - 1) % l.length], b = l[(i + 1) % l.length]; return Math.abs((q[0] - a[0]) * (b[1] - q[1]) - (b[0] - q[0]) * (q[1] - a[1])) > 0.02; }), 5);
     for (const [n, pts, out, co] of S.panels || []) if (!co) for (const sg of [1, -1]) pane(F, n, xa(F, pts, sg));
     for (const [n, x0, x1, a0, a1] of S.screen ? (Array.isArray(S.screen[0]) ? S.screen : [S.screen]) : []) pane(F, n, soften(F, [0, 1, 2, 3, 4, 5, 6].map((i) => [x0, lerp(a0, a1, i / 6)]).concat([6, 5, 4, 3, 2, 1, 0].map((i) => [x1, lerp(a0, a1, i / 6)])), 3));
+    for (const [n, q] of S.shield || []) { pane(F, n, soften(F, q, 3)); pane(F, n, soften(F, q.map(([x, a]) => [x, PI - a]), 3)); }
     // a pane given as [x, angle] points on the left side, front to back over the top (a glider's canopy)
     if (S.canopy) pane(F, S.canopy.n, soften(F, S.canopy.pts.concat(S.canopy.pts.slice().reverse().map(([x, a]) => [x, PI - a])), 3), 1.4);
     hull(F, 72, (x, a, k) => {
@@ -544,7 +545,7 @@ const H3D = (() => {
     for (const sg of S.fin.z ? [1, -1] : [1]) {
       const z = (S.fin.z || 0) * sg, t = (S.fin.tilt || 0) * sg;
       const pl = (pts, hw, o) => (t ? lean(pts, z, hw, o, t) : plate(pts, z, hw, o));
-      pl(S.fin.fin, S.fin.hw, { n: p.fin, co: S.fin.co });
+      if (S.fin.fin) pl(S.fin.fin, S.fin.hw, { n: p.fin, co: S.fin.co });
       if (S.fin.rud) pl(S.fin.rud, S.fin.hw * 0.7, { n: p.rud, co: S.fin.rco });
     }
     if (S.fin.boot) plate(S.fin.boot, 0, S.fin.hw + 0.6, { n: S.fin.bootN, co: DARK, host: p.fin });
@@ -2233,7 +2234,169 @@ const H3D = (() => {
     });
   }
 
-  const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, bizjet, freighter, fighter, hurkus, trainer, glider, floatplane, waterbomber, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
+  // the utility helicopter: GÖKBEY, from the same table as its drawings (gokbey.py) and the helicopter in Let's fly!: metres from
+  // the main rotor's axis (x forward, y up, z to the right), 54 units to the metre. A squarish body with big windows, two
+  // engines under a hump on the roof, five blades, wheels, and a fin that leans back and carries the tail rotor. No markings.
+  function gokbey() {
+    const U = 54, X = (x) => 572 + U * x, Y = (y) => 221.5 - U * y, V = ([x, y, z]) => [X(x), Y(y), U * (z || 0)], P2 = (l) => l.map(([x, y]) => [X(x), Y(y)]);
+    const ST = [[-7.5, 0.84, 0.52, 0.1], [-7.2, 0.86, 0.46, 0.17], [-6.2, 0.88, 0.34, 0.24], [-5, 0.92, 0.16, 0.32], [-4, 0.98, -0.12, 0.45], [-3.2, 1.05, -0.5, 0.68], [-2.5, 1.12, -0.88, 0.94], [-1.8, 1.18, -1.12, 1.12], [-1, 1.2, -1.22, 1.2],
+      [1.4, 1.2, -1.25, 1.2], [2.2, 1.14, -1.24, 1.18], [2.9, 0.98, -1.2, 1.12], [3.5, 0.7, -1.13, 1.01], [4.1, 0.3, -1.03, 0.84], [4.6, -0.04, -0.93, 0.62], [4.95, -0.26, -0.82, 0.38], [5.12, -0.4, -0.7, 0.18], [5.18, -0.5, -0.6, 0.05]];
+    // a smooth line through rows [x, a, b...], without overshooting between them
+    const row = (T) => (x) => { let i = 1; while (i < T.length - 1 && T[i][0] < x) i++; const a = T[i - 1], b = T[i], q = T[Math.max(0, i - 2)], n = T[Math.min(T.length - 1, i + 1)], h = b[0] - a[0], u = Math.max(0, Math.min(1, (x - a[0]) / h)), v = u * u, w = v * u;
+      return a.slice(1).map((_, j) => { const k = j + 1, s = (b[k] - a[k]) / h, lim = (m) => Math.sign(s) * Math.min(Math.abs(m), 3 * Math.abs(s)), sa = a === q ? s : lim(((a[k] - q[k]) / (a[0] - q[0]) + s) / 2), sb = b === n ? s : lim(((n[k] - b[k]) / (n[0] - b[0]) + s) / 2); return (2 * w - 3 * v + 1) * a[k] + (w - 2 * v + u) * h * sa + (3 * v - 2 * w) * b[k] + (w - v) * h * sb; }); };
+    const E = 0.86, pw = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e || E), body = row(ST);
+    // half the body's width at a height, and its roof at a distance from the middle (metres)
+    const half = (x, y) => { const [t, b, w] = body(x), s = Math.min(1, Math.abs((2 * y - t - b) / (t - b))); return w * Math.pow(1 - Math.pow(s, 2 / E), E / 2); };
+    const roof = (x, z) => { const [t, b, w] = body(x), s = Math.min(1, Math.abs(z / w)); return (t + b) / 2 + (t - b) / 2 * Math.pow(1 - Math.pow(s, 2 / E), E / 2); };
+    // a window with rounded corners between four corners: front bottom, front top, back top, back bottom
+    const pane = (C, m) => Array.from({ length: m || 28 }, (_, j) => { const a = j / (m || 28) * 2 * PI, e = (v) => 0.5 + 0.5 * pw(v, 0.36), u = e(Math.cos(a)), v = e(Math.sin(a)); return [0, 1].map((k) => u * (1 - v) * C[0][k] + u * v * C[1][k] + (1 - u) * v * C[2][k] + (1 - u) * (1 - v) * C[3][k]); });
+    const BODY = '#F6F5F0', LOW = '#AEBAC1', BLADE = '#3A444C', YEL = '#E2B33C', TIP = '#E07B2A', PIPE = '#8A9197', FINC = '#2C5068', CAB = '#E9ECEE', FL = -0.78;
+    const WIN = [[[1.62, -0.2], [1.62, 0.74], [0.76, 0.75], [0.76, -0.2]], [[0.44, -0.2], [0.44, 0.75], [-0.42, 0.75], [-0.42, -0.2]], [[-0.92, -0.2], [-0.92, 0.74], [-1.74, 0.7], [-1.74, -0.16]]];
+    const belly = row([[-7.6, 0.56], [-5.4, 0.42], [-4, 0.1], [-3, -0.36], [-2, -0.58], [0, -0.58], [5.3, -0.58]]);
+    return aircraft({
+      p: { radome: 18, cabin: 12, fus: 18, pitot: 25, fin: 22, ant: 26 }, skin: BODY, skin2: LOW, sect: (x, s) => Math.pow(Math.max(0, 1 - Math.pow(Math.abs(s), 2 / E)), E / 2),
+      // the lines of the skin: some from the middle of the belly to the colour's edge, the others from there to the roof
+      grid: (x, k) => { const q = Math.floor(k / 72) * 2 * PI, j = ((k % 72) + 72) % 72, [t, b] = body((x - 572) / U), c = Math.max(-0.96, Math.min(0.96, (belly((x - 572) / U)[0] - (t + b) / 2) / ((t - b) / 2))), a = Math.asin(c), right = j <= 18 || j > 54, d = right ? (j > 54 ? j - 72 : j) : 36 - j;
+        const g = d <= -8 ? -PI / 2 + (a + PI / 2) * (d + 18) / 10 : a + (PI / 2 - a) * (d + 8) / 26; return q + (right ? (j > 54 ? 2 * PI + g : g) : PI - g); },
+      low: (k) => k >= 26 + 18 && k < 72 - 8,
+      fus: Array.from({ length: 61 }, (_, i) => (i < 40 ? -7.5 + i * 0.25 : 2.5 + (i - 40) * 0.134)).filter((x) => x < 5.1).concat([5.12, 5.15, 5.17, 5.18]).map((x) => { const [t, b, w] = body(x); return [X(x), Y(t), Y(b), U * w]; }),
+      hw: 65, radome: 9999, cut: [X(-2.3), 9999], noDoors: true, doors: [], decks: [], boxes: [], gear: [],
+      panels: [[8, P2(pane([[3.36, -0.28], [2.66, 0.56], [2.18, 0.72], [2.18, -0.28]]))], [9, P2(pane([[4.5, -0.66], [4.42, -0.42], [3.82, -0.42], [3.86, -0.72]]))], [14, P2(pane(WIN[0]))], [14, P2(pane(WIN[1]))], [13, P2(pane(WIN[2]))]].map(([n, q]) => [n, q, 0.9]),
+      fin: {},
+      // the tailplane, across the boom
+      stab: { st: [[0, X(-5.3), X(-6.2), Y(0.68), 2.9], [U * 0.9, X(-5.42), X(-6.2), Y(0.7), 2.5], [U * 1.66, X(-5.52), X(-6.2), Y(0.72), 2]], br: [20], tip: { n: 23, co: WINGC }, part: (z, u, up) => ({ n: 23, co: up ? WINGC : WINGL, nl: true }) },
+      lights: [[27, X(-3.3), Y(1.24), 0, RED], [27, X(-0.1), Y(-1.28), 0, RED], [27, X(-5.47), Y(0.72), U * 1.77, GREEN, 24], [27, X(-5.47), Y(0.72), -U * 1.77, RED, 24], [27, X(-8.76), Y(2.44), 0, WHITE, 22]],
+      ant: [P2([[-4.5, 0.9], [-4.66, 1.24], [-4.76, 1.24], [-4.72, 0.88]]), P2([[0.5, -1.22], [0.4, -1.42], [0.28, -1.42], [0.28, -1.22]])],
+      extra: ({ A, box, rod, wheel, onLoft, F, band }) => {
+        const o = (n, co, m) => ({ n, co, nl: true, m }); let sm = 9600;
+        // a surface through rings of points (metres), closed round (wrap) or open; at(i): a point on its inner side
+        const skin = (G, q, at, wrap, skip) => { const s = ++sm, m = G[0].length; for (let i = 1; i < G.length; i++) for (let k = 0; k < (wrap ? m : m - 1); k++) { const j = (k + 1) % m, f = typeof q === 'function' ? q(i - 1, k) : q; if (!f || (skip && skip(i, k))) continue; const r = [G[i - 1][k], G[i][k], G[i][j], G[i - 1][j]].map(V); A(r, Object.assign({ ref: V(at(i)), sm: s }, f)); } };
+        const lid = (R, at, q) => A(R.map(V), Object.assign({ ref: V(at) }, q));
+        const tube = (pts, r, q, m) => { m = m || 20; const rr = (i) => (Array.isArray(r) ? r[i] : r), G = pts.map((c, i) => { const d = norm(sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), u = norm(cross(d, Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), v = cross(d, u); return Array.from({ length: m }, (_, k) => { const a = k / m * 2 * PI; return c.map((w, j) => w + rr(i) * (Math.cos(a) * u[j] + Math.sin(a) * v[j])); }); });
+          skin(G, q, (i) => pts[i].map((w, j) => (w + pts[i - 1][j]) / 2), true); lid(G[0], pts[1], q); lid(G[G.length - 1], pts[pts.length - 2], q); };
+        const bx = (x0, x1, y0, y1, z0, z1, q) => box(X(x0), X(x1), Y(y1), Y(y0), U * Math.min(z0, z1), U * Math.max(z0, z1), q);
+        // a block whose edges are rounded: a cushion. c: its middle, h: half its size, lean: how far its top leans aft
+        const soft = (c, h, q, lean) => { const G = [0, 0.1, 0.3, 0.7, 0.9, 1].map((f) => { const k = [0.55, 0.88, 1, 1, 0.88, 0.55][[0, 0.1, 0.3, 0.7, 0.9, 1].indexOf(f)]; return Array.from({ length: 20 }, (_, j) => { const a = j / 10 * PI, y = c[1] - h[1] + 2 * h[1] * f; return [c[0] + h[0] * k * pw(Math.cos(a), 0.5) - (lean || 0) * f, y, c[2] + h[2] * (1 - (1 - k) * 0.35) * pw(Math.sin(a), 0.5)]; }); });
+          skin(G, q, () => [c[0] - (lean || 0) / 2, c[1], c[2]], true); lid(G[0], c, q); lid(G[5], [c[0] - (lean || 0), c[1], c[2]], q); };
+
+        // ---- the engines' housing: a hump that rises out of the roof, so that its foot meets the skin all the way round
+        const cow = row([[-3.7, 1.04, 0.2], [-3.3, 1.2, 0.42], [-2.6, 1.46, 0.72], [-1.7, 1.72, 0.92], [-0.6, 1.84, 0.98], [0.5, 1.82, 0.95], [1.2, 1.66, 0.86], [1.8, 1.42, 0.66], [2.15, 1.24, 0.4], [2.28, 1.14, 0.15]]);
+        const hump = (x, a, out) => { const [t, w] = cow(x), z = w * pw(Math.cos(a), 0.8), r = roof(x, z), h = Math.max(0.01, t - body(x)[0]), s = Math.sin(a); return [x, r - 0.02 + h * Math.pow(Math.max(0, s), 0.7) + (out || 0) * Math.max(0.3, s), z + (out || 0) * Math.cos(a)]; };
+        const HX = Array.from({ length: 50 }, (_, i) => -3.7 + 5.98 * i / 49), HA = Array.from({ length: 33 }, (_, k) => PI * (0.5 - 0.5 * Math.cos(k / 32 * PI)));
+        skin(HX.map((x) => HA.map((a) => hump(x, a))), (i, k) => ({ n: 18, co: BODY, ci: IN, m: MAT.skin, nl: true, tag: k < 16 && HX[i] > -3.65 ? 1 : 0, cut: k < 16 }), (i) => [HX[i], 0.9, 0]);
+        // the roof under it, which stays when the skin is taken off: the deck the engines stand on
+        skin([-2.3, -1.6, -0.8, 0, 0.8, 1.5].map((x) => Array.from({ length: 13 }, (_, k) => { const z = -0.86 + 1.72 * k / 12; return [x, roof(x, z) - 0.025, z]; })), o(18, '#B9C3C8', MAT.matte), (i) => [0, 0.4, 0]);
+        // the frames of the body, seen when the skin is off: hoops from the floor over the roof
+        for (const x of [-1.95, -0.66, 0.6, 1.9]) { const f = (r) => Array.from({ length: 29 }, (_, k) => { const [t, b, w] = body(x), a0 = Math.asin(Math.max(-1, pw((2 * FL - t - b) / (t - b), 1 / E))), a = a0 + (PI - 2 * a0) * k / 28; return [(t + b) / 2 + ((t - b) / 2 - r) * pw(Math.sin(a)), (w - r) * pw(Math.cos(a))]; });
+          const O = f(0.075), N1 = f(0.13); for (const [p0, q0, inn] of [[O, O, 0], [N1, N1, 1]]) skin([-0.03, 0.03].map((d) => p0.map(([y, z]) => [x + d, y, z])), o(12, '#9AA7AF', MAT.matte), () => (inn ? [x, 2.4, 0] : [x, 0, 0]));
+          for (const d of [-0.03, 0.03]) for (let k = 1; k < 29; k++) A([O[k - 1], O[k], N1[k], N1[k - 1]].map(([y, z]) => V([x + d, y, z])), Object.assign({ ref: V([x, O[k][0], O[k][1]]) }, o(12, '#9AA7AF', MAT.matte))); }
+
+        for (const s of [1, -1]) {
+          const near = s > 0 ? 1 : 0, on = (x, y, out) => { const q = onLoft(F, 0, X(x), Y(y), s, 0); return [x, y, s * (half(x, y) + (out || 0))]; };
+          // the windscreen's frame is in S.screen; the doors: a dark gap round each, the rail the wide one slides on, the handles
+          const gap = (pts, n, w) => { const L = []; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.07)); for (let k = 0; k < m; k++) L.push([lerp(a[0], b[0], k / m), lerp(a[1], b[1], k / m)]); } L.push(pts[pts.length - 1]);
+            for (let i = 1; i < L.length; i++) { const [a, b] = [L[i - 1], L[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d * w, ny = (b[0] - a[0]) / d * w; A([[a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny], [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]].map(([x, y]) => V(on(x, y, 0.006))), Object.assign({ ref: V([a[0], a[1], 0]), tag: near }, o(n, '#6F7C85', MAT.matte))); } };
+          { const q = pane([[1.84, -1.02], [1.84, 0.92], [-0.64, 0.92], [-0.64, -1.02]], 60); gap(q.concat([q[0]]), 14, 0.011); }
+          gap([[3.66, -0.36], [3.58, -0.98], [1.98, -1.02], [1.98, 0.84], [2.62, 0.78], [2.78, 0.68], [3.66, -0.36]], 8, 0.011);
+          tube(Array.from({ length: 12 }, (_, i) => on(-0.7 - 1.9 * i / 11, 1 - 0.1 * i / 11, 0.012)), 0.02, Object.assign({ tag: near }, o(14, LIP)), 10);
+          for (const [x0, n] of [[2.14, 8], [1.4, 14]]) tube([on(x0, -0.55, 0.03), on(x0 + 0.26, -0.55, 0.03)], 0.02, Object.assign({ tag: near }, o(n, DARK)), 10);
+          // ---- the air intake: an oval mouth on the front of the housing, dark inside a bright lip
+          { const f = (r, a, out) => { const x = 1.52 + 0.33 * r * Math.cos(a), t = 0.86 + 0.34 * r * Math.sin(a), q = hump(x, t, out); return [q[0], q[1], s * q[2]]; }, ring = (r, out) => Array.from({ length: 36 }, (_, k) => f(r, k / 18 * PI, out)), t = Object.assign({ tag: near }, o(6, LIP));
+            skin([ring(1.12, 0.002), ring(1.08, 0.035), ring(0.98, 0.045), ring(0.9, 0.03)], t, () => [0.6, 1, 0], true); skin([ring(0.9, 0.03), ring(0.5, 0.012), ring(0.01, 0.012)], Object.assign({ tag: near }, o(6, '#161D22', MAT.matte)), () => [0.6, 1, 0], true); }
+          for (let k = 0; k < 5; k++) { const q = [0.75, 0.9, 1.05, 1.2].map((a) => { const h = hump(-0.82 - k * 0.13, a, 0.012); return [h[0], h[1], s * h[2]]; }); tube(q, 0.014, Object.assign({ tag: near }, o(18, '#5A6670')), 6); }
+          // ---- the exhaust: a pipe that bends outward, dark inside
+          { const q = [[-1.5, 1.42, 0.56], [-1.8, 1.44, 0.66], [-2.1, 1.47, 0.78], [-2.36, 1.51, 0.92], [-2.56, 1.55, 1.05]].map(([x, y, z]) => [x, y, s * z]); tube(q, [0.17, 0.19, 0.19, 0.185, 0.18], o(7, PIPE), 28);
+            const e = q[4], d = norm(sub(e, q[3])), u = norm(cross(d, [0, 1, 0])), v = cross(d, u), c = (r, out) => Array.from({ length: 28 }, (_, k) => e.map((w, j) => w + d[j] * out + r * (Math.cos(k / 14 * PI) * u[j] + Math.sin(k / 14 * PI) * v[j]))); lid(c(0.15, 0.006), q[3], o(7, '#14181B', MAT.matte)); }
+          // ---- the engine under the housing: intake duct, compressor, burner and turbine, its shaft to the gearbox
+          { const z = 0.46 * s, T = (l, c, m) => tube(l.map(([x, y]) => [x, y || 1.42, z]), l.map((q) => q[2]), o(5, c, m), 24);
+            T([[-1.5, 1.42, 0.13], [-1.3, 1.42, 0.17], [-1.16, 1.42, 0.17]], '#A58A72'); T([[-1.16, 1.42, 0.19], [-0.92, 1.42, 0.19]], '#8E9CA5'); T([[-0.92, 1.42, 0.14], [-0.7, 1.42, 0.17], [-0.56, 1.42, 0.16]], '#6C7A84'); T([[-0.56, 1.42, 0.05], [-0.3, 1.42, 0.05]], LIP);
+            for (const x of [-1.17, -1.04, -0.92, -0.72]) T([[x - 0.012, 1.42, 0.205], [x + 0.012, 1.42, 0.205]], LIP); for (let i = 0; i < 6; i++) { const a = i / 3 * PI; tube([[-1.12, 1.42 + 0.21 * Math.sin(a), z + 0.21 * Math.cos(a)], [-0.76, 1.42 + 0.19 * Math.sin(a), z + 0.19 * Math.cos(a)]], 0.012, o(5, '#C98B3A'), 6); }
+            for (const x of [-1.2, -0.72]) tube([[x, 1.16, z], [x, 1.28, z]], 0.03, o(5, '#55636D'), 8); }
+          // ---- the main wheel: a smooth pod on the body's side, a leg out of it, an axle and a wheel
+          { const pod = row([[-2.95, -0.875, 0.015, 1.0], [-2.6, -0.88, 0.16, 1.02], [-1.9, -0.925, 0.24, 1.12], [-1.1, -0.94, 0.23, 1.14], [-0.5, -0.94, 0.12, 1.14], [-0.25, -0.94, 0.01, 1.14]]), PX = Array.from({ length: 25 }, (_, i) => -2.95 + 1.35 * (1 - Math.cos(i / 24 * PI)));
+            skin(PX.map((x) => { const [y, r, z] = pod(x); return Array.from({ length: 32 }, (_, k) => [x, y + r * Math.sin(k / 16 * PI), s * (z + r * Math.cos(k / 16 * PI))]); }), o(16, '#C2CBD0', MAT.skin), (i) => { const [y, , z] = pod(PX[i]); return [PX[i], y, s * z]; }, true); }
+          tube([[-1.7, -1.0, s * 1.22], [-1.7, -1.26, s * 1.24]], 0.07, o(16, LIP), 20); tube([[-1.7, -1.22, s * 1.24], [-1.7, -1.45, s * 1.26]], 0.045, o(16, '#D3DADE'), 20); tube([[-1.7, -1.45, s * 1.22], [-1.7, -1.45, s * 1.5]], 0.04, o(16, DARK), 16); tube([[-1.36, -1.04, s * 1.22], [-1.67, -1.36, s * 1.25]], 0.026, o(16, LIP), 10);
+          wheel(X(-1.7), Y(-1.45), U * s * 1.55, U * 0.3, U * 0.22, { n: 16, co: DARK });
+          wheel(X(3.5), Y(-1.53), U * s * 0.17, U * 0.22, U * 0.13, { n: 17, co: DARK });
+          // ---- the end plate, on the tip of the tailplane: a thin upright wing
+          up([[0.3, -5.74, -6.2, 0.02], [0.36, -5.62, -6.24, 0.035], [0.72, -5.5, -6.28, 0.042], [1.12, -5.72, -6.36, 0.035], [1.2, -5.86, -6.36, 0.012]], s * 1.72, (y) => o(24, y > 1 ? TIP : WINGC));
+          // ---- the small things: a tube that measures the airspeed, and the step under the pilots' door
+          tube([[4.42, -0.84, s * 0.42], [4.47, -0.95, s * 0.45], [4.54, -0.98, s * 0.46], [4.86, -0.98, s * 0.46]], 0.014, Object.assign({ tag: near }, o(25, LIP)), 10);
+          bx(2.3, 2.95, -1.36, -1.33, s * 0.95, s * 1.18, o(8, DARK)); for (const x of [2.38, 2.87]) tube([[x, -1.12, s * 0.86], [x, -1.34, s * 1.0]], 0.016, o(8, DARK), 8);
+        }
+        // an upright wing: rows [height, front edge, back edge, half thickness], rounded in front, thin behind
+        function up(rows, z, q) { const f = row(rows), y0 = rows[0][0], y1 = rows[rows.length - 1][0], YY = Array.from({ length: 25 }, (_, i) => lerp(y0, y1, i / 24)), th = (u) => 2.6 * (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4) * 2;
+          const G = YY.map((y) => { const [l, t, d] = f(y); return Array.from({ length: 28 }, (_, k) => { const u = (1 - Math.cos(k / 14 * PI)) / 2; return [l + (t - l) * u, y, z + (k < 14 ? 1 : -1) * d * th(u)]; }); });
+          skin(G, (i) => q((YY[i] + YY[i + 1]) / 2), (i) => { const [l, t] = f(YY[i]); return [l + (t - l) * 0.4, YY[i], z]; }, true); for (const [i, d] of [[0, 1], [24, -1]]) lid(G[i], [G[i][7][0], YY[i] + d, z], q(YY[i])); }
+        // ---- the front wheels' leg
+        tube([[3.5, -1.05, 0], [3.5, -1.34, 0]], 0.065, o(17, LIP), 20); tube([[3.5, -1.3, 0], [3.5, -1.53, 0]], 0.042, o(17, '#D3DADE'), 20); tube([[3.5, -1.53, -0.12], [3.5, -1.53, 0.12]], 0.035, o(17, DARK), 14); tube([[3.12, -1.1, 0], [3.47, -1.42, 0]], 0.026, o(17, LIP), 10);
+        // the landing light under the nose
+        tube([[4.2, -0.98, 0], [4.24, -1.06, 0]], [0.1, 0.085], o(27, '#F6E7B0', MAT.light), 24);
+        // ---- the fin: it leans back out of the end of the boom; the bumper under it
+        up([[0.58, -6.4, -7.48, 0.09], [0.85, -6.62, -7.74, 0.15], [1.4, -7.1, -8.12, 0.13], [2, -7.62, -8.48, 0.1], [2.42, -7.98, -8.72, 0.07], [2.5, -8.14, -8.74, 0.03]], 0, () => o(22, FINC));
+        tube([[-7.05, 0.5, 0], [-7.3, 0.12, 0], [-7.6, -0.3, 0]], 0.03, o(18, DARK), 10);
+        // the tail rotor's gearbox on the right side of the fin, and the shaft from the main gearbox: along the boom's back, then up the fin
+        tube([[-7.95, 1.75, 0.02], [-7.95, 1.75, 0.16], [-7.95, 1.75, 0.27], [-7.95, 1.75, 0.31]], [0.13, 0.13, 0.1, 0.05], o(21, '#8E9CA5'), 24); tube([[-7.95, 1.75, 0.3], [-7.95, 1.75, 0.38]], 0.035, o(21, DARK), 14);
+        tube([[-0.42, 1.33, 0], [-1.6, 1.26, 0], [-3.4, 1.075, 0], [-5, 0.945, 0], [-6.75, 0.9, 0]], 0.028, o(19, LIP), 12); for (const x of [-4, -4.9, -5.7, -6.4]) tube([[x - 0.04, body(x)[0] + 0.024, 0], [x + 0.04, body(x)[0] + 0.024, 0]], 0.05, o(19, '#8E9CA5'), 14);
+        // ---- the main gearbox, the mast, the swashplate and its rods
+        tube([[0.04, 1.16, 0], [0.04, 1.4, 0], [0.04, 1.52, 0], [0.02, 1.68, 0], [0, 1.8, 0]], [0.36, 0.38, 0.33, 0.24, 0.16], o(4, '#8E9CA5'), 32); tube([[0.04, 1.39, 0], [0.04, 1.43, 0]], 0.41, o(4, LIP), 32);
+        for (let i = 0; i < 12; i++) { const a = i / 6 * PI; tube([[0.04 + 0.385 * Math.cos(a), 1.43, 0.385 * Math.sin(a)], [0.04 + 0.385 * Math.cos(a), 1.455, 0.385 * Math.sin(a)]], 0.018, o(4, DARK), 6); }
+        tube([[0, 1.78, 0], [0, 1.9, 0]], [0.25, 0.2], o(2, '#8E9CA5'), 28); tube([[0, 1.86, 0], [0, 2.2, 0]], 0.085, o(2, LIP), 24);
+        tube([[0, 1.93, 0], [0, 1.975, 0]], 0.23, o(3, '#6C7A84'), 32); tube([[0, 1.985, 0], [0, 2.03, 0]], 0.25, o(3, LIP), 32); for (const a of [0.5, 2.6, 4.7]) tube([[0.2 * Math.cos(a), 1.74, 0.2 * Math.sin(a)], [0.2 * Math.cos(a), 1.94, 0.2 * Math.sin(a)]], 0.018, o(3, DARK), 8);
+        // ---- the main rotor: the hub, and five blades with a rounded front, a twist and a tip swept back
+        const turn = [V([0, 2.24, 0]), [0, 2.5, 0]], H = (n, co) => Object.assign({ turn }, o(n, co));
+        tube([[0, 2.14, 0], [0, 2.18, 0], [0, 2.3, 0], [0, 2.38, 0]], [0.2, 0.26, 0.24, 0.12], H(2, DARK), 32);
+        for (let b = 0; b < 5; b++) {
+          const f = b / 5 * 2 * PI + 0.3, c = Math.cos(f), s = Math.sin(f), Q = (r, u, y) => [r * c - u * s, 2.24 + 0.03 * r + (y || 0), r * s + u * c];
+          tube([0.18, 0.42, 0.74, 1].map((r) => Q(r, 0)), [0.075, 0.09, 0.08, 0.06], H(2, '#8E9CA5'), 18); tube([Q(0.24, 0.2, -0.24), Q(0.42, 0.19, -0.03)], 0.018, H(3, LIP), 8); tube([Q(0.42, 0.19, -0.03), Q(0.5, 0.06, 0)], 0.022, H(3, LIP), 8);
+          const B = row([[0.86, 0.08, -0.12, 0.05, 0.14], [1.15, 0.14, -0.28, 0.05, 0.13], [3.5, 0.14, -0.28, 0.045, 0.08], [6.05, 0.14, -0.28, 0.04, 0.03], [6.4, 0.05, -0.3, 0.03, 0.02], [6.6, -0.12, -0.32, 0.012, 0.02]]), RR = [0.86, 0.95, 1.05, 1.15, 1.6, 2.2, 2.9, 3.6, 4.3, 5, 5.6, 5.8, 6.05, 6.2, 6.3, 6.42, 6.52, 6.6];
+          const G = RR.map((r) => { const [l, t, d, w] = B(r); return Array.from({ length: 16 }, (_, k) => { const a = k / 8 * PI, u = (1 + Math.cos(a)) / 2, q = t + (l - t) * u; return Q(r, -q, d * Math.sin(a) * (0.35 + 0.65 * Math.sqrt(u)) + q * w); }); });
+          skin(G, (i) => H(1, RR[i] >= 5.8 && RR[i] < 6.2 ? YEL : BLADE), (i) => { const [l, t] = B(RR[i]); return Q(RR[i], -(l + t) / 2); }, true); lid(G[0], Q(1, 0), H(1, BLADE)); lid(G[G.length - 1], Q(6.4, 0.2), H(1, BLADE));
+        }
+        // ---- the tail rotor: four blades beside the fin
+        const tt = [V([-7.95, 1.75, 0.42]), [0, 0, 9]], HT = (n, co) => Object.assign({ turn: tt }, o(n, co)); tube([[-7.95, 1.75, 0.36], [-7.95, 1.75, 0.47], [-7.95, 1.75, 0.51]], [0.1, 0.1, 0.04], HT(20, DARK), 24);
+        for (let b = 0; b < 4; b++) {
+          const f = b / 2 * PI + 0.42, c = Math.cos(f), s = Math.sin(f), Q = (r, u, z) => [-7.95 + r * c - u * s, 1.75 + r * s + u * c, 0.42 + (z || 0)], B = row([[0.05, 0.035, -0.035, 0.03], [0.26, 0.045, -0.05, 0.026], [0.4, 0.09, -0.11, 0.02], [1.2, 0.09, -0.11, 0.012], [1.3, 0.05, -0.1, 0.005]]), RR = [0.05, 0.15, 0.26, 0.33, 0.4, 0.7, 1.0, 1.18, 1.25, 1.3];
+          const G = RR.map((r) => { const [l, t, d] = B(r); return Array.from({ length: 14 }, (_, k) => { const a = k / 7 * PI, q = (l + t) / 2 + (l - t) / 2 * Math.cos(a); return Q(r, q, d * Math.sin(a) + q * 0.2); }); });
+          skin(G, (i) => HT(20, RR[i] === 1.0 ? YEL : BLADE), (i) => Q(RR[i], -0.01), true); lid(G[RR.length - 1], Q(1, 0), HT(20, BLADE));
+        }
+
+        // ---- inside: one flat floor from the cockpit to the back of the cabin, the wall behind it, the tanks below
+        const FX = Array.from({ length: 22 }, (_, i) => -2.1 + 6 * i / 21); skin(FX.map((x) => { const w = half(x, FL) - 0.04; return [-w, -w / 2, 0, w / 2, w].map((z) => [x, FL, z]); }), (i) => Object.assign({ ci: IN }, o(FX[i] > 1.9 ? 8 : 12, FLOOR, MAT.matte)), (i) => [FX[i], -1.4, 0]);
+        { const [t, b, w] = body(-2.1), R = Array.from({ length: 41 }, (_, k) => { const a0 = Math.asin(pw((2 * FL - t - b) / (t - b), 1 / E)), a = a0 + (PI - 2 * a0) * k / 40; return [-2.1, (t + b) / 2 + ((t - b) / 2 - 0.03) * pw(Math.sin(a)), (w - 0.03) * pw(Math.cos(a))]; }); lid(R, [-3, 0, 0], Object.assign({ ci: IN }, o(12, '#A7B8C2', MAT.matte))); }
+        for (const [x0, x1] of [[-1.3, -0.38], [-0.32, 0.6], [0.66, 1.5]]) soft([(x0 + x1) / 2, -0.97, 0], [(x1 - x0) / 2, 0.14, 0.72], o(15, TANK));
+        // a seat: a frame on the floor, a cushion, a back that leans, a headrest and a harness; dir: 1 facing forward, -1 aft
+        const seat = (x, z, n, w, dir) => { const S1 = '#46606F', S2 = '#38505E', d = dir || 1; for (const k of [-1, 1]) { tube([[x - 0.18 * d, FL, z + k * w * 0.7], [x - 0.12 * d, FL + 0.32, z + k * w * 0.7]], 0.016, o(n, LIP), 8); tube([[x + 0.2 * d, FL, z + k * w * 0.7], [x + 0.14 * d, FL + 0.32, z + k * w * 0.7]], 0.016, o(n, LIP), 8); }
+          soft([x, FL + 0.38, z], [0.24, 0.07, w], o(n, S1, MAT.matte)); soft([x - 0.24 * d, FL + 0.74, z], [0.07, 0.34, w], o(n, S1, MAT.matte), 0.14 * d); soft([x - 0.38 * d, FL + 1.17, z], [0.05, 0.1, w * 0.62], o(n, S2, MAT.matte), 0.03 * d);
+          for (const k of [-1, 1]) tube([[x - 0.15 * d, FL + 0.48, z + k * w * 0.45], [x - 0.24 * d, FL + 0.8, z + k * w * 0.38], [x - 0.29 * d, FL + 1.04, z + k * w * 0.3]], 0.016, o(n, '#E9ECEE', MAT.matte), 6); };
+        // twelve places in the cabin: three rows of four
+        for (const x of [1.3, 0.3, -1.1]) for (const z of [-0.76, -0.26, 0.26, 0.76]) seat(x, z, 12, 0.21);
+        for (const z of [-0.5, 0.5]) {
+          seat(2.62, z, 8, 0.24);
+          // the cyclic between the pilot's knees and the collective at the left hand
+          tube([[3.1, FL, z], [3.08, FL + 0.2, z], [3.0, FL + 0.44, z], [3.02, FL + 0.56, z]], 0.016, o(10, DARK), 10); tube([[3.02, FL + 0.52, z], [3.04, FL + 0.66, z]], 0.028, o(10, '#22313C'), 12);
+          tube([[2.42, FL + 0.16, z - 0.32], [2.86, FL + 0.38, z - 0.32]], 0.018, o(10, DARK), 10); tube([[2.8, FL + 0.35, z - 0.32], [2.96, FL + 0.43, z - 0.32]], 0.03, o(10, '#22313C'), 12);
+          for (const k of [-0.11, 0.11]) bx(3.5, 3.56, FL + 0.06, FL + 0.22, z + k - 0.05, z + k + 0.05, o(8, '#2A3238'));
+        }
+        // the panel: a body under a rounded hood, two wide screens and the console between the seats
+        { const wp = (x, y, m) => Math.min(m, half(x, y) - 0.05), row1 = [[3.4, 0.1], [3.42, -0.42], [3.6, -0.5]]; skin(row1.map(([x, y]) => { const w = wp(3.62, y, 0.88); return [-w, 0, w].map((z) => [x, y, z]); }), o(11, '#48555F', MAT.matte), () => [3.9, 0, 0]);
+          skin([[3.36, 0.1], [3.3, 0.115], [3.31, 0.14], [3.42, 0.155], [3.66, 0.13], [3.86, 0.05]].map(([x, y]) => Array.from({ length: 13 }, (_, k) => { const u = k / 6 - 1, w = wp(x + 0.05, y, 0.92); return [x + 0.04 * (1 - u * u), y - 0.03 * u * u, u * w]; })), o(11, '#2A3238', MAT.matte), () => [3.6, -0.1, 0]);
+          for (const z of [-0.42, 0.42]) { const r = (z0, z1, y0, y1, d, co) => A([[3.4 - d, y0, z + z0], [3.4 - d, y0, z + z1], [3.4 - d, y1, z + z1], [3.4 - d, y1, z + z0]].map(V), Object.assign({ ref: V([4, y0, z]) }, o(11, co, MAT.light)));
+            bx(3.372, 3.42, -0.29, 0.05, z - 0.3, z + 0.3, o(11, '#1A1F23', MAT.matte)); r(-0.275, 0.275, -0.265, 0.025, 0.03, '#0E1A22'); r(-0.255, -0.02, -0.12, 0.005, 0.034, '#4A9BE0'); r(-0.255, -0.02, -0.245, -0.12, 0.034, '#9A6433'); r(-0.19, -0.085, -0.126, -0.114, 0.038, '#F2C14E'); r(0.02, 0.25, -0.245, 0.005, 0.034, '#123A46'); r(0.13, 0.138, -0.23, -0.01, 0.038, '#D86AD8'); r(0.05, 0.11, -0.09, -0.08, 0.038, '#5AC58A'); r(0.16, 0.22, -0.17, -0.16, 0.038, '#5AC58A'); }
+          bx(2.3, 3.42, FL, FL + 0.34, -0.15, 0.15, o(8, '#48555F', MAT.matte)); for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) bx(2.42 + i * 0.12, 2.49 + i * 0.12, FL + 0.34, FL + 0.348, -0.115 + j * 0.062, -0.07 + j * 0.062, o(8, (i + j) % 5 ? '#8E9CA5' : '#5AC58A', MAT.light)); }
+      },
+      // the windscreen in two halves round the nose, with a post between them
+      shield: [[9, (() => { const lo = 0.42, hi = PI / 2 - 0.055, at = (u, v) => { const x0 = 3.12 - 0.05 * v, x1 = 4.05 + 0.42 * Math.sin(v * PI / 2), g = lo + (hi - lo) * v; return [X(x0 + (x1 - x0) * u), Math.asin(pw(Math.sin(g)))]; }, L = [], m = 12; for (let i = 0; i < m; i++) L.push(at(i / m, 0)); for (let i = 0; i < m; i++) L.push(at(1, i / m)); for (let i = 0; i < m; i++) L.push(at(1 - i / m, 1)); for (let i = 0; i < m; i++) L.push(at(0, 1 - i / m)); return L; })()]],
+      anch: { 1: V([4, 2.38, 1.2]), 2: V([0.1, 2.34, 0.1]), 3: V([0, 2, 0.24]), 4: V([0.04, 1.5, 0.3]), 5: V([-1.0, 1.44, 0.6]), 6: V([1.52, 1.45, 0.7]), 7: V([-2.4, 1.6, 1.0]), 8: V([2.62, -0.3, 0.6]), 9: V([3.8, 0.4, 0.4]), 10: V([3.02, -0.18, 0.5]), 11: V([3.36, -0.1, 0.42]),
+        12: V([-1.1, -0.3, 0.8]), 13: V([-1.33, 0.3, 1.18]), 14: V([0.6, -0.6, 1.2]), 15: V([0.1, -0.97, 0.72]), 16: V([-1.7, -1.3, 1.6]), 17: V([3.5, -1.5, 0.2]), 18: V([-4, 0.4, 0.45]), 19: V([-4.4, 1.02, 0]), 20: V([-7.4, 2.6, 0.45]), 21: V([-7.95, 1.8, 0.2]), 22: V([-7.3, 1.2, 0.15]),
+        23: V([-5.8, 0.72, 1.0]), 24: V([-5.9, 1.0, 1.75]), 25: V([4.8, -0.98, 0.46]), 26: V([-4.68, 1.2, 0]), 27: V([-3.3, 1.28, 0]) },
+      ex: { 1: [0, 95, 0], 2: [0, 72, 0], 3: [0, 52, 0], 4: [0, 30, 0], 5: [0, 34, 45], 6: [30, 20, 30], 7: [-25, 32, 45], 8: [18, 0, 0], 9: [45, 10, 0], 10: [14, 8, 0], 11: [28, 6, 0], 13: [0, 0, 40], 14: [0, 0, 55], 15: [0, -45, 0], 16: [0, -45, 45], 17: [20, -45, 0], 18: [-20, 0, 0],
+        19: [-20, 28, 0], 20: [-75, 10, 60], 21: [-75, 10, 30], 22: [-75, 15, 0], 23: [-55, 0, 40], 24: [-55, 0, 75], 25: [40, -10, 10], 26: [-20, 25, 0] },
+      T: [500, 190, 0], cam: { home: { yaw: -0.62, pitch: 0.3 }, D: 2600, fw: 960, fh: 560, narrow: { yaw: -1.2, pitch: 0.42, fw: 640, fh: 660 } },
+    });
+  }
+
+  const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, bizjet, freighter, fighter, hurkus, gokbey, trainer, glider, floatplane, waterbomber, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
   const model = (id) => { if (!BUILT[id]) { const M = MODELS[id](); M.turns = M.polys.some((q) => q.rot); M.id = id; BUILT[id] = M; } return BUILT[id]; };
   const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {}, tm: 0, rotors: true, loop: false, t0: 0, vy: 0, vp: 0, zt: 1, held: false, gliding: false, lite: 0, ms: 16 };
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
