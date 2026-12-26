@@ -3552,3 +3552,258 @@ bvgc12	Van achteren zie je dat de staartrotor een eindje van de vin af staat, aa
 j1xpw0	Van achteren zit het groene licht rechts en het rode links, met het witte ertussen boven op de vin.
 10jcru0	gestreept: de cirkel van de bladpunten
 1yv5r3t	De code is open source onder de MIT-licentie. De tekeningen, teksten en vertalingen zijn © E. Tozlu en worden gedeeld onder CC BY-NC-ND 4.0: je mag ze ongewijzigd en niet-commercieel delen, met naamsvermelding. Voor gedrukt of betaald gebruik is toestemming nodig.
+1xmkqaw	toeren per minuut
+1o3b1r2	Een propeller draait 40 keer per seconde en het vliegtuig gaat bij elke omwenteling {d} m vooruit. Hoe snel vliegt het?
+zoekmo	Vermenigvuldig de meters per omwenteling met 40 voor meters per seconde en daarna met 3,6 voor km/u.
+93xxh4	Eén controle mist 1 op de 10 vergeten pennen. {n} mensen controleren los van elkaar. Hoeveel van de 1.000 vergeten pennen ziet niemand?
+lnhayh	Elke aparte controle laat maar een tiende door, dus deel voor elke controle door 10.
+qd0930	Rode linten, pennen en hoezen
+1xo10h5	Rood betekent: haal het eraf
+1y5d3lg	Een geparkeerd vliegtuig draagt hoezen, pluggen en pennen die het beschermen of stilhouden. Aan elk ervan hangt een lang rood lint met “Remove before flight”: verwijderen voor de vlucht. Het wappert in de wind, dus niemand kan het missen. De tekst is overal ter wereld in het Engels.
+pnkuvz	Pennen in het landingsgestel
+elp22p	Op de grond gaat er een stalen pen door de schoor van een poot, zodat de poot niet per ongeluk kan inklappen als het vliegtuig wordt gesleept of gerepareerd. Wordt een pen vergeten, dan gaan de wielen na de start niet omhoog en moeten de piloten meestal terugkeren.
+12hd8gx	Hoezen op de snelheidsbuizen
+1089m5z	De pitotbuizen meten de snelheid. Insecten maken er graag een nest in, en ook stof en regen kunnen ze verstoppen, dus krijgen ze een hoes. Blijft een hoes zitten, dan komt er geen stromende lucht in en wijst de snelheidsmeter veel te weinig aan, of helemaal niets.
+nscven	Sloten op de besturing
+cbusiw	De wind kan het richtingsroer en het hoogteroer heen en weer slaan en ze breken. Een slot houdt ze stil. Met het slot erop kan de piloot bij de start de neus niet optillen. Daarom bewegen piloten elke besturing helemaal heen en weer voordat ze vertrekken.
+1nphji0	Afdekkingen, blokken en stoelpennen
+dxa67z	Afdekkingen houden vogels, bladeren en regen uit de motoren. Wielblokken voorkomen dat de wielen gaan rollen. In een militair straalvliegtuig maken pennen de schietstoel veilig op de grond, zodat niemand hem per ongeluk kan afvuren.
+1wy0uwx	Alles terugtellen
+60inuj	Voor de vlucht loopt iemand om het vliegtuig heen en haalt alles eraf. De pennen worden geteld en gaan terug naar hun eigen plek. Bij veel verkeersvliegtuigen houdt het grondpersoneel ze omhoog, zodat de piloten ze zien. Eén lege plek op het bord betekent: stop en ga zoeken.
+5ofgsq	Druk van de wind
+195dws6	q is een half maal rho maal V kwadraat
+iglcjf	Twee keer zoveel wind geeft vier keer zoveel druk. Daarom kan een windstoot een roer breken dat in een briesje alleen beweegt.
+1kuk6mo	Kracht op een stuurvlak
+dt4kxd	F is q maal S maal C
+f8w97b	S is de oppervlakte van het roer. C is ongeveer 1,2 als de wind recht op een vlakke plaat staat.
+iogjvq	Draaikracht bij het scharnier
+myhqv5	M is F maal d
+1pxyibj	d is de afstand van het scharnier tot het midden van de kracht. Het slot moet deze draaikracht houden.
+173br99	Snelheid uit de pitotbuis
+rmci14	V is de wortel uit twee delta p gedeeld door rho
+56ew87	Δp is het verschil tussen de druk in de pitotbuis en de stilstaande lucht buiten. Met een hoes erop blijft Δp bijna nul, en de getoonde snelheid dus ook.
+4wbqzq	De kans dat elke controle het mist
+vgvjoa	p is p een maal p twee maal p drie
+e8iner	Dit klopt alleen als de controles niet van elkaar afhangen. Als de een erop vertrouwt dat de ander heeft gekeken, is de tweede controle weinig waard.
+11lwlpw	Windsnelheid of luchtsnelheid
+8pl92c	Kracht
+1000iyd	Oppervlakte van het roer
+1hkfbd9	Krachtcoëfficiënt
+1oz8282	Afstand tot het scharnier
+pt6d3u	Kans om iets te missen
+vyxeci	Vergeten hoezen en pennen hebben tot echte incidenten geleid, soms met grote verkeersvliegtuigen. Onderzoekers vinden achteraf vaak hetzelfde: het was goed te zien, maar iedereen dacht dat iemand anders al had gekeken. Goede procedures tellen daarom alles, schrijven het op en laten een tweede persoon apart kijken.
+s4zq1t	Uitgewerkt voorbeeld: een windstoot op een geparkeerd lesvliegtuig
+1npiepb	Een windstoot van 45 kt is 23,2 m/s. Op zeeniveau is q = ½ × 1,225 × 23,2² = 328 Pa.
+10zyl1v	Het richtingsroer is 1,1 m² groot. F = 328 × 1,1 × 1,2 = 433 N, ongeveer het gewicht van 44 kg.
+f8bjw4	De kracht werkt 0,25 m achter het scharnier, dus M = 433 × 0,25 = 108 N·m.
+i9w4uv	Bij 90 kt zou dit alles vier keer zo groot zijn: 433 N·m.
+qwmuk6	Wind recht op het roer, op zeeniveau, met C = 1,2. De kracht werkt halverwege het scharnier en de rand. De waarden beginnen bij het uitgewerkte voorbeeld.
+1lzzbce	Windstoot
+qa2sby	Diepte van het roer, van voor naar achter
+1uz14ml	Kracht op het roer
+esb97g	Evenveel als het gewicht van
+bakp7l	Veel meer dan iemand met de besturing kan houden. Het slot moet het doen.
+1s2rawl	Moeilijk met de hand te houden. Er is een slot nodig.
+ewaen2	Een kleine kracht, maar een los roer kan er toch van heen en weer slaan.
+552hlj	ATSB: pitothoezen niet verwijderd bij een verkeersvliegtuig, 2018 (AO-2018-053)
+1y08fvi	geen snelheid na de start
+1ihxxip	ATSB: landingsgestelpennen niet verwijderd, 2021 (AO-2021-026)
+51v561	twee van de vijf pennen bleven zitten
+1q4m9wi	NTSB: start met het roerslot erop, 2014 (ERA14MA271)
+77e4u7	de controle van de besturing was niet gedaan
+xp9a1o	FAA: Pilot’s Handbook of Aeronautical Knowledge, hoofdstuk 8 (vlieginstrumenten, Engels)
+1q9fdci	verstopte pitotbuizen
+1mo2scp	Wat betekent een rood lint aan een geparkeerd vliegtuig?
+2ormbd	Haal dit eraf voor de vlucht.
+sxjqrm	Het vliegtuig is verkocht.
+t3r206	De verf is nat.
+xdvq24	Het vliegtuig heeft een race gewonnen.
+awqh9u	Het hangt aan hoezen, pennen en sloten die niet mee mogen vliegen.
+1r1y5m7	Wat doet een landingsgestelpen?
+dqaoya	Hij voorkomt dat een landingsgestelpoot op de grond inklapt.
+1cbjbi4	Hij houdt de band op het wiel.
+givsqt	Hij blokkeert de remmen.
+1rthswr	Hij zet de stoel vast aan de vloer.
+l9oy83	Blijft hij zitten, dan kan de poot na de start ook niet inklappen.
+jks1p7	Wat gebeurt er als de hoezen op de pitotbuizen blijven?
+15ik6vs	De snelheidsmeters wijzen veel te weinig aan of niets.
+5jzmip	De motoren stoppen.
+p4qvu6	De wielen gaan niet omhoog.
+12pmjqw	De radio werkt niet.
+x47il	De meters hebben de druk van de stromende lucht nodig, en de hoes houdt die tegen.
+1dkqt6q	Waarom bewegen piloten voor de start elke besturing helemaal heen en weer?
+1ewtt0x	Om zeker te weten dat er geen slot op zit en dat alles vrij beweegt.
+9gdh9l	Om hun armen op te warmen.
+mj7ol8	Om het grondpersoneel te groeten.
+1cjy59g	Met een slot erop kan de neus bij de start niet omhoog.
+1yq9dh	Waarom worden de pennen voor een vlucht geteld?
+1amf763	Zodat er geen in het vliegtuig achterblijft.
+yqtg97	Omdat ze van goud zijn.
+h6sx1i	Om te weten hoeveel wielen er zijn.
+1a9g8	Om de baan te kiezen.
+1fp7g8c	Eén lege plek op het bord laat meteen zien dat er een pen mist.
+60vlrb	Hoe een propeller werkt
+8tcf9q	Een vleugel die ronddraait
+1yctk7h	Snijd een propellerblad door en je ziet de vorm van een vleugel. Als het blad draait, maakt het ook lift, maar die lift wijst naar voren. Dat is de stuwkracht. De bladen duwen lucht naar achteren en de lucht duwt het vliegtuig naar voren.
+18n6g6p	Waarom de bladen gedraaid zijn
+1v9pxx5	In één omwenteling legt de tip een veel langere weg af dan het deel bij de naaf, dus hij gaat veel sneller. Vooruit gaat alles even snel. Daarom ontmoet elk deel van het blad de lucht uit een andere richting. De draaiing geeft elk deel de juiste hoek.
+1nalzof	Kleine en grote happen
+e34aon	Bij een kleine spoed staan de bladen bijna plat in de draairichting en nemen ze kleine happen lucht, zoals de lage versnelling van een fiets. Dat past bij de start. Bij een grote spoed komt het vliegtuig per omwenteling verder, zoals in een hoge versnelling. Dat past bij de kruisvlucht.
+19qdary	Bladen die hun hoek veranderen
+whrfok	Bij veel vliegtuigen kunnen de bladen in de naaf draaien. Hier duwt olie tegen een zuiger die ze verdraait. Een regelaar (governor) houdt het toerental gelijk: in een klim maakt hij de spoed kleiner, in een duikvlucht groter. De piloot kiest het toerental met een hendel.
+mg0gsp	Waarom de neus opzij trekt
+1nljjjw	Met de neus hoog en vol vermogen ontmoet het blad dat omlaag gaat de lucht onder een grotere hoek dan het blad dat omhoog gaat, dus die kant trekt harder. Vanuit de stoel gezien draaien de meeste propellers met de klok mee, dus zwaait de neus naar links. De piloot drukt op het rechterpedaal. De draaikracht van de motor en de wervelende lucht achter de propeller dragen er ook aan bij.
+j0norb	Als een motor stopt
+vuo76d	De lucht blijft de propeller van een gestopte motor ronddraaien, als een windmolen. Dat geeft veel weerstand en trekt het vliegtuig naar die kant. Daarom worden de bladen met hun kant naar de lucht gedraaid: de vaanstand. De propeller stopt en glijdt door de lucht.
+11kkjom	Snelheid van de bladtips
+3vzocj	V t is pi maal D maal n
+5ifid9	In één omwenteling gaat de tip één keer rond een cirkel met diameter D. n is het aantal omwentelingen per seconde.
+hgmu0f	Hoek van de baan van een blad
+11g21kv	phi is de arctangens van V gedeeld door twee pi r n
+1xgb8yx	Bij de naaf is r klein, dus is de baan steil. Bij de tip is hij bijna vlak. Het blad is gedraaid om die te volgen.
+1le1vo2	Voortgangscoëfficiënt
+61nzlg	J is V gedeeld door n maal D
+12pjrk9	Hoe ver het vliegtuig in één omwenteling komt, vergeleken met de diameter. Elke bladhoek werkt het best bij één waarde van J.
+evam19	Machgetal van de bladtips
+t5a601	M t is de wortel uit V kwadraat plus V t kwadraat, gedeeld door a
+255pg	De tip gaat tegelijk vooruit en rond. Dicht bij de geluidssnelheid wordt een propeller erg luid en verliest hij stuwkracht.
+7tu3mw	Stuwkracht uit motorvermogen
+18k90vw	T is èta maal P gedeeld door V
+1m6fuov	Bij hetzelfde vermogen daalt de stuwkracht als het vliegtuig sneller gaat. Daarom trekken propellers het best bij lage snelheid.
+10fmmj3	Diameter van de propeller
+15fwt64	Omwentelingen per seconde
+1au8a4p	Hoek van de baan
+l2hva2	Afstand tot het midden
+1iu48tp	Rendement van de propeller
+1lkna9u	Motorvermogen
+uvvhx3	De bladhoek is iets groter dan de hoek van de baan. Het verschil is de invalshoek, maar een paar graden, net als bij een vleugel. Een vaste propeller heeft maar bij één snelheid de juiste hoek. Een propeller die zijn hoek verandert, blijft bij veel snelheden dicht bij de beste waarde, tot ongeveer 85% rendement.
+1u4pvzo	Uitgewerkt voorbeeld: een klein lesvliegtuig bij 110 kt
+1u04qe7	D = 1,9 m, 2.400 toeren per minuut, dus n = 40 per seconde. V = 110 kt = 56,6 m/s.
+133pqmh	V_t = π × 1,9 × 40 = 239 m/s, ofwel 860 km/u.
+wfc0x3	φ bij de tip = arctan(56,6 ÷ 239) = 13,3°. Halverwege het blad is het arctan(56,6 ÷ 119) = 25,4°.
+1a2u6mn	J = 56,6 ÷ (40 × 1,9) = 0,74, dus het vliegtuig gaat per omwenteling 1,41 m vooruit.
+4z5nd7	M_t = √(56,6² + 239²) ÷ 340 = 0,72.
+yp87qn	T = 0,8 × 80.000 ÷ 56,6 = 1.130 N bij 80 kW vermogen.
+ft65kh	Op zeeniveau in de standaardatmosfeer. De waarden beginnen bij het uitgewerkte voorbeeld.
+1yy5220	Toeren per minuut
+lxg58c	Baanhoek bij de tip
+oxjzzx	Baanhoek halverwege
+1trujuh	Vooruit per omwenteling
+ahveb8	Voortgangscoëfficiënt J
+1nyozsq	De tips zouden sneller dan geluid gaan: erg luid en met veel minder stuwkracht.
+1xr7hnr	De tips zitten dicht bij de geluidssnelheid. Een grotere propeller moet langzamer draaien.
+1jh2v40	De tips blijven ruim onder de geluidssnelheid.
+11bhltf	FAA: Pilot’s Handbook of Aeronautical Knowledge, hoofdstuk 5 (aerodynamica, Engels)
+1uwa0zl	verdraaiing, koppel en P-factor
+osqzvv	FAA: Pilot’s Handbook of Aeronautical Knowledge, hoofdstuk 7 (vliegtuigsystemen, Engels)
+uadhpi	vaste en constant-speedpropellers
+1ckpyg	FAA: Aviation Maintenance Technician Handbook, hoofdstuk 7 (propellers, Engels)
+1s5kvvu	de naaf, de regelaar en de vaanstand
+sq5byt	NASA: Stuwkracht van een propeller (Engels)
+1ir7gbq	stuwkracht uit het verschil in luchtsnelheid
+1tt1lr1	SKYbrary: P-factor
+1man122	de ongelijke trekkracht
+1fjwj9q	Waar lijkt een propellerblad het meest op?
+1fz1qb3	Een kleine vleugel waarvan de lift naar voren wijst.
+1y00hmk	Een schroef die zich in de lucht boort.
+16mmvpf	Een roeispaan die op de lucht slaat.
+bvln8z	Een ventilator die de motor koelt.
+ger3gk	Snijd een blad door en je ziet dezelfde vorm als bij een vleugel.
+dgic44	Waarom is een propellerblad gedraaid?
+13xgwjg	De tip gaat veel sneller dan het deel bij de naaf.
+n03ap	Om het sterker te maken.
+13a3r7a	Om het lichter te maken.
+lahmgv	Zo buigt het tijdens de vlucht.
+1esm337	Elk deel ontmoet de lucht uit een andere richting, dus heeft elk deel zijn eigen hoek nodig.
+1obdizx	Welke spoed is het best voor de start?
+1crucq5	Een kleine spoed: kleine happen lucht.
+pipj0z	Een grote spoed: grote happen lucht.
+q44rva	Bladen in de vaanstand.
+k7yi3p	Het maakt niets uit.
+1ypg92w	Het werkt als de lage versnelling van een fiets: de motor kan snel draaien bij lage snelheid.
+6tzos2	Wat doet de regelaar van een propeller?
+15jnz28	Hij verandert de bladhoek om het toerental gelijk te houden.
+1i0v8xh	Hij stuurt het vliegtuig.
+s1tl8e	Hij start de motor.
+tucgnx	Hij koelt de olie.
+cpuonq	In een klim maakt hij de spoed kleiner, in een duikvlucht groter.
+t4qu1f	Waarom gaan de bladen van een gestopte motor in de vaanstand?
+xdxkqu	Zodat ze met weinig weerstand door de lucht glijden.
+nevh3w	Zodat de motor sneller start.
+1p4s7ho	Om ze warm te houden.
+19ilww	Een propeller die door de lucht wordt rondgedraaid, geeft aan die kant veel weerstand.
+r5t9vx	Een rood lint
+12ng1bz	“Remove before flight”:
+1w0dwa0	haal dit eraf voor je vliegt
+c819gq	Roerslot
+1k9c74i	Pitothoes
+10jhsoq	Motorpluggen
+sgkhue	Wielblokken
+az5rxq	Op de grond: pen erin
+1obb3gy	De poot kan niet inklappen
+1l20ify	In de lucht: pen eruit
+yiyle9	De poot klapt in
+3fl9dd	Landingsgestelpen
+1vcrdgn	Hoes vergeten: er komt geen lucht in
+12xsy08	Hoes eraf: de lucht drukt naar binnen
+103ogpd	Geen snelheid
+16659cq	Juiste snelheid
+1ng3bdh	Houdt insecten, stof en regen buiten
+15l1owj	Geen slot: de wind beukt erop
+143j7ow	Op slot: het blijft stil
+rvdkj6	Slot eraf: beweeg alles
+ekqf4w	Trek aan het stuur: hoogteroer omhoog
+1enlnp8	Motorafdekking
+1ntpqbh	Eraf voordat de motor start
+kmct67	Blokken houden het wiel vast
+1rr4w7u	De pen blokkeert de hendel
+595hb4	Een plek voor elke pen
+jnm8ar	Getoond aan de piloten
+1t0v71m	Alle zes terug: klaar
+111xvlc	De lucht wordt naar achteren geduwd
+6b4bef	Een blad, doorgesneden
+hjdsfe	Lift, naar voren
+ys0nza	Draaien
+hqu05	Vooruit 204 km/u, 2.400 toeren per minuut
+18qs7e3	Bij de naaf
+17pyed4	Midden
+87kg8a	Tip
+1ype4yi	215 km/u rond
+1jv6gxr	430 km/u rond
+c88spk	860 km/u rond
+t41quf	Hoe ver elk deel komt in dezelfde tijd
+fwaxz7	Kleine spoed: voor de start
+1dgh51o	Beide propellers draaien even snel
+d6rjs2	Grote spoed: voor kruisvlucht
+e3zulb	Kleine hoek
+1y4n33b	Grote hoek
+12qg05e	Eén omwenteling
+ou5gcg	Olie uit de motor
+1wh7qua	Zuiger en veer
+15m6lt5	De bladen draaien in de naaf
+1p7bl2s	Toerental: gelijk
+528zm0	Klim: kleinere spoed
+1nyr9gk	Duik: grotere spoed
+56riu1	Neus naar links
+1c7s1ma	Omlaag: een grotere hap
+98m3fa	Gezien vanuit de stoel
+fh5dtt	Rechterpedaal: weer recht
+19kku2u	Het meest bij lage snelheid en vol vermogen
+4m2uei	Draait als windmolen: veel weerstand
+1i5gmh7	Vaanstand: weinig weerstand
+f2mzo0	De linkermotor is gestopt
+11ws45c	Constant-speedpropeller
+1cp7hfh	Een propeller waarvan de bladen vanzelf hun hoek veranderen, zodat de motor blijft draaien op het toerental dat de piloot heeft gekozen.
+1wd0fm9	P-factor
+1qyvla7	De ongelijke trekkracht van een propeller als de neus hoog staat: het blad dat omlaag gaat, ontmoet de lucht onder een grotere hoek en trekt harder dan het blad dat omhoog gaat, dus zwaait de neus opzij.
+102h48b	Windmilling (meedraaien in de wind)
+atbrg5	Als de langsstromende lucht de propeller of fan van een gestopte motor ronddraait, als een windmolen. Dat geeft veel weerstand.
+j4dzee	Remove before flight (verwijderen voor de vlucht)
+1vndelh	De woorden op de rode linten van hoezen, pennen en sloten die eraf moeten voordat een vliegtuig vliegt.
+52krdw	Een stalen pen die op de grond door een landingsgestelpoot wordt gestoken, zodat de poot niet per ongeluk kan inklappen.
+3xhlxh	Roerslot (gust lock)
+18lxx53	Een slot dat het richtingsroer, het hoogteroer of de rolroeren van een geparkeerd vliegtuig stilhoudt, zodat de wind er niet mee kan slaan.
+1yi9s6y	Blokken voor en achter een wiel die voorkomen dat een geparkeerd vliegtuig gaat rollen.
+4mz42u	Vooruit: overal 204 km/u
+1pv2lvd	De machine
+1jbf8vb	Lucht, weer en hoge snelheid

@@ -255,6 +255,14 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   near(1.23 * Math.sqrt(35000), 230, 0.2, 'reach of the radio');
   const a0 = calc('atc'); has(a0.rows[1][1], '120 s', 'atc calculator time'); has(a0.rows[2][1], '30.0', 'atc calculator landings'); has(a0.say, '35.0', 'atc calculator without wind'); }
 
+// Propeller: the worked example of a trainer at 110 kt; control locks: a gust on a parked trainer
+{ const r = PHYS.prop(1.9, 2400, 110 * 1852 / 3600), D = 180 / Math.PI;
+  near(r.vt, 238.8, 0.1, 'tip speed'); near(r.m, 0.72, 0.005, 'tip Mach number'); near(r.tip * D, 13.3, 0.05, 'path angle at the tip'); near(r.mid * D, 25.4, 0.05, 'path angle halfway');
+  near(r.step, 1.41, 0.01, 'metres in one turn'); near(r.j, 0.74, 0.005, 'advance ratio'); near(0.8 * 80000 / (110 * 1852 / 3600), 1130, 2, 'thrust from 80 kW');
+  const p0 = calc('prop'); has(p0.rows[0][1], '860 km/h', 'propeller calculator tip speed'); has(p0.rows[1][1], '0.72', 'propeller calculator Mach'); has(p0.rows[4][1], '1.41 m', 'propeller calculator step');
+  const g = PHYS.gust(45 * 1852 / 3600, 1.1, 0.5); near(g.q, 328, 0.5, 'gust pressure'); near(g.f, 433, 0.5, 'gust force'); near(g.m, 108, 0.5, 'gust turning force'); near(PHYS.gust(90 * 1852 / 3600, 1.1, 0.5).m, 433, 1, 'twice the gust');
+  const t0 = calc('tags'); has(t0.rows[1][1], '433 N', 'gust calculator force'); has(t0.rows[2][1], '44 kg', 'gust calculator weight'); has(t0.rows[3][1], '108 N·m', 'gust calculator turning force'); }
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;
@@ -293,6 +301,8 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('axes', 'load factor', { b: 60 }), '2.00', 'load factor at 60°');
   has(right('glider', 'glide', { h: 900, e: 40 }), '36 km', 'glide from 900 m at 40 to 1');
   has(right('atc', 'Aircraft', { d: 4 }), '120 s', 'time between landings');
+  has(right('prop', 'propeller', { d: 1.5 }), '216 km/h', 'speed from metres per turn');
+  assert.equal(right('tags', 'pin', { n: 3 }), '1', 'pins missed by three checks'); assert.equal(right('tags', 'pin', { n: 2 }), '10', 'pins missed by two checks');
   has(right('sonic', 'Mach', { m: 2 }), '2,120 km/h', 'speed at Mach 2');
   has(right('seaplane', 'drag', { q: 500, v: 35 }), '17.5 kN', 'drag of scooping 500 kg/s at 35 m/s');
   has(right('nav', 'how high', { d: 3 }), '950 ft', 'height 3 NM out on 3°');

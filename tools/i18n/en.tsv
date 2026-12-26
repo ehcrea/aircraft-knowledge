@@ -7,6 +7,7 @@ cegybp	Parts
 19g1wuo	Turn on JavaScript to see the interactive drawings and animations.
 16xsu2q	km/h
 1m9cxpk	litres
+1xmkqaw	turns a minute
 wmuhxg	ft/min
 1trsxg7	h
 1jxbmtz	min
@@ -53,6 +54,10 @@ e1oqdr	A glider with a glide ratio of {e} is {h} m up in still air. How far can 
 lh8gj8	The distance is the height times the glide ratio.
 np2d04	Aircraft land one after another, {d} nautical miles apart, at a ground speed of 120 kt. How much time is there between two landings?
 1snrbbe	120 kt is 2 nautical miles a minute, so each nautical mile takes 30 seconds.
+1o3b1r2	A propeller turns 40 times a second, and the aircraft moves {d} m forwards in every turn. How fast does it fly?
+zoekmo	Multiply the metres in one turn by 40 to get metres a second, then by 3.6 to get km/h.
+93xxh4	One check misses 1 forgotten pin in 10. {n} people check separately. How many of 1,000 forgotten pins get past all of them?
+lnhayh	Each separate check lets only a tenth through, so divide by 10 for every check.
 xqci9u	High up, sound travels at about 1,062 km/h. How fast is a jet at Mach {m}?
 1eexrt7	The Mach number is the speed divided by the speed of sound, so multiply the two.
 1e4iwl6	A water bomber takes on {q} kg of water each second at {v} m/s. How much extra drag is that?
@@ -460,6 +465,92 @@ q13r0b	It is there for the passengers.
 1fwrnpa	Screens cannot show the height.
 86k985	It is only for decoration.
 1r2gvwp	The instruments that matter most always have a separate back-up.
+qd0930	Red tags, pins and covers
+1xo10h5	Red means: take it off
+1y5d3lg	A parked aircraft wears covers, plugs and pins that protect it or keep it from moving. Each one has a long red ribbon that says “Remove before flight”. It flutters in the wind, so nobody can miss it. The words are in English all over the world.
+pnkuvz	Pins in the landing gear
+elp22p	On the ground, a steel pin goes through the brace of a leg, so the leg cannot fold by accident while the aircraft is towed or repaired. If a pin is forgotten, the wheels will not come up after take-off, and the pilots usually have to turn back.
+12hd8gx	Covers on the speed tubes
+1089m5z	The pitot tubes measure the speed. Insects like to nest in them, and dust and rain can block them too, so they get covers. If a cover stays on, no moving air gets in and the speed dial shows far too little, or nothing at all.
+nscven	Locks on the controls
+cbusiw	Wind can slam the rudder and the elevator from side to side and break them. A lock holds them still. With the lock on, the pilot cannot raise the nose for take-off. That is why pilots move every control all the way before they go.
+1nphji0	Covers, chocks and seat pins
+dxa67z	Covers keep birds, leaves and rain out of the engines. Chocks stop the wheels rolling. In a military jet, pins make the ejection seat safe on the ground, so that nobody can fire it by accident.
+1wy0uwx	Counting them back
+60inuj	Before the flight, somebody walks round the aircraft and takes everything off. The pins are counted and go back to their own place. On many airliners the ground crew hold them up for the pilots to see. One empty place on the board means: stop and look for it.
+5ofgsq	Pressure of the wind
+195dws6	q equals one half rho V squared
+iglcjf	Twice the wind speed gives four times the pressure. This is why a gust can break a surface that a breeze only moves.
+1kuk6mo	Force on a control surface
+dt4kxd	F equals q times S times C
+f8w97b	S is the area of the surface. C is about 1.2 when the wind hits a flat plate square on.
+iogjvq	Turning force at the hinge
+myhqv5	M equals F times d
+1pxyibj	d is the distance from the hinge to the middle of the force. The lock has to hold this turning force.
+173br99	Speed from the pitot tube
+rmci14	V equals the square root of two delta p divided by rho
+56ew87	Δp is the difference between the pressure in the pitot tube and the still air outside. With a cover on, Δp stays close to zero, and so does the speed shown.
+4wbqzq	The chance that every check misses
+vgvjoa	p equals p one times p two times p three
+e8iner	This holds only when the checks do not depend on each other. If one person trusts the other to have looked, the second check is worth little.
+11lwlpw	Wind speed or airspeed
+8pl92c	Force
+1000iyd	Area of the surface
+1hkfbd9	Force coefficient
+1oz8282	Distance from the hinge
+7gt3o5	Pressure difference
+pt6d3u	Chance of missing something
+vyxeci	Forgotten covers and pins have caused real incidents, some of them with large airliners. Afterwards, investigators often find the same thing: the item was easy to see, but every person thought that somebody else had checked. So good procedures count the items, write them down and let a second person look separately.
+s4zq1t	Worked example: a gust on a parked trainer
+1npiepb	A gust of 45 kt is 23.2 m/s. At sea level q = ½ × 1.225 × 23.2² = 328 Pa.
+10zyl1v	The rudder has an area of 1.1 m². F = 328 × 1.1 × 1.2 = 433 N, about the weight of 44 kg.
+f8bjw4	The force acts 0.25 m behind the hinge, so M = 433 × 0.25 = 108 N·m.
+i9w4uv	At 90 kt all of this would be four times as large: 433 N·m.
+qwmuk6	Wind square on to the surface, at sea level, with C = 1.2. The force acts halfway between the hinge and the edge. The values start at the worked example.
+1lzzbce	Gust
+qa2sby	Depth of the surface, front to back
+1uz14ml	Force on the surface
+esb97g	The same as the weight of
+bakp7l	Far more than a person can hold with the controls. The lock has to do it.
+1s2rawl	Hard to hold by hand. A lock is needed.
+ewaen2	A gentle load, but it can still swing a free surface to and fro.
+552hlj	ATSB: pitot probe covers left on an airliner, 2018 (AO-2018-053)
+1y08fvi	no airspeed after take-off
+1ihxxip	ATSB: landing gear pins not removed, 2021 (AO-2021-026)
+51v561	two of five pins stayed in
+1q4m9wi	NTSB: take-off with the gust lock on, 2014 (ERA14MA271)
+77e4u7	the control check was not done
+xp9a1o	FAA: Pilot’s Handbook of Aeronautical Knowledge, chapter 8 (Flight Instruments)
+1q9fdci	blocked pitot tubes
+1mo2scp	What does a red ribbon on a parked aircraft mean?
+2ormbd	Take this off before the flight.
+sxjqrm	The aircraft is sold.
+t3r206	The paint is wet.
+xdvq24	The aircraft has won a race.
+awqh9u	It marks covers, pins and locks that must not fly along.
+1r1y5m7	What does a gear pin do?
+dqaoya	It stops a landing gear leg from folding on the ground.
+1cbjbi4	It holds the tyre on the wheel.
+givsqt	It locks the brakes.
+1rthswr	It fixes the seat to the floor.
+l9oy83	If it stays in, the leg cannot fold after take-off either.
+jks1p7	What happens if the covers stay on the pitot tubes?
+15ik6vs	The speed dials show far too little or nothing.
+5jzmip	The engines stop.
+p4qvu6	The wheels will not come up.
+12pmjqw	The radio does not work.
+x47il	The dials need the pressure of the moving air, and the cover keeps it out.
+1dkqt6q	Why do pilots move every control all the way before take-off?
+1ewtt0x	To be sure that no lock is left on and all controls are free.
+9gdh9l	To warm up their arms.
+mj7ol8	To greet the ground crew.
+1cjy59g	With a lock on, the nose cannot be raised for take-off.
+1yq9dh	Why are the pins counted before a flight?
+1amf763	So that none is left on the aircraft.
+yqtg97	Because they are made of gold.
+h6sx1i	To know how many wheels there are.
+1a9g8	To choose the runway.
+1fp7g8c	One empty place on the board shows at once that a pin is missing.
 ao1huc	From gate to gate
 1p8ut31	Taxi out
 7tstbh	After pushback from the gate the engines start, and the aircraft taxis along the taxiways to the runway, following the ground controllers. The flaps are set for take-off on the way.
@@ -882,6 +973,97 @@ ngu4nh	The flame is hotter than the metal can stand. How does the engine survive
 1uljwfj	It burns no fuel.
 139guou	The propeller drives the turbine.
 1vwhid8	The gearbox slows the turbine’s fast spin down to the propeller’s speed.
+60vlrb	How a propeller works
+8tcf9q	A wing that goes round
+1yctk7h	Cut through a propeller blade and you see the shape of a wing. As the blade turns, it makes lift too, but this lift points forward. That is the thrust. The blades push air backwards, and the air pushes the aircraft forwards.
+18n6g6p	Why the blades are twisted
+1v9pxx5	In one turn the tip has to go much further than the part near the hub, so it moves much faster. The aircraft moves forward just as fast everywhere. So every part of the blade meets the air from a different side. The twist gives each part the right angle.
+1nalzof	Small bites and big bites
+e34aon	With a fine pitch the blades are nearly flat to the direction they turn in and take small bites of air, like the low gear of a bicycle. That suits take-off. With a coarse pitch the aircraft moves further with every turn, like in a high gear. That suits cruise.
+19qdary	Blades that change their angle
+whrfok	On many aircraft the blades can turn in the hub. In this one, oil pushes a piston that turns them. A governor keeps the number of turns steady: when the aircraft climbs, it makes the pitch finer, and in a dive it makes it coarser. The pilot chooses the speed with a lever.
+mg0gsp	Why the nose pulls to one side
+1nljjjw	With the nose high and full power, the blade going down meets the air at a bigger angle than the blade going up, so that side pulls harder. Seen from the seat most propellers turn clockwise, so the nose swings left. The pilot pushes the right pedal. The turning force of the engine and the swirling air behind the propeller add to it.
+j0norb	When an engine stops
+vuo76d	The air keeps turning the propeller of a stopped engine, like a windmill. That makes a lot of drag and pulls the aircraft to that side. So the blades are turned edge-on to the air, which is called feathering. The propeller stops and slips through the air.
+11kkjom	Speed of the blade tips
+3vzocj	V t equals pi times D times n
+5ifid9	In one turn the tip goes once round a circle of diameter D. n is the number of turns per second.
+hgmu0f	Angle of the path of a blade
+11g21kv	phi equals the arctangent of V divided by two pi r n
+1xgb8yx	Near the hub r is small, so the path is steep. At the tip it is nearly flat. The blade is twisted to follow it.
+1le1vo2	Advance ratio
+61nzlg	J equals V divided by n times D
+12pjrk9	How far the aircraft moves in one turn, compared with the diameter. Each blade angle works best at one value of J.
+evam19	Mach number of the tips
+t5a601	M t equals the square root of V squared plus V t squared, divided by a
+255pg	The tip moves forward and round at the same time. Near the speed of sound a propeller gets very loud and loses thrust.
+7tu3mw	Thrust from engine power
+18k90vw	T equals eta times P divided by V
+1m6fuov	With the same power the thrust falls as the aircraft gets faster. That is why propellers pull best at low speed.
+10fmmj3	Diameter of the propeller
+15fwt64	Turns per second
+1au8a4p	Angle of the path
+l2hva2	Distance from the middle
+329haq	Speed of sound
+1iu48tp	Propeller efficiency
+1lkna9u	Engine power
+uvvhx3	The blade angle is a little larger than the angle of the path. The difference is the angle of attack, only a few degrees, just as on a wing. A fixed propeller has the right angle at one speed only. A propeller that changes its angle stays close to the best value over a wide range of speeds, up to about 85% efficiency.
+1u4pvzo	Worked example: a small trainer at 110 kt
+1u04qe7	D = 1.9 m, 2,400 turns a minute, so n = 40 per second. V = 110 kt = 56.6 m/s.
+133pqmh	V_t = π × 1.9 × 40 = 239 m/s, or 860 km/h.
+wfc0x3	φ at the tip = arctan(56.6 ÷ 239) = 13.3°. Halfway along the blade it is arctan(56.6 ÷ 119) = 25.4°.
+1a2u6mn	J = 56.6 ÷ (40 × 1.9) = 0.74, so the aircraft moves 1.41 m in every turn.
+4z5nd7	M_t = √(56.6² + 239²) ÷ 340 = 0.72.
+yp87qn	T = 0.8 × 80,000 ÷ 56.6 = 1,130 N with 80 kW of power.
+ft65kh	At sea level in the standard atmosphere. The values start at the worked example.
+1yy5220	Turns per minute
+lxg58c	Path angle at the tip
+oxjzzx	Path angle halfway
+1trujuh	Forwards in one turn
+ahveb8	Advance ratio J
+1nyozsq	The tips would be faster than sound: very loud, and with much less thrust.
+1xr7hnr	The tips are close to the speed of sound. A larger propeller has to turn more slowly.
+1jh2v40	The tips stay well below the speed of sound.
+11bhltf	FAA: Pilot’s Handbook of Aeronautical Knowledge, chapter 5 (Aerodynamics of Flight)
+1uwa0zl	twist, torque and P-factor
+osqzvv	FAA: Pilot’s Handbook of Aeronautical Knowledge, chapter 7 (Aircraft Systems)
+uadhpi	fixed and constant-speed propellers
+1ckpyg	FAA: Aviation Maintenance Technician Handbook, chapter 7 (Propellers)
+1s5kvvu	the hub, the governor and feathering
+sq5byt	NASA: Propeller thrust
+1ir7gbq	thrust from the change in air speed
+1tt1lr1	SKYbrary: P Factor
+1man122	the uneven pull
+1fjwj9q	What is a propeller blade most like?
+1fz1qb3	A small wing whose lift points forward.
+1y00hmk	A screw that drills into the air.
+16mmvpf	An oar that beats the air.
+bvln8z	A fan that cools the engine.
+ger3gk	Cut through a blade and you see the same shape as a wing.
+dgic44	Why is a propeller blade twisted?
+13xgwjg	The tip moves much faster than the part near the hub.
+n03ap	To make it stronger.
+13a3r7a	To make it lighter.
+lahmgv	It bends like that in flight.
+1esm337	Each part meets the air from a different side, so each part needs its own angle.
+1obdizx	Which pitch is best for take-off?
+1crucq5	A fine pitch: small bites of air.
+pipj0z	A coarse pitch: big bites of air.
+q44rva	Feathered blades.
+k7yi3p	It makes no difference.
+1ypg92w	It works like the low gear of a bicycle: the engine can turn fast at low speed.
+6tzos2	What does the governor of a propeller do?
+15jnz28	It changes the blade angle to keep the number of turns steady.
+1i0v8xh	It steers the aircraft.
+s1tl8e	It starts the engine.
+tucgnx	It cools the oil.
+cpuonq	In a climb it makes the pitch finer, in a dive coarser.
+t4qu1f	Why are the blades of a stopped engine feathered?
+xdxkqu	So that they slip through the air with little drag.
+nevh3w	To make the engine start faster.
+1p4s7ho	To keep them warm.
+19ilww	A propeller turned by the air makes a lot of drag on that side.
 1u11f78	Faster than sound
 ip9zhk	Sound has a speed
 2djxmq	Sound is a small push that travels from air to air, like a ripple on a pond. Near the ground it covers about 1,225 km/h. High up the air is colder and sound is slower, about 1,060 km/h. That speed is called Mach 1.
@@ -895,7 +1077,6 @@ ip9zhk	Sound has a speed
 16kp20j	Shock waves cost a lot of energy, so drag jumps close to Mach 1. Fast jets have a sharp nose, thin wings and swept edges, so that the wings stay inside the cone from the nose. A thick, straight wing makes strong shock waves of its own.
 1pxw32i	Power to get through
 5a69pf	Many jets light the afterburner to push through the high drag near Mach 1, and burn fuel several times as fast. A few have engines strong enough to stay supersonic without it. That is called supercruise.
-329haq	Speed of sound
 16n80oj	a equals the square root of gamma times R times T
 jnzmuu	In air it depends only on the temperature, not on the pressure. γ is 1.4 and R is 287 J/(kg·K).
 whclht	Mach number
@@ -975,7 +1156,6 @@ dskado	A metal balloon
 14iyuro	With more pressure inside than out, the fuselage is pushed outwards like a balloon, with about 5 tonnes on every square metre of skin. The round shape, the frames and the pressure bulkhead at the back are built to take this on every flight.
 12cjmkm	If the pressure is lost
 27njuc	If the cabin loses its pressure, oxygen masks drop from above the seats: put yours on before helping others. The pilots put on their own masks and descend quickly to about 3 km, where the air is thick enough to breathe.
-7gt3o5	Pressure difference
 1ua2uxc	delta p equals p cabin minus p outside
 1l6lb2i	Both pressures come from the standard atmosphere: the cabin at its own altitude, the outside at the cruising height. Above 11 km the pressure falls by about 15% for every kilometre.
 chga88	Hoop stress in the skin
@@ -1426,6 +1606,35 @@ pqw6dv	One screen for everything
 yrpyp6	The capsule swells with speed
 1u37q5f	A sealed capsule swells
 5yselx	A tiny hole slows the air
+r5t9vx	A red ribbon
+12ng1bz	“Remove before flight”:
+1w0dwa0	take this off before you fly
+c819gq	Rudder lock
+1k9c74i	Pitot cover
+10jhsoq	Engine plugs
+sgkhue	Chocks
+az5rxq	On the ground: pin in
+1obb3gy	The leg cannot fold
+1l20ify	In the air: pin out
+yiyle9	The leg folds up
+3fl9dd	Gear pin
+1vcrdgn	Cover left on: no air gets in
+12xsy08	Cover off: the air presses in
+103ogpd	No speed
+16659cq	Right speed
+1ng3bdh	Keeps out insects, dust and rain
+15l1owj	No lock: the wind slams it
+143j7ow	Locked: it stays still
+rvdkj6	Lock off: move every control
+ekqf4w	Pull the wheel: the elevator goes up
+1enlnp8	Engine cover
+1ntpqbh	Off before the engine starts
+kmct67	Chocks hold the wheel
+p0mpx5	Ejection seat
+1rr4w7u	The pin blocks the handle
+595hb4	A place for every pin
+jnm8ar	Shown to the pilots
+1t0v71m	All six are back: ready
 148ke6h	Taxi
 1nify6t	Descent
 zug6d5	Gate to runway: a few minutes
@@ -1513,6 +1722,38 @@ jg9j4x	From the core
 1bcw6o8	Turboprop: the turbine turns a propeller
 2hov98	Propeller
 2gorxn	Gearbox
+111xvlc	The air is pushed back
+6b4bef	A blade, cut through
+hjdsfe	Lift, forwards
+ys0nza	Turning
+4mz42u	Forwards: 204 km/h everywhere
+18qs7e3	Near the hub
+17pyed4	Middle
+87kg8a	Tip
+1ype4yi	215 km/h round
+1jv6gxr	430 km/h round
+c88spk	860 km/h round
+t41quf	How far each part goes in the same time
+fwaxz7	Fine pitch: for take-off
+1dgh51o	Both propellers turn equally fast
+d6rjs2	Coarse pitch: for cruise
+e3zulb	Small angle
+1y4n33b	Large angle
+12qg05e	One turn
+ou5gcg	Oil from the engine
+1wh7qua	Piston and spring
+15m6lt5	The blades turn in the hub
+1p7bl2s	Turns a minute: steady
+528zm0	Climb: finer pitch
+1nyr9gk	Dive: coarser pitch
+56riu1	Nose to the left
+1c7s1ma	Going down: a bigger bite
+98m3fa	Seen from the seat
+fh5dtt	Right pedal: straight again
+19kku2u	Most at low speed with full power
+4m2uei	Windmilling: a lot of drag
+1i5gmh7	Feathered: little drag
+f2mzo0	The left engine has stopped
 fssk1l	Small pushes of air
 ltt2fq	Heard a moment later
 1wm2k4d	Car: 100 km/h
@@ -1625,7 +1866,8 @@ u3pmih	More power
 pn9vj2	The hump
 1ch7ihv	Start here
 14vgvdd	Flying the aircraft
-y11v2b	The machine and the weather
+1pv2lvd	The machine
+1jbf8vb	Air, weather and high speed
 1gpv7f9	Other ways to fly
 i71d6o	{n} steps
 5cycm0	City bus
@@ -2541,7 +2783,6 @@ f4slqf	Ground effect
 ga0ygu	Tilting the wings to one side to turn. In a bank the lift of the wings leans into the turn and pulls the aircraft round. Airliners usually bank about 25 degrees, gently enough that a cup of coffee stays put.
 7jlfgr	Afterburner
 zqx2ns	A part behind a jet engine where extra fuel is burned in the exhaust. It gives a lot more thrust for a short time, for take-off or to fly faster than sound, but burns fuel several times as fast.
-p0mpx5	Ejection seat
 1weqtca	A seat with a rocket under it that throws the pilot clear of a crashing aircraft. A parachute then opens by itself.
 1xxzx1s	g-force
 1tum9fn	How many times your own weight you feel. Sitting still you feel 1 g; in a tight turn a fighter pilot feels up to 9 g, nine times their weight, and wears a special suit to stay awake.
@@ -2591,6 +2832,18 @@ k1can3	Two seats one behind the other, as on a tandem bicycle. The aircraft can 
 4b4zi2	An aircraft in which air force students learn to fly after their first lessons: aerobatics, flying in formation and flying on instruments. After it they move on to a jet trainer.
 1ypxtug	Utility helicopter
 bpgxea	A helicopter made for many jobs instead of one. The same cabin can carry passengers, stretchers, cargo or a rescue team.
+11ws45c	Constant-speed propeller
+1cp7hfh	A propeller whose blades change their angle by themselves, so that the engine keeps turning at the speed the pilot has chosen.
+1wd0fm9	P-factor
+1qyvla7	The uneven pull of a propeller when the nose is high: the blade going down meets the air at a bigger angle and pulls harder than the blade going up, so the nose swings to one side.
+102h48b	Windmilling
+atbrg5	When the passing air turns the propeller or fan of a stopped engine, like a windmill. It makes a lot of drag.
+j4dzee	Remove before flight
+1vndelh	The words on the red ribbons of covers, pins and locks that must come off before an aircraft flies.
+52krdw	A steel pin pushed through a landing gear leg on the ground, so that the leg cannot fold by accident.
+3xhlxh	Gust lock
+18lxx53	A lock that holds the rudder, elevator or ailerons still on a parked aircraft, so that the wind cannot slam them about.
+1yi9s6y	Blocks put in front of and behind a wheel to stop a parked aircraft from rolling.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
