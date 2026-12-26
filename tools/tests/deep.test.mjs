@@ -255,6 +255,12 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   near(1.23 * Math.sqrt(35000), 230, 0.2, 'reach of the radio');
   const a0 = calc('atc'); has(a0.rows[1][1], '120 s', 'atc calculator time'); has(a0.rows[2][1], '30.0', 'atc calculator landings'); has(a0.say, '35.0', 'atc calculator without wind'); }
 
+// Runway lights: the worked example 3 NM out at 1,100 ft
+{ const r = PHYS.papi(5556, 1100 * 0.3048), D = Math.PI / 180;
+  near(r.path, 291, 0.3, 'height of the 3° path'); near(r.path / 0.3048, 955, 1, 'height of the 3° path in feet'); near(r.a, 3.45, 0.006, 'angle to the lights'); near(72 * Math.tan(3 * D), 3.8, 0.05, 'rate of descent'); near(140 * 1852 / 3600 * Math.tan(3 * D) / 0.3048 * 60, 743, 1, 'rate of descent in feet a minute');
+  [[2, 0], [2.7, 1], [3, 2], [3.3, 3], [4, 4]].forEach(([a, w]) => { n++; assert.equal(PHYS.papi(1000, 1000 * Math.tan(a * D)).white, w, `white lights at ${a}°`); });
+  const s0 = calc('signs'); has(s0.rows[0][1], '3.45', 'runway light calculator angle'); has(s0.rows[1][1], '3', 'runway light calculator white'); has(s0.rows[3][1], '955 ft', 'runway light calculator path'); has(s0.say, 'too high', 'runway light calculator words'); }
+
 // Propeller: the worked example of a trainer at 110 kt; control locks: a gust on a parked trainer
 { const r = PHYS.prop(1.9, 2400, 110 * 1852 / 3600), D = 180 / Math.PI;
   near(r.vt, 238.8, 0.1, 'tip speed'); near(r.m, 0.72, 0.005, 'tip Mach number'); near(r.tip * D, 13.3, 0.05, 'path angle at the tip'); near(r.mid * D, 25.4, 0.05, 'path angle halfway');
@@ -302,6 +308,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('glider', 'glide', { h: 900, e: 40 }), '36 km', 'glide from 900 m at 40 to 1');
   has(right('atc', 'Aircraft', { d: 4 }), '120 s', 'time between landings');
   has(right('prop', 'propeller', { d: 1.5 }), '216 km/h', 'speed from metres per turn');
+  assert.equal(right('signs', 'other end', { n: 7 }), '25', 'other end of runway 07'); assert.equal(right('signs', 'yellow', { d: 2400 }), '1,800 m', 'start of the yellow edge lights');
   assert.equal(right('tags', 'pin', { n: 3 }), '1', 'pins missed by three checks'); assert.equal(right('tags', 'pin', { n: 2 }), '10', 'pins missed by two checks');
   has(right('sonic', 'Mach', { m: 2 }), '2,120 km/h', 'speed at Mach 2');
   has(right('seaplane', 'drag', { q: 500, v: 35 }), '17.5 kN', 'drag of scooping 500 kg/s at 35 m/s');

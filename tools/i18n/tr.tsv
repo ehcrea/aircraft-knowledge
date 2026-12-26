@@ -3807,3 +3807,134 @@ j4dzee	Remove before flight (uçuştan önce çıkar)
 4mz42u	İleri hız: her yerde 204 km/sa
 1pv2lvd	Makine
 1jbf8vb	Hava koşulları ve yüksek hız
+1h1zvyj	Bir pistin bir ucunda {n} numarası var. Diğer ucunda ne yazar?
+9pnp5q	Diğer uç tam ters yönü, 180° ötesini gösterir; bu yüzden 18 ekle.
+169layg	Bir pist {d} m uzunluğunda. Sarı kenar ışıkları baştan ne kadar sonra başlar?
+1cdwq8n	Kenarlar son 600 m boyunca sarıdır.
+ei0fl	Pist işaretleri, ışıkları ve levhaları
+jx34g9	Numara bir yöndür
+1b8tl8n	Bir pist, adını pusulada gösterdiği yönden alır. Son sıfırı at: 090°, 09 olur. Öbür uçtan tam ters yöne, 270°’ye uçarsın; bu yüzden aynı pistin adı orada 27’dir. Yan yana iki piste sol için L, sağ için R harfi eklenir.
+1omq31z	Beyaz boya ne anlatır?
+1ng8e29	Bir sıra çizgi, iniş için kullanılan bölümün başladığı yeri, yani eşiği gösterir. Ardından numara ve merkez hattı gelir. İki kalın blok nişan noktasıdır: pilotlar alçalırken onlara nişan alır. Daha küçük çizgiler, iniş bölgesinin ne kadarının geride kaldığını gösterir.
+4sg0ou	Kırmızı ve beyaz: yüksek mi, alçak mı?
+q7pgci	Pistin yanında dört ışık durur. Her biri yukarıdan beyaz, aşağıdan kırmızı görünür; ama her biri biraz farklı bir açıda renk değiştirir. İki beyaz ve iki kırmızı, doğru yolda olduğunu gösterir. Daha çok beyaz fazla yüksek, daha çok kırmızı fazla alçak demektir.
+1wc2hjb	Gece bir pist
+1phmsdd	Yanıp sönen ışıklar yolu gösterir, yeşil ışıklar pistin başladığı yeri belirtir. Beyaz ışıklar kenarları ve ortayı gösterir. Uzak uca doğru renkler sarıya ve kırmızıya döner; böylece pilotlar pistin sonunu göremeseler bile ne kadar kaldığını bilir.
+1bvaq0c	Yol boyunca levhalar
+haov4z	Taksi yollarının adları harflerdir. Siyah levha nerede olduğunu söyler, sarı levha başka bir yere giden yolu gösterir. Beyaz yazılı kırmızı levha bir uyarıdır: hemen ileride pist var. Taksi yollarının kenarında mavi ışıklar, ortasında izlenecek sarı bir çizgi bulunur.
+tfqdwd	Pistten önce dur
+1b8l665	Her pistten önce taksi yolunu dört sarı çizgi keser: ikisi düz, ikisi kesikli. Düz çizgiler senin tarafındaysa, kule geçmene izin verene kadar durmalısın. Büyük havalimanlarında bir sıra kırmızı ışık da vardır. Pist boş görünse bile kimse yanan kırmızı ışıkların üstünden geçmez.
+6hay9u	Pist numarası
+sb90k5	N eşittir psi bölü on
+p0d225	En yakın tam sayıya yuvarla. ψ manyetik kuzeyden ölçülür, çünkü pilotlar onu pusulalarıyla karşılaştırır.
+186yi7a	Diğer uçtaki numara
+nommdg	N iki eşittir N artı veya eksi on sekiz
+1gcusj2	Ters yön 180° ötededir. Sonuç 01 ile 36 arasında kalacak şekilde artıyı ya da eksiyi seç.
+1ksmp8v	Işıklara olan açı
+9pvc5w	tanjant gama eşittir h bölü d
+1vuwdpn	h ışıkların üstündeki yükseklik, d ise ışıklara yer boyunca uzaklıktır. Alışılmış yol 3° eğimlidir.
+8jp4lr	Süzülüş yolunda alçalma hızı
+1pqaann	w eşittir V çarpı tanjant gama
+x4fzyz	V yere göre hızdır. Aynı yolda kalmak için daha hızlı bir uçak daha hızlı alçalmalıdır.
+1p4mblg	Pistin manyetik yönü
+aqhbgx	Işıkların üstündeki yükseklik
+q3fs91	Işıklara uzaklık
+4ez4fy	Alçalma hızı
+1o324wg	Yere göre hız
+jwwm4c	Alışılmış 3°’lik yolda dört ışık 2,5°, yaklaşık 2,8°, yaklaşık 3,2° ve 3,5°’de renk değiştirir. İkisi arasındaki fark yalnızca üçte bir derecedir. Pist numaraları da değişebilir: manyetik kuzey yavaşça kayar, bu yüzden bir havalimanı onlarca yıl sonra yeni numaralar boyamak zorunda kalabilir. Amerika Birleşik Devletleri’nde tek haneli numaralar sıfırsız boyanır: 09 yerine 9.
+fykf7a	Çözümlü örnek: üç deniz mili uzakta
+1ipty3m	Bir uçak ışıklardan 3 NM, yani 5.556 m uzakta. 3°’lik yolun orada yüksekliği 5.556 × tan 3° = 291 m, yani 955 ft’tir.
+1etdsq6	Uçak 1.100 ft’te, yani 335 m’de. tan γ = 335 ÷ 5.556, dolayısıyla γ = 3,45°.
+f07ydh	Bu 2,5°, 2,8° ve 3,2°’nin üstünde, ama 3,5°’nin altındadır. Pilotlar üç beyaz ve bir kırmızı ışık görür: biraz yüksek.
+1q2420a	Yere göre 140 kt’ta (72 m/s) 3°’lik yol için w = 72 × tan 3° = 3,8 m/s gerekir; bu dakikada yaklaşık 740 ft’tir.
+1yftfcz	3°’lik bir yol için. Uzaklık ve yükseklik ışıklardan ölçülür. Değerler çözümlü örnekle başlar.
+1fx8udb	Beyaz ışıklar
+qcagcx	Kırmızı ışıklar
+1ss9jz0	3°’lik yolun buradaki yüksekliği
+5fgcg4	Dört kırmızı ışık: çok alçak. Alçalmayı hemen durdur.
+ovls1l	Bir beyaz, üç kırmızı: biraz alçak.
+i7zbpo	İki beyaz, iki kırmızı: doğru yolda.
+1j1uayp	Üç beyaz, bir kırmızı: biraz yüksek.
+1sz32jm	Dört beyaz ışık: çok yüksek.
+1it6a3h	FAA: Aeronautical Information Manual, bölüm 2, kısım 1 (Airport Lighting Aids)
+1vvz0pl	ışıkların renkleri
+tu5x2n	FAA: Aeronautical Information Manual, bölüm 2, kısım 3 (Airport Marking Aids and Signs)
+w3lrtc	boya ve levhalar
+xv7vq8	FAA: Pilot’s Handbook of Aeronautical Knowledge, bölüm 14 (Airport Operations)
+1jlyf2n	pist numaraları ve süzülüş yolu ışıkları
+zspjiu	SKYbrary: Runway Lighting (pist ışıkları)
+28bjf3	uluslararası kurallar
+lc4tov	Bir pistteki 09 numarası ne anlama gelir?
+rbnf64	Pist pusulada yaklaşık 090°’yi, yani doğuyu gösterir.
+sbprbv	Havalimanının dokuzuncu pistidir.
+xyxlg	9 kilometre uzunluğundadır.
+18tba43	Günde yalnızca dokuz uçak kullanabilir.
+nk4278	Numaraya bir sıfır ekle, yönü bulursun.
+1tik49l	Pilotlar piste alçalırken nereye nişan alır?
+ve91xp	İki kalın beyaz bloğa, yani nişan noktasına.
+1iict0i	En baştaki çizgiye.
+q7yiby	Numaraya.
+qcenlz	Uzak uca.
+qikxe6	Böylece biraz alçak gelseler bile geride güvenli bir pist parçası kalır.
+9vza48	Pistin yanında dört kırmızı ışık görüyorsun. Bu ne demek?
+1dnwsqj	Çok alçaktasın.
+4uqycf	Çok yüksektesin.
+1vntkj6	Pist kapalı.
+1xplr1k	Çok hızlısın.
+1eddhq9	Dördü birden yalnızca doğru yolun altından bakınca kırmızı görünür.
+qrllx0	Gece bir pistte ortadaki ışıkların hepsi kırmızı. Ne kadar pist kaldı?
+itcdze	300 metre ya da daha az.
+1kq900y	Tam yarısı.
+1o92teu	Üç kilometre.
+lq41vm	Hiç: pist burada başlıyor.
+ammiq1	Sona 900 metre kala önce kırmızı ve beyaz sırayla gelir. Son 300 metrenin hepsi kırmızıdır.
+oghi6h	Beyaz yazılı kırmızı levha, taksi yolundaki bir pilota ne söyler?
+1ld1wyl	Hemen ileride pist var: izin almadan ilerleme.
+1ekmmo9	Terminale giden yolu.
+1vke3er	Bu taksi yolunun adını.
+egd50m	Hız sınırını.
+1mhoa5z	Siyah levhalar nerede olduğunu söyler, sarı levhalar yolu gösterir.
+erlq5d	Tek pist, iki ad
+1kn3rgp	090°’ye uç
+1x9h3o9	270°’ye uç
+1nhv9ki	090° için 09, 270° için 27
+1t3z1b0	Yan yana iki pist
+w0vxfi	L sol, R sağ
+6j3qu0	Eşik
+r8d4xs	Nişan noktası
+icx2n4	Merkez hattı
+pyp94q	İniş bölgesi çizgileri
+1l5ae11	Tekerlekler buraya yakın değer
+cwo214	Gerçekte çok daha az eğimli
+16z86ch	Pistin yanında dört ışık
+1fpuure	Çok yüksek
+1g0w647	Biraz yüksek
+18it0zh	Tam doğru
+2kckpn	Biraz alçak
+1d8jr5k	Çok alçak
+zs9240	Çakan ışıklar yolu gösterir
+6p0s8l	Pist başlar
+z0x814	Beyaz kenarlar
+sxfs2c	Kırmızı: son
+52vggo	Sarı kenarlar: son 600 m
+zv1o9d	Orta kırmızı-beyaz: 900 m kala
+1r31jgc	Orta hep kırmızı: son 300 m
+1tqn1m8	A’dasın
+kz6ftt	B bu yönde
+1jlvuz4	İleride pist var
+1rrxew5	Mavi ışıklar: kenarlar
+vv7qq7	Sarı çizgi: onu izle
+16e8qz9	Düz çizgiler: dur
+t7ax0r	kule izin verene kadar
+k6dxrf	Kırmızı ışıklar: dur
+ff551i	Yeşiller: devam et
+10qh56k	Havalimanında
+wqndk	Yukarıda, havada
+1jb9ige	Bir pistin pusuladaki yönünün son sıfırı atılmış hâli: 090°’yi gösteren pistin numarası 09’dur.
+2gyil9	Pistin iniş için kullanılabilen bölümünün başlangıcı. Onu bir sıra beyaz çizgi, gece de yeşil ışıklar gösterir.
+o75b7p	Süzülüş yolu ışıkları (PAPI)
+1kz3yii	Pistin yanında, uçak doğru yolun altında mı üstünde mi diye kırmızı ya da beyaz görünen dört ışık. PAPI, precision approach path indicator (hassas yaklaşma yolu göstergesi) sözlerinin kısaltmasıdır.
+1ufqn0o	Taksi yolu
+ndfd9q	Uçakların park yerleri ile pistler arasındaki yolu. Ortasında sarı bir çizgi vardır ve adı bir harftir.
+1v7nchs	Durma çubuğu (stop bar)
+ld9m26	Pistin önünde taksi yolunu enine kesen bir sıra kırmızı ışık. Yanarken hiçbir uçak üstünden geçemez.
