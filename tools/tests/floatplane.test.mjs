@@ -79,5 +79,5 @@ for (const wind of [null, { from: 295, kt: 10, gust: 4 }, { from: 25, kt: 15, gu
 // an aircraft with wheels does not float
 for (const id of ['trainer', 'glider']) { FL.plane(id); const S = F.newState('final'); S.p = [-400, 6, 2900]; fly(S, {}, 25); ok(S.why === 'wet' && S.p[1] > -1, id + ' in the lake'); }
 // and it is offered on the page, with links of its own
-ok(FL.planes().join() === 'trainer,glider,floatplane,airliner', 'offered'); ok(FL.fromLink('floatplane', 'splash').ex === 'splash' && FL.toLink('floatplane', 'hump') === '#fly/floatplane/hump', 'its links');
+ok(FL.planes().join() === 'trainer,glider,floatplane,airliner,helicopter', 'offered'); ok(FL.fromLink('floatplane', 'splash').ex === 'splash' && FL.toLink('floatplane', 'hump') === '#fly/floatplane/hump', 'its links');
 console.log(`floatplane: ${n} checks passed`);

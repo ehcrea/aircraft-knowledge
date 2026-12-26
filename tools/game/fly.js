@@ -122,6 +122,26 @@ const FLY = ((t) => {
     cam: { eye: [14.55, 0.98, -0.53], eye2: [14.55, 0.98, -0.53], down: -2.3, back: 48, up: 12, side: 70, far: 110, farUp: 26, V: 95 },
     move: [0.38, 0.33, 0.45, 0.28],
   };
+  // the helicopter: the size and mass of a six-tonne, twin-engine helicopter, flying at 5 t; the rest are typical values, not the
+  // data of any one type. It has no wing: a rotor carries it (see stepRotor below), and hoverHelp makes it easy to hold.
+  PLANES.helicopter = {
+    id: 'helicopter',
+    m: 5000, S: 1, b: 13.2, e: 1, cd0: 0, a: 0, cl0: [0, 0, 0], as: [1, 1, 1], cdf: [0, 0, 0], aneg: -1, pow: 1.4e6, ts: 1,
+    // the rotor: its radius (m), turning speed (rad/s), solidity (the share of the disc the blades cover) and lift slope; the blade
+    // angle with the lever right down and right up (rad); the power its blades take to turn (W); how much spin it stores (kg m²);
+    // its hub (body metres); and the power lost to the tail rotor
+    rotor: { R: 6.6, om: 34, sol: 0.108, a: 5.7, th: [0.012, 0.262], p0: 210000, J: 6000, hub: [0, 2.2, 0], tail: 1.08 },
+    I: [9000, 28000, 26000], flat: [2.2, 14, 11], // the body's drag area, seen from ahead, from above and from the side (m²)
+    lean: { hover: 0.27, bank: 0.5, wn: 3.2, damp: 0.85, yaw: 0.8 }, // the lean at full stick (rad), low down and in a turn; how quickly it takes it up; and the turn at full pedal (rad/s)
+    mains: [[-1.7, -1.75, 1.55], [-1.7, -1.75, -1.55]], nose: [3.5, -1.75, 0], skid: null, k: 130000, c: 16000,
+    tyre: { along: 20000, across: 30000, roll: 0.03, brake: 0.5, steer: 0, hard: 3, side: 3 },
+    strike: [[[-7.6, -0.32, 0], 'tail'], [[-9.2, 1.5, 0.42], 'tail'], [[6.6, 2.2, 0], 'blade'], [[-4.7, 2.2, 4.7], 'blade'], [[-4.7, 2.2, -4.7], 'blade'], [[0, 2.2, 6.6], 'blade'], [[0, 2.2, -6.6], 'blade'], [[4.6, -0.9, 0], 'belly']],
+    cg: 1.63, rate: { stick: 5, flaps: 1, thr: 2 },
+    start: { first: 'pad', V: 31, app: 25, air: 300, final: 120, high: 300, mist: 120 },
+    kts: { taxi: 20, rotate: 20 }, sound: { air: 80, rpm: 100 },
+    cam: { eye: [2.75, 0.42, 0.5], eye2: [2.75, 0.42, 0.5], back: 24, up: 6, side: 34, far: 52, farUp: 13, V: 40 },
+    move: [0.05, 0.05, 0, 0], // (how far the rotor's disc leans with the stick)
+  };
   let P = PLANES.trainer;
   const derive = (Q) => { Q.W = Q.m * G; Q.AR = Q.b * Q.b / Q.S; Q.k2 = 1 / (Math.PI * Q.e * Q.AR); return Q; };
   derive(P);
@@ -208,6 +228,23 @@ const FLY = ((t) => {
   // the line for taking off from the lake and landing on it: towards the north-north-east, where the ground beyond the shore
   // rises least; about 1,100 m of water. T: just off the southern shore; dir and right as for a runway
   const LANE = ((h) => { const a = h * Math.PI / 180, dir = [Math.sin(a), 0, -Math.cos(a)]; return { hdg: h, len: 1080, dir, right: [Math.cos(a), 0, Math.sin(a)], T: [LAKE.c[0] - dir[0] * 425, 0, LAKE.c[1] - dir[2] * 425] }; })(25);
+  // the helicopter pads: where, and the heading a flight from there starts on. Two lie flat on an airfield; the other three stand on
+  // uneven ground, so they are raised: level on top (PAD_R metres to each side), with banks that slope down to the ground
+  const PADS = [{ id: 'home', c: [430, -72], hdg: 90 }, { id: 'big', c: [8494, 8939], hdg: 50 }, { id: 'hill', c: [1303, -1254], hdg: 0, up: true, sock: true },
+    { id: 'village', c: [1560, -2962], hdg: 240, up: true }, { id: 'shore', c: [-680, 3309], hdg: 25, up: true, sock: true }], PAD_R = 11, BANK = 5;
+  const padDir = (A) => { const a = A.hdg * Math.PI / 180; return { dir: [Math.sin(a), 0, -Math.cos(a)], rt: [Math.cos(a), 0, Math.sin(a)] }; };
+  function padTop(A) {
+    if (!A.up) return 0; if (A.top != null) return A.top; const { dir, rt } = padDir(A); let hi = -1e9;
+    for (let u = -PAD_R; u <= PAD_R; u += 1) for (let v = -PAD_R; v <= PAD_R; v += 1) { const x = A.c[0] + dir[0] * u + rt[0] * v, z = A.c[1] + dir[2] * u + rt[2] * v; hi = Math.max(hi, meshH(x, z), ground(x, z)); }
+    return (A.top = hi + 0.2);
+  }
+  // the ground a helicopter can stand on: the pads, their banks, and everywhere else the ground (or the lake's water, for land)
+  function padH(x, z) {
+    for (const A of PADS) { if (!A.up || Math.abs(x - A.c[0]) > 25 || Math.abs(z - A.c[1]) > 25) continue; const { dir, rt } = padDir(A), dx = x - A.c[0], dz = z - A.c[1], d = Math.max(Math.abs(dx * dir[0] + dz * dir[2]), Math.abs(dx * rt[0] + dz * rt[2])) - PAD_R;
+      if (d < BANK) { const t = padTop(A); return d <= 0 ? t : Math.max(ground(x, z), t + (ground(x, z) - t) * d / BANK); } }
+    return null;
+  }
+  const firm = (x, z) => { const h = padH(x, z); return h == null ? ground(x, z) : h; }, land = (x, z) => { const h = P.rotor ? padH(x, z) : null; return h == null ? surf(x, z) : h; };
   // the jetty to the left of its start (the river leaves the lake on the right), in metres along that line (u) and to the right of it (v); at: where a floatplane is tied up.
   // Afloat, a wing, the nose or a float that comes into the space around the two stops the flight.
   const JETTY = { u0: -29, u1: 22, v0: -57.9, v1: -55.1, at: [6, -53.1] };
@@ -296,6 +333,7 @@ const FLY = ((t) => {
   function newState(where, wind) {
     const S = { p: [0, P.cg, 0], v: [0, 0, 0], q: [1, 0, 0, 0], w: [0, 0, 0], el: 0, ai: 0, ru: 0, fl: 0, thr: 0, t: 0, mode: 'fly', why: '', prop: 0,
       al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0, wind: wind && (wind.kt > 0 || wind.gust > 0) ? Object.assign({ gust: 0 }, wind) : null, wt0: -99, wv: [0, 0, 0] };
+    if (P.rotor) return rotorState(S, where);
     if (where === 'air' || where === 'final' || where === 'high' || where === 'mist') {
       const app = where === 'final' || where === 'mist', B = P.start, h = B[where], fa = B.appFl == null ? 2 : B.appFl;
       const x = B.x ? B.x[where] : where === 'final' ? -2700 : where === 'mist' ? -4200 : -1500;
@@ -368,6 +406,7 @@ const FLY = ((t) => {
     const dt = STEP, Y = P.tyre, A = P.turn, Q = P.rate;
     S.t += dt;
     if (S.mode !== 'fly') return S;
+    if (P.rotor) return stepRotor(S, C);
     // the control surfaces follow the controls quickly but not at once; the flaps take about four seconds
     const toward = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
     S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), Q.stick); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), Q.stick);
@@ -472,6 +511,107 @@ const FLY = ((t) => {
     if (wheels && S.flown && len(S.v) < 1) S.landed = true;
     return S;
   }
+  // ---------------- the rotor. The lever sets the angle of all the blades, the stick leans the helicopter, and the pedals turn it.
+  // The blades throw air down (vi, the speed of that air through the rotor): the faster it already goes down, the less a blade at the
+  // same angle lifts, which is why it settles at a steady climb or sink. Flying forward brings fresh air, and the ground holds the
+  // air up: both leave less to do. The power taken slows the rotor; the engines, while they run, give it back.
+  function rotorState(S, where) {
+    const A = PADS[0], a = A.hdg * Math.PI / 180, f = [Math.sin(a), 0, -Math.cos(a)], B = P.start, up = where in B && where !== 'first' ? where : null;
+    S.q = qaxis([0, 1, 0], (90 - A.hdg) * Math.PI / 180); S.rr = 1; S.vi = 0; S.pw = 0; S.flown = !!up;
+    const g = firm(A.c[0], A.c[1]); S.p = [A.c[0], g + P.cg, A.c[1]]; S.lever = 0;
+    if (up) { const V = up === 'final' || up === 'mist' ? B.app : B.V, d = up === 'final' ? 1300 : up === 'mist' ? 2200 : up === 'high' ? 1250 : 1500; if (up === 'high') S.cut = 6; // (S.cut: when the engines stop, for the exercise without them)
+      S.p = [A.c[0] - f[0] * d, B[up] + g, A.c[1] - f[2] * d]; S.v = mul(f, V); S.vi = 4.5; S.thr = 0.45; S.lever = 0.5; S.V = V;
+      if (S.wind) S.v = add(S.v, S.wv = windAt(S, B[up])); }
+    return S;
+  }
+  function stepRotor(S, C) {
+    const dt = STEP, N = P.rotor, L = P.lean, Y = P.tyre, toward = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
+    S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), P.rate.stick); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), P.rate.stick); S.ru = toward(S.ru, clamp(C.yaw || 0, -1, 1), P.rate.stick);
+    S.thr = toward(S.thr, clamp(C.thr || 0, 0, 1), P.rate.thr);
+    const h = S.p[1] - land(S.p[0], S.p[2]), windy = S.wind || S.wold, wv = S.wv = windy ? windAt(S, h) : [0, 0, 0];
+    const vb = unrot(S.q, sub(S.v, wv)), V = len(vb), r0 = rho(S.p[1]), A = Math.PI * N.R * N.R, tip = N.om * N.R * Math.max(S.rr, 0.05), mu = Math.hypot(vb[0], vb[2]) / tip;
+    // the lift of the blades at their angle, and the air they throw down, each following the other (ge: the ground's help, Hayden's formula)
+    const th = N.th[0] + (N.th[1] - N.th[0]) * S.thr, z = Math.max(h + N.hub[1], 3), ge = 1 - (1 - 1 / Math.max(1, 0.9926 + 0.0379 * Math.pow(2 * N.R / z, 2))) / (1 + Math.pow(Math.hypot(vb[0], vb[2]) / 14, 2)), dn = S.vi * ge + vb[1];
+    // turning too slowly for the lift asked of them, the blades stall: they carry no more, and drag far more
+    const most = 0.13 * r0 * A * tip * tip * N.sol, ask = r0 * A * tip * tip * N.sol * N.a / 2 * (th / 3 * (1 + 1.5 * mu * mu) - dn / tip / 2), over = clamp(ask / most - 0.8, 0, 1.5);
+    const T = clamp(ask, -0.3 * P.W, Math.min(most, 2.2 * P.W));
+    S.vi = clamp(S.vi + (T - 2 * r0 * A * S.vi * Math.sqrt(vb[0] * vb[0] + vb[2] * vb[2] + Math.pow(S.vi + vb[1], 2) + 9)) / (r0 * 5.6 * Math.pow(N.R, 3)) * dt, 0, 40);
+    // the power it takes, and its turning: the engines hold it steady as long as they have power left
+    const need = N.tail * (1.15 * T * S.vi * ge + T * vb[1] + N.p0 * Math.pow(S.rr, 3) * (1 + 4.65 * Math.min(mu * mu, 0.25) + 9 * over)), on = !C.off && !(S.cut && S.t > S.cut), give = on ? clamp(need + 6e6 * (1 - S.rr), 0, P.pow) : 0;
+    S.pw = give / P.pow; S.need = need / P.pow; S.rr = clamp(S.rr + (give - need) / (N.J * N.om * N.om * Math.max(S.rr, 0.2)) * dt, 0, 1.12); S.off = !on;
+    // the forces: the rotor's, along its axis, and the body's drag
+    const D = 0.5 * r0; let F = add(rot(S.q, [-D * P.flat[0] * Math.abs(vb[0]) * vb[0], T - D * P.flat[1] * Math.abs(vb[1]) * vb[1], -D * P.flat[2] * Math.abs(vb[2]) * vb[2]]), [0, -P.W, 0]);
+    // leaning: towards the lean the stick asks for, seen from the way the nose points. The wheels hold it level on the ground
+    const f0 = rot(S.q, [1, 0, 0]), fh = norm([f0[0], 0, f0[2]]), rh = [-fh[2], 0, fh[0]], fast = smooth((V - 8) / 10), grip = S.wheels ? clamp(T / P.W, 0, 1) * 0.35 : 1, a = S.el * L.hover * grip, b = S.ai * (L.hover + (L.bank - L.hover) * fast) * grip;
+    const d = unrot(S.q, norm(add([0, 1, 0], add(mul(fh, -Math.tan(a)), mul(rh, Math.tan(b)))))), k = Math.min(1, S.rr * S.rr), w2 = L.wn * L.wn * k, c2 = 2 * L.damp * L.wn * k;
+    // the nose: the pedals turn it; at speed it swings into the airflow and follows a banked turn. With the pedals left to the game
+    // the push of the tail rotor always matches the engines' torque; otherwise more power swings the nose to the left
+    const right = -S.w[1], bank = Math.asin(clamp(-rot(S.q, [0, 0, 1])[1], -1, 1)), be = V > 3 ? Math.asin(clamp(vb[2] / V, -1, 1)) : 0;
+    if (S.wheels || Math.abs(C.yaw || 0) > 0.05 || fast > 0.05) S.h0 = Math.atan2(f0[0], -f0[2]);
+    const hold = fast > 0.05 || S.h0 == null ? 0 : -1.2 * Math.asin(Math.sin(Math.atan2(f0[0], -f0[2]) - S.h0));
+    const turn = S.ru * L.yaw * (1 - 0.6 * fast) + (C.auto !== false ? hold + fast * (G * Math.tan(clamp(bank, -0.9, 0.9)) / Math.max(V, 12) + 1.4 * be) : fast * 1.4 * be - 0.9 * (S.pw - 0.5));
+    let M = [(w2 * d[2] - c2 * S.w[0]) * P.I[0], -(4 * (turn - right)) * P.I[1], (-w2 * d[0] - c2 * S.w[2]) * P.I[2]];
+    // the wheels: springs with grip, as an aeroplane's
+    let wheels = 0; const tilt = Math.acos(clamp(rot(S.q, [0, 1, 0])[1], -1, 1));
+    for (const w of [...P.mains, P.nose]) {
+      const pw = add(S.p, rot(S.q, w)), pen = firm(pw[0], pw[2]) - pw[1]; if (pen <= 0) continue;
+      const vp = add(S.v, rot(S.q, cross(S.w, w))), vs = dot(vp, rh), vl = dot(vp, fh);
+      if (!S.wheels) { if (S.v[1] < -Y.hard) { stop(S, 'hard'); return S; } if (Math.abs(vs) > Y.side || tilt > 0.3) { stop(S, 'tip'); return S; } }
+      const n = Math.max(0, P.k * pen - P.c * vp[1]), m = Y.roll + (C.brake && w !== P.nose ? Y.brake : 0), fw = add([0, n, 0], add(mul(fh, -clamp(vl * Y.along, -m * n, m * n)), mul(rh, -clamp(vs * Y.across, -0.7 * n, 0.7 * n))));
+      F = add(F, fw); M = add(M, cross(w, unrot(S.q, fw))); wheels++;
+    }
+    if (h < P.cg * 0.8 && onLake(S.p[0], S.p[2])) { stop(S, 'wet'); return S; }
+    if (h < 12) for (const [q, what] of P.strike) { const pw = add(S.p, rot(S.q, q)); if (pw[1] < land(pw[0], pw[2])) { stop(S, onLake(pw[0], pw[2]) ? 'wet' : what); return S; } }
+    S.v = add(S.v, mul(F, dt / P.m)); S.p = add(S.p, mul(S.v, dt));
+    S.w = S.w.map((v, i) => v + M[i] / P.I[i] * dt); const dq = qmul(S.q, [0, ...S.w]); S.q = S.q.map((v, i) => v + 0.5 * dq[i] * dt); const ql = Math.hypot(...S.q); S.q = S.q.map((v) => v / ql);
+    S.prop += S.rr * N.om * 0.42 * dt; // (drawn slower than it turns: at 60 pictures a second the real speed would seem to flicker or run backwards)
+    if (!wheels) S.air = (S.air || 0) + dt; else { if (S.air > 0.25 && S.flown) { S.touch = (S.touch || 0) + 1; S.touchV = V; } S.air = 0; }
+    S.al = 0; S.be = be; S.V = Math.hypot(vb[0], vb[2]); S.wheels = wheels; S.stall = false; S.n = T / P.W; S.lift = T; if (!wheels) S.flown = true;
+    if (wheels && S.flown && len(S.v) < 0.5) S.landed = true;
+    return S;
+  }
+  // The help that makes hovering possible for a beginner, as a modern helicopter's autopilot gives it. The lever asks for a climb or a
+  // sink, and near its middle the height is held. With the stick let go it stops and stays there; at speed it keeps its speed instead. Without
+  // the help (C.raw) the stick only leans it, and the lever sets the blades' angle.
+  function hoverHelp(S, C) {
+    const dt = STEP, H = Object.assign(HELP, C), h = S.p[1] - land(S.p[0], S.p[2]), k = S.hp || (S.hp = { li: S.thr || 0.4, x: 0, z: 0, hh: null, v: null }); H.off = !!C.off || !!S.cut && S.t > S.cut; H.raw = C.raw;
+    const f0 = rot(S.q, [1, 0, 0]), fh = norm([f0[0], 0, f0[2]]), rh = [-fh[2], 0, fh[0]], vf = dot(S.v, fh), vr = dot(S.v, rh), va = dot(sub(S.v, S.wv || [0, 0, 0]), fh), lever = clamp(C.thr || 0, 0, 1), sp = clamp(C.pitch || 0, -1, 1), sr = clamp(C.roll || 0, -1, 1);
+    if (S.mode !== 'fly' || C.raw) { k.hh = null; k.li = S.thr; return H; }
+    // the lever. Without the engines it moves the blades itself; right down, the angle is trimmed to keep the rotor at its
+    // speed. Raised close to the ground, it uses up no more of the spin than a soft touchdown needs; raised high up, it wastes it
+    if (H.off) {
+      const up = h - P.cg, idle = clamp(0.17 + (S.rr - 1) * 1.6, 0, 0.4);
+      if (lever < 0.12) H.thr = idle;
+      else if (S.wheels) H.thr = Math.max(0, S.thr - 0.5 * dt);
+      else if (up < 9) H.thr = clamp(Math.min(S.thr + clamp((-0.5 - 0.75 * up - S.v[1]) * 0.03 - (S.n - 1) * 0.06, -0.05, 0.05), Math.max(idle, lever * 3)), 0, 1);
+      else H.thr = lever;
+      k.li = H.thr; k.hh = null;
+    }
+    else if (S.wheels && lever < 0.52) { k.li = Math.max(0, k.li - 0.5 * dt); H.thr = Math.min(k.li, lever * 0.6); k.li = H.thr; k.hh = null; }
+    else {
+      const x = (lever - 0.5) / 0.5, ax = Math.abs(x); let want;
+      if (ax < 0.12) { if (k.hh == null) { k.hh = S.p[1] + clamp(S.v[1], -6, 6) * 0.7; if (S.v[1] > 0.15 && h - P.cg < 1.5) k.hh = Math.max(k.hh, S.p[1] - h + P.cg + 1.5); } want = clamp((k.hh - S.p[1]) * 0.7, -2.5, 2.5); }
+      else { k.hh = null; want = Math.sign(x) * (ax - 0.12) / 0.88 * (x > 0 ? 9 : 8); }
+      want = Math.max(want, -(0.7 + 0.32 * Math.max(0, h - P.cg)));
+      if (S.wheels && x > 0.12 && S.n < 0.97) k.li = Math.min(1, k.li + 0.16 * dt); // (standing on its wheels: the blades take up the weight in about three seconds)
+      const e = want - S.v[1], full = S.need > 0.97; k.li = clamp(k.li + (full && e > 0 ? -0.1 : 0.07 * clamp(e, -4, 4)) * dt, 0, 1); H.thr = clamp(k.li + 0.055 * clamp(e, -5, 5), 0, 1);
+    }
+    if (S.wheels) { k.x = k.z = 0; k.v = null; return H; }
+    // the stick: a lean while it is held; let go, the lean that brakes to a stop, or at speed the one that keeps the speed
+    const Lh = P.lean.hover, cruise = k.v != null ? vf > 11 : vf > 14, near = 1 - smooth((Math.hypot(vf, vr) - 4) / 8);
+    if (Math.abs(sp) > 0.05) { k.v = null; k.x *= 1 - 0.3 * dt; H.pitch = sp + k.x; if (sp < 0) H.pitch *= 1 - smooth((va - 62) / 14) * 0.65; }
+    else if (cruise) { if (k.v == null) { k.v = Math.min(vf, 72); k.x = 0; } const e = k.v - vf; k.x = clamp(k.x - 0.02 * e * dt, -0.6, 0.3); H.pitch = clamp(-0.09 * e + k.x, -0.8, 0.6); }
+    else { k.v = null; k.x = clamp(k.x + 0.12 * vf * near * dt, -0.6, 0.6); H.pitch = clamp(0.34 * vf + k.x, -0.75, 0.75); }
+    if (Math.abs(sr) > 0.05) { k.z *= 1 - 0.3 * dt; H.roll = sr + k.z; }
+    else if (cruise || vf > 14) { k.z = 0; H.roll = 0; }
+    else { k.z = clamp(k.z - 0.12 * vr * near * dt, -0.6, 0.6); H.roll = clamp(-0.34 * vr + k.z, -0.75, 0.75); }
+    H.pitch = clamp(H.pitch, -1, 1); H.roll = clamp(H.roll, -1, 1);
+    // without engines, too steep a braking lean would use up the spin: the pilot decides
+    if (H.off) { H.pitch = Math.abs(sp) > 0.05 ? sp : cruise ? H.pitch : 0; if (Math.abs(sr) < 0.05) { const q = h < 35 ? 0.32 : 0.1; H.roll = clamp(-q * vr, -0.6, 0.6); }
+      // just above the ground the nose turns to point the way it moves, so that the wheels touch down rolling straight
+      if (h - P.cg < 14 && Math.abs(C.yaw || 0) < 0.05 && vf > 3) H.yaw = clamp(vr * 0.22, -1, 1); }
+    return H;
+  }
   function stop(S, why) { S.mode = 'stopped'; S.why = why; S.v = [0, 0, 0]; S.w = [0, 0, 0]; }
   // run a frame of any length as whole fixed steps; the rest carries to the next frame
   function advance(S, C, dt) { S.acc += Math.min(dt, 0.25); while (S.acc >= STEP) { S.p0 = S.p; S.q0 = S.q; S.r0 = S.prop; step(S, typeof C === 'function' ? C(S) : C); S.acc -= STEP; } return S; }
@@ -514,6 +654,7 @@ const FLY = ((t) => {
     return HELP;
   }
   function steady(S, C) {
+    if (P.rotor) return hoverHelp(S, C);
     if (P.fbw) return flyByWire(S, C);
     if (S.wheels || S.mode !== 'fly' || S.V < 12) return C;
     const up = clamp(1 - Math.abs(C.pitch || 0) * 2.5, 0, 1), ro = clamp(1 - Math.abs(C.roll || 0) * 4, 0, 1); const z = rot(S.q, [0, 0, 1])[1], bank = Math.asin(clamp(-z, -1, 1)), ab = Math.abs(bank);
@@ -537,28 +678,36 @@ const FLY = ((t) => {
     // over the ground: speed and track; and the wind's parts along the heading (headwind +) and across it (from the left +)
     const gs = Math.hypot(S.v[0], S.v[2]), trk = gs > 0.5 ? (Math.atan2(S.v[0], -S.v[2]) * 180 / Math.PI + 360) % 360 : hdg;
     const hw = -(wv[0] * Math.sin(hr) - wv[2] * Math.cos(hr)), xw = wv[0] * Math.cos(hr) + wv[2] * Math.sin(hr);
-    return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - surf(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0,
+    return { V: S.V, kt: S.V * 3.6 / 1.852, kmh: S.V * 3.6, h: S.p[1] - land(S.p[0], S.p[2]), vs: S.v[1], al: S.al, pitch, bank, hdg, thr: S.thr, fl: S.fl, stall: S.stall, n: S.n, ground: S.wheels > 0,
       gs: gs / KT, trk, hw: hw / KT, xw: xw / KT, wind: S.wind, vario: S.vario || 0 };
   }
   // how hard the plane shakes near the stall, 0 to 1: the air breaking away from the wing beats on the tail
   function buffet(S) {
-    if (S.wheels || S.mode !== 'fly' || S.V < 12) return 0;
+    if (P.rotor || S.wheels || S.mode !== 'fly' || S.V < 12) return 0;
     const as = coef(S.al, S.fl).as, u = clamp((S.al - as + 0.05) / 0.08, 0, 1); return u * u * (3 - 2 * u);
   }
   // what one hears, as levels (0 to about 1) and pitches: the engine, the air rushing past (louder and brighter with
   // airspeed, and in a sideslip), the shaking near the stall, the tyres on the ground, rain, and the stall horn
   function hear(S, rain, off) {
     const V = S.V || 0, a = clamp(V / P.sound.air, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
+    if (P.rotor) return rotorHear(S, rain, off, V, gs);
     return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / P.sound.rpm, 0, 1.2), eng: !P.ts ? 0 : off ? 0.006 : 0.03 + 0.05 * Math.max(S.thr, 0.8 * (S.rev || 0)),
       wind: 0.34 * Math.pow(a, 1.6) * (1 + 0.5 * slip) + (P.spool ? 0.2 * Math.max(S.thr, 0.8 * (S.rev || 0)) : 0), // (jet engines roar)
       body: 260 + 900 * a * a, air: 900 + 1500 * a, hiss: 0.05 + 0.4 * a * a + 0.15 * slip,
       shake: 0.5 * buffet(S), tyre: (P.float ? 0.38 : 0.3) * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: P.float ? 260 + 34 * gs : 90 + 6 * gs, // (on floats: the rush of water)
        rain: 0.05 * (rain || 0), horn: S.stall ? 0.035 : 0, beep: P.soar && !S.wheels ? beep(S.vario || 0) : null };
   }
+  // the helicopter: each blade that passes gives a soft beat, stronger as the blades carry more and in a fast descent; above it the turbines whine
+  function rotorHear(S, rain, off, V, gs) { off = off || S.off;
+    const a = clamp(V / P.sound.air, 0, 1.2), n = clamp(S.n || 0, 0, 1.6), run = clamp(S.rr, 0, 1.1), sink = clamp(-S.v[1] / 6, 0, 1) * clamp(V / 20, 0, 1);
+    return { rpm: 0.4 + 0.5 * (S.pw || 0), eng: off ? 0.003 : 0.012 + 0.022 * (S.pw || 0), wind: 0.26 * Math.pow(a, 1.6) + 0.05 * run, body: 260 + 700 * a * a, air: 900 + 1300 * a, hiss: 0.08 + 0.35 * a * a, shake: 0,
+      tyre: 0.25 * Math.pow(clamp(gs / 30, 0, 1), 0.8), tyreF: 90 + 6 * gs, rain: 0.05 * (rain || 0), horn: 0, beep: null, beat: { g: (0.16 + 0.34 * n + 0.2 * sink) * run * run, hz: 5 * P.rotor.om / (2 * Math.PI) * Math.max(run, 0.05), low: 210 + 190 * n + 120 * sink }, whine: { g: off ? 0 : 0.007 + 0.007 * (S.pw || 0), hz: 1250 + 420 * (S.pw || 0) } };
+  }
   // what is happening, as the key of one calm sentence (labels() has the words); null while a warning says it instead
   function what(S, C) {
     const r = read(S), kt = r.kt, thr = C.thr, gv = len(S.v), xw = Math.abs(r.xw) > 4 ? Math.sign(r.xw) : 0;
     if (S.mode !== 'fly') return null;
+    if (P.rotor) return rotorSays(S, C, r);
     // on the water: floating, pushing up to the hump, skimming, or slowing down after a landing
     if (r.ground && P.float) {
       const U = S.hy ? S.hy.U : gv, deg = r.pitch * 180 / Math.PI;
@@ -600,6 +749,18 @@ const FLY = ((t) => {
     if (r.vs < -1.5) return thr < 0.08 || !P.ts ? 'glide' : 'descend';
     return P.ts ? 'level' : 'glide';
   }
+  // the same for the helicopter
+  function rotorSays(S, C, r) {
+    const h = r.h - P.cg, gs = r.gs;
+    if (r.ground) return gs > 1 ? 'hroll' : S.off ? 'hoff' : 'hstill';
+    if (S.off) return S.rr < 0.85 || h > 30 && C.thr > 0.2 ? 'hspin' : h < 30 ? 'hflare' : 'hauto';
+    if (S.need > 0.99) return 'hmax'; if (S.rr < 0.93) return 'hspin';
+    if (gs < 12) return r.vs > 1.5 ? 'hup' : r.vs < -1 ? 'hdown' : gs > 1.5 ? 'hslide' : h < 9 ? 'hlow' : 'hhigh';
+    if (Math.abs(r.bank) > 0.26) return 'bank';
+    return r.vs > 1.5 ? 'climb' : r.vs < -1.5 ? 'descend' : gs < 45 ? 'hgain' : 'level';
+  }
+  // the way to a landing pad: how far, and how far round to the right of the nose (degrees)
+  const padWay = (S, id) => { const A = PADS.find((q) => q.id === id), dx = A.c[0] - S.p[0], dz = A.c[1] - S.p[2]; return { d: Math.hypot(dx, dz), turn: adiff(Math.atan2(dx, -dz) * 180 / Math.PI, read(S).hdg) }; };
   // ---------------- the approach: where the plane is against the 3° path to the runway it is heading for, or null.
   // d: to the aiming point, 100 m past the runway's start; lat: to the right of the centre line; ang: the angle of the
   // path it is on. say: 'on', 'hi', 'lo', or 'L' and 'R' when the centre line is to the left or right.
@@ -613,7 +774,7 @@ const FLY = ((t) => {
     return { d, lat, ang: Math.atan2(u[1], d) * 180 / Math.PI }; };
   function approach(S) {
     const r = read(S); let best = null;
-    if (S.mode !== 'fly' || r.ground || r.h < 15 || r.vs > 1.5) return null;
+    if (S.mode !== 'fly' || P.rotor || r.ground || r.h < 15 || r.vs > 1.5) return null;
     // (a floatplane is guided to the lake instead, from the south, where the shore is low)
     for (const E of P.float ? [{ id: '', hdg: LANE.hdg, dir: LANE.dir, right: LANE.right, w: 80, aim: add(LANE.T, mul(LANE.dir, AIM)), in: AIM }] : ends()) {
       if (P.home && !E.big) continue; // the small fields are too short for the airliner
@@ -808,7 +969,7 @@ const FLY = ((t) => {
     return { roll: bank(X.done ? 0.3 : 0), pitch: cl((a - P.a0) / (a > P.a0 ? P.eUp : P.eDown) + (th - r.pitch) * 2.5 - S.w[2] * 1.2 + (1 / Math.cos(r.bank) - 1) * 0.5, -0.6, 0.6) };
   };
   function fly(S, X, C, dt) {
-    const go = (v, to, k) => v + clamp(to - v, -k * dt, k * dt), W = S.t < 1.5 ? { thr: S.thr, pitch: S.wheels ? 0 : pilot(S, X).pitch, flaps: C.flaps } : pilot(S, X);
+    const go = (v, to, k) => v + clamp(to - v, -k * dt, k * dt), W = S.t < 1.5 ? { thr: S.lever != null ? S.lever : S.thr, pitch: S.wheels ? 0 : pilot(S, X).pitch, flaps: C.flaps } : pilot(S, X);
     C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
     C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; if (W.gear != null) C.gear = W.gear; C.brake = !!W.brake; return C;
   }
@@ -849,7 +1010,47 @@ const FLY = ((t) => {
     if (m.leg === 3) { if (Math.abs(adiff(LANE.hdg, r.trk)) < 25) m.leg = 4; return { thr: keep(72), flaps: 1, roll: bank(0.42), pitch: alt(160) }; }
     return down();
   };
-  const sim = { RWYS, flyByWire, surf, onLake, LANE, JETTY, laneOf, LAKE, wave, between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  // ---- the helicopter's exercises: hovering, a flight to the village's pad, and landing after the engines have stopped
+  PLANES.helicopter.ex = [
+    { id: 'hover', start: 'pad', link: ['heli', 3], steps: [
+      (S, C, r, m) => held(m, 'h', !r.ground && r.h - P.cg > 1.2 && r.h - P.cg < 10 && r.gs < 3 && Math.abs(r.vs) < 0.6, S.t, 3),
+      (S, C, r, m) => Math.abs(m.turned || 0) > 1.95 * Math.PI && r.h < 20,
+      (S, C, r) => r.ground && r.gs < 1 && !!S.landed && padWay(S, 'home').d < PAD_R] },
+    { id: 'village', start: 'pad', to: 'village', link: ['heli', 5], steps: [
+      (S, C, r, m) => held(m, 'v', !r.ground && r.kt > 60, S.t, 3),
+      (S, C, r) => !r.ground && padWay(S, 'village').d < 200 && r.gs < 30,
+      (S, C, r) => r.ground && r.gs < 1 && padWay(S, 'village').d < PAD_R] },
+    { id: 'auto', start: 'high', link: ['heli', 6], steps: [
+      (S, C, r, m) => held(m, 'd', !!S.off && C.thr < 0.12 && S.rr > 0.9, S.t, 1.5),
+      (S, C, r, m) => held(m, 'v', r.kt > 50 && r.kt < 75, S.t, 4),
+      (S, C, r) => r.h < 32 && r.kt < 42,
+      (S, C, r) => r.ground && r.gs < 2] },
+  ];
+  // (its stick asks the hover help, as the user's does; the lever's middle holds the height)
+  PLANES.helicopter.pilot = function (S, X) {
+    const r = read(S), m = X.p || (X.p = {}), i = X.i, cl = (v, a = -1, b = 1) => clamp(v, a, b), h = r.h - P.cg;
+    const lift = (want) => { const e = want - h; return Math.abs(e) < 0.6 ? 0.5 : 0.5 + Math.sign(e) * cl(0.08 + Math.abs(e) * 0.03, 0, 0.4); };
+    if (X.id === 'hover') {
+      if (X.done || i === 2) return { thr: r.ground ? 0 : 0.28 };
+      return { thr: i === 1 ? 0.5 : r.ground || h < 2.6 ? 0.68 : 0.5, yaw: i === 1 ? 0.75 : 0 };
+    }
+    if (X.id === 'auto') {
+      if (r.ground) return { thr: 0, brake: true }; if (S.off && h < 8) m.pull = true; const p = r.pitch * 180 / Math.PI;
+      return { thr: !S.off ? 0.5 : m.pull ? 0.8 : 0, pitch: h < 30 ? (!m.pull && Math.max(r.kt, r.gs) > 35 ? 0.8 : m.pull && p > 3 ? -0.2 : 0) : S.off && Math.abs(r.kt - 62) > 3 ? cl((r.kt - 62) * 0.03, -0.5, 0.5) : 0 };
+    }
+    // to the village: up, the nose round to it, forward; then slower and lower together, and down on the pad
+    const A = PADS.find((q) => q.id === 'village'), w = padWay(S, 'village'), f = rot(S.q, [1, 0, 0]), l = Math.hypot(f[0], f[2]), fx = f[0] / l, fz = f[2] / l, dx = A.c[0] - S.p[0], dz = A.c[1] - S.p[2];
+    if (X.done || r.ground && m.go) return { thr: 0, brake: true };
+    if (!m.go) { if (h > 25) m.go = true; return { thr: 0.8, yaw: h > 6 ? cl(w.turn * 0.03, -0.8, 0.8) : 0 }; }
+    const vf = S.v[0] * fx + S.v[2] * fz, vr = -S.v[0] * fz + S.v[2] * fx, df = dx * fx + dz * fz, dr = -dx * fz + dz * fx, near = w.d < 60;
+    if (w.d < 3.5 && r.gs < 3) m.dn = true; if (m.dn) return { thr: 0.26, pitch: Math.abs(df) > 1 ? cl(-df * 0.05, -0.15, 0.15) : 0, roll: Math.abs(dr) > 1 ? cl(dr * 0.05, -0.15, 0.15) : 0 };
+    // the height to keep: clear of the hills ahead, and lower as the pad comes near
+    let up = padTop(A) + cl(w.d * 0.13 + 6, 8, 90); if (w.d > 500) for (let k = 0; k < 8; k++) up = Math.max(up, ground(S.p[0] + fx * k * 100, S.p[2] + fz * k * 100) + 55);
+    const e = up + P.cg - S.p[1], thr = Math.abs(e) < 1.5 ? 0.5 : 0.5 + Math.sign(e) * cl(0.08 + Math.abs(e) * 0.012, 0, 0.3), aim = near ? 0 : cl(w.turn * 0.04, -0.8, 0.8);
+    const vt = near ? cl(df * 0.18, -3, 9) : Math.min(36, Math.sqrt(1.5 * Math.max(0, w.d - 25)) + 4), dv = (vt > 35.9 ? r.kt * KT : vf) - vt, fast = vf > 14; // (on the way the speed through the air counts, near the pad the speed over the ground)
+    return { thr, yaw: fast ? 0 : aim, pitch: Math.abs(w.turn) > 40 && !near ? 0 : vt > 35.9 && Math.abs(dv) < 2 ? 0 : cl(dv * 0.14, -0.6, 0.6), roll: fast ? cl(w.turn * 0.03, -0.6, 0.6) : near ? cl((cl(dr * 0.18, -3, 3) - vr) * 0.2, -0.4, 0.4) : 0 };
+  };
+  const sim = { padWay, RWYS, PADS, padTop, padH, PAD_R, flyByWire, surf, onLake, LANE, JETTY, laneOf, LAKE, wave, between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -898,8 +1099,8 @@ const FLY = ((t) => {
   const VS = 'attribute vec3 p,n,co,ci,hp,ha;attribute float ch;attribute vec4 io,ic;uniform mat4 VP,Mo;uniform mat3 Nm;uniform vec4 df;uniform float pa,pb;uniform vec3 eye;uniform vec4 shd,gw;uniform vec2 gr;'
     + 'varying vec3 vn,vco,vci,vw;varying float vk;'
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
-    + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.2?df.w:ch<4.35?gr.x:ch<4.5?gr.y:pa;'
-    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);if(pb>0.&&ch>4.5)q=mix(q,hp,pb);if(gr.x>1.49&&ch>4.2&&ch<4.35)q=hp;}if(ch>4.6&&ch<4.8)q=p-ha*dot(p-hp,ha)*(1.-df.w);if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
+    + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.2?df.w:ch<4.35?gr.x:ch<4.5?gr.y:ch>5.1&&ch<5.3?pa*2.3:pa;'
+    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);if(pb>0.&&ch>4.5)q=mix(q,hp,pb);if(gr.x>1.49&&ch>4.2&&ch<4.35)q=hp;}if(ch>5.3&&ch<5.5)q.y-=(q.x-hp.x)*df.x+(q.z-hp.z)*df.y;if(ch>4.6&&ch<4.8)q=p-ha*dot(p-hp,ha)*(1.-df.w);if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;vec2 rw=io.xz-df.xy;float rl=length(rw)+.5;q.xz+=rw/rl*df.z*exp(-rl*rl/220.)*(1.+.35*sin(gw.x*9.+rl*1.4))*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
     + 'vec4 w=Mo*vec4(q,1.);if(shd.x>.5){float b=io.y+(ch<.5?hp.y:0.);w.xz-=shd.yw/shd.z*(w.y-b);w.y=b+.3;}gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vk=ch;}';
   // Light from the sun, from the blue sky above and bounced warm off the ground; a little shine on the plane (spec);
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
@@ -1355,7 +1556,7 @@ const FLY = ((t) => {
       if (!wood && keep > 0.015) for (let k = 0; k < 4; k++) { const gx = x + 28 * Math.sin(z * 0.0061 + 1), gy = 0.94 * (z + 28 * Math.sin(x * 0.0053)) - 0.34 * gx, d = Math.round(gy / 240) * 240 - gy; x -= 0.34 * d; z += 0.94 * d; }
       if (x > -760 && x < 1360 && z > -330 && z < 330 || Math.hypot(x - RWYS[1].c[0], z - RWYS[1].c[1]) < 950 || wide && Math.abs(x - 300) < 2600 && Math.abs(z) < 2600
         || Math.hypot(x - LAKE.c[0], z - LAKE.c[1]) < LAKE.r + 40 || Math.hypot(x - VILLAGE.c[0], z - VILLAGE.c[1]) < 420
-        || scenery().roads.some((P) => distPoly(x, z, P) < 14) || distPoly(x, z, scenery().river) < 24) continue;
+        || scenery().roads.some((P) => distPoly(x, z, P) < 14) || distPoly(x, z, scenery().river) < 24 || PADS.some((A) => Math.hypot(x - A.c[0], z - A.c[1]) < 55)) continue;
       TREES.push({ x, y: ground(x, z), z, s: rr / 3, ys: round ? 1 : (hh / 11.5) / (rr / 3), tint: col.map((v, k) => v / base[k]), round });
     }
     // and some clumps round the large airport, clear of its buildings and of the way in
@@ -1459,6 +1660,7 @@ const FLY = ((t) => {
       quad(a, b, [bx, b[1] - 25, bz], [ax, a[1] - 25, az], '#A3B98B', 6);
     }
     const ground1 = T.length;
+    const castFrom2 = (s0, base) => { for (let i = s0; i < T.length; i += NF) { const v = T.slice(i, i + NF); v[14] = base; T.casters.push(...v); } };
     // ---- the runways: asphalt (kind 10) with white markings as a pilot sees them on the way in: edge lines, the
     // threshold's piano keys, the runway's number, touchdown bars, the aiming point and a dashed centre line; small
     // light fittings along the edges. Everything is laid out in a frame from a threshold: u along the landing
@@ -1648,6 +1850,23 @@ const FLY = ((t) => {
         F(900, 1720, 392, 400, '#6C7175'); F(1256, 1264, 378, 392, '#6C7175'); F(1256, 1264, 400, 760, '#6C7175'); F(980, 1230, 400, 470, ASPH); for (const v of [413, 433, 453]) for (let k = 0; k <= 22; k++) F(984 + k * 11, 984.15 + k * 11, v, v + 4.8, PAINT, 0.12);
         for (let k = 0; k < 66; k++) { if (cr2() < 0.3) continue; const u = 985 + (k % 22) * 11, v = 413 + Math.floor(k / 22) * 20, col = ['#B8462A', '#2B4A61', '#E9E6DF', '#5E6A72', '#3E6B4F'][Math.floor(cr2() * 5)]; W(u, u + 1.8, v, v + 4.4, 0.3, 1.2, col); W(u + 0.1, u + 1.7, v + 0.9, v + 3.5, 1.2, 1.75, col); } }
     }
+    // ---- the helicopter pads: a concrete square, a white circle with an H, and small lights along the edge
+    for (const A of PADS) {
+      const { dir, rt } = padDir(A), T0 = [A.c[0], 0, A.c[1]], y = A.up ? padTop(A) : 0.05, yp = A.up ? y + 0.05 : 0.12, R0 = PAD_R, Q = (u0, u1, v0, v1) => OQ(T0, dir, rt, u0, u1, v0, v1, yp, PAINT, 10);
+      PV(T0, dir, rt, -R0, R0, -R0, R0, '#7C8488', 10.2, 0, y);
+      for (let k = 0; k < 6; k++) ARC(T0, dir, rt, 0, 0, 7.4, k * Math.PI / 3, (k + 1) * Math.PI / 3, 0.55, PAINT, yp);
+      Q(-2.6, 2.6, -1.9, -1.15); Q(-2.6, 2.6, 1.15, 1.9); Q(-0.38, 0.38, -1.15, 1.15);
+      for (const e of [-1, 1]) { Q(e * (R0 - 0.7) - 0.15, e * (R0 - 0.7) + 0.15, -R0 + 0.55, R0 - 0.55); Q(-R0 + 0.85, R0 - 0.85, e * (R0 - 0.7) - 0.15, e * (R0 - 0.7) + 0.15); }
+      for (const [u, v] of padLights) OB(T0, dir, rt, u - 0.12, u + 0.12, v - 0.12, v + 0.12, A.up ? y : 0, (A.up ? y : 0) + 0.2, '#C9D0C4');
+      if (A.up) { const n = 6, P = (k, e, out) => { const w = out ? R0 + BANK : R0, t = -w + 2 * w * k / n, [u, v] = [[w, t], [-w, t], [t, w], [t, -w]][e], q = at(T0, dir, rt, u, v, y); if (out) q[1] = meshH(q[0], q[2]) - 0.15; return q; }; // the banks, in grass
+        for (let e = 0; e < 4; e++) for (let k = 0; k < n; k++) quad(P(k, e, false), P(k + 1, e, false), P(k + 1, e, true), P(k, e, true), '#A3B98B', 6); }
+      if (A.sock) { const b = at(T0, dir, rt, -R0 - 6, R0 + 3, 0), h = meshH(b[0], b[2]); box(b[0] - 0.12, b[0] + 0.12, h - 0.5, h + 6, b[2] - 0.12, b[2] + 0.12, '#8E9CA5'); }
+      // the small clinic beside the village's pad, with a covered way in and a car
+      if (A.id === 'village') { const T1 = [T0[0] - rt[0] * 34, 0, T0[2] - rt[2] * 34]; let b = 1e9, t = -1e9; for (const u of [-16, 0, 16]) for (const v of [-9, 0, 9]) { const q = at(T1, dir, rt, u, v, 0), h = meshH(q[0], q[2]); b = Math.min(b, h); t = Math.max(t, h); }
+        const s0 = T.length, W = (u0, u1, v0, v1, y0, y1, col) => OB(T1, dir, rt, u0, u1, v0, v1, t + y0, t + y1, col); W(-15, 15, -7, 7, b - t - 0.5, 4.4, '#EDEAE1'); W(-15.4, 15.4, -7.4, 7.4, 4.4, 4.9, '#9AA2A6'); W(-6, 6, -5, 3, 4.9, 6.3, '#D9DCDA');
+        for (let k = 0; k < 7; k++) if (k !== 3) W(-13.4 + k * 4, -10.8 + k * 4, 6.95, 7.06, 1.2, 3, '#2B4A61'); W(-1.4, 1.4, 6.95, 7.08, 0, 2.8, '#2B4A61'); W(-2.6, 2.6, 7, 10.4, 3, 3.25, '#C9CCCC'); for (const u of [-2.4, 2.2]) W(u, u + 0.2, 10, 10.2, -0.6, 3, '#8E9CA5');
+        castFrom2(s0, t); }
+    }
     // what lies flat on the airports is painted in layers, one over the other in this order and without writing its depth, so
     // none can show through another, near or far: the ground, mown grass, paving, wear, paint, and then all that stands
     { const L = [[], [], [], [], []], pick = (y) => y < 0.047 ? 0 : y < 0.07 ? 1 : y < 0.1 ? 2 : 3;
@@ -1734,6 +1953,9 @@ const FLY = ((t) => {
   // the windsock, in stripes, hanging from its pivot at the top of the pole; drawn turned by the wind
   function sockMesh() { const T = []; for (let k = 0; k < 5; k++) boxInto(T, k * 0.9, 1 + k * 0.9, -0.8 - k * 0.07, -k * 0.04, -0.4 + k * 0.07, 0.4 - k * 0.07, k % 2 ? '#FFFFFF' : '#E07B2A'); return T; }
   const SOCK = [300, 6, -40];
+  // round each pad: twelve lights, and the windsock's place at two of them
+  const padLights = [-1, -0.34, 0.34, 1].flatMap((a) => [[a, 1], [a, -1], [1, a], [-1, a]]).filter(([a, b], i, L) => L.findIndex(([c, d]) => c === a && d === b) === i).map(([a, b]) => [a * (PAD_R - 0.3), b * (PAD_R - 0.3)]);
+  const socks = () => SOCKS || (SOCKS = [SOCK, ...PADS.filter((A) => A.sock).map((A) => { const { dir, rt } = padDir(A), x = A.c[0] - dir[0] * (PAD_R + 6) + rt[0] * (PAD_R + 3), z = A.c[1] - dir[2] * (PAD_R + 6) + rt[2] * (PAD_R + 3); return [x, meshH(x, z) + 6, z]; })]); let SOCKS = null;
 
   // ---------------- matrices (column-major)
   const persp = (fov, asp, n, f) => { const k = 1 / Math.tan(fov / 2); return [k / asp, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; };
@@ -1833,13 +2055,13 @@ const FLY = ((t) => {
     const pm = made || P.model();
     // the spinning propeller's disc, in the plane's own coordinates
     const disc = [];
-    if (pm.prop) {
-      const { c, a, r } = pm.prop, u = norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(a, u), at2 = (k) => add(c, add(mul(u, r * Math.cos(k / 60 * 2 * Math.PI)), mul(v, r * Math.sin(k / 60 * 2 * Math.PI))));
-      for (let k = 0; k < 60; k++) for (const P0 of [c, at2(k), at2(k + 1)]) disc.push(...P0, ...a, 60, 64, 70, 60, 64, 70, 0, 0, 0, 0, 0, 0, 0);
+    for (const D of pm.prop ? [].concat(pm.prop) : []) {
+      const { c, a, r } = D, u = norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), v = cross(a, u), at2 = (k) => add(add(c, mul(a, (D.up || 0) * r)), add(mul(u, r * Math.cos(k / 60 * 2 * Math.PI)), mul(v, r * Math.sin(k / 60 * 2 * Math.PI))));
+      for (let k = 0; k < 60; k++) for (const P0 of [c, at2(k), at2(k + 1)]) disc.push(...P0, ...a, 60, 64, 70, 60, 64, 70, D.k || 0, ...(D.k ? [...c, ...a] : [0, 0, 0, 0, 0, 0]));
     }
     // where the plane's lights are, from its own shape: the wingtips, the tail and the top of the fin
-    const ends = { L: null, R: null, T: null, B: null };
-    for (let v = 0; v < pm.tri.length; v += NF) {
+    const ends = pm.ends || { L: null, R: null, T: null, B: null };
+    if (!pm.ends) for (let v = 0; v < pm.tri.length; v += NF) {
       const q = [pm.tri[v], pm.tri[v + 1], pm.tri[v + 2]];
       if (!ends.L || q[2] < ends.L[2]) ends.L = q; if (!ends.R || q[2] > ends.R[2]) ends.R = q;
       if (!ends.T || q[0] < ends.T[0]) ends.T = q; if (!ends.B || q[1] > ends.B[1]) ends.B = q;
@@ -2391,15 +2613,200 @@ const FLY = ((t) => {
     // ---- the row above the screens: speed, heading, height, climb
     c.fillStyle = '#14191D'; c.fillRect(0, 404, 1024, 108); [['SPD', Math.round(r.kt)], ['HDG', String(Math.round(r.hdg) % 360).padStart(3, '0')], ['ALT', Math.round(S.p[1] * 3.281 / 100) * 100], ['V/S', Math.round(r.vs * 1.9685) * 100]].forEach(([l, v], i) => { const x = 20 + i * 256; c.fillStyle = '#07090B'; c.fillRect(x, 416, 216, 50); txt(l, x + 12, 442, 22, '#AEB8BE', 'left'); txt(String(v), x + 204, 443, 38, AM, 'right'); });
   };
+  // ---------------- the helicopter: a rounded cabin with big windows, two engines side by side in a housing on the roof, a main rotor
+  // with five blades, a slim boom, a swept fin with the tail rotor high on its side, and three legs with wheels. Our own drawing, in body
+  // metres; its wheels, rotors and tail are where the flight model has them.
+  // a smooth line through rows [x, a, b, c...], without overshooting between them
+  const smoothRow = (F0) => (x) => { let i = 1; while (i < F0.length - 1 && F0[i][0] < x) i++; const a = F0[i - 1], b = F0[i], p = F0[Math.max(0, i - 2)], n = F0[Math.min(F0.length - 1, i + 1)], h = b[0] - a[0], u = clamp((x - a[0]) / h, 0, 1), u2 = u * u, u3 = u2 * u;
+    return a.slice(1).map((_, j) => { const k = j + 1, s = (b[k] - a[k]) / h, lim = (m) => Math.sign(s) * Math.min(Math.abs(m), 3 * Math.abs(s)), sa = a === p ? s : lim(((a[k] - p[k]) / (a[0] - p[0]) + s) / 2), sb = b === n ? s : lim(((n[k] - b[k]) / (n[0] - b[0]) + s) / 2); return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * h * sa + (3 * u2 - 2 * u3) * b[k] + (u3 - u2) * h * sb; }); };
+  const HE = (() => {
+    // the body from the end of the boom to the nose: x, top, bottom, half width; its sections are a little squarer than an ellipse (E)
+    const sec = smoothRow([[-7.5, 0.84, 0.52, 0.1], [-7.2, 0.86, 0.46, 0.17], [-6.2, 0.88, 0.34, 0.24], [-5, 0.92, 0.16, 0.32], [-4, 0.98, -0.12, 0.45], [-3.2, 1.05, -0.5, 0.68], [-2.5, 1.12, -0.88, 0.94], [-1.8, 1.18, -1.12, 1.12], [-1, 1.2, -1.22, 1.2],
+      [1.4, 1.2, -1.25, 1.2], [2.2, 1.14, -1.24, 1.18], [2.9, 0.98, -1.2, 1.12], [3.5, 0.7, -1.13, 1.01], [4.1, 0.3, -1.03, 0.84], [4.6, -0.04, -0.93, 0.62], [4.95, -0.26, -0.82, 0.38], [5.12, -0.4, -0.7, 0.18], [5.18, -0.5, -0.6, 0.05]]);
+    const E = 0.86, pw = (v) => Math.sign(v) * Math.pow(Math.abs(v), E);
+    const pt = (x, a, o = 0) => { const [t, b, w] = sec(x), c = Math.cos(a), s = Math.sin(a); return [x, (t + b) / 2 + (t - b) / 2 * pw(s) + o * s, w * pw(c) + o * c]; };
+    const ang = (x, y) => { const [t, b] = sec(x), v = clamp((y - (t + b) / 2) / ((t - b) / 2), -1, 1); return Math.asin(Math.sign(v) * Math.pow(Math.abs(v), 1 / E)); };
+    return { sec, pt, ang, hub: [0, 2.2, 0], tail: [-7.95, 1.75, 0.42], R: 6.6, r: 1.3, cone: 0.03 };
+  })();
+  function heliHD(opt = {}) {
+    const K = kit(), { grid, cap, line, bar, box } = K, { sec, pt, ang, hub, tail } = HE, UP = '#F3F2EC', LOW = '#BFC9CF', DARK = '#343B41', METAL = '#A9B3B9', SEAM = '#5A646B', PI = Math.PI, spins = { ends: { L: [-6.0, 0.72, -1.78], R: [-6.0, 0.72, 1.78], T: [-8.62, 2.3, 0], B: [-5.2, 0.9, 0] },
+      prop: [{ c: [hub[0], hub[1] + 0.1, 0], a: [0, 1, 0], r: HE.R, up: HE.cone, k: 5.4 }, { c: tail, a: [0, 0, 1], r: HE.r, up: 0, k: 5.2 }] };
+    if (opt.ck) return { tri: [], lines: [], ...spins };
+    // ---- the body, its two colours meeting on a level line
+    const xs = []; for (let x = -7.5; x < 5.18;) { xs.push(x); x += x < -4 ? 0.45 : x < -1 ? 0.25 : x < 1.4 ? 0.6 : x < 4.2 ? 0.18 : x < 4.9 ? 0.1 : 0.04; } xs.push(5.18);
+    const N = 11, ring = (x) => { const a0 = ang(x, clamp(-0.58, sec(x)[1] + 0.02, 9)), A = []; for (let k = 0; k < N; k++) A.push(PI / 2 + (a0 - PI / 2) * k / N); for (let k = 0; k <= N; k++) A.push(a0 + (-PI / 2 - a0) * k / N); return A.concat(A.slice(1, -1).reverse().map((a) => PI - a)).map((a) => pt(x, a)); };
+    const G = xs.map(ring), J = G[0].length, mid = (x) => { const [t, b] = sec(x); return [x, (t + b) / 2, 0]; };
+    grid(G, (p, i, j) => Math.min(j, J - 1 - j) < N ? UP : LOW, undefined, true, (i) => mid(xs[i])); cap(G[0], LOW, [-1, 0, 0]); cap(G[G.length - 1], LOW, [1, 0, 0]);
+    // ---- the windows: rounded panes a finger's breadth outside the skin, bent with it. Corners: x and y, at the front bottom, front top, back top, back bottom
+    const pane = (C, col, o, s, grow = 0) => { const c = [0, 1].map((k) => C.reduce((a, q) => a + q[k] / 4, 0)), Q = C.map((q) => q.map((v, k) => c[k] + (v - c[k]) * (1 + grow / Math.max(0.2, Math.abs(v - c[k]))))), M = 5, L = 28;
+      const at = (r, a) => { const f = (v) => 0.5 + 0.5 * r * Math.sign(v) * Math.pow(Math.abs(v), 0.36), u = f(Math.cos(a)), v = f(Math.sin(a)), m = [0, 1].map((k) => u * (1 - v) * Q[0][k] + u * v * Q[1][k] + (1 - u) * v * Q[2][k] + (1 - u) * (1 - v) * Q[3][k]), p = pt(m[0], ang(m[0], m[1]), o); return [p[0], p[1], s * p[2]]; };
+      grid(Array.from({ length: M + 1 }, (_, i) => Array.from({ length: L }, (_, j) => at(i ? i / M : 0.002, j / L * 2 * PI))), col, undefined, true, () => { const m = mid(c[0]); return [m[0] - 0.4, m[1], 0]; }); };
+    // the windscreen in two halves by angle round the nose, so that the pane follows the curve up to the middle post
+    const screen = (col, o, s, g = 0) => { const M = 9, U = [[4.47 + g, 3.07 - g], [4.05 + g, 2.93 - g]]; grid(Array.from({ length: M + 1 }, (_, i) => Array.from({ length: M + 1 }, (_, j) => { const u = i / M, v = j / M, lo = 0.42 - g, hi = PI / 2 - 0.055 + g * 0.6, x0 = U[1][0] + (U[0][0] - U[1][0]) * Math.sin(v * PI / 2), x1 = U[1][1] + (U[0][1] - U[1][1]) * v, x = x0 + (x1 - x0) * u, a = lo + (hi - lo) * v, p = pt(x, a, o); return [p[0], p[1], s * p[2]]; })), col, undefined, false, () => [2.4, 0, 0]); };
+    for (const s of [1, -1]) {
+      screen(SEAM, 0.008, s, 0.045); screen('glass', 0.02, s);
+      const W = [[[3.68, -0.28], [2.98, 0.6], [2.18, 0.72], [2.18, -0.28]], [[1.62, -0.2], [1.62, 0.74], [0.42, 0.76], [0.42, -0.2]], [[0.12, -0.2], [0.12, 0.76], [-1.08, 0.74], [-1.08, -0.2]], [[-1.4, -0.12], [-1.4, 0.7], [-2.02, 0.62], [-2.02, -0.02]], [[4.5, -0.66], [4.42, -0.42], [3.82, -0.42], [3.86, -0.72]]];
+      for (const C of W) { pane(C, SEAM, 0.008, s, 0.045); pane(C, 'glass', 0.02, s); }
+      // the doors' edges: the pilots' and the wide sliding one
+      const sd = (x, y) => { const p = pt(x, ang(x, y), 0.018); return [p[0], p[1], s * p[2]]; }, path = (P0) => { const L = []; for (let i = 0; i + 1 < P0.length; i++) for (let k = 0; k <= 10; k++) L.push(sd(P0[i][0] + (P0[i + 1][0] - P0[i][0]) * k / 10, P0[i][1] + (P0[i + 1][1] - P0[i][1]) * k / 10)); line(L); };
+      path([[3.84, -0.36], [3.72, -0.98], [1.92, -1.02], [1.92, 0.84], [2.86, 0.72], [3.84, -0.36]]); path([[1.78, -1.0], [1.78, 0.88], [-1.24, 0.88], [-1.24, -0.98], [1.78, -1.0]]);
+      bar([[-1.24, 0.95], [-2.3, 0.88]].map(([x, y]) => { const p = pt(x, ang(x, y), 0.012); return [p[0], p[1], s * p[2]]; }), 0.018, METAL, 8); // the sliding door's rail
+      bar([[2.35, -0.55], [2.1, -0.55]].map(([x, y]) => { const p = pt(x, ang(x, y), 0.03); return [p[0], p[1], s * p[2]]; }), 0.018, DARK, 8); // the door handle
+    }
+    // ---- the engines' housing: rounded, its lower part inside the roof
+    const cow = smoothRow([[-3.7, 1.04, 0.86, 0.2], [-3.3, 1.2, 0.8, 0.42], [-2.6, 1.46, 0.76, 0.72], [-1.7, 1.72, 0.8, 0.92], [-0.6, 1.84, 0.82, 0.98], [0.5, 1.82, 0.82, 0.95], [1.2, 1.66, 0.82, 0.86], [1.8, 1.42, 0.86, 0.66], [2.15, 1.24, 0.94, 0.4], [2.28, 1.14, 1.02, 0.15]]);
+    const cp = (x, a, o = 0) => { const [t, b, w] = cow(x), c = Math.cos(a), s = Math.sin(a), e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.8); return [x, (t + b) / 2 + (t - b) / 2 * e(s) + o * s, w * e(c) + o * c]; };
+    { const X = []; for (let x = -3.7; x < 2.28; x += x > 1 ? 0.13 : 0.3) X.push(x); X.push(2.28); const R = X.map((x) => Array.from({ length: 32 }, (_, k) => cp(x, k / 16 * PI))); grid(R, UP, undefined, true, (i) => { const [t, b] = cow(X[i]); return [X[i], (t + b) / 2, 0]; }); cap(R[0], UP, [-1, 0, 0]); cap(R[R.length - 1], UP, [1, 0, 0]); }
+    for (const s of [1, -1]) {
+      const f = (x, a, o) => { const p = cp(x, a, o); return [p[0], p[1], s * p[2]]; };
+      // the air intake at each side of the front, with a light rim; and the slots that cool the gearbox
+      for (const [col, o, g] of [[METAL, 0.01, 1], [DARK, 0.022, 0.76]]) grid(Array.from({ length: 5 }, (_, i) => Array.from({ length: 24 }, (_, j) => { const r = i ? i / 4 : 0.002, a = j / 12 * PI; return f(1.5 + 0.34 * g * r * Math.cos(a), 0.72 + 0.4 * g * r * Math.sin(a), o); })), col, undefined, true, () => [1, 1.05, 0]);
+      for (let k = 0; k < 5; k++) line([0.42, 0.6, 0.78, 0.95].map((a) => f(-0.9 - k * 0.14, a, 0.012)));
+      // the exhaust: a pipe that bends outwards behind the engine, dark inside
+      const Ex = [[-1.55, 1.34, 0.62], [-2.05, 1.42, 0.74], [-2.4, 1.5, 0.9], [-2.62, 1.55, 1.06]].map(([x, y, z]) => [x, y, s * z]); bar(Ex, [0.2, 0.21, 0.2, 0.195], '#8A9197', 20);
+      { const e = Ex[3], d = norm(sub(e, Ex[2])), u = norm(cross(d, [0, 1, 0])), v = cross(d, u); cap(Array.from({ length: 20 }, (_, k) => add(add(e, mul(d, 0.008)), add(mul(u, 0.165 * Math.cos(k / 10 * PI)), mul(v, 0.165 * Math.sin(k / 10 * PI))))), '#1E2327', d); }
+      // ---- the main wheels: a smooth pod on the side of the body, a leg out of it, an axle and a wheel
+      const pod = smoothRow([[-2.95, -0.86, 0.03, 1.02], [-2.6, -0.88, 0.16, 1.06], [-1.9, -0.92, 0.25, 1.14], [-1.1, -0.94, 0.24, 1.15], [-0.5, -0.94, 0.13, 1.12], [-0.25, -0.94, 0.02, 1.1]]), PX = [-2.95, -2.8, -2.5, -2.1, -1.6, -1.1, -0.7, -0.45, -0.32, -0.25];
+      grid(PX.map((x) => { const [y, r, z] = pod(x); return Array.from({ length: 20 }, (_, k) => [x, y + r * 0.95 * Math.sin(k / 10 * PI), s * (z + r * Math.cos(k / 10 * PI))]); }), LOW, undefined, true, (i) => { const [y, , z] = pod(PX[i]); return [PX[i], y, s * z]; });
+      bar([[-1.7, -0.95, s * 1.24], [-1.7, -1.24, s * 1.26]], 0.075, METAL, 14); bar([[-1.7, -1.22, s * 1.26], [-1.7, -1.45, s * 1.27]], 0.05, '#D5DADD', 14); bar([[-1.7, -1.45, s * 1.24], [-1.7, -1.45, s * 1.5]], 0.045, DARK, 12); bar([[-1.35, -1.02, s * 1.22], [-1.66, -1.38, s * 1.26]], 0.03, METAL, 8);
+      tyre(K, -1.7, -1.45, s * 1.55, 0.3, 0.23);
+      // ---- the tailplane: smooth sections across the boom, and a small upright plate at each tip
+      foilOut(K, [[0.12, -5.32, -6.2, 0.68, 0.1], [0.9, -5.42, -6.2, 0.7, 0.09], [1.62, -5.52, -6.2, 0.72, 0.075], [1.72, -5.6, -6.18, 0.72, 0.04]], s, UP);
+      { const rows = [[0.3, -5.72, -6.2, 0.025], [0.36, -5.62, -6.24, 0.05], [0.72, -5.5, -6.28, 0.06], [1.12, -5.72, -6.36, 0.05], [1.2, -5.84, -6.36, 0.02]]; upright(K, rows, s * 1.72, (p) => p[1] > 0.98 ? ORANGE : UP); }
+    }
+    // ---- the front wheels, two side by side on one leg
+    bar([[3.5, -1.02, 0], [3.5, -1.32, 0]], 0.07, METAL, 14); bar([[3.5, -1.3, 0], [3.5, -1.53, 0]], 0.045, '#D5DADD', 14); bar([[3.5, -1.53, -0.13], [3.5, -1.53, 0.13]], 0.04, DARK, 12); bar([[3.12, -1.1, 0], [3.46, -1.42, 0]], 0.028, METAL, 8); for (const s of [1, -1]) tyre(K, 3.5, -1.53, s * 0.16, 0.22, 0.13);
+    // ---- the fin, swept back, its foot inside the end of the boom; the tail rotor's gearbox on its right side; and the guard below
+    upright(K, [[0.5, -6.35, -7.62, 0.2], [0.85, -6.62, -7.78, 0.22], [1.4, -7.1, -8.12, 0.2], [2, -7.62, -8.48, 0.17], [2.42, -7.98, -8.72, 0.12], [2.5, -8.14, -8.74, 0.05]], 0, (p) => p[1] > 2.16 ? ORANGE : UP);
+    bar([[tail[0] + 0.1, tail[1], 0], [tail[0], tail[1], 0.12], [tail[0], tail[1], 0.24], [tail[0], tail[1], 0.3]], [0.05, 0.15, 0.13, 0.06], METAL, 16); bar([[tail[0], tail[1], 0.28], [tail[0], tail[1], 0.4]], 0.035, DARK, 12);
+    bar([[-7.05, 0.5, 0], [-7.3, 0.12, 0], [-7.6, -0.3, 0]], [0.035, 0.03, 0.03], DARK, 10);
+    // ---- the small things: an aerial, a tube that measures the airspeed, a landing light under the nose, steps
+    bar([[-4.6, 0.9, 0], [-4.72, 1.16, 0]], [0.03, 0.012], UP, 8); for (const s of [1, -1]) bar([[4.42, -0.86, s * 0.42], [4.5, -0.98, s * 0.46], [4.86, -0.98, s * 0.46]], 0.014, METAL, 8); bar([[4.2, -0.98, 0], [4.24, -1.06, 0]], [0.1, 0.085], '#E9E2CC', 16);
+    for (const s of [1, -1]) box(2.3, 2.95, -1.36, -1.33, s > 0 ? 0.98 : -1.18, s > 0 ? 1.18 : -0.98, DARK); for (const s of [1, -1]) for (const x of [2.38, 2.87]) bar([[x, -1.14, s * 0.9], [x, -1.34, s * 1.04]], 0.018, DARK, 8);
+    // ---- the main rotor: the mast, the hub, and five blades that turn (kind 5.4), a little higher at their tips
+    bar([[0, 1.7, 0], [0, 1.88, 0], [0, 1.96, 0], [0, 2.16, 0]], [0.26, 0.2, 0.11, 0.1], METAL, 20);
+    { const h = [5.4, hub, [0, 1, 0]]; bar([[0, 2.1, 0], [0, 2.14, 0], [0, 2.27, 0], [0, 2.33, 0]], [0.24, 0.3, 0.27, 0.12], DARK, 24, h);
+      for (let b = 0; b < 5; b++) { const f = b / 5 * 2 * PI, c = Math.cos(f), s = Math.sin(f), P0 = (r, u, y) => [r * c - u * s, hub[1] + HE.cone * r + y, r * s + u * c];
+        bar([0.2, 0.42, 0.72, 0.98].map((r) => P0(r, 0, 0)), [0.075, 0.085, 0.08, 0.06], METAL, 12, h); bar([P0(0.36, 0.17, -0.06), P0(0.8, 0.16, -0.03)], 0.022, '#C9D0D4', 8, h); // the grip, and the rod that turns the blade
+        // the blade: r, front edge, back edge, thickness, twist (rad); its tip swept back
+        const B0 = [[0.86, 0.09, -0.12, 0.05, 0.14], [1.15, 0.13, -0.3, 0.055, 0.13], [3.5, 0.13, -0.3, 0.05, 0.08], [6.05, 0.13, -0.3, 0.045, 0.03], [6.4, 0.04, -0.31, 0.035, 0.02], [6.6, -0.12, -0.32, 0.015, 0.02]];
+        const Gb = B0.map(([r, l, t, d, w]) => Array.from({ length: 10 }, (_, k) => { const a = k / 5 * PI, u = (1 + Math.cos(a)) / 2, q = t + (l - t) * u; return P0(r, q, d * Math.sin(a) * (0.35 + 0.65 * Math.sqrt(u)) + q * w); })); const cc = B0.map(([r, l, t]) => P0(r, (l + t) / 2, 0));
+        grid(Gb, (p) => { const r = Math.hypot(p[0], p[2]); return r > 5.9 && r < 6.3 ? '#E2B33C' : '#444D54'; }, h, true, (i) => cc[i]); cap(Gb[0], '#444D54', [-c, 0, -s], h); cap(Gb[5], '#444D54', [c, 0, s], h); } }
+    // ---- the tail rotor: four blades beside the fin (kind 5.2)
+    { const h = [5.2, tail, [0, 0, 1]], [x, y, z] = tail; bar([[x, y, z - 0.06], [x, y, z + 0.05], [x, y, z + 0.09]], [0.1, 0.1, 0.04], DARK, 18, h);
+      for (let b = 0; b < 4; b++) { const f = b / 4 * 2 * PI + 0.3, c = Math.cos(f), s = Math.sin(f), P0 = (r, u, o) => [x + r * c - u * s, y + r * s + u * c, z + o], B0 = [[0.06, 0.03, -0.03, 0.03], [0.26, 0.04, -0.05, 0.025], [0.38, 0.09, -0.11, 0.02], [1.22, 0.09, -0.11, 0.014], [1.3, 0.05, -0.1, 0.006]];
+        const Gb = B0.map(([r, l, t, d]) => Array.from({ length: 10 }, (_, k) => { const a = k / 5 * PI, q = (l + t) / 2 + (l - t) / 2 * Math.cos(a); return P0(r, q, d * Math.sin(a) + q * 0.2); })), cc = B0.map(([r, l, t]) => P0(r, (l + t) / 2, 0)); grid(Gb, (p) => { const r = Math.hypot(p[0] - x, p[1] - y); return r > 1.02 && r < 1.2 ? '#E2B33C' : '#444D54'; }, h, true, (i) => cc[i]); cap(Gb[4], '#444D54', [c, s, 0], h); } }
+    return { tri: K.T, lines: K.Ln, ...spins };
+  }
+  // a wheel with a rounded tread at any place, and its hub on both sides
+  function tyre({ grid, cap }, x, y, z, r, w) {
+    const m = 24, G = Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + i / 8 * Math.PI, q = r * (0.74 + 0.26 * Math.cos(a)); return Array.from({ length: m }, (_, k) => [x + q * Math.cos(k / m * 2 * Math.PI), y + q * Math.sin(k / m * 2 * Math.PI), z + Math.sin(a) * w / 2]); });
+    grid(G, TIRE, undefined, true, () => [x, y, z]); for (const [e, o] of [[0, -1], [8, 1]]) { cap(G[e], '#3A4147', [0, 0, o]); cap(G[e].map((p) => [x + (p[0] - x) * 0.7, y + (p[1] - y) * 0.7, p[2] + o * 0.005]), '#C9D0D4', [0, 0, o]); }
+  }
+  const foilHalf = (d, u) => 5 * d * (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4);
+  // a small wing out to one side: rows [z, front edge, back edge, height, thickness]; and an upright one: rows [height, front edge, back edge, thickness]
+  const foilRing = (at) => Array.from({ length: 20 }, (_, k) => { const u = (1 - Math.cos(k / 10 * Math.PI)) / 2; return at(u, k < 10 ? 1 : -1); });
+  function foilOut({ grid, cap }, rows, s, col) { const G = rows.map(([z, l, t, y, d]) => foilRing((u, e) => [l + (t - l) * u, y + e * foilHalf(d, u), s * z])); grid(G, col, undefined, true, (i) => [(rows[i][1] + rows[i][2]) / 2, rows[i][3], s * rows[i][0]]); cap(G[G.length - 1], col, [0, 0, s]); }
+  function upright({ grid, cap }, rows, z, col) { const c1 = typeof col === 'function' ? col([0, 99, 0]) : col, c0 = typeof col === 'function' ? col([0, -99, 0]) : col, n = 3, R = []; for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < n; k++) R.push(rows[i].map((v, j) => v + (rows[i + 1][j] - v) * k / n)); R.push(rows[rows.length - 1]);
+    const G = R.map(([y, l, t, d]) => foilRing((u, e) => [l + (t - l) * u, y, z + e * foilHalf(d, u)])); grid(G, col, undefined, true, (i) => [(R[i][1] + R[i][2]) / 2, R[i][0], z]); cap(G[0], c0, [0, -1, 0]); cap(G[G.length - 1], c1, [0, 1, 0]); }
+  // its cockpit, built round the eyes of the pilot in the right-hand seat, where a helicopter's captain sits: two wide screens,
+  // the stick between the knees, the lever beside the seat, the pedals, and windows down to the feet
+  const HO = [2.75, 0.42, 0], HS = { x: 0.8, y1: -0.315, h: 0.27, w: 0.54, at: [-0.46, 0.46] };
+  function heliCabin() {
+    const K = kit(), { grid, bar, box } = K, PANEL = '#4C565E', DK = '#2B3238', TRIM = '#CFCFC8', WALL = '#A3ACB1', KEY = '#8E9AA2', LAMP = '#E9E2CC', SEAT = '#3A444C', A = HS, PI = Math.PI;
+    // a point inside the body's own skin (from outside: x along the body and the angle round), as seen from the eyes; and how wide the inside is at a place
+    const skin = (x, a, s = 1, o = -0.025) => { const q = HE.pt(x, a, o); return [q[0] - HO[0], q[1] - HO[1], s * q[2]]; }, wide = (a, b) => { const x = a + HO[0]; return HE.pt(x, HE.ang(x, b + HO[1]), -0.03)[2]; };
+    // the panel, narrower at its foot, and a frame round each screen; between them a round spare horizon and two small dials
+    grid([[-0.29, 0.86], [-0.6, 0.84], [-0.68, 0.6], [-0.74, 0.3]].map(([b, w]) => [-1, -0.5, 0, 0.5, 1].map((u) => [A.x + 0.022, b, u * w])), PANEL, undefined, false, () => [2, -0.4, 0]);
+    for (const c of A.at) { box(A.x + 0.004, A.x + 0.021, A.y1 - A.h - 0.018, A.y1 + 0.018, c - A.w / 2 - 0.018, c + A.w / 2 + 0.018, '#1A1F23'); for (let k = 0; k < 9; k++) box(A.x, A.x + 0.006, A.y1 - A.h - 0.0135, A.y1 - A.h - 0.0045, c - 0.21 + k * 0.05, c - 0.19 + k * 0.05, KEY); }
+    for (const [y, r] of [[-0.375, 0.05], [-0.485, 0.038], [-0.575, 0.032]]) { bar([[A.x + 0.022, y, 0], [A.x + 0.008, y, 0]], r + 0.008, '#1A1F23', 24); bar([[A.x + 0.01, y, 0], [A.x + 0.006, y, 0]], r, '#0E1215', 24); bar([[A.x + 0.004, y - 0.3 * r, -0.4 * r], [A.x + 0.004, y + 0.5 * r, 0.35 * r]], 0.0022, LAMP, 6); }
+    // the cover above the panel, rounded towards the pilots, with a hump over each screen
+    { const L = [[0.79, -0.285], [0.7, -0.282], [0.675, -0.268], [0.672, -0.25], [0.7, -0.236], [0.82, -0.232], [1.1, -0.25], [1.5, -0.33]], u = (j) => j / 14 - 1, hump = (z) => 0.03 * (Math.exp(-(((z - 0.46) / 0.26) ** 4)) + Math.exp(-(((z + 0.46) / 0.26) ** 4)));
+      grid(L.map(([a, b], i) => Array.from({ length: 29 }, (_, j) => { const z = u(j) * Math.min(0.96, wide(a, b - 0.05), wide(0.72, -0.3)); return [a + (i < 5 ? 0.05 : 0) * (1 - hump(z) / 0.03) - (i > 5 ? 0.12 * u(j) ** 2 : 0), b + (i > 1 && i < 7 ? hump(z) * 0.55 : 0) - 0.03 * Math.pow(Math.abs(u(j)), 5), z]; })), DK, undefined, false, (i, j) => i < 3 ? [0.78, -0.255, u(j) * 0.94] : [1, -0.8, u(j) * 0.94]); }
+    // the middle console, sloping up to the panel: two small screens' keys, rows of switches, and the two engines' levers at its front
+    grid([[0.82, -0.66], [0.62, -0.7], [0.1, -0.74], [-0.35, -0.76]].map(([a, b]) => [-0.17, -0.155, 0, 0.155, 0.17].map((c) => [a, b - (Math.abs(c) > 0.16 ? 0.015 : 0), c])), PANEL, undefined, false, () => [0.2, -1.6, 0]);
+    for (const s of [1, -1]) grid([[0.82, -0.675], [0.62, -0.715], [0.1, -0.755], [-0.35, -0.775]].map(([a, b]) => [[a, b, 0.17 * s], [a, -1.28, 0.17 * s]]), PANEL, undefined, false, () => [0.2, -0.9, 0]);
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const a = 0.58 - i * 0.075, b = -0.7 - (0.62 - a) * 0.077; box(a - 0.02, a + 0.02, b - 0.004, b + 0.007, -0.13 + j * 0.055, -0.092 + j * 0.055, (i * 5 + j) % 7 ? '#39424A' : KEY); }
+    for (const s of [1, -1]) {
+      const O = (c) => s * c;
+      // the floor and the pedals' wells; the door with its sill, its handle and a pocket; a seat with a rounded cushion and back
+      grid([1.15, 0.6, -0.5].map((a) => [0.16, 0.62, 1.0].map((c) => [a, -1.24, O(c * (a > 1 ? 0.8 : 1))])), '#4B545B', undefined, false, () => [0, -2, 0]);
+      // the nose and the door from inside, up to the windows' lower edges, with a gap for the small window by the feet
+      { const sill = (x) => x < 3.66 ? -0.3 : -0.3 + 0.36 * smooth((x - 3.66) / 0.5), X = [2.2, 2.6, 3, 3.3, 3.5, 3.66, 3.76, 3.86, 4, 4.14, 4.28, 4.42, 4.6, 4.8, 5], M = 14, low = -1.22;
+        const Gs = X.map((x) => { const top = Math.min(sill(x), HE.sec(x)[0] - 0.03), bot = Math.max(low, HE.sec(x)[1] + 0.03); return Array.from({ length: M + 1 }, (_, j) => skin(x, HE.ang(x, bot + (top - bot) * j / M), s)); });
+        grid(Gs, (q) => { const x = q[0] + HO[0], y = q[1] + HO[1]; return x > 3.86 && x < 4.42 && y > -0.7 && y < -0.44 ? null : y > sill(x) - 0.12 ? TRIM : WALL; }, undefined, false, () => [1, -0.6, 3 * s]);
+        bar(X.filter((x) => x < 4.45).map((x) => skin(x, HE.ang(x, sill(x)), s)), 0.022, TRIM, 10); }
+      bar([[0.3, -0.86, O(0.985)], [0.28, -0.86, O(0.95)], [0.08, -0.86, O(0.95)], [0.06, -0.86, O(0.985)]], 0.012, KEY, 8);
+      { const soft = (x0, x1, y0, y1, w, tilt) => { const n = 24, X = [0, 0.12, 0.5, 0.88, 1].map((f) => [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, [0.72, 0.96, 1, 0.96, 0.72][Math.round(f * 4)]]); const G = X.map(([a, b, k]) => Array.from({ length: n }, (_, j) => { const q = j / n * 2 * Math.PI, e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.45); return [a + (tilt ? 0.06 * k * e(Math.sin(q)) : 0), b + (tilt ? 0 : 0.055 * k * e(Math.sin(q))), O(0.5) + w * k * e(Math.cos(q))]; })); grid(G, SEAT, undefined, true, (i) => [X[i][0], X[i][1], O(0.5)]); cap2(K, G, SEAT); };
+        soft(-0.3, 0.14, -0.74, -0.7, 0.24, false); soft(-0.36, -0.52, -0.72, 0.02, 0.23, true); }
+      // the posts: beside the windscreen, behind the door, and the frame along the roof
+      bar([4.2, 4.02, 3.8, 3.55, 3.3, 3.1, 2.95].map((x) => skin(x, 0.37, s, -0.03)), 0.03, TRIM, 14); bar([[-0.42, -0.78, O(1.05)], [-0.44, -0.2, O(1.09)], [-0.44, 0.2, O(1.0)], [-0.42, 0.46, O(0.78)]], 0.04, TRIM, 12);
+      bar([skin(2.95, 0.6, s, -0.03), [0, 0.49, O(0.74)], [-0.5, 0.52, O(0.78)]], 0.035, TRIM, 12); bar([PI / 2, 1.25, 0.95, 0.65, 0.37].map((a) => skin(2.97, a, s, -0.03)), 0.032, TRIM, 12);
+    }
+    bar([4.6, 4.4, 4.1, 3.8, 3.5, 3.25, 3.05].map((x) => skin(x, PI / 2, 1, -0.03)), 0.024, TRIM, 14);
+    { const y = skin(3.6, PI / 2)[1] - 0.085; box(0.82, 0.87, y, y + 0.045, -0.035, 0.035, DK); box(0.815, 0.821, y + 0.007, y + 0.038, -0.027, 0.027, LAMP); } // the spare compass on the middle post
+    // the roof, and its panel of switches with the two engines' levers
+    grid([0.32, 0, -0.5].map((a) => Array.from({ length: 13 }, (_, j) => { const u = j / 6 - 1; return [a, 0.5 + (0.32 - a) * 0.08 - 0.09 * u * u, u * 0.78]; })), TRIM, undefined, false, () => [0, 2, 0]);
+    grid([[0.24, 0.415], [-0.1, 0.44], [-0.5, 0.46]].map(([a, b]) => [-0.2, 0.2].map((c) => [a, b, c])), PANEL, undefined, false, () => [0, 1, 0]); box(0.235, 0.25, 0.415, 0.5, -0.2, 0.2, PANEL);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) box(0.16 - i * 0.075, 0.185 - i * 0.075, 0.404 + i * 0.0055, 0.42 + i * 0.0055, -0.165 + j * 0.06, -0.13 + j * 0.06, (i * 3 + j) % 5 ? KEY : LAMP);
+    return K.T.map((v, i) => i % NF < 3 ? v + HO[i % NF] : v);
+  }
+  const cap2 = ({ cap }, G, col) => { const c = (R) => mul(R.reduce((a, p) => add(a, p), [0, 0, 0]), 1 / R.length), a = c(G[0]), b = c(G[G.length - 1]); cap(G[0], col, sub(a, b)); cap(G[G.length - 1], col, sub(b, a)); };
+  // the stick, bent back towards the pilot, with a shaped grip; the lever, hinged at its back end, with a round grip and a small box of switches; a pedal
+  const heliStick = () => airPart(({ bar }) => { bar([[0.1, 0, 0], [0.1, 0.1, 0], [0.04, 0.28, 0], [0.02, 0.42, 0]], 0.012, '#8C9298', 12); bar([[0.02, 0.4, 0], [0.018, 0.43, 0], [0.012, 0.48, 0], [0.004, 0.52, 0], [-0.004, 0.55, 0], [0, 0.565, 0]], [0.015, 0.021, 0.02, 0.025, 0.024, 0.012], '#1F252A', 16); bar([[-0.02, 0.545, 0], [-0.032, 0.547, 0]], 0.006, '#C4402E', 8); bar([[0.02, 0.5, 0], [0.034, 0.496, 0]], 0.006, KEYC, 8); });
+  const KEYC = '#8E9AA2';
+  const heliLever = () => airPart(({ bar, box }) => { bar([[0, 0, 0], [0.3, 0.02, 0]], 0.014, '#8C9298', 12); bar([[0.28, 0.019, 0], [0.3, 0.02, 0], [0.42, 0.028, 0], [0.43, 0.029, 0]], [0.016, 0.022, 0.022, 0.016], '#1F252A', 16); box(0.43, 0.49, 0.008, 0.055, -0.027, 0.027, '#2B3238'); for (const z of [-0.013, 0.013]) bar([[0.455, 0.055, z], [0.45, 0.068, z]], 0.005, '#E9E2CC', 8); });
+  const heliPedal = () => airPart(({ bar, box }) => { box(-0.012, 0.012, 0, 0.12, -0.045, 0.045, '#23292E'); for (let k = 0; k < 4; k++) box(-0.017, -0.012, 0.015 + k * 0.028, 0.027 + k * 0.028, -0.04, 0.04, '#5D6870'); bar([[0.01, 0.05, 0], [0.14, 0.02, 0]], 0.012, '#8C9298', 8); });
+  PLANES.helicopter.model = heliHD; PLANES.helicopter.cockpit = () => ({ ext: heliHD({ ck: true }).tri, cabin: heliCabin(), stick: heliStick(), lever: heliLever(), pedal: heliPedal() });
+  PLANES.helicopter.hands = (S) => {
+    const a = (S.el || 0) * 0.16, b = (S.ai || 0) * 0.2, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), at = (x, y, z) => add(HO, [x, y, z]), M = [ca, sa, 0, -sa * cb, ca * cb, sb, sa * sb, -ca * sb, cb], t = 0.06 + 0.5 * S.thr, ct = Math.cos(t), st = Math.sin(t), T = [ct, st, 0, -st, ct, 0, 0, 0, 1], p = (S.ru || 0) * 0.06;
+    return [['stick', at(0.4, -1.2, 0.5), M], ['stick', at(0.4, -1.2, -0.5), M], ['lever', at(-0.12, -0.92, 0.215), T], ['lever', at(-0.12, -0.92, -0.785), T], ...[0.5, -0.5].flatMap((z) => [['pedal', at(0.86 + p, -1.14, z + 0.12), ID3], ['pedal', at(0.86 - p, -1.14, z - 0.12), ID3]])];
+  };
+  PLANES.helicopter.faces = HS.at.map((c) => [add(HO, [HS.x, HS.y1, c - HS.w / 2]), add(HO, [HS.x, HS.y1, c + HS.w / 2]), add(HO, [HS.x, HS.y1 - HS.h, c + HS.w / 2]), add(HO, [HS.x, HS.y1 - HS.h, c - HS.w / 2]), [0, 0, 1, 1]]);
+  // each screen, 1024 by 512: the horizon with speed and height on the left, and on the right the power, the rotor's turns and a map
+  PLANES.helicopter.panel = function (c, S) {
+    const r = read(S), FONT = 'Inter, system-ui, sans-serif', WH = '#F4F4F0', GR = '#59E07C', CY = '#55D3E8', AM = '#F2B63C', RED = '#FF5B4A', D = Math.PI / 180;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = '#0A0D10'; c.fillRect(0, 0, 1024, 512);
+    const txt = (s, x, y, sz, col = WH, al = 'center') => { c.fillStyle = col; c.font = '700 ' + sz + 'px ' + FONT; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y); };
+    const ln = (P0, col = WH, w = 2, fill) => { c.beginPath(); P0.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); if (fill) { c.closePath(); c.fillStyle = col; c.fill(); } else { c.strokeStyle = col; c.lineWidth = w; c.stroke(); } };
+    const part = (x, y, w, h, f) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); f(); c.restore(); };
+    // ---- the horizon fills the left half; the tapes lie over its sides
+    { const cx = 290, cy = 220, k = 6.4;
+      part(8, 8, 564, 424, () => { c.save(); c.translate(cx, cy); c.rotate(-r.bank); const py = clamp(r.pitch / D, -40, 40) * k; c.fillStyle = '#2F86D0'; c.fillRect(-500, -900 + py, 1000, 900); c.fillStyle = '#7A4F2C'; c.fillRect(-500, py, 1000, 900); ln([[-500, py], [500, py]], WH, 3);
+        for (let d = -30; d <= 30; d += 5) { if (!d) continue; const y = py - d * k, w = d % 10 ? 26 : 52; if (Math.abs(y) > 130) continue; ln([[-w, y], [w, y]], WH, 2.5); if (d % 10 === 0) { txt(String(Math.abs(d)), -w - 18, y, 18); txt(String(Math.abs(d)), w + 18, y, 18); } } c.restore();
+        for (const d of [-45, -30, -20, -10, 0, 10, 20, 30, 45]) { const a = d * D, r1 = d % 30 ? 178 : 186; ln([[cx + Math.sin(a) * 168, cy - Math.cos(a) * 168], [cx + Math.sin(a) * r1, cy - Math.cos(a) * r1]], WH, 3); } { const a = -r.bank, p = (R0, o) => [cx + Math.sin(a) * R0 + Math.cos(a) * o, cy - Math.cos(a) * R0 + Math.sin(a) * o]; ln([p(166, 0), p(148, 11), p(148, -11)], AM, 2, true); }
+        c.fillStyle = 'rgba(10,13,16,.62)'; c.fillRect(8, 8, 104, 424); c.fillRect(440, 8, 132, 424);
+        const Y = (v) => cy - (v - r.kt) * 4; for (let v = Math.max(0, Math.ceil((r.kt - 60) / 10) * 10); v < r.kt + 60; v += 10) { ln([[100, Y(v)], [112, Y(v)]], WH, 2.5); if (v % 20 === 0) txt(String(v), 94, Y(v), 24, WH, 'right'); }
+        const ft = r.h * 3.281 - P.cg * 3.281, H = (v) => cy - (v - ft) * 0.4; for (let v = Math.max(0, Math.ceil((ft - 600) / 100) * 100); v < ft + 600; v += 100) { ln([[440, H(v)], [452, H(v)]], WH, 2.5); if (v % 200 === 0) txt(String(v), 528, H(v), 21, WH, 'right'); }
+        const y = cy - clamp(r.vs / 10, -1, 1) * 170; for (const q of [-1, -0.5, 0, 0.5, 1]) ln([[560, cy - q * 170], [572, cy - q * 170]], WH, 2.5); ln([[572, cy], [548, y]], GR, 5); });
+      for (const [x, w, v, col] of [[8, 98, Math.round(r.kt), WH], [446, 98, Math.max(0, Math.round((r.h - P.cg) * 3.281 / (r.h < 60 ? 1 : 10)) * (r.h < 60 ? 1 : 10)), GR]]) { c.fillStyle = '#0A0D10'; c.fillRect(x, cy - 24, w, 48); c.strokeStyle = AM; c.lineWidth = 3; c.strokeRect(x, cy - 24, w, 48); txt(String(v), x + w - 8, cy + 2, 34, col, 'right'); }
+      for (const s of [1, -1]) ln([[cx + s * 36, cy], [cx + s * 92, cy], [cx + s * 92, cy + 9], [cx + s * 45, cy + 9], [cx + s * 45, cy + 22], [cx + s * 36, cy + 22]], AM, 2, true); c.fillStyle = AM; c.fillRect(cx - 5, cy - 5, 10, 10);
+      txt('KT', 56, 26, 18, CY); txt('FT', 500, 26, 18, CY);
+      part(8, 438, 564, 66, () => { c.fillStyle = '#262E34'; c.fillRect(8, 438, 564, 66); for (let v = Math.ceil((r.hdg - 40) / 5) * 5; v < r.hdg + 40; v += 5) { const x = cx + (v - r.hdg) * 7.5; ln([[x, 438], [x, v % 10 ? 446 : 454]], WH, 2.5); if (v % 30 === 0) txt(['N', '3', '6', 'E', '12', '15', 'S', '21', '24', 'W', '30', '33'][((v / 30) % 12 + 12) % 12], x, 478, 26); } }); ln([[cx, 440], [cx - 10, 426], [cx + 10, 426]], AM, 2, true); }
+    // ---- the power it takes now, against what the engines can give; and the rotor's turns
+    { const gauge = (x, v, most, warn, name, col, lo) => { const y = 104, R0 = 78, a = (q) => (-220 + clamp(q / most, 0, 1) * 260) * D; c.lineWidth = 10; c.strokeStyle = '#3B454C'; c.beginPath(); c.arc(x, y, R0, a(0), a(most)); c.stroke();
+        for (const [q0, q1, k] of lo ? [[0, 85, AM], [85, 108, GR], [108, most, RED]] : [[0, warn, GR], [warn, 100, AM], [100, most, RED]]) { c.strokeStyle = k; c.lineWidth = 5; c.beginPath(); c.arc(x, y, R0 + 9, a(q0), a(q1)); c.stroke(); }
+        ln([[x, y], [x + Math.cos(a(v)) * (R0 + 4), y + Math.sin(a(v)) * (R0 + 4)]], WH, 5); txt(Math.round(v) + ' %', x + 6, y + 44, 30, col); txt(name, x, 194, 19, CY); };
+      gauge(690, S.pw * 100, 120, 85, 'POWER', S.pw > 0.98 ? RED : S.pw > 0.85 ? AM : GR); gauge(906, S.rr * 100, 120, 0, 'ROTOR', S.rr < 0.85 || S.rr > 1.08 ? RED : GR, true); ln([[592, 214], [1008, 214]], '#5D6870', 2); }
+    // ---- the map: the nose at the top; the runways, the lake, the village's houses and the landing pads
+    part(588, 220, 428, 284, () => { const cx = 802, cy = 400, R0 = 3000, k = 150 / R0, h = r.hdg * D, at = (x, z) => { const dx = x - S.p[0], dz = z - S.p[2]; return [cx + (dx * Math.cos(h) + dz * Math.sin(h)) * k, cy - (dx * Math.sin(h) - dz * Math.cos(h)) * k]; };
+      const l = at(LAKE.c[0], LAKE.c[1]); c.fillStyle = '#1E5470'; c.beginPath(); c.arc(l[0], l[1], LAKE.r * k, 0, 7); c.fill(); for (const W of RWYS) ln([at(W.A[0], W.A[2]), at(W.B[0], W.B[2])], WH, W.big ? 6 : 4);
+      c.fillStyle = '#C9BFA6'; for (const q of scenery().houses) { const [x, y] = at(q.x, q.z); c.fillRect(x - 1.5, y - 1.5, 3, 3); }
+      c.strokeStyle = '#6E7A82'; c.lineWidth = 2; c.setLineDash([7, 8]); c.beginPath(); c.arc(cx, cy, 75, 0, 7); c.stroke(); c.beginPath(); c.arc(cx, cy, 150, 0, 7); c.stroke(); c.setLineDash([]);
+      for (const A of PADS) { const [x, y] = at(A.c[0], A.c[1]); c.strokeStyle = '#F07BE0'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 11, 0, 7); c.stroke(); txt('H', x, y + 1, 15, '#F07BE0'); }
+      { const v = r.gs * KT, a = adiff(r.trk, r.hdg) * D, q = Math.min(130, v * 3); if (v > 0.5) ln([[cx, cy], [cx + Math.sin(a) * q, cy - Math.cos(a) * q]], GR, 3); }
+      ln([[cx, cy - 22], [cx, cy + 24]], AM, 5); ln([[cx - 24, cy - 6], [cx + 24, cy - 6]], AM, 5); ln([[cx - 9, cy + 22], [cx + 9, cy + 22]], AM, 4);
+      txt('GS', 602, 244, 18, WH, 'left'); txt(String(Math.round(r.gs)), 636, 243, 26, GR, 'left'); const w = Math.hypot(r.hw, r.xw); if (w > 1) txt('WIND ' + Math.round(w), 1004, 244, 18, GR, 'right'); });
+  };
   // the cockpit, drawn instead of the plane in the cockpit view on Medium and High
   const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
   const m3 = (a, b) => { const o = new Array(9).fill(0); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) o[j * 3 + i] += a[k * 3 + i] * b[j * 3 + k]; return o; };
   function drawCockpit(R, S, Mx, VP, TL) {
     const { gl, un } = R, K = R.ck, put = (M, N, b) => { gl.uniformMatrix4fv(un.Mo, false, M); gl.uniformMatrix3fv(un.Nm, false, N); bind(R, b); gl.drawArrays(gl.TRIANGLES, 0, b[1]); };
     gl.uniform1f(un.spec, 0.35); put(Mx.M, Mx.N, K.ext); gl.uniform1f(un.spec, 0);
-    if (R.disc[1] && S.thr > 0.15) {
+    if (R.disc[1] && (P.rotor ? S.rr > 0.25 : S.thr > 0.15)) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-      gl.uniform4fv(un.fixc, [0.3, 0.32, 0.35, 0.05 + 0.1 * S.thr]); put(Mx.M, Mx.N, R.disc);
+      gl.uniform4fv(un.fixc, [0.3, 0.32, 0.35, P.rotor ? 0.13 * S.rr : 0.05 + 0.1 * S.thr]); if (P.rotor) gl.uniform1f(un.pb, 0); put(Mx.M, Mx.N, R.disc);
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -2457,7 +2864,7 @@ const FLY = ((t) => {
     const k = STILL ? 2.5 : 5, w0 = G0.want && G0.wcam === G0.cam ? G0.want : want; G0.want = want; G0.wcam = G0.cam;
     if (!G0.eye) G0.eye = want;
     else if (dt > 0) { const lag = mul(sub(want, w0), 1 / (dt * k)); G0.eye = add(sub(want, lag), mul(add(sub(G0.eye, w0), lag), Math.exp(-dt * k))); }
-    G0.eye[1] = Math.max(G0.eye[1], surf(G0.eye[0], G0.eye[2]) + 1.5);
+    G0.eye[1] = Math.max(G0.eye[1], land(G0.eye[0], G0.eye[2]) + 1.5);
     // seen from behind, the view leans a little into a turn, widens as the plane speeds up, and shakes near the stall;
     // none of it for readers who ask for less motion
     if (STILL || G0.cam !== 0) return { eye: G0.eye, at, up: [0, 1, 0] };
@@ -2535,7 +2942,7 @@ const FLY = ((t) => {
   function drawGrass(R, S) {
     if (!R.gr) return; const { gl, un } = R, Wd = (G0.ex && exOf(G0.ex.id) || {}).wind || WX[G0.wx].wind;
     const to = Wd ? (Wd.from + 180) * Math.PI / 180 : 0.8, kt = Wd ? Wd.kt : 3, k = 0.05 + kt / 20 * 0.3, t = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
-    gl.uniform4fv(un.gw, [STILL ? 0 : t * (0.6 + kt / 15), Math.sin(to) * k, -Math.cos(to) * k, 0.5]); drawInst(R, [R.gr], R.gr.n, R.gr.n); gl.uniform4fv(un.gw, [0, 0, 0, 0]);
+    gl.uniform4fv(un.gw, [STILL ? 0 : t * (0.6 + kt / 15), Math.sin(to) * k, -Math.cos(to) * k, 0.5]); gl.uniform4fv(un.df, [S.p[0], S.p[2], 1.6 * windDown(S), 0]); drawInst(R, [R.gr], R.gr.n, R.gr.n); gl.uniform4fv(un.gw, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]);
   }
   // one tuft: thin blades leaning every way, lit like the ground they stand on
   function grassMesh() {
@@ -2548,7 +2955,7 @@ const FLY = ((t) => {
   function grassSpots() {
     let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, out = [];
     for (const RW of RWYS) if (!RW.big) for (let i = 0; i < 5200; i++) { const u = -60 + rnd() * (RW.len + 120), v = (rnd() < 0.5 ? -1 : 1) * (RW.w / 2 + 3 + rnd() * rnd() * 80);
-      const x = RW.A[0] + RW.dir[0] * u + RW.right[0] * v, z = RW.A[2] + RW.dir[2] * u + RW.right[2] * v; if (x > 100 && x < 400 && z < -55 && z > -170) continue;
+      const x = RW.A[0] + RW.dir[0] * u + RW.right[0] * v, z = RW.A[2] + RW.dir[2] * u + RW.right[2] * v; if (x > 100 && x < 400 && z < -55 && z > -170 || PADS.some((A) => Math.hypot(x - A.c[0], z - A.c[1]) < 17)) continue;
       const g = 0.82 + rnd() * 0.3; out.push(x, ground(x, z), z, 0.8 + rnd() * 0.7, g, g * (0.95 + rnd() * 0.1), g * 0.9, 0.7 + rnd() * 0.6); }
     return out;
   }
@@ -2657,14 +3064,26 @@ const FLY = ((t) => {
     }
     softly(R, B, o, VP, foamCol(TL));
   }
+  // the wind under a helicopter close to the ground: dust that spreads out in a ring, or spray over the lake. It grows with what the rotor carries and
+  // fades with height, and is left out for readers who ask for less motion.
+  const windDown = (S) => P.rotor && S.mode === 'fly' ? clamp(1.15 - (S.p[1] - land(S.p[0], S.p[2])) / 15, 0, 1) * clamp((S.n || 0) * 1.4 - 0.3, 0, 1) * clamp(1.2 - Math.hypot(S.v[0], S.v[2]) / 15, 0, 1) : 0;
+  function dust(S, dt) {
+    let X = G0.fx; if (!X || X.S !== G0.S) X = G0.fx = { S: G0.S, trail: [], drops: [], due: 0, k: 7 }; const k = windDown(S), rnd = () => { X.k = (X.k * 16807 + 11) % 2147483647; return X.k / 2147483647; };
+    for (const d of X.drops) { d.t += dt; const f = Math.exp(-1.1 * dt); d.v = [d.v[0] * f, d.v[1] * f, d.v[2] * f]; for (let i = 0; i < 3; i++) d.p[i] += d.v[i] * dt; } X.drops = X.drops.filter((d) => d.t < d.T);
+    if (STILL) { X.drops = []; return X; } if (!dt || k < 0.05) return X;
+    X.wet = onLake(S.p[0], S.p[2]) && padH(S.p[0], S.p[2]) == null; const most = [36, 80, 140][G0.A.lvl]; X.due += dt * most * 0.9 * k; let n = Math.floor(X.due); X.due -= n;
+    for (; n > 0 && X.drops.length < most; n--) { const a = rnd() * 2 * Math.PI, r = 4.5 + 3.5 * rnd(), v = (6 + 5 * rnd()) * k, x = S.p[0] + Math.cos(a) * r, z = S.p[2] + Math.sin(a) * r;
+      X.drops.push({ p: [x, land(x, z) + 0.25, z], v: [Math.cos(a) * v, (X.wet ? 1.1 : 0.55) * (0.4 + rnd()), Math.sin(a) * v], t: 0, T: 0.9 + 0.7 * rnd(), s: 0.6 + 0.7 * rnd(), a: X.wet ? 0.5 : 0.36 * k }); }
+    return X;
+  }
   function drawSpray(R, S, eye, VP, TL, X) {
     const K = R.shim, L = X.drops; if (!K || !L.length) return;
     const N = L.length * 36; if (!K.data || K.data.length < N) K.data = new Float32Array(N); const B = K.data; let o = 0;
     for (const d of L) {
-      const u = d.t / d.T, z = norm(sub(eye, d.p)), x = norm(cross([0, 1, 0], z)), y = cross(z, x), w = d.s * (0.7 + 2.2 * u), a = 0.62 * Math.min(1, u * 8) * (1 - u);
+      const u = d.t / d.T, z = norm(sub(eye, d.p)), x = norm(cross([0, 1, 0], z)), y = cross(z, x), w = d.s * (0.7 + 2.2 * u), a = (d.a || 0.62) * Math.min(1, u * 8) * (1 - u);
       for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { for (let i = 0; i < 3; i++) B[o++] = d.p[i] + (x[i] * p + y[i] * q) * w; B[o++] = a; B[o++] = p; B[o++] = q; }
     }
-    softly(R, B, o, VP, foamCol(TL));
+    softly(R, B, o, VP, P.rotor && !X.wet ? foamCol(TL).map((v, i) => v * [0.86, 0.82, 0.68][i]) : foamCol(TL));
   }
   // The clouds, after the sky and from far to near, each a picture turned to the camera. The 9 km square of clouds
   // repeats in every direction; the clouds fade in at SEE metres, and fade out just before the camera flies through one.
@@ -2702,8 +3121,8 @@ const FLY = ((t) => {
     const th = sp > 0.05 ? Math.atan2(-w[2], w[0]) : 0, fl = STILL ? 0 : Math.sin(S.t * 7.3) * 0.04 * Math.min(1, sp / 4);
     const ph = (1 - Math.min(1, sp / (15 * KT))) * 1.3 + fl, c = Math.cos(th), s2 = Math.sin(th), cp = Math.cos(ph), sn = Math.sin(ph);
     const X = [cp * c, -sn, -cp * s2], Y = [sn * c, cp, -sn * s2], Z = [s2, 0, c];
-    gl.uniformMatrix4fv(un.Mo, false, [...X, 0, ...Y, 0, ...Z, 0, ...SOCK, 1]); gl.uniformMatrix3fv(un.Nm, false, [...X, ...Y, ...Z]);
-    bind(R, R.sock); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]);
+    gl.uniformMatrix3fv(un.Nm, false, [...X, ...Y, ...Z]); bind(R, R.sock);
+    for (const q of socks()) { gl.uniformMatrix4fv(un.Mo, false, [...X, 0, ...Y, 0, ...Z, 0, ...q, 1]); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]); }
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
   }
   // ---------------- the lamps: x, y, z, colour and size (about a metre for a runway light)
@@ -2729,6 +3148,8 @@ const FLY = ((t) => {
     for (const x of [275, 300, 325]) put(x, 6.8, -103.5, [1, 0.88, 0.6], 1.6);
     put(355, 20.5, -126, [1, 0.9, 0.7], 1.6); put(355, 25.2, -126, [1, 0.2, 0.15], 1.4);
     put(300, 6.4, -40, [1, 0.9, 0.7], 1.2);
+    // green round each helicopter pad, and a lamp over the clinic's door
+    for (const A of PADS) { const { dir, rt } = padDir(A), y = (A.up ? padTop(A) : 0) + 0.3; for (const [u, v] of padLights) put(A.c[0] + dir[0] * u + rt[0] * v, y, A.c[1] + dir[2] * u + rt[2] * v, [0.35, 1, 0.45], 0.9); if (A.id === 'village') put(A.c[0] - rt[0] * 26.6, y + 3, A.c[1] - rt[2] * 26.6, [1, 0.88, 0.6], 1.8); }
     return L;
   }
   // the plane's lights: red on the left wingtip, green on the right, white on the tail, and the red beacon on the
@@ -2880,11 +3301,11 @@ const FLY = ((t) => {
       gl.disableVertexAttribArray(R.sky.a); gl.useProgram(R.pr); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL);
     }
     drawClouds(R, W, TL, WXU, C.eye, VP); drawShimmer(R, S, C.eye, VP);
-    const FX = P.float ? splash(S, G0.paused ? 0 : dt || 0) : null; if (FX) drawWake(R, S, VP, TL, FX);
+    const FX = P.float ? splash(S, G0.paused ? 0 : dt || 0) : P.rotor ? dust(S, G0.paused ? 0 : dt || 0) : null; if (P.float) drawWake(R, S, VP, TL, FX);
     // the plane's shadow: the plane itself, squashed flat onto the ground along the sun's rays, its moving surfaces
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
-    const Mx = model(S), gy = surf(S.p[0], S.p[2]), ht = S.p[1] - gy;
-    gl.uniform4fv(un.df, [-S.el * P.move[0], S.ai * P.move[1], S.ru * P.move[2], S.fl * P.move[3]]); gl.uniform2f(un.gr, P.gear ? 1.5 * (1 - S.gear) : 0, 0.85 * (S.spoil || 0)); gl.uniform1f(un.pa, S.prop); gl.uniform1f(un.pb, C.cockpit && S.thr > 0.2 ? 1 : 0);
+    const Mx = model(S), gy = land(S.p[0], S.p[2]), ht = S.p[1] - gy;
+    gl.uniform4fv(un.df, [-S.el * P.move[0], S.ai * P.move[1], S.ru * P.move[2], S.fl * P.move[3]]); gl.uniform2f(un.gr, P.gear ? 1.5 * (1 - S.gear) : 0, 0.85 * (S.spoil || 0)); gl.uniform1f(un.pa, S.prop); gl.uniform1f(un.pb, C.cockpit && (P.rotor || S.thr > 0.2) ? 1 : 0);
     if (ht < 200 && !C.cockpit) {
       // a low sun is held at 12° here, so the shadow does not stretch away to nothing
       const sy = Math.max(SUNd[1], 0.2), g = gy + 0.15, kx = SUNd[0] / sy, kz = SUNd[2] / sy;
@@ -2900,9 +3321,9 @@ const FLY = ((t) => {
     bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
     // at higher power the blades blur into a faint disc
-    if (R.disc[1] && S.thr > 0.15) {
+    if (R.disc[1] && (P.rotor ? S.rr > 0.25 : S.thr > 0.15)) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-      gl.uniform4fv(un.fixc, [0.3, 0.32, 0.35, 0.06 + 0.12 * S.thr]); bind(R, R.disc); gl.drawArrays(gl.TRIANGLES, 0, R.disc[1]);
+      gl.uniform4fv(un.fixc, [0.3, 0.32, 0.35, P.rotor ? 0.13 * S.rr : 0.06 + 0.12 * S.thr]); bind(R, R.disc); gl.drawArrays(gl.TRIANGLES, 0, R.disc[1]);
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
@@ -2936,6 +3357,7 @@ const FLY = ((t) => {
       c.fillStyle = 'rgba(233,226,211,.8)'; for (const H of SC.houses) { const q = mp(H.x, H.z); c.fillRect(q[0] - 1, q[1] - 1, 2, 2); } }
     c.strokeStyle = '#E9E2D3'; c.lineCap = 'butt'; c.lineWidth = Math.max(3, 30 * k);
     for (const RW of RWYS) { const a = mp(RW.A[0], RW.A[2]), b = mp(RW.B[0], RW.B[2]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+    if (P.rotor) for (const A of PADS) { const q = mp(A.c[0], A.c[1]); c.strokeStyle = '#F5A04A'; c.lineWidth = 1.5; c.beginPath(); c.arc(q[0], q[1], 5.5, 0, 2 * Math.PI); c.stroke(); c.fillStyle = '#F5A04A'; c.font = '700 8px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('H', q[0], q[1] + 0.5); }
     const hg = mp(140, -140); c.fillStyle = '#A9B8C3'; c.fillRect(hg[0], hg[1], Math.max(2, 100 * k), Math.max(2, 40 * k));
     c.fillStyle = '#A9B8C3'; c.font = '700 11px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('N', cx, y0 + 14);
     // each runway's middle: off the map, an arrow on the edge points to it, with its number; the nearest counts below
@@ -2971,7 +3393,7 @@ const FLY = ((t) => {
   // as the user's own would (up for nose up, or the other way in pilot style).
   const DEMO_W = 100, DEMO_H = 132;
   function drawHands(c, x, y, L, FONT) {
-    const C = G0.ctl, sg = G0.invert ? -1 : 1, R = 36, cx = x + DEMO_W / 2, cy = y + 46, ry = y + 106;
+    const C = G0.ctl, sg = P.rotor || G0.invert ? -1 : 1, R = 36, cx = x + DEMO_W / 2, cy = y + 46, ry = y + 106;
     c.fillStyle = 'rgba(8,20,30,.84)'; rr(c, x, y, DEMO_W, DEMO_H, 12); c.fill();
     c.strokeStyle = 'rgba(255,253,248,.55)'; c.lineWidth = 1.5; rr(c, cx - R, cy - R, 2 * R, 2 * R, 10); c.stroke();
     c.strokeStyle = 'rgba(255,253,248,.28)'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - R, cy); c.lineTo(cx + R, cy); c.moveTo(cx, cy - R); c.lineTo(cx, cy + R); c.stroke();
@@ -3010,7 +3432,7 @@ const FLY = ((t) => {
     const head = (x, w, a, b) => { txt(a, x + w / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, w - 4); txt(b, x + w / 2, y0 + h - hd / 2, 10, '#DDE4E8', 'center', 600, w - 4); };
     // the speed: red below the stall, amber close to it, green for normal flight, yellow for smooth air only
     { const big = P.id === 'airliner', lim = big ? [320, 350] : P.soar ? [97, 140] : [(P.arcs || [0, 0, 0, 110])[3], 150], vs = vstall(Math.round(S.fl), S.p[1]) / KT;
-      tape(x0, ws, kt, big ? 10 : 5, big ? 20 : 10, big ? 1.1 : 1.8, false, [[0, vs, FD.red], [vs, vs * 1.12, FD.am], [vs * 1.12, lim[0], FD.gr], [lim[0], lim[1], '#F2DB4A'], [lim[1], 999, FD.red]]);
+      tape(x0, ws, kt, big ? 10 : 5, big ? 20 : 10, big ? 1.1 : 1.8, false, P.rotor ? [[0, 140, FD.gr], [140, 165, '#F2DB4A'], [165, 999, FD.red]] : [[0, vs, FD.red], [vs, vs * 1.12, FD.am], [vs * 1.12, lim[0], FD.gr], [lim[0], lim[1], '#F2DB4A'], [lim[1], 999, FD.red]]);
       readout(x0 + 1, ws - 6, String(Math.round(kt)), 'kt'); head(x0, ws, L.speed, Math.round(r.kmh) + ' ' + L.kmh); }
     // the horizon, the marks for the bank above it, and the compass strip below
     const cx0 = x0 + ws + g, hh = low ? 15 : 19, ah = h - hh - 2, ax = cx0 + wc / 2, ay = y0 + ah / 2 + (low ? 3 : 5), k = ah / 34;
@@ -3025,10 +3447,15 @@ const FLY = ((t) => {
       c.save(); c.translate(ax, ay); c.rotate(-clamp(r.bank, -1.2, 1.2)); c.fillStyle = FD.am; c.beginPath(); c.moveTo(0, -R + 8); c.lineTo(-5, -R + 16); c.lineTo(5, -R + 16); c.closePath(); c.fill(); c.restore();
       // our own aircraft, which stays put
       for (const [col, w] of [['#0A0F13', 5.5], [FD.am, 3]]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); for (const q of [-1, 1]) { c.moveTo(ax + q * 42, ay); c.lineTo(ax + q * 19, ay); c.lineTo(ax + q * 15, ay + 6); } c.moveTo(ax, ay); c.lineTo(ax, ay + 0.1); c.stroke(); } c.lineCap = 'butt';
+      // the helicopter, slow and near the ground: a line from the middle towards where it slides, longer when faster
+      if (P.rotor && !r.ground && r.gs < 25 && r.h < 150) { const q = r.trk * D - r.hdg * D, n = Math.min(R - 6, r.gs * 4.5), x = ax + Math.sin(q) * n, y = ay - Math.cos(q) * n;
+        for (const [col, w] of [['#0A0F13', 6], [FD.gr, 3]]) { if (r.gs > 0.4) seg(ax, ay, x, y, col, w); c.fillStyle = col; c.beginPath(); c.arc(x, y, w === 6 ? 5.5 : 4, 0, 7); c.fill(); } }
       if (G0.demo) { c.fillStyle = 'rgba(5,9,13,.75)'; rr(c, cx0 + 5, y0 + 5, 26, 15, 4); c.fill(); txt('AP', cx0 + 18, y0 + 13, 10, FD.gr); }
     });
     { const yh = y0 + h - hh, q = 2.4; c.fillStyle = FD.tape; c.fillRect(cx0, yh, wc, hh);
       clip(cx0, yh, wc, hh, () => { for (let d = Math.ceil((r.hdg - wc / 2 / q) / 10) * 10; d <= r.hdg + wc / 2 / q; d += 10) { const x = ax + (d - r.hdg) * q, a = ((d % 360) + 360) % 360; seg(x, yh, x, yh + (d % 30 ? 4 : 6), FD.wh, 1.2); if (d % 30 === 0 && Math.abs(x - ax) > 29 && Math.abs(x - ax) < wc / 2 - 5) txt({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' }[a] || String(a / 10), x, yh + hh / 2 + 2.5, 10, a % 90 ? '#DDE4E8' : FD.am); } });
+      // where the exercise's landing pad is: a mark on the compass, at its edge when the pad is further round
+      if (G0.ex && G0.ex.def.to && !G0.ex.done) { const x = ax + clamp(padWay(S, G0.ex.def.to).turn * q, 6 - wc / 2, wc / 2 - 6); c.fillStyle = '#F29BEA'; c.beginPath(); c.moveTo(x, yh - 1); c.lineTo(x - 6, yh - 10); c.lineTo(x + 6, yh - 10); c.closePath(); c.fill(); }
       rr(c, ax - 21, yh + 0.5, 42, hh - 1, 4); c.fillStyle = '#05090D'; c.fill(); c.strokeStyle = FD.am; c.lineWidth = 1.2; c.stroke(); txt(three(r.hdg), ax + 1, yh + hh / 2 + 0.5, low ? 11 : 13); }
     // the height, and the climb or descent
     { const x = cx0 + wc + g, big = P.id === 'airliner'; tape(x, wa, ft, big ? 100 : 50, big ? 200 : 100, big ? 0.1 : 0.19, true); readout(x + 5, wa - 6, String(Math.round(ft)), 'ft'); head(x, wa, L.height, Math.round(r.h) + ' m');
@@ -3042,8 +3469,10 @@ const FLY = ((t) => {
     const arrow = (x, y, R, a) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = FD.cy; c.beginPath(); c.moveTo(0, -R); c.lineTo(R * 0.6, R * 0.15); c.lineTo(R * 0.2, R * 0.05); c.lineTo(R * 0.2, R); c.lineTo(-R * 0.2, R); c.lineTo(-R * 0.2, R * 0.05); c.lineTo(-R * 0.6, R * 0.15); c.closePath(); c.fill(); c.restore(); };
     if (row) { // on a phone held upright: a line under the display
       const y = sy + ph + row / 2 - 2, bx = 104, bw = Math.min(88, W * 0.24), X = (v) => bx + clamp((v + 5) / 25, 0, 1) * bw;
-      txt(L.aoa, 8, y, 11, FD.dim, 'left', 600, 90); for (const [a, b, col] of [[-5, sd - 5, FD.gr], [sd - 5, sd - 2, FD.am], [sd - 2, 20, FD.red]]) { c.fillStyle = col; c.fillRect(X(a), y - 3, X(b) - X(a), 6); }
-      c.fillStyle = '#FFFFFF'; rr(c, X(al) - 2, y - 7, 4, 14, 2); c.fill(); txt(Math.round(al) + '°', bx + bw + 7, y, 12, FD.wh, 'left');
+      if (P.rotor) { const Z = (v) => bx + clamp(v / 1.1, 0, 1) * bw; txt(L.pow, 8, y, 11, FD.dim, 'left', 600, 90); for (const [a, b, col] of [[0, 0.85, FD.gr], [0.85, 0.98, FD.am], [0.98, 1.1, FD.red]]) { c.fillStyle = col; c.fillRect(Z(a), y - 3, Z(b) - Z(a), 6); }
+        c.fillStyle = '#FFFFFF'; rr(c, Z(S.pw) - 2, y - 7, 4, 14, 2); c.fill(); txt(Math.round(S.pw * 100) + ' %', bx + bw + 7, y, 12, FD.wh, 'left'); }
+      else { txt(L.aoa, 8, y, 11, FD.dim, 'left', 600, 90); for (const [a, b, col] of [[-5, sd - 5, FD.gr], [sd - 5, sd - 2, FD.am], [sd - 2, 20, FD.red]]) { c.fillStyle = col; c.fillRect(X(a), y - 3, X(b) - X(a), 6); }
+      c.fillStyle = '#FFFFFF'; rr(c, X(al) - 2, y - 7, 4, 14, 2); c.fill(); txt(Math.round(al) + '°', bx + bw + 7, y, 12, FD.wh, 'left'); }
       const x1 = W - 8; if (S.wind) { arrow(x1 - 6, y, 8, windTo); txt(windKt, x1 - 19, y, 12, FD.wh, 'right'); c.font = '700 12px ' + FONT; const w = c.measureText(windKt).width; txt(L.wind, x1 - 24 - w, y, 11, FD.dim, 'right', 600, 44); }
       else { const s = Math.round(r.gs) + ' kt'; txt(s, x1, y, 12, FD.wh, 'right'); c.font = '700 12px ' + FONT; const w = c.measureText(s).width; txt(L.gs, x1 - w - 5, y, 11, FD.dim, 'right', 600, Math.max(40, x1 - w - 12 - bx - bw - 34)); }
       return;
@@ -3055,6 +3484,9 @@ const FLY = ((t) => {
       for (const [a, b, z] of zones) { c.strokeStyle = z; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, R, A(a), A(b)); c.stroke(); }
       const a = A(f); c.lineCap = 'round'; seg(cx + Math.cos(a) * 9, cy + Math.sin(a) * 9, cx + Math.cos(a) * (R + 1), cy + Math.sin(a) * (R + 1), FD.wh, 2.6); c.lineCap = 'butt'; txt(val, cx, cy + (low ? 11 : 15), low ? 13 : 15, col || FD.wh); };
     const mods = {
+      // the helicopter: how hard its engines work, and whether its rotor turns fast enough
+      pwr: P.rotor && [100, (x, w) => { const v = S.pw / 1.1; dial(x, w, L.pow, v, Math.round(S.pw * 100) + ' %', [[0, 0.77, FD.gr], [0.77, 0.89, FD.am], [0.89, 1, FD.red]], S.pw > 0.97 ? FD.red : FD.wh); }],
+      rot: P.rotor && [100, (x, w) => { const v = S.rr * 100, f = (q) => q / 120; dial(x, w, L.rot, f(v), Math.round(v) + ' %', [[0, f(85), FD.red], [f(85), f(93), FD.am], [f(93), f(108), FD.gr], [f(108), 1, FD.red]], v < 85 || v > 108 ? FD.red : FD.wh); }],
       aoa: [100, (x, w) => { const f = (v) => (v + 5) / 25; dial(x, w, L.aoa, f(al), Math.round(al) + '°', [[0, f(sd - 5), FD.gr], [f(sd - 5), f(sd - 2), FD.am], [f(sd - 2), 1, FD.red]], al > sd - 2 ? FD.red : FD.wh); }],
       pow: P.ts ? [92, (x, w) => { const v = clamp(S.thr, 0, 1); dial(x, w, L.thr, v, Math.round(v * 100) + ' %', [[0, v, FD.am], [v, 1, 'rgba(255,255,255,.2)']]); }] : null,
       // the wing from the side with its flap where it is now; and the wheels: three green lights when they are out
@@ -3068,7 +3500,7 @@ const FLY = ((t) => {
     };
     const put = (names, side) => { let room = (W - pw) / 2 - 12 - (side > 0 && !top && W >= 1100 ? 185 : 0), x = side > 0 ? px + pw + 8 : px - 8;
       for (const n of names) { const q = mods[n]; if (!q || q[0] > room) continue; const X = side > 0 ? x : x - q[0]; if (!top) box(X, py, q[0], ph, 12); q[1](X, q[0]); x += side * (q[0] + 8); room -= q[0] + 8; left = Math.min(left, X); } }; let left = px;
-    put(['aoa', 'nav'], 1); put(['cfg', 'pow'], -1);
+    if (P.rotor) { put(['rot', 'nav'], 1); put(['pwr'], -1); } else { put(['aoa', 'nav'], 1); put(['cfg', 'pow'], -1); }
     G0.hudL = left;
   }
   // the instruments are drawn 30 times a second: they read the same, and a large 2D picture costs the device nearly as
@@ -3156,6 +3588,8 @@ const FLY = ((t) => {
       // on the way in to land, the line tells where the glide path is (an engine-off glide and the mist have their own)
       const ap = G0.engineOff || (X && !/^(landing|splash|circuit|arrive)$/.test(X.id)) || k == null || /^(slow|steep|climb|zoom|flare|prot|gearup|geardn|flup|fast)$/.test(k) ? null : approach(S);
       if (ap && !(ap.say === 'on' && /^xa/.test(k))) k = 'ap:' + ap.say;
+      if (G0.demo && k === 'hup') k = 'climb'; if (G0.demo && k === 'hdown') k = 'descend'; // (the autopilot has no keys to let go of)
+      if (X && X.def.to && !X.done && k && !r.ground && !/^(hmax|hspin|hauto|hflare)$/.test(k)) { const w = padWay(S, X.def.to); if (w.d > 250 && (r.gs > 45 || Math.abs(w.turn) > 25)) k = 'to' + (Math.abs(w.turn) < 12 ? 'A' : w.turn < 0 ? 'L' : 'R'); }
       if (ap) G0.ap = ap; G0.apOn = !!ap;
       if (k !== Wd.cand) { Wd.cand = k; Wd.since = S.t; }
       if (Wd.key !== Wd.cand && (S.t - Wd.since > 0.8 || Wd.key == null)) Wd.key = Wd.cand;
@@ -3163,7 +3597,7 @@ const FLY = ((t) => {
     const A9 = /^ap:/.test(Wd.key || '') && G0.ap; // a short screen shows the exercise step alone, and the way in to land
     // for the first seconds of a demonstration, where to look and how to take over; and a word when the user does
     const hint = msg ? '' : G0.demo && S.t < 8 ? L.watch : !G0.demo && performance.now() - G0.mineT < 2500 ? L.mine : '';
-    const line = G0.intro || top && X && X.done ? '' : hint || !msg && Wd.key && (A9 || !(X && T && H < 420)) && (A9 ? L.ap[Wd.key.slice(3)].replace('{r}', A9.id).replace('{d}', ((A9.d - A9.in) / 1000).toFixed(1).replace('.', L.dec)) : L.w[Wd.key]);
+    const line = G0.intro || top && X && X.done ? '' : hint || !msg && Wd.key && (A9 || !(X && T && H < 420)) && (A9 ? L.ap[Wd.key.slice(3)].replace('{r}', A9.id).replace('{d}', ((A9.d - A9.in) / 1000).toFixed(1).replace('.', L.dec)) : (L.w[Wd.key] || '').replace('{d}', X && X.def.to ? (padWay(S, X.def.to).d / 1000).toFixed(1).replace('.', L.dec) : ''));
     if (line && !(G0.demo && !hint && top && H < 420)) {
       c.font = '600 ' + (small ? 13 : 14) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
       // room for the four approach lights, drawn as they look from here: beside the words, or on a narrow picture
@@ -3270,6 +3704,25 @@ const FLY = ((t) => {
         spoil: t('Spoilers up: they spoil the lift, so the weight presses on the wheels and the brakes grip'), rev: t('Reverse thrust and brakes: the engines push air forwards to help slow the plane'),
         bank: t('Banked: the lift leans over and turns the plane; the computers keep the height'), level: t('Level flight: let go of the stick, and the computers keep the path') });
     }
+    if (P.rotor) {
+      const re = (a, b) => tp ? a : b;
+      Object.assign(L, { rudder: t('Pedals'), thr: t('Lever'), pow: t('Power'), rot: t('Rotor'), eOn: t('Engines: on'), eOff: t('Engines: off'),
+        blade: re(t('A rotor blade touched the ground. Tap the round arrow to try again'), t('A rotor blade touched the ground. Press R to try again')),
+        tip: re(t('It touched down leaning or sliding sideways, and tipped over. Tap the round arrow to try again'), t('It touched down leaning or sliding sideways, and tipped over. Press R to try again')),
+        tail: re(t('The tail touched the ground: keep it level close to the ground. Tap the round arrow to try again'), t('The tail touched the ground: keep it level close to the ground. Press R to try again')),
+        belly: re(t('The helicopter touched the ground. Tap the round arrow to try again'), t('The helicopter touched the ground. Press R to try again')),
+        wet: re(t('The helicopter came down in the water. Tap the round arrow to try again'), t('The helicopter came down in the water. Press R to try again')) });
+      Object.assign(L.w, { hstill: re(t('On the ground, with the rotor turning: slide the lever up past the middle to lift off'), t('On the ground, with the rotor turning: hold Shift to raise the lever and lift off')),
+        hoff: re(t('The engines are off: tap the Engines button to start them'), t('The engines are off: press O to start them')), hroll: t('Rolling on the wheels: hold the brakes to stop'),
+        hup: re(t('Climbing: let go of the lever to stay at this height'), t('Climbing: let go of Shift to stay at this height')), hdown: re(t('Sinking: let go of the lever to stay at this height'), t('Sinking: let go of N to stay at this height')),
+        hslide: t('Sliding: the green line on the horizon shows which way. Let go of the stick to stop'), hlow: t('Hovering near the ground: the air under the rotor helps, so it needs less power'),
+        hhigh: t('Hovering high up: all the air must be thrown down, and that takes the most power'), hgain: t('Gaining speed: the rotor meets fresh air, so it needs less power than in the hover'),
+        hmax: t('The engines give all they can: lower the lever a little'), hspin: t('The rotor is slowing down: lower the lever at once'),
+        hauto: t('No engines: the air flowing up keeps the rotor turning. Keep the lever down and about 60 kt'), hflare: t('Close to the ground: nose up to slow down, then level it and raise the lever to land softly'),
+        bank: t('Banked: the rotor leans over and pulls the helicopter round'), climb: t('Climbing: the blades carry more than the weight'), descend: t('Descending: the lever is low, so the helicopter loses height'),
+        level: t('Flying forward: let go of the stick, and the computer keeps the speed'),
+        toA: t('The pad is {d} km ahead'), toL: t('The pad is {d} km away, to your left: turn left'), toR: t('The pad is {d} km away, to your right: turn right') });
+    }
     // an aircraft without an engine has words of its own
     if (!P.ts) {
       Object.assign(L, { flaps: t('Airbrakes'), up: t('In'), to: t('Half'), land: t('Out'), vs: t('Variometer') });
@@ -3316,8 +3769,8 @@ const FLY = ((t) => {
     if (hit(8)) restart();
     if (hit(3)) G0.cam = (G0.cam + 1) % CAMS;
     if (hit(2) && G0.ex) showMe(!G0.demo);
-    if (!G0.paused && GEAR() && hit(1)) gearTap();
-    if (!G0.paused && (dn || up)) { mine(); G0.ctl.flaps = clamp(G0.ctl.flaps + (dn ? 1 : -1), 0, 2); }
+    if (!G0.paused && hit(1)) { if (GEAR()) gearTap(); else if (ROTOR()) engines(); }
+    if (!G0.paused && !ROTOR() && (dn || up)) { mine(); G0.ctl.flaps = clamp(G0.ctl.flaps + (dn ? 1 : -1), 0, 2); }
     P.on = !!(P.x || P.y || P.r || P.t || P.b);
   }
   const GEAR = () => !!P.gear; // (inside pad(), P is the controller)
@@ -3331,6 +3784,7 @@ const FLY = ((t) => {
     if (down && G0.touch && !COARSE) setTouch(false);
     if (!down) return;
     if (/^Digit\d$/.test(e.code)) { mine(); begin(); G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
+    else if (P.rotor && /^Key[FGO]$/.test(e.code)) { if (e.code === 'KeyO' && !e.repeat) engines(); e.preventDefault(); }
     else if (e.code === 'KeyF') { mine(); G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
     else if (e.code === 'KeyG') { mine(); G0.ctl.flaps = Math.max(0, G0.ctl.flaps - 1); e.preventDefault(); }
     else if (e.code === 'KeyL' && P.gear && !e.repeat) { gearTap(); e.preventDefault(); }
@@ -3341,12 +3795,15 @@ const FLY = ((t) => {
     else if (e.code === 'KeyC') { G0.cam = (G0.cam + 1) % CAMS; e.preventDefault(); }
   }
   // the keys move the controls smoothly, so a tap gives a little and holding gives full
+  const ROTOR = () => !!P.rotor;
+  // the helicopter's engines, off and on again
+  function engines() { mine(); begin(); const S = G0.S; if (S.off) { S.cut = null; G0.engineOff = false; } else G0.engineOff = true; }
   function controls(dt) {
     const K = G0.keys, c = G0.ctl, go = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
-    const st = G0.stick, sg = G0.invert ? -1 : 1, P = G0.pad;
+    const st = G0.stick, sg = ROTOR() ? -1 : G0.invert ? -1 : 1, P = G0.pad, S = G0.S; c.off = ROTOR() && G0.engineOff; c.raw = ROTOR() && G0.raw && !G0.demo; // (in the helicopter, the stick away from you flies forward)
     if (G0.demo) {
       if (Object.keys(K).some((k) => K[k]) || st && Math.hypot(st.dx, st.dy) > 0.2 || G0.tr || G0.tb || P && P.on) mine();
-      else { fly(G0.S, G0.ex, c, dt); if (G0.engineOff) c.thr = 0; return; }
+      else { fly(G0.S, G0.ex, c, dt); if (G0.engineOff && !ROTOR()) c.thr = 0; return; }
     }
     if (st) { c.pitch = go(c.pitch, -st.dy * sg, 6); c.roll = go(c.roll, st.dx, 8); }
     else if (P && (P.x || P.y)) { c.pitch = go(c.pitch, -P.y * sg, 6); c.roll = go(c.roll, P.x, 8); }
@@ -3358,8 +3815,10 @@ const FLY = ((t) => {
     if (P && P.t) c.thr = clamp(c.thr + 0.6 * P.t * dt, 0, 1);
     if (K.more) c.thr = Math.min(1, c.thr + 0.5 * dt);
     if (K.less) c.thr = Math.max(0, c.thr - 0.5 * dt);
+    // the helicopter's lever, let go in the air, goes back to its middle, where the help holds the height
+    if (ROTOR() && !S.wheels && !S.off && !c.raw && !K.more && !K.less && !(P && P.t) && !G0.th && S.t > (G0.thK || 0)) c.thr = go(c.thr, 0.5, 1.5);
     c.brake = !!K.brake || G0.tb || !!(P && P.b);
-    if (G0.engineOff) c.thr = 0;
+    if (G0.engineOff && !ROTOR()) c.thr = 0;
   }
   // ---------------- the live region for screen readers: step ticks always, warnings at most every 8 seconds
   function say(text, now) {
@@ -3381,6 +3840,7 @@ const FLY = ((t) => {
     const pt = P.sound.pitch || 1; to(A.e1.frequency, (32 + 60 * h.rpm) * pt, 0.1); to(A.e2.frequency, (16 + 30 * h.rpm) * pt, 0.1); to(A.eg.gain, h.eng / pt, 0.08);
     to(A.wl.frequency, h.body, 0.12); to(A.wb.frequency, h.air, 0.12); to(A.wh.gain, h.hiss, 0.12); to(A.wg.gain, h.wind, 0.12);
     to(A.sg.gain, h.shake, 0.06); to(A.tl.frequency, h.tyreF, 0.08); to(A.tg.gain, h.tyre, 0.05); to(A.rg.gain, h.rain, 0.5); to(A.hg.gain, h.horn, 0.03);
+    { const b = h.beat || { g: 0, hz: 27, low: 200 }, w = h.whine || { g: 0, hz: 1300 }; to(A.bg.gain, b.g, 0.08); to(A.bo.frequency, b.hz, 0.1); to(A.bl.frequency, b.low, 0.1); to(A.tw.gain, w.g, 0.15); to(A.to.frequency, w.hz, 0.3); to(A.t2.frequency, w.hz * 1.507, 0.3); }
     // the variometer: each beep sounds for the first half of its turn, and the next one starts at the pitch of the moment
     const b = h.beep || { hz: 480, rate: 0, on: 0 }, was = A.vp; A.vp = b.rate ? (A.vp + b.rate * Math.min(0.1, now - (A.vt || now))) % 1 : 0; A.vt = now;
     if (!b.rate || A.vp < was) to(A.vo.frequency, b.hz, 0.01); to(A.vg.gain, 0.05 * b.on * (A.vp < 0.5 ? 1 : 0), b.rate ? 0.008 : 0.15);
@@ -3420,7 +3880,10 @@ const FLY = ((t) => {
       const tg = gain(0, out), tl = filt('lowpass', 120, 0.8, tg); loop(pink, 1.9, tl);
       const rg = gain(0, out), rf = filt('highpass', 2600, 0.7, rg); loop(white, 0.4, rf);
       const vg = gain(0, out), vo = osc('triangle', 480, vg); // the variometer
-      G0.au = { ctx, out, white, pink, e1, e2, eg, hg, wg, wl, wh, wb, sg, tg, tl, rg, vg, vo, vp: 0, S: null, touch: 0 };
+      // the rotor: a low rush that swells each time a blade passes; and two soft, high tones for the turbines
+      const bg = gain(0, out), bm = gain(0.5, bg), bl = filt('lowpass', 240, 1.1, bm), bo = osc('sine', 27, gain(0.5, bm.gain)); loop(pink, 2.3, bl);
+      const tw = gain(0, out), to = osc('triangle', 1300, tw), t2 = osc('sine', 1960, gain(0.5, tw));
+      G0.au = { ctx, out, white, pink, e1, e2, eg, hg, wg, wl, wh, wb, sg, tg, tl, rg, vg, vo, bg, bl, bo, tw, to, t2, vp: 0, S: null, touch: 0 };
     }
     if (G0.au) { if (on) G0.au.ctx.resume(); else G0.au.ctx.suspend(); }
   }
@@ -3468,7 +3931,9 @@ const FLY = ((t) => {
     if (E.pct && E.pct.textContent !== p + ' %') E.pct.textContent = p + ' %';
     if (E.go) { const g = G0.goY == null ? null : goNow(); set(E.go, 'display', g ? 'inline-flex' : 'none'); if (g) { set(E.go, 'top', G0.goY + 'px'); const w = G0.L.go[g]; if (E.go.textContent !== w) E.go.textContent = w; } }
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
-    two(E.flaps, fl); set(E.brk, 'backgroundColor', G0.ctl.brake ? 'rgba(224, 123, 42, 0.88)' : 'rgba(8, 20, 30, 0.62)');
+    two(E.flaps, P.rotor ? (G0.S && G0.S.off ? G0.L.eOff : G0.L.eOn) : fl); set(E.flaps, 'backgroundColor', P.rotor && G0.S && G0.S.off ? 'rgb(168, 66, 20)' : 'rgba(8, 20, 30, 0.62)'); set(E.flaps && E.flaps.firstElementChild, 'color', P.rotor && G0.S && G0.S.off ? '#FFFDF8' : '#A9B8C3');
+    // the middle of the helicopter's lever has a mark: there it holds the height
+    if (E.thr) { if (!E.mid || !E.mid.isConnected) { E.mid = document.createElement('div'); E.mid.style.cssText = 'position:absolute;left:0;right:0;bottom:calc(50% - 2px);height:4px;background:#5BD27C;pointer-events:none'; E.thr.appendChild(E.mid); } set(E.mid, 'display', P.rotor ? 'block' : 'none'); } set(E.brk, 'backgroundColor', G0.ctl.brake ? 'rgba(224, 123, 42, 0.88)' : 'rgba(8, 20, 30, 0.62)');
     // a long word takes two lines on a narrow picture, and where the buttons stand in two rows
     { const mw = Wd < 480 || (E.col && E.col.style.flexDirection === 'row') ? '118px' : 'none'; set(E.flaps, 'maxWidth', mw); set(E.gear, 'maxWidth', mw); }
     // pause shows two bars, and while paused an orange play sign
@@ -3493,12 +3958,13 @@ const FLY = ((t) => {
     }
     if (E.thr) {
       const set = (e) => { const r = E.thr.getBoundingClientRect(); mine(); begin(); G0.ctl.thr = clamp(1 - (e.clientY - r.top) / r.height, 0, 1); };
-      E.thr.addEventListener('pointerdown', (e) => { cap(E.thr, e); set(e); e.preventDefault(); });
+      E.thr.addEventListener('pointerdown', (e) => { cap(E.thr, e); G0.th = true; set(e); e.preventDefault(); });
+      for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) E.thr.addEventListener(ev, () => { G0.th = false; });
       E.thr.addEventListener('pointermove', (e) => { if (e.buttons || E.thr.hasPointerCapture(e.pointerId)) set(e); });
       E.thr.addEventListener('keydown', (e) => {
         const d = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1, PageUp: 0.25, PageDown: -0.25 }[e.key];
         if (d || e.key === 'Home' || e.key === 'End') { mine(); begin(); }
-        if (d) G0.ctl.thr = clamp(G0.ctl.thr + d, 0, 1); else if (e.key === 'Home') G0.ctl.thr = 0; else if (e.key === 'End') G0.ctl.thr = 1; else return;
+        G0.thK = G0.S.t + 1.2; if (d) G0.ctl.thr = clamp(G0.ctl.thr + d, 0, 1); else if (e.key === 'Home') G0.ctl.thr = 0; else if (e.key === 'End') G0.ctl.thr = 1; else return;
         e.preventDefault();
       });
     }
@@ -3514,7 +3980,7 @@ const FLY = ((t) => {
     hold(q('rl'), () => { G0.tr = -1; }, () => { G0.tr = 0; });
     hold(q('rr'), () => { G0.tr = 1; }, () => { G0.tr = 0; });
     if (E.gear) E.gear.addEventListener('click', gearTap);
-    if (E.flaps) E.flaps.addEventListener('click', () => { mine(); begin(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
+    if (E.flaps) E.flaps.addEventListener('click', () => { if (P.rotor) { engines(); return; } mine(); begin(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
     if (E.go) E.go.addEventListener('click', goOn);
     if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; if (G0.cv) G0.cv.focus({ preventScroll: true }); });
   }
@@ -3562,10 +4028,10 @@ const FLY = ((t) => {
     G0.cdr[0] = m(at[0] - c.x); G0.cdr[1] = m(at[1] - c.z);
   }
   function restart() {
-    G0.tick = 0; G0.demo = false; G0.mineT = -1e9;
+    G0.tick = 0; G0.demo = false; G0.mineT = -1e9; G0.thK = 0; if (P.rotor) G0.engineOff = false;
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
     if (P.soar && G0.start === 'high') nearCloud();
-    G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.thr, flaps: G0.S.fl, gear: G0.S.gear !== 0 }); G0.eye = null; G0.paused = false; G0.what = { key: null, cand: null, since: 0 }; }
+    G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.lever != null ? G0.S.lever : G0.S.thr, flaps: G0.S.fl, gear: G0.S.gear !== 0 }); G0.eye = null; G0.paused = false; G0.what = { key: null, cand: null, since: 0 }; }
   // the picture's height in full screen and on a phone held sideways: set by a style rule of its own, as the page
   // redraws the canvas's own style (to the usual height) whenever a menu changes, which would clear the picture
   function flyH(hh) {
@@ -3600,7 +4066,7 @@ const FLY = ((t) => {
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
     pad(dt);
     if (!G0.paused) {
-      controls(dt); if (G0.intro && G0.ctl.thr > 0.05) begin(); advance(G0.S, G0.demo ? G0.ctl : (s) => steady(s, G0.ctl), dt);
+      controls(dt); if (G0.intro && G0.ctl.thr > 0.05) begin(); advance(G0.S, G0.demo && !P.rotor ? G0.ctl : (s) => steady(s, G0.ctl), dt);
       const X = G0.ex;
       if (X && exCheck(X, G0.S, G0.ctl)) {
         G0.tick = performance.now();
@@ -3660,6 +4126,8 @@ const FLY = ((t) => {
     camera() { G0.cam = (G0.cam + 1) % CAMS; },
     view: () => G0.cam,
     invert(on) { G0.invert = !!on; },
+    // the helicopter's hover help: on unless switched off
+    hoverHelp(on) { G0.raw = !on; if (G0.S) G0.S.hp = null; }, hoverHelpNow: () => !G0.raw,
     touch(on) { setTouch(!!on); }, isTouch: () => !!G0.touch,
     // the quality: 'auto', 'low', 'medium' or 'high'; and what is drawn now
     quality(q) { G0.qual = q; const i = ['low', 'medium', 'high'].indexOf(q); if (i >= 0) { G0.A.lvl = i; G0.A.low = 1; } else G0.A.r = null; },
