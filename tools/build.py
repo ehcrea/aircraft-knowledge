@@ -115,7 +115,7 @@ def page(lang):
         {"@type": "WebSite", "@id": SITE + "#site", "name": d["h"]["site"], "url": url(lang), "inLanguage": lang,
          "description": s["desc"]},
         {"@type": "LearningResource", "name": s["title"], "description": s["desc"], "url": url(lang), "inLanguage": lang,
-         "isPartOf": {"@id": SITE + "#site"}, "isAccessibleForFree": True, "license": "https://opensource.org/licenses/MIT",
+         "isPartOf": {"@id": SITE + "#site"}, "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
          "learningResourceType": ["interactive resource", "animation", "glossary", "quiz"],
          "image": OG_IMAGE(lang), "author": {"@type": "Person", "name": "E. Tozlu", "url": "https://ehcrea.com"},
          "teaches": [x["title"] for x in d["lessons"]]},

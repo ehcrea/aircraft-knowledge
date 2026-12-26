@@ -37,3 +37,11 @@ which lesson step explains a part.
 
 All drawings are original schematics. Reference books such as the PDF in this folder are for reading only:
 nothing is traced or copied from them, and `.gitignore` keeps them out of the repository.
+
+## License
+
+Code: [MIT](LICENSE). Drawings, text, translations, pictures and 3D models:
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/),
+© 2026 E. Tozlu ([ehcrea](https://ehcrea.com)). You may share the content
+unchanged and non-commercially, with credit. Printed or paid use needs
+permission. [LICENSE](LICENSE) lists which parts are which.
