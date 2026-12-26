@@ -3938,3 +3938,126 @@ o75b7p	Gleitweglichter (PAPI)
 ndfd9q	Eine Straße für Flugzeuge zwischen den Parkpositionen und den Pisten. Sie hat eine gelbe Mittellinie und Buchstaben als Namen.
 1v7nchs	Haltebalken (Stop Bar)
 ld9m26	Eine Reihe roter Lichter quer über einem Rollweg vor einer Piste. Solange sie leuchten, darf kein Flugzeug darüberrollen.
+pilx8p	{n}-mal
+h4klae	Ein Kolben ist {k}-mal so breit wie ein anderer. Der Öldruck ist gleich. Wie viel stärker drückt er?
+3zgz6e	Die Kraft folgt der Fläche, und die Fläche wächst mit dem Quadrat der Breite.
+1resg39	Reservesysteme
+1g051z9	Öl macht die schwere Arbeit
+804c9a	Im Flug drückt die Luft mit dem Gewicht mehrerer Autos auf die Steuerflächen. Kein Pilot könnte sie mit der Hand bewegen. Deshalb setzt eine Pumpe Öl unter hohen Druck. Der Steuerknüppel öffnet nur ein Ventil. Dann drückt das Öl auf einen Kolben, und der Kolben bewegt die Fläche.
+1jy4386	Drei Systeme, nicht eins
+4fx23f	Viele Verkehrsflugzeuge haben drei getrennte Ölsysteme. Jedes hat einen eigenen Tank, eigene Pumpen und Leitungen, und ihr Öl mischt sich nie. Jede wichtige Fläche wird von mindestens zwei Systemen bewegt. Viele Leitungen verlaufen auch durch verschiedene Teile des Flugzeugs.
+kf9rpd	Wenn eines leckt
+17bzt5j	Hier hat das gelbe System sein Öl verloren. Grün und Blau arbeiten weiter, also bewegen sich noch alle Flächen. Die Piloten sehen eine Warnung, folgen einer Checkliste und landen meist auf einem geeigneten Flughafen. Und wenn das System für die Räder ausfällt, kann ihr eigenes Gewicht sie nach unten ziehen.
+15lsa4f	Strom aus vielen Quellen
+18r920r	Jedes Triebwerk treibt einen Generator an, und einer reicht für alles Wichtige. Fallen beide aus, kann ein kleines Triebwerk im Heck übernehmen. Batterien füllen die Lücke sofort. Ist der Strom knapp, bleibt nur das Wichtigste an, etwa der Haupt-Flugbildschirm und ein Funkgerät.
+1k7oa0t	Der Propeller für den Notfall
+283ht5	Fällt fast die ganze Energie aus, klappt ein kleiner Propeller aus dem Rumpf oder dem Flügel. Der Fahrtwind dreht ihn wie ein Windrad. Er treibt eine Pumpe oder einen Generator an, oder beides. Das reicht, um das Flugzeug zu steuern, während es gleitet oder die Piloten ein Triebwerk neu starten.
+2kcefm	Frag drei, vertrau zweien
+rarm4t	Reserve hilft auch gegen falsche Antworten. Drei getrennte Sensoren messen dasselbe, zum Beispiel die Geschwindigkeit. Computer vergleichen sie ständig. Sagt einer etwas ganz anderes als die beiden anderen, zählt er nicht mehr mit. Bei nur zwei Sensoren wüsste niemand, welcher falsch liegt.
+16zdxdb	Kraft eines Kolbens
+19agtmr	F gleich p mal A
+1jz960n	Bei hohem Druck liefert ein kleiner Kolben eine große Kraft. Viele Verkehrsflugzeuge nutzen 3.000 psi, etwa das 200-Fache des Drucks der Luft um dich herum.
+5by7kj	Benötigtes Öl pro Sekunde
+nzje3y	Q gleich A mal v
+11olzf2	v ist die Geschwindigkeit des Kolbens. Ein größerer Kolben drückt stärker, braucht aber mehr Öl.
+1d37k9r	Leistung, die die Pumpe liefern muss
+1br685x	P gleich p mal Q
+qkw35v	Das ist dasselbe wie Kraft mal Geschwindigkeit.
+1y6rvap	Leistung des kleinen Propellers
+dtbwnk	P gleich ein halb rho V hoch drei mal A mal eta
+w6ljiy	A ist die Fläche des Kreises, den die Blätter überstreichen, und η ist der Anteil, der genutzt wird. Bei halber Geschwindigkeit bleibt nur ein Achtel der Leistung.
+6hy9v2	Die Wahrscheinlichkeit, dass alle drei ausfallen
+14383mk	Das gilt nur, wenn nichts alle drei zugleich treffen kann. Deshalb liegen die Leitungen getrennt.
+1cjcerg	Druck oder die Wahrscheinlichkeit eines Ausfalls
+v3bo4e	Pa oder –
+88rn8k	Fläche
+13ffw9a	Ölstrom
+lb2pvn	Geschwindigkeit des Kolbens
+48ep2w	Wirkungsgrad
+1yh0r3p	Für große Flugzeuge verlangen die Regeln, dass kein einzelner Fehler zu einer Katastrophe führt und dass eine Katastrophe äußerst unwahrscheinlich ist. Das wird meist als weniger als einmal in einer Milliarde Flugstunden verstanden. 1989 zerbrach ein Triebwerk eines Verkehrsflugzeugs, und die Teile durchtrennten die Leitungen aller drei Ölsysteme. Die Crew steuerte mit dem Schub der beiden anderen Triebwerke, und mehr als die Hälfte der Menschen an Bord überlebte. Seitdem schützen Konstrukteure die Leitungen noch besser vor einem einzigen Schlag.
+1jti2f6	Rechenbeispiel: ein Kolben mit 60 mm Durchmesser
+vd8vew	Die Fläche ist A = π × 0,03² = 0,00283 m². Der Druck ist 3.000 psi, also 20,7 Millionen Pa.
+mznx0p	F = 20,7 Millionen × 0,00283 = 58.500 N. Das ist das Gewicht von etwa 6 Tonnen.
+14yl2jy	Bei 100 mm pro Sekunde braucht er Q = 0,283 Liter pro Sekunde, also 17 Liter pro Minute.
+10rm43b	Die Leistung ist P = 58.500 × 0,1 = 5.850 W, also etwa 5,8 kW.
+dkts9u	Angenommen, jedes System fällt einmal in 10.000 Stunden aus. Alle drei in derselben Stunde: 1 zu 10.000 × 10.000 × 10.000, also einmal in einer Million mal einer Million Stunden.
+1ob85iv	Ein Kolben, ohne Reibung. Die Werte beginnen beim Rechenbeispiel.
+100rb7w	Druck des Öls
+hlbld0	Durchmesser des Kolbens
+1z0p2fz	Wie weit er sich in einer Sekunde bewegt
+ne6vdr	Kraft des Kolbens
+1xxgo8w	Benötigtes Öl
+2gxjvt	Dafür bräuchte man {n} Menschen, die jeweils mit 300 N drücken.
+kix0iu	FAA: Aviation Maintenance Technician Handbook, Airframe, Band 2, Kapitel 12 (Hydraulic and Pneumatic Power Systems)
+1hjbtc6	drei Systeme, 3.000 psi, kleiner Propeller
+1g7a8ht	US-Regeln für große Flugzeuge, Abschnitt 25.1309
+1m52pe8	kein einzelner Fehler
+1ba3dq4	NTSB: Verlust aller drei Ölsysteme, 1989 (AAR-90/06)
+1qqpfmz	warum die Leitungen geschützt sein müssen
+15tm9kr	SKYbrary: Ram Air Turbine (RAT)
+13t1xdk	der kleine Propeller
+16h0uny	Was drückt die großen Steuerflächen eines Verkehrsflugzeugs?
+ykk4j0	Öl unter hohem Druck.
+1me7rbc	Die Muskeln des Piloten.
+14wjgac	Warme Luft aus der Kabine.
+1eg7qjf	Lange Gummibänder.
+10gd6sh	Der Knüppel öffnet nur ein Ventil. Das Öl macht die schwere Arbeit.
+14ug9wn	Warum teilen die drei Ölsysteme nie ihr Öl?
+s5vh75	Damit ein Leck in einem die anderen nicht leeren kann.
+prm0yx	Weil die Öle verschiedene Farben haben.
+1rrcj99	Um das Flugzeug schwerer zu machen.
+llmuyh	Weil eine Pumpe zu laut ist.
+1xels8l	Jedes hat einen eigenen Tank, eigene Pumpen und Leitungen.
+s9vi5i	Eines von drei Ölsystemen hat ein Leck. Was passiert?
+1wguses	Die beiden anderen bewegen weiter alle Steuerflächen.
+3uodwe	Das Flugzeug kann nur noch geradeaus fliegen.
+xm2v2e	Das Licht in der Kabine geht aus.
+1s5tfbr	Jede wichtige Fläche ist mit mindestens zwei Systemen verbunden.
+jscjxg	Was dreht den kleinen Propeller, der im Notfall ausklappt?
+xq8idw	Der Fahrtwind.
+1dxohwd	Eine Batterie.
+ct2lb8	Die Piloten, mit einer Kurbel.
+1837s24	Die Haupttriebwerke.
+1t6zoes	Er arbeitet wie ein Windrad und treibt eine Pumpe oder einen Generator an.
+jlsp5t	Warum sind drei Geschwindigkeitssensoren besser als zwei?
+18bdvgp	Liegt einer falsch, zeigen die beiden anderen, welcher es ist.
+1lzwacp	Drei messen schneller als zwei.
+e4wymi	Der dritte ist für die Passagiere.
+1lr4wee	Mit dreien fliegt das Flugzeug schneller.
+z8szgz	Zwei, die sich widersprechen, geben keine Antwort. Bei dreien gewinnt die Mehrheit.
+1l3k7ey	Der Steuerknüppel
+1y2iphn	Pumpe
+uzkjf4	Das Öl drückt den Kolben
+1uy6o9t	Ventil
+1ra9bqc	Hochdruck
+1l9ycw0	Zurück zum Tank
+1azgz9e	Drei Systeme
+xo458m	Wer bewegt was?
+1ea6wij	Gelb ist leer
+hbb3m8	Was geht noch?
+1b0nw32	Leck
+1sd0qxi	Räder ein, aus
+lv9kua	Linkes Triebwerk
+d2mlkx	Rechtes Triebwerk
+1mevlr4	Triebwerk im Heck
+1gngdbq	Batterien
+1ymyd7b	Kleiner Propeller
+fonxan	Bildschirme der Piloten
+f4z5q3	Er klappt von selbst aus
+1omp76y	Normal ist er im Rumpf versteckt
+1wbhd8m	Öldruck
+nu514u	Strom
+cjeywb	Der Wind dreht ihn
+172i203	Drei Sensoren für das Tempo
+pqn0xy	Dieser liegt falsch
+6j7nf8	Computer wählt
+4e3uwr	Zwei sind einig
+zzn0xr	Hydraulik
+nsfnjc	Dinge mit Öl unter hohem Druck bewegen. Pumpen drücken das Öl durch Leitungen zu Kolben, die Steuerflächen, Fahrwerk und Bremsen bewegen.
+1tspqgm	Aktuator
+12bmjfw	Das Teil, das Druck oder Strom in Bewegung umsetzt, zum Beispiel ein Zylinder mit einem Kolben, der das Seitenruder bewegt.
+1nqero6	Redundanz
+1sy7q8d	Von etwas Wichtigem mehr als eins haben, damit die anderen weiterarbeiten, wenn eines ausfällt.
+13pl8xd	Drei Systeme
+abp9km	Gelb ist leer
+27l1wt	Triebwerk im Heck
