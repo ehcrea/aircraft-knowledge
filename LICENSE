@@ -1,4 +1,44 @@
-MIT License
+Aircraft Knowledge
+Copyright (c) 2026 E. Tozlu (ehcrea, https://ehcrea.com)
+
+This repository holds two kinds of work under two licenses.
+
+1. CODE: MIT License
+
+The code that builds and runs the site is licensed under the MIT License,
+whose text is below. This covers the build, test and helper scripts in
+tools/ (except tools/drawings/), sw.js, dc-runtime.js, and the program
+code inside design/project/Main.dc.html and app.js.
+
+2. CONTENT: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+International (CC BY-NC-ND 4.0)
+
+The content is licensed under CC BY-NC-ND 4.0:
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Content means all written text, lessons, glossary entries, quiz questions
+and translations (including tools/i18n/); all drawings, pictures, 3D models
+and icons (including pics/, models/ and icons/), and the drawing scripts in
+tools/drawings/ that produce them; wherever they appear, including inside
+design/project/Main.dc.html, app.js and the built pages.
+
+In short: you may share the content unchanged, for non-commercial
+purposes, if you credit "E. Tozlu, ehcrea.com" and link to the license.
+Selling it, printing it for sale, or publishing changed versions needs
+written permission. Ask at https://ehcrea.com.
+
+Earlier versions of this repository, published before 26 December 2026,
+were released under the MIT License alone, and that license still applies
+to those earlier versions.
+
+3. NOT LICENSED
+
+The names "Aircraft Knowledge" and "ehcrea" and their logos are not licensed
+under either license above.
+
+---------------------------------------------------------------------------
+
+MIT License (for the code)
 
 Copyright (c) 2026 E. Tozlu (ehcrea, https://ehcrea.com)
 
