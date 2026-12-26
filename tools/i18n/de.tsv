@@ -3552,3 +3552,258 @@ bvgc12	Von hinten sieht man, dass der Heckrotor mit etwas Abstand rechts neben d
 j1xpw0	Von hinten ist das grüne Licht rechts und das rote links, dazwischen das weiße oben auf der Seitenflosse.
 10jcru0	gestrichelt: der Kreis der Blattspitzen
 1yv5r3t	Der Code ist Open Source unter der MIT-Lizenz. Die Zeichnungen, Texte und Übersetzungen sind © E. Tozlu und stehen unter CC BY-NC-ND 4.0: Sie dürfen sie unverändert, nicht kommerziell und mit Namensnennung weitergeben. Für gedruckte oder kostenpflichtige Nutzung ist eine Erlaubnis nötig.
+1xmkqaw	Umdrehungen pro Minute
+1o3b1r2	Ein Propeller dreht sich 40-mal pro Sekunde, und das Flugzeug kommt bei jeder Umdrehung {d} m voran. Wie schnell fliegt es?
+zoekmo	Meter pro Umdrehung mal 40 ergibt Meter pro Sekunde, das mal 3,6 ergibt km/h.
+93xxh4	Eine Kontrolle übersieht 1 von 10 vergessenen Stiften. {n} Personen kontrollieren unabhängig voneinander. Wie viele von 1.000 vergessenen Stiften übersehen alle?
+lnhayh	Jede unabhängige Kontrolle lässt nur ein Zehntel durch, also für jede Kontrolle durch 10 teilen.
+qd0930	Rote Bänder, Stifte und Abdeckungen
+1xo10h5	Rot heißt: abnehmen
+1y5d3lg	Ein abgestelltes Flugzeug trägt Abdeckungen, Stopfen und Stifte, die es schützen oder festhalten. An jedem hängt ein langes rotes Band mit der Aufschrift „Remove before flight“: vor dem Flug entfernen. Es flattert im Wind, damit es niemand übersieht. Die Worte sind überall auf der Welt englisch.
+pnkuvz	Stifte im Fahrwerk
+elp22p	Am Boden steckt ein Stahlstift in der Strebe eines Beins, damit das Bein beim Schleppen oder Reparieren nicht versehentlich einklappt. Wird ein Stift vergessen, lassen sich die Räder nach dem Start nicht einfahren, und die Piloten müssen meist umkehren.
+12hd8gx	Kappen auf den Messrohren
+1089m5z	Die Pitotrohre messen die Geschwindigkeit. Insekten nisten gern darin, und auch Staub und Regen können sie verstopfen, deshalb bekommen sie Kappen. Bleibt eine Kappe drauf, kommt keine strömende Luft hinein, und der Fahrtmesser zeigt viel zu wenig oder gar nichts an.
+nscven	Sperren an der Steuerung
+cbusiw	Wind kann Seitenruder und Höhenruder hin und her schlagen und beschädigen. Eine Sperre hält sie fest. Mit der Sperre kann der Pilot beim Start die Nase nicht heben. Darum bewegen Piloten vor dem Start jedes Ruder bis zum Anschlag.
+1nphji0	Abdeckungen, Klötze und Sitzstifte
+dxa67z	Abdeckungen halten Vögel, Blätter und Regen aus den Triebwerken fern. Bremsklötze hindern die Räder am Rollen. In einem Militärjet sichern Stifte den Schleudersitz am Boden, damit ihn niemand versehentlich auslöst.
+1wy0uwx	Alles wieder zählen
+60inuj	Vor dem Flug geht jemand um das Flugzeug herum und nimmt alles ab. Die Stifte werden gezählt und kommen an ihren Platz zurück. Bei vielen Verkehrsflugzeugen hält das Bodenpersonal sie hoch, damit die Piloten sie sehen. Ein leerer Platz auf der Tafel heißt: anhalten und suchen.
+5ofgsq	Druck des Windes
+195dws6	q gleich ein halb mal Rho mal V Quadrat
+iglcjf	Doppelte Windgeschwindigkeit ergibt den vierfachen Druck. Darum kann eine Böe ein Ruder beschädigen, das eine Brise nur bewegt.
+1kuk6mo	Kraft auf eine Ruderfläche
+dt4kxd	F gleich q mal S mal C
+f8w97b	S ist die Größe der Fläche. C ist etwa 1,2, wenn der Wind senkrecht auf eine ebene Platte trifft.
+iogjvq	Drehmoment am Scharnier
+myhqv5	M gleich F mal d
+1pxyibj	d ist der Abstand vom Scharnier zur Mitte der Kraft. Die Sperre muss dieses Drehmoment halten.
+173br99	Geschwindigkeit aus dem Pitotrohr
+rmci14	V gleich Wurzel aus zwei Delta p geteilt durch Rho
+56ew87	Δp ist der Unterschied zwischen dem Druck im Pitotrohr und der ruhenden Luft draußen. Mit einer Kappe bleibt Δp fast null und damit auch die angezeigte Geschwindigkeit.
+4wbqzq	Die Wahrscheinlichkeit, dass alle Kontrollen es übersehen
+vgvjoa	p gleich p eins mal p zwei mal p drei
+e8iner	Das gilt nur, wenn die Kontrollen nicht voneinander abhängen. Verlässt sich einer darauf, dass der andere geschaut hat, ist die zweite Kontrolle wenig wert.
+11lwlpw	Wind- oder Fluggeschwindigkeit
+8pl92c	Kraft
+1000iyd	Größe der Fläche
+1hkfbd9	Kraftbeiwert
+1oz8282	Abstand vom Scharnier
+pt6d3u	Wahrscheinlichkeit, etwas zu übersehen
+vyxeci	Vergessene Abdeckungen und Stifte haben zu echten Zwischenfällen geführt, manche mit großen Verkehrsflugzeugen. Die Ermittler finden danach oft dasselbe: Das Teil war gut zu sehen, aber jeder dachte, jemand anders hätte nachgesehen. Gute Verfahren zählen deshalb alles, schreiben es auf und lassen eine zweite Person getrennt prüfen.
+s4zq1t	Rechenbeispiel: eine Böe an einem abgestellten Schulflugzeug
+1npiepb	Eine Böe von 45 kt sind 23,2 m/s. Auf Meereshöhe ist q = ½ × 1,225 × 23,2² = 328 Pa.
+10zyl1v	Das Seitenruder ist 1,1 m² groß. F = 328 × 1,1 × 1,2 = 433 N, etwa das Gewicht von 44 kg.
+f8bjw4	Die Kraft wirkt 0,25 m hinter dem Scharnier, also M = 433 × 0,25 = 108 N·m.
+i9w4uv	Bei 90 kt wäre alles viermal so groß: 433 N·m.
+qwmuk6	Wind senkrecht auf die Fläche, auf Meereshöhe, mit C = 1,2. Die Kraft wirkt in der Mitte zwischen Scharnier und Kante. Die Werte beginnen beim Rechenbeispiel.
+1lzzbce	Böe
+qa2sby	Tiefe der Fläche, von vorn nach hinten
+1uz14ml	Kraft auf die Fläche
+esb97g	So viel wie das Gewicht von
+bakp7l	Weit mehr, als ein Mensch an der Steuerung halten kann. Das muss die Sperre leisten.
+1s2rawl	Von Hand schwer zu halten. Eine Sperre ist nötig.
+ewaen2	Eine kleine Last, aber sie kann ein freies Ruder trotzdem hin und her schwingen.
+552hlj	ATSB: vergessene Pitotrohr-Kappen an einem Verkehrsflugzeug, 2018 (AO-2018-053)
+1y08fvi	keine Geschwindigkeitsanzeige nach dem Start
+1ihxxip	ATSB: nicht entfernte Fahrwerksstifte, 2021 (AO-2021-026)
+51v561	zwei von fünf Stiften blieben stecken
+1q4m9wi	NTSB: Startversuch mit eingelegter Rudersperre, 2014 (ERA14MA271)
+77e4u7	die Ruderkontrolle wurde nicht gemacht
+xp9a1o	FAA: Pilot’s Handbook of Aeronautical Knowledge, Kapitel 8 (Fluginstrumente, Englisch)
+1q9fdci	verstopfte Pitotrohre
+1mo2scp	Was bedeutet ein rotes Band an einem abgestellten Flugzeug?
+2ormbd	Das vor dem Flug abnehmen.
+sxjqrm	Das Flugzeug ist verkauft.
+t3r206	Die Farbe ist nass.
+xdvq24	Das Flugzeug hat ein Rennen gewonnen.
+awqh9u	Es kennzeichnet Abdeckungen, Stifte und Sperren, die nicht mitfliegen dürfen.
+1r1y5m7	Was macht ein Fahrwerksstift?
+dqaoya	Er verhindert, dass ein Fahrwerksbein am Boden einklappt.
+1cbjbi4	Er hält den Reifen auf dem Rad.
+givsqt	Er blockiert die Bremsen.
+1rthswr	Er befestigt den Sitz am Boden.
+l9oy83	Bleibt er stecken, kann das Bein auch nach dem Start nicht einklappen.
+jks1p7	Was passiert, wenn die Kappen auf den Pitotrohren bleiben?
+15ik6vs	Die Fahrtmesser zeigen viel zu wenig oder nichts an.
+5jzmip	Die Triebwerke gehen aus.
+p4qvu6	Die Räder lassen sich nicht einfahren.
+12pmjqw	Das Funkgerät funktioniert nicht.
+x47il	Die Anzeigen brauchen den Druck der strömenden Luft, und die Kappe hält ihn ab.
+1dkqt6q	Warum bewegen Piloten vor dem Start jedes Ruder bis zum Anschlag?
+1ewtt0x	Um sicher zu sein, dass keine Sperre eingelegt ist und alles frei beweglich ist.
+9gdh9l	Um ihre Arme aufzuwärmen.
+mj7ol8	Um das Bodenpersonal zu grüßen.
+1cjy59g	Mit einer Sperre lässt sich die Nase beim Start nicht heben.
+1yq9dh	Warum werden die Stifte vor einem Flug gezählt?
+1amf763	Damit keiner am Flugzeug bleibt.
+yqtg97	Weil sie aus Gold sind.
+h6sx1i	Um zu wissen, wie viele Räder es gibt.
+1a9g8	Um die Piste auszuwählen.
+1fp7g8c	Ein leerer Platz auf der Tafel zeigt sofort, dass ein Stift fehlt.
+60vlrb	Wie ein Propeller funktioniert
+8tcf9q	Ein Flügel, der sich dreht
+1yctk7h	Schneide ein Propellerblatt durch, und du siehst die Form eines Flügels. Wenn sich das Blatt dreht, erzeugt es ebenfalls Auftrieb, aber dieser zeigt nach vorn. Das ist der Schub. Die Blätter drücken Luft nach hinten, und die Luft drückt das Flugzeug nach vorn.
+18n6g6p	Warum die Blätter verdreht sind
+1v9pxx5	Bei einer Umdrehung legt die Spitze einen viel längeren Weg zurück als der Teil an der Nabe, also ist sie viel schneller. Nach vorn bewegt sich alles gleich schnell. Deshalb trifft jeder Teil des Blattes die Luft aus einer anderen Richtung. Die Verdrehung gibt jedem Teil den richtigen Winkel.
+1nalzof	Kleine und große Bissen
+e34aon	Bei kleiner Steigung stehen die Blätter fast flach zur Drehrichtung und nehmen kleine Bissen Luft, wie im kleinen Gang eines Fahrrads. Das passt zum Start. Bei großer Steigung kommt das Flugzeug mit jeder Umdrehung weiter, wie in einem großen Gang. Das passt zum Reiseflug.
+19qdary	Blätter, die ihren Winkel ändern
+whrfok	Bei vielen Flugzeugen können sich die Blätter in der Nabe drehen. Hier drückt Öl auf einen Kolben, der sie verstellt. Ein Regler (Governor) hält die Drehzahl gleich: Im Steigflug macht er die Steigung kleiner, im Sinkflug größer. Der Pilot wählt die Drehzahl mit einem Hebel.
+mg0gsp	Warum die Nase zur Seite zieht
+1nljjjw	Bei hoher Nase und voller Leistung trifft das Blatt, das nach unten geht, die Luft in einem größeren Winkel als das Blatt, das nach oben geht. Diese Seite zieht also stärker. Vom Sitz aus drehen sich die meisten Propeller im Uhrzeigersinn, deshalb schwenkt die Nase nach links. Der Pilot tritt ins rechte Pedal. Das Drehmoment des Motors und die wirbelnde Luft hinter dem Propeller tragen dazu bei.
+j0norb	Wenn ein Motor ausfällt
+vuo76d	Die Luft dreht den Propeller eines ausgefallenen Motors weiter, wie eine Windmühle. Das erzeugt viel Widerstand und zieht das Flugzeug zu dieser Seite. Deshalb werden die Blätter mit der Kante in die Luft gedreht: die Segelstellung. Der Propeller bleibt stehen und gleitet durch die Luft.
+11kkjom	Geschwindigkeit der Blattspitzen
+3vzocj	V t gleich Pi mal D mal n
+5ifid9	Bei einer Umdrehung läuft die Spitze einmal um einen Kreis mit dem Durchmesser D. n ist die Zahl der Umdrehungen pro Sekunde.
+hgmu0f	Winkel der Bahn eines Blattes
+11g21kv	Phi gleich Arkustangens von V geteilt durch zwei Pi r n
+1xgb8yx	An der Nabe ist r klein, die Bahn ist also steil. An der Spitze ist sie fast flach. Das Blatt ist verdreht, um ihr zu folgen.
+1le1vo2	Fortschrittsgrad
+61nzlg	J gleich V geteilt durch n mal D
+12pjrk9	Wie weit das Flugzeug bei einer Umdrehung kommt, verglichen mit dem Durchmesser. Jeder Blattwinkel arbeitet bei einem bestimmten J am besten.
+evam19	Machzahl der Blattspitzen
+t5a601	M t gleich Wurzel aus V Quadrat plus V t Quadrat, geteilt durch a
+255pg	Die Spitze bewegt sich zugleich vorwärts und im Kreis. Nahe der Schallgeschwindigkeit wird ein Propeller sehr laut und verliert Schub.
+7tu3mw	Schub aus der Motorleistung
+18k90vw	T gleich Eta mal P geteilt durch V
+1m6fuov	Bei gleicher Leistung sinkt der Schub, je schneller das Flugzeug wird. Darum ziehen Propeller bei niedriger Geschwindigkeit am besten.
+10fmmj3	Durchmesser des Propellers
+15fwt64	Umdrehungen pro Sekunde
+1au8a4p	Winkel der Bahn
+l2hva2	Abstand von der Mitte
+1iu48tp	Propellerwirkungsgrad
+1lkna9u	Motorleistung
+uvvhx3	Der Blattwinkel ist etwas größer als der Winkel der Bahn. Der Unterschied ist der Anstellwinkel, nur wenige Grad, wie bei einem Flügel. Ein fester Propeller hat nur bei einer Geschwindigkeit den richtigen Winkel. Ein Verstellpropeller bleibt über einen weiten Bereich nahe am besten Wert, bis etwa 85 % Wirkungsgrad.
+1u4pvzo	Rechenbeispiel: ein kleines Schulflugzeug bei 110 kt
+1u04qe7	D = 1,9 m, 2.400 Umdrehungen pro Minute, also n = 40 pro Sekunde. V = 110 kt = 56,6 m/s.
+133pqmh	V_t = π × 1,9 × 40 = 239 m/s oder 860 km/h.
+wfc0x3	φ an der Spitze = arctan(56,6 ÷ 239) = 13,3°. Auf halber Blattlänge ist er arctan(56,6 ÷ 119) = 25,4°.
+1a2u6mn	J = 56,6 ÷ (40 × 1,9) = 0,74, das Flugzeug kommt also pro Umdrehung 1,41 m voran.
+4z5nd7	M_t = √(56,6² + 239²) ÷ 340 = 0,72.
+yp87qn	T = 0,8 × 80.000 ÷ 56,6 = 1.130 N bei 80 kW Leistung.
+ft65kh	Auf Meereshöhe in der Standardatmosphäre. Die Werte beginnen beim Rechenbeispiel.
+1yy5220	Umdrehungen pro Minute
+lxg58c	Bahnwinkel an der Spitze
+oxjzzx	Bahnwinkel auf halber Länge
+1trujuh	Vorwärts pro Umdrehung
+ahveb8	Fortschrittsgrad J
+1nyozsq	Die Spitzen wären schneller als der Schall: sehr laut und mit viel weniger Schub.
+1xr7hnr	Die Spitzen sind nahe an der Schallgeschwindigkeit. Ein größerer Propeller muss sich langsamer drehen.
+1jh2v40	Die Spitzen bleiben deutlich unter der Schallgeschwindigkeit.
+11bhltf	FAA: Pilot’s Handbook of Aeronautical Knowledge, Kapitel 5 (Aerodynamik, Englisch)
+1uwa0zl	Verdrehung, Drehmoment und P-Faktor
+osqzvv	FAA: Pilot’s Handbook of Aeronautical Knowledge, Kapitel 7 (Flugzeugsysteme, Englisch)
+uadhpi	feste und Constant-Speed-Propeller
+1ckpyg	FAA: Aviation Maintenance Technician Handbook, Kapitel 7 (Propeller, Englisch)
+1s5kvvu	die Nabe, der Regler und die Segelstellung
+sq5byt	NASA: Schub eines Propellers (Englisch)
+1ir7gbq	Schub aus der Änderung der Luftgeschwindigkeit
+1tt1lr1	SKYbrary: P-Faktor
+1man122	der ungleiche Zug
+1fjwj9q	Womit ist ein Propellerblatt am ehesten zu vergleichen?
+1fz1qb3	Mit einem kleinen Flügel, dessen Auftrieb nach vorn zeigt.
+1y00hmk	Mit einer Schraube, die sich in die Luft bohrt.
+16mmvpf	Mit einem Ruder, das auf die Luft schlägt.
+bvln8z	Mit einem Lüfter, der den Motor kühlt.
+ger3gk	Schneidet man ein Blatt durch, sieht man dieselbe Form wie bei einem Flügel.
+dgic44	Warum ist ein Propellerblatt verdreht?
+13xgwjg	Die Spitze ist viel schneller als der Teil an der Nabe.
+n03ap	Damit es stabiler wird.
+13a3r7a	Damit es leichter wird.
+lahmgv	Es verbiegt sich im Flug so.
+1esm337	Jeder Teil trifft die Luft aus einer anderen Richtung und braucht deshalb seinen eigenen Winkel.
+1obdizx	Welche Steigung ist für den Start am besten?
+1crucq5	Eine kleine Steigung: kleine Bissen Luft.
+pipj0z	Eine große Steigung: große Bissen Luft.
+q44rva	Blätter in Segelstellung.
+k7yi3p	Es macht keinen Unterschied.
+1ypg92w	Das ist wie der kleine Gang eines Fahrrads: Der Motor kann bei niedriger Geschwindigkeit schnell drehen.
+6tzos2	Was macht der Regler eines Propellers?
+15jnz28	Er ändert den Blattwinkel, um die Drehzahl gleich zu halten.
+1i0v8xh	Er steuert das Flugzeug.
+s1tl8e	Er startet den Motor.
+tucgnx	Er kühlt das Öl.
+cpuonq	Im Steigflug macht er die Steigung kleiner, im Sinkflug größer.
+t4qu1f	Warum bringt man die Blätter eines ausgefallenen Motors in Segelstellung?
+xdxkqu	Damit sie mit wenig Widerstand durch die Luft gleiten.
+nevh3w	Damit der Motor schneller anspringt.
+1p4s7ho	Um sie warm zu halten.
+19ilww	Ein Propeller, den die Luft dreht, erzeugt auf dieser Seite viel Widerstand.
+r5t9vx	Ein rotes Band
+12ng1bz	„Remove before flight“:
+1w0dwa0	vor dem Flug abnehmen
+c819gq	Rudersperre
+1k9c74i	Pitotkappe
+10jhsoq	Motorstopfen
+sgkhue	Bremsklötze
+az5rxq	Am Boden: Stift steckt
+1obb3gy	Das Bein kann nicht einklappen
+1l20ify	In der Luft: Stift entfernt
+yiyle9	Das Bein klappt ein
+3fl9dd	Fahrwerksstift
+1vcrdgn	Kappe vergessen: keine Luft kommt hinein
+12xsy08	Kappe ab: Die Luft drückt hinein
+103ogpd	Kein Tempo
+16659cq	Richtiges Tempo
+1ng3bdh	Hält Insekten, Staub und Regen ab
+15l1owj	Ohne Sperre: Der Wind schlägt zu
+143j7ow	Gesperrt: Es bleibt still
+rvdkj6	Sperre ab: alles bewegen
+ekqf4w	Steuer ziehen: Höhenruder geht hoch
+1enlnp8	Triebwerksabdeckung
+1ntpqbh	Vor dem Anlassen abnehmen
+kmct67	Klötze halten das Rad
+1rr4w7u	Der Stift sperrt den Griff
+595hb4	Ein Platz für jeden Stift
+jnm8ar	Den Piloten gezeigt
+1t0v71m	Alle sechs zurück: bereit
+111xvlc	Die Luft wird nach hinten gedrückt
+6b4bef	Ein Blatt, durchgeschnitten
+hjdsfe	Auftrieb, nach vorn
+ys0nza	Drehung
+hqu05	Vorwärts 204 km/h, 2.400 Umdrehungen pro Minute
+18qs7e3	An der Nabe
+17pyed4	Mitte
+87kg8a	Spitze
+1ype4yi	215 km/h rundum
+1jv6gxr	430 km/h rundum
+c88spk	860 km/h rundum
+t41quf	Wie weit jeder Teil in gleicher Zeit kommt
+fwaxz7	Kleine Steigung: für den Start
+1dgh51o	Beide Propeller drehen gleich schnell
+d6rjs2	Große Steigung: für den Reiseflug
+e3zulb	Kleiner Winkel
+1y4n33b	Großer Winkel
+12qg05e	Eine Umdrehung
+ou5gcg	Öl vom Motor
+1wh7qua	Kolben und Feder
+15m6lt5	Die Blätter drehen in der Nabe
+1p7bl2s	Drehzahl: gleich
+528zm0	Steigen: kleinere Steigung
+1nyr9gk	Sinken: größere Steigung
+56riu1	Nase nach links
+1c7s1ma	Abwärts: ein größerer Bissen
+98m3fa	Vom Sitz aus gesehen
+fh5dtt	Rechtes Pedal: wieder gerade
+19kku2u	Am stärksten langsam bei voller Leistung
+4m2uei	Dreht im Wind: viel Widerstand
+1i5gmh7	Segelstellung: wenig Widerstand
+f2mzo0	Der linke Motor steht
+11ws45c	Constant-Speed-Propeller
+1cp7hfh	Ein Propeller, dessen Blätter ihren Winkel selbst ändern, damit der Motor bei der Drehzahl bleibt, die der Pilot gewählt hat.
+1wd0fm9	P-Faktor
+1qyvla7	Der ungleiche Zug eines Propellers bei hoher Nase: Das Blatt, das nach unten geht, trifft die Luft in einem größeren Winkel und zieht stärker als das Blatt, das nach oben geht, deshalb schwenkt die Nase zur Seite.
+102h48b	Windmilling (Mitdrehen im Fahrtwind)
+atbrg5	Wenn die vorbeiströmende Luft den Propeller oder Fan eines ausgefallenen Triebwerks dreht, wie eine Windmühle. Das erzeugt viel Widerstand.
+j4dzee	Remove before flight (vor dem Flug entfernen)
+1vndelh	Die Worte auf den roten Bändern von Abdeckungen, Stiften und Sperren, die vor dem Flug abgenommen werden müssen.
+52krdw	Ein Stahlstift, der am Boden durch ein Fahrwerksbein gesteckt wird, damit das Bein nicht versehentlich einklappt.
+3xhlxh	Rudersperre (Gust Lock)
+18lxx53	Eine Sperre, die Seitenruder, Höhenruder oder Querruder eines abgestellten Flugzeugs festhält, damit der Wind sie nicht hin und her schlägt.
+1yi9s6y	Klötze vor und hinter einem Rad, die verhindern, dass ein abgestelltes Flugzeug wegrollt.
+4mz42u	Vorwärts: überall 204 km/h
+1pv2lvd	Die Maschine
+1jbf8vb	Luft, Wetter und hohe Geschwindigkeit

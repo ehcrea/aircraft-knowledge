@@ -3552,3 +3552,258 @@ bvgc12	Arkadan bakınca kuyruk rotorunun dikey stabilizenin sağında, ondan bir
 j1xpw0	Arkadan bakınca yeşil ışık sağda, kırmızı ışık solda, beyaz ışık ise ikisinin arasında, dikey stabilizenin tepesindedir.
 10jcru0	kesikli: pala uçlarının taradığı daire
 1yv5r3t	Kod, MIT Lisansı ile açık kaynaklıdır. Çizimler, metinler ve çeviriler © E. Tozlu'ya aittir ve CC BY-NC-ND 4.0 ile paylaşılır: kaynak gösterilerek, değiştirilmeden ve ticari olmayan amaçlarla paylaşılabilir. Basılı veya ücretli kullanım için izin gerekir.
+1xmkqaw	devir/dakika
+1o3b1r2	Bir pervane saniyede 40 kez dönüyor ve uçak her dönüşte {d} m ilerliyor. Uçak ne kadar hızlı uçuyor?
+zoekmo	Bir dönüşteki metreyi 40 ile çarparsan saniyedeki metreyi, sonra 3,6 ile çarparsan km/sa değerini bulursun.
+93xxh4	Bir kontrol, unutulan 10 pimden 1’ini gözden kaçırıyor. {n} kişi birbirinden ayrı kontrol ediyor. Unutulan 1.000 pimden kaçı hepsinin gözünden kaçar?
+lnhayh	Her ayrı kontrol yalnızca onda birini kaçırır; yani her kontrol için 10’a böl.
+qd0930	Kırmızı şeritler, pimler ve kılıflar
+1xo10h5	Kırmızı: çıkar demek
+1y5d3lg	Park etmiş bir uçakta onu koruyan ya da hareket etmesini önleyen kılıflar, tapalar ve pimler vardır. Her birinde “Remove before flight”, yani “uçuştan önce çıkar” yazan uzun, kırmızı bir şerit bulunur. Rüzgârda dalgalanır, böylece kimse gözden kaçırmaz. Yazı bütün dünyada İngilizcedir.
+pnkuvz	İniş takımındaki pimler
+elp22p	Yerde, bacağın destek koluna çelik bir pim takılır; böylece uçak çekilirken ya da onarılırken bacak yanlışlıkla katlanamaz. Bir pim unutulursa tekerlekler kalkıştan sonra toplanmaz ve pilotlar genellikle geri dönmek zorunda kalır.
+12hd8gx	Hız tüplerindeki kılıflar
+1089m5z	Pitot tüpleri hızı ölçer. Böcekler içlerine yuva yapmayı sever; toz ve yağmur da onları tıkayabilir, bu yüzden kılıf takılır. Bir kılıf takılı kalırsa akan hava içeri giremez ve hız göstergesi çok düşük bir değer gösterir ya da hiçbir şey göstermez.
+nscven	Kumandalardaki kilitler
+cbusiw	Rüzgâr, istikamet dümenini ve irtifa dümenini bir o yana bir bu yana çarpıp kırabilir. Bir kilit onları sabit tutar. Kilit takılıyken pilot kalkışta burnu kaldıramaz. Pilotlar bu yüzden kalkmadan önce her kumandayı sonuna kadar hareket ettirir.
+1nphji0	Kapaklar, takozlar ve koltuk pimleri
+dxa67z	Kapaklar kuşların, yaprakların ve yağmurun motorlara girmesini önler. Takozlar tekerleklerin yuvarlanmasını engeller. Askeri bir jette pimler, fırlatma koltuğunu yerde güvenli tutar; böylece kimse onu yanlışlıkla çalıştıramaz.
+1wy0uwx	Hepsini saymak
+60inuj	Uçuştan önce biri uçağın etrafında yürür ve hepsini çıkarır. Pimler sayılır ve kendi yerlerine konur. Birçok yolcu uçağında yer ekibi onları pilotların görmesi için havaya kaldırır. Panoda boş kalan bir yer şu demektir: dur ve onu ara.
+5ofgsq	Rüzgârın basıncı
+195dws6	q eşittir bir bölü iki çarpı ro çarpı V kare
+iglcjf	Rüzgâr hızı iki katına çıkınca basınç dört katına çıkar. Hafif bir esintinin yalnızca oynattığı bir yüzeyi sert bir rüzgârın kırabilmesi bu yüzdendir.
+1kuk6mo	Kumanda yüzeyindeki kuvvet
+dt4kxd	F eşittir q çarpı S çarpı C
+f8w97b	S yüzeyin alanıdır. Rüzgâr düz bir levhaya dik çarptığında C yaklaşık 1,2’dir.
+iogjvq	Menteşedeki döndürme kuvveti
+myhqv5	M eşittir F çarpı d
+1pxyibj	d, menteşeden kuvvetin ortasına olan uzaklıktır. Kilit bu döndürme kuvvetine dayanmalıdır.
+173br99	Pitot tüpünden hız
+rmci14	V eşittir karekök içinde iki delta p bölü ro
+56ew87	Δp, pitot tüpündeki basınç ile dışarıdaki durgun havanın basıncı arasındaki farktır. Kılıf takılıyken Δp sıfıra yakın kalır; gösterilen hız da öyle.
+4wbqzq	Bütün kontrollerin gözden kaçırma olasılığı
+vgvjoa	p eşittir p bir çarpı p iki çarpı p üç
+e8iner	Bu yalnızca kontroller birbirine bağlı değilse geçerlidir. Biri, diğerinin baktığına güvenirse ikinci kontrolün pek değeri kalmaz.
+11lwlpw	Rüzgâr hızı ya da hava hızı
+8pl92c	Kuvvet
+1000iyd	Yüzeyin alanı
+1hkfbd9	Kuvvet katsayısı
+1oz8282	Menteşeden uzaklık
+pt6d3u	Bir şeyi gözden kaçırma olasılığı
+vyxeci	Unutulan kılıflar ve pimler, bazıları büyük yolcu uçaklarında olmak üzere gerçek olaylara yol açtı. Araştırmacılar sonradan çoğu zaman aynı şeyi görür: unutulan parça kolayca görülebiliyordu, ama herkes bir başkasının kontrol ettiğini sanmıştı. Bu yüzden iyi yöntemlerde parçalar sayılır, yazılır ve ikinci bir kişi ayrıca bakar.
+s4zq1t	Çözümlü örnek: park etmiş bir eğitim uçağında sert rüzgâr
+1npiepb	45 kt’lık ani bir rüzgâr 23,2 m/s eder. Deniz seviyesinde q = ½ × 1,225 × 23,2² = 328 Pa.
+10zyl1v	İstikamet dümeninin alanı 1,1 m². F = 328 × 1,1 × 1,2 = 433 N; bu, yaklaşık 44 kg’ın ağırlığıdır.
+f8bjw4	Kuvvet menteşenin 0,25 m arkasında etki eder; yani M = 433 × 0,25 = 108 N·m.
+i9w4uv	90 kt’ta bunların hepsi dört kat büyük olurdu: 433 N·m.
+qwmuk6	Deniz seviyesinde, yüzeye dik esen rüzgâr; C = 1,2. Kuvvet, menteşe ile kenarın ortasında etki eder. Değerler çözümlü örnekle başlar.
+1lzzbce	Ani rüzgâr
+qa2sby	Yüzeyin önden arkaya uzunluğu
+1uz14ml	Yüzeydeki kuvvet
+esb97g	Şu ağırlığa eşit
+bakp7l	Bir insanın kumandalarla tutabileceğinden çok fazla. Bunu kilit yapmalıdır.
+1s2rawl	Elle tutmak zordur. Kilit gerekir.
+ewaen2	Hafif bir yük, ama serbest bir yüzeyi yine de ileri geri sallayabilir.
+552hlj	ATSB: bir yolcu uçağında takılı kalan pitot kılıfları, 2018 (AO-2018-053)
+1y08fvi	kalkıştan sonra hız göstergesi yok
+1ihxxip	ATSB: çıkarılmayan iniş takımı pimleri, 2021 (AO-2021-026)
+51v561	beş pimden ikisi takılı kaldı
+1q4m9wi	NTSB: kumanda kilidi takılıyken kalkış denemesi, 2014 (ERA14MA271)
+77e4u7	kumanda kontrolü yapılmamıştı
+xp9a1o	FAA: Pilot’s Handbook of Aeronautical Knowledge, bölüm 8 (uçuş göstergeleri, İngilizce)
+1q9fdci	tıkanan pitot tüpleri
+1mo2scp	Park etmiş bir uçaktaki kırmızı şerit ne anlama gelir?
+2ormbd	Bunu uçuştan önce çıkar.
+sxjqrm	Uçak satılmıştır.
+t3r206	Boya yaştır.
+xdvq24	Uçak bir yarış kazanmıştır.
+awqh9u	Uçuşta takılı kalmaması gereken kılıfları, pimleri ve kilitleri işaretler.
+1r1y5m7	İniş takımı pimi ne işe yarar?
+dqaoya	İniş takımı bacağının yerde katlanmasını önler.
+1cbjbi4	Lastiği tekerlekte tutar.
+givsqt	Frenleri kilitler.
+1rthswr	Koltuğu zemine sabitler.
+l9oy83	Takılı kalırsa bacak kalkıştan sonra da katlanamaz.
+jks1p7	Kılıflar pitot tüplerinde kalırsa ne olur?
+15ik6vs	Hız göstergeleri çok düşük bir değer gösterir ya da hiçbir şey göstermez.
+5jzmip	Motorlar durur.
+p4qvu6	Tekerlekler toplanmaz.
+12pmjqw	Telsiz çalışmaz.
+x47il	Göstergelere akan havanın basıncı gerekir ve kılıf onu dışarıda tutar.
+1dkqt6q	Pilotlar kalkıştan önce neden her kumandayı sonuna kadar hareket ettirir?
+1ewtt0x	Hiçbir kilidin takılı kalmadığından ve bütün kumandaların serbest olduğundan emin olmak için.
+9gdh9l	Kollarını ısıtmak için.
+mj7ol8	Yer ekibini selamlamak için.
+1cjy59g	Kilit takılıyken kalkışta burun kaldırılamaz.
+1yq9dh	Pimler uçuştan önce neden sayılır?
+1amf763	Uçakta hiçbiri kalmasın diye.
+yqtg97	Altından yapıldıkları için.
+h6sx1i	Kaç tekerlek olduğunu bilmek için.
+1a9g8	Pisti seçmek için.
+1fp7g8c	Panodaki boş bir yer, bir pimin eksik olduğunu hemen gösterir.
+60vlrb	Pervane nasıl çalışır
+8tcf9q	Dönen bir kanat
+1yctk7h	Bir pervane palasını enine kesersen kanat şeklini görürsün. Pala dönerken o da kaldırma kuvveti üretir, ama bu kuvvet öne doğrudur. İtme kuvveti işte budur. Palalar havayı geriye iter, hava da uçağı öne iter.
+18n6g6p	Palalar neden burulmuştur
+1v9pxx5	Bir dönüşte pala ucu, göbeğe yakın kısımdan çok daha uzun bir yol gider, yani çok daha hızlıdır. Uçağın ileri hızı ise her yerde aynıdır. Bu yüzden palanın her kısmı havayla farklı bir yönden karşılaşır. Burulma her kısma doğru açıyı verir.
+1nalzof	Küçük ve büyük lokmalar
+e34aon	İnce hatvede palalar dönüş yönüne neredeyse yatıktır ve bisikletin düşük vitesi gibi havadan küçük lokmalar alır. Bu kalkışa uygundur. Kaba hatvede uçak, yüksek viteste olduğu gibi her dönüşte daha uzağa gider. Bu da seyre uygundur.
+19qdary	Açısını değiştiren palalar
+whrfok	Birçok uçakta palalar göbekte dönebilir. Burada yağ, palaları çeviren bir pistonu iter. Regülatör (governor) devir sayısını sabit tutar: uçak tırmanırken hatveyi inceltir, dalışta kabalaştırır. Pilot devri bir kolla seçer.
+mg0gsp	Burun neden bir yana kayar
+1nljjjw	Burun yukarıda ve motor tam güçteyken aşağı inen pala, havayla yukarı çıkan paladan daha büyük bir açıyla karşılaşır; bu yüzden o taraf daha güçlü çeker. Koltuktan bakınca çoğu pervane saat yönünde döner ve burun sola kayar. Pilot sağ pedala basar. Motorun döndürme kuvveti ve pervanenin arkasında dönerek akan hava da buna katkıda bulunur.
+j0norb	Bir motor durduğunda
+vuo76d	Hava, duran motorun pervanesini yel değirmeni gibi döndürmeye devam eder. Bu çok sürükleme yaratır ve uçağı o yana çeker. Bu yüzden palalar havaya kenarları gelecek şekilde çevrilir; buna palaları rüzgâra verme (feathering) denir. Pervane durur ve havanın içinden kayıp geçer.
+11kkjom	Pala uçlarının hızı
+3vzocj	V t eşittir pi çarpı D çarpı n
+5ifid9	Bir dönüşte uç, çapı D olan bir dairenin çevresini bir kez dolaşır. n, saniyedeki dönüş sayısıdır.
+hgmu0f	Palanın yolunun açısı
+11g21kv	fi eşittir arktanjant V bölü iki pi r n
+1xgb8yx	Göbeğe yakın yerde r küçüktür, bu yüzden yol diktir. Uçta neredeyse yataydır. Pala buna uymak için burulmuştur.
+1le1vo2	İlerleme oranı
+61nzlg	J eşittir V bölü n çarpı D
+12pjrk9	Uçağın bir dönüşte gittiği yolun çapa oranı. Her pala açısı, J’nin tek bir değerinde en iyi çalışır.
+evam19	Pala uçlarının Mach sayısı
+t5a601	M t eşittir karekök içinde V kare artı V t kare, bölü a
+255pg	Uç aynı anda hem ileri hem çember üzerinde gider. Ses hızına yaklaşınca pervane çok gürültülü olur ve itme kuvveti azalır.
+7tu3mw	Motor gücünden itme kuvveti
+18k90vw	T eşittir eta çarpı P bölü V
+1m6fuov	Aynı güçle, uçak hızlandıkça itme kuvveti azalır. Pervaneler bu yüzden en iyi düşük hızda çeker.
+10fmmj3	Pervanenin çapı
+15fwt64	Saniyedeki dönüş sayısı
+1au8a4p	Yolun açısı
+l2hva2	Merkezden uzaklık
+1iu48tp	Pervane verimi
+1lkna9u	Motor gücü
+uvvhx3	Pala açısı, yolun açısından biraz büyüktür. Aradaki fark hücum açısıdır; kanattaki gibi yalnızca birkaç derecedir. Sabit bir pervanenin açısı yalnızca tek bir hızda doğrudur. Açısını değiştiren bir pervane ise geniş bir hız aralığında en iyi değere yakın kalır; verimi yaklaşık %85’e kadar çıkar.
+1u4pvzo	Çözümlü örnek: 110 kt’ta küçük bir eğitim uçağı
+1u04qe7	D = 1,9 m, dakikada 2.400 devir, yani n saniyede 40. V = 110 kt = 56,6 m/s.
+133pqmh	V_t = π × 1,9 × 40 = 239 m/s, yani 860 km/sa.
+wfc0x3	Uçta φ = arctan(56,6 ÷ 239) = 13,3°. Palanın yarısında arctan(56,6 ÷ 119) = 25,4°.
+1a2u6mn	J = 56,6 ÷ (40 × 1,9) = 0,74; yani uçak her dönüşte 1,41 m ilerler.
+4z5nd7	M_t = √(56,6² + 239²) ÷ 340 = 0,72.
+yp87qn	80 kW güçle T = 0,8 × 80.000 ÷ 56,6 = 1.130 N.
+ft65kh	Standart atmosferde, deniz seviyesinde. Değerler çözümlü örnekle başlar.
+1yy5220	Dakikadaki devir
+lxg58c	Uçta yolun açısı
+oxjzzx	Yarı yolda yolun açısı
+1trujuh	Bir dönüşte ilerleme
+ahveb8	İlerleme oranı J
+1nyozsq	Uçlar sesten hızlı olurdu: çok gürültülü ve itme kuvveti çok daha az.
+1xr7hnr	Uçlar ses hızına yakın. Daha büyük bir pervane daha yavaş dönmelidir.
+1jh2v40	Uçlar ses hızının epey altında kalır.
+11bhltf	FAA: Pilot’s Handbook of Aeronautical Knowledge, bölüm 5 (uçuş aerodinamiği, İngilizce)
+1uwa0zl	burulma, tork ve P faktörü
+osqzvv	FAA: Pilot’s Handbook of Aeronautical Knowledge, bölüm 7 (uçak sistemleri, İngilizce)
+uadhpi	sabit ve sabit devirli pervaneler
+1ckpyg	FAA: Aviation Maintenance Technician Handbook, bölüm 7 (pervaneler, İngilizce)
+1s5kvvu	göbek, regülatör ve palaları rüzgâra verme
+sq5byt	NASA: Pervanenin itme kuvveti (İngilizce)
+1ir7gbq	hava hızındaki değişimden itme kuvveti
+1tt1lr1	SKYbrary: P faktörü
+1man122	eşit olmayan çekiş
+1fjwj9q	Pervane palası en çok neye benzer?
+1fz1qb3	Kaldırma kuvveti öne doğru olan küçük bir kanada.
+1y00hmk	Havayı delen bir vidaya.
+16mmvpf	Havaya vuran bir küreğe.
+bvln8z	Motoru soğutan bir vantilatöre.
+ger3gk	Bir palayı kesersen kanatla aynı şekli görürsün.
+dgic44	Pervane palası neden burulmuştur?
+13xgwjg	Uç, göbeğe yakın kısımdan çok daha hızlı gider.
+n03ap	Daha sağlam olsun diye.
+13a3r7a	Daha hafif olsun diye.
+lahmgv	Uçuşta öyle bükülür.
+1esm337	Her kısım havayla farklı bir yönden karşılaşır; bu yüzden her kısma kendi açısı gerekir.
+1obdizx	Kalkış için hangi hatve en iyisidir?
+1crucq5	İnce hatve: havadan küçük lokmalar.
+pipj0z	Kaba hatve: havadan büyük lokmalar.
+q44rva	Rüzgâra verilmiş palalar.
+k7yi3p	Hiç fark etmez.
+1ypg92w	Bisikletin düşük vitesi gibidir: motor düşük hızda hızlı dönebilir.
+6tzos2	Pervanenin regülatörü ne yapar?
+15jnz28	Devir sayısını sabit tutmak için pala açısını değiştirir.
+1i0v8xh	Uçağa yön verir.
+s1tl8e	Motoru çalıştırır.
+tucgnx	Yağı soğutur.
+cpuonq	Tırmanışta hatveyi inceltir, dalışta kabalaştırır.
+t4qu1f	Duran bir motorun palaları neden rüzgâra verilir?
+xdxkqu	Havanın içinden az sürüklemeyle geçsinler diye.
+nevh3w	Motor daha hızlı çalışsın diye.
+1p4s7ho	Sıcak kalsınlar diye.
+19ilww	Havanın döndürdüğü bir pervane o tarafta çok sürükleme yaratır.
+r5t9vx	Kırmızı şerit
+12ng1bz	“Remove before flight”:
+1w0dwa0	uçmadan önce bunu çıkar
+c819gq	Dümen kilidi
+1k9c74i	Pitot kılıfı
+10jhsoq	Motor tapaları
+sgkhue	Takozlar
+az5rxq	Yerde: pim takılı
+1obb3gy	Bacak katlanamaz
+1l20ify	Havada: pim çıkarılmış
+yiyle9	Bacak toplanır
+3fl9dd	İniş takımı pimi
+1vcrdgn	Kılıf unutulmuş: içeri hava girmez
+12xsy08	Kılıf çıkarılmış: hava içeri basar
+103ogpd	Hız yok
+16659cq	Doğru hız
+1ng3bdh	Böcek, toz ve yağmur giremez
+15l1owj	Kilit yok: rüzgâr çarpar
+143j7ow	Kilitli: kıpırdamaz
+rvdkj6	Kilit çıktı: hepsini oynat
+ekqf4w	Lövyeyi çek: irtifa dümeni kalkar
+1enlnp8	Motor kapağı
+1ntpqbh	Motor çalışmadan önce çıkar
+kmct67	Takozlar tekerleği tutar
+1rr4w7u	Pim kolu kilitler
+595hb4	Her pimin bir yeri var
+jnm8ar	Pilotlara gösterilir
+1t0v71m	Altısı da yerinde: hazır
+111xvlc	Hava geriye itilir
+6b4bef	Kesilmiş bir pala
+hjdsfe	Öne kaldırma
+ys0nza	Dönüş
+hqu05	İleri hız 204 km/sa, dakikada 2.400 devir
+18qs7e3	Göbeğe yakın
+17pyed4	Orta
+87kg8a	Uç
+1ype4yi	dönüş 215 km/sa
+1jv6gxr	dönüş 430 km/sa
+c88spk	dönüş 860 km/sa
+t41quf	Aynı sürede her kısmın gittiği yol
+fwaxz7	İnce hatve: kalkış için
+1dgh51o	İki pervane de aynı hızda döner
+d6rjs2	Kaba hatve: seyir için
+e3zulb	Küçük açı
+1y4n33b	Büyük açı
+12qg05e	Bir dönüş
+ou5gcg	Motordan gelen yağ
+1wh7qua	Piston ve yay
+15m6lt5	Palalar göbekte döner
+1p7bl2s	Devir sayısı: sabit
+528zm0	Tırmanış: ince hatve
+1nyr9gk	Dalış: kaba hatve
+56riu1	Burun sola
+1c7s1ma	Aşağı inen: daha büyük lokma
+98m3fa	Koltuktan bakış
+fh5dtt	Sağ pedal: yine düz
+19kku2u	En çok düşük hızda, tam güçte
+4m2uei	Rüzgârla dönüyor: çok sürükleme
+1i5gmh7	Rüzgâra verilmiş: az sürükleme
+f2mzo0	Sol motor durdu
+11ws45c	Sabit devirli pervane
+1cp7hfh	Motorun pilotun seçtiği devirde dönmeye devam etmesi için pala açısını kendi kendine değiştiren pervane.
+1wd0fm9	P faktörü
+1qyvla7	Burun yukarıdayken pervanenin eşit olmayan çekişi: aşağı inen pala havayla daha büyük bir açıyla karşılaşır ve yukarı çıkan paladan daha güçlü çeker, bu yüzden burun bir yana kayar.
+102h48b	Pervanenin rüzgârla dönmesi (windmilling)
+atbrg5	Geçen havanın, duran bir motorun pervanesini ya da fanını yel değirmeni gibi döndürmesi. Çok sürükleme yaratır.
+j4dzee	Remove before flight (uçuştan önce çıkar)
+1vndelh	Uçak uçmadan önce çıkarılması gereken kılıfların, pimlerin ve kilitlerin kırmızı şeritlerindeki yazı.
+52krdw	Bacak yanlışlıkla katlanmasın diye yerde iniş takımı bacağına takılan çelik pim.
+3xhlxh	Kumanda kilidi
+18lxx53	Rüzgâr çarpmasın diye park etmiş bir uçağın istikamet dümenini, irtifa dümenini ya da kanatçıklarını sabit tutan kilit.
+1yi9s6y	Park etmiş bir uçağın yuvarlanmasını önlemek için tekerleğin önüne ve arkasına konan bloklar.
+4mz42u	İleri hız: her yerde 204 km/sa
+1pv2lvd	Makine
+1jbf8vb	Hava koşulları ve yüksek hız
