@@ -274,7 +274,7 @@ DEEP = r"""{
         ['p = p₁ p₂ p₃', t('The chance that all three fail'), t('p equals p one times p two times p three'),
           t('This holds only if nothing can hit all three at once. That is why the pipes are kept apart.')]],
       sym: [['p', t('Pressure, or the chance of a failure'), t('Pa or –')], ['A', t('Area'), 'm²'], ['F', t('Force'), 'N'], ['Q', t('Flow of oil'), 'm³/s'], ['v', t('Speed of the piston'), 'm/s'], ['P', t('Power'), 'W'], ['ρ', t('Air density'), 'kg/m³'], ['V', t('Airspeed'), 'm/s'], ['η', t('Efficiency'), '–']],
-      words: t('For large aircraft the rules say that no single failure may lead to a catastrophe, and that a catastrophe must be extremely unlikely. This is usually read as less than once in a billion flight hours. In 1989 an engine broke apart on an airliner, and its pieces cut the pipes of all three oil systems. The crew steered with the thrust of the two other engines, and more than half of the people on board survived. Since then, designers take even more care to protect the pipes from a single blow.'),
+      words: t('For large aircraft the rules say that no single failure in a system may lead to a catastrophe, and that a catastrophe must be extremely unlikely. This is usually read as less than once in a billion flight hours. In 1989 an engine broke apart on an airliner, and its pieces cut the pipes of all three oil systems. The crew steered with the thrust of the two other engines, and more than half of the people on board survived. Since then, designers take even more care to protect the pipes from a single blow.'),
       exH: t('Worked example: a piston 60 mm across'),
       ex: [t('The area is A = π × 0.03² = 0.00283 m². The pressure is 3,000 psi, or 20.7 million Pa.'),
         t('F = 20.7 million × 0.00283 = 58,500 N. That is the weight of about 6 tonnes.'),
@@ -290,7 +290,8 @@ DEEP = r"""{
             say: tf('It would take {n} people, each pushing with 300 N.', { n: U.nf(r.f / 300) }) }; } },
       src: [[t('FAA: Aviation Maintenance Technician Handbook, Airframe, volume 2, chapter 12 (Hydraulic and Pneumatic Power Systems)'), 'https://www.faa.gov/sites/faa.gov/files/2022-06/amt_airframe_hb_vol_2.pdf', t('three systems, 3,000 psi, small propeller')],
         [t('US rules for large aircraft, section 25.1309'), 'https://www.ecfr.gov/current/title-14/section-25.1309', t('no single failure')],
-        [t('NTSB: loss of all three oil systems, 1989 (AAR-90/06)'), 'https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR9006.pdf', t('why the pipes must be protected')],
+        [t('FAA: System Design and Analysis (AC 25.1309-1B)'), 'https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_25.1309-1B.pdf', t('once in a billion flight hours')],
+        [t('NTSB: loss of all three oil systems, 1989 (AAR-90/06)'), 'https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR-90-06.pdf', t('why the pipes must be protected')],
         [t('SKYbrary: Ram Air Turbine (RAT)'), 'https://skybrary.aero/articles/ram-air-turbine-rat', t('the small propeller')]] }"""
 
 QUIZ = r"""[

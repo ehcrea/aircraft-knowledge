@@ -754,7 +754,7 @@ v3bo4e	Pa or –
 lb2pvn	Speed of the piston
 1jamndy	Power
 48ep2w	Efficiency
-1yh0r3p	For large aircraft the rules say that no single failure may lead to a catastrophe, and that a catastrophe must be extremely unlikely. This is usually read as less than once in a billion flight hours. In 1989 an engine broke apart on an airliner, and its pieces cut the pipes of all three oil systems. The crew steered with the thrust of the two other engines, and more than half of the people on board survived. Since then, designers take even more care to protect the pipes from a single blow.
+13ppbuq	For large aircraft the rules say that no single failure in a system may lead to a catastrophe, and that a catastrophe must be extremely unlikely. This is usually read as less than once in a billion flight hours. In 1989 an engine broke apart on an airliner, and its pieces cut the pipes of all three oil systems. The crew steered with the thrust of the two other engines, and more than half of the people on board survived. Since then, designers take even more care to protect the pipes from a single blow.
 1jti2f6	Worked example: a piston 60 mm across
 vd8vew	The area is A = π × 0.03² = 0.00283 m². The pressure is 3,000 psi, or 20.7 million Pa.
 mznx0p	F = 20.7 million × 0.00283 = 58,500 N. That is the weight of about 6 tonnes.
@@ -773,6 +773,8 @@ kix0iu	FAA: Aviation Maintenance Technician Handbook, Airframe, volume 2, chapte
 1hjbtc6	three systems, 3,000 psi, small propeller
 1g7a8ht	US rules for large aircraft, section 25.1309
 1m52pe8	no single failure
+vugjg6	FAA: System Design and Analysis (AC 25.1309-1B)
+1pitvva	once in a billion flight hours
 1ba3dq4	NTSB: loss of all three oil systems, 1989 (AAR-90/06)
 1qqpfmz	why the pipes must be protected
 15tm9kr	SKYbrary: Ram Air Turbine (RAT)
