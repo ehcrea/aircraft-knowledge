@@ -1745,6 +1745,31 @@ sl77s5	Close to the ground, raise the nose a little and close the throttle
 16yfmii	Touch down and hold Brakes: the spoilers rise by themselves, and the engines blow forward
 7oscza	Touch down and hold B to brake: the spoilers rise by themselves, and the engines blow forward
 102fras	On landing the spoilers take the lift off the wings, so the weight presses on the tyres and the brakes can grip. Reverse thrust helps most while the plane is still fast.
+yvhp87	Hover over one spot
+dtyhrp	On the landing pad of the home airfield, with the rotor turning. The computer helps you: let go of the controls and the helicopter stays where it is.
+s8ce46	Slide the lever up past the middle to lift off, and let go at about 3 m (10 ft). Hover for 3 seconds
+dv6f7c	Hold Shift to lift off, and let go at about 3 m (10 ft). Hover for 3 seconds
+1amdvp4	Hold a pedal, ◀ or ▶, and turn the nose once all the way round
+hb6zyl	Hold E, or Q, and turn the nose once all the way round
+1es663f	Slide the lever a little below the middle, sink gently and land on the H
+lqilfa	Hold N, sink gently and land on the H
+h72wnk	In the hover the rotor must throw air down all the time, just to carry the weight. Close to the ground the air underneath helps, so it needs less power. The pedals change the push of the tail rotor, and that turns the nose.
+10s6ei8	Fly to the village
+jtz0mr	On the landing pad of the home airfield. The village pad is about 3 km away; the pink mark on the compass shows the way.
+hk6vt9	Climb to about 50 m (160 ft), turn towards the pink mark, lean forward and fly faster than 60 kt. Watch the power fall
+177ks0h	Follow the mark. When the pad is about 500 m away, lean back gently to slow down, and stop beside or above it
+tqbix7	Move slowly over the H, slide the lever a little below the middle and land
+1aytyri	Move slowly over the H, hold N and land
+1jq05su	Leaning the rotor forward turns part of its lift into speed. At 60 to 80 kt the rotor meets so much fresh air that it needs far less power than in the hover. That is why pilots do not hover longer than they must.
+ta0db7	Land without engines
+zs3ev0	At about 300 m (1,000 ft) and 60 kt, flying towards the home airfield. After a few seconds both engines stop.
+pwo75u	When the engines stop, slide the lever all the way down at once
+1arijx2	When the engines stop, hold N until the lever is all the way down
+36ol9x	Keep about 60 kt with the stick. The air flowing up keeps the rotor turning
+1bdfuoy	At about 30 m (100 ft) lean back to slow down, until you are close to the ground
+1tsowxx	Lean level, slide the lever up to land softly, and hold Brakes
+vh1u51	Lean level, hold Shift to raise the lever and land softly, then hold B to brake
+ablggr	This is called autorotation. With the lever down, the air flowing up turns the rotor like a falling maple seed. The spin it has stored is enough for one soft landing, so the lever must wait until just above the ground.
 ipxjjb	The best glide
 1vqe5f9	At 600 m (2,000 ft), heading east. For this one the air is still: nothing rises or sinks.
 culgsl	Lower the nose and speed up past 75 kt; see how fast the variometer says you sink
@@ -1878,6 +1903,44 @@ kujbo2	Spoilers up: they spoil the lift, so the weight presses on the wheels and
 1duvws	Reverse thrust and brakes: the engines push air forwards to help slow the plane
 73z1gm	Banked: the lift leans over and turns the plane; the computers keep the height
 1m1vttl	Level flight: let go of the stick, and the computers keep the path
+iokp7n	Lever
+sd7qsz	Rotor
+vi8ff	Engines: on
+nbrb8v	Engines: off
+r62m89	A rotor blade touched the ground. Tap the round arrow to try again
+1kvvp77	A rotor blade touched the ground. Press R to try again
+10d1r5a	It touched down leaning or sliding sideways, and tipped over. Tap the round arrow to try again
+4eyu84	It touched down leaning or sliding sideways, and tipped over. Press R to try again
+pgwg8m	The tail touched the ground: keep it level close to the ground. Tap the round arrow to try again
+1x0z218	The tail touched the ground: keep it level close to the ground. Press R to try again
+6woz4	The helicopter touched the ground. Tap the round arrow to try again
+zrtmmy	The helicopter touched the ground. Press R to try again
+1nbcr15	The helicopter came down in the water. Tap the round arrow to try again
+1jzfxdv	The helicopter came down in the water. Press R to try again
+mw5vgy	On the ground, with the rotor turning: slide the lever up past the middle to lift off
+o2w42u	On the ground, with the rotor turning: hold Shift to raise the lever and lift off
+141xx1c	The engines are off: tap the Engines button to start them
+gytz81	The engines are off: press O to start them
+j9jrez	Rolling on the wheels: hold the brakes to stop
+y7tqib	Climbing: let go of the lever to stay at this height
+1u8qdfi	Climbing: let go of Shift to stay at this height
+1wiezy3	Sinking: let go of the lever to stay at this height
+19yx478	Sinking: let go of N to stay at this height
+1rxab9y	Sliding: the green line on the horizon shows which way. Let go of the stick to stop
+19utjgn	Hovering near the ground: the air under the rotor helps, so it needs less power
+1qh722l	Hovering high up: all the air must be thrown down, and that takes the most power
+j2gg97	Gaining speed: the rotor meets fresh air, so it needs less power than in the hover
+1g71iqc	The engines give all they can: lower the lever a little
+187pr0x	The rotor is slowing down: lower the lever at once
+fq6vqc	No engines: the air flowing up keeps the rotor turning. Keep the lever down and about 60 kt
+4hol8f	Close to the ground: nose up to slow down, then level it and raise the lever to land softly
+10qlw67	Banked: the rotor leans over and pulls the helicopter round
+6hu5tu	Climbing: the blades carry more than the weight
+1hvoph5	Descending: the lever is low, so the helicopter loses height
+3ilt0j	Flying forward: let go of the stick, and the computer keeps the speed
+1uue3oi	The pad is {d} km ahead
+fkifr0	The pad is {d} km away, to your left: turn left
+nx294o	The pad is {d} km away, to your right: turn right
 1qokbxn	Airbrakes
 i0czwe	In
 o47ah0	Half
@@ -1950,6 +2013,7 @@ gtv2os	Let's fly!
 onrqou	About
 1m6nthw	Quiz
 1l15fpe	Explore aircraft
+1up2dv4	Fly a helicopter: hover over one spot, land on pads around the valley, and come down safely without engines. There are no scores, so take your time.
 13k3ag9	Fly a glider: find the best glide, circle in rising air to climb without an engine, and land with the airbrakes. There are no scores, so take your time.
 yxfsvm	Fly a floatplane: push over the hump, lift off the lake and land on the water again. There are no scores, so take your time.
 lfh6z3	Fly an airliner: slow engines, wide turns, wheels that fold away and computers that help you. There are no scores, so take your time.
@@ -1999,6 +2063,7 @@ e9bumu	Drawings are simplified schematics, not to scale.
 1onprzi	Turn the aircraft one way
 1lunaeb	Turn the aircraft the other way
 16us7mj	Language
+8a6s9v	The helicopter, seen from behind. Click or tap here, then fly with the keys listed below.
 iqcoqe	The glider in flight, seen from behind. Click or tap here, then fly with the keys listed below.
 70pxjc	The floatplane, seen from behind. Click or tap here, then fly with the keys listed below.
 1v3c6g	The airliner, seen from behind. Click or tap here, then fly with the keys listed below.
@@ -2008,24 +2073,33 @@ yj8ddu	Trainer
 1crijk	Glider
 eipxkl	Floatplane
 dmg1p1	Airliner
+18jcrv4	Helicopter
 12c46iu	Two seats, one propeller
 xp10uu	No engine, long wings
 1w7wri5	Two floats, no wheels
 ccekv9	Two jet engines
+1mvzopa	Rises straight up
+tngu93	Hover help: on
+12yxhaj	Hover help: off
+1y4c1pq	With the help on, the helicopter stops and holds its height when you let go. Without it, you must balance it yourself, as in a real one.
 16c6zd6	Show rising air
 154y2mo	Raise the nose at about {v} kt
 1f03mpl	Ready to glide?
 1z10inr	You are at 600 m, with no engine. Glide, look for rising air and land when you like. No score, no timer.
 1b9e6qr	Guide me into a thermal
 1f3fn4e	Watch the autopilot first
+15npct0	Ready to lift off?
+bzyprt	You are on the landing pad. The computer helps you hover; you can switch that off under the picture. No score, no timer.
+guf3d7	Guide me through a hover
+7jwp6l	Start in the air
 1bwpycx	Ready to fly?
 1mh9m0o	You are floating on the lake, with open water ahead. No score, no timer: just try it.
 15oay6k	Guide me through a take-off
-7jwp6l	Start in the air
 wcvye9	You are at the start of a long runway. Everything takes longer in a big plane, so plan ahead. No score, no timer.
 mcjc7n	You are at the start of the runway. No score, no timer: just try it.
 uriq1d	Weather, time of day and settings
 30xvgf	Start
+1hz6zwd	On the landing pad
 1ozzdru	On the lake
 1i0srz9	On the runway
 1n83q39	In the air
@@ -2058,7 +2132,9 @@ lvozxc	Full screen
 zmnv1z	Sound: on
 1j3s0cb	Sound: off
 2bcoi3	Pilot style: pull back for nose up
+pioa84	Left pedal
 1cqbwns	Rudder left
+bct5zd	Right pedal
 cnwnhp	Rudder right
 foszvb	Change the view
 8fyboi	Auto lowers the detail if the picture stutters. Low suits older phones; High suits fast computers.
@@ -2068,6 +2144,14 @@ ry1lri	Quality: Low
 1hgtpsg	Quality: High
 16t0irr	Start again
 qolp7x	Keys
+1xk9t57	Lean forward, lean back
+4866e0	Lean left, lean right
+v96lqk	Pedals: turn the nose left, right
+16agvhg	Lever (collective) up, down; let go to stay at that height
+1h7gtw7	Brakes (hold)
+sbvmd3	Engines off, and on again
+11wttcx	Change the view: behind, cockpit, side, high
+eg3b50	Show me: the autopilot flies the exercise
 1fj3itr	Nose down, nose up (pitch)
 1c1r2s1	Nose up, nose down (pitch)
 1d038zi	Roll left, roll right
@@ -2078,24 +2162,26 @@ o1w8ts	Airbrakes out a step, in a step
 7s1g9g	Flaps down a step, up a step
 n02r4d	Wheels in or out
 1gknr3g	Brakes and reverse thrust (hold)
-1h7gtw7	Brakes (hold)
-11wttcx	Change the view: behind, cockpit, side, high
-eg3b50	Show me: the autopilot flies the exercise
 1wr9ets	On a touch screen
+1w6gxsd	Drag on the left half of the picture to lean the helicopter; it flies the way it leans. Let go, and it stops.
+19d4oee	The lever is on the right: above the green mark it climbs, below it sinks, and let go it holds the height. The arrows beside it are the pedals, which turn the nose.
+135rjw1	Turn the phone sideways for a bigger view.
 m1krhr	Drag on the left half of the picture to steer: down for nose up, sideways to roll.
 16oxc9o	Drag on the left half of the picture to steer: up for nose up, sideways to roll.
 1km8s7o	The buttons on the right work the airbrakes, the wheel brake and the rudder.
 12nw9x	Slide the throttle on the right; the buttons beside it work the flaps and the rudder.
 1bkubf9	Slide the throttle on the right; the buttons beside it work the flaps, the wheels, the brakes and the rudder.
 1lptfb0	Slide the throttle on the right; the buttons beside it work the flaps, the brakes and the rudder.
-135rjw1	Turn the phone sideways for a bigger view.
 1dgpxnk	With a game controller
+161opkn	Press any button on it to connect. The left stick leans the helicopter; the right stick or the shoulder buttons are the pedals.
+1o63cs8	The right trigger raises the lever and the left one lowers it; the right-hand button stops and starts the engines, and the bottom button brakes.
+n14zic	The left button shows an exercise, the top button changes the view, Start pauses and Select starts again.
 1tff96i	Press any button on it to connect. The left stick steers; the right stick or the shoulder buttons move the rudder.
 11i5s3g	D-pad down and up move the airbrakes out and in, and the bottom button brakes the wheel.
 18akti3	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps.
 3zhx6k	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps, the right-hand button folds the wheels, and the bottom button brakes.
 vmlhrg	The right trigger adds throttle and the left one takes it away; D-pad down and up move the flaps, and the bottom button brakes.
-n14zic	The left button shows an exercise, the top button changes the view, Start pauses and Select starts again.
+qmul3u	First click or tap the picture so it takes the keys. To lift off, hold Shift until you are in the air, then let go: it hovers by itself. Lean with the arrows to fly that way.
 133fo3l	First click or tap the picture so it takes the keys. Then look for the pale streaks under a cloud, fly into them and circle.
 117j16l	First click or tap the picture so it takes the keys. To take off: press F for take-off flaps and 9 for full throttle, hold the nose up a little, and lift off at about 55 kt.
 iz6d8r	First click or tap the picture so it takes the keys. To take off: press F for take-off flaps and 9 for full throttle, raise the nose slowly at about 140 kt, then press L to fold the wheels away.
@@ -2113,7 +2199,7 @@ si6p7t	A quick question
 lmehq8	Another question
 a9e8c8	Go to the quiz
 15ntjc0	Fly it yourself
-tm53rx	Fly a trainer, a glider, a floatplane or an airliner, all in 3D. There are no scores, so take your time.
+1iludr3	Fly a trainer, a glider, a floatplane, an airliner or a helicopter, all in 3D. There are no scores, so take your time.
 13k9e39	How big are they really?
 1p6fogk	Five aircraft, a bus and a person, all drawn to the same scale.
 84odjq	Lessons

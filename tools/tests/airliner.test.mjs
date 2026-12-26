@@ -72,7 +72,7 @@ ok(land.b < land.a * 0.75, `brakes and reverse stop it sooner: ${land.b.toFixed(
 
 // every line it can show has words
 { const src2 = src.slice(src.indexOf('function labels()')); for (const k of ['toflap', 'spool', 'gearup', 'geardn', 'flup', 'fast', 'prot', 'spoil', 'rev']) ok(src2.includes(k + ': '), 'words for ' + k); }
-ok(FL.planes().join() === 'trainer,glider,floatplane,airliner', 'offered on the page');
+ok(FL.planes().join() === 'trainer,glider,floatplane,airliner,helicopter', 'offered on the page');
 ok(FL.fromLink('airliner', 'arrive').ex === 'arrive' && FL.toLink('airliner', 'depart') === '#fly/airliner/depart', 'its links');
 // the autopilot flies each exercise to its end, in calm air and in three winds
 for (const id of ['depart', 'wide', 'arrive']) for (const w of [null, { from: 50, kt: 15, gust: 5 }, { from: 130, kt: 12, gust: 4 }, { from: 330, kt: 12, gust: 4 }]) {
