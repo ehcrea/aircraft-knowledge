@@ -3938,3 +3938,126 @@ o75b7p	Glijpadlichten (PAPI)
 ndfd9q	Een weg voor vliegtuigen tussen de opstelplaatsen en de banen. Hij heeft een gele middenlijn en een letter als naam.
 1v7nchs	Stopbalk (stop bar)
 ld9m26	Een rij rode lichten dwars over een taxibaan voor een startbaan. Zolang hij brandt, mag geen vliegtuig eroverheen.
+pilx8p	{n} keer
+h4klae	De ene zuiger is {k} keer zo breed als de andere. De oliedruk is gelijk. Hoeveel harder duwt hij?
+3zgz6e	De kracht volgt de oppervlakte, en die groeit met het kwadraat van de breedte.
+1resg39	Reservesystemen
+1g051z9	Olie doet het zware werk
+804c9a	Tijdens de vlucht duwt de lucht tegen de stuurvlakken met het gewicht van een paar auto’s. Geen piloot krijgt ze met de hand in beweging. Daarom zet een pomp olie onder hoge druk. De stick van de piloot opent alleen een klep. De olie duwt dan tegen een zuiger, en de zuiger beweegt het vlak.
+1jy4386	Drie systemen, niet één
+4fx23f	Veel verkeersvliegtuigen hebben drie gescheiden oliesystemen. Elk heeft een eigen tank, pompen en leidingen, en hun olie mengt nooit. Elk belangrijk vlak wordt door minstens twee systemen bewogen. Veel leidingen lopen ook door verschillende delen van het vliegtuig.
+kf9rpd	Als er één lekt
+17bzt5j	Hier is het gele systeem zijn olie kwijt. Groen en blauw werken door, dus alle vlakken bewegen nog. De piloten zien een waarschuwing, volgen een checklist en landen meestal op een geschikte luchthaven. En als het systeem voor de wielen uitvalt, zakken ze door hun eigen gewicht naar beneden.
+15lsa4f	Stroom uit veel bronnen
+18r920r	Elke motor drijft een generator aan, en één is genoeg voor alles wat belangrijk is. Stoppen ze allebei, dan kan een kleine motor in de staart het overnemen. Accu’s vullen het gat meteen op. Is er weinig stroom, dan blijft alleen het belangrijkste aan, zoals het hoofdscherm en een radio.
+1k7oa0t	De propeller voor het laatste redmiddel
+283ht5	Valt bijna alle kracht weg, dan klapt er een kleine propeller uit de buik of de vleugel. De vliegwind laat hem draaien, als een windmolen. Hij drijft een pomp aan, een generator, of allebei. Dat is genoeg om het vliegtuig te besturen terwijl het zweeft of terwijl de piloten een motor opnieuw starten.
+2kcefm	Vraag er drie, vertrouw er twee
+rarm4t	Reserve helpt ook tegen verkeerde antwoorden. Drie losse sensoren meten hetzelfde, zoals de snelheid. Computers vergelijken ze voortdurend. Zegt er één iets heel anders dan de andere twee, dan telt die niet mee. Met maar twee sensoren zou niemand weten welke fout zit.
+16zdxdb	Kracht van een zuiger
+19agtmr	F is p maal A
+1jz960n	Bij hoge druk geeft een kleine zuiger een grote kracht. Veel verkeersvliegtuigen gebruiken 3.000 psi, ongeveer 200 keer de druk van de lucht om je heen.
+5by7kj	Olie die per seconde nodig is
+nzje3y	Q is A maal v
+11olzf2	v is hoe snel de zuiger beweegt. Een grotere zuiger duwt harder, maar heeft meer olie nodig.
+1d37k9r	Vermogen dat de pomp moet leveren
+1br685x	P is p maal Q
+qkw35v	Dat is hetzelfde als kracht maal snelheid.
+1y6rvap	Vermogen van de kleine propeller
+dtbwnk	P is een half rho V tot de derde maal A maal eta
+w6ljiy	A is de oppervlakte van de cirkel die de bladen beschrijven, en η is het deel dat wordt opgevangen. Bij de halve snelheid blijft maar een achtste van het vermogen over.
+6hy9v2	De kans dat alle drie uitvallen
+14383mk	Dit klopt alleen als niets ze alle drie tegelijk kan raken. Daarom liggen de leidingen uit elkaar.
+1cjcerg	Druk, of de kans op een storing
+v3bo4e	Pa of –
+88rn8k	Oppervlakte
+13ffw9a	Oliestroom
+lb2pvn	Snelheid van de zuiger
+48ep2w	Rendement
+1yh0r3p	Voor grote vliegtuigen zeggen de regels dat geen enkele storing op zichzelf tot een ramp mag leiden, en dat een ramp uiterst onwaarschijnlijk moet zijn. Meestal wordt dat gelezen als minder dan één keer per miljard vlieguren. In 1989 brak een motor van een verkeersvliegtuig uit elkaar, en de stukken sneden de leidingen van alle drie de oliesystemen door. De bemanning stuurde met de stuwkracht van de twee andere motoren, en meer dan de helft van de mensen aan boord overleefde het. Sindsdien beschermen ontwerpers de leidingen nog beter tegen één enkele klap.
+1jti2f6	Uitgewerkt voorbeeld: een zuiger van 60 mm breed
+vd8vew	De oppervlakte is A = π × 0,03² = 0,00283 m². De druk is 3.000 psi, dat is 20,7 miljoen Pa.
+mznx0p	F = 20,7 miljoen × 0,00283 = 58.500 N. Dat is het gewicht van ongeveer 6 ton.
+14yl2jy	Bij 100 mm per seconde is Q = 0,283 liter per seconde nodig, ofwel 17 liter per minuut.
+10rm43b	Het vermogen is P = 58.500 × 0,1 = 5.850 W, ongeveer 5,8 kW.
+dkts9u	Stel dat elk systeem één keer in 10.000 uur uitvalt. Alle drie in hetzelfde uur: 1 op 10.000 × 10.000 × 10.000, dus één keer in een miljoen maal een miljoen uur.
+1ob85iv	Eén zuiger, zonder wrijving. De waarden beginnen bij het uitgewerkte voorbeeld.
+100rb7w	Druk van de olie
+hlbld0	Breedte van de zuiger
+1z0p2fz	Hoe ver hij in een seconde beweegt
+ne6vdr	Kracht van de zuiger
+1xxgo8w	Benodigde olie
+2gxjvt	Daarvoor zijn {n} mensen nodig die elk met 300 N duwen.
+kix0iu	FAA: Aviation Maintenance Technician Handbook, Airframe, deel 2, hoofdstuk 12 (Hydraulic and Pneumatic Power Systems)
+1hjbtc6	drie systemen, 3.000 psi, kleine propeller
+1g7a8ht	Amerikaanse regels voor grote vliegtuigen, artikel 25.1309
+1m52pe8	geen enkele storing
+1ba3dq4	NTSB: verlies van alle drie de oliesystemen, 1989 (AAR-90/06)
+1qqpfmz	waarom de leidingen beschermd moeten zijn
+15tm9kr	SKYbrary: Ram Air Turbine (RAT)
+13t1xdk	de kleine propeller
+16h0uny	Wat duwt de grote stuurvlakken van een verkeersvliegtuig?
+ykk4j0	Olie onder hoge druk.
+1me7rbc	De spieren van de piloot.
+14wjgac	Warme lucht uit de cabine.
+1eg7qjf	Lange elastieken.
+10gd6sh	De stick opent alleen een klep. De olie doet het zware werk.
+14ug9wn	Waarom delen de drie oliesystemen nooit hun olie?
+s5vh75	Zodat een lek in het ene de andere niet leeg laat lopen.
+prm0yx	Omdat de olie verschillende kleuren heeft.
+1rrcj99	Om het vliegtuig zwaarder te maken.
+llmuyh	Omdat één pomp te veel lawaai maakt.
+1xels8l	Elk heeft een eigen tank, pompen en leidingen.
+s9vi5i	Een van de drie oliesystemen lekt. Wat gebeurt er?
+1wguses	De andere twee bewegen nog steeds alle stuurvlakken.
+3uodwe	Het vliegtuig kan alleen nog rechtdoor vliegen.
+xm2v2e	De lampen in de cabine gaan uit.
+1s5tfbr	Elk belangrijk vlak is op minstens twee systemen aangesloten.
+jscjxg	Wat laat de kleine propeller draaien die in nood uitklapt?
+xq8idw	De vliegwind.
+1dxohwd	Een accu.
+ct2lb8	De piloten, met een slinger.
+1837s24	De hoofdmotoren.
+1t6zoes	Hij werkt als een windmolen en drijft een pomp of een generator aan.
+jlsp5t	Waarom zijn drie snelheidssensoren beter dan twee?
+18bdvgp	Zit er één fout, dan laten de andere twee zien welke.
+1lzwacp	Drie meten sneller dan twee.
+e4wymi	De derde is voor de passagiers.
+1lr4wee	Met drie vliegt het vliegtuig sneller.
+z8szgz	Twee die het oneens zijn, geven geen antwoord. Met drie wint de meerderheid.
+1l3k7ey	De stick van de piloot
+1y2iphn	Pomp
+uzkjf4	De olie duwt een zuiger
+1uy6o9t	Klep
+1ra9bqc	Hoge druk
+1l9ycw0	Terug naar de tank
+1azgz9e	Drie systemen
+xo458m	Wie beweegt wat?
+1ea6wij	Geel is leeg
+hbb3m8	Wat werkt nog?
+1b0nw32	Lek
+1sd0qxi	Wielen in, uit
+lv9kua	Linkermotor
+d2mlkx	Rechtermotor
+1mevlr4	Motor in de staart
+1gngdbq	Accu’s
+1ymyd7b	Kleine propeller
+fonxan	De schermen van de piloten
+f4z5q3	Hij klapt vanzelf uit
+1omp76y	Normaal zit hij binnenin
+1wbhd8m	Oliedruk
+nu514u	Stroom
+cjeywb	De wind draait hem
+172i203	Drie snelheidssensoren
+pqn0xy	Deze zit fout
+6j7nf8	Computer stemt
+4e3uwr	Twee gelijk: die winnen
+zzn0xr	Hydrauliek
+nsfnjc	Dingen bewegen met olie onder hoge druk. Pompen persen de olie door leidingen naar zuigers die de stuurvlakken, het landingsgestel en de remmen bewegen.
+1tspqgm	Actuator
+12bmjfw	Het onderdeel dat druk of stroom omzet in beweging, zoals een cilinder met een zuiger die het richtingsroer beweegt.
+1nqero6	Redundantie
+1sy7q8d	Van iets belangrijks meer dan één hebben, zodat de andere doorwerken als er één uitvalt.
+13pl8xd	Drie systemen
+abp9km	Geel is leeg
+27l1wt	Motor in de staart

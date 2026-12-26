@@ -3938,3 +3938,126 @@ o75b7p	Süzülüş yolu ışıkları (PAPI)
 ndfd9q	Uçakların park yerleri ile pistler arasındaki yolu. Ortasında sarı bir çizgi vardır ve adı bir harftir.
 1v7nchs	Durma çubuğu (stop bar)
 ld9m26	Pistin önünde taksi yolunu enine kesen bir sıra kırmızı ışık. Yanarken hiçbir uçak üstünden geçemez.
+pilx8p	{n} kat
+h4klae	Bir piston diğerinden {k} kat geniş. Yağ basıncı aynı. Ne kadar daha kuvvetli iter?
+3zgz6e	Kuvvet alanla, alan da genişliğin karesiyle büyür.
+1resg39	Yedek sistemler
+1g051z9	Ağır işi yağ yapar
+804c9a	Uçuşta hava, kumanda yüzeylerine birkaç otomobil ağırlığında bir kuvvetle bastırır. Hiçbir pilot onları eliyle oynatamaz. Bu yüzden bir pompa yağı yüksek basınç altına sokar. Pilotun kumanda kolu yalnızca bir valfi açar. Sonra yağ bir pistonu iter, piston da yüzeyi hareket ettirir.
+1jy4386	Bir değil, üç sistem
+4fx23f	Birçok yolcu uçağında üç ayrı yağ sistemi vardır. Her birinin kendi deposu, pompaları ve boruları olur; yağları hiç karışmaz. Her önemli yüzeyi en az iki sistem hareket ettirir. Boruların birçoğu da uçağın farklı yerlerinden geçer.
+kf9rpd	Biri sızdırınca
+17bzt5j	Burada sarı sistem yağını kaybetti. Yeşil ve mavi çalışmayı sürdürür, bu yüzden bütün yüzeyler hâlâ hareket eder. Pilotlar bir uyarı görür, kontrol listesini uygular ve genellikle uygun bir havalimanına iner. Tekerleklerin sistemi arızalanırsa kendi ağırlıkları onları aşağı indirebilir.
+15lsa4f	Birçok yerden elektrik
+18r920r	Her motor bir jeneratör çevirir ve önemli olan her şeye biri yeter. İkisi de durursa kuyruktaki küçük bir motor görevi alabilir. Bataryalar aradaki boşluğu hemen doldurur. Elektrik azaldığında yalnızca en önemli şeyler açık kalır: örneğin ana uçuş göstergesi ve bir telsiz.
+1k7oa0t	Son çare pervanesi
+283ht5	Neredeyse bütün güç kaybolursa gövdenin altından ya da kanattan küçük bir pervane dışarı açılır. Uçuşun rüzgârı onu yel değirmeni gibi çevirir. Pervane bir pompayı, bir jeneratörü ya da ikisini birden çalıştırır. Bu, uçak süzülürken ya da pilotlar bir motoru yeniden çalıştırırken uçağı yönlendirmeye yeter.
+2kcefm	Üçüne sor, ikisine güven
+rarm4t	Yedekler yanlış cevaplara karşı da işe yarar. Üç ayrı sensör aynı şeyi, örneğin hızı ölçer. Bilgisayarlar onları sürekli karşılaştırır. Biri diğer ikisinden çok farklı bir şey söylerse hesaba katılmaz. Yalnızca iki sensör olsaydı, hangisinin yanlış olduğunu kimse bilemezdi.
+16zdxdb	Bir pistonun kuvveti
+19agtmr	F eşittir p çarpı A
+1jz960n	Basınç yüksekse küçük bir piston büyük bir kuvvet verir. Birçok yolcu uçağı 3.000 psi kullanır; bu, çevrendeki havanın basıncının yaklaşık 200 katıdır.
+5by7kj	Saniyede gereken yağ
+nzje3y	Q eşittir A çarpı v
+11olzf2	v pistonun ne kadar hızlı hareket ettiğidir. Daha büyük bir piston daha kuvvetli iter ama daha çok yağ ister.
+1d37k9r	Pompanın vermesi gereken güç
+1br685x	P eşittir p çarpı Q
+qkw35v	Bu, kuvvet çarpı hız ile aynıdır.
+1y6rvap	Küçük pervanenin verdiği güç
+dtbwnk	P eşittir bir bölü iki rho V küp çarpı A çarpı eta
+w6ljiy	A palaların süpürdüğü dairenin alanı, η ise yakalanan paydır. Hız yarıya inince gücün yalnızca sekizde biri kalır.
+6hy9v2	Üçünün birden arızalanma olasılığı
+14383mk	Bu yalnızca hiçbir şey üçüne birden aynı anda zarar veremiyorsa geçerlidir. Borular bu yüzden birbirinden ayrı tutulur.
+1cjcerg	Basınç ya da arıza olasılığı
+v3bo4e	Pa ya da –
+88rn8k	Alan
+13ffw9a	Yağ akışı
+lb2pvn	Pistonun hızı
+48ep2w	Verim
+1yh0r3p	Büyük uçaklar için kurallar, tek bir arızanın felakete yol açmaması ve bir felaketin son derece düşük olasılıklı olması gerektiğini söyler. Bu genellikle bir milyar uçuş saatinde birden az diye anlaşılır. 1989’da bir yolcu uçağının motoru parçalandı ve parçalar üç yağ sisteminin de borularını kesti. Ekip uçağı kalan iki motorun itmesiyle yönlendirdi ve uçaktakilerin yarısından çoğu kurtuldu. O günden beri tasarımcılar, boruları tek bir darbeden korumaya daha da çok özen gösteriyor.
+1jti2f6	Çözümlü örnek: 60 mm genişliğinde bir piston
+vd8vew	Alan A = π × 0,03² = 0,00283 m²’dir. Basınç 3.000 psi, yani 20,7 milyon Pa’dır.
+mznx0p	F = 20,7 milyon × 0,00283 = 58.500 N. Bu, yaklaşık 6 tonun ağırlığıdır.
+14yl2jy	Saniyede 100 mm hareket ederken Q = 0,283 litre/saniye, yani dakikada 17 litre gerekir.
+10rm43b	Güç P = 58.500 × 0,1 = 5.850 W, yani yaklaşık 5,8 kW’tır.
+dkts9u	Her sistemin 10.000 saatte bir arızalandığını varsay. Üçünün aynı saatte arızalanması: 10.000 × 10.000 × 10.000’de 1, yani bir milyon kere milyon saatte bir.
+1ob85iv	Tek piston, sürtünme yok. Değerler çözümlü örnekle başlar.
+100rb7w	Yağın basıncı
+hlbld0	Pistonun genişliği
+1z0p2fz	Bir saniyede ne kadar yol aldığı
+ne6vdr	Pistonun kuvveti
+1xxgo8w	Gereken yağ
+2gxjvt	Bunun için her biri 300 N ile iten {n} kişi gerekirdi.
+kix0iu	FAA: Aviation Maintenance Technician Handbook, Airframe, cilt 2, bölüm 12 (Hydraulic and Pneumatic Power Systems)
+1hjbtc6	üç sistem, 3.000 psi, küçük pervane
+1g7a8ht	Büyük uçaklar için ABD kuralları, madde 25.1309
+1m52pe8	tek bir arıza yetmemeli
+1ba3dq4	NTSB: üç yağ sisteminin de kaybı, 1989 (AAR-90/06)
+1qqpfmz	borular neden korunmalı
+15tm9kr	SKYbrary: Ram Air Turbine (RAT)
+13t1xdk	küçük pervane
+16h0uny	Bir yolcu uçağının büyük kumanda yüzeylerini ne iter?
+ykk4j0	Yüksek basınçlı yağ.
+1me7rbc	Pilotun kasları.
+14wjgac	Kabinden gelen sıcak hava.
+1eg7qjf	Uzun lastik bantlar.
+10gd6sh	Kumanda kolu yalnızca bir valfi açar. Ağır işi yağ yapar.
+14ug9wn	Üç yağ sistemi yağını neden hiç paylaşmaz?
+s5vh75	Birindeki sızıntı diğerlerini boşaltamasın diye.
+prm0yx	Yağların renkleri farklı olduğu için.
+1rrcj99	Uçağı ağırlaştırmak için.
+llmuyh	Tek pompa çok gürültülü olduğu için.
+1xels8l	Her birinin kendi deposu, pompaları ve boruları vardır.
+s9vi5i	Üç yağ sisteminden biri sızdırıyor. Ne olur?
+1wguses	Diğer ikisi bütün kumanda yüzeylerini hâlâ hareket ettirir.
+3uodwe	Uçak yalnızca dümdüz uçabilir.
+xm2v2e	Kabin ışıkları söner.
+1s5tfbr	Her önemli yüzey en az iki sisteme bağlıdır.
+jscjxg	Acil durumda dışarı açılan küçük pervaneyi ne çevirir?
+xq8idw	Uçuşun rüzgârı.
+1dxohwd	Bir batarya.
+ct2lb8	Pilotlar, bir kolla.
+1837s24	Ana motorlar.
+1t6zoes	Yel değirmeni gibi çalışır ve bir pompayı ya da jeneratörü çevirir.
+jlsp5t	Üç hız sensörü neden iki sensörden iyidir?
+18bdvgp	Biri yanlışsa diğer ikisi hangisi olduğunu gösterir.
+1lzwacp	Üçü ikisinden daha hızlı ölçer.
+e4wymi	Üçüncüsü yolcular içindir.
+1lr4wee	Uçak üç sensörle daha hızlı uçar.
+z8szgz	Anlaşamayan iki sensör cevap vermez. Üç sensörde çoğunluk kazanır.
+1l3k7ey	Pilotun kumanda kolu
+1y2iphn	Pompa
+uzkjf4	Yağ pistonu iter
+1uy6o9t	Valf
+1ra9bqc	Yüksek basınç
+1l9ycw0	Depoya dönüş
+1azgz9e	Üç ayrı sistem
+xo458m	Neyi kim oynatır?
+1ea6wij	Sarı yağ bitti
+hbb3m8	Ne hâlâ çalışıyor?
+1b0nw32	Sızıntı
+1sd0qxi	İniş takımı
+lv9kua	Sol motor
+d2mlkx	Sağ motor
+1mevlr4	Kuyruktaki motor
+1gngdbq	Bataryalar
+1ymyd7b	Küçük pervane
+fonxan	Pilotların ekranları
+f4z5q3	Kendiliğinden açılır
+1omp76y	Normalde içeride gizlidir
+1wbhd8m	Yağ basıncı
+nu514u	Elektrik
+cjeywb	Rüzgâr onu çevirir
+172i203	Üç hız sensörü
+pqn0xy	Bu yanlış
+6j7nf8	Bilgisayar oylar
+4e3uwr	İkisi aynı: kazanırlar
+zzn0xr	Hidrolik
+nsfnjc	Cisimleri yüksek basınçlı yağla hareket ettirmek. Pompalar yağı borulardan kumanda yüzeylerini, iniş takımını ve frenleri hareket ettiren pistonlara basar.
+1tspqgm	Aktüatör
+12bmjfw	Basıncı ya da elektriği harekete çeviren parça; örneğin dümeni hareket ettiren pistonlu bir silindir.
+1nqero6	Yedeklilik
+1sy7q8d	Önemli bir şeyden birden fazla bulundurmak; böylece biri arızalanınca diğerleri çalışmayı sürdürür.
+13pl8xd	Üç ayrı sistem
+abp9km	Sarı yağ bitti
+27l1wt	Kuyruktaki motor

@@ -56,6 +56,9 @@ np2d04	Aircraft land one after another, {d} nautical miles apart, at a ground sp
 1snrbbe	120 kt is 2 nautical miles a minute, so each nautical mile takes 30 seconds.
 1o3b1r2	A propeller turns 40 times a second, and the aircraft moves {d} m forwards in every turn. How fast does it fly?
 zoekmo	Multiply the metres in one turn by 40 to get metres a second, then by 3.6 to get km/h.
+pilx8p	{n} times
+h4klae	One piston is {k} times as wide as another. The oil pressure is the same. How much harder does it push?
+3zgz6e	The force follows the area, and the area grows with the square of the width.
 1h1zvyj	One end of a runway has the number {n}. What is painted at the other end?
 9pnp5q	The other end points the opposite way, 180° further round, so add 18.
 169layg	A runway is {d} m long. How far from the start do its yellow edge lights begin?
@@ -717,6 +720,92 @@ odqp80	Just after touchdown, at high speed.
 uc3hqu	In the cruise.
 l70g7w	While parked at the gate.
 15bse8u	At high speed the brakes have the least grip and reverse thrust has the most effect.
+1resg39	Backup systems
+1g051z9	Oil does the heavy work
+804c9a	In flight, the air pushes against the control surfaces with the weight of several cars. No pilot could move them by hand. So a pump puts oil under high pressure. The pilot’s stick only opens a valve. The oil then pushes a piston, and the piston moves the surface.
+1jy4386	Three systems, not one
+4fx23f	Many airliners have three separate systems of oil. Each has its own tank, pumps and pipes, and they never mix their oil. Every important surface is moved by at least two of them. Many of the pipes also run through different parts of the aircraft.
+kf9rpd	When one leaks
+17bzt5j	Here the yellow system has lost its oil. Green and blue carry on, so all the surfaces still move. The pilots see a warning, follow a checklist and usually land at a suitable airport. And if the system for the wheels fails, their own weight can pull them down.
+15lsa4f	Electricity from many places
+18r920r	Each engine turns a generator, and one is enough for everything important. If both stop, a small engine in the tail can take over. Batteries fill the gap at once. When power is short, only the things that matter most stay on, such as the main flight display and a radio.
+1k7oa0t	The propeller of last resort
+283ht5	If nearly all power is lost, a small propeller swings out of the belly or the wing. The wind of the flight turns it, like a windmill. It drives a pump or a generator, or both. That is enough to steer the aircraft while it glides or while the pilots start an engine again.
+2kcefm	Ask three, trust two
+rarm4t	Backup also helps against wrong answers. Three separate sensors measure the same thing, such as the speed. Computers compare them all the time. If one says something quite different from the other two, it is left out. With only two sensors, nobody could tell which one was wrong.
+16zdxdb	Force of a piston
+19agtmr	F equals p times A
+1jz960n	A small piston gives a large force when the pressure is high. Many airliners use 3,000 psi, which is about 200 times the pressure of the air around you.
+5by7kj	Oil needed each second
+nzje3y	Q equals A times v
+11olzf2	v is how fast the piston moves. A bigger piston pushes harder but needs more oil.
+1d37k9r	Power the pump must give
+1br685x	P equals p times Q
+qkw35v	It is the same as force times speed.
+1y6rvap	Power from the small propeller
+dtbwnk	P equals one half rho V cubed times A times eta
+w6ljiy	A is the area of the circle that the blades sweep, and η is the share that is caught. At half the speed only an eighth of the power is left.
+6hy9v2	The chance that all three fail
+14383mk	This holds only if nothing can hit all three at once. That is why the pipes are kept apart.
+1cjcerg	Pressure, or the chance of a failure
+v3bo4e	Pa or –
+88rn8k	Area
+13ffw9a	Flow of oil
+lb2pvn	Speed of the piston
+1jamndy	Power
+48ep2w	Efficiency
+1yh0r3p	For large aircraft the rules say that no single failure may lead to a catastrophe, and that a catastrophe must be extremely unlikely. This is usually read as less than once in a billion flight hours. In 1989 an engine broke apart on an airliner, and its pieces cut the pipes of all three oil systems. The crew steered with the thrust of the two other engines, and more than half of the people on board survived. Since then, designers take even more care to protect the pipes from a single blow.
+1jti2f6	Worked example: a piston 60 mm across
+vd8vew	The area is A = π × 0.03² = 0.00283 m². The pressure is 3,000 psi, or 20.7 million Pa.
+mznx0p	F = 20.7 million × 0.00283 = 58,500 N. That is the weight of about 6 tonnes.
+14yl2jy	Moving at 100 mm a second, it needs Q = 0.283 litres a second, or 17 litres a minute.
+10rm43b	The power is P = 58,500 × 0.1 = 5,850 W, or about 5.8 kW.
+dkts9u	Suppose each system fails once in 10,000 hours. All three in the same hour: 1 in 10,000 × 10,000 × 10,000, which is once in a million million hours.
+1ob85iv	One piston, without friction. The values start at the worked example.
+100rb7w	Pressure of the oil
+hlbld0	Width of the piston
+1z0p2fz	How far it moves in a second
+ne6vdr	Force of the piston
+1xxgo8w	Oil needed
+10q8hbn	Power needed
+2gxjvt	It would take {n} people, each pushing with 300 N.
+kix0iu	FAA: Aviation Maintenance Technician Handbook, Airframe, volume 2, chapter 12 (Hydraulic and Pneumatic Power Systems)
+1hjbtc6	three systems, 3,000 psi, small propeller
+1g7a8ht	US rules for large aircraft, section 25.1309
+1m52pe8	no single failure
+1ba3dq4	NTSB: loss of all three oil systems, 1989 (AAR-90/06)
+1qqpfmz	why the pipes must be protected
+15tm9kr	SKYbrary: Ram Air Turbine (RAT)
+13t1xdk	the small propeller
+16h0uny	What pushes the big control surfaces of an airliner?
+ykk4j0	Oil under high pressure.
+1me7rbc	The pilot’s muscles.
+14wjgac	Warm air from the cabin.
+1eg7qjf	Long rubber bands.
+10gd6sh	The stick only opens a valve. The oil does the heavy work.
+14ug9wn	Why do the three oil systems never share their oil?
+s5vh75	So that a leak in one cannot empty the others.
+prm0yx	Because the oils have different colours.
+1rrcj99	To make the aircraft heavier.
+llmuyh	Because one pump is too noisy.
+1xels8l	Each has its own tank, pumps and pipes.
+s9vi5i	One of three oil systems has a leak. What happens?
+1wguses	The other two still move all the control surfaces.
+3uodwe	The aircraft can only fly straight on.
+xm2v2e	The cabin lights go out.
+1s5tfbr	Every important surface is connected to at least two systems.
+jscjxg	What turns the small propeller that swings out in an emergency?
+xq8idw	The wind of the flight.
+1dxohwd	A battery.
+ct2lb8	The pilots, with a handle.
+1837s24	The main engines.
+1t6zoes	It works like a windmill and drives a pump or a generator.
+jlsp5t	Why are three speed sensors better than two?
+18bdvgp	If one is wrong, the other two show which one it is.
+1lzwacp	Three measure faster than two.
+e4wymi	The third is for the passengers.
+1lr4wee	The aircraft flies faster with three.
+z8szgz	Two that disagree give no answer. With three, the majority wins.
 1i0yyze	Finding the way
 8695u3	Waypoints
 jjlr1e	Airliners fly along routes made of waypoints: named points on the map, joined by straight legs like a dot-to-dot. The pilots load the route into the flight computer, which then steers the aircraft from one to the next.
@@ -1419,7 +1508,6 @@ h85o8i	Air speed through the rotor
 1b0c28h	The further back the tail rotor sits, the less it must push.
 1rtwfe5	Rotor thrust; in the hover it equals the weight
 13zpthi	Area the blades sweep
-1jamndy	Power
 wvoosj	Torque
 1x6ilrl	Turning speed of the rotor
 1a0k459	Distance from the rotor to the tail rotor
@@ -1753,6 +1841,35 @@ nbi33w	Wheel brakes
 n6ztpa	Brake discs, pressed together
 1nre745	Plug that melts
 ngoc43	Movement turned to heat
+1l3k7ey	The pilot’s stick
+1y2iphn	Pump
+uzkjf4	The oil pushes a piston
+1uy6o9t	Valve
+1ra9bqc	High pressure
+1l9ycw0	Back to the tank
+13pl8xd	Three systems
+xo458m	Who moves what?
+abp9km	Yellow is empty
+hbb3m8	What still works?
+1b0nw32	Leak
+1wd44rw	Elevators
+1htiv89	Brakes
+1sd0qxi	Wheels up, down
+lv9kua	Left engine
+d2mlkx	Right engine
+27l1wt	Engine in the tail
+1gngdbq	Batteries
+1ymyd7b	Small propeller
+fonxan	The pilots’ screens
+f4z5q3	It swings out by itself
+1omp76y	Normally it is hidden inside
+1wbhd8m	Oil pressure
+nu514u	Electricity
+cjeywb	The wind turns it
+172i203	Three speed sensors
+pqn0xy	This one is wrong
+6j7nf8	The computer votes
+4e3uwr	Two agree: they win
 1h2fbwa	Waypoints joined by straight legs
 1frgkab	Heading: where the nose points
 zmg5jl	Track: where it really goes
@@ -1940,7 +2057,6 @@ f739b8	The blade angle changes
 14a8opr	Turning half
 1lg5qye	Still half
 1nxb65z	Blades rise and fall
-10q8hbn	Power needed
 9tm7q8	Throwing air down all the time
 1gq8xlp	High
 1dcndpd	Low
@@ -2174,7 +2290,6 @@ ttfa6y	In the lesson: {l}, step {n}: {s}
 1fku9zp	Start this exercise again
 982hh6	Try again
 43tabe	Next exercise
-1htiv89	Brakes
 19wqc9v	You have control
 1d3t8mp	The autopilot is flying. Move a control to take over
 rhvc2w	The autopilot is flying. Press a flying key to take over
@@ -2973,6 +3088,12 @@ o75b7p	Glide path lights (PAPI)
 ndfd9q	A road for aircraft between the stands and the runways. It has a yellow centre line and is named with letters.
 1v7nchs	Stop bar
 ld9m26	A row of red lights across a taxiway in front of a runway. No aircraft may cross it while it is lit.
+zzn0xr	Hydraulics
+nsfnjc	Moving things with oil under high pressure. Pumps press the oil through pipes to pistons that move the control surfaces, the landing gear and the brakes.
+1tspqgm	Actuator
+12bmjfw	The part that turns pressure or electricity into movement, for example a cylinder with a piston that moves the rudder.
+1nqero6	Redundancy
+1sy7q8d	Having more than one of something important, so that the others carry on when one fails.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -3037,7 +3158,6 @@ y0e5co	Fuel tanks
 20h6yf	The fuel is not kept in separate containers: the sealed wing box itself is the tank, with a centre tank under the cabin floor. Pumps feed the fuel to the engines.
 z2xhwx	Horizontal stabiliser
 daatcs	The small wing at the tail. It keeps the nose from pitching up and down by itself. The whole stabiliser can be tilted slowly to trim the aircraft, so the pilots do not have to keep pushing or pulling.
-1wd44rw	Elevators
 16rac10	Hinged surfaces on the back of the horizontal stabiliser. When the pilot pulls back, they go up, the tail goes down and the nose rises: the aircraft pitches up.
 p3jzb0	From behind you see the elevators along the back edge of the horizontal stabiliser. Raised, they push the tail down and the nose up.
 1d4o8uz	Vertical stabiliser (fin)
