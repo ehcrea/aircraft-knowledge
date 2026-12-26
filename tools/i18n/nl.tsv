@@ -3807,3 +3807,134 @@ j4dzee	Remove before flight (verwijderen voor de vlucht)
 4mz42u	Vooruit: overal 204 km/u
 1pv2lvd	De machine
 1jbf8vb	Lucht, weer en hoge snelheid
+1h1zvyj	Het ene eind van een baan heeft nummer {n}. Wat staat er op het andere eind?
+9pnp5q	Het andere eind wijst de andere kant op, 180° verder, dus tel er 18 bij op.
+169layg	Een baan is {d} m lang. Hoe ver van het begin beginnen de gele randlichten?
+1cdwq8n	De randen zijn geel over de laatste 600 m.
+ei0fl	Borden, lichten en strepen op de baan
+jx34g9	Het nummer is een richting
+1b8tl8n	Een baan heet naar de richting waarin hij wijst op een kompas. Laat de laatste nul weg, en 090° wordt 09. Vanaf het andere eind vlieg je de andere kant op, 270°, dus daar heet dezelfde baan 27. Twee banen naast elkaar krijgen een L voor links en een R voor rechts.
+1omq31z	Wat de witte verf vertelt
+1ng8e29	Een rij strepen markeert de baandrempel, waar het deel om te landen begint. Daarna komen het nummer en de middenlijn. Twee dikke blokken vormen het richtpunt: daar mikken piloten op tijdens het dalen. De kleinere strepen laten zien hoeveel van de landingszone al achter je ligt.
+4sg0ou	Rood en wit: te hoog of te laag?
+q7pgci	Naast de baan staan vier lichten. Elk licht is wit van boven en rood van onderen, maar ze wisselen elk bij een iets andere hoek. Twee wit en twee rood betekent dat je op het juiste pad zit. Meer wit is te hoog, en meer rood is te laag.
+1wc2hjb	Een baan in de nacht
+1phmsdd	Flitslichten wijzen de weg, en groene lichten laten zien waar de baan begint. Witte lichten markeren de randen en het midden. Bij het verre eind worden de kleuren geel en rood. Zo weten piloten hoeveel baan er nog is, ook als ze het eind niet kunnen zien.
+1bvaq0c	Borden langs de weg
+haov4z	Taxibanen hebben letters. Een zwart bord vertelt waar je bent, en een geel bord wijst de weg naar een andere plek. Een rood bord met witte letters is een waarschuwing: vlak voor je ligt een startbaan. Taxibanen hebben blauwe lichten aan de randen en een gele lijn om te volgen.
+tfqdwd	Stop voor de baan
+1b8l665	Voor elke startbaan lopen vier gele lijnen over de taxibaan: twee doorgetrokken en twee onderbroken. Zijn de doorgetrokken lijnen aan jouw kant, dan moet je stoppen tot de toren je doorlaat. Grote luchthavens hebben ook een rij rode lichten. Niemand rijdt over rode lichten, ook al lijkt de baan leeg.
+6hay9u	Baannummer
+sb90k5	N is psi gedeeld door tien
+p0d225	Rond af op het dichtstbijzijnde hele getal. ψ wordt gemeten vanaf het magnetische noorden, omdat piloten hem met hun kompas vergelijken.
+186yi7a	Het nummer aan het andere eind
+nommdg	N twee is N plus of min achttien
+1gcusj2	De tegenovergestelde richting ligt 180° verder. Kies plus of min zodat het resultaat tussen 01 en 36 ligt.
+1ksmp8v	Hoek naar de lichten
+9pvc5w	de tangens van gamma is h gedeeld door d
+1vuwdpn	h is de hoogte boven de lichten en d de afstand ernaartoe over de grond. Het gewone pad is 3° steil.
+8jp4lr	Daalsnelheid op het pad
+1pqaann	w is V maal de tangens van gamma
+x4fzyz	V is de snelheid over de grond. Een sneller vliegtuig moet sneller dalen om op hetzelfde pad te blijven.
+1p4mblg	Magnetische richting van de baan
+aqhbgx	Hoogte boven de lichten
+q3fs91	Afstand tot de lichten
+4ez4fy	Daalsnelheid
+1o324wg	Snelheid over de grond
+jwwm4c	Op een gewoon pad van 3° wisselen de vier lichten van kleur bij 2,5°, ongeveer 2,8°, ongeveer 3,2° en 3,5°. Het verschil tussen twee lichten is maar een derde graad. Ook baannummers kunnen veranderen: het magnetische noorden verschuift langzaam, dus na tientallen jaren moet een luchthaven soms nieuwe nummers verven. In de Verenigde Staten staan enkele cijfers er zonder nul: 9 in plaats van 09.
+fykf7a	Uitgewerkt voorbeeld: drie zeemijl ervoor
+1ipty3m	Een vliegtuig is 3 NM van de lichten, dat is 5.556 m. Het pad van 3° is daar 5.556 × tan 3° = 291 m hoog, ofwel 955 ft.
+1etdsq6	Het vliegtuig zit op 1.100 ft, dat is 335 m. tan γ = 335 ÷ 5.556, dus γ = 3,45°.
+f07ydh	Dat is boven 2,5°, 2,8° en 3,2°, maar onder 3,5°. De piloten zien drie witte lichten en één rood: iets te hoog.
+1q2420a	Bij 140 kt over de grond (72 m/s) vraagt het pad van 3° w = 72 × tan 3° = 3,8 m/s, ongeveer 740 ft per minuut.
+1yftfcz	Voor een pad van 3°. Afstand en hoogte zijn gemeten vanaf de lichten. De waarden beginnen bij het uitgewerkte voorbeeld.
+1fx8udb	Witte lichten
+qcagcx	Rode lichten
+1ss9jz0	Hoogte van het 3°-pad hier
+5fgcg4	Vier rode lichten: veel te laag. Stop meteen met dalen.
+ovls1l	Eén wit, drie rood: iets te laag.
+i7zbpo	Twee wit, twee rood: op het juiste pad.
+1j1uayp	Drie wit, één rood: iets te hoog.
+1sz32jm	Vier witte lichten: veel te hoog.
+1it6a3h	FAA: Aeronautical Information Manual, hoofdstuk 2, deel 1 (Airport Lighting Aids)
+1vvz0pl	kleuren van de lichten
+tu5x2n	FAA: Aeronautical Information Manual, hoofdstuk 2, deel 3 (Airport Marking Aids and Signs)
+w3lrtc	verf en borden
+xv7vq8	FAA: Pilot’s Handbook of Aeronautical Knowledge, hoofdstuk 14 (Airport Operations)
+1jlyf2n	baannummers en glijpadlichten
+zspjiu	SKYbrary: Runway Lighting (baanverlichting)
+28bjf3	de internationale regels
+lc4tov	Wat betekent het nummer 09 op een baan?
+rbnf64	Hij wijst naar ongeveer 090° op het kompas, dus naar het oosten.
+sbprbv	Het is de negende baan van de luchthaven.
+xyxlg	Hij is 9 kilometer lang.
+18tba43	Er mogen maar negen vliegtuigen per dag op.
+nk4278	Zet een nul achter het nummer en je hebt de richting.
+1tik49l	Waar mikken piloten op als ze naar de baan dalen?
+ve91xp	Op de twee dikke witte blokken, het richtpunt.
+1iict0i	Op de allereerste streep.
+q7yiby	Op het nummer.
+qcenlz	Op het verre eind.
+qikxe6	Zo blijft er een veilig stuk baan achter hen over als ze iets te laag binnenkomen.
+9vza48	Je ziet vier rode lichten naast de baan. Wat betekent dat?
+1dnwsqj	Je zit veel te laag.
+4uqycf	Je zit veel te hoog.
+1vntkj6	De baan is gesloten.
+1xplr1k	Je gaat te snel.
+1eddhq9	Alle vier zijn alleen rood als je onder het juiste pad zit.
+qrllx0	Op een baan in de nacht zijn de lichten in het midden allemaal rood. Hoeveel is er nog over?
+itcdze	300 meter of minder.
+1kq900y	Precies de helft.
+1o92teu	Drie kilometer.
+lq41vm	Niets: de baan begint hier.
+ammiq1	Eerst wisselen rood en wit elkaar af, vanaf 900 meter voor het eind. De laatste 300 meter is alles rood.
+oghi6h	Wat vertelt een rood bord met witte letters aan een piloot op een taxibaan?
+1ld1wyl	Vlak voor je ligt een startbaan: ga niet verder zonder toestemming.
+1ekmmo9	De weg naar de terminal.
+1vke3er	De naam van deze taxibaan.
+egd50m	De maximumsnelheid.
+1mhoa5z	Zwarte borden zeggen waar je bent, en gele borden wijzen de weg.
+erlq5d	Eén baan, twee namen
+1kn3rgp	Vlieg 090°
+1x9h3o9	Vlieg 270°
+1nhv9ki	090° is 09, en 270° is 27
+1t3z1b0	Twee naast elkaar
+w0vxfi	L is links, R is rechts
+6j3qu0	Baandrempel
+r8d4xs	Richtpunt
+icx2n4	Middenlijn
+pyp94q	Strepen van de landingszone
+1l5ae11	Hier ongeveer raken de wielen de baan
+cwo214	In het echt veel minder steil
+16z86ch	Vier lichten naast de baan
+1fpuure	Veel te hoog
+1g0w647	Iets te hoog
+18it0zh	Precies goed
+2kckpn	Iets te laag
+1d8jr5k	Veel te laag
+zs9240	Flitsen wijzen de weg
+6p0s8l	Begin
+z0x814	Witte randen
+sxfs2c	Rood: het eind
+52vggo	Gele randen: laatste 600 m
+zv1o9d	Midden rood-wit: vanaf 900 m
+1r31jgc	Midden rood: laatste 300 m
+1tqn1m8	Je bent op A
+kz6ftt	Hierheen naar B
+1jlvuz4	Startbaan vooruit
+1rrxew5	Blauwe lichten: de randen
+vv7qq7	Gele lijn: volg hem
+16e8qz9	Doorgetrokken: stop
+t7ax0r	tot de toren ja zegt
+k6dxrf	Rode lichten: stop
+ff551i	Groene: ga verder
+10qh56k	Op de luchthaven
+wqndk	Hoog in de lucht
+1jb9ige	De kompasrichting van een baan zonder de laatste nul: een baan die naar 090° wijst, heeft nummer 09.
+2gyil9	Het begin van het deel van een baan waarop je mag landen. Een rij witte strepen markeert het, en ’s nachts groene lichten.
+o75b7p	Glijpadlichten (PAPI)
+1kz3yii	Vier lichten naast een baan die rood of wit zijn, afhankelijk van of een vliegtuig onder of boven het juiste pad zit. PAPI staat voor precision approach path indicator.
+1ufqn0o	Taxibaan
+ndfd9q	Een weg voor vliegtuigen tussen de opstelplaatsen en de banen. Hij heeft een gele middenlijn en een letter als naam.
+1v7nchs	Stopbalk (stop bar)
+ld9m26	Een rij rode lichten dwars over een taxibaan voor een startbaan. Zolang hij brandt, mag geen vliegtuig eroverheen.

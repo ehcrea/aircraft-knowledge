@@ -3807,3 +3807,134 @@ j4dzee	Remove before flight (vor dem Flug entfernen)
 4mz42u	Vorwärts: überall 204 km/h
 1pv2lvd	Die Maschine
 1jbf8vb	Luft, Wetter und hohe Geschwindigkeit
+1h1zvyj	Ein Ende einer Piste hat die Nummer {n}. Was steht am anderen Ende?
+9pnp5q	Das andere Ende zeigt in die Gegenrichtung, 180° weiter, also zähle 18 dazu.
+169layg	Eine Piste ist {d} m lang. Wie weit vom Anfang beginnen die gelben Randlichter?
+1cdwq8n	Die Ränder sind auf den letzten 600 m gelb.
+ei0fl	Schilder, Lichter und Zeichen der Piste
+jx34g9	Die Nummer ist eine Richtung
+1b8tl8n	Eine Piste heißt nach der Richtung, in die sie auf dem Kompass zeigt. Lass die letzte Null weg, dann wird aus 090° die 09. Vom anderen Ende fliegst du in die Gegenrichtung, 270°, deshalb heißt dieselbe Piste dort 27. Zwei Pisten nebeneinander bekommen ein L für links und ein R für rechts.
+1omq31z	Was die weiße Farbe sagt
+1ng8e29	Eine Reihe Streifen markiert die Schwelle, an der der Teil zum Landen beginnt. Danach kommen die Nummer und die Mittellinie. Zwei dicke Blöcke sind der Zielpunkt: Darauf zielen die Piloten im Sinkflug. Die kleineren Balken zeigen, wie viel der Landezone schon hinter ihnen liegt.
+4sg0ou	Rot und Weiß: zu hoch oder zu tief?
+q7pgci	Neben der Piste stehen vier Lichter. Jedes sieht von oben weiß und von unten rot aus, aber jedes wechselt bei einem etwas anderen Winkel. Zwei weiße und zwei rote bedeuten: Du bist auf dem richtigen Weg. Mehr Weiß heißt zu hoch, mehr Rot heißt zu tief.
+1wc2hjb	Eine Piste bei Nacht
+1phmsdd	Blitzlichter weisen den Weg, und grüne Lichter zeigen, wo die Piste beginnt. Weiße Lichter markieren die Ränder und die Mitte. Gegen Ende wechseln die Farben zu Gelb und Rot. So wissen die Piloten, wie viel Piste noch übrig ist, auch wenn sie das Ende nicht sehen.
+1bvaq0c	Schilder am Weg
+haov4z	Rollwege haben Buchstaben. Ein schwarzes Schild sagt dir, wo du bist, und ein gelbes zeigt den Weg zu einem anderen Ort. Ein rotes Schild mit weißer Schrift ist eine Warnung: Direkt voraus liegt eine Piste. Rollwege haben blaue Lichter an den Rändern und eine gelbe Linie, der man folgt.
+tfqdwd	Halt vor der Piste
+1b8l665	Vor jeder Piste queren vier gelbe Linien den Rollweg: zwei durchgezogene und zwei gestrichelte. Liegen die durchgezogenen auf deiner Seite, musst du halten, bis der Turm dich weiterlässt. Große Flughäfen haben dazu eine Reihe roter Lichter. Niemand rollt über rote Lichter, auch wenn die Piste leer aussieht.
+6hay9u	Pistennummer
+sb90k5	N gleich psi geteilt durch zehn
+p0d225	Runde auf die nächste ganze Zahl. ψ wird vom magnetischen Norden aus gemessen, weil die Piloten sie mit ihrem Kompass vergleichen.
+186yi7a	Die Nummer am anderen Ende
+nommdg	N zwei gleich N plus oder minus achtzehn
+1gcusj2	Die Gegenrichtung liegt 180° weiter. Wähle plus oder minus so, dass das Ergebnis zwischen 01 und 36 liegt.
+1ksmp8v	Winkel zu den Lichtern
+9pvc5w	Tangens von gamma gleich h geteilt durch d
+1vuwdpn	h ist die Höhe über den Lichtern und d die Entfernung zu ihnen am Boden. Der übliche Weg ist 3° steil.
+8jp4lr	Sinkrate auf dem Weg
+1pqaann	w gleich V mal Tangens von gamma
+x4fzyz	V ist die Geschwindigkeit über Grund. Ein schnelleres Flugzeug muss schneller sinken, um auf demselben Weg zu bleiben.
+1p4mblg	Magnetische Richtung der Piste
+aqhbgx	Höhe über den Lichtern
+q3fs91	Entfernung zu den Lichtern
+4ez4fy	Sinkrate
+1o324wg	Geschwindigkeit über Grund
+jwwm4c	Auf einem üblichen Weg von 3° wechseln die vier Lichter ihre Farbe bei 2,5°, etwa 2,8°, etwa 3,2° und 3,5°. Zwischen zwei Lichtern liegt nur ein Drittel Grad. Auch Pistennummern können sich ändern: Der magnetische Norden wandert langsam, deshalb muss ein Flughafen nach Jahrzehnten manchmal neue Nummern malen. In den USA stehen einstellige Nummern ohne Null: 9 statt 09.
+fykf7a	Rechenbeispiel: drei Seemeilen davor
+1ipty3m	Ein Flugzeug ist 3 NM von den Lichtern entfernt, das sind 5.556 m. Der 3°-Weg ist dort 5.556 × tan 3° = 291 m hoch, also 955 ft.
+1etdsq6	Das Flugzeug ist auf 1.100 ft, das sind 335 m. tan γ = 335 ÷ 5.556, also γ = 3,45°.
+f07ydh	Das liegt über 2,5°, 2,8° und 3,2°, aber unter 3,5°. Die Piloten sehen drei weiße Lichter und ein rotes: etwas zu hoch.
+1q2420a	Bei 140 kt über Grund (72 m/s) braucht der 3°-Weg w = 72 × tan 3° = 3,8 m/s, also etwa 740 ft pro Minute.
+1yftfcz	Für einen Weg von 3°. Entfernung und Höhe sind von den Lichtern aus gemessen. Die Werte beginnen beim Rechenbeispiel.
+1fx8udb	Weiße Lichter
+qcagcx	Rote Lichter
+1ss9jz0	Höhe des 3°-Wegs hier
+5fgcg4	Vier rote Lichter: viel zu tief. Sofort nicht weiter sinken.
+ovls1l	Ein weißes, drei rote: etwas zu tief.
+i7zbpo	Zwei weiße, zwei rote: auf dem richtigen Weg.
+1j1uayp	Drei weiße, ein rotes: etwas zu hoch.
+1sz32jm	Vier weiße Lichter: viel zu hoch.
+1it6a3h	FAA: Aeronautical Information Manual, Kapitel 2, Abschnitt 1 (Airport Lighting Aids)
+1vvz0pl	Farben der Lichter
+tu5x2n	FAA: Aeronautical Information Manual, Kapitel 2, Abschnitt 3 (Airport Marking Aids and Signs)
+w3lrtc	Farbe und Schilder
+xv7vq8	FAA: Pilot’s Handbook of Aeronautical Knowledge, Kapitel 14 (Airport Operations)
+1jlyf2n	Pistennummern und Gleitweglichter
+zspjiu	SKYbrary: Runway Lighting (Pistenbefeuerung)
+28bjf3	die internationalen Regeln
+lc4tov	Was bedeutet die Nummer 09 auf einer Piste?
+rbnf64	Sie zeigt auf etwa 090° am Kompass, also nach Osten.
+sbprbv	Es ist die neunte Piste des Flughafens.
+xyxlg	Sie ist 9 Kilometer lang.
+18tba43	Nur neun Flugzeuge am Tag dürfen sie benutzen.
+nk4278	Hänge eine Null an die Nummer, und du hast die Richtung.
+1tik49l	Worauf zielen Piloten beim Sinkflug zur Piste?
+ve91xp	Auf die zwei dicken weißen Blöcke, den Zielpunkt.
+1iict0i	Auf den allerersten Streifen.
+q7yiby	Auf die Nummer.
+qcenlz	Auf das andere Ende.
+qikxe6	So bleibt hinter ihnen ein sicheres Stück Piste, falls sie etwas zu tief ankommen.
+9vza48	Du siehst vier rote Lichter neben der Piste. Was bedeutet das?
+1dnwsqj	Du bist viel zu tief.
+4uqycf	Du bist viel zu hoch.
+1vntkj6	Die Piste ist gesperrt.
+1xplr1k	Du bist zu schnell.
+1eddhq9	Alle vier sehen nur von unterhalb des richtigen Wegs rot aus.
+qrllx0	Nachts auf einer Piste sind die Lichter in der Mitte alle rot. Wie viel ist noch übrig?
+itcdze	300 Meter oder weniger.
+1kq900y	Genau die Hälfte.
+1o92teu	Drei Kilometer.
+lq41vm	Nichts: Die Piste beginnt hier.
+ammiq1	Zuerst wechseln sich Rot und Weiß ab, ab 900 Meter vor dem Ende. Die letzten 300 Meter sind ganz rot.
+oghi6h	Was sagt ein rotes Schild mit weißer Schrift einem Piloten auf dem Rollweg?
+1ld1wyl	Direkt voraus liegt eine Piste: Rolle nicht ohne Erlaubnis weiter.
+1ekmmo9	Den Weg zum Terminal.
+1vke3er	Den Namen dieses Rollwegs.
+egd50m	Das Tempolimit.
+1mhoa5z	Schwarze Schilder sagen, wo du bist, und gelbe zeigen den Weg.
+erlq5d	Eine Piste, zwei Namen
+1kn3rgp	Flieg 090°
+1x9h3o9	Flieg 270°
+1nhv9ki	090° ist 09, und 270° ist 27
+1t3z1b0	Zwei nebeneinander
+w0vxfi	L ist links, R ist rechts
+6j3qu0	Schwelle
+r8d4xs	Zielpunkt
+icx2n4	Mittellinie
+pyp94q	Balken der Landezone
+1l5ae11	Etwa hier setzen die Räder auf
+cwo214	In Wirklichkeit viel flacher
+16z86ch	Vier Lichter neben der Piste
+1fpuure	Viel zu hoch
+1g0w647	Etwas zu hoch
+18it0zh	Genau richtig
+2kckpn	Etwas zu tief
+1d8jr5k	Viel zu tief
+zs9240	Blitze weisen den Weg
+6p0s8l	Anfang
+z0x814	Weiße Ränder
+sxfs2c	Rot: das Ende
+52vggo	Gelbe Ränder: letzte 600 m
+zv1o9d	Mitte rot-weiß: ab 900 m
+1r31jgc	Mitte ganz rot: letzte 300 m
+1tqn1m8	Du bist auf A
+kz6ftt	Hier geht es zu B
+1jlvuz4	Piste voraus
+1rrxew5	Blaue Lichter: die Ränder
+vv7qq7	Gelbe Linie: folge ihr
+16e8qz9	Durchgezogen: Halt
+t7ax0r	bis der Turm Ja sagt
+k6dxrf	Rote Lichter: Halt
+ff551i	Grüne: weiter
+10qh56k	Am Flughafen
+wqndk	Oben in der Luft
+1jb9ige	Die Kompassrichtung einer Piste ohne die letzte Null: Eine Piste, die auf 090° zeigt, hat die Nummer 09.
+2gyil9	Der Anfang des Teils einer Piste, auf dem man landen darf. Eine Reihe weißer Streifen markiert sie, nachts grüne Lichter.
+o75b7p	Gleitweglichter (PAPI)
+1kz3yii	Vier Lichter neben einer Piste, die rot oder weiß aussehen, je nachdem, ob ein Flugzeug unter oder über dem richtigen Weg ist. PAPI steht für precision approach path indicator.
+1ufqn0o	Rollweg
+ndfd9q	Eine Straße für Flugzeuge zwischen den Parkpositionen und den Pisten. Sie hat eine gelbe Mittellinie und Buchstaben als Namen.
+1v7nchs	Haltebalken (Stop Bar)
+ld9m26	Eine Reihe roter Lichter quer über einem Rollweg vor einer Piste. Solange sie leuchten, darf kein Flugzeug darüberrollen.

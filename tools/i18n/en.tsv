@@ -56,6 +56,10 @@ np2d04	Aircraft land one after another, {d} nautical miles apart, at a ground sp
 1snrbbe	120 kt is 2 nautical miles a minute, so each nautical mile takes 30 seconds.
 1o3b1r2	A propeller turns 40 times a second, and the aircraft moves {d} m forwards in every turn. How fast does it fly?
 zoekmo	Multiply the metres in one turn by 40 to get metres a second, then by 3.6 to get km/h.
+1h1zvyj	One end of a runway has the number {n}. What is painted at the other end?
+9pnp5q	The other end points the opposite way, 180° further round, so add 18.
+169layg	A runway is {d} m long. How far from the start do its yellow edge lights begin?
+1cdwq8n	The edges are yellow along the last 600 m.
 93xxh4	One check misses 1 forgotten pin in 10. {n} people check separately. How many of 1,000 forgotten pins get past all of them?
 lnhayh	Each separate check lets only a tenth through, so divide by 10 for every check.
 xqci9u	High up, sound travels at about 1,062 km/h. How fast is a jet at Mach {m}?
@@ -892,6 +896,90 @@ fpdkmv	It leaves strong swirls in the air.
 1m3oa59	Its radio is louder.
 1e63fa0	It needs two runways.
 kqtwd5	The swirls behind the wing tips could roll a smaller aircraft, so it stays further back.
+ei0fl	Runway signs, lights and markings
+jx34g9	The number is a direction
+1b8tl8n	A runway is named after the way it points on a compass. Leave out the last zero, and 090° becomes 09. From the other end you fly the opposite way, 270°, so the same runway is called 27 there. Two runways side by side get an L for left and an R for right.
+1omq31z	What the white paint says
+1ng8e29	A row of stripes marks the threshold, where the part for landing begins. After it come the number and the centre line. Two thick blocks are the aiming point: pilots aim at them on the way down. The smaller bars show how much of the landing zone is behind them.
+4sg0ou	Red and white: high or low?
+q7pgci	Four lights stand beside the runway. Each one looks white from above and red from below, but each changes at a slightly different angle. Two white and two red mean that you are on the right path. More white means too high, and more red means too low.
+1wc2hjb	A runway at night
+1phmsdd	Flashing lights lead the way in, and green lights show where the runway begins. White lights mark its edges and its middle. Near the far end the colours change to yellow and red, so pilots know how much runway is left even when they cannot see its end.
+1bvaq0c	Signs along the way
+haov4z	Taxiways have letters. A black sign tells you where you are, and a yellow sign shows the way to somewhere else. A red sign with white letters is a warning: a runway is right ahead. Taxiways have blue lights at the edges and a yellow line to follow.
+tfqdwd	Stop before the runway
+1b8l665	Four yellow lines cross the taxiway before every runway: two solid and two dashed. If the solid lines are on your side, you must stop until the tower lets you pass. Large airports add a row of red lights. Nobody drives over red lights, even if the runway looks empty.
+6hay9u	Runway number
+sb90k5	N equals psi divided by ten
+p0d225	Round to the nearest whole number. ψ is measured from magnetic north, because pilots compare it with their compass.
+186yi7a	The number at the other end
+nommdg	N two equals N plus or minus eighteen
+1gcusj2	The opposite direction is 180° away. Choose plus or minus so that the result lies between 01 and 36.
+1ksmp8v	Angle to the lights
+9pvc5w	the tangent of gamma equals h divided by d
+1vuwdpn	h is the height above the lights and d the distance to them along the ground. The usual path is 3° steep.
+8jp4lr	Rate of descent on the path
+1pqaann	w equals V times the tangent of gamma
+x4fzyz	V is the speed over the ground. A faster aircraft must sink faster to stay on the same path.
+1p4mblg	Magnetic direction of the runway
+1au8a4p	Angle of the path
+aqhbgx	Height above the lights
+q3fs91	Distance to the lights
+4ez4fy	Rate of descent
+1o324wg	Speed over the ground
+jwwm4c	On a usual 3° path, the four lights change colour at 2.5°, about 2.8°, about 3.2° and 3.5°. The difference between two of them is only a third of a degree. Runway numbers can change too: magnetic north moves slowly, so after some decades an airport may have to paint new numbers. In the United States, single numbers are painted without the zero: 9 instead of 09.
+fykf7a	Worked example: three nautical miles out
+1ipty3m	An aircraft is 3 NM from the lights, which is 5,556 m. The 3° path is 5,556 × tan 3° = 291 m high there, or 955 ft.
+1etdsq6	The aircraft is at 1,100 ft, which is 335 m. tan γ = 335 ÷ 5,556, so γ = 3.45°.
+f07ydh	That is above 2.5°, 2.8° and 3.2°, but below 3.5°. The pilots see three white lights and one red: a bit too high.
+1q2420a	At 140 kt over the ground (72 m/s), the 3° path needs w = 72 × tan 3° = 3.8 m/s, or about 740 ft a minute.
+1yftfcz	For a 3° path. Distance and height are measured from the lights. The values start at the worked example.
+1fx8udb	White lights
+qcagcx	Red lights
+1ss9jz0	Height of the 3° path here
+5fgcg4	Four red lights: much too low. Stop descending at once.
+ovls1l	One white, three red: a bit too low.
+i7zbpo	Two white, two red: on the right path.
+1j1uayp	Three white, one red: a bit too high.
+1sz32jm	Four white lights: much too high.
+1it6a3h	FAA: Aeronautical Information Manual, chapter 2, section 1 (Airport Lighting Aids)
+1vvz0pl	colours of the lights
+tu5x2n	FAA: Aeronautical Information Manual, chapter 2, section 3 (Airport Marking Aids and Signs)
+w3lrtc	paint and signs
+xv7vq8	FAA: Pilot’s Handbook of Aeronautical Knowledge, chapter 14 (Airport Operations)
+1jlyf2n	runway numbers and glide path lights
+zspjiu	SKYbrary: Runway Lighting
+28bjf3	the international rules
+lc4tov	What does the number 09 on a runway mean?
+rbnf64	It points to about 090° on the compass, which is east.
+sbprbv	It is the ninth runway of the airport.
+xyxlg	It is 9 kilometres long.
+18tba43	Only nine aircraft a day may use it.
+nk4278	Add a zero to the number and you have the direction.
+1tik49l	Where do pilots aim on the way down to the runway?
+ve91xp	At the two thick white blocks, the aiming point.
+1iict0i	At the very first stripe.
+q7yiby	At the number.
+qcenlz	At the far end.
+qikxe6	This leaves a safe stretch of runway behind them if they come in a little low.
+9vza48	You see four red lights beside the runway. What does that mean?
+1dnwsqj	You are much too low.
+4uqycf	You are much too high.
+1vntkj6	The runway is closed.
+1xplr1k	You are too fast.
+1eddhq9	All four look red only from below the right path.
+qrllx0	On a runway at night, the lights in the middle are all red. How much is left?
+itcdze	300 metres or less.
+1kq900y	Exactly half.
+1o92teu	Three kilometres.
+lq41vm	Nothing: the runway starts here.
+ammiq1	First red and white take turns, from 900 metres before the end. The last 300 metres are all red.
+oghi6h	What does a red sign with white letters tell a pilot on a taxiway?
+1ld1wyl	A runway is right ahead: do not go on without permission.
+1ekmmo9	The way to the terminal.
+1vke3er	The name of this taxiway.
+egd50m	The speed limit.
+1mhoa5z	Black signs say where you are, and yellow signs show the way.
 ve6dmp	Inside a jet engine
 19v708b	Suck
 1m84ri6	A jet engine works in four strokes: suck, squeeze, bang, blow. First the big fan at the front draws in a huge amount of air, more than a tonne every second on a large engine at take-off.
@@ -1003,7 +1091,6 @@ t5a601	M t equals the square root of V squared plus V t squared, divided by a
 1m6fuov	With the same power the thrust falls as the aircraft gets faster. That is why propellers pull best at low speed.
 10fmmj3	Diameter of the propeller
 15fwt64	Turns per second
-1au8a4p	Angle of the path
 l2hva2	Distance from the middle
 329haq	Speed of sound
 1iu48tp	Propeller efficiency
@@ -1699,6 +1786,40 @@ m9m3p1	One of the two is enough
 r9nzla	Waiting in an oval
 xnuaa	A bigger gap behind a large aircraft
 nv3fdd	Runway
+erlq5d	One runway, two names
+1kn3rgp	Fly 090°
+1x9h3o9	Fly 270°
+1nhv9ki	090° is 09, and 270° is 27
+1t3z1b0	Two side by side
+w0vxfi	L is left, R is right
+6j3qu0	Threshold
+r8d4xs	Aiming point
+icx2n4	Centre line
+pyp94q	Bars of the landing zone
+1l5ae11	The wheels touch down near here
+cwo214	Drawn much steeper than it is
+16z86ch	Four lights beside the runway
+1fpuure	Much too high
+1g0w647	A bit too high
+18it0zh	Just right
+2kckpn	A bit too low
+1d8jr5k	Much too low
+zs9240	Flashes lead in
+6p0s8l	Runway begins
+z0x814	White edges
+sxfs2c	Red: the end
+52vggo	Yellow edges: last 600 m
+zv1o9d	Middle red and white: from 900 m
+1r31jgc	Middle all red: last 300 m
+1tqn1m8	You are on A
+kz6ftt	This way to B
+1jlvuz4	Runway ahead
+1rrxew5	Blue lights: the edges
+vv7qq7	Yellow line: follow it
+16e8qz9	Solid lines: stop
+t7ax0r	until the tower says go
+k6dxrf	Red lights: stop
+ff551i	Green ones: go on
 3715hu	Fan
 czbvr0	Compressor
 ozcb88	Combustion chamber
@@ -1865,9 +1986,9 @@ u3pmih	More power
 1la3omh	Half a tonne more every second
 pn9vj2	The hump
 1ch7ihv	Start here
-14vgvdd	Flying the aircraft
+10qh56k	At the airport
 1pv2lvd	The machine
-1jbf8vb	Air, weather and high speed
+wqndk	Up in the air
 1gpv7f9	Other ways to fly
 i71d6o	{n} steps
 5cycm0	City bus
@@ -2844,6 +2965,14 @@ j4dzee	Remove before flight
 3xhlxh	Gust lock
 18lxx53	A lock that holds the rudder, elevator or ailerons still on a parked aircraft, so that the wind cannot slam them about.
 1yi9s6y	Blocks put in front of and behind a wheel to stop a parked aircraft from rolling.
+1jb9ige	The compass direction of a runway without its last zero: a runway that points to 090° is number 09.
+2gyil9	The beginning of the part of a runway that can be used for landing. A row of white stripes marks it, and green lights at night.
+o75b7p	Glide path lights (PAPI)
+1kz3yii	Four lights beside a runway that show red or white, depending on whether an aircraft is below or above the right path. PAPI stands for precision approach path indicator.
+1ufqn0o	Taxiway
+ndfd9q	A road for aircraft between the stands and the runways. It has a yellow centre line and is named with letters.
+1v7nchs	Stop bar
+ld9m26	A row of red lights across a taxiway in front of a runway. No aircraft may cross it while it is lit.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
