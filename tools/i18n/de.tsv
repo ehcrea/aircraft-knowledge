@@ -4550,3 +4550,89 @@ ahxjqn	Verteilter Antrieb
 1dqg2g1	Viele kleine Motoren, über das Flugzeug verteilt, statt ein oder zwei großer.
 1xq4m0i	Die sechs Rotoren überstreichen 6 × π × 1,4² = 37 m². Schweben braucht etwa 512 kW.
 3f08gw	Ohne Flügel müsste es den ganzen Weg schweben, und die Batterie würde nicht einmal für die Reserve reichen.
+9pravi	Wenn sich alle vier Rotoren schneller drehen, steigt die Drohne. Drehen sich alle vier langsamer, sinkt sie. Dazwischen gibt es eine Drehzahl, bei der sie genau mit dem Gewicht der Drohne nach oben drücken. Dann schwebt sie und bleibt auf gleicher Höhe.
+1uk95zr	Langsamer: sie sinkt
+1qnnhrn	Sie sinkt.
+1haxmfs	Im Wind stillstehen
+1t63or6	Die Drohne steht auf ihrer Matte, und ein Wind von etwa 20 km/h weht über die Wiese. Lass die Steuerung los, und sie bleibt, wo sie ist.
+1ezc77h	Schiebe den Hebel über die Mitte, um abzuheben, und lass bei etwa 3 m los. Bleib 4 Sekunden über der Matte
+17nxc1n	Halte Shift, um abzuheben, und lass bei etwa 3 m los. Bleib 4 Sekunden über der Matte
+z5r1qw	Halte ◀ oder ▶ und drehe dich einmal ganz herum. Sieh zu, wie sie sich in den Wind neigt
+1htuhhk	Halte E oder Q und drehe dich einmal ganz herum. Sieh zu, wie sie sich in den Wind neigt
+1o7u48z	Schiebe den Hebel etwas unter die Mitte und lande auf der Matte
+manop0	Halte N und lande auf der Matte
+1uj4ubq	Die Drohne neigt sich immer ein wenig in den Wind, egal wohin ihre Nase zeigt. Ihr Computer vergleicht, wo sie ist und wo sie sein sollte, und korrigiert die vier Motoren viele Male pro Sekunde. Zum Drehen lässt er ein Rotorpaar schneller und das andere langsamer laufen.
+cg02a1	Den Mast prüfen
+1l08rqq	An der Wiese führt eine Stromleitung vorbei. Die rosa Ringe zeigen zwei Stellen, von denen aus du die Mastspitze ansehen kannst, mit gutem Abstand zu den Drähten.
+6ic3ei	Steige zum ersten Ring links vom Mast. Bleib darin, mit der Nase zum Mast; die Kamerataste zeigt, was die Drohne sieht
+1dqf2mo	Steige zum ersten Ring links vom Mast. Bleib darin, mit der Nase zum Mast; drücke C, um zu sehen, was die Drohne sieht
+1g1hgj3	Jetzt der zweite Ring, rechts vom Mast. Drehe die Nase wieder zum Mast und bleib still stehen
+kz8doy	Flieg zurück und lande auf der Matte, oder tippe auf Zurück zum Start
+1ytcmn0	Flieg zurück und lande auf der Matte, oder drücke O für den Rückflug zum Start
+xw17gy	Stromleitungen, Brücken und Dächer zu prüfen ist für Drohnen Alltag. Niemand muss klettern, und kein Hubschrauber muss nahe an den Drähten schweben. Der Pilot hält sicheren Abstand und hat immer einen Rückweg.
+hrwpne	Zeit für den Heimweg
+wwk3j	Die Drohne ist in der Luft, die Batterie steht bei 30 %. Der Wind weht von der Matte weg, daher kostet der Rückweg mehr als der Hinweg.
+1inoh83	Flieg geradeaus, bis du 200 m entfernt bist. Der Wind hilft dir
+13lpnhd	Tippe auf Zurück zum Start, bevor die Batterie zu leer wird
+r0u4al	Drücke O für den Rückflug zum Start, bevor die Batterie zu leer wird
+1df39fl	Hände weg: Sieh zu, wie sie steigt, gegen den Wind zurückfliegt und auf der Matte landet
+tywjnt	Gegen den Wind muss sich die Drohne stärker neigen und länger arbeiten, daher kostet der Heimweg mehr von der Batterie. Deshalb kehren Piloten früh um. Eine Drohne mit schwacher Batterie fliegt von selbst zurück, aber nur, wenn noch genug übrig ist.
+8olpx0	Tippe auf den runden Pfeil, um es noch einmal zu versuchen
+tellgu	Drücke R, um es noch einmal zu versuchen
+5j8yhm	Drehen
+18lh892	Zurück zum Start
+k4nxby	Hier bleiben
+13kib75	Die Drohne hat einen Mast getroffen.
+17x7558	Die Drohne hat die Stromleitung getroffen. Die Drähte sind schwer zu sehen.
+15kw8z1	Die Drohne hat die Scheune getroffen.
+3d09dc	Die Drohne ist in einen Baum oder die Hecke geflogen.
+by4kc1	Die Drohne hat den Lieferwagen getroffen.
+es3ahe	Die Drohne kam dem Piloten zu nahe. Halte großen Abstand zu Menschen.
+mjnud3	Die Drohne ist im Teich gelandet.
+hjsk64	Ein Rotorblatt hat den Boden berührt.
+t0e9qh	Sie setzte schief oder seitlich rutschend auf und kippte um.
+1j43ihh	Harte Landung: Die Drohne hat den Boden zu schnell getroffen.
+993rsy	Auf der Matte, die Rotoren im Leerlauf: Schiebe den Hebel über die Mitte, um abzuheben
+1ustsmk	Auf der Matte, die Rotoren im Leerlauf: Halte Shift, um abzuheben
+13nbqu6	Mit schwacher Batterie gelandet. Starte neu für eine volle
+knu5ab	Die Batterie ist fast leer, daher landet die Drohne dort, wo sie ist
+8wmees	Die Batterie ist schwach, daher fliegt die Drohne von selbst zurück. Bewege den Stick, um zu übernehmen
+p3zn45	Zurück zum Start: Sie steigt auf 30 m, fliegt zurück und landet auf der Matte. Bewege den Stick, um zu übernehmen
+la39eh	Die Batterie wird schwach: Tippe auf Zurück zum Start
+wbaxhh	Die Batterie wird schwach: Drücke O für den Rückflug zum Start
+1d0kvix	Das ist die Grenze, 120 m: Der Himmel darüber gehört Luftfahrzeugen mit Menschen an Bord
+ikozk	Das ist der Rand des Fluggebiets: Weiter weg könnte der Pilot die Drohne nicht sehen
+1twb899	Sehr nah an etwas: Flieg langsam und halte Abstand zu den Drähten
+1swhuqf	Weit weg: Für den Piloten ist die Drohne nur noch ein Punkt
+2vfr7r	Steigen: Alle vier Rotoren drehen schneller. Lass den Hebel los, um auf dieser Höhe zu bleiben
+14aeo2q	Steigen: Alle vier Rotoren drehen schneller. Lass Shift los, um auf dieser Höhe zu bleiben
+if6sp3	Sinken: Alle vier Rotoren drehen langsamer. Lass den Hebel los, um auf dieser Höhe zu bleiben
+1ug27l4	Sinken: Alle vier Rotoren drehen langsamer. Lass N los, um auf dieser Höhe zu bleiben
+vto3n6	Sie neigt sich, also zieht ein Teil des Schubs sie voran. Lass den Stick los, um anzuhalten
+nbwqoc	Sie hält ihren Platz: Sie neigt sich in den Wind, um zu bleiben, wo sie ist
+juqfl2	Abdriften: Ohne Positionshaltung tragen der Wind und ihr eigener Schwung sie davon
+18t7joj	Schweben: Die Rotoren drücken genau mit dem Gewicht der Drohne nach oben
+16x48ho	Die Drohne über einer Wiese, von hinten gesehen. Klicke oder tippe hier und fliege dann mit den unten aufgeführten Tasten.
+1ldr641	Drohne
+32wbei	Vier Rotoren, niemand an Bord
+4o5bmg	Positionshaltung: an
+1l511xu	Positionshaltung: aus
+95nd3o	Ist sie an, hält die Drohne an und bleibt, wo sie ist, wenn du loslässt. Ist sie aus, bleibt sie waagerecht, treibt aber mit dem Wind.
+t3caf1	Du bist der Pilot in der orangen Jacke, und die Drohne steht auf ihrer Matte in der Wiese. Lass die Steuerung los, und sie bleibt, wo sie ist. Keine Punkte, keine Uhr.
+7effj5	Auf der Matte
+h40za3	Nach links drehen
+103lnms	Nach rechts drehen
+10k9urr	Vorwärts, rückwärts fliegen
+ill55a	Nach links, nach rechts fliegen
+duxjjy	Nach links, nach rechts drehen
+rpsxhx	Hoch, runter; loslassen, um auf dieser Höhe zu bleiben
+ayq02m	Zurück zum Start, oder hier bleiben
+i9dz4c	Ansicht wechseln: von hinten, die Kamera der Drohne, die Augen des Piloten
+1pjfwgn	Ziehe auf der linken Bildhälfte, um vorwärts, rückwärts oder seitwärts zu fliegen, aus Sicht der Drohne. Lass los, und sie hält an.
+pizg6l	Der Hebel ist rechts: Über der grünen Marke steigt die Drohne, darunter sinkt sie, und losgelassen hält sie die Höhe. Die Pfeile daneben drehen sie.
+vfqgyy	Drücke eine beliebige Taste, um ihn zu verbinden. Der linke Stick fliegt die Drohne; der rechte Stick oder die Schultertasten drehen sie.
+5wnkir	Der rechte Trigger lässt sie steigen, der linke sinken; die rechte Taste bringt sie zurück.
+1lcj9ib	Klicke oder tippe zuerst auf das Bild, damit es die Tasten annimmt. Halte zum Abheben Shift, bis du in der Luft bist, und lass dann los. In der Ansicht des Piloten zeigt der orange Pfeil, wohin die Nase zeigt: Zeigt er auf dich, sind links und rechts vertauscht.
+1c5t7ds	Fliege ein Schulflugzeug, ein Segelflugzeug, ein Wasserflugzeug, ein Verkehrsflugzeug, einen Hubschrauber oder eine Drohne, alles in 3D. Es gibt keine Punkte, also lass dir Zeit.
+14dvk3m	So funktioniert's erklärt das Fliegen in {n} kurzen animierten Lektionen; jede hat einen Teil Tiefer einsteigen mit den Gleichungen, einem Rechenbeispiel und einem Rechner. In Los, wir fliegen! fliegst du ein Schulflugzeug, ein Segelflugzeug, ein Wasserflugzeug, ein Verkehrsflugzeug, einen Hubschrauber oder eine Drohne in 3D, bei verschiedenem Wetter und zu jeder Tageszeit, mit geführten Übungen und ohne Punkte. Es ist ein Lernspiel, kein Flugsimulator für die Pilotenausbildung.
+p748qv	Fliege eine Drohne: Halte sie im Wind still, sieh dir eine Stromleitung aus der Nähe an und komm zurück, bevor die Batterie schwach wird. Es gibt keine Punkte, also lass dir Zeit.

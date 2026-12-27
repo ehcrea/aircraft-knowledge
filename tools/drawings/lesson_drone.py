@@ -105,8 +105,8 @@ def two():
     o = [f'<g class="dr-c0">{cloud(66, 110, 1.2)}</g>', cloud(880, 96, 1.1), P('M0,404 H1000 V440 H0 Z', 'url(#drland)', w=0) + P('M0,404 H1000', w=2)]
     o += [P('M212,70 V400', w=3)] + [P(f'M212,{y} h{16 if i % 2 == 0 else 9}', w=2.4) for i, y in enumerate(range(70, 401, 33))]
     o.append(f'<g class="dr-y2"><path d="M200,0 l-18,-9 v18 Z" fill="{RUST}"></path><g transform="translate(470,0)">' + side() + tip_arrow('dr-th', -SX, -50, 82, BLUE) + tip_arrow('dr-th', SX, -50, 82, BLUE) + tip_arrow('dr-wt', 0, 30, 100, RUST, up=False, w=12) + '</g></g>')
-    o += [Q(712, 128, 268, 196, CARD, 14, 2.6)] + [f'<g class="dr-r{i}">{Q(724, 146 + 56 * i, 244, 48, "#FBE4D3", 10, 2.4, ORANGE)}</g>' for i in range(3)]
-    o += [P(f'M{746},{y} v-22 M738,{y - 13} l8,-10 l8,10', st=GREEN, w=4, extra=ROUND) for y in (181,)] + [P('M736,226 h20', st=N, w=4, extra=ROUND), P('M746,270 v22 M738,283 l8,10 l8,-10', st=RUST, w=4, extra=ROUND)]
+    o += [Q(688, 128, 300, 196, CARD, 14, 2.6)] + [f'<g class="dr-r{i}">{Q(696, 146 + 56 * i, 284, 48, "#FBE4D3", 10, 2.4, ORANGE)}</g>' for i in range(3)]
+    o += [P(f'M{712},{y} v-22 M704,{y - 13} l8,-10 l8,10', st=GREEN, w=4, extra=ROUND) for y in (181,)] + [P('M702,226 h20', st=N, w=4, extra=ROUND), P('M712,270 v22 M704,283 l8,10 l8,-10', st=RUST, w=4, extra=ROUND)]
     return ''.join(o)
 
 
@@ -221,7 +221,7 @@ def svg():
     lead = lambda *d: ''.join(P(x, w=1.6, extra='class="o1 ld" style="--d: .6s"') for x in d)
     o.append(lead('M128,82 L190,108', 'M92,372 L132,318', 'M344,74 L342,222', 'M446,112 L398,216'))
     L = [(110, 72, 'middle', 1, .4, 'rot'), (84, 392, 'middle', 1, .8, 'mot'), (344, 62, 'middle', 1, 1.2, 'bat'), (452, 100, 'middle', 1, 1.6, 'com'), (863, 76, 'middle', 1, 1, 'fix'), (863, 268, 'middle', 1, 2, 'spd'), (863, 400, 'middle', 1, 2.4, 'only'),
-         (236, 62, 'start', 2, .4, 'hei'), (766, 176, 'start', 2, .8, 'up'), (766, 232, 'start', 2, 1.2, 'eq'), (766, 288, 'start', 2, 1.6, 'dn'), (846, 112, 'middle', 2, .6, 'all'),
+         (236, 62, 'start', 2, .4, 'hei'), (730, 176, 'start', 2, .8, 'up'), (730, 232, 'start', 2, 1.2, 'eq'), (730, 288, 'start', 2, 1.6, 'dn'), (838, 112, 'middle', 2, .6, 'all'),
          (632, 78, 'start', 4, .4, 'who'), (632, 120, 'start', 4, .8, 'pa'), (632, 212, 'start', 4, 1.2, 'pb'), (752, 346, 'start', 4, 1.8, 'nose'), (752, 370, 'start', 4, 2.2, 'high'),
          (24, 116, 'start', 5, .4, 'gust'), (118, 410, 'middle', 5, .8, 'sens'), (316, 410, 'middle', 5, 1.1, 'cpu'), (514, 410, 'middle', 5, 1.4, 'mots'), (680, 78, 'start', 5, .8, 'tilt'), (970, 78, 'end', 5, 2.4, 'wo'), (970, 292, 'end', 5, 1.8, 'wi'), (962, 412, 'end', 5, 1, 'time'),
          (60, 112, 'start', 6, .4, 'lim'), (192, 368, 'start', 6, 1, 'see'), (560, 268, 'middle', 6, 1.6, 'crowd'), (846, 122, 'middle', 6, 2.2, 'apt')]
@@ -268,7 +268,7 @@ CSS = ''.join([
 
 ENTRY = """{ id: 'drone', cls: 'an-drone', ms: 11000, words: ['quadcopter', 'flight-controller', 'gyroscope', 'roll-pitch-yaw', 'return-to-home'], title: t('How a drone flies'), steps: [
       [t('Four rotors, few moving parts'), t('Each rotor has fixed blades and sits right on an electric motor. There is no rudder, there are no ailerons, and the blades don’t change their angle as on a helicopter. The drone does everything with one trick: it changes how fast each motor turns.')],
-      [t('Up, down and hover'), t('When all four rotors turn faster, the drone climbs. When all four turn slower, it sinks. In between there is a speed at which they push up with exactly the drone’s weight. Then it hovers and stays at the same height.')],
+      [t('Up, down and hover'), t('When all four rotors turn faster, the drone climbs. When all four turn slower, it descends. In between there is a speed at which they push up with exactly the drone’s weight. Then it hovers and stays at the same height.')],
       [t('Tilt to move'), t('To fly forward, the back rotors turn faster for a moment and the front ones slower. The drone tilts, and now part of the thrust pulls it forward. To stop, it tilts the other way. It flies sideways in just the same way.')],
       [t('Turning on the spot'), t('Every rotor twists the drone a little the other way. Two rotors turn clockwise and two anticlockwise, so the twists cancel out. If one pair speeds up and the other slows down, the drone turns. Together they still push up just as hard, so it stays at the same height.')],
       [t('A computer that never rests'), t('A drone like this can’t balance by itself. Tiny sensors feel every tilt. The computer compares it with what the pilot wants and corrects the four motors, hundreds of times a second. The pilot only says where to go.')],
@@ -279,7 +279,7 @@ ENTRY = """{ id: 'drone', cls: 'an-drone', ms: 11000, words: ['quadcopter', 'fli
       [1, t('Everyday flights far beyond the pilot’s sight. In many countries they still need a special permit.')]] } },"""
 
 LABELS = ("dr_rot: t('Rotor'), dr_mot: t('Motor'), dr_bat: t('Battery'), dr_com: t('Computer'), dr_fix: t('Blades at a fixed angle'), dr_spd: t('Speed of the motor'), dr_only: t('Only this changes'), "
-          "dr_hei: t('Height'), dr_all: t('All four rotors'), dr_up: t('Faster: it climbs'), dr_eq: t('Just right: it hovers'), dr_dn: t('Slower: it sinks'), "
+          "dr_hei: t('Height'), dr_all: t('All four rotors'), dr_up: t('Faster: it climbs'), dr_eq: t('Just right: it hovers'), dr_dn: t('Slower: it descends'), "
           "dr_p1: t('Hovering'), dr_p2: t('It tilts forward and speeds up'), dr_p3: t('It tilts back and stops'), "
           "dr_who: t('How fast do they turn?'), dr_pa: t('Clockwise'), dr_pb: t('Anticlockwise'), dr_nose: t('The drone turns'), dr_high: t('Its height stays the same'), "
           "dr_gust: t('Gust of wind'), dr_sens: t('Sensors'), dr_cpu: t('Computer'), dr_mots: t('Motors'), dr_tilt: t('Tilt'), dr_wo: t('Without: it tips over'), dr_wi: t('With the computer'), dr_time: t('Time'), "
@@ -335,7 +335,7 @@ QUIZ = r"""[
    [t('To charge its battery.'), t('To make its motors stronger.'), t('To count its flights.')],
    t('The computer corrects the motors hundreds of times a second.'), 5],
   [t('A drone hovers. Then all four rotors turn faster. What happens?'), t('It climbs.'),
-   [t('It turns.'), t('It flies backwards.'), t('It sinks.')],
+   [t('It turns.'), t('It flies backwards.'), t('It descends.')],
    t('The rotors now push up with more than its weight.'), 2]]"""
 
 if __name__ == '__main__':

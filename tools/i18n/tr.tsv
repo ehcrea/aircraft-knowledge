@@ -4550,3 +4550,89 @@ ahxjqn	Dağıtılmış tahrik
 1dqg2g1	Bir ya da iki büyük motor yerine hava aracına dağıtılmış birçok küçük motor.
 1xq4m0i	Altı rotor 6 × π × 1,4² = 37 m² alan tarar. Havada asılı durmak yaklaşık 512 kW ister.
 3f08gw	Kanadı olmasa bütün yolu havada asılı uçması gerekirdi ve batarya yedeğe bile yetmezdi.
+9pravi	Dört rotor da hızlanınca dron yükselir. Dördü de yavaşlayınca alçalır. Arada öyle bir hız vardır ki, rotorlar tam dronun ağırlığı kadar yukarı iter. O zaman havada asılı kalır ve aynı yükseklikte durur.
+1uk95zr	Yavaş: alçalır
+1qnnhrn	Alçalır.
+1haxmfs	Rüzgârda yerinde kal
+1t63or6	Dron pistinin üstünde duruyor ve çayırda yaklaşık 20 km/sa hızla rüzgâr esiyor. Kumandaları bırakınca dron olduğu yerde kalır.
+1ezc77h	Havalanmak için kolu ortanın üstüne kaydır ve yaklaşık 3 m'de bırak. 4 saniye pistin üstünde kal
+17nxc1n	Havalanmak için Shift'i basılı tut ve yaklaşık 3 m'de bırak. 4 saniye pistin üstünde kal
+z5r1qw	◀ ya da ▶ düğmesini basılı tut ve bir tam tur dön. Dronun rüzgâra doğru eğildiğini izle
+1htuhhk	E'yi ya da Q'yu basılı tut ve bir tam tur dön. Dronun rüzgâra doğru eğildiğini izle
+1o7u48z	Kolu ortanın biraz altına kaydır ve pistin üstüne in
+manop0	N'yi basılı tut ve pistin üstüne in
+1uj4ubq	Burnu nereye bakarsa baksın, dron hep biraz rüzgâra doğru eğilir. Bilgisayarı bulunduğu yeri olması gereken yerle karşılaştırır ve dört motoru saniyede birçok kez düzeltir. Dönmek için bir rotor çiftini hızlandırır, ötekini yavaşlatır.
+cg02a1	Direği kontrol et
+1l08rqq	Çayırın yanından bir elektrik hattı geçiyor. Pembe halkalar, tellerden yeterince uzakta, direğin tepesine bakabileceğin iki yeri gösterir.
+6ic3ei	Direğin solundaki ilk halkaya yüksel. Burnun direğe bakarken halkanın içinde kal; kamera düğmesi dronun ne gördüğünü gösterir
+1dqf2mo	Direğin solundaki ilk halkaya yüksel. Burnun direğe bakarken halkanın içinde kal; dronun ne gördüğünü görmek için C'ye bas
+1g1hgj3	Şimdi direğin sağındaki ikinci halka. Burnu yeniden direğe çevir ve yerinde kal
+kz8doy	Geri uç ve pistin üstüne in ya da Eve dön düğmesine dokun
+1ytcmn0	Geri uç ve pistin üstüne in ya da eve dönmek için O'ya bas
+xw17gy	Elektrik hatlarını, köprüleri ve çatıları kontrol etmek dronların günlük işidir. Kimsenin tırmanması gerekmez, hiçbir helikopterin tellerin yanında asılı kalması da gerekmez. Pilot güvenli mesafeyi korur ve her zaman bir dönüş yolu bırakır.
+hrwpne	Eve dönme zamanı
+wwk3j	Dron havada, bataryası %30. Rüzgâr pistten uzağa doğru esiyor; bu yüzden dönüş, gidişten daha çok enerji ister.
+1inoh83	200 m uzağa varana kadar dümdüz uç. Rüzgâr sana yardım eder
+13lpnhd	Batarya çok azalmadan Eve dön düğmesine dokun
+r0u4al	Batarya çok azalmadan eve dönmek için O'ya bas
+1df39fl	Ellerini çek: yükselişini, rüzgâra karşı geri uçuşunu ve pistin üstüne inişini izle
+tywjnt	Dron rüzgâra karşı daha çok eğilmek ve daha uzun çalışmak zorundadır; bu yüzden dönüş bataryadan daha çok harcar. Pilotlar bu nedenle erken geri döner. Bataryası azalan dron eve kendisi uçar, ama yalnızca yeterince enerji kaldıysa.
+8olpx0	Yeniden denemek için yuvarlak oka dokun
+tellgu	Yeniden denemek için R'ye bas
+5j8yhm	Dönüş
+18lh892	Eve dön
+k4nxby	Burada kal
+13kib75	Dron bir direğe çarptı.
+17x7558	Dron elektrik hattına çarptı. Telleri görmek zordur.
+15kw8z1	Dron ahıra çarptı.
+3d09dc	Dron bir ağaca ya da çalılara uçtu.
+by4kc1	Dron minibüse çarptı.
+es3ahe	Dron pilota fazla yaklaştı. İnsanlardan iyice uzak dur.
+mjnud3	Dron gölete düştü.
+hjsk64	Bir rotor pali yere değdi.
+t0e9qh	Eğik ya da yana kayarak yere değdi ve devrildi.
+1j43ihh	Sert iniş: dron yere çok hızlı çarptı.
+993rsy	Pistin üstünde, rotorlar rölantide: havalanmak için kolu ortanın üstüne kaydır
+1ustsmk	Pistin üstünde, rotorlar rölantide: havalanmak için Shift'i basılı tut
+13nbqu6	Az bataryayla indi. Dolu bir batarya için yeniden başlat
+knu5ab	Batarya bitmek üzere, bu yüzden dron olduğu yere iniyor
+8wmees	Batarya azaldı, bu yüzden dron eve kendisi uçuyor. Kumandayı almak için çubuğu oynat
+p3zn45	Eve dönüyor: 30 m'ye yükselir, geri uçar ve pistin üstüne iner. Kumandayı almak için çubuğu oynat
+la39eh	Batarya azalıyor: Eve dön düğmesine dokun
+wbaxhh	Batarya azalıyor: eve dönmek için O'ya bas
+1d0kvix	Sınır burası, 120 m: yukarıdaki gökyüzü içinde insan olan hava araçları içindir
+ikozk	Uçuş alanının kenarındasın: daha uzakta pilot dronu göremez
+1twb899	Bir şeye çok yakınsın: yavaş git ve tellerden uzak dur
+1swhuqf	Uzakta: dron artık pilot için yalnızca bir nokta
+2vfr7r	Tırmanıyor: dört rotor da daha hızlı dönüyor. Bu yükseklikte kalmak için kolu bırak
+14aeo2q	Tırmanıyor: dört rotor da daha hızlı dönüyor. Bu yükseklikte kalmak için Shift'i bırak
+if6sp3	Alçalıyor: dört rotor da daha yavaş dönüyor. Bu yükseklikte kalmak için kolu bırak
+1ug27l4	Alçalıyor: dört rotor da daha yavaş dönüyor. Bu yükseklikte kalmak için N'yi bırak
+vto3n6	Eğildi, bu yüzden itkinin bir kısmı onu ileri çekiyor. Durmak için çubuğu bırak
+nbwqoc	Yerini koruyor: olduğu yerde kalmak için rüzgâra doğru eğiliyor
+juqfl2	Sürükleniyor: konum koruma kapalıyken onu rüzgâr ve kendi hızı taşır
+18t7joj	Havada asılı: rotorlar tam dronun ağırlığı kadar yukarı iter
+16x48ho	Çayırın üstündeki dron, arkadan görünüyor. Buraya tıkla ya da dokun, sonra aşağıdaki tuşlarla uç.
+1ldr641	Dron
+32wbei	Dört rotor, içinde kimse yok
+4o5bmg	Konum koruma: açık
+1l511xu	Konum koruma: kapalı
+95nd3o	Açıkken, kumandaları bırakınca dron durur ve olduğu yerde kalır. Kapalıyken düz durur ama rüzgârla sürüklenir.
+t3caf1	Turuncu ceketli pilot sensin; dron çayırdaki pistinin üstünde. Kumandaları bırakınca olduğu yerde kalır. Puan yok, süre yok.
+7effj5	Pistin üstünde
+h40za3	Sola dön
+103lnms	Sağa dön
+10k9urr	İleri uç, geri uç
+ill55a	Sola uç, sağa uç
+duxjjy	Sola dön, sağa dön
+rpsxhx	Yukarı, aşağı; o yükseklikte kalmak için bırak
+ayq02m	Eve dön ya da burada kal
+i9dz4c	Görünümü değiştir: arkadan, dronun kamerası, pilotun gözünden
+1pjfwgn	Dronun baktığı yöne göre ileri, geri ya da yana uçmak için resmin sol yarısında sürükle. Bırakınca durur.
+pizg6l	Kol sağdadır: yeşil işaretin üstünde tırmanır, altında alçalır, bırakınca yüksekliğini korur. Yanındaki oklar dronu döndürür.
+vfqgyy	Bağlamak için herhangi bir düğmesine bas. Sol çubuk dronu uçurur; sağ çubuk ya da omuz düğmeleri onu döndürür.
+5wnkir	Sağ tetik tırmandırır, sol tetik alçaltır; sağdaki düğme dronu eve getirir.
+1lcj9ib	Önce resme tıkla ya da dokun ki tuşları alsın. Havalanmak için havada olana kadar Shift'i basılı tut, sonra bırak. Pilotun görünümünde turuncu ok burnun nereye baktığını gösterir: ok sana bakıyorsa sol ile sağ yer değiştirir.
+1c5t7ds	Bir eğitim uçağını, planörü, deniz uçağını, yolcu uçağını, helikopteri ya da dronu 3D olarak uçur. Puan yok, acele etme.
+14dvk3m	Nasıl çalışır bölümü uçuşu {n} kısa animasyonlu derste anlatır; her dersin denklemler, çözümlü bir örnek ve bir hesaplayıcı içeren bir Daha derine in kısmı vardır. Haydi uçalım! bölümünde bir eğitim uçağını, planörü, deniz uçağını, yolcu uçağını, helikopteri ya da dronu 3B olarak, farklı hava koşullarında ve günün her saatinde, puan olmadan, yönlendirmeli alıştırmalarla uçurursun. Bu bir öğrenme oyunudur, pilot eğitimi için bir uçuş simülatörü değildir.
+p748qv	Dron uçur: rüzgârda yerinde kal, bir elektrik hattına yakından bak ve batarya azalmadan eve dön. Puan yok, acele etme.
