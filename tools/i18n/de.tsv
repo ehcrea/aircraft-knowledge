@@ -4313,3 +4313,240 @@ kshsls	Ein Sensor, der spürt, wie schnell sich etwas dreht oder neigt. Ältere 
 16st9jn	Rückkehr zum Startpunkt
 5fqkm7	Was viele Drohnen von selbst tun, wenn das Funksignal abreißt oder die Batterie fast leer ist: Sie fliegen zurück zum Startpunkt.
 1g5c16h	Fester Blattwinkel
+rpqg1n	Zwei Flugzeuge sind {d} km voneinander entfernt und kommen sich jede Sekunde {v} m näher. Wie lange dauert es, bis sie sich treffen?
+nch84n	Teile die Entfernung durch die Geschwindigkeit, mit der sie sich nähern.
+a6n3m	Ein Lufttaxi fliegt 200 km/h und braucht 150 kW. Wie viel Energie verbraucht es für {d} km?
+1ew77du	Teile die Entfernung durch die Geschwindigkeit, dann hast du die Stunden. Nimm sie mal die Leistung.
+iwjon8	Fliegen ohne Pilot an Bord
+1ytpyfx	Kein Pilot an Bord, aber jemand hat die Verantwortung
+7d21oc	Das Flugzeug, die Bodenstation und die Funkverbindung dazwischen arbeiten als ein System. Am Boden überwacht ein Fernpilot den Flug, manchmal von sehr weit weg. Pilot und Betreiber bleiben verantwortlich, genau als säße jemand im Cockpit.
+nunew3	Drei verschiedene Dinge
+addfrd	Bei der Fernsteuerung lenkt ein Mensch. Ein automatisches Flugzeug folgt einem vorher gemachten Plan, wie ein Autopilot. Ein autonomes kann selbst wählen, was es tut, wenn etwas Unerwartetes passiert, zum Beispiel wenn ein Gewitter im Weg ist.
+1tq3wbn	Wahrnehmen, entscheiden, handeln
+cdzojn	Satelliten sagen dem Flugzeug, wo es ist. Kameras, Radar und andere Sensoren sagen ihm, was um es herum ist. Der Computer vergleicht das alles mit dem Plan und bewegt die Ruder. Dann fängt er von vorn an, viele Male pro Sekunde.
+1gq017	Andere sehen
+1fftesy	Ein Pilot schaut aus dem Fenster und weicht aus. Ein Flugzeug ohne Pilot an Bord braucht einen anderen Weg. Es hört auf die Signale anderer Flugzeuge, sucht sie mit seinen Sensoren und weicht rechtzeitig aus.
+7opuqd	Wenn die Verbindung abreißt
+xmfdkm	Das Flugzeug muss vorher wissen, was es tun soll. Es kann eine Weile warten, zurückfliegen oder an einem sicheren Ort landen. Auf der Karte gibt es auch eine Linie, die es nicht überqueren darf. Für eine schwache Batterie oder einen ausgefallenen Motor braucht es auch einen Plan.
+lvrzte	Vertrauen muss man sich verdienen
+1bm9is3	Lange, eintönige oder gefährliche Arbeiten passen gut zu diesen Flugzeugen: Stromleitungen prüfen, Karten erstellen, Brände beobachten, Medikamente bringen. Je mehr Menschen verletzt werden könnten, wenn etwas schiefgeht, desto mehr Nachweise verlangen die Behörden.
+fbz5t7	Karten erstellen, Stromleitungen prüfen und Brände beobachten. Viele dieser Flüge brauchen eine besondere Genehmigung.
+h5223v	Medikamente, die in manchen Ländern von kleinen unbemannten Flugzeugen gebracht werden.
+1k8hyc7	Frachtflugzeuge ohne Pilot an Bord.
+nbqix3	Lange Flüge außer Sicht des Piloten als etwas Alltägliches. In mehreren Ländern werden die Regeln dafür noch gemacht.
+3vomuh	Verkehrsflugzeuge voller Passagiere und ohne Pilot.
+lnu3th	Zeit bis zum Treffen
+fy1km	t gleich d geteilt durch v eins plus v zwei
+uw50a7	Wenn zwei Flugzeuge aufeinander zufliegen, addieren sich ihre Geschwindigkeiten.
+r8yiwj	Wie weit es ausweicht
+9hhzim	s gleich ein halb mal a mal t Quadrat
+1n2vtsg	Doppelt so viel Zeit ergibt die vierfache Strecke. Es hilft also sehr, das andere Flugzeug früh zu sehen.
+hi3unt	Zeit zum Ausweichen
+bksge7	t gleich Wurzel aus zwei s geteilt durch a
+3e36iu	a sagt, wie stark es drehen oder steigen kann. In einer sanften Kurve sind es etwa 2 m/s².
+1jl450b	Kürzeste Verzögerung über einen Satelliten
+11oh2v	t gleich zwei h geteilt durch c
+1no1wfh	Funkwellen sind so schnell wie das Licht, 300.000 km pro Sekunde. Sie laufen hinauf zum Satelliten und wieder herunter.
+1cacprt	Abstand zwischen den Flugzeugen
+15jw0n	Geschwindigkeiten der beiden Flugzeuge
+11wt77i	Strecke zur Seite
+r28vkm	Seitliche Beschleunigung
+1nlfhxp	Höhe des Satelliten
+1yron5f	Ingenieure mögen einfache Regeln, die man prüfen kann. Ein Computer, der in derselben Lage immer dasselbe tut, ist leichter zu testen als einer, der aus Beispielen gelernt hat. Darum bleiben die Teile, die Menschen schützen, oft einfach. Kluge Software hilft bei anderen Dingen, etwa einen gerissenen Isolator auf einem Bild zu finden.
+1aogupr	Rechenbeispiel: Eine Drohne mit 25 m/s fliegt frontal auf ein leichtes Flugzeug mit 60 m/s zu
+1wnafci	Sie kommen sich jede Sekunde 25 + 60 = 85 m näher. Aus 2 km Entfernung gesehen bleiben 2.000 ÷ 85 = 23,5 s.
+s6n62o	Das andere Flugzeug finden, entscheiden und zu drehen beginnen dauert zum Beispiel 5 s. Dann bleiben 18,5 s.
+bd587f	150 m zur Seite mit 2 m/s² dauern √(2 × 150 ÷ 2) = 12,2 s. Das reicht.
+1rf6k1g	Aus nur 1 km Entfernung gesehen sind es 11,8 s und nach den ersten 5 s nur noch 6,8 s. Das ist zu wenig.
+l1hlo2	Über einen Satelliten in 35.786 km Höhe braucht ein Befehl mindestens 2 × 35.786 ÷ 300.000 = 0,24 s und die Antwort noch einmal so lange. Das Flugzeug muss sich also selbst stabil halten.
+sj8p0o	Zwei Flugzeuge fliegen gerade aufeinander zu. Die 150 m zur Seite sind ein Beispiel, keine Regel.
+1w7u2xw	Geschwindigkeit der Drohne
+19dlzku	Geschwindigkeit des anderen Flugzeugs
+p5p2x3	Es sieht das andere Flugzeug ab
+20llj2	Zeit zum Bemerken und Entscheiden
+1t6xl6r	Restzeit zum Ausweichen
+19tlxj2	Es weicht aus um
+s6kpng	Das sind mehr als 150 m: genug Platz.
+1olzy46	Das sind weniger als 150 m: zu nah. Es muss weiter sehen oder schneller entscheiden.
+1unespd	NASA: Erkennen und Ausweichen, unbemannte Flugzeuge unter anderen (2018)
+y0bhq9	Sensoren ersetzen die Augen des Piloten
+12pc875	NASA: Was passiert, wenn die Verbindung abreißt (2024)
+nwpv9y	der Plan ist im Flugzeug gespeichert
+190qocq	EASA: Drohnenflüge, die eine Genehmigung brauchen (spezielle Kategorie)
+1gm6ivk	mehr Risiko, mehr Nachweise
+uk5aim	Was ist der Unterschied zwischen automatisch und autonom?
+2bshz	Ein autonomes Flugzeug kann wählen, was es tut, wenn etwas Unerwartetes passiert.
+1ugz4nv	Es gibt keinen.
+167vlrm	Automatische Flugzeuge haben keinen Computer.
+7d1me3	Autonome Flugzeuge sind immer größer.
+k3hwbu	Ein automatisches Flugzeug folgt nur dem Plan, den es bekommen hat.
+18ht0rx	Was soll ein unbemanntes Flugzeug tun, wenn die Funkverbindung abreißt?
+1hdvscv	Einem vorher gemachten Plan folgen.
+bx3ps3	Seinen Motor abschalten.
+1yqwn6z	Steigen, bis jemand es findet.
+16afqze	Für immer weiterfliegen.
+8v6m2c	Es kann warten, zurückfliegen oder an einem sicheren Ort landen.
+o2nps8	Warum ist es für ein unbemanntes Flugzeug schwer, anderen auszuweichen?
+1rb5h6y	Niemand an Bord kann hinausschauen.
+qtflcd	Es darf kein Funkgerät benutzen.
+11l36j6	Es fliegt immer zu langsam.
+tvtc22	Andere Flugzeuge sind unsichtbar.
+16p8f82	Es muss die anderen an ihren Signalen und mit eigenen Sensoren finden.
+i3fjvq	Wer ist für einen Flug ohne Pilot an Bord verantwortlich?
+1wbplhk	Der Fernpilot und der Betreiber.
+6q1zw0	Niemand.
+1n7znwp	Der Satellit.
+gjngzo	Die Menschen unten.
+nce28h	Jemand hat immer die Verantwortung, auch wenn die Person weit weg ist.
+9ydt4k	Welche Arbeit passt gut zu einem unbemannten Flugzeug?
+kgtk5j	Lange Stromleitungen prüfen.
+1q454v	Essen servieren.
+1tw1ztf	Triebwerke reparieren.
+1nq8b4w	Tickets verkaufen.
+1y0s1ap	Lange, eintönige oder gefährliche Arbeiten passen am besten.
+1msmt7i	Lufttaxis
+h58lxd	Hinauf wie ein Hubschrauber
+7yjq0g	Ein Lufttaxi braucht keine Startbahn. Mehrere elektrische Rotoren drücken Luft nach unten und heben es senkrecht hoch. Das braucht mehr Leistung als jeder andere Teil des Flugs.
+1sqvhyo	Der Übergang
+1plsuim	Bei diesem kippen die Rotoren nach vorn. Bei anderen schieben zusätzliche Propeller von hinten. Das Lufttaxi wird schneller, Luft strömt über den Flügel, und der Flügel übernimmt nach und nach das Gewicht.
+ogny7l	Vorwärts wie ein Flugzeug
+1s0omwn	Jetzt trägt der Flügel das ganze Gewicht, und die Rotoren ziehen nur nach vorn. Das braucht viel weniger Leistung als Schweben, hier weniger als ein Drittel.
+17uvdso	Jede Minute zählt
+1b7905s	Die Batterie muss für Start, Flug und Landung reichen. Sie muss auch eine Reserve behalten, falls der Landeplatz geschlossen ist. So bleiben kurze Strecken, etwa vom Flughafen in die Stadt.
+m78h41	Viele Motoren, ein sicherer Flug
+12ffmeg	Bei mehreren Rotoren kann einer stehen bleiben, und die anderen machen weiter. Die Rotoren können sich auch langsamer drehen als beim Hubschrauber. Langsame Blattspitzen machen weniger Lärm, und das ist über Häusern wichtig.
+1e8hzk4	Mehr als ein Flugzeug
+167487x	Ein Lufttaxi braucht auch Landeplätze, Ladestationen, einen Weg durch den vollen Himmel und Regeln. Wird es vielen Menschen nützen oder nur eine teure Fahrt für wenige sein? Das weiß noch niemand.
+2swdns	Testflüge mehrerer Hersteller, manche mit Pilot an Bord.
+gebsf1	Die Erlaubnis, Passagiere zu befördern. China hat ein kleines Modell ohne Pilot zugelassen. Die Behörden in Europa und den USA haben noch keines zugelassen.
+1uhm33i	Lufttaxis als normaler Teil des Stadtverkehrs.
+1f8opvg	P h gleich W mal Wurzel aus W geteilt durch zwei rho A, geteilt durch 0,65
+113g8og	A ist die Fläche aller Rotoren zusammen. In diesem Beispiel werden etwa 65 % der Leistung zu Auftrieb.
+10ojxgo	Leistung im Reiseflug
+1aax5ji	P c gleich W mal V geteilt durch L durch D mal eta
+1so271l	Ein guter Flügel gibt viele Newton Auftrieb für jedes Newton Widerstand.
+ol7vds	Kreisflächenbelastung
+1p407up	W geteilt durch A
+172qk9n	Große Rotoren schweben mit weniger Leistung, sind aber schwerer und brauchen mehr Platz.
+pgl5ty	Verbrauchte Energie
+pbmmdz	E gleich P mal t
+1reqzlx	Jede Minute Schweben kostet so viel Energie wie mehr als drei Minuten Reiseflug.
+ub3ju7	Gewicht: Masse mal 9,81
+1k3nog2	Leistung im Schwebeflug und im Reiseflug
+19bnxfq	Jeder Entwurf ist ein Kompromiss. Kippende Rotoren erledigen zwei Aufgaben, aber die Kippteile dürfen nie klemmen. Getrennte Propeller zum Heben und Schieben sind einfacher, aber die zum Heben sind im Reiseflug totes Gewicht. Und manche kleinen Lufttaxis haben gar keinen Flügel: Sie sind einfach, aber jede Minute kostet so viel wie Schweben, also schaffen sie nur sehr kurze Strecken.
+nstmpa	Rechenbeispiel: 2.200 kg, sechs Rotoren mit 2,8 m Durchmesser und eine Batterie mit 150 kWh
+hbpz09	Bei 60 m/s auf dem Flügel, mit einer Gleitzahl von 11 und einem Wirkungsgrad von 75 %, braucht es 21.600 × 60 ÷ (11 × 0,75) = 157 kW. Das ist weniger als ein Drittel.
+15fbhys	Zwei Minuten Schweben brauchen 17 kWh, 50 km Reiseflug 36 kWh und eine Reserve von 20 Minuten 52 kWh. Zusammen sind das 105 kWh.
+m3n7qy	Die Reserve ist der größte Teil. Ohne sie sähe die Reichweite viel besser aus, aber es gäbe keinen Ausweg, wenn der Landeplatz geschlossen wäre.
+yp8p8r	Ein großer Rotor mit 11 m Durchmesser wie beim Hubschrauber würde mit etwa 320 kW schweben.
+1g0habs	Ein Beispiel, kein echtes Flugzeug. Es rechnet mit zwei Minuten Schweben, 65 % Wirkungsgrad im Schweben und 75 % im Reiseflug.
+1kqyen7	Gewicht mit Menschen an Bord
+od7lrf	Reserve
+75bvec	Als Reserve behalten
+1j4jrnx	Die Batterie reicht nicht für Start, Landung und Reserve.
+1n6uma6	Ohne Flügel müsste es den ganzen Weg schweben: nur {n} km.
+1m1v3z5	NASA: Beispielentwürfe für Lufttaxis (2021)
+s7z390	Kreisflächenbelastung, Leistung und Lärm mehrerer Entwürfe
+9b6145	Wann braucht ein Lufttaxi die meiste Leistung?
+1ipmvtt	Wenn es schwebt und senkrecht steigt.
+cc880d	Im Reiseflug.
+xw8jfg	Wenn es geparkt ist.
+wha72a	Wenn es gleitet.
+1s3x43b	Dann tragen die Rotoren das ganze Gewicht ohne Hilfe des Flügels.
+12pifwh	Warum hat dieses Lufttaxi überhaupt einen Flügel?
+oaqoo	Er trägt das Gewicht mit viel weniger Leistung.
+10f2gft	Um Gepäck zu verstauen.
+1jkuuky	Um wie ein Flugzeug auszusehen.
+kvnxq1	Um auf Wasser zu landen.
+1jrru9z	Im Reiseflug braucht es weniger als ein Drittel der Leistung zum Schweben.
+1rzwauk	Warum sind Flüge mit dem Lufttaxi kurz?
+13v916x	Die Batterie muss auch eine Reserve behalten.
+7ueczv	Die Sitze sind zu hart.
+18uzyga	Es kann nicht um Ecken fliegen.
+1smlkkz	Die Rotoren werden müde.
+1bd20dl	In unserem Beispiel ist die Reserve der größte Teil der nötigen Energie.
+1t68ia8	Was ist ein Vorteil vieler Rotoren?
+9jvbjb	Wenn einer stehen bleibt, machen die anderen weiter.
+10srmch	Sie brauchen keine Leistung.
+cy5sgx	Sie machen gar kein Geräusch.
+hvas4p	Sie ersetzen die Batterie.
+p80qyp	Ein ausgefallener Motor darf den Flug nicht beenden.
+dzswpo	Wie kann man ein Lufttaxi leiser machen?
+1c9m6xn	Mit langsameren Blattspitzen.
+kupte1	Mit kleineren, schnelleren Rotoren.
+10fste0	Mit einem lauteren Funkgerät.
+1q8mjjc	Indem es tiefer fliegt.
+1husjpu	Schnelle Blattspitzen machen den meisten Lärm.
+1v5ktko	Unbemanntes Flugzeug
+qkj8z0	Funkverbindung
+1h1bgom	Bodenstation
+5cywth	Fernpilot
+1ey5qzm	Fernsteuerung
+r122ro	Automatisch
+1fo7d49	Autonom
+m9epi9	Ein Mensch lenkt
+10cbj8g	Es folgt einem Plan
+v0rc4e	Es findet einen neuen Weg
+1w8a1ob	Satelliten
+1s6dmy6	Kamera
+uxjsjd	Wahrnehmen
+1ovznep	Entscheiden
+13woxt7	Handeln
+v7mhol	Es schaut und hört
+1qaxieu	Es weicht aus
+3zdatl	Dieser Raum bleibt frei
+n0mxf2	Zuhause
+phmdo9	Verbindung weg
+7s07fq	Es wartet
+1294gs8	Es fliegt zurück
+1f2kdi0	Sicherer Landeplatz
+eeiad5	Nie über diese Linie
+prbui1	Stromleitungen
+f33jpi	Karten
+1b7br85	Brände beobachten
+169xnp9	Medikamente
+3ayte6	Nötige Nachweise
+1318bg3	Kaum jemand in der Nähe
+1gfcnxm	Einige in der Nähe
+sj4tt	Viele in der Nähe
+1wvt1bz	Die Rotoren heben
+92j54r	Keine Startbahn nötig
+dfrz0y	Am meisten
+1o6zpzw	Die Rotoren kippen
+cb1z7m	Die Rotoren tragen
+1byqakk	Der Flügel trägt
+14juosy	Es wird weniger
+9lhw1d	Der Flügel trägt
+11rxli7	Unter 1/3
+iyirol	50 km vom Flughafen in die Stadt
+1kzxxtj	Auf und ab
+1gvs18a	Übrig
+s4bpg6	Ein Rotor steht
+3ky32u	Die anderen arbeiten mehr
+1rhg2m1	Schnelle Spitzen: laut
+asqhvb	Langsame Spitzen: leiser
+26sf08	Ein Weg durch den Himmel
+1pmov2x	Lader
+gu2mvj	Landeplatz
+c9ynb9	Für viele oder für wenige?
+fk3art	Unbemanntes Luftfahrzeugsystem
+yjwf3x	Ein Flugzeug ohne Pilot an Bord, zusammen mit seiner Bodenstation und der Verbindung dazwischen. Oft kurz UAS genannt.
+13b2lyx	Die Person am Boden, die für ein Flugzeug ohne Pilot an Bord verantwortlich ist.
+31lgjp	Fähig, selbst zu wählen, was zu tun ist, wenn etwas Unerwartetes passiert. Ein automatisches System folgt nur dem Plan, den es bekommen hat.
+1v288qe	Erkennen und Ausweichen
+1piee79	Die Art, wie ein Flugzeug ohne Pilot an Bord andere findet und ihnen ausweicht. Sie ersetzt den Piloten, der hinausschaut.
+xc9v05	Verbindungsverlust
+1fya3mj	Wenn die Funkverbindung zwischen dem Boden und einem unbemannten Flugzeug abreißt. Das Flugzeug folgt dann einem vorher gemachten Plan.
+1oszzc3	Geofence
+172pmwq	Eine Linie auf der Karte, im Computer des Flugzeugs gespeichert, die es nicht überqueren darf.
+h5fp8h	eVTOL
+u4sdkg	Ein elektrisches Flugzeug, das senkrecht startet und landet. Lufttaxis sind von dieser Art.
+1rziz9e	Transition
+165s18m	Der Wechsel vom Schweben auf den Rotoren zum Fliegen auf dem Flügel und zurück.
+1hjz3bm	Vertiport
+1o4v3yy	Ein Landeplatz für Flugzeuge, die senkrecht starten und landen, mit Ladestationen und einem Platz zum Warten.
+1he1wql	Das Gewicht eines Fluggeräts geteilt durch die Fläche, die seine Rotoren überstreichen. Bei einem kleinen Wert braucht Schweben weniger Leistung.
+ahxjqn	Verteilter Antrieb
+1dqg2g1	Viele kleine Motoren, über das Flugzeug verteilt, statt ein oder zwei großer.
+1xq4m0i	Die sechs Rotoren überstreichen 6 × π × 1,4² = 37 m². Schweben braucht etwa 512 kW.
+3f08gw	Ohne Flügel müsste es den ganzen Weg schweben, und die Batterie würde nicht einmal für die Reserve reichen.

@@ -8,9 +8,9 @@ cegybp	Parts
 16xsu2q	km/h
 1m9cxpk	litres
 1xmkqaw	turns a minute
+1jxbmtz	min
 wmuhxg	ft/min
 1trsxg7	h
-1jxbmtz	min
 1w8lrps	The speed goes up {k} times, at the same angle of attack. How many times more lift does the wing make?
 hezwx3	Lift grows with the square of the speed: twice the speed gives four times the lift.
 1u92yzk	The wing area grows {k} times, at the same speed and angle. How many times more lift?
@@ -60,6 +60,10 @@ mjd5qz	A cubic metre of liquid hydrogen weighs only 71 kg. How much space do {m}
 1s0h8vn	Divide the mass in kilograms by 71 to get the volume in cubic metres.
 qd2vh4	A drone with four rotors weighs {m} g and hovers. How much of its weight does each rotor carry?
 luf19a	In a hover the four rotors share the weight equally.
+rpqg1n	Two aircraft are {d} km apart and come closer by {v} m every second. How long until they meet?
+nch84n	Divide the distance by the speed at which they come closer.
+a6n3m	An air taxi cruises at 200 km/h and needs 150 kW. How much energy does it use for {d} km?
+1ew77du	Divide the distance by the speed to get the hours, then multiply by the power.
 pilx8p	{n} times
 h4klae	One piston is {k} times as wide as another. The oil pressure is the same. How much harder does it push?
 3zgz6e	The force follows the area, and the area grows with the square of the width.
@@ -1897,6 +1901,168 @@ i66c2m	It turns.
 11u0own	It flies backwards.
 1sdaj2y	It sinks.
 lniu0o	The rotors now push up with more than its weight.
+iwjon8	Flying without a pilot on board
+1ytpyfx	No pilot on board, but someone in charge
+7d21oc	The aircraft, the ground station and the radio link between them work as one system. On the ground a remote pilot watches over the flight, sometimes from very far away. The pilot and the operator stay responsible, just as if someone sat in the cockpit.
+nunew3	Three different things
+addfrd	With remote control, a person steers. An automatic aircraft follows a plan made beforehand, like an autopilot. An autonomous one can choose for itself what to do when something unexpected happens, such as a storm in its way.
+1tq3wbn	Sense, decide, act
+cdzojn	Satellites tell the aircraft where it is. Cameras, radar and other sensors tell it what is around it. The computer compares all this with the plan and moves the controls. Then it starts again, many times a second.
+1gq017	Seeing others
+1fftesy	A pilot looks out of the window and gives way. An aircraft without a pilot on board needs another way. It listens for the signals of other aircraft, looks for them with its sensors and moves aside in time.
+7opuqd	If the link is lost
+xmfdkm	The aircraft must know beforehand what to do. It may wait for a while, fly back or land in a safe place. It also has a line on the map that it must not cross. A weak battery or a failed motor needs a plan too.
+lvrzte	Trust has to be earned
+1bm9is3	Long, dull or dangerous jobs suit these aircraft well: checking power lines, mapping, watching fires, bringing medicine. The more people could be hurt if something goes wrong, the more proof the authorities ask for.
+fbz5t7	Mapping, checking power lines and watching fires. Many of these flights need a special permit.
+h5223v	Medicine carried by small uncrewed aircraft, in some countries.
+1k8hyc7	Cargo aircraft without a pilot on board.
+nbqix3	Long flights out of the pilot’s sight as an everyday thing. In several countries the rules for them are still being made.
+3vomuh	Airliners full of passengers and without a pilot.
+lnu3th	Time until they meet
+fy1km	t equals d divided by v one plus v two
+uw50a7	When two aircraft fly towards each other, their speeds add up.
+r8yiwj	How far it moves aside
+9hhzim	s equals one half times a times t squared
+1n2vtsg	Twice the time gives four times the distance. So seeing the other aircraft early helps a lot.
+hi3unt	Time for a move aside
+bksge7	t equals the square root of two s divided by a
+3e36iu	a is how hard it can turn or climb. For a gentle turn it is about 2 m/s².
+1jl450b	Shortest delay through a satellite
+11oh2v	t equals two h divided by c
+1no1wfh	Radio waves travel at the speed of light, 300,000 km a second. They go up to the satellite and down again.
+1cacprt	Distance between the aircraft
+15jw0n	Speeds of the two aircraft
+11wt77i	Distance aside
+r28vkm	Sideways acceleration
+1nlfhxp	Height of the satellite
+1yron5f	Engineers like simple rules that can be checked. A computer that always does the same thing in the same situation is easier to test than one that has learned from examples. That is why the parts that keep people safe are often kept simple, while clever software helps with things like finding a cracked insulator in a picture.
+1aogupr	Worked example: a drone at 25 m/s meets a light aircraft at 60 m/s, head on
+1wnafci	They come closer by 25 + 60 = 85 m every second. Seen from 2 km away, that leaves 2,000 ÷ 85 = 23.5 s.
+s6n62o	Finding the other aircraft, deciding and starting to turn takes, say, 5 s. That leaves 18.5 s.
+bd587f	Moving 150 m aside at 2 m/s² takes √(2 × 150 ÷ 2) = 12.2 s. That is enough.
+1rf6k1g	Seen from only 1 km away, there are 11.8 s, and after the first 5 s only 6.8 s. That is too little.
+l1hlo2	Through a satellite 35,786 km up, a command needs at least 2 × 35,786 ÷ 300,000 = 0.24 s, and the answer needs as long again. So the aircraft must keep itself steady.
+sj8p0o	Two aircraft fly straight towards each other. The 150 m aside is an example, not a rule.
+1w7u2xw	Speed of the drone
+19dlzku	Speed of the other aircraft
+p5p2x3	It sees the other aircraft from
+20llj2	Time to notice and decide
+1t6xl6r	Time left to move
+19tlxj2	It gets aside by
+s6kpng	That is more than 150 m: enough room.
+1olzy46	That is less than 150 m: too close. It must see farther or decide faster.
+1unespd	NASA: Detect and avoid, work on uncrewed aircraft among others (2018)
+y0bhq9	sensors replace the pilot’s eyes
+12pc875	NASA: What happens when the link is lost (2024)
+nwpv9y	the plan is stored in the aircraft
+190qocq	EASA: drone flights that need a permit (specific category)
+1gm6ivk	more risk, more proof
+uk5aim	What is the difference between automatic and autonomous?
+2bshz	An autonomous aircraft can choose what to do when something unexpected happens.
+1ugz4nv	There is none.
+167vlrm	Automatic aircraft have no computer.
+7d1me3	Autonomous aircraft are always larger.
+k3hwbu	An automatic aircraft only follows the plan it was given.
+18ht0rx	What should an uncrewed aircraft do if the radio link is lost?
+1hdvscv	Follow a plan made beforehand.
+bx3ps3	Switch off its motor.
+1yqwn6z	Climb until someone finds it.
+16afqze	Fly on for ever.
+8v6m2c	It may wait, fly back or land in a safe place.
+o2nps8	Why is it hard for an uncrewed aircraft to give way to others?
+1rb5h6y	Nobody on board can look out.
+qtflcd	It is not allowed to use a radio.
+11l36j6	It always flies too slowly.
+tvtc22	Other aircraft are invisible.
+16p8f82	It must find the others by their signals and with its own sensors.
+i3fjvq	Who is responsible for a flight without a pilot on board?
+1wbplhk	The remote pilot and the operator.
+6q1zw0	Nobody.
+1n7znwp	The satellite.
+gjngzo	The people below.
+nce28h	Someone is always in charge, even if that person is far away.
+9ydt4k	Which job suits an uncrewed aircraft well?
+kgtk5j	Checking long power lines.
+1q454v	Serving meals.
+1tw1ztf	Repairing engines.
+1nq8b4w	Selling tickets.
+1y0s1ap	Long, dull or dangerous jobs suit it best.
+1msmt7i	Air taxis
+h58lxd	Up like a helicopter
+7yjq0g	An air taxi needs no runway. Several electric rotors push air down and lift it straight up. This takes more power than any other part of the flight.
+1sqvhyo	Changing over
+1plsuim	On this one the rotors tilt forward. On others, extra propellers push from behind. The aircraft speeds up, air flows over the wing, and the wing takes over the weight bit by bit.
+ogny7l	Along like an aeroplane
+1s0omwn	Now the wing carries the whole weight, and the rotors only pull forward. That needs far less power than hovering, here less than a third.
+17uvdso	Every minute counts
+1b7905s	The battery must be enough for going up, flying and coming down. It must also keep a reserve in case the landing place is closed. That leaves short trips, such as from an airport to the city.
+m78h41	Many motors, one safe flight
+12ffmeg	With several rotors, one can stop and the others carry on. The rotors can also turn more slowly than on a helicopter. Slow blade tips make less noise, and that matters above houses.
+1e8hzk4	More than an aircraft
+167487x	An air taxi also needs landing places, chargers, a way through busy skies, and rules. Will it be useful to many people, or only an expensive ride for a few? Nobody knows yet.
+2swdns	Test flights by several makers, some with a pilot on board.
+gebsf1	Permission to carry passengers. China has approved one small type without a pilot. The authorities in Europe and the United States have not approved any yet.
+1uhm33i	Air taxis as a normal part of city traffic.
+1f8opvg	P h equals W times the square root of W over two rho A, divided by 0.65
+113g8og	A is the area of all the rotors together. About 65% of the power becomes lift in this example.
+10ojxgo	Power in cruise
+1aax5ji	P c equals W times V divided by L over D times eta
+1so271l	A good wing gives many newtons of lift for each newton of drag.
+ol7vds	Disc loading
+1p407up	W divided by A
+172qk9n	Large rotors hover on less power, but they are heavier and take up more space.
+pgl5ty	Energy used
+pbmmdz	E equals P times t
+1reqzlx	Every minute of hovering costs as much energy as more than three minutes in cruise.
+ub3ju7	Weight: mass times 9.81
+1k3nog2	Power for hovering and in cruise
+19bnxfq	Every design is a compromise. Tilting rotors do two jobs, but the tilting parts must never jam. Separate propellers for lifting and pushing are simpler, but the ones for lifting are dead weight in cruise. And some small air taxis have no wing at all: they are simple, but every minute costs as much as hovering, so they can only fly very short trips.
+nstmpa	Worked example: 2,200 kg, six rotors 2.8 m across and a battery of 150 kWh
+1xq4m0i	The six rotors cover 6 × π × 1.4² = 37 m². Hovering takes about 512 kW.
+hbpz09	At 60 m/s on the wing, with a glide ratio of 11 and an efficiency of 75%, it needs 21,600 × 60 ÷ (11 × 0.75) = 157 kW. That is less than a third.
+15fbhys	Two minutes of hovering use 17 kWh, 50 km in cruise 36 kWh and a reserve of 20 minutes 52 kWh. Together that is 105 kWh.
+m3n7qy	The reserve is the largest part. Without it the range would look much better, but there would be no way out if the landing place were closed.
+yp8p8r	One large rotor 11 m across, as on a helicopter, would hover on about 320 kW.
+1g0habs	An example, not a real aircraft. It allows two minutes of hovering, 65% efficiency in the hover and 75% in cruise.
+1kqyen7	Weight with people on board
+od7lrf	Reserve
+75bvec	Kept as a reserve
+1j4jrnx	The battery is not enough for take-off, landing and the reserve.
+3f08gw	Without a wing it would have to hover all the way, and the battery would not even cover the reserve.
+1n6uma6	Without a wing it would hover all the way: only {n} km.
+1m1v3z5	NASA: Concept vehicles for air taxis (2021)
+s7z390	disc loading, power and noise of several designs
+9b6145	When does an air taxi need the most power?
+1ipmvtt	When it hovers and climbs straight up.
+cc880d	In cruise.
+xw8jfg	While it is parked.
+wha72a	When it glides.
+1s3x43b	The rotors must then carry the whole weight without help from the wing.
+12pifwh	Why does this air taxi have a wing at all?
+oaqoo	It carries the weight for far less power.
+10f2gft	To store luggage.
+1jkuuky	To look like an aeroplane.
+kvnxq1	To land on water.
+1jrru9z	In cruise it needs less than a third of the power for hovering.
+1rzwauk	Why are air taxi trips short?
+13v916x	The battery must also keep a reserve.
+7ueczv	The seats are too hard.
+18uzyga	It can’t fly round corners.
+1smlkkz	The rotors get tired.
+1bd20dl	In our example the reserve is the largest part of the energy it needs.
+1t68ia8	What is an advantage of having many rotors?
+9jvbjb	If one stops, the others carry on.
+10srmch	They need no power.
+cy5sgx	They make no sound at all.
+hvas4p	They replace the battery.
+p80qyp	One failed motor must not end the flight.
+dzswpo	How can an air taxi be made quieter?
+1c9m6xn	With slower blade tips.
+kupte1	With smaller, faster rotors.
+10fste0	With a louder radio.
+1q8mjjc	By flying lower.
+1husjpu	Fast blade tips make most of the noise.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -2330,6 +2496,59 @@ t9gk37	Motors
 uscmq5	Keep it in sight
 1nlqdn6	Not over crowds
 1btu5gc	Not near airports
+1v5ktko	Uncrewed aircraft
+qkj8z0	Radio link
+1h1bgom	Ground station
+5cywth	Remote pilot
+1ey5qzm	Remote control
+r122ro	Automatic
+1fo7d49	Autonomous
+m9epi9	A person steers
+10cbj8g	It follows a plan
+v0rc4e	It finds a new way
+1w8a1ob	Satellites
+1s6dmy6	Camera
+kyilkr	Radar
+uxjsjd	Sense
+1ovznep	Decide
+13woxt7	Act
+v7mhol	It looks and listens
+1qaxieu	It moves aside
+3zdatl	This space stays free
+n0mxf2	Home
+phmdo9	Link lost
+7s07fq	It waits
+1294gs8	It flies back
+1f2kdi0	Safe landing place
+eeiad5	Never past this line
+prbui1	Power lines
+f33jpi	Maps
+1b7br85	Watching fires
+169xnp9	Medicine
+3ayte6	Proof needed
+1318bg3	Hardly anyone near
+1gfcnxm	Some people near
+sj4tt	Many people near
+1wvt1bz	The rotors lift it
+92j54r	No runway needed
+dfrz0y	The most power
+1o6zpzw	The rotors tilt
+cb1z7m	Carried by the rotors
+1byqakk	Carried by the wing
+14juosy	It needs less
+9lhw1d	The wing carries it
+11rxli7	Under a third
+iyirol	50 km from the airport to the city
+1kzxxtj	Up and down
+1gvs18a	Left over
+s4bpg6	One rotor stops
+3ky32u	The others work harder
+1rhg2m1	Fast tips: loud
+asqhvb	Slow tips: quieter
+26sf08	A way through the sky
+1pmov2x	Charger
+gu2mvj	Landing place
+c9ynb9	For many, or for a few?
 1ch7ihv	Start here
 10qh56k	At the airport
 1pv2lvd	The machine
@@ -3344,6 +3563,25 @@ uri8at	Jet fuel that is not made from oil, but for example from waste or plants,
 kshsls	A sensor that feels how fast something turns or tilts. Older ones have a spinning wheel, those in drones are tiny chips.
 16st9jn	Return to home
 5fqkm7	What many drones do by themselves when they lose the radio signal or the battery runs low: they fly back to where they took off.
+fk3art	Uncrewed aircraft system
+yjwf3x	An aircraft without a pilot on board, together with its ground station and the link between them. Often shortened to UAS.
+13b2lyx	The person on the ground who is in charge of an aircraft without a pilot on board.
+31lgjp	Able to choose for itself what to do when something unexpected happens. An automatic system only follows the plan it was given.
+1v288qe	Detect and avoid
+1piee79	The way an aircraft without a pilot on board finds others and moves out of their way. It replaces the pilot who looks out.
+xc9v05	Lost link
+1fya3mj	When the radio link between the ground and an uncrewed aircraft breaks. The aircraft then follows a plan made beforehand.
+1oszzc3	Geofence
+172pmwq	A line on the map, stored in the aircraft’s computer, that the aircraft must not cross.
+h5fp8h	eVTOL
+u4sdkg	An electric aircraft that takes off and lands straight up and down. Air taxis are of this kind.
+1rziz9e	Transition
+165s18m	The change from hovering on the rotors to flying on the wing, and back again.
+1hjz3bm	Vertiport
+1o4v3yy	A landing place for aircraft that go straight up and down, with chargers and a place to wait.
+1he1wql	The weight of an aircraft divided by the area its rotors sweep. A low number means hovering takes less power.
+ahxjqn	Distributed propulsion
+1dqg2g1	Many small motors spread over the aircraft in place of one or two large ones.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -4104,7 +4342,6 @@ d3aivs	34.75 t
 1pxd9wp	First flight
 bfjl3e	21 February 2024
 9x4lqa	The nose cone over the radar. Its own radar waves pass through it. On a stealthy jet it has flat sides that meet in a sharp edge, so that the waves of someone else's radar glance off to the side.
-kyilkr	Radar
 6igjtb	A powerful radar in the nose that finds other aircraft far ahead, even through cloud and at night, and shows them to the pilot. Modern ones steer their beam electronically, without moving.
 1jrz1yf	A thin tube at the very tip of the nose, ahead of the disturbed air, that measures the airspeed. Test aircraft carry a long one; many fighters have small ones on the sides of the nose.
 5gvpzz	The clear cover over the cockpit, strong enough to stop a bird at high speed. On many stealthy jets a very thin metal coating keeps radar waves from getting in and bouncing around among the seat and the panels.

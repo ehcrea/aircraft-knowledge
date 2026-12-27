@@ -1,6 +1,6 @@
 # Plan: "The future of flight", four new lessons
 
-Status: session 1 (energy, drone, the "Where are we now?" box) built 2026-12-27. Session 2 (autonomy, air taxis) still to do.
+Status: both sessions built and shipped 2026-12-27. All four lessons are live.
 
 Written on 2026-12-27. The site has 20 lessons; this adds 4, for 24 in all, in a sixth group on the
 lesson overview: **The future of flight**.
