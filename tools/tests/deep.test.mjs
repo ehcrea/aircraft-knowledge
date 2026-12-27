@@ -274,6 +274,18 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   const g = PHYS.gust(45 * 1852 / 3600, 1.1, 0.5); near(g.q, 328, 0.5, 'gust pressure'); near(g.f, 433, 0.5, 'gust force'); near(g.m, 108, 0.5, 'gust turning force'); near(PHYS.gust(90 * 1852 / 3600, 1.1, 0.5).m, 433, 1, 'twice the gust');
   const t0 = calc('tags'); has(t0.rows[1][1], '433 N', 'gust calculator force'); has(t0.rows[2][1], '44 kg', 'gust calculator weight'); has(t0.rows[3][1], '108 N·m', 'gust calculator turning force'); }
 
+// New energy: 5 t of jet fuel against hydrogen and batteries, and the range on batteries
+{ const E = 5000 * 43; near(E / 120, 1792, 1, 'hydrogen with the same energy'); near(E / 120 / 71, 25.2, 0.1, 'space for the hydrogen'); near(E / 120 / 71 / (5 / 0.8), 4, 0.05, 'times the space of jet fuel');
+  near(E * 0.35 / 0.85 / 0.9 / 1000, 98, 0.5, 'tonnes of battery'); near(43 / 0.9, 48, 0.3, 'kilograms of battery for a kilogram of fuel'); near(1000 * 120 * 0.23 / 1000, 28, 0.5, 'power from the sun');
+  near(PHYS.erange(250, 0.75, 18, 0.3) / 1000, 371.6, 0.2, 'range on batteries'); near(PHYS.erange(500, 0.75, 18, 0.3) / PHYS.erange(250, 0.75, 18, 0.3), 2, 1e-9, 'twice the battery');
+  const s0 = calc('energy'); has(s0.rows[0][1], '372 km', 'battery calculator range'); has(s0.rows[1][1], '74 min', 'battery calculator time'); }
+
+// How a drone flies: the worked example of 1.4 kg with rotors 24 cm across
+{ const r = PHYS.hoverp(1.4, 0.24, 4, 0.5);
+  near(r.t, 3.43, 0.01, 'thrust of each rotor'); near(r.a, 0.181, 0.001, 'area of the rotors'); near(r.v, 5.57, 0.01, 'speed of the air'); near(r.p0, 76.4, 0.2, 'least power'); near(r.p, 153, 0.5, 'real power'); near(70 * 0.85 / r.p * 60, 23.4, 0.1, 'minutes in the air');
+  near(PHYS.hoverp(1.4, 0.48, 4, 0.5).p / r.p, 0.5, 1e-9, 'rotors twice as wide'); near(Math.tan(20 * Math.PI / 180), 0.364, 0.001, 'pull at 20°');
+  const s0 = calc('drone'); has(s0.rows[0][1], '3.4 N', 'drone calculator thrust'); has(s0.rows[2][1], '153 W', 'drone calculator power'); has(s0.rows[3][1], '23 min', 'drone calculator time'); has(s0.say, '76', 'drone calculator bigger rotors'); }
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;
@@ -313,6 +325,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('glider', 'glide', { h: 900, e: 40 }), '36 km', 'glide from 900 m at 40 to 1');
   has(right('atc', 'Aircraft', { d: 4 }), '120 s', 'time between landings');
   has(right('prop', 'propeller', { d: 1.5 }), '216 km/h', 'speed from metres per turn');
+  has(right('energy', 'hydrogen', { m: 1 }), '14.1 m³', 'space for a tonne of hydrogen'); assert.equal(right('drone', 'rotors', { m: 1200 }), '300 g', 'weight on each rotor');
   assert.equal(right('backup', 'piston', { k: 3 }), '9 times', 'force and width of a piston');
   assert.equal(right('signs', 'other end', { n: 7 }), '25', 'other end of runway 07'); assert.equal(right('signs', 'yellow', { d: 2400 }), '1,800 m', 'start of the yellow edge lights');
   assert.equal(right('tags', 'pin', { n: 3 }), '1', 'pins missed by three checks'); assert.equal(right('tags', 'pin', { n: 2 }), '10', 'pins missed by two checks');
