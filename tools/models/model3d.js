@@ -159,7 +159,7 @@ const H3D = (() => {
         // the fuel tank under the upper skin of the left wing, seen when the skin is peeled away
         if (w.tank && sg > 0) for (let i = 1; i < zs.length; i++) {
           const z0 = zs[i - 1], z1 = zs[i]; if (z0 < w.tank.z0 - 0.01 || z1 > w.tank.z1 + 0.01) continue;
-          for (let j = U.indexOf(0.12) + 1; j <= U.indexOf(0.6); j++) A([P(z0, j - 1, true, 1, 0.45), P(z1, j - 1, true, 1, 0.45), P(z1, j, true, 1, 0.45), P(z0, j, true, 1, 0.45)], { n: w.tank.n, co: w.tank.co || TANK, ref: [at(z0)[0] - 30, at(z0)[2] + 30, z0] });
+          for (let j = U.indexOf(0.12) + 1; j <= U.indexOf(0.6); j++) A([P(z0, j - 1, true, 1, 0.45), P(z1, j - 1, true, 1, 0.45), P(z1, j, true, 1, 0.45), P(z0, j, true, 1, 0.45)], { n: w.tank.n, ex: w.tank.ex, co: w.tank.co || TANK, ref: [at(z0)[0] - 30, at(z0)[2] + 30, z0] });
         }
       }
       return at;
@@ -366,7 +366,7 @@ const H3D = (() => {
     const F = (() => {
       const st = S.fus.map(([x, t, b, w]) => [x, t, b, w != null ? w : Math.min(S.hw, (b - t) / 2)]), l = st[st.length - 1], k = st[st.length - 2], r1 = (l[2] - l[1]) / 2, r0 = (k[2] - k[1]) / 2;
       // close a blunt nose with a round cap (not where a propeller's spinner sits)
-      const cap = r1 < 13 && !(S.props || []).some((q) => !q.z), xe = l[0] + Math.min(r1, r1 * r1 * (l[0] - k[0]) / (r0 * r0 - r1 * r1));
+      const cap = r1 < 13 && !(S.props || []).some((q) => !q.z && !q.aft), xe = l[0] + Math.min(r1, r1 * r1 * (l[0] - k[0]) / (r0 * r0 - r1 * r1));
       if (cap) st.push([xe, (l[1] + l[2]) / 2 - 0.02, (l[1] + l[2]) / 2 + 0.02, 0.02]);
       const f = refine(st, cap ? xe : null);
       // stations just where the radome, a nose door and the peeled part begin
@@ -2396,7 +2396,113 @@ const H3D = (() => {
     });
   }
 
-  const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, bizjet, freighter, fighter, hurkus, gokbey, trainer, glider, floatplane, waterbomber, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
+  // Three aircraft without a pilot on board, built from the tables of tools/drawings/uav.py, which writes them here: metres,
+  // x forward from the tail, y above the ground, z to the right.
+  const UAVS = /*uav*/{
+    anka: {"u":82,"x0":147,"length":8.6,"span":17.5,"nose":8.6,"cut":[0.7,8.3],"body":[[0.4,1.92,1.54,0.19],[0.8,1.98,1.42,0.28],[1.5,2.04,1.25,0.37],[2.5,2.07,1.1,0.43],[3.7,2.09,1.0,0.46],[4.8,2.12,0.96,0.48],[5.5,2.22,0.95,0.49],[6.1,2.42,0.95,0.5],[6.7,2.55,0.96,0.5],[7.2,2.5,0.98,0.49],[7.7,2.3,1.03,0.455],[8.1,2.02,1.12,0.38],[8.4,1.76,1.24,0.26],[8.55,1.58,1.35,0.13],[8.6,1.48,1.45,0.02]],"wing":[[0,4.82,3.62,1.98,0.085],[0.46,4.82,3.62,1.99,0.085],[8.55,4.42,3.84,2.2,0.035],[8.75,4.3,3.9,2.205,0.02]],"flap":[0.7,4.2],"ail":[4.4,8.3],"chord":0.73,"tail":[[0.12,1.95,0.98,1.98,0.06],[1.5,1.32,0.72,3.2,0.03],[1.56,1.22,0.76,3.25,0.02]],"tailhinge":0.66,"booms":[],"nac":[],"fin":null,"props":[[0.27,1.73,0,0.92,3,[[0,0.01],[0.06,0.08],[0.16,0.14],[0.3,0.175],[0.42,0.19]]]],"gear":[{"k":"nose","x":7.05,"z":0,"r":0.19,"w":0.13,"top":[7.2,1.05,0]},{"k":"main","x":3.72,"z":1.18,"r":0.23,"w":0.15,"top":[4.0,1.12,0.34]}],"ball":[7.95,0.87,0.235,1.12],"scoop":[[0.75,1.98,1.9,0.05],[1.1,2.18,1.9,0.13],[1.6,2.33,1.95,0.17],[2.05,2.36,1.98,0.165],[2.12,2.34,2.02,0.15]],"belly":[[5.0,1.0,0.94,0.05],[5.25,1.0,0.82,0.24],[5.7,1.0,0.72,0.32],[6.15,1.0,0.75,0.3],[6.45,1.0,0.85,0.2],[6.6,1.0,0.94,0.05]],"dish":[6.62,2.0,0.36],"radar":null,"tank":[4.25,5.35,1.22,1.9,0.3],"wtank":null,"engine":[0.72,1.75],"avionics":[7.1,7.75,1.2,1.62,0.26],"batt":[6.2,6.8,1.08,1.4,0.24],"blades":[[5.1,2.12,2.42],[3.0,1.06,0.82]],"pitot":[8.0,1.62,0.36],"glow":[[7.55,0.0]],"p":{"ball":1,"pitot":2,"comp":3,"dish":4,"batt":5,"fus":6,"ngear":7,"belly":8,"tank":9,"wing":10,"flap":11,"ail":12,"light":13,"mgear":14,"ant":15,"scoop":16,"eng":17,"prop":18,"tail":19,"rudv":20}},
+    tb2: {"u":122,"x0":110,"length":6.4,"span":12,"nose":6.28,"cut":[1.75,6.1],"body":[[1.6,1.24,0.92,0.165],[1.85,1.29,0.85,0.24],[2.3,1.33,0.77,0.33],[2.9,1.345,0.7,0.42],[3.6,1.335,0.665,0.47],[4.3,1.27,0.665,0.46],[4.9,1.175,0.69,0.39],[5.4,1.075,0.72,0.29],[5.8,0.995,0.755,0.195],[6.1,0.935,0.79,0.11],[6.24,0.9,0.82,0.055],[6.28,0.87,0.85,0.01]],"wing":[[0,4.45,2.72,0.87,0.11],[0.42,4.2,2.72,0.875,0.1],[0.85,3.66,2.76,0.895,0.07],[5.85,3.38,2.92,1.19,0.026],[6.0,3.28,2.98,1.2,0.015]],"flap":[1.1,3.1],"ail":[3.3,5.7],"chord":0.72,"tail":[[0,0.52,0.0,2.17,0.055],[0.05,0.54,0.01,2.12,0.055],[0.78,1.0,0.2,0.98,0.05]],"tailhinge":0.66,"booms":[[0.8,[[0.12,0.97,0.87,0.03],[0.3,0.985,0.855,0.06],[1.2,0.985,0.85,0.068],[2.6,0.98,0.84,0.075],[3.3,0.965,0.855,0.06],[3.66,0.93,0.89,0.02]]]],"nac":[],"fin":null,"props":[[1.48,1.08,0,0.63,2,[[1.24,0.01],[1.29,0.06],[1.38,0.115],[1.5,0.15],[1.62,0.165]]]],"gear":[{"k":"nose","x":5.2,"z":0,"r":0.145,"w":0.1,"top":[5.28,0.74,0]},{"k":"main","x":3.05,"z":0.78,"r":0.165,"w":0.11,"top":[3.16,0.76,0.3]}],"ball":[4.62,0.52,0.17,0.7],"scoop":[[1.95,1.29,1.24,0.03],[2.15,1.38,1.24,0.09],[2.45,1.435,1.26,0.12],[2.72,1.435,1.28,0.115],[2.76,1.42,1.3,0.1]],"belly":null,"dish":null,"radar":null,"tank":[2.95,4.05,1.0,1.27,0.33],"wtank":null,"engine":[1.75,2.5],"avionics":[4.75,5.35,0.8,1.02,0.2],"batt":[4.5,4.71,0.8,1.02,0.24],"blades":[[4.0,1.3,1.46],[3.75,0.67,0.54]],"pitot":null,"probe":[6.24,6.4,0.86],"tailcam":[0.5,2.13],"glow":[],"p":{"pitot":1,"comp":2,"ball":3,"ngear":4,"batt":5,"fus":6,"tank":7,"wing":8,"flap":9,"ail":10,"light":11,"mgear":12,"ant":13,"scoop":14,"eng":15,"prop":16,"boom":17,"tail":18,"rudv":19,"tcam":20}},
+    akinci: {"u":65,"x0":103,"length":12.2,"span":20,"nose":12.2,"cut":[0.8,11.6],"body":[[0,1.95,1.77,0.05],[0.5,2.0,1.62,0.16],[1.5,2.07,1.42,0.31],[2.8,2.18,1.23,0.45],[4.4,2.34,1.09,0.57],[6.0,2.5,1.03,0.65],[7.4,2.62,1.02,0.69],[8.5,2.62,1.03,0.68],[9.5,2.46,1.05,0.635],[10.4,2.16,1.09,0.54],[11.2,1.82,1.14,0.4],[11.8,1.57,1.2,0.245],[12.1,1.43,1.26,0.12],[12.2,1.35,1.33,0.02]],"wing":[[0,7.75,5.35,1.5,0.16],[0.62,7.7,5.35,1.55,0.15],[1.95,7.2,5.4,2.03,0.13],[2.4,7.1,5.42,2.07,0.12],[8.9,6.55,5.62,2.24,0.045],[9.3,6.42,5.6,2.32,0.038],[9.7,6.12,5.55,2.52,0.028],[10,5.8,5.5,2.78,0.015]],"flap":[2.65,5.5],"ail":[5.7,8.7],"chord":0.74,"tail":[[0.08,1.85,0.62,1.76,0.06],[2.5,1.3,0.66,1.62,0.03],[2.6,1.15,0.7,1.615,0.02]],"tailhinge":0.64,"booms":[],"nac":[[1.95,[[4.95,2.08,1.95,0.04],[5.4,2.2,1.82,0.17],[6.2,2.33,1.66,0.28],[7.0,2.37,1.58,0.315],[7.7,2.32,1.62,0.29],[8.05,2.25,1.72,0.22],[8.12,2.22,1.78,0.2]]]],"fin":{"fin":[[2.75,2.12],[1.42,4.02],[1.32,4.1],[0.72,4.1],[0.86,1.95]],"rud":[[0.72,4.02],[0.34,4.02],[0.3,1.98],[0.85,2.02]],"hw":0.05},"props":[[8.24,2.0,1.95,1.02,5,[[8.12,0.2],[8.25,0.19],[8.4,0.14],[8.52,0.07],[8.57,0.01]]]],"gear":[{"k":"nose","x":10.15,"z":0,"r":0.25,"w":0.17,"top":[10.05,1.12,0]},{"k":"main","x":5.85,"z":1.35,"r":0.34,"w":0.2,"top":[6.3,1.62,0.95]}],"ball":[9.15,0.86,0.26,1.1],"scoop":null,"belly":null,"dish":[8.35,2.08,0.42],"radar":[11.32,1.47,0.27],"tank":[4.9,7.1,1.74,2.28,0.44],"wtank":[2.7,6.0],"engine":[6.35,7.95],"avionics":[9.7,10.7,1.3,1.72,0.32],"batt":null,"blades":[[5.2,2.41,2.68],[3.6,1.16,0.92],[7.0,2.6,2.86]],"pitot":[11.35,1.62,0.37],"glow":[],"p":{"radar":1,"pitot":2,"comp":3,"ngear":4,"ball":5,"dish":6,"fus":7,"wing":8,"tip":9,"flap":10,"ail":11,"light":12,"tank":13,"eng":14,"intake":15,"exh":16,"prop":17,"mgear":18,"ant":19,"fin":20,"rud":21,"stab":22,"elev":23}} }/*end uav*/;
+  function uav(key) {
+    const q = UAVS[key], p = q.p, u = q.u, X = (x) => q.x0 + u * x, Y = (y) => 316 - u * y, Z = (z) => u * z, BODY = '#EEF0F0', MATT = '#4A5A66', TIP = '#E07B2A', FINC = '#1C3A4F', FINS = '#2C5068';
+    const st = (t) => t.map(([x, a, b, w]) => [X(x), Y(a), Y(b), Z(w)]), foil = (t, k) => t.map(([z, le, te, y, h]) => [Z(z), X(le), X(te), Y(y), Z(h) * (k || 1)]);
+    const at = (t, x) => { let i = 1; while (i < t.length - 1 && t[i][0] < x) i++; const a = t[i - 1], b = t[i], v = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))); return a.slice(1).map((c, j) => lerp(c, b[j + 1], v)); };
+    const W = q.wing, L = q.tail, F0 = q.flap.map(Z), A0 = q.ail.map(Z), vt = !q.fin, pr = q.props[0], push = !q.nac.length, zt = Z(W[W.length - 2][0]), tk = q.wtank && q.wtank.map(Z);
+    const spin = pr[5].map(([x, r]) => [X(x), Z(r)]), wing = [0, -20, 90], tail = push ? [-30, 45, 40] : [-60, 0, 45];
+    const mid = (b, c, d) => [X(b), Y(c), Z(d || 0)], wa = (z, f) => { const [le, te, y] = at(W, z); return [X(lerp(le, te, f)), Y(y) - 3, Z(z)]; }, ta = (z, f) => { const [le, te, y] = at(L, z); return [X(lerp(le, te, f)), Y(y), Z(z)]; };
+    const bh = (x) => at(q.body, x), g0 = q.gear[0], g1 = q.gear[1], [cx, cy, cr, ct] = q.ball, fx = push ? (key === 'anka' ? 2.8 : 5.6) : 3.4;
+    const anch = { ball: mid(cx + cr * 0.5, cy, cr * 0.8), comp: mid((q.avionics[0] + q.avionics[1]) / 2, q.avionics[3], 0), fus: mid(fx, bh(fx)[0] - 0.1, bh(fx)[2] * 0.7), tank: mid((q.tank[0] + q.tank[1]) / 2, q.tank[3], 0), wing: wa(W[W.length - 2][0] * (push ? 0.55 : 0.42), 0.3),
+      flap: wa((q.flap[0] + q.flap[1]) / 2, 0.88), ail: wa((q.ail[0] + q.ail[1]) / 2, 0.88), light: wa(W[W.length - 1][0], 0.4), ngear: mid(g0.x, g0.r, g0.w), mgear: mid(g1.x, g1.r, g1.z + g1.w / 2), ant: mid(q.blades[0][0], q.blades[0][2], 0), prop: [X(pr[0]), Y(pr[1] + pr[3] * 0.8), Z(pr[2])],
+      pitot: q.pitot ? mid(q.pitot[0] + 0.3, q.pitot[1] - 0.05, q.pitot[2] + 0.05) : mid(q.probe[1], q.probe[2]) };
+    const ex = { ball: [25, -45, 0], comp: [20, 40, 0], tank: [0, 50, 0], wing, flap: [-25, -20, 90], ail: [-25, -20, 90], light: wing, ngear: [10, -50, 0], mgear: [0, -60, 45], ant: [0, 30, 0], prop: push ? [-80, 0, 0] : [80, -20, 90], pitot: [35, 10, 0] };
+    if (q.dish) { anch.dish = mid(q.dish[0], q.dish[1]); ex.dish = [15, 60, 0]; }
+    if (q.batt) { anch.batt = mid((q.batt[0] + q.batt[1]) / 2, q.batt[3]); ex.batt = [15, -40, 0]; }
+    if (q.belly) { anch.belly = mid(5.75, 0.75); ex.belly = [0, -50, 0]; }
+    if (q.scoop) { const c = q.scoop[q.scoop.length - 2]; anch.scoop = mid(c[0] - 0.2, c[1]); ex.scoop = [0, 40, 0]; }
+    if (push) { anch.eng = mid((q.engine[0] + q.engine[1]) / 2, pr[1] + 0.15); ex.eng = [-20, 30, 0]; const z = key === 'anka' ? 0.9 : 0.35; anch.tail = ta(z, 0.3); anch.rudv = ta(z, 0.86); ex.tail = tail; ex.rudv = [tail[0] - 25, tail[1], tail[2]]; }
+    else {
+      const z = q.nac[0][0]; anch.eng = mid(6.8, 2.37, z); anch.intake = mid(8.1, 1.62, z); anch.exh = mid(7.35, 1.82, z + 0.33); anch.radar = mid(11.35, 1.5); anch.tip = wa(9.85, 0.5); anch.fin = mid(1.4, 3.2, 0.05); anch.rud = mid(0.55, 3.2, 0.04); anch.stab = ta(1.5, 0.3); anch.elev = ta(1.7, 0.85);
+      Object.assign(ex, { eng: [25, -20, 90], intake: [45, -35, 90], exh: [25, -20, 110], radar: [60, 0, 0], tip: [0, -10, 120], light: [0, -10, 120], fin: [-30, 55, 0], rud: [-65, 55, 0], stab: tail, elev: [-90, 0, 45] });
+    }
+    if (q.booms.length) { anch.boom = mid(1.7, 0.98, q.booms[0][0]); ex.boom = [-30, -10, 40]; anch.tcam = mid(q.tailcam[0] + 0.1, q.tailcam[1]); ex.tcam = [15, 60, 0]; }
+    const num = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => { if (!p[k]) throw new Error(key + ' ' + k); return [p[k], v]; }));
+    return aircraft({
+      p: { radome: q.radar ? p.radar : p.fus, fus: p.fus, eng: p.eng, prop: p.prop, exh: p.exh, fin: p.fin, rud: p.rud, ant: p.ant },
+      skin: BODY, skin2: '#C9D2D7', fus: st(q.body), hw: 99, radome: q.radar ? X(11.05) : 2000, cut: q.cut.map(X), noDoors: true, doors: [], decks: [],
+      boxes: [],
+      // the tank: a flexible bag with round ends
+      fair: [{ n: p.tank, z: 0, co: TANK, st: ((t) => { const [x0, x1, y0, y1, w] = t, c = (y0 + y1) / 2, h = (y1 - y0) / 2, e = Math.min(0.22, (x1 - x0) / 4); return st([[0, 0.05], [0.1, 0.5], [0.35, 0.8], [1, 1]].map(([a, k]) => [x0 + a * e, c + h * k, c - h * k, w * k]).concat([[1, 1], [0.35, 0.8], [0.1, 0.5], [0, 0.05]].map(([a, k]) => [x1 - a * e, c + h * k, c - h * k, w * k]))); })(q.tank) }, ...q.booms.flatMap(([z, t]) => [1, -1].map((s) => ({ n: p.boom, z: Z(z) * s, co: '#DDE3E6', st: st(t) }))), ...(q.belly ? [{ n: p.belly, z: 0, co: MATT, st: st(q.belly) }] : []), ...(q.scoop ? [{ n: p.scoop, z: 0, co: '#DDE3E6', ci: '#161D22', st: st(q.scoop) }] : []),
+        ...q.nac.flatMap(([z]) => [1, -1].map((s) => ({ n: p.intake, z: Z(z) * s, co: '#C9D2D7', st: st([[6.75, 1.68, 1.62, 0.03], [7.2, 1.74, 1.52, 0.12], [7.7, 1.76, 1.48, 0.17], [8.1, 1.75, 1.5, 0.16]]) })))],
+      wing: { st: foil(W), br: [...F0, ...A0, ...(tk || [])], tank: tk && { z0: tk[0], z1: tk[1], n: p.tank, ex: [0, 5, 90] }, tip: { n: p.tip || p.wing, co: TIP },
+        part: (z, v, up, sg) => {
+          if (v > 0.76 && span(F0[0], F0[1], z)) return { n: p.flap, co: SURF, nl: true };
+          if (v > 0.76 && span(A0[0], A0[1], z)) return { n: p.ail, co: SURF2, nl: true };
+          if (push ? z > zt : z > Z(9.3)) return { n: p.tip || p.wing, co: push ? TIP : WINGC, nl: true, host: p.wing };
+          return { n: p.wing, co: v < 0.03 ? '#A9B5BC' : up ? WINGC : WINGL, nl: true, tag: tk && up && sg > 0 && v > 0.12 && v < 0.6 && span(tk[0], tk[1], z) ? 1 : 0 };
+        } },
+      props: [{ z: Z(pr[2]), y: Y(pr[1]), x: X(pr[0]), r: Z(pr[3]), bl: pr[4], c: Z(push ? 0.055 : 0.075), r0: Z(push ? 0.1 : 0.14), aft: push, spin, ...(push ? {} : { st: st(q.nac[0][1]), exh: [[7.25, 1.72], [7.6, 1.72], [7.6, 1.9], [7.25, 1.9]].map(([x, y]) => [X(x), Y(y)]) }) }],
+      fin: q.fin ? { fin: q.fin.fin.map(([x, y]) => [X(x), Y(y)]), rud: q.fin.rud.map(([x, y]) => [X(x), Y(y)]), hw: Z(q.fin.hw), co: FINC, rco: FINS } : {},
+      stab: { st: foil(L, vt ? 1.3 : 1), br: vt ? [] : [Z(0.25), Z(2.45)], tip: { n: vt ? p.tail : p.stab, co: vt ? (key === 'anka' ? TIP : FINC) : WINGC }, part: (z, v, up) => (vt ? (v > 0.68 ? { n: p.rudv, co: FINS, nl: true } : { n: p.tail, co: FINC, nl: true }) : v > 0.68 && span(Z(0.25), Z(2.45), z) ? { n: p.elev, co: SURF, nl: true } : { n: p.stab, co: up ? WINGC : WINGL, nl: true }) },
+      gear: q.gear.map((g) => ({ n: g.k === 'nose' ? p.ngear : p.mgear, mirror: !!g.z, x: [X(g.x)], y: Y(g.r), r: Z(g.r), w: Z(g.w), zs: [Z(g.z)] })),
+      lights: [1, -1].map((s) => { const t = W[W.length - 1]; return [p.light, X(t[1]) - 3, Y(t[3]), (Z(t[0]) + 1.5) * s, s > 0 ? GREEN : RED, p.tip || p.wing]; }),
+      ant: q.blades.map(([x, a, b]) => { const d = b > a ? 0.03 : -0.03; return [[X(x + 0.1), Y(a - d)], [X(x - 0.14), Y(a - d)], [X(x - 0.2), Y(b)], [X(x - 0.06), Y(b)]]; }),
+      extra: ({ A, box, rod, F, sec }) => {
+        const o = (n, co, m) => ({ n, co, nl: true, m }), M = (x, y, z) => [X(x), Y(y), Z(z)];
+        const ball = (c, r, col, n, sm) => { const m = 32, w = 16, P = (i, k) => { const a = i / w * PI, b = k / m * 2 * PI; return [c[0] + r * Math.sin(a) * Math.cos(b), c[1] - r * Math.cos(a), c[2] + r * Math.sin(a) * Math.sin(b)]; };
+          for (let i = 0; i < w; i++) for (let k = 0; k < m; k++) A([P(i, k), P(i + 1, k), P(i + 1, k + 1), P(i, k + 1)], Object.assign({ ref: c, sm }, o(n, col(i)))); };
+        // the camera turret: a drum under the skin, the ball with its seam, and three round windows that look ahead and down
+        const c = M(cx, cy, 0), R = Z(cr), n = p.ball; rod([c[0], Y(ct), 0], [c[0], c[1] - R * 0.35, 0], R * 0.9, o(n, '#C9D2D7'), 16, true);
+        ball(c, R, (i) => (i === 7 ? '#1D262E' : '#5E6E78'), n, 9600);
+        for (const [a, e, r, co] of [[0.5, 0.28, 0.36, '#1B394E'], [-0.42, 0.18, 0.26, '#6B3A2A'], [-0.12, 0.72, 0.17, '#1B394E']]) {
+          const d = [Math.cos(e) * Math.cos(a), Math.sin(e), Math.cos(e) * Math.sin(a)], k = Math.sqrt(1 - r * r), at = (h) => c.map((v, j) => v + d[j] * R * h);
+          rod(at(k - 0.06), at(k + 0.07), r * R, o(n, '#B4BEC4'), 14, true); rod(at(k + 0.05), at(k + 0.09), r * R * 0.78, o(n, co, MAT.window), 14, true); }
+        // the legs: a cylinder, the bright piston in it, a brace, and an axle or a fork to the wheel
+        for (const g of q.gear) for (const sg of g.z ? [1, -1] : [1]) {
+          const nn = g.k === 'nose' ? p.ngear : p.mgear, [tx, ty, tz] = g.top, k = u / 65, a = M(tx, ty, tz * sg), zi = g.z ? g.z - g.w / 2 - 0.05 : 0, e = M(g.x + 0.02, g.r + (g.z ? 0.02 : g.r + 0.05), zi * sg), m = a.map((v, j) => lerp(v, e[j], 0.58));
+          rod(a, m, 3.1 * k, o(nn, LIP), 10, true); rod(a.map((v, j) => lerp(v, e[j], 0.5)), e, 2 * k, o(nn, '#D3DADE'), 10, true);
+          rod(M(tx - 0.42, ty + 0.02, tz * sg), a.map((v, j) => lerp(v, e[j], 0.5)), 1.2 * k, o(nn, LIP), 7, true);
+          if (g.z) { rod(e, M(g.x, g.r, g.z * sg), 1.7 * k, o(nn, LIP), 8, true); const y = lerp(ty, g.r, 0.3); rod(M(lerp(tx, g.x, 0.3), y, lerp(tz, zi, 0.3) * sg), M(tx + 0.3, ty + 0.02, tz * sg), 1.1 * k, o(nn, LIP), 6, true); }
+          else { const h = g.w / 2 + 0.04; rod([e[0], e[1], -Z(h)], [e[0], e[1], Z(h)], 1.6 * k, o(nn, LIP), 8, true); for (const d of [h, -h]) rod([e[0], e[1], Z(d)], M(g.x, g.r, d), 1.3 * k, o(nn, LIP), 8, true); rod(M(g.x, g.r, -h), M(g.x, g.r, h), 1.1 * k, o(nn, '#D3DADE'), 7, true); }
+        }
+        // the airspeed probe
+        if (q.pitot) { const [x, y] = q.pitot, z = sec(F, X(x)), yc = (z[0] + z[1]) / 2, s = (Y(y) - yc) / ((z[1] - z[0]) / 2), w = z[2] * Math.sqrt(1 - s * s); for (const sg of [1, -1]) { rod([X(x) - 1, Y(y), (w - 1.5) * sg], [X(x) + 5, Y(y), (w + 4) * sg], 1, o(p.pitot, LIP), 7, true); rod([X(x) + 4, Y(y), (w + 4) * sg], [X(x + 0.36), Y(y), (w + 4) * sg], 0.9, o(p.pitot, LIP), 7, true); } }
+        else rod(M(q.probe[0] - 0.05, q.probe[2], 0), M(q.probe[1], q.probe[2], 0), 1.1, o(p.pitot, LIP), 8, true);
+        // the flight computers on their shelf, each with a row of small lamps, and the batteries
+        { const [x0, x1, y0, y1, w] = q.avionics, k = 3, d = (x1 - x0) / k; box(X(x0), X(x1), Y(y0), Y(y0) + 1.5, -Z(w), Z(w), o(p.comp, LIP));
+          for (let i = 0; i < (key === 'anka' ? 2 : 3); i++) { const a = X(x0 + i * d) + 1.5, b = X(x0 + (i + 1) * d) - 1.5; box(a, b, Y(y1), Y(y0), -Z(w), Z(w), o(p.comp, i % 2 ? '#4A5F6C' : '#55636D')); for (let j = 0; j < 4; j++) { const yy = lerp(Y(y1), Y(y0), 0.2 + j * 0.2); box(lerp(a, b, 0.2), lerp(a, b, 0.7), yy, yy + 1.4, Z(w), Z(w) + 0.5, o(p.comp, j % 3 ? '#5AC58A' : '#E8A24B', MAT.light)); } } }
+        if (q.batt) { const [x0, x1, y0, y1, w] = q.batt; for (const s of [0, 1]) { const a = -Z(w) + s * (Z(w) + 1), b = a + Z(w) - 1; box(X(x0), X(x1), Y(y1), Y(y0), a, b, o(p.batt, '#3B79A8')); for (const t of [0.25, 0.75]) rod([lerp(X(x0), X(x1), t), Y(y1) - 3, (a + b) / 2], [lerp(X(x0), X(x1), t), Y(y1), (a + b) / 2], 2, o(p.batt, t < 0.5 ? '#D0453A' : '#22323D'), 8, true); } }
+        // the satellite dish on its turning foot, tilted up to one side
+        if (q.dish) { const [x, y, r] = q.dish, f = M(x, y, 0), t = 0.55, D = Z(r) * 0.92, P = (i, j) => { const a = j / 32 * 2 * PI, v = i / 6, z = D * v * Math.sin(a), h = D * 0.34 * v * v, l = D * v * Math.cos(a); return [f[0] + l * Math.cos(t) + h * Math.sin(t), f[1] - h * Math.cos(t) + l * Math.sin(t), z]; };
+          for (let i = 0; i < 6; i++) for (let j = 0; j < 32; j++) A([P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], Object.assign({ ref: [f[0] + 90, f[1] - 150, 0], sm: 9601, ci: '#F3F5F5' }, o(p.dish, '#8FA3AF')));
+          rod(f, [f[0] + D * 0.7 * Math.sin(t), f[1] - D * 0.7 * Math.cos(t), 0], 1.4, o(p.dish, DARK), 8, true); ball([f[0] + D * 0.7 * Math.sin(t), f[1] - D * 0.7 * Math.cos(t), 0], 2.8, () => TIP, p.dish, 9602);
+          rod([f[0], f[1] + 1, 0], [f[0], f[1] + D * 0.75, 0], 3, o(p.dish, LIP), 10, true); rod([f[0], f[1] + D * 0.72, 0], [f[0], f[1] + D * 0.86, 0], D * 0.5, o(p.dish, '#55636D'), 16, true); }
+        // the piston engine: crankcase, cylinders with fins, the shaft and the exhaust
+        if (push) { const [e0, e1] = q.engine, y = pr[1], tr = key === 'anka', h = tr ? 0.15 : 0.12; rod(M(pr[0], y, 0), M(e0 + 0.12, y, 0), 2.6, o(p.eng, LIP), 10, true); rod(M(e0 + 0.08, y, 0), M(e0 + 0.18, y, 0), Z(h) * 0.9, o(p.eng, '#7D8A93'), 16, true);
+          box(X(e0 + 0.18), X(e1), Y(y + h * 0.8), Y(y - h), -Z(h * 0.8), Z(h * 0.8), o(p.eng, '#6C7A84'));
+          const k = tr ? 4 : 2; for (let i = 0; i < k; i++) { const x = lerp(e0 + 0.28, e1 - 0.1, (i + 0.5) / k);
+            if (tr) { box(X(x - 0.07), X(x + 0.07), Y(y + h * 1.45), Y(y + h * 0.8), -Z(0.07), Z(0.07), o(p.eng, '#8E9CA5')); rod(M(x, y + h * 0.6, 0.1), M(x, y + h * 0.1, 0.19), 1.8, o(p.eng, '#A58A72'), 8, true); }
+            else for (const s of [1, -1]) { rod(M(x, y, 0.08 * s), M(x, y, 0.24 * s), 7, o(p.eng, '#7D8A93'), 14, true); for (let j = 0; j < 4; j++) rod(M(x, y, (0.12 + j * 0.03) * s), M(x, y, (0.13 + j * 0.03) * s), 8.6, o(p.eng, LIP), 14, true); } }
+          if (tr) rod(M(e0 + 0.3, y - 0.02, 0.19), M(e1 - 0.05, y - 0.02, 0.19), 2.6, o(p.eng, '#A58A72'), 10, true); }
+        // the mouth of an air intake: a bright lip round a dark opening
+        const mouth = (x, y1, y0, w, zc, nn) => { const yc = (y0 + y1) / 2, r = (y1 - y0) / 2, P = (a, k, d) => [X(x) + d, Y(yc + r * k * Math.sin(a)), Z(zc + w * k * Math.cos(a))], m = 36, ref = [X(x) - 40, Y(yc), Z(zc)];
+          for (let i = 0; i < m; i++) { const a = i / m * 2 * PI, b = (i + 1) / m * 2 * PI; A([P(a, 0.8, 0.3), P(b, 0.8, 0.3), P(b, 1.01, 0.3), P(a, 1.01, 0.3)], Object.assign({ ref }, o(nn, '#EEF1F2'))); } A(Array.from({ length: m }, (_, i) => P(i / m * 2 * PI, 0.82, 0.2)), Object.assign({ ref }, o(nn, '#161D22', MAT.matte))); };
+        if (q.scoop) { const t = q.scoop[q.scoop.length - 1]; mouth(t[0], t[1], t[2], t[3], 0, p.scoop); }
+        for (const [z] of q.nac) for (const s of [1, -1]) {
+          mouth(8.1, 1.75, 1.5, 0.16, z * s, p.intake);
+          // the exhaust pipe, bent back along the side of the engine cover
+          rod(M(7.5, 1.85, (z + 0.24) * s), M(7.32, 1.82, (z + 0.36) * s), 4.4, o(p.exh, '#A58A72'), 12, true); rod(M(7.32, 1.82, (z + 0.36) * s), M(7.14, 1.81, (z + 0.37) * s), 4.4, o(p.exh, '#A58A72'), 12, true); rod(M(7.142, 1.81, (z + 0.37) * s), M(7.13, 1.81, (z + 0.37) * s), 3.5, o(p.exh, '#1E1A18', MAT.matte), 12, true);
+        }
+        // the flat radar behind the nose cone
+        if (q.radar) { const [x, y, r] = q.radar; rod(M(x - 0.03, y, 0), M(x + 0.03, y, 0), Z(r) * 0.72, o(p.radar, '#3B79A8'), 20, true); for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if (i * i + j * j < 11) box(X(x + 0.03), X(x + 0.03) + 0.7, Y(y + i * 0.05) - 1.1, Y(y + i * 0.05) + 1.1, Z(j * 0.05) - 1.1, Z(j * 0.05) + 1.1, o(p.radar, '#D7DEE2')); box(X(x - 0.28), X(x - 0.03), Y(y + 0.09), Y(y - 0.09), -Z(0.1), Z(0.1), o(p.radar, '#55636D')); }
+        // the small camera on the tail
+        if (q.tailcam) { const [x, y] = q.tailcam; rod(M(x - 0.02, y - 0.03, 0), M(x + 0.12, y - 0.045, 0), 4, o(p.tcam, DARK), 12, true); rod(M(x + 0.12, y - 0.045, 0), M(x + 0.13, y - 0.046, 0), 2.8, o(p.tcam, '#7FA3B8', MAT.window), 12, true); }
+        // orange tips on the tail
+      },
+      anch: num(anch), ex: num(ex), T: [X(q.length / 2), Y(key === 'akinci' ? 1.75 : 1.35), 0],
+      cam: { home: { yaw: -0.7, pitch: 0.36 }, D: 3400, fw: 1330, fh: 760, narrow: { yaw: -1.15, pitch: 0.42, fw: 900, fh: 960 } },
+    });
+  }
+
+  const MODELS = { narrowbody, widebody, turboprop, jumbo, regionaljet, bizjet, freighter, fighter, hurkus, gokbey, anka: () => uav('anka'), tb2: () => uav('tb2'), akinci: () => uav('akinci'), trainer, glider, floatplane, waterbomber, helicopter, airlifter, tiltrotor, wbsection, wbcockpit }, BUILT = {};
   const model = (id) => { if (!BUILT[id]) { const M = MODELS[id](); M.turns = M.polys.some((q) => q.rot); M.id = id; BUILT[id] = M; } return BUILT[id]; };
   const V = { yaw: -0.72, pitch: 0.4, zoom: 1, part: 0, hover: 0, numbers: true, peel: 0, spread: 0, spreadTo: 0, cv: null, ui: null, gl: null, M: null, dirty: false, dots: [], cw: 1000, ch: 560, name: String, pick: () => {}, tm: 0, rotors: true, loop: false, t0: 0, vy: 0, vp: 0, zt: 1, held: false, gliding: false, lite: 0, ms: 16 };
   const STILL = !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
