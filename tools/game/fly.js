@@ -142,6 +142,26 @@ const FLY = ((t) => {
     cam: { eye: [2.75, 0.42, 0.5], eye2: [2.75, 0.42, 0.5], back: 24, up: 6, side: 34, far: 52, farUp: 13, V: 40 },
     move: [0.05, 0.05, 0, 0], // (how far the rotor's disc leans with the stick)
   };
+  // the drone: the one of the lesson "How a drone flies", 1.4 kg with four rotors 24 cm across and a battery of 70 Wh. The rest are
+  // typical values. It has no wing either: see stepQuad and quadHelp below. (Hidden with 'soon' until its display and exercises are made.)
+  PLANES.drone = {
+    id: 'drone', map: 380,
+    m: 1.4, S: 1, b: 0.56, e: 1, cd0: 0, a: 0, cl0: [0, 0, 0], as: [1, 1, 1], cdf: [0, 0, 0], aneg: -1, pow: 700, ts: 1,
+    // its rotors: where they stand (metres ahead and to the side), their radius, the most each lifts (times its share of the weight),
+    // how quickly they change speed (s), the twist each newton of lift gives (m); and the power: the share that becomes moving air, and
+    // what the blades' own drag takes (W). Hovering takes 153 W, as in the lesson
+    quad: { arm: 0.16, up: 0.05, R: 0.12, most: 2.2, lag: 0.045, twist: 0.016, eta: 0.62, p0: 29.5, wh: 70 },
+    I: [0.013, 0.022, 0.013], flat: [0.022, 0.035, 0.022],
+    lean: { max: 25 * Math.PI / 180, wn: 9, damp: 0.9, yaw: 1.7 }, // the most it leans; how quickly it takes a lean up; the turn at full pedal (rad/s)
+    go: { V: 15, up: 4, down: 3, home: 8, high: 30 }, fence: { r: 500, h: 120 }, // its speeds (m/s); the height it comes home at; and the edge it does not cross
+    low: { warn: 0.25, home: 0.15, land: 0.05 }, // the battery: when to say so, to come home by itself, and to land where it is
+    legs: [[0.1, -0.12, 0.1], [0.1, -0.12, -0.1], [-0.1, -0.12, 0.1], [-0.1, -0.12, -0.1]], k: 340, c: 8, hard: 2.5, side: 1.6,
+    cg: 0.11, rate: { stick: 8, flaps: 1, thr: 4 },
+    start: { first: 'pad', V: 0, app: 0, air: 30, final: 30, high: 60, mist: 30, low: 30 },
+    kts: { taxi: 20, rotate: 20 }, sound: { air: 20, rpm: 100 },
+    cam: { eye: [0.16, -0.03, 0], eye2: [0.16, -0.03, 0], back: 3, up: 1, side: 4, far: 7, farUp: 2.5, V: 12 },
+    move: [0, 0, 0, 0],
+  };
   let P = PLANES.trainer;
   const derive = (Q) => { Q.W = Q.m * G; Q.AR = Q.b * Q.b / Q.S; Q.k2 = 1 / (Math.PI * Q.e * Q.AR); return Q; };
   derive(P);
@@ -244,7 +264,7 @@ const FLY = ((t) => {
       if (d < BANK) { const t = padTop(A); return d <= 0 ? t : Math.max(ground(x, z), t + (ground(x, z) - t) * d / BANK); } }
     return null;
   }
-  const firm = (x, z) => { const h = padH(x, z); return h == null ? ground(x, z) : h; }, land = (x, z) => { const h = P.rotor ? padH(x, z) : null; return h == null ? surf(x, z) : h; };
+  const firm = (x, z) => { const h = padH(x, z); return h == null ? ground(x, z) : h; }, land = (x, z) => { if (P.quad) return meadowH(x, z); const h = P.rotor ? padH(x, z) : null; return h == null ? surf(x, z) : h; };
   // the jetty to the left of its start (the river leaves the lake on the right), in metres along that line (u) and to the right of it (v); at: where a floatplane is tied up.
   // Afloat, a wing, the nose or a float that comes into the space around the two stops the flight.
   const JETTY = { u0: -29, u1: 22, v0: -57.9, v1: -55.1, at: [6, -53.1] };
@@ -334,6 +354,7 @@ const FLY = ((t) => {
     const S = { p: [0, P.cg, 0], v: [0, 0, 0], q: [1, 0, 0, 0], w: [0, 0, 0], el: 0, ai: 0, ru: 0, fl: 0, thr: 0, t: 0, mode: 'fly', why: '', prop: 0,
       al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0, wind: wind && (wind.kt > 0 || wind.gust > 0) ? Object.assign({ gust: 0 }, wind) : null, wt0: -99, wv: [0, 0, 0] };
     if (P.rotor) return rotorState(S, where);
+    if (P.quad) return quadState(S, where);
     if (where === 'air' || where === 'final' || where === 'high' || where === 'mist') {
       const app = where === 'final' || where === 'mist', B = P.start, h = B[where], fa = B.appFl == null ? 2 : B.appFl;
       const x = B.x ? B.x[where] : where === 'final' ? -2700 : where === 'mist' ? -4200 : -1500;
@@ -407,6 +428,7 @@ const FLY = ((t) => {
     S.t += dt;
     if (S.mode !== 'fly') return S;
     if (P.rotor) return stepRotor(S, C);
+    if (P.quad) return stepQuad(S, C);
     // the control surfaces follow the controls quickly but not at once; the flaps take about four seconds
     const toward = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
     S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), Q.stick); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), Q.stick);
@@ -510,6 +532,138 @@ const FLY = ((t) => {
     if (wheels) S.flown = S.flown || false; else S.flown = true;
     if (wheels && S.flown && len(S.v) < 1) S.landed = true;
     return S;
+  }
+  // ---------------- the drone's meadow: far from the airfields and the village. The mat it starts from (and the pilot beside it), the
+  // power line's masts, north of it and running east to west, a barn, a pond and trees: [x, z, radius, height]. All in metres; the
+  // ground is the ground as drawn, so that a machine this small neither floats over it nor sinks into it
+  const MEADOW = (() => {
+    const c = [-3825, -2925], at = (x, z) => [c[0] + x, c[1] + z];
+    return { c, hdg: 0, R: 1.5, top: 0.04, pilot: at(-3, 4), pond: { c: at(48, 62), r: 15 }, barn: { c: at(-46, 58), w: 8, l: 14, h: 7.5 },
+      masts: [-330, -220, -110, 0, 110, 220, 330].map((u) => at(u, -90)), mast: { h: 22, r: 1.7, tip: 0.35, arm: 18.5, half: 4.5, wires: [-4.2, 4.2], sag: 2.5 },
+      van: { c: at(-11, 9.5), w: 1.9, l: 4.7, h: 2.1 }, sock: at(9, -7), hedge: { a: at(-95, 100), b: at(22, 100), w: 0.9, h: 1.7 },
+      trees: [[-22, 78, 3, 8], [-64, 30, 3.4, 9], [-70, 14, 2.6, 7], [66, 40, 3, 8], [72, 82, 3.6, 10], [84, -30, 2.8, 7.5]].map(([x, z, r, h]) => [...at(x, z), r, h]) };
+  })();
+  const meadowH = (x, z) => meshH(x, z) + (Math.hypot(x - MEADOW.c[0], z - MEADOW.c[1]) < MEADOW.R ? MEADOW.top : 0);
+  const onPond = (x, z) => Math.hypot(x - MEADOW.pond.c[0], z - MEADOW.pond.c[1]) < MEADOW.pond.r;
+  // the height of the lower wire between two masts, at the part u (0 to 1) of the way
+  const wireH = (A, B, u) => { const M = MEADOW.mast, a = meshH(A[0], A[1]) + M.arm - 1, b = meshH(B[0], B[1]) + M.arm - 1; return a + (b - a) * u - 4 * M.sag * u * (1 - u); };
+  // what stands within d metres of a point: 'mast', 'wire', 'barn', 'tree', or null
+  function inWay(p, d) {
+    const [x, y, z] = p, M = MEADOW.mast, W = MEADOW.masts;
+    if (Math.abs(z - W[0][1]) < M.half + d + 1) for (let i = 0; i < W.length; i++) {
+      const A = W[i], g = meshH(A[0], A[1]), u = y - g, r = Math.hypot(x - A[0], z - A[1]);
+      if (u < M.h + d && r < M.r + (M.tip - M.r) * clamp(u / M.h, 0, 1) + d) return 'mast';
+      const w = Math.abs(z - A[1]); if (u > M.arm - 1.1 - d && u < M.arm + 0.15 + 0.95 * Math.max(0, 1 - w / M.half) + d && Math.abs(x - A[0]) < 0.35 + d && w < M.half + d) return 'mast'; // (the arm, its braces and what hangs from it)
+      const B = W[i + 1]; if (B && x >= A[0] && x <= B[0]) for (const w of M.wires) if (Math.hypot(z - A[1] - w, y - wireH(A, B, (x - A[0]) / (B[0] - A[0]))) < d) return 'wire';
+    }
+    const H = MEADOW.barn, bx = Math.abs(x - H.c[0]), bz = Math.abs(z - H.c[1]); if (bx < H.w / 2 + 0.2 + d && bz < H.l / 2 + 0.25 + d && y < meshH(...H.c) + 4.7 + 3 * (1 - bx / (H.w / 2 + 0.2 + d)) + d) return 'barn';
+    { const V = MEADOW.van; if (Math.abs(x - V.c[0]) < V.w / 2 + d && Math.abs(z - V.c[1]) < V.l / 2 + d && y < meshH(...V.c) + V.h + d) return 'van'; }
+    if (Math.hypot(x - MEADOW.pilot[0], z - MEADOW.pilot[1]) < 0.3 + d && y < meshH(...MEADOW.pilot) + 1.8 + d) return 'person';
+    { const H = MEADOW.hedge; if (x > H.a[0] - d && x < H.b[0] + d && Math.abs(z - H.a[1]) < H.w + d && y < meshH(x, z) + H.h + d) return 'tree'; }
+    for (const [tx, tz, r, h] of MEADOW.trees) { const g = meshH(tx, tz), q = Math.hypot(x - tx, z - tz); if (q < 0.25 + d && y < g + h) return 'tree'; if (Math.hypot(q, (y - g - h * 0.62) * r / (h * 0.38)) < r + d) return 'tree'; }
+    return null;
+  }
+  // ---------------- the drone. Four rotors with fixed blades: all it can do is turn each of them faster or slower. The help below says
+  // how much lift, lean and turn it wants, and that is shared out between the four; what they then give moves it.
+  const ROTORS = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]; // ahead or behind, right or left, and which way each turns
+  function quadState(S, where) {
+    const a = (90 - MEADOW.hdg - (where === 'low' ? 180 : 0)) * Math.PI / 180, B = P.start, up = where in B && where !== 'first' ? where : null, [x, z] = MEADOW.c;
+    S.q = qaxis([0, 1, 0], a); S.p = [x, meadowH(x, z) + P.cg, z]; S.batt = where === 'low' ? 0.3 : 1; S.f = [0, 0, 0, 0]; S.vi = 0; S.pw = 0; S.watt = 0; S.lever = 0.5; S.flown = !!up; S.rth = null; S.off = false;
+    if (up) { S.p[1] += B[up]; S.f = [1, 1, 1, 1].map((v) => v * P.W / 4); S.vi = 5; if (S.wind) S.wv = windAt(S, B[up]); }
+    return S;
+  }
+  // the power for a lift T (N): the air thrown down (its speed vi settles with the lift, and fresh air makes it less), and the blades' drag
+  function quadPower(T, V, climb, vi, r0) {
+    const N = P.quad, A = 4 * Math.PI * N.R * N.R, h2 = T / (2 * r0 * A); let v = vi || Math.sqrt(h2);
+    for (let i = 0; i < 4; i++) v = 0.5 * v + 0.5 * h2 / Math.max(0.5, Math.hypot(V, v + climb));
+    return { v, w: T < 0.01 ? 0 : T * Math.max(v + climb, 0.5 * v) / N.eta + N.p0 * Math.sqrt(T / P.W) * (1 + 3 * V * V / 144) };
+  }
+  function stepQuad(S, C) {
+    const dt = STEP, N = P.quad, L = P.lean, a = N.arm, share = P.W / 4, r0 = rho(S.p[1]), h = S.p[1] - meadowH(S.p[0], S.p[2]), windy = S.wind || S.wold, wv = S.wv = windy ? windAt(S, h) : [0, 0, 0];
+    S.el = clamp(C.pitch || 0, -1, 1); S.ai = clamp(C.roll || 0, -1, 1); S.ru = clamp(C.yaw || 0, -1, 1);
+    const vb = unrot(S.q, sub(S.v, wv)), V = Math.hypot(vb[0], vb[2]), f0 = rot(S.q, [1, 0, 0]), fh = norm([f0[0], 0, f0[2]]), rh = [-fh[2], 0, fh[0]], up = rot(S.q, [0, 1, 0]), tilt = Math.acos(clamp(up[1], -1, 1));
+    // the lift, and the twists that bring it to the lean and the turn asked for, shared out between the rotors
+    const lift = S.batt > 0 ? clamp(C.lift == null ? 0 : C.lift, 0, 2) * P.W : 0, d = unrot(S.q, norm(add([0, 1, 0], add(mul(fh, -Math.tan(S.el * L.max)), mul(rh, Math.tan(S.ai * L.max)))))), w2 = L.wn * L.wn, c2 = 2 * L.damp * L.wn, on = lift > 0.3 * P.W ? 1 : 0;
+    const mr = (w2 * d[2] - c2 * S.w[0]) * P.I[0] * on, mp = (-w2 * d[0] - c2 * S.w[2]) * P.I[2] * on, my = -5 * (S.ru * L.yaw + S.w[1]) * P.I[1] * on;
+    let T = 0, M = [0, 0, 0]; const spin = S.batt > 0 && C.lift != null && !C.off ? 0.02 * share : 0;
+    ROTORS.forEach(([ax, az, s], i) => { const want = clamp(lift / 4 - az * mr / (4 * a) + ax * mp / (4 * a) + s * my / (4 * N.twist), spin, N.most * share), f = S.f[i] += (want - S.f[i]) * (1 - Math.exp(-dt / N.lag)); T += f; M = add(M, [-az * a * f, s * N.twist * f, ax * a * f]); });
+    // what that takes from the battery
+    const pw = quadPower(T, V, vb[1], S.vi, r0); S.vi = pw.v; S.watt = pw.w; S.pw = pw.w / P.pow; S.batt = Math.max(0, S.batt - pw.w * dt / (N.wh * 3600)); S.off = S.batt <= 0;
+    const D = 0.5 * r0; let F = add(rot(S.q, [-D * P.flat[0] * Math.abs(vb[0]) * vb[0], T - D * P.flat[1] * Math.abs(vb[1]) * vb[1], -D * P.flat[2] * Math.abs(vb[2]) * vb[2]]), [0, -P.W, 0]);
+    // the legs: springs with grip
+    let legs = 0; if (h < 0.5) for (const q of P.legs) {
+      const e = rot(S.q, q), pw = add(S.p, e), pen = meadowH(pw[0], pw[2]) - pw[1]; if (pen <= 0) continue;
+      const vp = add(S.v, rot(S.q, cross(S.w, q)));
+      if (!S.wheels) { if (onPond(pw[0], pw[2])) { stop(S, 'wet'); return S; } if (S.v[1] < -P.hard) { stop(S, 'hard'); return S; } if (Math.hypot(S.v[0], S.v[2]) > P.side || tilt > 0.4) { stop(S, 'tip'); return S; } }
+      const n = Math.max(0, P.k * pen - P.c * vp[1]), g = Math.hypot(vp[0], vp[2]), m = g > 1e-6 ? Math.min(9 * g, 0.7 * n) / g : 0, fw = [-vp[0] * m, n, -vp[2] * m]; F = add(F, fw); M = add(M, cross(q, unrot(S.q, fw))); legs++;
+    }
+    // the blades' tips against the ground, and everything against what stands on the meadow
+    if (h < 0.5) for (const [ax, az] of ROTORS) for (const u of [-1, 1]) { const pw = add(S.p, rot(S.q, [ax * (a + 0.085), N.up, az * (a + 0.085) + u * 0.03])); if (pw[1] < meadowH(pw[0], pw[2])) { stop(S, onPond(pw[0], pw[2]) ? 'wet' : 'blade'); return S; } }
+    const hit = h < 60 && inWay(S.p, 0.3); if (hit) { stop(S, hit); return S; }
+    S.v = add(S.v, mul(F, dt / P.m));
+    // standing on all its legs with the rotors idling, they grip: the wind does not creep it along
+    if (legs === 4 && T < 0.3 * P.W && Math.hypot(S.v[0], S.v[2]) < 0.12) { S.v = [0, S.v[1], 0]; S.w = [0, 0, 0]; M = [0, 0, 0]; }
+    S.p = add(S.p, mul(S.v, dt));
+    S.w = S.w.map((v, i) => v + M[i] / P.I[i] * dt); const dq = qmul(S.q, [0, ...S.w]); S.q = S.q.map((v, i) => v + 0.5 * dq[i] * dt); const ql = Math.hypot(...S.q); S.q = S.q.map((v) => v / ql);
+    S.prop += Math.sqrt(T / P.W) * 27 * dt;
+    if (!legs) S.air = (S.air || 0) + dt; else { if (S.air > 0.25 && S.flown) { S.touch = (S.touch || 0) + 1; S.touchV = 2; } S.air = 0; }
+    S.al = 0; S.be = 0; S.V = V; S.thr = clamp(T / P.W / 2, 0, 1); S.wheels = legs; S.stall = false; S.n = T / P.W; S.lift = T; if (!legs && h > 0.4) S.flown = true;
+    if (legs && S.flown && len(S.v) < 0.2) S.landed = true;
+    return S;
+  }
+  // from the pilot: how far over the ground, and the way there (a unit vector)
+  const fromPilot = (S) => { const x = S.p[0] - MEADOW.pilot[0], z = S.p[2] - MEADOW.pilot[1], d = Math.hypot(x, z); return { d, u: d > 0.01 ? [x / d, 0, z / d] : [1, 0, 0] }; };
+  // the part of the battery the way home takes from here, in the wind of the moment: up, across and down
+  function homeCost(S) {
+    const Q = P.go, wv = S.wv || [0, 0, 0], dx = MEADOW.c[0] - S.p[0], dz = MEADOW.c[1] - S.p[2], d = Math.hypot(dx, dz), h = Math.max(0, S.p[1] - meadowH(S.p[0], S.p[2])), v = d > 1 ? Q.home / d : 0;
+    // (against the wind it leans, and part of the air then comes at the rotors from above: that takes the most)
+    const at = (u) => { const D = 0.6 * P.flat[0] * u * u, T = Math.hypot(P.W, D), a = D / T; return quadPower(T, u * Math.sqrt(1 - a * a), u * a, S.vi, 1.225).w; }, w0 = at(Math.hypot(wv[0], wv[2])), w1 = at(Math.hypot(dx * v - wv[0], dz * v - wv[2]));
+    return (Math.max(0, Q.high - h) / 3 * 1.4 * w0 + d / Q.home * w1 + (Math.max(h, Q.high) / Q.down + 14) * w0) / (P.quad.wh * 3600);
+  }
+  // The drone's own computer. The stick asks for a speed over the ground, not for a lean: let go, it stops and holds its place, whatever
+  // the wind does, as real ones do with their satellites' help. The lever asks for a climb or a sink; in its middle the height is held.
+  // Without that (C.raw) the stick leans it and the wind carries it along. It stops softly at the fence, and it comes home by itself:
+  // up, across, and down on the mat. The stick or the lever takes over again (S.rth: 'up', 'go', 'down', or 'here' to land where it is)
+  function quadHelp(S, C) {
+    const dt = STEP, H = Object.assign(HELP, C), L = P.lean, Q = P.go, E = P.fence, k = S.hp || (S.hp = { x: null, z: null, hh: null, ix: 0, iz: 0, il: 0, h0: null, home: false, no: false });
+    H.pitch = H.roll = H.yaw = 0; H.lift = 0; if (S.mode !== 'fly' || S.batt <= 0) return H;
+    const h = S.p[1] - meadowH(S.p[0], S.p[2]) - P.cg, f0 = rot(S.q, [1, 0, 0]), fh = norm([f0[0], 0, f0[2]]), rh = [-fh[2], 0, fh[0]], hd = Math.atan2(f0[0], -f0[2]), sp = clamp(C.pitch || 0, -1, 1), sr = clamp(C.roll || 0, -1, 1), sy = clamp(C.yaw || 0, -1, 1);
+    const lever = clamp(C.thr == null ? 0.5 : C.thr, 0, 1), x = (lever - 0.5) / 0.5, lv = Math.abs(x) < 0.12 ? 0 : Math.sign(x) * (Math.abs(x) - 0.12) / 0.88, hands = Math.abs(sp) > 0.15 || Math.abs(sr) > 0.15 || lv !== 0, F = fromPilot(S), raw = C.raw && F.d < E.r - 20;
+    // coming home: asked for, or because the battery says so
+    if (C.home && !k.home && !S.wheels) { S.rth = 'up'; S.auto = false; k.rest = false; } k.home = !!C.home;
+    if (!hands) k.rest = true;
+    if (S.batt < P.low.land && !S.wheels && S.rth !== 'down') S.rth = 'here'; // (coming down over the mat it just finishes)
+    else if ((S.batt < P.low.home || S.batt < P.low.warn && S.batt < P.low.land + 0.03 + (k.cost = k.cost == null ? homeCost(S) : k.cost + (homeCost(S) - k.cost) * dt / 3)) && !k.no && !S.wheels && !S.rth) { S.rth = 'up'; S.auto = true; k.no = true; k.rest = false; }
+    else if (S.rth && hands && k.rest) S.rth = null;
+    const mx = MEADOW.c[0] - S.p[0], mz = MEADOW.c[1] - S.p[2], md = Math.hypot(mx, mz);
+    // standing on its legs with the lever not raised, the rotors only idle
+    if (S.wheels && (lv <= 0 || S.rth)) { k.x = k.z = k.hh = null; k.ix = k.iz = k.il = 0; k.h0 = hd; if (S.rth && S.n < 0.15) S.rth = null; H.lift = Math.max(0, S.n - 4 * dt) < 0.1 ? 0.02 : S.n - 6 * dt; return H; }
+    let vy = null, want = null;
+    if (S.rth === 'up') { const to = md < 6 ? 0 : Q.high; if (h > to - 0.7) S.rth = md < 6 ? 'down' : 'go'; vy = h > to ? 0 : clamp((to - h) * 0.9, 0.3, Q.up); want = [0, 0, 0]; }
+    if (S.rth === 'go') { const v = Math.min(Q.home, md * 0.45); want = md > 0.3 ? [mx / md * v, 0, mz / md * v] : [0, 0, 0]; vy = h < Q.high ? clamp(Q.high - h, 0, 2) : 0; if (md < 0.5 && Math.hypot(S.v[0], S.v[2]) < 0.6) S.rth = 'down'; }
+    if (S.rth === 'down') { want = [clamp(mx * 0.8, -1, 1), 0, clamp(mz * 0.8, -1, 1)]; vy = md > 0.7 && h < 4 ? 0 : -Q.down; }
+    if (S.rth === 'here') { vy = -Q.down; if (!hands) want = [0, 0, 0]; }
+    // up and down: near the ground it sinks slower, and it goes no higher than the fence
+    if (vy == null) { if (lv) { k.hh = null; vy = lv * (lv > 0 ? Q.up : Q.down); } else { if (k.hh == null) k.hh = S.p[1] + clamp(S.v[1], -3, 3) * 0.35; vy = clamp((k.hh - S.p[1]) * 1.6, -2, 2); } } else k.hh = null;
+    vy = Math.max(vy, -(0.45 + 0.55 * Math.max(0, h))); vy = Math.min(vy, (E.h - h) * 0.9);
+    const ey = vy - S.v[1]; k.il = clamp(k.il + 0.9 * ey * dt, -0.3, 0.3); const lift = 1 + 0.42 * ey + k.il;
+    // the speed over the ground: from the stick (in the drone's own directions), then held at a place
+    let ax, az; const hold = !want && !raw && Math.abs(sp) < 0.05 && Math.abs(sr) < 0.05;
+    if (raw && !want) { ax = fh[0] * Math.tan(-sp * L.max) * G + rh[0] * Math.tan(sr * L.max) * G; az = fh[2] * Math.tan(-sp * L.max) * G + rh[2] * Math.tan(sr * L.max) * G; k.x = k.z = null; k.ix = k.iz = 0; }
+    else {
+      let vx = 0, vz = 0;
+      if (want) { vx = want[0]; vz = want[2]; k.x = k.z = null; }
+      else if (hold) { if (k.x == null && Math.hypot(S.v[0], S.v[2]) < 0.8) { k.x = S.p[0] + S.v[0] * 0.3; k.z = S.p[2] + S.v[2] * 0.3; } if (k.x != null) { vx = clamp((k.x - S.p[0]) * 1.1, -2, 2); vz = clamp((k.z - S.p[2]) * 1.1, -2, 2); } }
+      else { const n = Math.max(1, Math.hypot(sp, sr)); vx = (fh[0] * -sp + rh[0] * sr) / n * Q.V; vz = (fh[2] * -sp + rh[2] * sr) / n * Q.V; k.x = k.z = null; }
+      // the fence: towards it, no faster than it can still stop
+      { const out = vx * F.u[0] + vz * F.u[2], most = (E.r - F.d) * 0.45; if (out > most) { vx += F.u[0] * (most - out); vz += F.u[2] * (most - out); k.x = k.z = null; } }
+      const ex = vx - S.v[0], ez = vz - S.v[2], near = Math.hypot(ex, ez) < 3 ? 1 : 0; k.ix = clamp(k.ix + 0.9 * ex * near * dt, -3.5, 3.5); k.iz = clamp(k.iz + 0.9 * ez * near * dt, -3.5, 3.5); ax = 1.7 * ex + k.ix; az = 1.7 * ez + k.iz;
+    }
+    const most = Math.tan(L.max) * G, n = Math.hypot(ax, az), q = n > most ? most / n : 1, af = (ax * fh[0] + az * fh[2]) * q, ar = (ax * rh[0] + az * rh[2]) * q;
+    H.pitch = clamp(-Math.atan(af / G) / L.max, -1, 1); H.roll = clamp(Math.atan(ar / G) / L.max, -1, 1);
+    // the nose: the pedals turn it, let go it stays
+    if (Math.abs(sy) > 0.05) { k.h0 = hd - S.w[1] * 0.12; H.yaw = sy; } else { if (k.h0 == null) k.h0 = hd; H.yaw = clamp(-1.8 * Math.asin(Math.sin(hd - k.h0)), -1, 1); }
+    H.lift = clamp(lift / Math.max(0.7, rot(S.q, [0, 1, 0])[1]), 0.15, 1.9); return H;
   }
   // ---------------- the rotor. The lever sets the angle of all the blades, the stick leans the helicopter, and the pedals turn it.
   // The blades throw air down (vi, the speed of that air through the rotor): the faster it already goes down, the less a blade at the
@@ -655,6 +809,7 @@ const FLY = ((t) => {
   }
   function steady(S, C) {
     if (P.rotor) return hoverHelp(S, C);
+    if (P.quad) return quadHelp(S, C);
     if (P.fbw) return flyByWire(S, C);
     if (S.wheels || S.mode !== 'fly' || S.V < 12) return C;
     const up = clamp(1 - Math.abs(C.pitch || 0) * 2.5, 0, 1), ro = clamp(1 - Math.abs(C.roll || 0) * 4, 0, 1); const z = rot(S.q, [0, 0, 1])[1], bank = Math.asin(clamp(-z, -1, 1)), ab = Math.abs(bank);
@@ -683,7 +838,7 @@ const FLY = ((t) => {
   }
   // how hard the plane shakes near the stall, 0 to 1: the air breaking away from the wing beats on the tail
   function buffet(S) {
-    if (P.rotor || S.wheels || S.mode !== 'fly' || S.V < 12) return 0;
+    if (P.rotor || P.quad || S.wheels || S.mode !== 'fly' || S.V < 12) return 0;
     const as = coef(S.al, S.fl).as, u = clamp((S.al - as + 0.05) / 0.08, 0, 1); return u * u * (3 - 2 * u);
   }
   // what one hears, as levels (0 to about 1) and pitches: the engine, the air rushing past (louder and brighter with
@@ -691,6 +846,7 @@ const FLY = ((t) => {
   function hear(S, rain, off) {
     const V = S.V || 0, a = clamp(V / P.sound.air, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
     if (P.rotor) return rotorHear(S, rain, off, V, gs);
+    if (P.quad) { const n = Math.sqrt(clamp(S.n || 0, 0, 2.2)); return { rpm: 0, eng: 0, wind: 0.12 * a * a, body: 500, air: 1400, hiss: 0.1 * a, shake: 0, tyre: 0, tyreF: 90, rain: 0.05 * (rain || 0), horn: 0, beep: null, quad: { g: off || S.off ? 0 : 0.05 * Math.min(1, n * n) + 0.012 * Math.min(1, n * 4), hz: S.f.map((f, i) => [1, 1.012, 0.991, 1.021][i] * 196 * Math.sqrt(Math.max(0.01, f * 4 / P.W))) } }; }
     return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / P.sound.rpm, 0, 1.2), eng: !P.ts ? 0 : off ? 0.006 : 0.03 + 0.05 * Math.max(S.thr, 0.8 * (S.rev || 0)),
       wind: 0.34 * Math.pow(a, 1.6) * (1 + 0.5 * slip) + (P.spool ? 0.2 * Math.max(S.thr, 0.8 * (S.rev || 0)) : 0), // (jet engines roar)
       body: 260 + 900 * a * a, air: 900 + 1500 * a, hiss: 0.05 + 0.4 * a * a + 0.15 * slip,
@@ -708,6 +864,7 @@ const FLY = ((t) => {
     const r = read(S), kt = r.kt, thr = C.thr, gv = len(S.v), xw = Math.abs(r.xw) > 4 ? Math.sign(r.xw) : 0;
     if (S.mode !== 'fly') return null;
     if (P.rotor) return rotorSays(S, C, r);
+    if (P.quad) return quadSays(S, C, r);
     // on the water: floating, pushing up to the hump, skimming, or slowing down after a landing
     if (r.ground && P.float) {
       const U = S.hy ? S.hy.U : gv, deg = r.pitch * 180 / Math.PI;
@@ -749,6 +906,15 @@ const FLY = ((t) => {
     if (r.vs < -1.5) return thr < 0.08 || !P.ts ? 'glide' : 'descend';
     return P.ts ? 'level' : 'glide';
   }
+  // the same for the drone: first the battery and the way home, then the fence, then what it is doing
+  function quadSays(S, C, r) {
+    const h = r.h - P.cg, F = fromPilot(S), v = Math.hypot(S.v[0], S.v[2]);
+    if (r.ground) return S.batt < P.low.warn ? 'qempty' : 'qstill';
+    if (S.rth) return S.rth === 'here' ? 'qhere' : S.auto ? 'qauto' : 'qhome';
+    if (S.batt < P.low.warn) return 'qlow';
+    if (h > P.fence.h - 3) return 'qtop'; if (F.d > P.fence.r - 8) return 'qedge'; if (inWay(S.p, 3)) return 'qnear'; if (F.d > 250) return 'qfar';
+    return r.vs > 1 ? 'qup' : r.vs < -0.8 ? 'qdown' : v > 1.5 ? 'qgo' : S.wind && !C.raw ? 'qwind' : C.raw && v > 0.5 ? 'qdrift' : 'qhover';
+  }
   // the same for the helicopter
   function rotorSays(S, C, r) {
     const h = r.h - P.cg, gs = r.gs;
@@ -774,7 +940,7 @@ const FLY = ((t) => {
     return { d, lat, ang: Math.atan2(u[1], d) * 180 / Math.PI }; };
   function approach(S) {
     const r = read(S); let best = null;
-    if (S.mode !== 'fly' || P.rotor || r.ground || r.h < 15 || r.vs > 1.5) return null;
+    if (S.mode !== 'fly' || P.rotor || P.quad || r.ground || r.h < 15 || r.vs > 1.5) return null;
     // (a floatplane is guided to the lake instead, from the south, where the shore is low)
     for (const E of P.float ? [{ id: '', hdg: LANE.hdg, dir: LANE.dir, right: LANE.right, w: 80, aim: add(LANE.T, mul(LANE.dir, AIM)), in: AIM }] : ends()) {
       if (P.home && !E.big) continue; // the small fields are too short for the airliner
@@ -971,7 +1137,7 @@ const FLY = ((t) => {
   function fly(S, X, C, dt) {
     const go = (v, to, k) => v + clamp(to - v, -k * dt, k * dt), W = S.t < 1.5 ? { thr: S.lever != null ? S.lever : S.thr, pitch: S.wheels ? 0 : pilot(S, X).pitch, flaps: C.flaps } : pilot(S, X);
     C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
-    C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; if (W.gear != null) C.gear = W.gear; C.brake = !!W.brake; return C;
+    C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; if (W.gear != null) C.gear = W.gear; C.brake = !!W.brake; if (P.quad) C.home = !!W.home; return C;
   }
   // ---- the floatplane's exercises: over the hump and off the water, landing on the lake, and a circuit that joins the two
   const laneOf = (S) => { const x = S.p[0] - LANE.T[0], z = S.p[2] - LANE.T[2]; return [x * LANE.dir[0] + z * LANE.dir[2], x * LANE.right[0] + z * LANE.right[2]]; };
@@ -1050,7 +1216,40 @@ const FLY = ((t) => {
     const vt = near ? cl(df * 0.18, -3, 9) : Math.min(36, Math.sqrt(1.5 * Math.max(0, w.d - 25)) + 4), dv = (vt > 35.9 ? r.kt * KT : vf) - vt, fast = vf > 14; // (on the way the speed through the air counts, near the pad the speed over the ground)
     return { thr, yaw: fast ? 0 : aim, pitch: Math.abs(w.turn) > 40 && !near ? 0 : vt > 35.9 && Math.abs(dv) < 2 ? 0 : cl(dv * 0.14, -0.6, 0.6), roll: fast ? cl(w.turn * 0.03, -0.6, 0.6) : near ? cl((cl(dr * 0.18, -3, 3) - vr) * 0.2, -0.4, 0.4) : 0 };
   };
-  const sim = { padWay, RWYS, PADS, padTop, padH, PAD_R, flyByWire, surf, onLake, LANE, JETTY, laneOf, LAKE, wave, between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  // ---- the drone's exercises: holding its place in the wind, a look at the power line's mast from two sides, and coming home in time.
+  // spots: for each step the place to be, as metres east and south of the mat and above it, with the direction to look in; or null
+  const spotOf = (X, i = X ? X.i : 0) => { const q = X && !X.done && X.def.spots && X.def.spots[i]; return q ? { p: [MEADOW.c[0] + q[0], meadowH(...MEADOW.c) + q[1], MEADOW.c[1] + q[2]], r: 2.5 } : null; };
+  const offMat = (S) => Math.hypot(S.p[0] - MEADOW.c[0], S.p[2] - MEADOW.c[1]), onMat = (S, r) => r.ground && r.gs < 0.5 && !!S.landed && offMat(S) < MEADOW.R;
+  // at a spot, nearly still, with the camera on the mast's top
+  const looks = (S, r, X) => { const q = spotOf(X), A = MEADOW.masts[3]; return !!q && len(sub(S.p, q.p)) < q.r && len(S.v) < 1.2 && Math.abs(adiff(Math.atan2(A[0] - S.p[0], S.p[2] - A[1]) * 180 / Math.PI, r.hdg)) < 25; };
+  const LOOKS = [[-8, 18, -79], [8, 18, -79], null];
+  PLANES.drone.ex = [
+    { id: 'hold', start: 'pad', wind: { from: 260, kt: 10, gust: 5 }, link: ['drone', 2], steps: [
+      (S, C, r, m) => held(m, 'h', !r.ground && r.h - P.cg > 1.8 && r.h - P.cg < 7 && offMat(S) < 5 && len(S.v) < 0.8, S.t, 4),
+      (S, C, r, m) => Math.abs(m.turned || 0) > 1.95 * Math.PI && offMat(S) < 12,
+      (S, C, r) => onMat(S, r)] },
+    { id: 'mast', start: 'pad', spots: LOOKS, link: ['autonomy', 6], steps: [
+      (S, C, r, m) => held(m, 'a', looks(S, r, { def: { spots: LOOKS }, i: 0 }), S.t, 2),
+      (S, C, r, m) => held(m, 'b', looks(S, r, { def: { spots: LOOKS }, i: 1 }), S.t, 2),
+      (S, C, r) => onMat(S, r)] },
+    { id: 'home', start: 'low', wind: { from: 0, kt: 12, gust: 4 }, link: ['autonomy', 5], steps: [
+      (S) => offMat(S) > 200,
+      (S) => !!S.rth,
+      (S, C, r) => onMat(S, r)] },
+  ];
+  PLANES.drone.pilot = function (S, X) {
+    const r = read(S), i = X.i, h = r.h - P.cg, mat = [MEADOW.c[0], S.p[1], MEADOW.c[1]], cl = (v, a) => clamp(v, -a, a);
+    const f = rot(S.q, [1, 0, 0]), l = Math.hypot(f[0], f[2]), fx = f[0] / l, fz = f[2] / l;
+    const lift = (e, most = 1) => Math.abs(e) < 0.25 ? 0.5 : 0.5 + 0.5 * Math.sign(e) * (0.12 + 0.88 * clamp(Math.abs(e) * 0.3, 0.06, most));
+    // over the ground to a place (no faster than v), and up or down to its height, with the nose towards a heading; close by, the hands let go
+    const to = (q, v, hdg) => { const dx = q[0] - S.p[0], dz = q[2] - S.p[2], d = Math.hypot(dx, dz), s = d < 0.8 ? 0 : Math.max(0.09, Math.min(v, d * 0.4) / P.go.V) / d, ex = dx * s, ez = dz * s, turn = hdg == null ? 0 : adiff(hdg, r.hdg);
+      return { thr: lift(q[1] - S.p[1]), pitch: -cl(ex * fx + ez * fz, 1), roll: cl(-ex * fz + ez * fx, 1), yaw: Math.abs(turn) < 3 ? 0 : cl(turn * 0.03, 0.7) }; };
+    if (X.done) return { thr: X.id === 'hold' ? 0.2 : 0.5 }; // (down on the mat: the lever stays where it is)
+    if (X.id === 'hold') return i === 0 ? { thr: h < 2.6 ? 0.72 : 0.5 } : i === 1 ? { thr: 0.5, yaw: 0.8 } : { thr: 0.2 };
+    if (X.id === 'mast') { if (i === 2) return { thr: 0.5, home: !S.rth && !S.wheels }; const q = spotOf(X), A = MEADOW.masts[3]; if (i === 0 && h < 12) return { thr: 0.85 }; return to(q.p, 7, Math.atan2(A[0] - S.p[0], S.p[2] - A[1]) * 180 / Math.PI); }
+    return i === 0 ? { thr: S.t < 4 ? 0.7 : 0.5, pitch: S.t < 2 ? 0 : -0.75 } : { thr: 0.5, home: i === 1 && len(S.v) < 3 };
+  };
+  const sim = { spotOf, MEADOW, meadowH, inWay, wireH, onPond, fromPilot, meadowMesh, trees, markAt, quadPower, homeCost, ROTORS, padWay, RWYS, PADS, padTop, padH, PAD_R, flyByWire, surf, onLake, LANE, JETTY, laneOf, LAKE, wave, between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -1100,8 +1299,8 @@ const FLY = ((t) => {
     + 'varying vec3 vn,vco,vci,vw;varying float vk;'
     + 'vec3 rt(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}'
     + 'void main(){vec3 q=p,nr=n;float a=ch<.5?0.:ch<1.5?df.x:ch<2.5?df.y:ch<3.5?df.z:ch<4.2?df.w:ch<4.35?gr.x:ch<4.5?gr.y:ch>5.1&&ch<5.3?pa*2.3:pa;'
-    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);if(pb>0.&&ch>4.5)q=mix(q,hp,pb);if(gr.x>1.49&&ch>4.2&&ch<4.35)q=hp;}if(ch>5.3&&ch<5.5)q.y-=(q.x-hp.x)*df.x+(q.z-hp.z)*df.y;if(ch>4.6&&ch<4.8)q=p-ha*dot(p-hp,ha)*(1.-df.w);if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;vec2 rw=io.xz-df.xy;float rl=length(rw)+.5;q.xz+=rw/rl*df.z*exp(-rl*rl/220.)*(1.+.35*sin(gw.x*9.+rl*1.4))*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
-    + 'vec4 w=Mo*vec4(q,1.);if(shd.x>.5){float b=io.y+(ch<.5?hp.y:0.);w.xz-=shd.yw/shd.z*(w.y-b);w.y=b+.3;}gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vk=ch;}';
+    + 'if(ch>.5&&ch<5.5){q=hp+rt(p-hp,ha,a);nr=rt(n,ha,a);if(pb>0.&&ch>4.5)q=mix(q,hp,pb);if(gr.x>1.49&&ch>4.2&&ch<4.35)q=hp;}if(ch>5.3&&ch<5.5)q.y-=(q.x-hp.x)*df.x+(q.z-hp.z)*df.y;if(ch>4.6&&ch<4.8)q=p-ha*dot(p-hp,ha)*(1.-df.w);if(ch>11.5&&ch<12.5){float sw=sin(gw.x*1.7+io.x*.21+io.z*.17)*.5+sin(gw.x*2.9+io.x*.5)*.25;q.xz+=gw.yz*(sw+gw.w)*q.y*q.y;vec2 rw=io.xz-df.xy;float rl=length(rw)+.5;q.xz+=rw/rl*df.z*exp(-rl*rl/(220.-df.w))*(1.+.35*sin(gw.x*9.+rl*1.4))*q.y*q.y;}q=vec3(q.x,q.y*ic.a,q.z)*io.w+io.xyz;'
+    + 'vec4 w=Mo*vec4(q,1.);if(shd.x>.5){float b=io.y+(ch<.5?hp.y:0.);w.xz-=shd.yw/shd.z*(w.y-b);w.y=b+(shd.x>1.5?.03:.3);}gl_Position=VP*w;vn=Nm*nr;vco=co/255.*ic.rgb;vci=ci/255.*ic.rgb;vw=w.xyz;vk=ch;}';
   // Light from the sun, from the blue sky above and bounced warm off the ground; a little shine on the plane (spec);
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
   // and only where the device has the precision for it (det).
@@ -1123,7 +1322,7 @@ const FLY = ((t) => {
     + 'float nz=ns(w.xz*.009);f=mix(f,mix(vec3(.55,.61,.4),vec3(.65,.61,.43),nz),max(smoothstep(75.,125.,w.y+40.*(nz-.5)),smoothstep(.975,.94,up)));'
     + 'float cn=ns(w.xz*.12)*.6+ns(w.xz*.31+5.)*.4;f=mix(f,mix(vec3(.2,.31,.19),vec3(.42,.52,.3),cn),smoothstep(.76,.84,wd(w.xz)+(cn-.5)*.06)*.94);return mix(c,f,m);}'
     + 'uniform vec3 at;void main(){vec3 d=vw-eye,c;float al=1.,vd=length(d);d/=vd;'
-    + 'if(fixc.a>0.){c=fixc.rgb;al=fixc.a;}else{bool f=gl_FrontFacing;vec3 nn=vk>11.5?vec3(0.,1.,0.):normalize(f?vn:-vn);c=f?vco:vci;'
+    + 'if(fixc.a>0.){c=fixc.rgb;al=fixc.a;}else{bool f=gl_FrontFacing;vec3 nn=vk>11.5&&vk<12.5?vec3(0.,1.,0.):normalize(f?vn:-vn);c=f?vco:vci;'
     + 'if(vk>5.5&&vk<6.5){if(det>0.)c=land(c,vw,nn.y,vd);nn=normalize(nn*vec3(1.7,1.,1.7));}'
     + 'if(vk>5.5&&vk<8.5&&det>0.){float fd=1.-smoothstep(250.,1400.,vd);vec2 q=vw.xz;c*=1.+((ns(q*.11)*.6+ns(q*.55)*.4)-.5)*.2*fd+(ns(q*.012)-.5)*.12;float nr=1.-smoothstep(25.,190.,vd);if(nr>0.)c*=1.+((ns(q*2.3)-.5)*.2+(ns(q*vec2(6.,5.))-.5)*.16)*nr;'
     + 'if(vk>6.5&&vk<7.5)c*=1.+.045*sign(sin(vci.y*.35))*fd;}'
@@ -1135,6 +1334,11 @@ const FLY = ((t) => {
     + 'float st=ns(vec2(v*2.6,vci.x*.018))*.6+ns(vec2(v*.9+7.,vci.x*.007))*.4,tr=exp(-pow((av-3.6)/2.6,2.))+.45*exp(-pow(av/7.,2.));c*=1.-clamp(tz*tr*(.25+.75*st),0.,1.)*.52;c*=1.-.1*exp(-pow((av-3.6)/2.2,2.))*(.5+st);'
     + 'float n1=1.-smoothstep(80.,420.,vd);c*=1.-.14*n1*(1.-smoothstep(.04,.16,abs(fract(v/7.5+.5)-.5)*7.5));c*=1.+.07*(ns(vec2(vci.x*.02,v*.13))-.5);}'
     + 'if(vk>10.15&&vk<10.3&&det>0.){vec2 g=vci.xy/7.5,j=(.5-abs(fract(g)-.5))*7.5;float n2=1.-smoothstep(90.,520.,vd);c*=1.+(hs(floor(g))-.5)*.09*n2;c*=1.-.13*n2*(1.-smoothstep(.05,.18+vd*.0012,min(j.x,j.y)));c*=1.-.12*smoothstep(.62,.85,ns(vci.xy*.045));}'
+    // the drone's meadow (13): grass seen from a few metres, fading into the fields round it; and leaves (14)
+    + 'if(vk>12.5&&vk<13.5){vec2 q=vw.xz,l=q-vec2(' + MEADOW.c.map((v) => v.toFixed(1)).join(',') + ');float rl=length(l);al=1.-smoothstep(120.,170.,rl+(det>0.?50.*(ns(q*.03)-.5):0.));c=vec3(.6,.69,.43);if(det>0.){'
+    + 'c=mix(c,vec3(.68,.72,.47),ns(q*.045));c=mix(c,vec3(.75,.72,.49),.5*smoothstep(.5,.8,ns(q*.13+4.)));c=mix(c,vec3(.54,.65,.4),.45*smoothstep(.55,.8,ns(q*.21+9.)));c=mix(c,vec3(.68,.76,.5),.6*(1.-smoothstep(4.2,5.,rl)));'
+    + 'float k1=1.-smoothstep(12.,90.,vd),k2=1.-smoothstep(3.,16.,vd);c*=1.+((ns(l*1.9)-.5)*.2+(ns(l*vec2(6.5,5.5))-.5)*.28)*k1+((ns(l*vec2(31.,19.))-.5)*.4+(ns(l*vec2(17.,43.))-.5)*.36)*k2;}}'
+    + 'if(vk>13.5&&vk<14.5&&det>0.){float k3=1.-smoothstep(20.,160.,vd);c*=1.+((ns(vw.xz*3.+vw.y*2.6)-.5)*.5+(ns(vec2(mod(vw.x+vw.z,100.),vw.y)*7.)-.5)*.6)*k3;}'
     // rain darkens the ground
     + 'if(vk>5.5&&vk<7.5||vk>9.5)c*=1.-.25*wx.w;vec3 b0=c;'
     // under cloud the sunlight fades and the light from the sky grows flatter: brighter all round, darker on clouds
@@ -1953,6 +2157,86 @@ const FLY = ((t) => {
   // the windsock, in stripes, hanging from its pivot at the top of the pole; drawn turned by the wind
   function sockMesh() { const T = []; for (let k = 0; k < 5; k++) boxInto(T, k * 0.9, 1 + k * 0.9, -0.8 - k * 0.07, -k * 0.04, -0.4 + k * 0.07, 0.4 - k * 0.07, k % 2 ? '#FFFFFF' : '#E07B2A'); return T; }
   const SOCK = [300, 6, -40];
+  // ---------------- the drone's meadow, made the first time the drone is flown: its ground, and what stands on it. ground: the fields' own
+  // triangles once more, so that the grass lies exactly on them; things: all that stands still; cast: the same for the shadows; wires;
+  // grass and flowers: tufts, more of them near the mat; man: the pilot, drawn turned towards the drone
+  function meadowMesh() {
+    const M = MEADOW, ground2 = [], things = [], cast = [], wires = [];
+    { const seen = new Set(), up = (x, z) => norm([ground(x - 60, z) - ground(x + 60, z), 120, ground(x, z - 60) - ground(x, z + 60)]);
+      for (let a = -200; a <= 200; a += 50) for (let b = -200; b <= 200; b += 50) { const x = M.c[0] + a, z = M.c[1] + b, inn = x >= -3700 && x < 4300 && z >= -4000 && z < 4000, D = inn ? 125 : 250, x0 = inn ? -3700 : 300 - WORLD / 2, z0 = inn ? -4000 : -WORLD / 2, cx = x0 + Math.floor((x - x0) / D) * D, cz = z0 + Math.floor((z - z0) / D) * D, k = cx + ',' + cz;
+        if (seen.has(k)) continue; seen.add(k); const Q = [[cx, cz], [cx + D, cz], [cx + D, cz + D], [cx, cz + D]].map(([u, v]) => [[u, ground(u, v), v], up(u, v)]);
+        for (const i of [0, 3, 2, 0, 2, 1]) ground2.push(...Q[i][0], ...Q[i][1], 140, 165, 95, 140, 165, 95, 13, 0, 0, 0, 0, 0, 0); } }
+    // put a part, built round its own foot (x ahead), on the meadow: turned by a, casting a shadow
+    const put = (T, x, z, a = 0, y = meshH(x, z), shade = true) => { const c = Math.cos(a), s = Math.sin(a); for (let i = 0; i < T.length; i += NF) { const v = T.slice(i, i + NF), t = (o) => { const p = v[o], q = v[o + 2]; v[o] = c * p - s * q; v[o + 2] = s * p + c * q; }; t(0); t(3); v[0] += x; v[1] += y; v[2] += z; things.push(...v); if (shade) { const w = v.slice(); w[12] = 0; w[14] = y; cast.push(...w); } } };
+    let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, PI = Math.PI;
+    // the mat: a round cloth with a pale ring and a cross
+    put(airPart(({ grid, cap, box }) => { const R = M.R, ring = (r, y) => Array.from({ length: 48 }, (_, k) => [r * Math.cos(k / 24 * PI), y, r * Math.sin(k / 24 * PI)]), t = M.top;
+      grid([ring(R, 0), ring(R, t * 0.6), ring(R - 0.02, t)], '#1F3A4D', undefined, true, () => [0, 0, 0]); cap(ring(R - 0.02, t), '#1F3A4D', [0, 1, 0]);
+      const flat = (a, b, col, y) => grid([ring(a, y), ring(b, y)], col, undefined, true, () => [0, -9, 0]); flat(R - 0.2, R - 0.09, '#E07B2A', t + 0.008); flat(0.62, 0.67, '#F2F0E8', t + 0.008);
+      box(-0.3, 0.3, t, t + 0.008, -0.03, 0.03, '#F2F0E8'); box(-0.03, 0.03, t, t + 0.008, -0.3, -0.03, '#F2F0E8'); box(-0.03, 0.03, t, t + 0.008, 0.03, 0.3, '#F2F0E8'); }), M.c[0], M.c[1], 0, meshH(...M.c), false);
+    // the power line: masts of steel lattice, and at each arm's ends an insulator the wire hangs from
+    const mast = airPart(({ bar }) => { const { h, r, tip, arm, half } = M.mast, w = (y) => (r + (tip - r) * y / h) * 0.7, C4 = [[1, 1], [1, -1], [-1, -1], [-1, 1]], at = (k, y) => [C4[k % 4][0] * w(y), y, C4[k % 4][1] * w(y)], ST = '#9AA5AC', Y = [0, 3.6, 6.8, 9.7, 12.3, 14.6, 16.7, arm, 20.2, h];
+      for (let k = 0; k < 4; k++) { bar([at(k, -0.4), at(k, h)], 0.06, ST, 6); for (let i = 0; i + 1 < Y.length; i++) { bar([at(k, Y[i]), at(k + 1, Y[i + 1])], 0.028, ST, 4); bar([at(k + 1, Y[i]), at(k, Y[i + 1])], 0.028, ST, 4); bar([at(k, Y[i + 1]), at(k + 1, Y[i + 1])], 0.03, ST, 4); } }
+      const q = w(arm) * 0.8; for (const s of [1, -1]) { for (const e of [1, -1]) { bar([[e * q, arm, s * q], [e * 0.06, arm, s * half]], 0.04, ST, 5); bar([[e * q, arm + 0.9, s * q], [e * 0.06, arm + 0.05, s * half]], 0.035, ST, 5); }
+        for (let i = 1; i < 5; i++) { const u = i / 5, z = s * (q + (half - q) * u), x = q + (0.06 - q) * u; bar([[-x, arm, z], [x, arm, z]], 0.022, ST, 4); bar([[-x, arm, z], [x, arm, s * (q + (half - q) * (i + 1) / 5)]], 0.018, ST, 4); }
+        const z = s * Math.abs(M.mast.wires[0]); bar([[0, arm, z], [0, arm - 0.12, z]], 0.02, '#6E787F', 6); for (let i = 0; i < 6; i++) bar([[0, arm - 0.14 - i * 0.13, z], [0, arm - 0.2 - i * 0.13, z], [0, arm - 0.26 - i * 0.13, z]], [0.05, 0.12, 0.05], '#7E4A36', 10); bar([[0, arm - 0.9, z], [0, arm - 1, z]], 0.03, '#6E787F', 6); } });
+    for (const [x, z] of M.masts) put(mast, x, z);
+    const K = kit(); for (let i = 0; i + 1 < M.masts.length; i++) for (const w of M.mast.wires) { const A = M.masts[i], B = M.masts[i + 1], P0 = Array.from({ length: 25 }, (_, k) => [A[0] + (B[0] - A[0]) * k / 24, wireH(A, B, k / 24), A[1] + w]); K.bar(P0, 0.016, '#3B444B', 5); for (let k = 0; k < 24; k++) for (const p of [P0[k], P0[k + 1]]) wires.push(...p, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); }
+    for (const v of K.T) things.push(v);
+    // the barn: boarded walls on a stone foot, a wide door, small windows, and a tiled roof a little wider than the walls
+    { const H = M.barn, a = H.w / 2 - 0.02, b = H.l / 2 - 0.02, E = 4.5, SH = ['#8A5A3E', '#936244', '#7F5239', '#8D6147'];
+      put(airPart(({ box, tri }) => { box(-a - 0.05, a + 0.05, -1, 0.5, -b - 0.05, b + 0.05, '#A39C8E'); const n = 28, m = 16, top = (x) => E + 3 * (1 - Math.abs(x) / a);
+        for (let i = 0; i < n; i++) for (const s of [1, -1]) { const z = -b + 2 * b * i / n, o = i % 2 * 0.025; box(s > 0 ? a - 0.1 : -a - o, s > 0 ? a + o : -a + 0.1, 0.5, E, z, z + 2 * b / n, SH[(i * 7 + (s > 0 ? 1 : 0)) % 4]); }
+        for (let i = 0; i < m; i++) for (const s of [1, -1]) { const x0 = -a + 2 * a * i / m, x1 = x0 + 2 * a / m, z = s * (b + i % 2 * 0.025), nn = [0, 0, s], c = SH[(i * 5 + (s > 0 ? 2 : 0)) % 4]; tri([x0, 0.5, z], [x1, 0.5, z], [x1, top(x1), z], nn, nn, nn, c); tri([x0, 0.5, z], [x1, top(x1), z], [x0, top(x0), z], nn, nn, nn, c); }
+        for (const [z, s] of [[-b, -1]]) { box(-1.75, 1.75, 0.5, 3.6, Math.min(z, z + s * 0.09), Math.max(z, z + s * 0.09), '#5E3B28'); for (const x of [-1.7, 0.05]) { box(x, x + 1.65, 0.6, 3.5, z + s * 0.12, z + s * 0.08, '#A2704D'); box(x, x + 1.65, 1, 1.18, z + s * 0.15, z + s * 0.11, '#E9E4D6'); box(x, x + 1.65, 2.9, 3.08, z + s * 0.15, z + s * 0.11, '#E9E4D6'); } }
+        for (const z of [-3.6, 0, 3.6]) for (const s of [1, -1]) { const f = (o0, o1) => s > 0 ? [a + o0, a + o1] : [-a - o1, -a - o0]; box(...f(0.02, 0.07), 2, 3.1, z - 0.6, z + 0.6, '#E9E4D6'); box(...f(0.05, 0.09), 2.1, 3, z - 0.5, z - 0.04, '#3F5563'); box(...f(0.05, 0.09), 2.1, 3, z + 0.04, z + 0.5, '#3F5563'); }
+        // the roof, in rows of tiles that overlap
+        const X = a + 0.26, Z = b + 0.26, R0 = 12; for (const s of [1, -1]) for (let i = 0; i < R0; i++) { const u0 = i / R0, u1 = (i + 1) / R0, x0 = s * X * (1 - u0), x1 = s * X * (1 - u1), yy = (x) => E + 3 * (1 - Math.abs(x) / a) + 0.03, nn = norm([s * 3, a, 0]), c = ['#A5563F', '#9B4F3A', '#AE5E45'][i % 3], y0 = yy(x0) + 0.09, y1 = yy(x1) + 0.02;
+          tri([x0, y0, -Z], [x1, y1, -Z], [x1, y1, Z], nn, nn, nn, c); tri([x0, y0, -Z], [x1, y1, Z], [x0, y0, Z], nn, nn, nn, c); const d = [s, 0, 0]; tri([x0, y0 - 0.12, -Z], [x0, y0, -Z], [x0, y0, Z], d, d, d, '#7E3F2E'); tri([x0, y0 - 0.12, -Z], [x0, y0, Z], [x0, y0 - 0.12, Z], d, d, d, '#7E3F2E'); }
+        box(-0.16, 0.16, E + 2.98, E + 3.16, -Z, Z, '#8A4735'); }), H.c[0], H.c[1]); }
+    // the pond: its water, a muddy edge, and reeds
+    { const W = M.pond, y = meshH(...W.c), n = 40, e = (k, r) => [r * Math.cos(k / n * 2 * PI), r * Math.sin(k / n * 2 * PI)];
+      const K2 = kit(); for (let k = 0; k < n; k++) { const [a, b] = [e(k, W.r), e(k + 1, W.r)], o0 = 1.1 + 0.35 * Math.sin(k * 2.1), o1 = 1.1 + 0.35 * Math.sin((k + 1) % n * 2.1), [c, d] = [e(k, W.r + o0), e(k + 1, W.r + o1)], U = [0, 1, 0]; K2.tri([0, 0.03, 0], [a[0], 0.03, a[1]], [b[0], 0.03, b[1]], U, U, U, '#3F6377', [11, [0, 0, 0], [0, 0, 0]]); K2.tri([a[0], 0.05, a[1]], [b[0], 0.05, b[1]], [d[0], 0.01, d[1]], U, U, U, '#8B8260'); K2.tri([a[0], 0.05, a[1]], [d[0], 0.01, d[1]], [c[0], 0.01, c[1]], U, U, U, '#8B8260'); }
+      put(K2.T, W.c[0], W.c[1], 0, y, false);
+      put(airPart(({ bar }) => { for (let i = 0; i < 230; i++) { const a = rnd() * 1.9 + (i % 3) * 2.05, r = W.r - 1.3 + rnd() * 1.7, x = r * Math.cos(a), z = r * Math.sin(a), h = 0.9 + rnd() * 0.8, l = 0.12 * h; bar([[x, 0, z], [x + (rnd() - 0.5) * l, h * 0.6, z + (rnd() - 0.5) * l], [x + (rnd() - 0.5) * l * 3, h, z + (rnd() - 0.5) * l * 3]], [0.012, 0.01, 0.003], ['#7E9A55', '#93A862', '#A5A868'][i % 3], 3); if (i % 4 === 0) bar([[x, h * 0.86, z], [x, h * 0.92, z], [x, h * 1.06, z], [x, h * 1.1, z]], [0.008, 0.022, 0.022, 0.006], '#6B4630', 6); } }), W.c[0], W.c[1], 0, y, false); }
+    // round trees and the hedge: lumpy crowns, darker below
+    const leafy = (G, base, top, tone) => { const K3 = kit(), I = G.length, c0 = hex(tone); K3.grid(G, '#6E8A58', [14, [0, 0, 0], [0, 0, 0]], true, (i) => { const r = G[i]; return mul(r.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / r.length).map((v, k) => k === 1 ? (base + top) / 2 : v); }); for (let i = 0; i < K3.T.length; i += NF) { const u = clamp((K3.T[i + 1] - base) / (top - base), 0, 1), f = 0.72 + 0.42 * u; for (let k = 0; k < 6; k++) K3.T[i + 6 + k] = Math.min(255, c0[k % 3] * f); } return K3.T; };
+    const lump = (a, b, s) => 0.55 + 0.22 * Math.sin(a * 3 + s) * Math.sin(b * 4 + s * 2) + 0.16 * Math.sin(a * 7 + s * 3) * Math.sin(b * 6 - s) + 0.12 * Math.sin(a * 12 - s) * Math.sin(b * 11 + s);
+    M.trees.forEach(([x, z, r, h], i) => { const cy = h * 0.62, ry = h * 0.38, NI = 26, NJ = 40;
+      put(airPart(({ bar }) => { bar([[0, -0.5, 0], [0.02, h * 0.15, 0], [0.05, h * 0.5, 0.03]], [0.24, 0.17, 0.1], '#6F553E', 10); for (const a of [0.5, 2.4, 4.4]) bar([[0, h * 0.24, 0], [Math.cos(a) * r * 0.45, h * 0.42, Math.sin(a) * r * 0.45]], [0.09, 0.05], '#6F553E', 7); }), x, z);
+      put(leafy(Array.from({ length: NI + 1 }, (_, u) => Array.from({ length: NJ }, (_, v) => { const ph = -PI / 2 + PI * u / NI, th = v / NJ * 2 * PI, q = 0.72 + 0.28 * lump(th, ph, i * 1.7), c = Math.max(0.004, Math.cos(ph)); return [r * q * c * Math.cos(th), cy + ry * q * Math.sin(ph), r * q * c * Math.sin(th)]; })), h * 0.24, h, ['#C2DB92', '#B1D189', '#CCDE98'][i % 3]), x, z); });
+    { const H = M.hedge, L = H.b[0] - H.a[0], n = 90, row = (u) => Array.from({ length: 14 }, (_, k) => { const a = k / 14 * 2 * PI, q = 0.8 + 0.2 * lump(u * L * 0.9, a, 2), end = Math.min(1, 6 * Math.min(u, 1 - u) + 0.05), x = u * L, y0 = meshH(H.a[0] + x, H.a[1]), e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.7); return [x, y0 + H.h * 0.45 + H.h * 0.55 * q * end * e(Math.sin(a)), H.w * q * end * e(Math.cos(a))]; });
+      put(leafy(Array.from({ length: n + 1 }, (_, i) => row(i / n)), 0, H.h, '#BAD690'), H.a[0], H.a[1], 0, 0); }
+    // the pilot's van: a rounded body, windows, wheels, lamps
+    { const V = M.van, l = V.l / 2 - 0.05, w = V.w / 2 - 0.02, prof = [[-l, 0.45, 1.9], [-l + 0.06, 0.36, 2.0], [-l + 0.3, 0.34, 2.06], [0.4, 0.34, 2.08], [0.9, 0.34, 2.02], [1.18, 0.34, 1.86], [1.62, 0.34, 1.32], [1.72, 0.34, 1.2], [l - 0.25, 0.36, 1.04], [l - 0.06, 0.4, 0.9], [l, 0.48, 0.74]], sec = (x) => { let i = 1; while (i < prof.length - 1 && prof[i][0] < x) i++; const a = prof[i - 1], b = prof[i], u = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }, wide = (y) => w * (y > 1.15 ? 1 - 0.13 * (y - 1.15) / 0.9 : 1);
+      put(airPart(({ grid, cap, box, bar, wheel, T }) => { const e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.22), ring = (x) => { const [b, t] = sec(x), q = Math.min(1, 0.9 + (l - Math.abs(x)) * 0.8); return Array.from({ length: 36 }, (_, k) => { const a = k / 18 * PI, y = (t + b) / 2 + (t - b) / 2 * e(Math.sin(a)); return [x, y, wide(y) * q * e(Math.cos(a))]; }); };
+        const X = [...new Set([...prof.map((p) => p[0]), ...Array.from({ length: 24 }, (_, i) => -l + 2 * l * i / 23)])].sort((a, b) => a - b), G = X.map(ring); grid(G, (p) => p[1] < 0.55 ? '#4A555D' : '#E9ECEA', undefined, true, (i) => { const [b, t] = sec(X[i]); return [X[i], (b + t) / 2, 0]; }); cap(G[0], '#E9ECEA', [-1, 0, 0]); cap(G[G.length - 1], '#D5DADB', [1, 0, 0]);
+        const pane = (P0) => { const c = norm(cross(sub(P0[1], P0[0]), sub(P0[2], P0[0]))), o = dot(c, sub(P0[0], [0, 1.1, 0])) < 0 ? mul(c, -1) : c, Q = P0.map((p) => add(p, mul(o, 0.012))); grid([[Q[0], Q[1]], [Q[3], Q[2]]], '#2E4250', undefined, false, () => [0, 1.1, 0]); };
+        { const y0 = sec(1.24)[1], y1 = sec(1.58)[1]; pane([[1.24, y0, -0.72], [1.24, y0, 0.72], [1.58, y1, 0.8], [1.58, y1, -0.8]]); }
+        for (const s of [1, -1]) { const z = (y) => s * (wide(y) + 0.004); pane([[0.1, 1.22, z(1.22)], [1.42, 1.22, z(1.22)], [1.02, 1.74, z(1.74)], [0.1, 1.74, z(1.74)]]); for (const x of [0.02, -1.25]) bar([[x, 0.62, z(0.62)], [x, 1.8, z(1.8)]], 0.007, '#9AA5AC', 4); bar([[-2.1, 1.0, z(1)], [1.5, 1.0, z(1)]], 0.008, '#C9CFD1', 4); box(l - 0.1, l + 0.01, 0.68, 0.82, s > 0 ? 0.52 : -0.78, s > 0 ? 0.78 : -0.52, '#F6F1D8'); box(-l - 0.012, -l + 0.05, 0.9, 1.25, s > 0 ? 0.68 : -0.82, s > 0 ? 0.82 : -0.68, '#B8402F'); }
+        pane([[-l - 0.004, 1.25, -0.6], [-l - 0.004, 1.25, 0.6], [-l - 0.004, 1.72, 0.56], [-l - 0.004, 1.72, -0.56]]);
+        for (const x of [-1.45, 1.4]) for (const s of [1, -1]) { const i0 = T.length; wheel(x, 0.33, 0.33, 0.2); for (let i = i0; i < T.length; i += NF) T[i + 2] += s * (w - 0.06); } }), V.c[0], V.c[1], PI / 2 * 3); }
+    // the windsock's pole, and the van's tracks to the barn
+    put(airPart(({ bar }) => bar([[0, -0.3, 0], [0, 3, 0]], [0.035, 0.025], '#C9CFD1', 8)), M.sock[0], M.sock[1]);
+    // the tufts: place and size, tint and height; none on the mat, in the pond or under the barn
+    const grass = [], flower = [], free = (x, z, d) => !(Math.hypot(x - M.c[0], z - M.c[1]) < M.R + d) && !onPond(x, z) && !(Math.abs(x - M.barn.c[0]) < 4.2 && Math.abs(z - M.barn.c[1]) < 7.2) && !(Math.abs(x - M.van.c[0]) < 1 && Math.abs(z - M.van.c[1]) < 2.4);
+    for (let i = 0; i < 15000; i++) { const r = 90 * Math.pow(rnd(), 0.75), a = rnd() * 2 * PI, x = M.c[0] + r * Math.cos(a), z = M.c[1] + r * Math.sin(a); if (!free(x, z, 0.35)) continue; const g = 0.8 + rnd() * 0.3, cut = r < 5 ? 0.3 : 1; grass.push(x, meshH(x, z), z, 0.5 + rnd() * 0.32, g * 0.96, g * 0.97, g * 0.96, (0.6 + rnd() * 0.8) * cut); }
+    for (let i = 0; i < 1500; i++) { const c = i % 12, a0 = Math.sin(c * 91.7) * 9, r0 = 9 + 45 * Math.abs(Math.sin(c * 37.1)), a = rnd() * 2 * PI, r = 7 * Math.sqrt(rnd()), x = M.c[0] + r0 * Math.cos(a0) + r * Math.cos(a), z = M.c[1] + r0 * Math.sin(a0) + r * Math.sin(a); if (!free(x, z, 3.5)) continue; const t = [[1, 1, 1], [1, 0.86, 0.3], [0.86, 0.42, 0.42]][c % 3]; flower.push(x, meshH(x, z), z, 0.7 + rnd() * 0.5, ...t, 1); }
+    // a flower: six pale petals round a yellow heart, on a stalk (its tint gives the kind)
+    const bloom = []; { const pt = (p, col) => bloom.push(...p, 0, 1, 0, ...col, ...col, 12, 0, 0, 0, 0, 0, 0), h = 0.24; for (let k = 0; k < 6; k++) { const a = k / 3 * PI; for (const d of [0, 0.75]) pt(d ? [Math.cos(a + (d - 0.37)) * 0.042, h + 0.008, Math.sin(a + (d - 0.37)) * 0.042] : [0, h, 0], [250, 250, 246]); pt([Math.cos(a - 0.37) * 0.042, h + 0.008, Math.sin(a - 0.37) * 0.042], [250, 250, 246]); } for (const s of [0, 1]) { pt([0, h, 0], [120, 160, 90]); pt([s ? 0.004 : 0, 0, s ? 0 : 0.004], [120, 160, 90]); pt([s ? -0.004 : 0, 0, s ? 0 : -0.004], [120, 160, 90]); } }
+    return { ground: ground2, things, cast, wires, grass, flower, bloom, man: pilotMesh() };
+  }
+  // the pilot, standing (feet at 0, looking along x), with the controller in both hands
+  function pilotMesh() {
+    return airPart(({ grid, cap, bar, box }) => { const PI = Math.PI, SKIN = '#D9A27E', TROU = '#3E5263', COAT = '#E07B2A', el = (y, rx, rz, x = 0) => Array.from({ length: 20 }, (_, k) => [x + rx * Math.cos(k / 10 * PI), y, rz * Math.sin(k / 10 * PI)]);
+      const T0 = [el(0.84, 0.1, 0.155), el(0.95, 0.115, 0.17), el(1.1, 0.115, 0.165), el(1.28, 0.125, 0.19), el(1.4, 0.115, 0.195), el(1.46, 0.085, 0.14), el(1.49, 0.055, 0.065)]; grid(T0, COAT, undefined, true, (i) => [0, T0[i][0][1], 0]); cap(T0[0], TROU, [0, -1, 0]); cap(T0[6], COAT, [0, 1, 0]);
+      bar([[0, 1.46, 0], [0.012, 1.56, 0]], 0.05, SKIN, 14);
+      const HD = Array.from({ length: 13 }, (_, i) => { const a = -PI / 2 + i / 12 * PI; return Array.from({ length: 20 }, (_, k) => [0.02 + 0.098 * Math.cos(a) * Math.cos(k / 10 * PI) + 0.004, 1.655 + 0.125 * Math.sin(a), 0.08 * Math.cos(a) * Math.sin(k / 10 * PI)]); }); grid(HD, (p) => p[1] > 1.7 || p[0] < -0.02 && p[1] > 1.6 ? '#2E3B45' : SKIN, undefined, true, () => [0.02, 1.655, 0]);
+      grid([[-0.07, 0], [0.07, 0]].map(([z]) => [[0.08, 1.712, z], [0.19, 1.695, z * 0.9]]), '#2E3B45', undefined, false, 1); // the cap's peak
+      for (const s of [1, -1]) { bar([[0, 0.9, s * 0.085], [0.015, 0.5, s * 0.1], [-0.01, 0.09, s * 0.11]], [0.088, 0.062, 0.05], TROU, 14); bar([[-0.07, 0.045, s * 0.11], [0.02, 0.05, s * 0.112], [0.15, 0.035, s * 0.118], [0.175, 0.03, s * 0.118]], [0.035, 0.048, 0.036, 0.016], '#2B3338', 12);
+        bar([[0, 1.4, s * 0.185], [0.0, 1.26, s * 0.235], [0.04, 1.12, s * 0.24], [0.15, 1.09, s * 0.18], [0.24, 1.1, s * 0.115]], [0.052, 0.05, 0.043, 0.038, 0.032], COAT, 12); bar([[0.24, 1.1, s * 0.115], [0.275, 1.105, s * 0.1], [0.3, 1.11, s * 0.088]], [0.028, 0.034, 0.02], SKIN, 10); }
+      box(0.265, 0.335, 1.1, 1.135, -0.085, 0.085, '#23292E'); box(0.27, 0.33, 1.135, 1.138, -0.045, 0.045, '#7FB4D6'); for (const s of [1, -1]) { bar([[0.3, 1.135, s * 0.065], [0.3, 1.155, s * 0.065]], 0.006, '#C9CFD1', 6); bar([[0.33, 1.12, s * 0.05], [0.37, 1.18, s * 0.06]], 0.005, '#23292E', 6); } });
+  }
   // round each pad: twelve lights, and the windsock's place at two of them
   const padLights = [-1, -0.34, 0.34, 1].flatMap((a) => [[a, 1], [a, -1], [1, a], [-1, a]]).filter(([a, b], i, L) => L.findIndex(([c, d]) => c === a && d === b) === i).map(([a, b]) => [a * (PAD_R - 0.3), b * (PAD_R - 0.3)]);
   const socks = () => SOCKS || (SOCKS = [SOCK, ...PADS.filter((A) => A.sock).map((A) => { const { dir, rt } = padDir(A), x = A.c[0] - dir[0] * (PAD_R + 6) + rt[0] * (PAD_R + 3), z = A.c[1] - dir[2] * (PAD_R + 6) + rt[2] * (PAD_R + 3); return [x, meshH(x, z) + 6, z]; })]); let SOCKS = null;
@@ -1968,7 +2252,7 @@ const FLY = ((t) => {
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
     touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, intro: true, what: { key: null, cand: null, since: 0 }, el: {},
     cdr: [0, 0], shimmer: true, wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: (P.done = new Set()), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
-  const CAMS = 4; // behind, cockpit, side, high
+  const cams = () => P.quad ? 3 : 4; // behind, cockpit, side, high; for the drone: behind, its camera, the pilot's eyes
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
   const QS = typeof location !== 'undefined' ? location.search : '';
@@ -2066,6 +2350,8 @@ const FLY = ((t) => {
       if (!ends.L || q[2] < ends.L[2]) ends.L = q; if (!ends.R || q[2] > ends.R[2]) ends.R = q;
       if (!ends.T || q[0] < ends.T[0]) ends.T = q; if (!ends.B || q[1] > ends.B[1]) ends.B = q;
     }
+    if (P.quad && !R.md) { const D = meadowMesh(), inst = (mesh, L) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L), gl.STATIC_DRAW); return { mesh: R.mk(mesh), ib: b, n: L.length / 8 }; };
+      R.md = { ground: R.mk(D.ground), things: R.mk(D.things), cast: R.mk(D.cast), wires: R.mk(D.wires), man: R.mk(D.man), grass: R.inst && inst(grassMesh(), D.grass), flower: R.inst && inst(D.bloom, D.flower) }; }
     R.plane = trainer ? R.park : mk(pm.tri); R.lines = mk(pm.lines); R.disc = mk(disc); R.ends = ends; R.id = P.id; R.gate = P.home ? mk(airHD({ far: true }).tri) : null;
     if (R.ck) {
       const at = (z, y) => body(CK.px - 0.4, y, z), [a, b, c2, d] = P.face || [at(CK.pz0, CK.py0), at(CK.pz1, CK.py0), at(CK.pz1, CK.py1), at(CK.pz0, CK.py1)];
@@ -2546,6 +2832,47 @@ const FLY = ((t) => {
   const airThr = () => airPart(({ bar }) => { bar([[0, -0.03, 0], [0, 0.085, 0]], 0.009, '#9AA4AB', 10); bar([[0, 0.09, -0.028], [0, 0.09, -0.022], [0, 0.09, 0.022], [0, 0.09, 0.028]], [0.012, 0.018, 0.018, 0.012], '#E4E2DB', 14); });
   const airLever = () => airPart(({ bar }) => { bar([[0, -0.03, 0], [0, 0.05, 0]], 0.006, '#9AA4AB', 10); bar([[0, 0.055, -0.022], [0, 0.055, 0.022]], 0.011, '#E4E2DB', 12); });
   const airGear = () => airPart(({ bar }) => { bar([[0.02, 0, 0], [-0.04, 0, 0]], 0.006, '#9AA4AB', 10); bar([[-0.045, 0, -0.012], [-0.045, 0, 0.012]], 0.02, '#23292E', 18); bar([[-0.045, 0, -0.0135], [-0.045, 0, 0.0135]], 0.011, '#E4E2DB', 14); });
+  // the drone, in metres round its middle: a smooth body with a dark window, four arms with a motor and a two-bladed rotor each, the
+  // battery behind, four legs, and the camera under its nose (part 1, so that it can stay level while the drone leans)
+  function droneHD() {
+    const K = kit(), { grid, cap, bar, box, tri } = K, PI = Math.PI, N = PLANES.drone.quad, UP = '#F3F2EC', LOW = '#AEBAC1', DARK = '#2B363E', ARM = '#3A4D5B', ST = '#A9B3B9', FRONT = '#E07B2A', REAR = '#3B79A8';
+    const pw = (v, n) => Math.sign(v) * Math.pow(Math.abs(v), n);
+    // the body: half its width, its top and its bottom along its length, rounded off at both ends
+    const X0 = -0.1, X1 = 0.112, sec = (x) => { const u = (x - X0) / (X1 - X0), q = Math.pow(1 - Math.pow(Math.abs(2 * u - 1), 2.6), 0.5); return [0.012 + 0.044 * q * (1 - 0.12 * u), 0.002 + 0.036 * q * (1 - 0.35 * smooth((u - 0.6) / 0.4)), -0.004 - 0.026 * q]; };
+    const skin = (x, a, o = 0) => { const [w, t, b] = sec(x), c = Math.cos(a), v = Math.sin(a), m = (t + b) / 2, h = (t - b) / 2; return [x, m + h * pw(v, 0.72) + o * v, w * pw(c, 0.72) + o * c]; };
+    const xs = Array.from({ length: 37 }, (_, i) => (X0 + X1) / 2 - (X1 - X0) / 2 * Math.cos(i / 36 * PI)), M = 36, G = xs.map((x) => Array.from({ length: M }, (_, k) => skin(x, k / M * 2 * PI))), mid = (i) => [xs[i], 0.003, 0];
+    grid(G, (q) => q[1] < -0.006 ? LOW : UP, undefined, true, mid); cap(G[0], UP, [-1, 0, 0]); cap(G[36], UP, [1, 0, 0]);
+    // the window over its nose, just outside the skin, with a thin dark edge; the seam round the body; the lid's line
+    const pane = (col, o, g) => grid(Array.from({ length: 11 }, (_, i) => Array.from({ length: 17 }, (_, k) => { const v = k / 16, a = 0.32 - g * 4 + (PI - 0.64 + g * 8) * v, x = 0.048 - g + 0.018 * Math.pow(Math.abs(2 * v - 1), 2) + (0.054 + 2 * g - 0.014 * Math.pow(Math.abs(2 * v - 1), 2)) * i / 10; return skin(Math.min(x, 0.1105), a, o); })), col, undefined, false, () => [0.04, 0, 0]);
+    pane(DARK, 0.0006, 0.002); pane('glass', 0.0014, 0);
+    for (const x of [-0.052]) bar(Array.from({ length: 21 }, (_, k) => skin(x, 0.1 + (PI - 0.2) * k / 20, 0.0002)), 0.0008, '#8E9AA2', 4);
+    // the battery in the tail: its end stands out, with four small lamps that show its charge
+    box(-0.116, -0.088, -0.014, 0.02, -0.026, 0.026, DARK); box(-0.1172, -0.1155, -0.009, 0.015, -0.021, 0.021, '#3E8A5F'); for (let k = 0; k < 4; k++) box(-0.1182, -0.117, 0.001, 0.006, -0.0165 + k * 0.0095, -0.012 + k * 0.0095, '#B9F2C8');
+    for (const [ax, az, dir] of ROTORS) {
+      const x = ax * N.arm, z = az * N.arm, tip = ax > 0 ? FRONT : REAR, y1 = N.up;
+      // the arm, thicker at the body, with a sleeve at each end; the motor in its cup: fixed below, turning above
+      bar([[ax * 0.045, 0.002, az * 0.032], [ax * 0.07, 0.004, az * 0.066], [ax * 0.115, 0.009, az * 0.113], [x, 0.012, z]], [0.0125, 0.0115, 0.0095, 0.009], ARM, 16);
+      const ring = (r, y) => Array.from({ length: 22 }, (_, k) => [x + r * Math.cos(k / 11 * PI), y, z + r * Math.sin(k / 11 * PI)]), turn = (P0, col) => { const R = P0.map(([r, y]) => ring(r, y)); grid(R, col, undefined, true, (i) => [x, P0[i][1], z]); cap(R[0], typeof col === 'string' ? col : ST, [0, P0[0][1] < P0[P0.length - 1][1] ? -1 : 1, 0]); cap(R[R.length - 1], typeof col === 'string' ? col : ST, [0, 1, 0]); };
+      turn([[0.009, -0.004], [0.0145, 0], [0.0155, 0.006], [0.0155, 0.019], [0.0145, 0.021]], ARM); turn([[0.0132, 0.0212], [0.0132, 0.0235]], '#B87333'); turn([[0.0142, 0.0236], [0.0152, 0.0245], [0.0152, 0.038], [0.013, 0.0415], [0.006, 0.0425]], ST); turn([[0.0155, 0.029], [0.0155, 0.0315]], tip);
+      turn([[0.0035, 0.042], [0.0035, y1 + 0.006], [0.002, y1 + 0.0075]], '#6E787F');
+      // two blades, twisted and thin, turning about the motor (part 5); the front pair's tips orange, the rear pair's blue
+      const H = [5, [x, y1, z], [0, -dir, 0]]; { const R = [[0.0075, y1 - 0.003], [0.0085, y1], [0.0075, y1 + 0.0035]].map(([r, y]) => ring(r, y)); grid(R, DARK, H, true, () => [x, y1, z]); cap(R[0], DARK, [0, -1, 0], H); cap(R[2], DARK, [0, 1, 0], H); }
+      for (const s of [1, -1]) { const L = Array.from({ length: 15 }, (_, i) => { const u = i / 14, r = 0.007 + (N.R - 0.007) * u, c = (0.0065 + 0.0125 * Math.sin(PI * Math.min(1, 0.12 + u * 0.95) * 0.78)) * (u > 0.93 ? Math.sqrt(Math.max(0.05, 1 - Math.pow((u - 0.93) / 0.07, 2))) : 1), tw = (24 - 17 * u) * PI / 180, th = 0.0016 * (1 - 0.6 * u);
+          return Array.from({ length: 10 }, (_, k) => { const a = k / 10 * 2 * PI, q = c * (Math.cos(a) * 0.5 - 0.08), e = th * Math.sin(a) * (0.8 + 0.4 * Math.cos(a)), f = q * Math.cos(tw) - e * Math.sin(tw), y = q * Math.sin(tw) + e * Math.cos(tw); return [x + s * r, y1 + y, z + s * f * -dir]; }); });
+        grid(L, (q, i) => i > 11 ? tip : DARK, H, true, (i) => mul(L[i].reduce((t0, q) => add(t0, q), [0, 0, 0]), 0.1)); cap(L[14], tip, [s, 0, 0], H); }
+      // the leg, with a soft foot; and a small lamp under the motor: red on the left, green on the right in front, white behind
+      bar([[ax * 0.05, -0.018, az * 0.03], [ax * 0.066, -0.05, az * 0.056], [ax * 0.094, -0.106, az * 0.093]], [0.006, 0.0052, 0.0046], '#7D8F9B', 10); bar([[ax * 0.092, -0.1, az * 0.091], [ax * 0.096, -0.108, az * 0.095], [ax * 0.1, -0.1165, az * 0.0985], [ax * 0.1008, -0.12, az * 0.0992]], [0.0052, 0.0082, 0.0076, 0.004], DARK, 10);
+      turn([[0.003, -0.0095], [0.0055, -0.008], [0.006, -0.0042]], ax < 0 ? '#F4F6F2' : az > 0 ? '#3FD07A' : '#E8473A');
+    }
+    // the camera in its fork, under the nose
+    { const C = [0.098, -0.04, 0], H = [1, C, [0, 0, 1]], drum = (r, x0, x1, col) => { const R = [[r * 0.9, x0], [r, x0 + 0.002], [r, x1 - 0.0015], [r * 0.92, x1]].map(([q, x]) => Array.from({ length: 28 }, (_, k) => [C[0] + x, C[1] + q * Math.cos(k / 14 * PI), q * Math.sin(k / 14 * PI)])); grid(R, col, H, true, (i) => [C[0] + [x0, x0 + 0.002, x1 - 0.0015, x1][i], C[1], 0]); cap(R[0], col, [-1, 0, 0], H); cap(R[3], col, [1, 0, 0], H); };
+      bar([[0.082, -0.019, 0], [0.084, -0.0235, 0]], [0.009, 0.0075], DARK, 16); bar([[0.084, -0.0245, -0.0215], [0.084, -0.0245, 0.0215]], 0.0032, ST, 10); for (const s of [1, -1]) bar([[0.084, -0.0245, s * 0.0205], [0.09, -0.031, s * 0.0215], [C[0], C[1], s * 0.0205]], 0.003, ST, 10);
+      drum(0.0155, -0.013, 0.01, DARK); drum(0.011, 0.0102, 0.0165, '#1C252B'); const L = Array.from({ length: 6 }, (_, i) => Array.from({ length: 24 }, (_, k) => { const r = 0.0085 * (1 - i / 5.02); return [C[0] + 0.0168 + 0.0028 * (1 - Math.pow(r / 0.0085, 2)), C[1] + r * Math.cos(k / 12 * PI), r * Math.sin(k / 12 * PI)]; })); grid(L, '#5F9AC2', H, true, () => [C[0], C[1], 0]);
+      bar([[C[0], C[1], -0.0205], [C[0], C[1], 0.0205]], 0.0045, ST, 12, H); }
+    const a = N.arm; return { tri: K.T, lines: [], prop: ROTORS.map(([x, z]) => ({ c: [x * a, N.up + 0.001, z * a], a: [0, 1, 0], r: N.R })), ends: { L: [a, -0.01, -a], R: [a, -0.01, a], T: [-a, -0.01, a], B: [-0.03, 0.04, 0] } };
+  }
+  PLANES.drone.model = droneHD;
+  PLANES.drone.cockpit = () => ({ ext: [], cabin: [] });
   PLANES.airliner.cockpit = () => ({ ext: [], cabin: airCabin(), stick: airStick(), thr: airThr(), lever: airLever(), gear: airGear() });
   PLANES.airliner.hands = (S) => {
     const a = (S.el || 0) * 0.35, b = (S.ai || 0) * 0.35, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), at = (x, y, z) => add(AO, [x, y, z]), M = [ca, sa, 0, -sa * cb, ca * cb, sb, sa * sb, -ca * sb, cb];
@@ -2845,6 +3172,12 @@ const FLY = ((t) => {
   function camera(S, dt) {
     const f = rot(S.q, [1, 0, 0]), fh = norm([f[0], 0, f[2]]), side = cross(fh, [0, 1, 0]);
     const N = P.cam; let want, at;
+    if (P.quad && G0.cam > 0 && !G0.look) {
+      // the drone's own camera, which its mounting keeps level; and the pilot's eyes, which follow the drone
+      if (G0.cam === 1) { G0.eye = null; const eye = add(S.p, rot(S.q, N.eye)); return { eye, at: add(eye, add(mul(fh, 10), [0, -1.8, 0])), up: [0, 1, 0], lens: true }; }
+      const p = MEADOW.pilot, eye = [p[0], meshH(...p) + 1.65, p[1]], d = sub(S.p, eye), far = len(d), a = norm(d), was = G0.gaze || a; G0.eye = null; G0.gaze = dt > 0 ? norm(add(was, mul(sub(a, was), 1 - Math.exp(-dt * 7)))) : a;
+      return { eye, at: add(eye, mul(G0.gaze, Math.max(1, far))), up: [0, 1, 0], watch: true };
+    }
     // a fixed look at the plane from an offset (metres), for checking the model with ?flydebug
     if (G0.look) { const eye = add(S.p, G0.look); return { eye, at: S.p, up: [0, 1, 0] }; }
     if (G0.cam === 1) {
@@ -2857,14 +3190,14 @@ const FLY = ((t) => {
     else {
       // from behind; on the way in to land it rises a little, so the runway shows above the plane
       const u = G0.apUp = (G0.apUp || 0) + ((G0.apOn ? 1 : 0) - (G0.apUp || 0)) * (1 - Math.exp(-dt * 0.8));
-      want = add(S.p, add(mul(fh, -N.back), [0, N.up + 2.6 * u - f[1] * 4, 0])); at = add(S.p, add(mul(fh, 5), [0, 1 + 1.8 * u, 0]));
+      want = add(S.p, add(mul(fh, -N.back), [0, N.up + 2.6 * u - f[1] * 4, 0])); at = add(S.p, P.quad ? add(mul(fh, 2), [0, 0.35, 0]) : add(mul(fh, 5), [0, 1 + 1.8 * u, 0]));
     }
     // the camera trails the point it wants by an exact solution for a point that moves evenly during the frame, so the
     // distance to the plane stays the same at any frame rate and when frames take unequal time
     const k = STILL ? 2.5 : 5, w0 = G0.want && G0.wcam === G0.cam ? G0.want : want; G0.want = want; G0.wcam = G0.cam;
     if (!G0.eye) G0.eye = want;
     else if (dt > 0) { const lag = mul(sub(want, w0), 1 / (dt * k)); G0.eye = add(sub(want, lag), mul(add(sub(G0.eye, w0), lag), Math.exp(-dt * k))); }
-    G0.eye[1] = Math.max(G0.eye[1], land(G0.eye[0], G0.eye[2]) + 1.5);
+    G0.eye[1] = Math.max(G0.eye[1], land(G0.eye[0], G0.eye[2]) + (P.quad ? 0.35 : 1.5));
     // seen from behind, the view leans a little into a turn, widens as the plane speeds up, and shakes near the stall;
     // none of it for readers who ask for less motion
     if (STILL || G0.cam !== 0) return { eye: G0.eye, at, up: [0, 1, 0] };
@@ -2873,6 +3206,29 @@ const FLY = ((t) => {
     G0.wide = (G0.wide || 0) + (clamp((S.V - N.V) * 0.006, -0.05, 0.14) - (G0.wide || 0)) * e(1.2);
     const a = G0.lean + j[0] * 0.004;
     return { eye: add(G0.eye, [0, j[1] * 0.05, 0]), at, up: add(mul([0, 1, 0], Math.cos(a)), mul(side, Math.sin(a))), wide: G0.wide };
+  }
+  // from the pilot's place: where the drone is in the picture (0 to 1), how large it looks (a share of the height), and which way its nose
+  // points as seen from above, with the pilot looking up the picture: 0 is away, a quarter turn is to the right, half a turn is towards the pilot
+  function markAt(S, C, VP, fov) {
+    const [x, y, z] = S.p, w = VP[3] * x + VP[7] * y + VP[11] * z + VP[15]; if (w <= 0) return null;
+    const f = rot(S.q, [1, 0, 0]), d = sub(S.p, C.eye), a = Math.atan2(f[2], f[0]) - Math.atan2(d[2], d[0]);
+    return { x: 0.5 + 0.5 * (VP[0] * x + VP[4] * y + VP[8] * z + VP[12]) / w, y: 0.5 - 0.5 * (VP[1] * x + VP[5] * y + VP[9] * z + VP[13]) / w, size: 0.5 / (len(d) * 2 * Math.tan(fov / 2)), a };
+  }
+  // the ring that shows where an exercise wants the drone: its place in the picture, how large, and how far; behind the eye it is null
+  function spotAt(q, C, VP, fov) {
+    const [x, y, z] = q.p, w = VP[3] * x + VP[7] * y + VP[11] * z + VP[15], d = len(sub(q.p, C.eye)); if (w <= 0.1) return { off: true };
+    return { x: 0.5 + 0.5 * (VP[0] * x + VP[4] * y + VP[8] * z + VP[12]) / w, y: 0.5 - 0.5 * (VP[1] * x + VP[5] * y + VP[9] * z + VP[13]) / w, size: q.r / (d * 2 * Math.tan(fov / 2)) };
+  }
+  function drawSpot(c, W, H, S) {
+    const M = G0.spot; if (!M || M.off || M.x < -0.1 || M.x > 1.1 || M.y < -0.1 || M.y > 1.1) return; const r = clamp(M.size * H, 11, H * 0.45), q = spotOf(G0.ex), d = q ? len(sub(S.p, q.p)) : 0, x = M.x * W, y = M.y * H, inn = q && d < q.r;
+    c.save(); c.lineWidth = 6; c.strokeStyle = 'rgba(8,20,30,.4)'; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.lineWidth = 3; c.strokeStyle = inn ? '#5BD27C' : '#F29BEA'; if (!inn) c.setLineDash([9, 6]); c.stroke(); c.setLineDash([]);
+    if (!inn) { c.font = '700 12px Inter, system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const s = Math.round(d) + ' m', w = c.measureText(s).width + 12, ty = y - r - 14; c.fillStyle = 'rgba(8,20,30,.8)'; rr(c, x - w / 2, ty - 9, w, 18, 6); c.fill(); c.fillStyle = '#FFFFFF'; c.fillText(s, x, ty + 0.5); }
+    c.restore();
+  }
+  function drawMark(c, W, H) {
+    const M = G0.mark; if (!M) return; const r = Math.max(17, M.size * H * 0.62), x = M.x * W, y = M.y * H, t = clamp(1.6 - M.size * H / 110, 0, 1); if (t <= 0) return;
+    c.save(); c.globalAlpha = t; c.translate(x, y); c.lineWidth = 3.5; c.strokeStyle = 'rgba(8,20,30,.55)'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.lineWidth = 1.6; c.strokeStyle = '#FFFFFF'; c.stroke();
+    c.rotate(M.a); c.beginPath(); c.moveTo(0, -r - 13); c.lineTo(7.5, -r - 1.5); c.lineTo(0, -r - 4.5); c.lineTo(-7.5, -r - 1.5); c.closePath(); c.lineWidth = 2.5; c.strokeStyle = 'rgba(8,20,30,.7)'; c.stroke(); c.fillStyle = '#FF9A3D'; c.fill(); c.restore();
   }
   // the shake near the stall: two quick uneven swings, following the flight's own clock, so it stops with a pause
   function jolt(S) {
@@ -2936,13 +3292,30 @@ const FLY = ((t) => {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
     gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, k]); bind(R, R.cast); gl.drawArrays(gl.TRIANGLES, 0, R.cast[1]); if (G0.A.lvl === 2) drawTrees(R);
+    if (P.quad && R.md) { gl.uniform4fv(un.shd, [2, SUNd[0], Math.max(SUNd[1], 0.22), SUNd[2]]); bind(R, R.md.cast); gl.drawArrays(gl.TRIANGLES, 0, R.md.cast[1]); }
     gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.shd, [0, 0, 0, 0]);
+  }
+  // the drone's meadow: the grass laid over the fields, then all that stands on it, and its tufts (fewer at lower quality), which the drone's
+  // own wind bends when it is low
+  function drawMeadow(R, S, eye, L) {
+    const D = R.md; if (!D || !P.quad) return; const { gl, un } = R;
+    gl.polygonOffset(1, -20); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); bind(R, D.ground); gl.drawArrays(gl.TRIANGLES, 0, D.ground[1]); gl.depthMask(true); gl.disable(gl.BLEND); gl.polygonOffset(1, 1);
+    bind(R, D.things); gl.drawArrays(gl.TRIANGLES, 0, D.things[1]);
+    if (L.lines) { gl.enable(gl.BLEND); gl.uniform4fv(un.fixc, [0.2, 0.23, 0.26, 0.55]); bind(R, D.wires); gl.drawArrays(gl.LINES, 0, D.wires[1]); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.disable(gl.BLEND); }
+    if (G0.cam !== 2) { const p = MEADOW.pilot, a = Math.atan2(S.p[2] - p[1], S.p[0] - p[0]), c = Math.cos(a), s = Math.sin(a); gl.uniformMatrix4fv(un.Mo, false, [c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0, p[0], meshH(...p), p[1], 1]); gl.uniformMatrix3fv(un.Nm, false, [c, 0, s, 0, 1, 0, -s, 0, c]); bind(R, D.man); gl.drawArrays(gl.TRIANGLES, 0, D.man[1]); gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3); }
+    if (D.grass && Math.hypot(eye[0] - MEADOW.c[0], eye[2] - MEADOW.c[1]) < 260 && eye[1] < 70) {
+      const k = [0.12, 0.45, 1][G0.A.lvl], h = S.p[1] - meadowH(S.p[0], S.p[2]), low = STILL || S.mode !== 'fly' ? 0 : clamp(1.2 - h / 1.6, 0, 1) * clamp(S.n || 0, 0, 1);
+      sway(R, S); gl.uniform4fv(un.df, [S.p[0], S.p[2], 9 * low, 217]); for (const T of [D.grass, D.flower]) instAt(R, T.mesh, T.ib, 0, Math.round(T.n * k)); gl.uniform4fv(un.gw, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); }
   }
   // grass tufts beside the runways (High), swaying in the wind
   function drawGrass(R, S) {
-    if (!R.gr) return; const { gl, un } = R, Wd = (G0.ex && exOf(G0.ex.id) || {}).wind || WX[G0.wx].wind;
+    if (!R.gr) return; const { gl, un } = R; sway(R, S);
+    gl.uniform4fv(un.df, [S.p[0], S.p[2], 1.6 * windDown(S), 0]); drawInst(R, [R.gr], R.gr.n, R.gr.n); gl.uniform4fv(un.gw, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]);
+  }
+  function sway(R, S) {
+    const { gl, un } = R, Wd = (G0.ex && exOf(G0.ex.id) || {}).wind || WX[G0.wx].wind;
     const to = Wd ? (Wd.from + 180) * Math.PI / 180 : 0.8, kt = Wd ? Wd.kt : 3, k = 0.05 + kt / 20 * 0.3, t = typeof performance !== 'undefined' ? performance.now() / 1000 : 0;
-    gl.uniform4fv(un.gw, [STILL ? 0 : t * (0.6 + kt / 15), Math.sin(to) * k, -Math.cos(to) * k, 0.5]); gl.uniform4fv(un.df, [S.p[0], S.p[2], 1.6 * windDown(S), 0]); drawInst(R, [R.gr], R.gr.n, R.gr.n); gl.uniform4fv(un.gw, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]);
+    gl.uniform4fv(un.gw, [STILL ? 0 : t * (0.6 + kt / 15), Math.sin(to) * k, -Math.cos(to) * k, 0.5]);
   }
   // one tuft: thin blades leaning every way, lit like the ground they stand on
   function grassMesh() {
@@ -3123,6 +3496,7 @@ const FLY = ((t) => {
     const X = [cp * c, -sn, -cp * s2], Y = [sn * c, cp, -sn * s2], Z = [s2, 0, c];
     gl.uniformMatrix3fv(un.Nm, false, [...X, ...Y, ...Z]); bind(R, R.sock);
     for (const q of socks()) { gl.uniformMatrix4fv(un.Mo, false, [...X, 0, ...Y, 0, ...Z, 0, ...q, 1]); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]); }
+    if (P.quad) { const k = 0.4, m = (v) => mul(v, k); gl.uniformMatrix4fv(un.Mo, false, [...m(X), 0, ...m(Y), 0, ...m(Z), 0, MEADOW.sock[0], meshH(...MEADOW.sock) + 3.05, MEADOW.sock[1], 1]); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]); }
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
   }
   // ---------------- the lamps: x, y, z, colour and size (about a metre for a runway light)
@@ -3156,6 +3530,7 @@ const FLY = ((t) => {
   // fin, which flashes (once a second; steady when the reader asks for less motion)
   function lampsPlane(R, S) {
     const E = R.ends, at = (q, o) => add(S.p, rot(S.q, add(q, o))), on = STILL || (S.t % 1) < 0.12;
+    if (P.quad) return [...at(E.L, [0, 0, 0]), 1, 0.15, 0.12, 0.06, ...at(E.R, [0, 0, 0]), 0.2, 1, 0.35, 0.06, ...at(E.T, [0, 0, 0]), 1, 1, 0.95, 0.05, ...at(E.B, [0, 0.01, 0]), 1, 0.12, 0.08, on ? 0.1 : 0];
     return [...at(E.L, [0, 0, -0.08]), 1, 0.15, 0.12, 0.9, ...at(E.R, [0, 0, 0.08]), 0.2, 1, 0.35, 0.9, ...at(E.T, [-0.08, 0, 0]), 1, 1, 0.95, 0.8,
       ...at(E.B, [0, 0.1, 0]), 1, 0.12, 0.08, on ? 1.4 : 0];
   }
@@ -3246,7 +3621,7 @@ const FLY = ((t) => {
     if (R.post) { target(R, w, h, w * h > 2.6e6 ? Math.min(2, L.msaa) : L.msaa); gl.bindFramebuffer(gl.FRAMEBUFFER, R.post.ok ? R.post.fb : null); }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     const W = WX[G0.wx], TL = G0.TL && G0.TL.id === G0.tod ? G0.TL : (G0.TL = Object.assign({ id: G0.tod }, todLight(G0.tod))), SUNd = TL.sun;
-    G0.ck3 = G0.cam === 1 && G0.A.lvl > 0 && !!R.ck;
+    G0.ck3 = G0.cam === 1 && !P.quad && G0.A.lvl > 0 && !!R.ck;
     // the rate of turn, in degrees a second, for the turn coordinator
     { const f = rot(S.q, [1, 0, 0]), hd = Math.atan2(f[0], -f[2]) * 180 / Math.PI;
       if (G0.ph != null && dt > 0) G0.trate = (G0.trate || 0) * 0.9 + 0.1 * ((((hd - G0.ph) % 360) + 540) % 360 - 180) / dt; G0.ph = hd; }
@@ -3255,13 +3630,14 @@ const FLY = ((t) => {
     // in cloud the picture fades to grey over half a second
     G0.eyeNow = C.eye; const ic = inCloud(C.eye, W); G0.ic = G0.ic == null ? ic : G0.ic + (ic - G0.ic) * Math.min(1, (dt || 0) * 4);
     const WXU = [W.ov + (1 - W.ov) * G0.ic, W.sun * (1 - 0.7 * G0.ic), W.fog / (1 + 40 * G0.ic), W.rain];
-    const fov = C.cockpit ? (G0.ck3 ? 1.12 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : 1, 15000), look(C.eye, C.at, C.up));
+    const fov = C.cockpit ? (G0.ck3 ? 1.12 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : P.quad ? 0.12 : 1, 15000), look(C.eye, C.at, C.up));
+    G0.mark = C.watch ? markAt(S, C, VP, fov) : null; { const q = spotOf(G0.ex); G0.spot = q ? spotAt(q, C, VP, fov, asp) : null; }
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.uniformMatrix4fv(un.VP, false, VP); gl.uniform3fv(un.eye, C.eye); gl.uniform3fv(un.sun, SUNd);
     gl.uniform4fv(un.tod, TL.tod); gl.uniform3fv(un.sc, TL.sc); gl.uniform3fv(un.zt, TL.zt); gl.uniform3fv(un.ht, TL.ht); gl.uniform3fv(un.at, TL.at);
     // the landing light, on below 300 m when it is dark enough to need it: from the left wing's root, ahead and a little down
     const lk = TL.tod[3] * (S.p[1] - ground(S.p[0], S.p[2]) < 300 ? 1 : 0);
-    gl.uniform4fv(un.ll, [...add(S.p, rot(S.q, [0.4, 0.75, -1.4])), lk * 1.5]); gl.uniform3fv(un.lld, rot(S.q, norm([1, -0.1, 0])));
+    gl.uniform4fv(un.ll, [...add(S.p, rot(S.q, [0.4, 0.75, -1.4])), lk * 1.5]); if (P.quad) gl.uniform4fv(un.ll, [...add(S.p, rot(S.q, [0.13, -0.05, 0])), lk * 0.5]); gl.uniform3fv(un.lld, rot(S.q, norm([1, -0.1, 0])));
     gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform2f(un.gr, 0, 0); gl.uniform1f(un.pa, 0); gl.uniform1f(un.spec, 0); gl.uniform1f(un.det, R.high && L.det ? 1 : 0); gl.uniform4fv(un.wx, WXU);
     cloudsFor(R, W); gl.uniform4fv(un.cp, [300 + G0.cdr[0], G0.cdr[1], R.cl && W.n ? 0.6 * (TL.sunK || 0) : 0, W.base + W.spread * 0.4]);
     // the world
@@ -3270,7 +3646,7 @@ const FLY = ((t) => {
     bind(R, R.world);
     { let at = 0; R.parts.forEach((n, k) => { gl.polygonOffset(1, LAYERS[k]); gl.depthMask(LAYERS[k] > 0); n = k === R.parts.length - 1 ? R.world[1] - at : n; gl.drawArrays(gl.TRIANGLES, at, n); at += n; }); }
     gl.polygonOffset(1, 1);
-    seeTrees(R, L.trees, VP, C.eye); drawTrees(R); if (G0.A.lvl === 2 && C.eye[1] < 350 && RWYS.some((r) => Math.hypot(C.eye[0] - r.c[0], C.eye[2] - r.c[1]) < r.len / 2 + 900)) drawGrass(R, S); drawShadows(R, L, SUNd, W, TL); drawDeck(R, W); drawSock(R, S);
+    drawMeadow(R, S, C.eye, L); seeTrees(R, L.trees, VP, C.eye); drawTrees(R); if (G0.A.lvl === 2 && C.eye[1] < 350 && RWYS.some((r) => Math.hypot(C.eye[0] - r.c[0], C.eye[2] - r.c[1]) < r.len / 2 + 900)) drawGrass(R, S); drawShadows(R, L, SUNd, W, TL); drawDeck(R, W); drawSock(R, S);
     // two trainers parked on the apron, nose to the runway, their propellers still
     if (L.lines) {
       gl.uniform1f(un.spec, 0.35);
@@ -3306,9 +3682,10 @@ const FLY = ((t) => {
     // too; the stencil lets each pixel darken once, where the wings overlap the body. It fades as the plane climbs.
     const Mx = model(S), gy = land(S.p[0], S.p[2]), ht = S.p[1] - gy;
     gl.uniform4fv(un.df, [-S.el * P.move[0], S.ai * P.move[1], S.ru * P.move[2], S.fl * P.move[3]]); gl.uniform2f(un.gr, P.gear ? 1.5 * (1 - S.gear) : 0, 0.85 * (S.spoil || 0)); gl.uniform1f(un.pa, S.prop); gl.uniform1f(un.pb, C.cockpit && (P.rotor || S.thr > 0.2) ? 1 : 0);
+    if (P.quad) gl.uniform4fv(un.df, [-Math.asin(clamp(rot(S.q, [1, 0, 0])[1], -1, 1)), 0, 0, 0]); // (its camera stays level)
     if (ht < 200 && !C.cockpit) {
       // a low sun is held at 12° here, so the shadow does not stretch away to nothing
-      const sy = Math.max(SUNd[1], 0.2), g = gy + 0.15, kx = SUNd[0] / sy, kz = SUNd[2] / sy;
+      const sy = Math.max(SUNd[1], 0.2), g = gy + (P.quad ? 0.012 : 0.15), kx = SUNd[0] / sy, kz = SUNd[2] / sy;
       gl.uniformMatrix4fv(un.Mo, false, mm([1, 0, 0, 0, -kx, 0, -kz, 0, 0, 0, 1, 0, kx * g, g, kz * g, 1], Mx.M));
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
@@ -3318,16 +3695,16 @@ const FLY = ((t) => {
     // the plane, its moving surfaces, and its edge lines
     if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawPapi(R, S, VP, C.eye, WXU[2]); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); panel(true, R); return; }
     gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N); gl.uniform1f(un.spec, 0.35);
-    bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]);
+    if (!C.lens) { bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]); }
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
     // at higher power the blades blur into a faint disc
-    if (R.disc[1] && (P.rotor ? S.rr > 0.25 : S.thr > 0.15)) {
+    if (R.disc[1] && !C.lens && (P.rotor ? S.rr > 0.25 : S.thr > 0.15)) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       gl.uniform4fv(un.fixc, [0.3, 0.32, 0.35, P.rotor ? 0.13 * S.rr : 0.06 + 0.12 * S.thr]); bind(R, R.disc); gl.drawArrays(gl.TRIANGLES, 0, R.disc[1]);
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
-    if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], true); drawPapi(R, S, VP, C.eye, WXU[2]);
+    if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], !C.lens); drawPapi(R, S, VP, C.eye, WXU[2]);
     drawRain(R, S, C.eye, W, G0.A.lvl, dt);
     finish(R, w, h); panel(false, R);
   }
@@ -3357,12 +3734,18 @@ const FLY = ((t) => {
       c.fillStyle = 'rgba(233,226,211,.8)'; for (const H of SC.houses) { const q = mp(H.x, H.z); c.fillRect(q[0] - 1, q[1] - 1, 2, 2); } }
     c.strokeStyle = '#E9E2D3'; c.lineCap = 'butt'; c.lineWidth = Math.max(3, 30 * k);
     for (const RW of RWYS) { const a = mp(RW.A[0], RW.A[2]), b = mp(RW.B[0], RW.B[2]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+    if (P.quad) { // the pond, the barn, the power line, the mat, and the edge the drone keeps inside
+      const M = MEADOW, dot = (q, r, col) => { const a = mp(q[0], q[1]); c.fillStyle = col; c.beginPath(); c.arc(a[0], a[1], r, 0, 7); c.fill(); };
+      const f = mp(...M.pilot); c.strokeStyle = '#F2C14A'; c.lineWidth = 2; c.setLineDash([7, 4]); c.beginPath(); c.arc(f[0], f[1], P.fence.r * k, 0, 7); c.stroke(); c.setLineDash([]);
+      dot(M.pond.c, Math.max(2.5, M.pond.r * k), 'rgba(110,160,190,.95)'); { const b = mp(...M.barn.c); c.fillStyle = '#C4705A'; c.fillRect(b[0] - 2.5, b[1] - 3, 5, 6); }
+      c.strokeStyle = 'rgba(233,226,211,.8)'; c.lineWidth = 1; c.beginPath(); M.masts.forEach((q, i) => { const a = mp(...q); if (i) c.lineTo(...a); else c.moveTo(...a); }); c.stroke(); for (const q of M.masts) dot(q, 1.8, '#E9E2D3');
+      { const a = mp(...M.c); c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.5; c.beginPath(); c.arc(a[0], a[1], 5, 0, 7); c.stroke(); } const q = spotOf(G0.ex); if (q) dot([q.p[0], q.p[2]], 4, '#F29BEA'); }
     if (P.rotor) for (const A of PADS) { const q = mp(A.c[0], A.c[1]); c.strokeStyle = '#F5A04A'; c.lineWidth = 1.5; c.beginPath(); c.arc(q[0], q[1], 5.5, 0, 2 * Math.PI); c.stroke(); c.fillStyle = '#F5A04A'; c.font = '700 8px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('H', q[0], q[1] + 0.5); }
     const hg = mp(140, -140); c.fillStyle = '#A9B8C3'; c.fillRect(hg[0], hg[1], Math.max(2, 100 * k), Math.max(2, 40 * k));
     c.fillStyle = '#A9B8C3'; c.font = '700 11px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('N', cx, y0 + 14);
     // each runway's middle: off the map, an arrow on the edge points to it, with its number; the nearest counts below
     let d = 1e9, near = RWYS[0]; const put = []; // (a number that would land on another is left out)
-    for (const RW of RWYS) {
+    if (!P.quad) for (const RW of RWYS) {
       const dx = RW.c[0] - S.p[0], dz = RW.c[1] - S.p[2], dd = Math.hypot(dx, dz); if (dd < d && (!P.home || RW.big)) { d = dd; near = RW; }
       if (dd * k > R0 - 10) { const an = Math.atan2(dz, dx), ax = cx + Math.cos(an) * (R0 - 10), ay = cy + Math.sin(an) * (R0 - 10);
         c.save(); c.translate(ax, ay); c.rotate(an); c.fillStyle = '#E9E2D3'; c.beginPath(); c.moveTo(7, 0); c.lineTo(-5, -5); c.lineTo(-5, 5); c.closePath(); c.fill(); c.restore();
@@ -3372,7 +3755,8 @@ const FLY = ((t) => {
     c.beginPath(); c.moveTo(0, -9); c.lineTo(6, 7); c.lineTo(0, 3.5); c.lineTo(-6, 7); c.closePath(); c.fill(); c.stroke(); c.restore();
     c.fillStyle = '#F3F0E8'; c.font = '600 11px ' + FONT; c.textBaseline = 'alphabetic';
     c.textAlign = 'center'; if (P.float) d = Math.hypot(LAKE.c[0] - S.p[0], LAKE.c[1] - S.p[2]);
-    c.fillText((P.float ? L.lake : L.rwy + ' ' + near.ids.join('/')) + ' ' + (d / 1000).toFixed(1).replace('.', L.dec) + ' km', cx, y0 + sz - 8, sz - 12);
+    if (P.quad) { const s = L.away + ' ' + Math.round(fromPilot(S).d) + ' m', w = Math.min(sz - 8, c.measureText(s).width + 12); c.fillStyle = 'rgba(8,20,30,.85)'; rr(c, cx - w / 2, y0 + sz - 18, w, 16, 5); c.fill(); c.fillStyle = '#FFFFFF'; }
+    if (P.quad) c.fillText(L.away + ' ' + Math.round(fromPilot(S).d) + ' m', cx, y0 + sz - 8, sz - 12); else c.fillText((P.float ? L.lake : L.rwy + ' ' + near.ids.join('/')) + ' ' + (d / 1000).toFixed(1).replace('.', L.dec) + ' km', cx, y0 + sz - 8, sz - 12);
     c.restore();
   }
   function wrap(c, text, maxW) {
@@ -3393,7 +3777,7 @@ const FLY = ((t) => {
   // as the user's own would (up for nose up, or the other way in pilot style).
   const DEMO_W = 100, DEMO_H = 132;
   function drawHands(c, x, y, L, FONT) {
-    const C = G0.ctl, sg = P.rotor || G0.invert ? -1 : 1, R = 36, cx = x + DEMO_W / 2, cy = y + 46, ry = y + 106;
+    const C = G0.ctl, sg = P.rotor || P.quad || G0.invert ? -1 : 1, R = 36, cx = x + DEMO_W / 2, cy = y + 46, ry = y + 106;
     c.fillStyle = 'rgba(8,20,30,.84)'; rr(c, x, y, DEMO_W, DEMO_H, 12); c.fill();
     c.strokeStyle = 'rgba(255,253,248,.55)'; c.lineWidth = 1.5; rr(c, cx - R, cy - R, 2 * R, 2 * R, 10); c.stroke();
     c.strokeStyle = 'rgba(255,253,248,.28)'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - R, cy); c.lineTo(cx + R, cy); c.moveTo(cx, cy - R); c.lineTo(cx, cy + R); c.stroke();
@@ -3430,8 +3814,9 @@ const FLY = ((t) => {
     const readout = (x, w, v, unit) => { rr(c, x, my - 11, w, 22, 4); c.fillStyle = '#05090D'; c.fill(); c.strokeStyle = FD.am; c.lineWidth = 1.5; c.stroke();
       c.font = '500 9px ' + FONT; const u = c.measureText(unit).width; txt(unit, x + w - 4, my + 2, 9, FD.dim, 'right', 500); txt(v, x + w - 7 - u, my + 0.5, 16, FD.wh, 'right', 700, w - 11 - u); };
     const head = (x, w, a, b) => { txt(a, x + w / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, w - 4); txt(b, x + w / 2, y0 + h - hd / 2, 10, '#DDE4E8', 'center', 600, w - 4); };
-    // the speed: red below the stall, amber close to it, green for normal flight, yellow for smooth air only
-    { const big = P.id === 'airliner', lim = big ? [320, 350] : P.soar ? [97, 140] : [(P.arcs || [0, 0, 0, 110])[3], 150], vs = vstall(Math.round(S.fl), S.p[1]) / KT;
+    // the speed: red below the stall, amber close to it, green for normal flight, yellow for smooth air only; the drone's in km/h over the ground
+    if (P.quad) { const v = r.gs * 1.852; tape(x0, ws, v, 5, 10, 1.6, false, [[0, P.go.V * 3.6 + 1, FD.gr], [P.go.V * 3.6 + 1, 999, '#F2DB4A']]); readout(x0 + 1, ws - 6, String(Math.round(v)), L.kmh); head(x0, ws, L.speed, (v / 3.6).toFixed(1).replace('.', L.dec) + ' m/s'); }
+    else { const big = P.id === 'airliner', lim = big ? [320, 350] : P.soar ? [97, 140] : [(P.arcs || [0, 0, 0, 110])[3], 150], vs = vstall(Math.round(S.fl), S.p[1]) / KT;
       tape(x0, ws, kt, big ? 10 : 5, big ? 20 : 10, big ? 1.1 : 1.8, false, P.rotor ? [[0, 140, FD.gr], [140, 165, '#F2DB4A'], [165, 999, FD.red]] : [[0, vs, FD.red], [vs, vs * 1.12, FD.am], [vs * 1.12, lim[0], FD.gr], [lim[0], lim[1], '#F2DB4A'], [lim[1], 999, FD.red]]);
       readout(x0 + 1, ws - 6, String(Math.round(kt)), 'kt'); head(x0, ws, L.speed, Math.round(r.kmh) + ' ' + L.kmh); }
     // the horizon, the marks for the bank above it, and the compass strip below
@@ -3455,20 +3840,26 @@ const FLY = ((t) => {
     { const yh = y0 + h - hh, q = 2.4; c.fillStyle = FD.tape; c.fillRect(cx0, yh, wc, hh);
       clip(cx0, yh, wc, hh, () => { for (let d = Math.ceil((r.hdg - wc / 2 / q) / 10) * 10; d <= r.hdg + wc / 2 / q; d += 10) { const x = ax + (d - r.hdg) * q, a = ((d % 360) + 360) % 360; seg(x, yh, x, yh + (d % 30 ? 4 : 6), FD.wh, 1.2); if (d % 30 === 0 && Math.abs(x - ax) > 29 && Math.abs(x - ax) < wc / 2 - 5) txt({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' }[a] || String(a / 10), x, yh + hh / 2 + 2.5, 10, a % 90 ? '#DDE4E8' : FD.am); } });
       // where the exercise's landing pad is: a mark on the compass, at its edge when the pad is further round
-      if (G0.ex && G0.ex.def.to && !G0.ex.done) { const x = ax + clamp(padWay(S, G0.ex.def.to).turn * q, 6 - wc / 2, wc / 2 - 6); c.fillStyle = '#F29BEA'; c.beginPath(); c.moveTo(x, yh - 1); c.lineTo(x - 6, yh - 10); c.lineTo(x + 6, yh - 10); c.closePath(); c.fill(); }
+      const Q0 = spotOf(G0.ex); if (Q0 || G0.ex && G0.ex.def.to && !G0.ex.done) { const x = ax + clamp((Q0 ? adiff(Math.atan2(Q0.p[0] - S.p[0], S.p[2] - Q0.p[2]) * 180 / Math.PI, r.hdg) : padWay(S, G0.ex.def.to).turn) * q, 6 - wc / 2, wc / 2 - 6); c.fillStyle = '#F29BEA'; c.beginPath(); c.moveTo(x, yh - 1); c.lineTo(x - 6, yh - 10); c.lineTo(x + 6, yh - 10); c.closePath(); c.fill(); }
       rr(c, ax - 21, yh + 0.5, 42, hh - 1, 4); c.fillStyle = '#05090D'; c.fill(); c.strokeStyle = FD.am; c.lineWidth = 1.2; c.stroke(); txt(three(r.hdg), ax + 1, yh + hh / 2 + 0.5, low ? 11 : 13); }
     // the height, and the climb or descent
-    { const x = cx0 + wc + g, big = P.id === 'airliner'; tape(x, wa, ft, big ? 100 : 50, big ? 200 : 100, big ? 0.1 : 0.19, true); readout(x + 5, wa - 6, String(Math.round(ft)), 'ft'); head(x, wa, L.height, Math.round(r.h) + ' m');
-      const xv = x + wa + g, so = P.soar, v = so ? S.vario || 0 : r.vs * 196.85, lim = so ? 5 : big ? 2500 : 1200, R = th / 2 - 7, y = my - clamp(v / lim, -1, 1) * R, col = v < 0 ? FD.cy : FD.gr;
+    { const x = cx0 + wc + g, big = P.id === 'airliner'; if (P.quad) { const m = Math.max(0, r.h - P.cg), F = P.fence.h; tape(x, wa, m, 5, 10, 1.9, true, [[0, F - 10, FD.gr], [F - 10, F, FD.am], [F, 999, FD.red]]); readout(x + 5, wa - 6, m < 10 ? m.toFixed(1).replace('.', L.dec) : String(Math.round(m)), 'm'); head(x, wa, L.height, '≤ ' + F + ' m'); }
+      else { tape(x, wa, ft, big ? 100 : 50, big ? 200 : 100, big ? 0.1 : 0.19, true); readout(x + 5, wa - 6, String(Math.round(ft)), 'ft'); head(x, wa, L.height, Math.round(r.h) + ' m'); }
+      const xv = x + wa + g, so = P.soar || P.quad, v = P.quad ? r.vs : so ? S.vario || 0 : r.vs * 196.85, lim = so ? 5 : big ? 2500 : 1200, R = th / 2 - 7, y = my - clamp(v / lim, -1, 1) * R, col = v < 0 ? FD.cy : FD.gr;
       c.fillStyle = FD.tape; c.fillRect(xv, ty, wv, th); for (const q of [-1, -0.5, 0, 0.5, 1]) seg(xv + 5, my - q * R, xv + (q % 1 ? 10 : 13), my - q * R, FD.wh, 1.2);
       c.fillStyle = col; c.fillRect(xv + 16, Math.min(y, my), 7, Math.max(1.5, Math.abs(y - my))); c.beginPath(); c.moveTo(xv + 25, y); c.lineTo(xv + 34, y - 5); c.lineTo(xv + 34, y + 5); c.closePath(); c.fill();
-      txt(so ? 'm/s' : 'ft/min', xv + wv / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, wv - 2); txt(so ? signed(v, 1) : signed(Math.round(v / 10) * 10), xv + wv / 2, y0 + h - hd / 2, 12, FD.wh, 'center', 700, wv - 2); }
+      txt(so ? 'm/s' : 'ft/min', xv + wv / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, wv - 2); txt(so ? signed(Math.abs(v) < 0.05 ? 0 : v, 1) : signed(Math.round(v / 10) * 10), xv + wv / 2, y0 + h - hd / 2, 12, FD.wh, 'center', 700, wv - 2); }
     c.restore();
     // ---- the angle of attack: green, amber near the stall, red at it
-    const al = r.al / D, sd = coef(0, S.fl).as / D, windTo = S.wind && (S.wind.from + 180 - r.hdg) * D, windKt = S.wind && Math.round(S.wind.kt) + (S.wind.gust ? '–' + Math.round(S.wind.kt + S.wind.gust) : '') + ' kt';
+    const wk = P.quad ? 1.852 : 1, al = r.al / D, sd = coef(0, S.fl).as / D, windTo = S.wind && (S.wind.from + 180 - r.hdg) * D, windKt = S.wind && Math.round(S.wind.kt * wk) + (S.wind.gust ? '–' + Math.round((S.wind.kt + S.wind.gust) * wk) : '') + ' ' + (P.quad ? L.kmh : 'kt');
+    const batt = P.quad ? clamp(S.batt, 0, 1) : 0, BZ = P.quad && [[0, P.low.home, FD.red], [P.low.home, P.low.warn, FD.am], [P.low.warn, 1, FD.gr]], bcol = !P.quad ? '' : batt < P.low.home ? FD.red : batt < P.low.warn ? FD.am : FD.wh, away = P.quad ? Math.round(fromPilot(S).d) + ' m' : '';
     const arrow = (x, y, R, a) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = FD.cy; c.beginPath(); c.moveTo(0, -R); c.lineTo(R * 0.6, R * 0.15); c.lineTo(R * 0.2, R * 0.05); c.lineTo(R * 0.2, R); c.lineTo(-R * 0.2, R); c.lineTo(-R * 0.2, R * 0.05); c.lineTo(-R * 0.6, R * 0.15); c.closePath(); c.fill(); c.restore(); };
     if (row) { // on a phone held upright: a line under the display
       const y = sy + ph + row / 2 - 2, bx = 104, bw = Math.min(88, W * 0.24), X = (v) => bx + clamp((v + 5) / 25, 0, 1) * bw;
+      if (P.quad) { // the battery, and how far it is from the pilot
+        txt(L.batt, 8, y, 11, FD.dim, 'left', 600, 90); for (const [a, b, col] of BZ) { c.globalAlpha = a < batt ? 1 : 0.3; c.fillStyle = col; c.fillRect(bx + a * bw, y - 3, (b - a) * bw, 6); } c.globalAlpha = 1;
+        c.fillStyle = '#FFFFFF'; rr(c, bx + batt * bw - 2, y - 7, 4, 14, 2); c.fill(); txt(Math.round(batt * 100) + ' %', bx + bw + 7, y, 12, bcol, 'left');
+        txt(away, W - 8, y, 12, FD.wh, 'right'); c.font = '700 12px ' + FONT; const w = c.measureText(away).width; txt(L.away, W - 13 - w, y, 11, FD.dim, 'right', 600, Math.max(40, W - w - 60 - bx - bw)); return; }
       if (P.rotor) { const Z = (v) => bx + clamp(v / 1.1, 0, 1) * bw; txt(L.pow, 8, y, 11, FD.dim, 'left', 600, 90); for (const [a, b, col] of [[0, 0.85, FD.gr], [0.85, 0.98, FD.am], [0.98, 1.1, FD.red]]) { c.fillStyle = col; c.fillRect(Z(a), y - 3, Z(b) - Z(a), 6); }
         c.fillStyle = '#FFFFFF'; rr(c, Z(S.pw) - 2, y - 7, 4, 14, 2); c.fill(); txt(Math.round(S.pw * 100) + ' %', bx + bw + 7, y, 12, FD.wh, 'left'); }
       else { txt(L.aoa, 8, y, 11, FD.dim, 'left', 600, 90); for (const [a, b, col] of [[-5, sd - 5, FD.gr], [sd - 5, sd - 2, FD.am], [sd - 2, 20, FD.red]]) { c.fillStyle = col; c.fillRect(X(a), y - 3, X(b) - X(a), 6); }
@@ -3484,6 +3875,10 @@ const FLY = ((t) => {
       for (const [a, b, z] of zones) { c.strokeStyle = z; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, R, A(a), A(b)); c.stroke(); }
       const a = A(f); c.lineCap = 'round'; seg(cx + Math.cos(a) * 9, cy + Math.sin(a) * 9, cx + Math.cos(a) * (R + 1), cy + Math.sin(a) * (R + 1), FD.wh, 2.6); c.lineCap = 'butt'; txt(val, cx, cy + (low ? 11 : 15), low ? 13 : 15, col || FD.wh); };
     const mods = {
+      // the drone: its battery; and how far away it is, with the wind
+      bat: P.quad && [100, (x, w) => dial(x, w, L.batt, batt, Math.round(batt * 100) + ' %', BZ, bcol)],
+      far: P.quad && [112, (x, w) => { const cx = x + w / 2; cap(x, w, L.away); txt(away, cx, py + (low ? 0.42 : 0.4) * bh, low ? 14 : 17); txt(L.wind, cx, py + bh * 0.64, 11, FD.dim, 'center', 600, w - 12);
+        const y = py + bh * 0.83; if (!S.wind) txt(L.calm, cx, y, low ? 12 : 14, FD.wh, 'center', 700, w - 12); else { arrow(x + 15, y - 2, low ? 7 : 9, windTo); txt(windKt, x + 28, y, 12, FD.wh, 'left', 700, w - 33); } }],
       // the helicopter: how hard its engines work, and whether its rotor turns fast enough
       pwr: P.rotor && [100, (x, w) => { const v = S.pw / 1.1; dial(x, w, L.pow, v, Math.round(S.pw * 100) + ' %', [[0, 0.77, FD.gr], [0.77, 0.89, FD.am], [0.89, 1, FD.red]], S.pw > 0.97 ? FD.red : FD.wh); }],
       rot: P.rotor && [100, (x, w) => { const v = S.rr * 100, f = (q) => q / 120; dial(x, w, L.rot, f(v), Math.round(v) + ' %', [[0, f(85), FD.red], [f(85), f(93), FD.am], [f(93), f(108), FD.gr], [f(108), 1, FD.red]], v < 85 || v > 108 ? FD.red : FD.wh); }],
@@ -3500,7 +3895,7 @@ const FLY = ((t) => {
     };
     const put = (names, side) => { let room = (W - pw) / 2 - 12 - (side > 0 && !top && W >= 1100 ? 185 : 0), x = side > 0 ? px + pw + 8 : px - 8;
       for (const n of names) { const q = mods[n]; if (!q || q[0] > room) continue; const X = side > 0 ? x : x - q[0]; if (!top) box(X, py, q[0], ph, 12); q[1](X, q[0]); x += side * (q[0] + 8); room -= q[0] + 8; left = Math.min(left, X); } }; let left = px;
-    if (P.rotor) { put(['rot', 'nav'], 1); put(['pwr'], -1); } else { put(['aoa', 'nav'], 1); put(['cfg', 'pow'], -1); }
+    if (P.quad) { put(['far'], 1); put(['bat'], -1); } else if (P.rotor) { put(['rot', 'nav'], 1); put(['pwr'], -1); } else { put(['aoa', 'nav'], 1); put(['cfg', 'pow'], -1); }
     G0.hudL = left;
   }
   // the instruments are drawn 30 times a second: they read the same, and a large 2D picture costs the device nearly as
@@ -3516,6 +3911,7 @@ const FLY = ((t) => {
     const c = ui.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
     const r = read(S), W = ui.clientWidth, H = ui.clientHeight, L = G0.L, small = W < 620, top = G0.touch;
     const SH = hudH(W, H), sy = top ? 0 : H - SH, FONT = 'Inter, system-ui, sans-serif';
+    if (P.quad) drawSpot(c, W, H, S); drawMark(c, W, H);
     // in the cockpit: the dark top of the instrument panel (the glareshield) along the bottom of the windscreen
     if (cockpit) {
       const gy = H - (top ? 70 : SH + 26);
@@ -3723,6 +4119,22 @@ const FLY = ((t) => {
         level: t('Flying forward: let go of the stick, and the computer keeps the speed'),
         toA: t('The pad is {d} km ahead'), toL: t('The pad is {d} km away, to your left: turn left'), toR: t('The pad is {d} km away, to your right: turn right') });
     }
+    if (P.quad) {
+      const re = (a, b) => tp ? a : b, no = (s) => s + ' ' + re(t('Tap the round arrow to try again'), t('Press R to try again'));
+      Object.assign(L, { rudder: t('Turn'), thr: t('Lever'), batt: t('Battery'), away: t('Distance'), back: t('Return home'), stay: t('Stay here'),
+        mast: no(t('The drone hit a mast.')), wire: no(t('The drone hit the power line. Its wires are hard to see.')), barn: no(t('The drone hit the barn.')), tree: no(t('The drone flew into a tree or the hedge.')),
+        van: no(t('The drone hit the van.')), person: no(t('The drone came too close to the pilot. Keep well away from people.')), wet: no(t('The drone came down in the pond.')), blade: no(t('A rotor blade touched the ground.')),
+        tip: no(t('It touched down leaning or sliding sideways, and tipped over.')), hard: no(t('Hard landing: the drone hit the ground too fast.')) });
+      Object.assign(L.w, { qstill: re(t('On the mat, with the rotors idling: slide the lever up past the middle to lift off'), t('On the mat, with the rotors idling: hold Shift to lift off')),
+        qempty: t('Landed with little battery left. Start again for a full one'), qhere: t('The battery is almost empty, so the drone lands where it is'),
+        qauto: t('The battery is low, so the drone flies home by itself. Move the stick to take over'), qhome: t('Returning home: it climbs to 30 m, flies back and lands on the mat. Move the stick to take over'),
+        qlow: re(t('The battery is getting low: tap Return home'), t('The battery is getting low: press O to return home')), qtop: t('This is the limit, 120 m: the sky above is for aircraft with people on board'),
+        qedge: t('This is the edge of the flying area: further away the pilot could not see the drone'), qnear: t('Very close to something: go slowly, and keep clear of the wires'), qfar: t('Far away: for the pilot the drone is only a dot now'),
+        qup: re(t('Climbing: all four rotors turn faster. Let go of the lever to stay at this height'), t('Climbing: all four rotors turn faster. Let go of Shift to stay at this height')),
+        qdown: re(t('Descending: all four rotors turn slower. Let go of the lever to stay at this height'), t('Descending: all four rotors turn slower. Let go of N to stay at this height')),
+        qgo: t('Leaning, so part of the thrust pulls it along. Let go of the stick to stop'), qwind: t('Holding its place: it leans into the wind to stay where it is'),
+        qdrift: t('Drifting: without position hold the wind and its own speed carry it along'), qhover: t('Hovering: the rotors push up with exactly the drone’s weight') });
+    }
     // an aircraft without an engine has words of its own
     if (!P.ts) {
       Object.assign(L, { flaps: t('Airbrakes'), up: t('In'), to: t('Half'), land: t('Out'), vs: t('Variometer') });
@@ -3767,10 +4179,10 @@ const FLY = ((t) => {
     const dn = hit(13), up = hit(12);
     if (hit(9)) G0.paused = !G0.paused;
     if (hit(8)) restart();
-    if (hit(3)) G0.cam = (G0.cam + 1) % CAMS;
+    if (hit(3)) G0.cam = (G0.cam + 1) % cams();
     if (hit(2) && G0.ex) showMe(!G0.demo);
-    if (!G0.paused && hit(1)) { if (GEAR()) gearTap(); else if (ROTOR()) engines(); }
-    if (!G0.paused && !ROTOR() && (dn || up)) { mine(); G0.ctl.flaps = clamp(G0.ctl.flaps + (dn ? 1 : -1), 0, 2); }
+    if (!G0.paused && hit(1)) { if (GEAR()) gearTap(); else if (ROTOR()) engines(); else if (QUAD()) homeTap(); }
+    if (!G0.paused && !STILLS() && (dn || up)) { mine(); G0.ctl.flaps = clamp(G0.ctl.flaps + (dn ? 1 : -1), 0, 2); }
     P.on = !!(P.x || P.y || P.r || P.t || P.b);
   }
   const GEAR = () => !!P.gear; // (inside pad(), P is the controller)
@@ -3785,6 +4197,7 @@ const FLY = ((t) => {
     if (!down) return;
     if (/^Digit\d$/.test(e.code)) { mine(); begin(); G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
     else if (P.rotor && /^Key[FGO]$/.test(e.code)) { if (e.code === 'KeyO' && !e.repeat) engines(); e.preventDefault(); }
+    else if (P.quad && /^Key[FGO]$/.test(e.code)) { if (e.code === 'KeyO' && !e.repeat) homeTap(); e.preventDefault(); }
     else if (e.code === 'KeyF') { mine(); G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
     else if (e.code === 'KeyG') { mine(); G0.ctl.flaps = Math.max(0, G0.ctl.flaps - 1); e.preventDefault(); }
     else if (e.code === 'KeyL' && P.gear && !e.repeat) { gearTap(); e.preventDefault(); }
@@ -3792,15 +4205,17 @@ const FLY = ((t) => {
     else if (e.code === 'KeyH' && !e.repeat) { if (G0.ex) showMe(!G0.demo); e.preventDefault(); }
     else if (e.code === 'KeyR') { restart(); e.preventDefault(); }
     else if (e.code === 'Enter' && goNow()) { goOn(); e.preventDefault(); }
-    else if (e.code === 'KeyC') { G0.cam = (G0.cam + 1) % CAMS; e.preventDefault(); }
+    else if (e.code === 'KeyC') { G0.cam = (G0.cam + 1) % cams(); e.preventDefault(); }
   }
   // the keys move the controls smoothly, so a tap gives a little and holding gives full
-  const ROTOR = () => !!P.rotor;
+  const ROTOR = () => !!P.rotor, QUAD = () => !!P.quad, STILLS = () => !!(P.rotor || P.quad); // (STILLS: the aircraft that can stand still in the air)
   // the helicopter's engines, off and on again
   function engines() { mine(); begin(); const S = G0.S; if (S.off) { S.cut = null; G0.engineOff = false; } else G0.engineOff = true; }
+  // the drone: come home, or stay where it is
+  function homeTap() { mine(); begin(); const S = G0.S; if (S.wheels) return; if (S.rth) { S.rth = null; G0.goHome = false; } else { if (S.hp) S.hp.home = false; G0.goHome = true; } }
   function controls(dt) {
     const K = G0.keys, c = G0.ctl, go = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
-    const st = G0.stick, sg = ROTOR() ? -1 : G0.invert ? -1 : 1, P = G0.pad, S = G0.S; c.off = ROTOR() && G0.engineOff; c.raw = ROTOR() && G0.raw && !G0.demo; // (in the helicopter, the stick away from you flies forward)
+    const st = G0.stick, sg = STILLS() ? -1 : G0.invert ? -1 : 1, P = G0.pad, S = G0.S; c.off = ROTOR() && G0.engineOff; c.raw = STILLS() && G0.raw && !G0.demo; c.home = QUAD() && !!G0.goHome; if (c.home && (S.wheels || S.hp && S.hp.home && !S.rth)) c.home = G0.goHome = false; // (landed, or the stick took over) // (in the helicopter, the stick away from you flies forward)
     if (G0.demo) {
       if (Object.keys(K).some((k) => K[k]) || st && Math.hypot(st.dx, st.dy) > 0.2 || G0.tr || G0.tb || P && P.on) mine();
       else { fly(G0.S, G0.ex, c, dt); if (G0.engineOff && !ROTOR()) c.thr = 0; return; }
@@ -3816,7 +4231,7 @@ const FLY = ((t) => {
     if (K.more) c.thr = Math.min(1, c.thr + 0.5 * dt);
     if (K.less) c.thr = Math.max(0, c.thr - 0.5 * dt);
     // the helicopter's lever, let go in the air, goes back to its middle, where the help holds the height
-    if (ROTOR() && !S.wheels && !S.off && !c.raw && !K.more && !K.less && !(P && P.t) && !G0.th && S.t > (G0.thK || 0)) c.thr = go(c.thr, 0.5, 1.5);
+    if ((ROTOR() && !S.wheels && !S.off && !c.raw || QUAD()) && !K.more && !K.less && !(P && P.t) && !G0.th && S.t > (G0.thK || 0)) c.thr = go(c.thr, 0.5, 1.5);
     c.brake = !!K.brake || G0.tb || !!(P && P.b);
     if (G0.engineOff && !ROTOR()) c.thr = 0;
   }
@@ -3841,6 +4256,8 @@ const FLY = ((t) => {
     to(A.wl.frequency, h.body, 0.12); to(A.wb.frequency, h.air, 0.12); to(A.wh.gain, h.hiss, 0.12); to(A.wg.gain, h.wind, 0.12);
     to(A.sg.gain, h.shake, 0.06); to(A.tl.frequency, h.tyreF, 0.08); to(A.tg.gain, h.tyre, 0.05); to(A.rg.gain, h.rain, 0.5); to(A.hg.gain, h.horn, 0.03);
     { const b = h.beat || { g: 0, hz: 27, low: 200 }, w = h.whine || { g: 0, hz: 1300 }; to(A.bg.gain, b.g, 0.08); to(A.bo.frequency, b.hz, 0.1); to(A.bl.frequency, b.low, 0.1); to(A.tw.gain, w.g, 0.15); to(A.to.frequency, w.hz, 0.3); to(A.t2.frequency, w.hz * 1.507, 0.3); }
+    // the drone: a note from each rotor; heard from where the pilot stands, it fades with the distance
+    { const q = h.quad, far = G0.cam === 2 && G0.eyeNow ? len(sub(S.p, G0.eyeNow)) : 3; to(A.qg.gain, q ? q.g * Math.min(1.4, 4 / Math.max(1, far)) : 0, 0.05); to(A.ql.frequency, q ? 700 + 1500 / (1 + far / 25) : 900, 0.1); if (q) q.hz.forEach((f, i) => to(A.qo[i].frequency, f, 0.04)); }
     // the variometer: each beep sounds for the first half of its turn, and the next one starts at the pitch of the moment
     const b = h.beep || { hz: 480, rate: 0, on: 0 }, was = A.vp; A.vp = b.rate ? (A.vp + b.rate * Math.min(0.1, now - (A.vt || now))) % 1 : 0; A.vt = now;
     if (!b.rate || A.vp < was) to(A.vo.frequency, b.hz, 0.01); to(A.vg.gain, 0.05 * b.on * (A.vp < 0.5 ? 1 : 0), b.rate ? 0.008 : 0.15);
@@ -3883,7 +4300,8 @@ const FLY = ((t) => {
       // the rotor: a low rush that swells each time a blade passes; and two soft, high tones for the turbines
       const bg = gain(0, out), bm = gain(0.5, bg), bl = filt('lowpass', 240, 1.1, bm), bo = osc('sine', 27, gain(0.5, bm.gain)); loop(pink, 2.3, bl);
       const tw = gain(0, out), to = osc('triangle', 1300, tw), t2 = osc('sine', 1960, gain(0.5, tw));
-      G0.au = { ctx, out, white, pink, e1, e2, eg, hg, wg, wl, wh, wb, sg, tg, tl, rg, vg, vo, bg, bl, bo, tw, to, t2, vp: 0, S: null, touch: 0 };
+      const qg = gain(0, out), ql = filt('lowpass', 1600, 0.6, qg), qo = [196, 198, 194, 200].map((f) => osc('sawtooth', f, ql)); // the drone's four rotors
+      G0.au = { qg, ql, qo, ctx, out, white, pink, e1, e2, eg, hg, wg, wl, wh, wb, sg, tg, tl, rg, vg, vo, bg, bl, bo, tw, to, t2, vp: 0, S: null, touch: 0 };
     }
     if (G0.au) { if (on) G0.au.ctx.resume(); else G0.au.ctx.suspend(); }
   }
@@ -3901,7 +4319,7 @@ const FLY = ((t) => {
     { const d = G0.intro ? 'none' : ''; if (E.box.style.display !== d) E.box.style.display = d; } // (nothing shows through the start card)
     const desk = !G0.touch, Wd = G0.ui ? G0.ui.clientWidth : 800, SH = hudH(Wd, G0.ui ? G0.ui.clientHeight : 500), bot = desk && Wd < 1100 ? SH + 12 + 'px' : '12px', set = (el, k, v) => { if (el && el.style[k] !== v) el.style[k] = v; };
     set(E.stick, 'display', desk ? 'none' : ''); const thin = P.gear && G0.demo && Wd < 480; // (no room for four rows while the autopilot flies: its hands show the brakes and the rudder)
-    set(E.brk, 'display', P.float || thin ? 'none' : ''); set(E.gear, 'display', P.gear ? '' : 'none');
+    set(E.brk, 'display', P.float || P.quad || thin ? 'none' : ''); set(E.gear, 'display', P.gear ? '' : 'none');
     if (E.gear && P.gear) { two(E.gear, G0.ctl.gear === false ? G0.L.wIn : G0.L.wOut); }
     set(E.rud, 'display', desk || thin ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
@@ -3931,9 +4349,9 @@ const FLY = ((t) => {
     if (E.pct && E.pct.textContent !== p + ' %') E.pct.textContent = p + ' %';
     if (E.go) { const g = G0.goY == null ? null : goNow(); set(E.go, 'display', g ? 'inline-flex' : 'none'); if (g) { set(E.go, 'top', G0.goY + 'px'); const w = G0.L.go[g]; if (E.go.textContent !== w) E.go.textContent = w; } }
     const fl = G0.L.flaps + ': ' + ([G0.L.up, G0.L.to, G0.L.land][G0.ctl.flaps] || '');
-    two(E.flaps, P.rotor ? (G0.S && G0.S.off ? G0.L.eOff : G0.L.eOn) : fl); set(E.flaps, 'backgroundColor', P.rotor && G0.S && G0.S.off ? 'rgb(168, 66, 20)' : 'rgba(8, 20, 30, 0.62)'); set(E.flaps && E.flaps.firstElementChild, 'color', P.rotor && G0.S && G0.S.off ? '#FFFDF8' : '#A9B8C3');
+    two(E.flaps, P.quad ? (G0.S && G0.S.rth ? G0.L.stay : G0.L.back) : P.rotor ? (G0.S && G0.S.off ? G0.L.eOff : G0.L.eOn) : fl); set(E.flaps, 'backgroundColor', P.rotor && G0.S && G0.S.off ? 'rgb(168, 66, 20)' : 'rgba(8, 20, 30, 0.62)'); set(E.flaps && E.flaps.firstElementChild, 'color', P.rotor && G0.S && G0.S.off ? '#FFFDF8' : '#A9B8C3');
     // the middle of the helicopter's lever has a mark: there it holds the height
-    if (E.thr) { if (!E.mid || !E.mid.isConnected) { E.mid = document.createElement('div'); E.mid.style.cssText = 'position:absolute;left:0;right:0;bottom:calc(50% - 2px);height:4px;background:#5BD27C;pointer-events:none'; E.thr.appendChild(E.mid); } set(E.mid, 'display', P.rotor ? 'block' : 'none'); } set(E.brk, 'backgroundColor', G0.ctl.brake ? 'rgba(224, 123, 42, 0.88)' : 'rgba(8, 20, 30, 0.62)');
+    if (E.thr) { if (!E.mid || !E.mid.isConnected) { E.mid = document.createElement('div'); E.mid.style.cssText = 'position:absolute;left:0;right:0;bottom:calc(50% - 2px);height:4px;background:#5BD27C;pointer-events:none'; E.thr.appendChild(E.mid); } set(E.mid, 'display', P.rotor || P.quad ? 'block' : 'none'); } set(E.brk, 'backgroundColor', G0.ctl.brake ? 'rgba(224, 123, 42, 0.88)' : 'rgba(8, 20, 30, 0.62)');
     // a long word takes two lines on a narrow picture, and where the buttons stand in two rows
     { const mw = Wd < 480 || (E.col && E.col.style.flexDirection === 'row') ? '118px' : 'none'; set(E.flaps, 'maxWidth', mw); set(E.gear, 'maxWidth', mw); }
     // pause shows two bars, and while paused an orange play sign
@@ -3980,7 +4398,7 @@ const FLY = ((t) => {
     hold(q('rl'), () => { G0.tr = -1; }, () => { G0.tr = 0; });
     hold(q('rr'), () => { G0.tr = 1; }, () => { G0.tr = 0; });
     if (E.gear) E.gear.addEventListener('click', gearTap);
-    if (E.flaps) E.flaps.addEventListener('click', () => { if (P.rotor) { engines(); return; } mine(); begin(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
+    if (E.flaps) E.flaps.addEventListener('click', () => { if (P.rotor) { engines(); return; } if (P.quad) { homeTap(); return; } mine(); begin(); G0.ctl.flaps = (G0.ctl.flaps + 1) % 3; });
     if (E.go) E.go.addEventListener('click', goOn);
     if (E.pause) E.pause.addEventListener('click', () => { G0.paused = !G0.paused; if (G0.cv) G0.cv.focus({ preventScroll: true }); });
   }
@@ -4028,7 +4446,7 @@ const FLY = ((t) => {
     G0.cdr[0] = m(at[0] - c.x); G0.cdr[1] = m(at[1] - c.z);
   }
   function restart() {
-    G0.tick = 0; G0.demo = false; G0.mineT = -1e9; G0.thK = 0; if (P.rotor) G0.engineOff = false;
+    G0.tick = 0; G0.demo = false; G0.mineT = -1e9; G0.thK = 0; G0.goHome = false; if (P.rotor || P.quad) G0.engineOff = false;
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (G0.onEx) G0.onEx(); }
     if (P.soar && G0.start === 'high') nearCloud();
     G0.S = newState(G0.start, windNow()); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.lever != null ? G0.S.lever : G0.S.thr, flaps: G0.S.fl, gear: G0.S.gear !== 0 }); G0.eye = null; G0.paused = false; G0.what = { key: null, cand: null, since: 0 }; }
@@ -4042,7 +4460,7 @@ const FLY = ((t) => {
   // another aircraft: its numbers, models and exercises take over, and a new flight starts
   function choose(id) {
     const Q = PLANES[id]; if (!Q || Q === P) return false;
-    P = Q.W ? Q : derive(Q); leave(); G0.exDone = P.done || (P.done = new Set()); G0.start = P.start.first || 'runway'; G0.wide = 0;
+    P = Q.W ? Q : derive(Q); leave(); G0.exDone = P.done || (P.done = new Set()); G0.start = P.start.first || 'runway'; G0.wide = 0; G0.gaze = null; if (G0.cam >= cams() || P.quad && G0.cam > 0) G0.cam = 0;
     if (G0.gl) loadPlane(G0.gl); G0.L = labels(); restart(); if (G0.onEx) G0.onEx(); return true;
   }
   // links: #fly/turn is the trainer's exercise, #fly/<aircraft> another aircraft and #fly/<aircraft>/<exercise> one of its own
@@ -4066,7 +4484,7 @@ const FLY = ((t) => {
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
     pad(dt);
     if (!G0.paused) {
-      controls(dt); if (G0.intro && G0.ctl.thr > 0.05) begin(); advance(G0.S, G0.demo && !P.rotor ? G0.ctl : (s) => steady(s, G0.ctl), dt);
+      controls(dt); if (G0.intro && (P.quad ? G0.ctl.thr > 0.6 : G0.ctl.thr > 0.05)) begin(); advance(G0.S, G0.demo && !STILLS() ? G0.ctl : (s) => steady(s, G0.ctl), dt);
       const X = G0.ex;
       if (X && exCheck(X, G0.S, G0.ctl)) {
         G0.tick = performance.now();
@@ -4123,7 +4541,7 @@ const FLY = ((t) => {
     sound(on) { audioOn(on); },
     say,
     pause(on) { G0.paused = on == null ? !G0.paused : !!on; },
-    camera() { G0.cam = (G0.cam + 1) % CAMS; },
+    camera() { G0.cam = (G0.cam + 1) % cams(); },
     view: () => G0.cam,
     invert(on) { G0.invert = !!on; },
     // the helicopter's hover help: on unless switched off
