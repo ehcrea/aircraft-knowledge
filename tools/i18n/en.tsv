@@ -56,6 +56,10 @@ np2d04	Aircraft land one after another, {d} nautical miles apart, at a ground sp
 1snrbbe	120 kt is 2 nautical miles a minute, so each nautical mile takes 30 seconds.
 1o3b1r2	A propeller turns 40 times a second, and the aircraft moves {d} m forwards in every turn. How fast does it fly?
 zoekmo	Multiply the metres in one turn by 40 to get metres a second, then by 3.6 to get km/h.
+mjd5qz	A cubic metre of liquid hydrogen weighs only 71 kg. How much space do {m} t of it need?
+1s0h8vn	Divide the mass in kilograms by 71 to get the volume in cubic metres.
+qd2vh4	A drone with four rotors weighs {m} g and hovers. How much of its weight does each rotor carry?
+luf19a	In a hover the four rotors share the weight equally.
 pilx8p	{n} times
 h4klae	One piston is {k} times as wide as another. The oil pressure is the same. How much harder does it push?
 3zgz6e	The force follows the area, and the area grows with the square of the width.
@@ -1723,6 +1727,176 @@ bt0bui	A bucket on a rope.
 easmv6	To push the scoops down.
 u6wc26	To make bigger waves.
 1bqhe1e	About half a tonne of still water comes aboard every second, and it drags the aircraft back.
+1i08hmm	New energy for flight
+jsnrty	Jet fuel is hard to beat
+1neuwvq	Jet fuel packs a lot of energy into little weight and little space. It also burns away on the way, so the aircraft gets lighter and flies more easily. But burning it adds carbon dioxide to the air, and that warms the planet. That is why people are looking for something else.
+1nxdm0h	Batteries: clean but heavy
+cog0x3	A battery holds nearly 50 times less energy than the same weight of jet fuel. Electric motors waste much less of it than engines do, but the gap stays large. And an empty battery weighs just as much as a full one: the aircraft carries it all the way.
+upr3uh	Hydrogen: light but bulky
+iq9jj	A kilogram of hydrogen holds almost three times the energy of a kilogram of jet fuel. But even as a liquid at −253 °C it needs about four times the space. The thick, round tanks don’t fit into thin wings, so they would take up room in the fuselage.
+zu8u6h	Two ways to use hydrogen
+1hrhzn5	A changed jet engine can burn it. Or a fuel cell joins it with oxygen from the air, and that makes electricity for motors and leaves only water. Neither makes carbon dioxide in flight. How clean it really is depends on how the hydrogen was made.
+1a49jpj	Flying on sunlight
+rrqiz1	By day, solar cells drive the motors and charge the batteries. At night the batteries take over. But the sun gives little power for each square metre. So a solar aircraft needs huge wings, must be very light, flies slowly and can carry almost nothing.
+1z0sh8y	The right energy for each journey
+1yuaj81	Batteries suit short hops. Hydrogen may one day suit medium distances. Long flights will probably need a liquid fuel for many years to come. It doesn’t have to come from oil: it can also be made from waste, or from carbon dioxide and clean electricity.
+1ozhgva	Checked in December 2026
+1w0at7u	Small training aircraft with batteries. They stay up for about 50 minutes, plus a reserve.
+vardy7	Solar aircraft that carry very little. In 2025 one without a crew stayed in the air for 67 days.
+gszt29	Jet fuel made from waste or plants, mixed with normal jet fuel. It is still only a small share.
+1amuiu2	Hydrogen. In 2023 a small aircraft with people on board flew on liquid hydrogen for more than three hours.
+13ebau6	A large airliner that flies on hydrogen.
+287a7q	Energy on board
+k1ygj	E equals m times e
+1katuey	e is the energy in each kilogram: 43 MJ for jet fuel, 120 MJ for hydrogen and about 0.9 MJ for a good battery.
+jpdqof	Space it needs
+1eahsbw	V equals m divided by rho
+g40tdv	A litre of jet fuel weighs about 0.8 kg. A litre of liquid hydrogen weighs only 0.071 kg.
+1f75dbh	How far a battery aircraft flies
+cgzudm	R equals e times eta times L over D times m b over m, divided by g
+abpyyo	Its weight never changes, so this is simpler than for fuel. Twice as good a battery means twice as far.
+1qfkgkz	Power from the sun
+14yiwc	P equals I times A times eta
+1skfmpu	At noon under a clear sky, about 1,000 W falls on each square metre. Good solar cells turn a little over a fifth of it into electricity.
+6fa7xx	Energy
+17b9zb9	Energy in each kilogram
+gvh7oo	Mass of the battery
+wg9oz3	Volume
+1q5zigr	Density
+1pxvrcy	Lift divided by drag
+bpb2oz	Sunlight on each square metre
+1jbswsy	Area of the solar cells
+1x9sewg	No choice is perfect. When hydrogen burns, the hot flame still makes some nitrogen oxides, and the water vapour can form trails in the sky that also warm the air. Batteries slowly lose capacity as they age. And today most hydrogen is made from natural gas, which gives off carbon dioxide. It is clean only when it is made with clean electricity.
+152hax5	Worked example: 5 tonnes of jet fuel for a short flight
+154xxwp	Jet fuel: 5,000 kg × 43 MJ = 215,000 MJ. It fills about 6.3 m³.
+1aqsfkt	Hydrogen with the same energy: 215,000 ÷ 120 = 1,790 kg. As a liquid it fills 1,790 ÷ 71 = 25 m³, four times as much. The tank adds weight of its own.
+1tj0oqa	Suppose a jet engine turns 35% of the energy into useful work: 75,000 MJ. An electric drive manages about 85%, so it needs only 88,500 MJ.
+vgjoe3	A battery with 250 Wh/kg holds 0.9 MJ in each kilogram. It would weigh 88,500 ÷ 0.9 = 98,000 kg, or 98 tonnes. That is more than the whole aircraft.
+pkxr26	Solar cells on 120 m² of wing give 1,000 × 120 × 0.23 = 28 kW at noon. In cruise the aircraft needs about 9,000 kW.
+32r4yy	An aircraft with batteries, in still air and without a reserve. A real flight must keep a reserve, so it is shorter.
+1o2681b	Energy in each kilogram of battery
+12n55e3	Battery’s share of the weight
+1hqlh9s	Efficiency from battery to thrust
+qk9ukw	Farthest it can fly
+422lwz	Time at 300 km/h
+2994ix	The same weight of jet fuel would take it at least {n} km.
+pjtcvk	NASA: Cryogenic Fuel Aviation, challenges and opportunities (2025)
+sicvdm	energy and density of hydrogen and jet fuel, page 2
+97hjxw	NASA: Turboelectric and hybrid electric aircraft drives (2018)
+gqf6cs	electric drive and batteries, page 3
+1wt3sv2	Hydrogen in Aviation (2024)
+1754u6v	space needed by hydrogen, page 3
+1un88kd	Why do long flights not use batteries?
+11jrt5b	They would be far too heavy.
+3pv0rf	They work only on the ground.
+1bjjbgj	Electric motors make too much noise.
+1q5twuu	They would fall out in a turn.
+1qgmjgy	A battery holds nearly 50 times less energy than the same weight of jet fuel.
+fntti1	What is hard about using hydrogen as a fuel?
+eomtfr	It needs a lot of space, even as a very cold liquid.
+vqwmk9	It is much heavier than jet fuel.
+1s3qh8p	It holds almost no energy.
+1tbci87	It makes the wings freeze.
+8ddnsw	It needs about four times the space of jet fuel with the same energy.
+s8o9x	What is left over in a hydrogen fuel cell?
+1mt9ry2	Water.
+x1l38u	Carbon dioxide.
+164iviw	Smoke.
+cfsnka	Jet fuel.
+1855rax	Hydrogen joins with oxygen from the air, and that makes water and electricity.
+pyf8xg	Why is a solar aircraft so large and so light?
+ktum81	The sun gives little power for each square metre.
+1wemd9m	So that it can carry more people.
+kgojw	So that it can fly faster than a jet.
+1max194	So that it gives shade.
+1qq3698	It needs a large area for its cells and must get by with very little power.
+1m1o24u	Why does an aircraft with jet fuel fly more easily towards the end of a flight?
+15f0rcx	It has burned fuel and become lighter.
+j2uod8	The engines have warmed up.
+1eu6l4p	The wings have grown.
+18uy0qh	The air pushes it from behind.
+roz50q	A battery aircraft doesn’t have this advantage: an empty battery is as heavy as a full one.
+nejvrp	How a drone flies
+r67bfw	Four rotors, few moving parts
+qs54kd	Each rotor has fixed blades and sits right on an electric motor. There is no rudder, there are no ailerons, and the blades don’t change their angle as on a helicopter. The drone does everything with one trick: it changes how fast each motor turns.
+1apxzgj	Up, down and hover
+cyvyep	When all four rotors turn faster, the drone climbs. When all four turn slower, it sinks. In between there is a speed at which they push up with exactly the drone’s weight. Then it hovers and stays at the same height.
+1m2qris	Tilt to move
+1u9eguk	To fly forward, the back rotors turn faster for a moment and the front ones slower. The drone tilts, and now part of the thrust pulls it forward. To stop, it tilts the other way. It flies sideways in just the same way.
+hyj5ns	Turning on the spot
+1yleyud	Every rotor twists the drone a little the other way. Two rotors turn clockwise and two anticlockwise, so the twists cancel out. If one pair speeds up and the other slows down, the drone turns. Together they still push up just as hard, so it stays at the same height.
+1fwqqi3	A computer that never rests
+1yu1dep	A drone like this can’t balance by itself. Tiny sensors feel every tilt. The computer compares it with what the pilot wants and corrects the four motors, hundreds of times a second. The pilot only says where to go.
+s111f	Fly it safely
+147z7sy	Keep the drone where you can see it. Stay well away from airports, and never fly over crowds. In much of Europe small drones must stay below 120 m, so that aircraft with people on board have the sky above. The rules differ from country to country, so check yours before you fly.
+1xhn599	Drones that film, check bridges and power lines, or spray fields.
+k6gw7s	Deliveries of medicine and parcels, in some places.
+1km7kp8	Everyday flights far beyond the pilot’s sight. In many countries they still need a special permit.
+7azgt5	Thrust of each rotor in a hover
+1x6w0ko	T equals m times g divided by four
+1gfng0j	The four rotors share the weight.
+p6hhl	Speed of the air pushed down
+102yatj	v equals the square root of four T divided by two rho A
+cs6vpx	A is the area of all four circles together. Bigger rotors move more air, more slowly.
+1tge9sl	Power for hovering
+xbixac	P equals m times g times v divided by eta
+1vr4joe	η takes in the losses of the rotors, the motors and the electronics.
+h66cr8	Pull forward in a tilt
+19w57uv	F equals m times g times the tangent of theta
+vppvh4	This holds when the drone stays at the same height. At 20° it is a little over a third of the weight.
+11nn790	Thrust of one rotor
+4wevxy	Area of all the rotors
+drt259	Speed of the air through the rotors
+1mpoyrw	Angle of tilt
+1xc1m8z	Why do helicopters change the angle of their blades instead of their speed? A big rotor is heavy and keeps turning at almost the same speed, so changing it takes too long. The rotors of a drone are small and light, and electric motors react in a fraction of a second. That is why this simple way of steering works best for small aircraft.
+1mf9iwo	Worked example: a drone of 1.4 kg with rotors 24 cm across
+1c8stnx	It weighs 1.4 × 9.81 = 13.7 N, so each rotor pushes with 3.4 N.
+1h8l2rc	The four circles together cover A = 4 × π × 0.12² = 0.18 m².
+1d60wo3	The air goes down through them at v = √(13.7 ÷ (2 × 1.225 × 0.18)) = 5.6 m/s.
+1k0tw0q	That takes at least 13.7 × 5.6 = 76 W. With an efficiency of 50% it is 153 W.
+1o03q0x	A battery of 70 Wh, 85% of it used, lasts 70 × 0.85 ÷ 153 = 0.39 hours, or about 23 minutes.
+16vdkqf	A drone that hovers in still air near the ground, with an efficiency of 50% and 85% of the battery used.
+xtqh2v	Weight of the drone
+1t97yat	Width of each rotor
+1mrh0qy	Number of rotors
+10mxooe	Battery
+rtv6s9	Thrust of each rotor
+1h4k5a	That is too much power for this battery. Try bigger rotors.
+94zg4u	With rotors twice as wide it would need only {n} W.
+1qab9lr	EASA: flying a small drone (open category)
+ktjx1u	120 m, classes and where you may fly
+1xovpdp	State space system modelling of a quad copter (2019)
+123zpmo	how different speeds turn the drone, page 3
+14x7dty	How does a drone with four rotors turn on the spot?
+6xq0k6	One pair of rotors speeds up and the other slows down.
+2femlw	It moves its rudder.
+19mzzpe	It stops one motor.
+rnyakf	It pushes against the ground.
+1nd9mvg	Then the twists of the two pairs no longer cancel out.
+17ropsr	Why do two of a drone’s four rotors turn the other way?
+17grv1z	So that their twisting effects cancel out.
+xrmkkf	So that they make less noise.
+n6rt0u	To cool the motors.
+10qfigo	Because it looks better.
+1nnlvfi	If all four turned the same way, the drone itself would spin round.
+1jblia9	How does a drone start to move forward?
+57fl34	The back rotors speed up, so it tilts forward.
+1utegeq	The front rotors speed up.
+18l4any	A small propeller pushes from behind.
+97wh0c	The blades change their angle.
+1ofmf87	When it is tilted, part of the thrust pulls it forward.
+15do0uy	Why does a drone need a computer to fly?
+m8ws63	It can’t balance by itself.
+1svur5v	To charge its battery.
+12gu0x8	To make its motors stronger.
+3pa0b0	To count its flights.
+1typcry	The computer corrects the motors hundreds of times a second.
+1cqdcs4	A drone hovers. Then all four rotors turn faster. What happens?
+128k4ws	It climbs.
+i66c2m	It turns.
+11u0own	It flies backwards.
+1sdaj2y	It sinks.
+lniu0o	The rotors now push up with more than its weight.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -2103,11 +2277,65 @@ q8or69	The scoops
 u3pmih	More power
 1la3omh	Half a tonne more every second
 pn9vj2	The hump
+1m53mzy	Fuel in the tanks
+4ojx8h	Weight of the aircraft
+1gd8rck	Carbon dioxide
+1o3mzq6	The same energy
+k52tf0	1 kg of jet fuel
+ddflvc	About 48 kg of batteries
+1bejg3a	The charge goes
+11jtsia	The weight stays
+9rc3j4	Jet fuel
+16vgigv	Liquid hydrogen
+sa4bxw	4 times the space
+ola547	Thick, round tanks
+1ribfjc	Fewer seats
+dlixjb	−253 °C in the tanks
+1y80d51	Burn it
+gkp37f	Fuel cell
+jn8ohh	Hydrogen
+fzl7b1	Mostly water vapour
+15jotdj	Air
+1nfo14g	Water
+o87bng	By day: fly and charge
+6k0gng	By night: on batteries
+lgh2bs	Short: batteries
+s82qff	Medium: perhaps hydrogen
+qniyuv	Long: liquid fuel
+sd7qsz	Rotor
+17jh05u	Motor
+1nrg5a0	Computer
+1g5c16h	Blades at a fixed angle
+dmz863	Speed of the motor
+lgmuqk	Only this changes
+11nlrlp	All four rotors
+tv2a4f	Faster: it climbs
+m0pbb5	Just right: it hovers
+y8h9l4	Slower: it sinks
+amsro3	Hovering
+1xe53pd	It tilts forward and speeds up
+c1g75f	It tilts back and stops
+1iczv8g	How fast do they turn?
+xc3rn9	Clockwise
+10w0iz1	Anticlockwise
+1ulydfy	The drone turns
+xy62vl	Its height stays the same
+17p2ne3	Gust of wind
+143ff3s	Sensors
+t9gk37	Motors
+1qy8eue	Tilt
+12yqi48	Without: it tips over
+6vg953	With the computer
+1w3er8s	120 m: the limit in much of Europe
+uscmq5	Keep it in sight
+1nlqdn6	Not over crowds
+1btu5gc	Not near airports
 1ch7ihv	Start here
 10qh56k	At the airport
 1pv2lvd	The machine
 wqndk	Up in the air
 1gpv7f9	Other ways to fly
+oa7puq	The future of flight
 i71d6o	{n} steps
 5cycm0	City bus
 1i84mn4	Person
@@ -2384,7 +2612,6 @@ kujbo2	Spoilers up: they spoil the lift, so the weight presses on the wheels and
 73z1gm	Banked: the lift leans over and turns the plane; the computers keep the height
 1m1vttl	Level flight: let go of the stick, and the computers keep the path
 iokp7n	Lever
-sd7qsz	Rotor
 vi8ff	Engines: on
 nbrb8v	Engines: off
 r62m89	A rotor blade touched the ground. Tap the round arrow to try again
@@ -2682,6 +2909,10 @@ a9e8c8	Go to the quiz
 1iludr3	Fly a trainer, a glider, a floatplane, an airliner or a helicopter, all in 3D. There are no scores, so take your time.
 13k9e39	How big are they really?
 1p6fogk	Five aircraft, a bus and a person, all drawn to the same scale.
+1mvf1wz	Where are we now?
+164tceb	Still an idea
+npgpzh	Being tested
+1qbmhtn	Flying today
 84odjq	Lessons
 18r0ufn	Test yourself on this lesson
 1cyzehs	Next lesson: {x}
@@ -2735,7 +2966,6 @@ tjrwb3	Seen from far away
 mwtjuu	Load and extra fuel
 1xmb0y9	Mostly hung under the wings and body
 gds3sx	Inside the body, behind closed doors, when it needs to stay hidden
-143ff3s	Sensors
 vdyqxf	Radar and other sensors on separate displays; the pilot puts the picture together
 lgv7bc	Computers combine all the sensors, and data from other aircraft, into one picture
 1oyx0in	Usually only with the afterburner lit, so for a few minutes
@@ -3098,6 +3328,22 @@ nsfnjc	Moving things with oil under high pressure. Pumps press the oil through p
 12bmjfw	The part that turns pressure or electricity into movement, for example a cylinder with a piston that moves the rudder.
 1nqero6	Redundancy
 1sy7q8d	Having more than one of something important, so that the others carry on when one fails.
+146ds1t	Energy density
+8sxiw3	How much energy something holds for its weight or for its size. Jet fuel holds a lot for both. Hydrogen holds a lot for its weight but little for its size.
+uiiq5r	A device that joins hydrogen with oxygen from the air without a flame. It makes electricity, and only water is left over.
+194h0dq	Hydrogen cooled to −253 °C so that it becomes a liquid and takes less space. It must be kept in thick, well-insulated tanks.
+94qwgi	Solar cell
+g35hi1	A thin plate that turns sunlight into electricity.
+1sgbwwn	Sustainable aviation fuel
+uri8at	Jet fuel that is not made from oil, but for example from waste or plants, or from carbon dioxide and clean electricity. Today’s aircraft can use it mixed with normal jet fuel.
+9rfzpf	Quadcopter
+1jxcgik	A drone or other aircraft with four rotors. It is steered only by changing how fast each rotor turns.
+1634byl	Flight controller
+3nk0ni	The small computer in a drone. It reads the sensors and sets the speed of every motor, hundreds of times a second.
+1n2n1xe	Gyroscope
+kshsls	A sensor that feels how fast something turns or tilts. Older ones have a spinning wheel, those in drones are tiny chips.
+16st9jn	Return to home
+5fqkm7	What many drones do by themselves when they lose the radio signal or the battery runs low: they fly back to where they took off.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

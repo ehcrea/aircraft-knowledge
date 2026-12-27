@@ -4067,3 +4067,249 @@ vugjg6	FAA: System Design and Analysis (AC 25.1309-1B)
 1nflw6l	ehcrea.studio auf TikTok (öffnet in einem neuen Tab)
 13l19p1	ehcrea.com (öffnet in einem neuen Tab)
 1pz6ftd	So funktioniert's erklärt das Fliegen in {n} kurzen animierten Lektionen; jede hat einen Teil Tiefer einsteigen mit den Gleichungen, einem Rechenbeispiel und einem Rechner. In Los, wir fliegen! fliegst du ein Schulflugzeug, ein Segelflugzeug, ein Wasserflugzeug, ein Verkehrsflugzeug oder einen Hubschrauber in 3D, bei verschiedenem Wetter und zu jeder Tageszeit, mit geführten Übungen und ohne Punkte. Es ist ein Lernspiel, kein Flugsimulator für die Pilotenausbildung.
+mjd5qz	Ein Kubikmeter flüssiger Wasserstoff wiegt nur 71 kg. Wie viel Platz brauchen {m} t davon?
+1s0h8vn	Teile die Masse in Kilogramm durch 71, dann hast du das Volumen in Kubikmetern.
+qd2vh4	Eine Drohne mit vier Rotoren wiegt {m} g und schwebt. Wie viel vom Gewicht trägt jeder Rotor?
+luf19a	Im Schwebeflug teilen sich die vier Rotoren das Gewicht zu gleichen Teilen.
+1i08hmm	Neue Energie fürs Fliegen
+jsnrty	Kerosin ist schwer zu schlagen
+1neuwvq	Kerosin steckt viel Energie in wenig Gewicht und wenig Platz. Außerdem verbrennt es unterwegs, also wird das Flugzeug leichter und fliegt müheloser. Doch beim Verbrennen gelangt Kohlendioxid in die Luft, und das erwärmt die Erde. Deshalb suchen Menschen nach etwas anderem.
+1nxdm0h	Batterien: sauber, aber schwer
+cog0x3	Eine Batterie enthält fast 50-mal weniger Energie als Kerosin mit demselben Gewicht. Elektromotoren verschwenden davon viel weniger als Triebwerke, aber der Abstand bleibt groß. Und eine leere Batterie wiegt genauso viel wie eine volle: Das Flugzeug trägt sie den ganzen Weg mit.
+upr3uh	Wasserstoff: leicht, aber sperrig
+iq9jj	Ein Kilogramm Wasserstoff enthält fast dreimal so viel Energie wie ein Kilogramm Kerosin. Aber selbst flüssig bei −253 °C braucht er etwa viermal so viel Platz. Die dicken, runden Tanks passen nicht in dünne Flügel, also würden sie Platz im Rumpf wegnehmen.
+zu8u6h	Zwei Wege, Wasserstoff zu nutzen
+1hrhzn5	Ein umgebautes Triebwerk kann ihn verbrennen. Oder eine Brennstoffzelle verbindet ihn mit Sauerstoff aus der Luft. Das ergibt Strom für die Motoren, und übrig bleibt nur Wasser. Bei beiden entsteht im Flug kein Kohlendioxid. Wie sauber das wirklich ist, hängt davon ab, wie der Wasserstoff hergestellt wurde.
+1a49jpj	Mit Sonnenlicht fliegen
+rrqiz1	Am Tag treiben Solarzellen die Motoren an und laden die Batterien. Nachts übernehmen die Batterien. Doch die Sonne liefert pro Quadratmeter nur wenig Leistung. Deshalb braucht ein Solarflugzeug riesige Flügel, muss sehr leicht sein, fliegt langsam und kann fast nichts tragen.
+1z0sh8y	Für jede Reise die passende Energie
+1yuaj81	Batterien passen zu kurzen Strecken. Wasserstoff passt vielleicht eines Tages zu mittleren Entfernungen. Lange Flüge brauchen wahrscheinlich noch viele Jahre einen flüssigen Kraftstoff. Er muss nicht aus Erdöl kommen: Man kann ihn auch aus Abfällen herstellen oder aus Kohlendioxid und sauberem Strom.
+1ozhgva	Geprüft im Dezember 2026
+1w0at7u	Kleine Schulflugzeuge mit Batterien. Sie bleiben etwa 50 Minuten in der Luft, dazu kommt eine Reserve.
+vardy7	Solarflugzeuge, die sehr wenig tragen. 2025 blieb eines ohne Besatzung 67 Tage in der Luft.
+gszt29	Kerosin aus Abfällen oder Pflanzen, gemischt mit normalem Kerosin. Der Anteil ist noch klein.
+1amuiu2	Wasserstoff. 2023 flog ein kleines Flugzeug mit Menschen an Bord mehr als drei Stunden mit flüssigem Wasserstoff.
+13ebau6	Ein großes Verkehrsflugzeug, das mit Wasserstoff fliegt.
+287a7q	Energie an Bord
+k1ygj	E gleich m mal e
+1katuey	e ist die Energie in jedem Kilogramm: 43 MJ bei Kerosin, 120 MJ bei Wasserstoff und etwa 0,9 MJ bei einer guten Batterie.
+jpdqof	Platzbedarf
+1eahsbw	V gleich m geteilt durch rho
+g40tdv	Ein Liter Kerosin wiegt etwa 0,8 kg. Ein Liter flüssiger Wasserstoff wiegt nur 0,071 kg.
+1f75dbh	Wie weit ein Batterieflugzeug fliegt
+cgzudm	R gleich e mal eta mal L durch D mal m b durch m, geteilt durch g
+abpyyo	Sein Gewicht ändert sich nie, deshalb ist das einfacher als bei Kraftstoff. Eine doppelt so gute Batterie bedeutet doppelt so weit.
+1qfkgkz	Leistung von der Sonne
+14yiwc	P gleich I mal A mal eta
+1skfmpu	Mittags fallen bei klarem Himmel etwa 1.000 W auf jeden Quadratmeter. Gute Solarzellen machen aus etwas mehr als einem Fünftel davon Strom.
+6fa7xx	Energie
+17b9zb9	Energie in jedem Kilogramm
+gvh7oo	Masse der Batterie
+wg9oz3	Volumen
+1q5zigr	Dichte
+1pxvrcy	Auftrieb geteilt durch Widerstand
+bpb2oz	Sonnenlicht auf jedem Quadratmeter
+1jbswsy	Fläche der Solarzellen
+1x9sewg	Keine Lösung ist perfekt. Wenn Wasserstoff verbrennt, entstehen in der heißen Flamme immer noch etwas Stickoxide, und der Wasserdampf kann Streifen am Himmel bilden, die ebenfalls die Luft erwärmen. Batterien verlieren mit dem Alter langsam an Kapazität. Und heute wird der meiste Wasserstoff aus Erdgas hergestellt, dabei entsteht Kohlendioxid. Sauber ist er nur, wenn er mit sauberem Strom hergestellt wird.
+152hax5	Rechenbeispiel: 5 Tonnen Kerosin für einen kurzen Flug
+154xxwp	Kerosin: 5.000 kg × 43 MJ = 215.000 MJ. Das füllt etwa 6,3 m³.
+1aqsfkt	Wasserstoff mit derselben Energie: 215.000 ÷ 120 = 1.790 kg. Flüssig füllt er 1.790 ÷ 71 = 25 m³, viermal so viel. Dazu kommt das Gewicht des Tanks.
+1tj0oqa	Angenommen, ein Triebwerk macht aus 35 % der Energie nutzbare Arbeit: 75.000 MJ. Ein elektrischer Antrieb schafft etwa 85 % und braucht deshalb nur 88.500 MJ.
+vgjoe3	Eine Batterie mit 250 Wh/kg enthält 0,9 MJ in jedem Kilogramm. Sie würde 88.500 ÷ 0,9 = 98.000 kg wiegen, also 98 Tonnen. Das ist mehr als das ganze Flugzeug.
+pkxr26	Solarzellen auf 120 m² Flügel liefern mittags 1.000 × 120 × 0,23 = 28 kW. Im Reiseflug braucht das Flugzeug etwa 9.000 kW.
+32r4yy	Ein Flugzeug mit Batterien, bei Windstille und ohne Reserve. Ein echter Flug muss eine Reserve behalten und ist deshalb kürzer.
+1o2681b	Energie in jedem Kilogramm Batterie
+12n55e3	Anteil der Batterie am Gewicht
+1hqlh9s	Wirkungsgrad von der Batterie zum Schub
+qk9ukw	Größte Entfernung
+422lwz	Zeit bei 300 km/h
+2994ix	Mit demselben Gewicht an Kerosin käme es mindestens {n} km weit.
+pjtcvk	NASA: Luftfahrt mit tiefkaltem Kraftstoff, Herausforderungen und Chancen (2025, Englisch)
+sicvdm	Energie und Dichte von Wasserstoff und Kerosin, Seite 2
+97hjxw	NASA: Turboelektrische und hybride Flugzeugantriebe (2018, Englisch)
+gqf6cs	elektrischer Antrieb und Batterien, Seite 3
+1wt3sv2	Wasserstoff in der Luftfahrt (2024, Englisch)
+1754u6v	Platzbedarf von Wasserstoff, Seite 3
+1un88kd	Warum nutzen lange Flüge keine Batterien?
+11jrt5b	Sie wären viel zu schwer.
+3pv0rf	Sie funktionieren nur am Boden.
+1bjjbgj	Elektromotoren sind zu laut.
+1q5twuu	Sie würden in einer Kurve herausfallen.
+1qgmjgy	Eine Batterie enthält fast 50-mal weniger Energie als Kerosin mit demselben Gewicht.
+fntti1	Was ist an Wasserstoff als Kraftstoff schwierig?
+eomtfr	Er braucht viel Platz, selbst als sehr kalte Flüssigkeit.
+vqwmk9	Er ist viel schwerer als Kerosin.
+1s3qh8p	Er enthält fast keine Energie.
+1tbci87	Er lässt die Flügel einfrieren.
+8ddnsw	Er braucht etwa viermal so viel Platz wie Kerosin mit derselben Energie.
+s8o9x	Was bleibt in einer Wasserstoff-Brennstoffzelle übrig?
+1mt9ry2	Wasser.
+x1l38u	Kohlendioxid.
+164iviw	Rauch.
+cfsnka	Kerosin.
+1855rax	Wasserstoff verbindet sich mit Sauerstoff aus der Luft, und dabei entstehen Wasser und Strom.
+pyf8xg	Warum ist ein Solarflugzeug so groß und so leicht?
+ktum81	Die Sonne liefert pro Quadratmeter nur wenig Leistung.
+1wemd9m	Damit es mehr Menschen tragen kann.
+kgojw	Damit es schneller als ein Düsenflugzeug fliegen kann.
+1max194	Damit es Schatten spendet.
+1qq3698	Es braucht eine große Fläche für seine Zellen und muss mit sehr wenig Leistung auskommen.
+1m1o24u	Warum fliegt ein Flugzeug mit Kerosin gegen Ende des Flugs müheloser?
+15f0rcx	Es hat Kraftstoff verbrannt und ist leichter geworden.
+j2uod8	Die Triebwerke sind warmgelaufen.
+1eu6l4p	Die Flügel sind gewachsen.
+18uy0qh	Die Luft schiebt es von hinten.
+roz50q	Ein Batterieflugzeug hat diesen Vorteil nicht: Eine leere Batterie ist so schwer wie eine volle.
+nejvrp	Wie eine Drohne fliegt
+r67bfw	Vier Rotoren, wenige bewegliche Teile
+qs54kd	Jeder Rotor hat feste Blätter und sitzt direkt auf einem Elektromotor. Es gibt kein Seitenruder und keine Querruder, und die Blätter ändern ihren Winkel nicht wie beim Hubschrauber. Die Drohne macht alles mit einem Trick: Sie ändert, wie schnell sich jeder Motor dreht.
+1apxzgj	Hoch, runter und schweben
+cyvyep	Wenn sich alle vier Rotoren schneller drehen, steigt die Drohne. Drehen sich alle vier langsamer, sinkt sie. Dazwischen gibt es eine Drehzahl, bei der sie genau mit dem Gewicht der Drohne nach oben drücken. Dann schwebt sie und bleibt auf gleicher Höhe.
+1m2qris	Neigen, um voranzukommen
+1u9eguk	Um vorwärts zu fliegen, drehen sich die hinteren Rotoren kurz schneller und die vorderen langsamer. Die Drohne neigt sich, und nun zieht ein Teil des Schubs sie nach vorn. Zum Anhalten neigt sie sich in die andere Richtung. Seitwärts fliegt sie genauso.
+hyj5ns	Auf der Stelle drehen
+1yleyud	Jeder Rotor will die Drohne ein wenig in die Gegenrichtung drehen. Zwei Rotoren drehen sich im Uhrzeigersinn und zwei dagegen, also heben sich die Wirkungen auf. Wird ein Paar schneller und das andere langsamer, dreht sich die Drohne. Zusammen drücken sie immer noch gleich stark nach oben, also bleibt sie auf gleicher Höhe.
+1fwqqi3	Ein Computer, der nie ruht
+1yu1dep	Eine solche Drohne kann sich nicht von selbst im Gleichgewicht halten. Winzige Sensoren spüren jede Neigung. Der Computer vergleicht sie mit dem, was der Pilot will, und korrigiert die vier Motoren, Hunderte Male in der Sekunde. Der Pilot sagt nur, wohin es geht.
+s111f	Flieg sie sicher
+147z7sy	Halte die Drohne dort, wo du sie sehen kannst. Bleib weit weg von Flughäfen und flieg nie über Menschenmengen. In weiten Teilen Europas müssen kleine Drohnen unter 120 m bleiben, damit der Himmel darüber den Flugzeugen mit Menschen an Bord gehört. Die Regeln sind von Land zu Land verschieden, also sieh vor dem Flug nach, was bei dir gilt.
+1xhn599	Drohnen, die filmen, Brücken und Stromleitungen prüfen oder Felder besprühen.
+k6gw7s	Lieferung von Medikamenten und Paketen, an manchen Orten.
+1km7kp8	Alltägliche Flüge weit außer Sicht des Piloten. In vielen Ländern brauchen sie noch eine Sondergenehmigung.
+7azgt5	Schub jedes Rotors im Schwebeflug
+1x6w0ko	T gleich m mal g geteilt durch vier
+1gfng0j	Die vier Rotoren teilen sich das Gewicht.
+p6hhl	Geschwindigkeit der nach unten gedrückten Luft
+102yatj	v gleich Wurzel aus vier T geteilt durch zwei rho A
+cs6vpx	A ist die Fläche aller vier Kreise zusammen. Größere Rotoren bewegen mehr Luft, dafür langsamer.
+1tge9sl	Leistung zum Schweben
+xbixac	P gleich m mal g mal v geteilt durch eta
+1vr4joe	η enthält die Verluste der Rotoren, der Motoren und der Elektronik.
+h66cr8	Zug nach vorn bei Neigung
+19w57uv	F gleich m mal g mal Tangens von theta
+vppvh4	Das gilt, wenn die Drohne auf gleicher Höhe bleibt. Bei 20° ist es etwas mehr als ein Drittel des Gewichts.
+11nn790	Schub eines Rotors
+4wevxy	Fläche aller Rotoren
+drt259	Geschwindigkeit der Luft durch die Rotoren
+1mpoyrw	Neigungswinkel
+1xc1m8z	Warum ändern Hubschrauber den Winkel ihrer Blätter und nicht die Drehzahl? Ein großer Rotor ist schwer und dreht sich immer fast gleich schnell, eine Änderung würde zu lange dauern. Die Rotoren einer Drohne sind klein und leicht, und Elektromotoren reagieren in Sekundenbruchteilen. Deshalb klappt diese einfache Steuerung am besten bei kleinen Fluggeräten.
+1mf9iwo	Rechenbeispiel: eine Drohne mit 1,4 kg und 24 cm breiten Rotoren
+1c8stnx	Ihr Gewicht ist 1,4 × 9,81 = 13,7 N, also drückt jeder Rotor mit 3,4 N.
+1h8l2rc	Die vier Kreise haben zusammen A = 4 × π × 0,12² = 0,18 m².
+1d60wo3	Die Luft strömt mit v = √(13,7 ÷ (2 × 1,225 × 0,18)) = 5,6 m/s hindurch nach unten.
+1k0tw0q	Das kostet mindestens 13,7 × 5,6 = 76 W. Bei einem Wirkungsgrad von 50 % sind es 153 W.
+1o03q0x	Eine Batterie mit 70 Wh, zu 85 % genutzt, reicht für 70 × 0,85 ÷ 153 = 0,39 Stunden, also etwa 23 Minuten.
+16vdkqf	Eine Drohne, die bei Windstille in Bodennähe schwebt, mit einem Wirkungsgrad von 50 % und zu 85 % genutzter Batterie.
+xtqh2v	Gewicht der Drohne
+1t97yat	Breite jedes Rotors
+1mrh0qy	Anzahl der Rotoren
+10mxooe	Batterie
+rtv6s9	Schub jedes Rotors
+1h4k5a	Das ist zu viel Leistung für diese Batterie. Probiere größere Rotoren.
+94zg4u	Mit doppelt so breiten Rotoren bräuchte sie nur {n} W.
+1qab9lr	EASA: eine kleine Drohne fliegen (offene Kategorie, Englisch)
+ktjx1u	120 m, Klassen und wo du fliegen darfst
+1xovpdp	Zustandsraummodell eines Quadrokopters (2019, Englisch)
+123zpmo	wie verschiedene Drehzahlen die Drohne drehen, Seite 3
+14x7dty	Wie dreht sich eine Drohne mit vier Rotoren auf der Stelle?
+6xq0k6	Ein Rotorpaar wird schneller, das andere langsamer.
+2femlw	Sie bewegt ihr Seitenruder.
+19mzzpe	Sie hält einen Motor an.
+rnyakf	Sie stößt sich vom Boden ab.
+1nd9mvg	Dann heben sich die Drehwirkungen der beiden Paare nicht mehr auf.
+17ropsr	Warum drehen sich zwei der vier Rotoren einer Drohne andersherum?
+17grv1z	Damit sich ihre Drehwirkungen aufheben.
+xrmkkf	Damit sie weniger Lärm machen.
+n6rt0u	Um die Motoren zu kühlen.
+10qfigo	Weil es besser aussieht.
+1nnlvfi	Würden sich alle vier gleich herum drehen, würde die Drohne selbst herumwirbeln.
+1jblia9	Wie fängt eine Drohne an, vorwärts zu fliegen?
+57fl34	Die hinteren Rotoren werden schneller, also neigt sie sich nach vorn.
+1utegeq	Die vorderen Rotoren werden schneller.
+18l4any	Ein kleiner Propeller schiebt von hinten.
+97wh0c	Die Blätter ändern ihren Winkel.
+1ofmf87	Wenn sie geneigt ist, zieht ein Teil des Schubs sie nach vorn.
+15do0uy	Warum braucht eine Drohne zum Fliegen einen Computer?
+m8ws63	Sie kann sich nicht von selbst im Gleichgewicht halten.
+1svur5v	Um ihre Batterie zu laden.
+12gu0x8	Um ihre Motoren stärker zu machen.
+3pa0b0	Um ihre Flüge zu zählen.
+1typcry	Der Computer korrigiert die Motoren Hunderte Male in der Sekunde.
+1cqdcs4	Eine Drohne schwebt. Dann drehen sich alle vier Rotoren schneller. Was passiert?
+128k4ws	Sie steigt.
+i66c2m	Sie dreht sich.
+11u0own	Sie fliegt rückwärts.
+1sdaj2y	Sie sinkt.
+lniu0o	Die Rotoren drücken jetzt mit mehr als ihrem Gewicht nach oben.
+1m53mzy	Kraftstoff in den Tanks
+4ojx8h	Fluggewicht
+1gd8rck	Kohlendioxid
+1o3mzq6	Dieselbe Energie
+k52tf0	1 kg Kerosin
+ddflvc	Etwa 48 kg Batterien
+1bejg3a	Die Ladung geht
+11jtsia	Das Gewicht bleibt
+9rc3j4	Kerosin
+16vgigv	Flüssiger Wasserstoff
+sa4bxw	4-mal so viel Platz
+ola547	Dicke, runde Tanks
+1ribfjc	Weniger Sitze
+dlixjb	−253 °C in den Tanks
+1y80d51	Verbrennen
+gkp37f	Brennstoffzelle
+jn8ohh	Wasserstoff
+fzl7b1	Vor allem Wasserdampf
+15jotdj	Luft
+1nfo14g	Wasser
+o87bng	Am Tag: fliegen und laden
+6k0gng	Bei Nacht: mit Batterien
+lgh2bs	Kurz: Batterien
+s82qff	Mittel: evtl. Wasserstoff
+qniyuv	Lang: flüssiger Kraftstoff
+17jh05u	Motor
+1nrg5a0	Computer
+dmz863	Drehzahl des Motors
+lgmuqk	Nur das ändert sich
+11nlrlp	Alle vier Rotoren
+tv2a4f	Schneller: sie steigt
+m0pbb5	Richtig: sie schwebt
+y8h9l4	Langsamer: sie sinkt
+amsro3	Sie schwebt
+1xe53pd	Sie neigt sich vor und wird schneller
+c1g75f	Sie neigt sich zurück und hält an
+1iczv8g	Wie schnell drehen sie sich?
+xc3rn9	Im Uhrzeigersinn
+10w0iz1	Gegen den Uhrzeigersinn
+1ulydfy	Die Drohne dreht sich
+xy62vl	Ihre Höhe bleibt gleich
+17p2ne3	Windstoß
+t9gk37	Motoren
+1qy8eue	Neigung
+12yqi48	Ohne: sie kippt um
+6vg953	Mit dem Computer
+1w3er8s	120 m: die Grenze in weiten Teilen Europas
+uscmq5	In Sicht behalten
+1nlqdn6	Nicht über Menschen
+1btu5gc	Nicht bei Flughäfen
+oa7puq	Die Zukunft des Fliegens
+1mvf1wz	Wo stehen wir heute?
+164tceb	Noch eine Idee
+npgpzh	Im Test
+1qbmhtn	Fliegt heute
+146ds1t	Energiedichte
+8sxiw3	Wie viel Energie etwas im Verhältnis zu seinem Gewicht oder zu seiner Größe enthält. Kerosin enthält bei beidem viel. Wasserstoff enthält viel für sein Gewicht, aber wenig für seine Größe.
+uiiq5r	Ein Gerät, das Wasserstoff ohne Flamme mit Sauerstoff aus der Luft verbindet. Es erzeugt Strom, und übrig bleibt nur Wasser.
+194h0dq	Wasserstoff, der auf −253 °C gekühlt ist, damit er flüssig wird und weniger Platz braucht. Er muss in dicken, gut isolierten Tanks bleiben.
+94qwgi	Solarzelle
+g35hi1	Eine dünne Platte, die Sonnenlicht in Strom umwandelt.
+1sgbwwn	Nachhaltiger Flugkraftstoff
+uri8at	Kerosin, das nicht aus Erdöl stammt, sondern zum Beispiel aus Abfällen oder Pflanzen oder aus Kohlendioxid und sauberem Strom. Heutige Flugzeuge können es gemischt mit normalem Kerosin nutzen.
+9rfzpf	Quadrokopter
+1jxcgik	Eine Drohne oder ein anderes Fluggerät mit vier Rotoren. Gesteuert wird es nur, indem man ändert, wie schnell sich jeder Rotor dreht.
+1634byl	Flugsteuerung
+3nk0ni	Der kleine Computer in einer Drohne. Er liest die Sensoren aus und stellt die Drehzahl jedes Motors ein, Hunderte Male in der Sekunde.
+1n2n1xe	Gyroskop
+kshsls	Ein Sensor, der spürt, wie schnell sich etwas dreht oder neigt. Ältere haben ein drehendes Rad, die in Drohnen sind winzige Chips.
+16st9jn	Rückkehr zum Startpunkt
+5fqkm7	Was viele Drohnen von selbst tun, wenn das Funksignal abreißt oder die Batterie fast leer ist: Sie fliegen zurück zum Startpunkt.
+1g5c16h	Fester Blattwinkel

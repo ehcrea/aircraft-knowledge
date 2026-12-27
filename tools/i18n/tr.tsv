@@ -4067,3 +4067,249 @@ vugjg6	FAA: System Design and Analysis (AC 25.1309-1B)
 1nflw6l	ehcrea.studio TikTok'ta (yeni sekmede açılır)
 13l19p1	ehcrea.com (yeni sekmede açılır)
 1pz6ftd	Nasıl çalışır bölümü uçuşu {n} kısa animasyonlu derste anlatır; her dersin denklemler, çözümlü bir örnek ve bir hesaplayıcı içeren bir Daha derine in kısmı vardır. Haydi uçalım! bölümünde bir eğitim uçağını, planörü, deniz uçağını, yolcu uçağını ya da helikopteri 3B olarak, farklı hava koşullarında ve günün her saatinde, puan olmadan, yönlendirmeli alıştırmalarla uçurursun. Bu bir öğrenme oyunudur, pilot eğitimi için bir uçuş simülatörü değildir.
+mjd5qz	Bir metreküp sıvı hidrojen yalnızca 71 kg gelir. {m} t sıvı hidrojen ne kadar yer kaplar?
+1s0h8vn	Hacmi metreküp olarak bulmak için kilogram cinsinden kütleyi 71’e böl.
+qd2vh4	Dört rotorlu bir dron {m} g geliyor ve havada asılı duruyor. Her rotor ağırlığın ne kadarını taşır?
+luf19a	Dron havada asılı dururken dört rotor ağırlığı eşit paylaşır.
+1i08hmm	Uçuş için yeni enerji
+jsnrty	Jet yakıtını geçmek zor
+1neuwvq	Jet yakıtı az ağırlığa ve az yere çok enerji sığdırır. Üstelik yol boyunca yanıp biter; uçak hafifler ve daha kolay uçar. Ama yanınca havaya karbondioksit karışır, bu da gezegeni ısıtır. İnsanlar bu yüzden başka bir şey arıyor.
+1nxdm0h	Bataryalar: temiz ama ağır
+cog0x3	Bir batarya, aynı ağırlıktaki jet yakıtından neredeyse 50 kat daha az enerji tutar. Elektrik motorları bu enerjiyi jet motorlarından çok daha az boşa harcar, ama fark yine büyük kalır. Üstelik boş batarya dolusu kadar ağırdır: uçak onu bütün yol boyunca taşır.
+upr3uh	Hidrojen: hafif ama çok yer kaplar
+iq9jj	Bir kilogram hidrojen, bir kilogram jet yakıtının neredeyse üç katı enerji tutar. Ama −253 °C’de sıvı hâldeyken bile yaklaşık dört kat yer ister. Kalın, yuvarlak tanklar ince kanatlara sığmaz; bu yüzden gövdede yer kaplarlar.
+zu8u6h	Hidrojeni kullanmanın iki yolu
+1hrhzn5	Değiştirilmiş bir jet motoru onu yakabilir. Ya da bir yakıt hücresi onu havadaki oksijenle birleştirir; bu, motorlar için elektrik üretir ve geriye yalnızca su kalır. İkisi de uçuşta karbondioksit çıkarmaz. Gerçekte ne kadar temiz olduğu, hidrojenin nasıl üretildiğine bağlıdır.
+1a49jpj	Güneş ışığıyla uçmak
+rrqiz1	Gündüz güneş hücreleri motorları çalıştırır ve bataryaları doldurur. Gece işi bataryalar devralır. Ama güneş her metrekareye az güç verir. Bu yüzden güneş enerjili bir uçağın kanatları çok büyük, kendisi çok hafif olmalıdır; yavaş uçar ve neredeyse hiç yük taşıyamaz.
+1z0sh8y	Her yolculuğa uygun enerji
+1yuaj81	Bataryalar kısa uçuşlara uygundur. Hidrojen bir gün orta mesafelere uygun olabilir. Uzun uçuşlar büyük olasılıkla daha uzun yıllar sıvı yakıta ihtiyaç duyacak. Bu yakıtın petrolden gelmesi gerekmez: atıklardan ya da karbondioksit ve temiz elektrikten de üretilebilir.
+1ozhgva	Aralık 2026’da kontrol edildi
+1w0at7u	Bataryalı küçük eğitim uçakları. Yaklaşık 50 dakika havada kalırlar, buna bir de yedek süre eklenir.
+vardy7	Çok az yük taşıyan güneş enerjili uçaklar. 2025’te mürettebatsız bir uçak 67 gün havada kaldı.
+gszt29	Atıklardan ya da bitkilerden üretilip normal jet yakıtına karıştırılan yakıt. Payı hâlâ çok küçük.
+1amuiu2	Hidrojen. 2023’te içinde insan bulunan küçük bir uçak sıvı hidrojenle üç saatten uzun uçtu.
+13ebau6	Hidrojenle uçan büyük bir yolcu uçağı.
+287a7q	Uçaktaki enerji
+k1ygj	E eşittir m çarpı e
+1katuey	e her kilogramdaki enerjidir: jet yakıtında 43 MJ, hidrojende 120 MJ, iyi bir bataryada yaklaşık 0,9 MJ.
+jpdqof	Kapladığı yer
+1eahsbw	V eşittir m bölü ro
+g40tdv	Bir litre jet yakıtı yaklaşık 0,8 kg gelir. Bir litre sıvı hidrojen yalnızca 0,071 kg gelir.
+1f75dbh	Bataryalı bir uçak ne kadar uzağa uçar
+cgzudm	R eşittir e çarpı eta çarpı L bölü D çarpı m b bölü m, hepsi bölü g
+abpyyo	Ağırlığı hiç değişmez; bu yüzden hesap yakıttakinden daha basittir. İki kat iyi batarya, iki kat uzağa demektir.
+1qfkgkz	Güneşten gelen güç
+14yiwc	P eşittir I çarpı A çarpı eta
+1skfmpu	Açık havada öğle vakti her metrekareye yaklaşık 1.000 W düşer. İyi güneş hücreleri bunun beşte birinden biraz fazlasını elektriğe çevirir.
+6fa7xx	Enerji
+17b9zb9	Her kilogramdaki enerji
+gvh7oo	Bataryanın kütlesi
+wg9oz3	Hacim
+1q5zigr	Yoğunluk
+1pxvrcy	Kaldırma bölü sürükleme
+bpb2oz	Her metrekareye düşen güneş ışığı
+1jbswsy	Güneş hücrelerinin alanı
+1x9sewg	Hiçbir seçenek kusursuz değildir. Hidrojen yanarken sıcak alev yine de biraz azot oksit üretir; su buharı da gökyüzünde havayı ısıtan izler oluşturabilir. Bataryalar yaşlandıkça yavaş yavaş kapasite kaybeder. Bugün hidrojenin çoğu doğal gazdan üretilir ve bu sırada karbondioksit çıkar. Hidrojen ancak temiz elektrikle üretildiğinde temizdir.
+152hax5	Çözümlü örnek: kısa bir uçuş için 5 ton jet yakıtı
+154xxwp	Jet yakıtı: 5.000 kg × 43 MJ = 215.000 MJ. Yaklaşık 6,3 m³ yer kaplar.
+1aqsfkt	Aynı enerjiyi taşıyan hidrojen: 215.000 ÷ 120 = 1.790 kg. Sıvı hâlde 1.790 ÷ 71 = 25 m³ yer kaplar, yani dört kat fazla. Tankın ağırlığı da buna eklenir.
+1tj0oqa	Bir jet motorunun enerjinin %35’ini işe çevirdiğini varsayalım: 75.000 MJ. Elektrikli bir tahrik yaklaşık %85’e ulaşır; bu yüzden ona yalnızca 88.500 MJ yeter.
+vgjoe3	250 Wh/kg’lık bir batarya her kilogramında 0,9 MJ tutar. Ağırlığı 88.500 ÷ 0,9 = 98.000 kg, yani 98 ton olurdu. Bu, uçağın tamamından fazladır.
+pkxr26	Kanattaki 120 m² güneş hücresi öğle vakti 1.000 × 120 × 0,23 = 28 kW verir. Seyirde uçağın yaklaşık 9.000 kW’a ihtiyacı vardır.
+32r4yy	Durgun havada, yedeksiz uçan bataryalı bir uçak. Gerçek bir uçuş yedek bırakmak zorundadır, bu yüzden daha kısadır.
+1o2681b	Bataryanın her kilogramındaki enerji
+12n55e3	Bataryanın ağırlıktaki payı
+1hqlh9s	Bataryadan itişe verim
+qk9ukw	Uçabileceği en uzak mesafe
+422lwz	300 km/sa hızda süre
+2994ix	Aynı ağırlıkta jet yakıtı onu en az {n} km götürürdü.
+pjtcvk	NASA: Soğuk yakıtla havacılık, zorluklar ve fırsatlar (2025, İngilizce)
+sicvdm	hidrojen ile jet yakıtının enerjisi ve yoğunluğu, sayfa 2
+97hjxw	NASA: Türbinli-elektrikli ve hibrit elektrikli uçak tahrikleri (2018, İngilizce)
+gqf6cs	elektrikli tahrik ve bataryalar, sayfa 3
+1wt3sv2	Havacılıkta hidrojen (2024, İngilizce)
+1754u6v	hidrojenin kapladığı yer, sayfa 3
+1un88kd	Uzun uçuşlarda neden batarya kullanılmaz?
+11jrt5b	Çok fazla ağır olurlardı.
+3pv0rf	Yalnızca yerde çalışırlar.
+1bjjbgj	Elektrik motorları çok gürültü yapar.
+1q5twuu	Dönüşte düşerlerdi.
+1qgmjgy	Bir batarya, aynı ağırlıktaki jet yakıtından neredeyse 50 kat daha az enerji tutar.
+fntti1	Hidrojeni yakıt olarak kullanmanın zor yanı nedir?
+eomtfr	Çok soğuk bir sıvıyken bile çok yer ister.
+vqwmk9	Jet yakıtından çok daha ağırdır.
+1s3qh8p	Neredeyse hiç enerji tutmaz.
+1tbci87	Kanatları dondurur.
+8ddnsw	Aynı enerjiyi taşıyan jet yakıtının yaklaşık dört katı yer ister.
+s8o9x	Hidrojenli bir yakıt hücresinden geriye ne kalır?
+1mt9ry2	Su.
+x1l38u	Karbondioksit.
+164iviw	Duman.
+cfsnka	Jet yakıtı.
+1855rax	Hidrojen havadaki oksijenle birleşir; bundan su ve elektrik çıkar.
+pyf8xg	Güneş enerjili bir uçak neden bu kadar büyük ve bu kadar hafiftir?
+ktum81	Güneş her metrekareye az güç verir.
+1wemd9m	Daha çok insan taşıyabilsin diye.
+kgojw	Bir jetten daha hızlı uçabilsin diye.
+1max194	Gölge yapsın diye.
+1qq3698	Hücreleri için geniş bir alana ihtiyacı vardır ve çok az güçle yetinmek zorundadır.
+1m1o24u	Jet yakıtıyla uçan bir uçak uçuşun sonuna doğru neden daha kolay uçar?
+15f0rcx	Yakıtını yakmış ve hafiflemiştir.
+j2uod8	Motorlar ısınmıştır.
+1eu6l4p	Kanatlar büyümüştür.
+18uy0qh	Hava onu arkadan iter.
+roz50q	Bataryalı bir uçakta bu avantaj yoktur: boş batarya dolusu kadar ağırdır.
+nejvrp	Bir dron nasıl uçar
+r67bfw	Dört rotor, az hareketli parça
+qs54kd	Her rotorun palaları sabittir ve rotor doğrudan bir elektrik motorunun üstünde durur. İstikamet dümeni yoktur, kanatçık yoktur; palalar da helikopterdeki gibi açı değiştirmez. Dron her şeyi tek bir numarayla yapar: her motorun dönüş hızını değiştirir.
+1apxzgj	Yukarı, aşağı ve havada asılı
+cyvyep	Dört rotor da hızlanınca dron yükselir. Dördü de yavaşlayınca alçalır. Arada öyle bir hız vardır ki, rotorlar tam dronun ağırlığı kadar yukarı iter. O zaman havada asılı kalır ve aynı yükseklikte durur.
+1m2qris	Gitmek için eğil
+1u9eguk	İleri uçmak için arka rotorlar bir an daha hızlı, ön rotorlar daha yavaş döner. Dron eğilir ve artık itişin bir kısmı onu ileri çeker. Durmak için ters yöne eğilir. Yana da tam aynı şekilde uçar.
+hyj5ns	Olduğu yerde dönmek
+1yleyud	Her rotor dronu biraz ters yöne döndürmeye çalışır. İki rotor saat yönünde, ikisi saat yönünün tersine döner; böylece bu etkiler birbirini götürür. Bir çift hızlanıp diğeri yavaşlarsa dron döner. Birlikte yine aynı kuvvetle yukarı iterler; bu yüzden dron aynı yükseklikte kalır.
+1fwqqi3	Hiç dinlenmeyen bir bilgisayar
+1yu1dep	Böyle bir dron kendi başına dengede duramaz. Minik sensörler her eğilmeyi hisseder. Bilgisayar bunu pilotun istediğiyle karşılaştırır ve dört motoru saniyede yüzlerce kez düzeltir. Pilot yalnızca nereye gidileceğini söyler.
+s111f	Güvenle uçur
+147z7sy	Dronu görebildiğin yerde tut. Havalimanlarından iyice uzak dur ve asla kalabalıkların üzerinde uçma. Avrupa’nın büyük bölümünde küçük dronlar 120 m’nin altında kalmalıdır; böylece üstteki gökyüzü içinde insan olan uçaklara kalır. Kurallar ülkeden ülkeye değişir; uçmadan önce kendi ülkeninkilere bak.
+1xhn599	Film çeken, köprüleri ve elektrik hatlarını kontrol eden ya da tarla ilaçlayan dronlar.
+k6gw7s	Bazı yerlerde ilaç ve paket teslimatı.
+1km7kp8	Pilotun görüşünün çok ötesinde günlük uçuşlar. Birçok ülkede bunlar için hâlâ özel izin gerekir.
+7azgt5	Havada asılıyken her rotorun itişi
+1x6w0ko	T eşittir m çarpı g bölü dört
+1gfng0j	Dört rotor ağırlığı paylaşır.
+p6hhl	Aşağı itilen havanın hızı
+102yatj	v eşittir karekök içinde dört T bölü iki ro A
+cs6vpx	A dört dairenin toplam alanıdır. Daha büyük rotorlar daha çok havayı daha yavaş hareket ettirir.
+1tge9sl	Havada asılı kalmak için güç
+xbixac	P eşittir m çarpı g çarpı v bölü eta
+1vr4joe	η; rotorların, motorların ve elektroniğin kayıplarını içerir.
+h66cr8	Eğikken ileri çekiş
+19w57uv	F eşittir m çarpı g çarpı tanjant teta
+vppvh4	Bu, dron aynı yükseklikte kaldığında geçerlidir. 20°’de ağırlığın üçte birinden biraz fazladır.
+11nn790	Bir rotorun itişi
+4wevxy	Bütün rotorların alanı
+drt259	Rotorlardan geçen havanın hızı
+1mpoyrw	Eğim açısı
+1xc1m8z	Helikopterler neden hızlarını değil de palalarının açısını değiştirir? Büyük bir rotor ağırdır ve hep neredeyse aynı hızda döner; hızını değiştirmek çok uzun sürer. Dronun rotorları ise küçük ve hafiftir, elektrik motorları da saniyenin küçük bir bölümünde tepki verir. Bu basit yöntem bu yüzden en iyi küçük araçlarda işe yarar.
+1mf9iwo	Çözümlü örnek: 24 cm genişliğinde rotorları olan 1,4 kg’lık bir dron
+1c8stnx	Ağırlığı 1,4 × 9,81 = 13,7 N’dir; her rotor 3,4 N ile iter.
+1h8l2rc	Dört dairenin toplam alanı A = 4 × π × 0,12² = 0,18 m²’dir.
+1d60wo3	Hava içlerinden v = √(13,7 ÷ (2 × 1,225 × 0,18)) = 5,6 m/s hızla aşağı iner.
+1k0tw0q	Bunun için en az 13,7 × 5,6 = 76 W gerekir. %50 verimle bu 153 W olur.
+1o03q0x	%85’i kullanılan 70 Wh’lik bir batarya 70 × 0,85 ÷ 153 = 0,39 saat, yani yaklaşık 23 dakika dayanır.
+16vdkqf	Yere yakın, durgun havada asılı duran bir dron; verim %50, bataryanın %85’i kullanılıyor.
+xtqh2v	Dronun ağırlığı
+1t97yat	Her rotorun genişliği
+1mrh0qy	Rotor sayısı
+10mxooe	Batarya
+rtv6s9	Her rotorun itişi
+1h4k5a	Bu batarya için fazla güç. Daha büyük rotorlar dene.
+94zg4u	Rotorlar iki kat geniş olsaydı yalnızca {n} W yeterdi.
+1qab9lr	EASA: küçük bir dron uçurmak (açık kategori, İngilizce)
+ktjx1u	120 m, sınıflar ve nerede uçabileceğin
+1xovpdp	Dört pervaneli bir dronun durum uzayı modeli (2019, İngilizce)
+123zpmo	farklı hızların dronu nasıl döndürdüğü, sayfa 3
+14x7dty	Dört rotorlu bir dron olduğu yerde nasıl döner?
+6xq0k6	Bir rotor çifti hızlanır, diğeri yavaşlar.
+2femlw	İstikamet dümenini oynatır.
+19mzzpe	Bir motoru durdurur.
+rnyakf	Yere dayanarak iter.
+1nd9mvg	O zaman iki çiftin döndürme etkileri artık birbirini götürmez.
+17ropsr	Bir dronun dört rotorundan ikisi neden ters yöne döner?
+17grv1z	Döndürme etkileri birbirini götürsün diye.
+xrmkkf	Daha az gürültü yapsınlar diye.
+n6rt0u	Motorları soğutmak için.
+10qfigo	Daha güzel göründüğü için.
+1nnlvfi	Dördü de aynı yöne dönseydi dronun kendisi fırıl fırıl dönerdi.
+1jblia9	Bir dron ileri gitmeye nasıl başlar?
+57fl34	Arka rotorlar hızlanır, böylece dron öne eğilir.
+1utegeq	Ön rotorlar hızlanır.
+18l4any	Küçük bir pervane arkadan iter.
+97wh0c	Palalar açılarını değiştirir.
+1ofmf87	Dron eğikken itişin bir kısmı onu ileri çeker.
+15do0uy	Bir dronun uçmak için neden bilgisayara ihtiyacı vardır?
+m8ws63	Kendi başına dengede duramaz.
+1svur5v	Bataryasını doldurmak için.
+12gu0x8	Motorlarını güçlendirmek için.
+3pa0b0	Uçuşlarını saymak için.
+1typcry	Bilgisayar motorları saniyede yüzlerce kez düzeltir.
+1cqdcs4	Bir dron havada asılı duruyor. Sonra dört rotor da hızlanıyor. Ne olur?
+128k4ws	Yükselir.
+i66c2m	Döner.
+11u0own	Geri geri uçar.
+1sdaj2y	Alçalır.
+lniu0o	Rotorlar artık ağırlığından daha büyük bir kuvvetle yukarı iter.
+1m53mzy	Tanklardaki yakıt
+4ojx8h	Uçağın ağırlığı
+1gd8rck	Karbondioksit
+1o3mzq6	Aynı enerji
+k52tf0	1 kg jet yakıtı
+ddflvc	Yaklaşık 48 kg batarya
+1bejg3a	Şarj biter
+11jtsia	Ağırlık kalır
+9rc3j4	Jet yakıtı
+16vgigv	Sıvı hidrojen
+sa4bxw	4 kat fazla yer
+ola547	Kalın, yuvarlak tanklar
+1ribfjc	Daha az koltuk
+dlixjb	Tanklarda −253 °C
+1y80d51	Yakmak
+gkp37f	Yakıt hücresi
+jn8ohh	Hidrojen
+fzl7b1	Çoğu su buharı
+15jotdj	Hava
+1nfo14g	Su
+o87bng	Gündüz: uç ve şarj et
+6k0gng	Gece: bataryalarla
+lgh2bs	Kısa: batarya
+s82qff	Orta: belki hidrojen
+qniyuv	Uzun: sıvı yakıt
+17jh05u	Motor
+1nrg5a0	Bilgisayar
+dmz863	Motorun hızı
+lgmuqk	Yalnızca bu değişir
+11nlrlp	Dört rotorun hepsi
+tv2a4f	Hızlı: yükselir
+m0pbb5	Tam ayar: asılı kalır
+y8h9l4	Yavaş: alçalır
+amsro3	Havada asılı
+1xe53pd	Öne eğilir ve hızlanır
+c1g75f	Arkaya eğilir ve durur
+1iczv8g	Ne kadar hızlı dönüyorlar?
+xc3rn9	Saat yönünde
+10w0iz1	Saat yönünün tersine
+1ulydfy	Dron döner
+xy62vl	Yüksekliği aynı kalır
+17p2ne3	Sert rüzgâr
+t9gk37	Motorlar
+1qy8eue	Eğim
+12yqi48	Onsuz: devrilir
+6vg953	Bilgisayarla
+1w3er8s	120 m: Avrupa’nın çoğunda sınır
+uscmq5	Gözden kaybetme
+1nlqdn6	Kalabalık üstünde uçma
+1btu5gc	Havalimanına yaklaşma
+oa7puq	Uçuşun geleceği
+1mvf1wz	Şu an neredeyiz?
+164tceb	Henüz bir fikir
+npgpzh	Deneniyor
+1qbmhtn	Bugün uçuyor
+146ds1t	Enerji yoğunluğu
+8sxiw3	Bir şeyin, ağırlığına ya da büyüklüğüne göre ne kadar enerji tuttuğu. Jet yakıtı ikisine göre de çok enerji tutar. Hidrojen ağırlığına göre çok, büyüklüğüne göre az enerji tutar.
+uiiq5r	Hidrojeni havadaki oksijenle alevsiz birleştiren aygıt. Elektrik üretir ve geriye yalnızca su kalır.
+194h0dq	Sıvılaşması ve daha az yer kaplaması için −253 °C’ye soğutulan hidrojen. Kalın, iyi yalıtılmış tanklarda tutulması gerekir.
+94qwgi	Güneş hücresi
+g35hi1	Güneş ışığını elektriğe çeviren ince bir plaka.
+1sgbwwn	Sürdürülebilir havacılık yakıtı
+uri8at	Petrolden değil, örneğin atıklardan ya da bitkilerden veya karbondioksit ve temiz elektrikten üretilen jet yakıtı. Bugünkü uçaklar onu normal jet yakıtına karıştırılmış olarak kullanabilir.
+9rfzpf	Dört pervaneli dron
+1jxcgik	Dört rotorlu bir dron ya da başka bir hava aracı. Yalnızca her rotorun dönüş hızı değiştirilerek yönlendirilir.
+1634byl	Uçuş kontrol bilgisayarı
+3nk0ni	Dronun içindeki küçük bilgisayar. Sensörleri okur ve her motorun hızını saniyede yüzlerce kez ayarlar.
+1n2n1xe	Jiroskop
+kshsls	Bir şeyin ne kadar hızlı döndüğünü ya da eğildiğini hisseden sensör. Eskilerinde dönen bir tekerlek vardır, dronlardakiler ise minik çiplerdir.
+16st9jn	Eve dönüş
+5fqkm7	Birçok dronun radyo sinyalini kaybettiğinde ya da bataryası azaldığında kendiliğinden yaptığı şey: kalktığı yere geri uçmak.
+1g5c16h	Açısı sabit palalar

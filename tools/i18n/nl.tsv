@@ -4067,3 +4067,249 @@ vugjg6	FAA: System Design and Analysis (AC 25.1309-1B)
 1nflw6l	ehcrea.studio op TikTok (opent in een nieuw tabblad)
 13l19p1	ehcrea.com (opent in een nieuw tabblad)
 1pz6ftd	Zo werkt het legt vliegen uit in {n} korte geanimeerde lessen; elke les heeft een deel Verder verdiepen met de formules, een uitgewerkt voorbeeld en een rekenhulp. In Laten we vliegen! vlieg je een lesvliegtuig, een zweefvliegtuig, een watervliegtuig, een verkeersvliegtuig of een helikopter in 3D, bij verschillend weer en op elk moment van de dag, met begeleide oefeningen en zonder scores. Het is een leerspel, geen vluchtsimulator voor pilotenopleiding.
+mjd5qz	Een kubieke meter vloeibare waterstof weegt maar 71 kg. Hoeveel ruimte heeft {m} t ervan nodig?
+1s0h8vn	Deel de massa in kilogram door 71 om het volume in kubieke meter te krijgen.
+qd2vh4	Een drone met vier rotors weegt {m} g en hangt stil in de lucht. Hoeveel van het gewicht draagt elke rotor?
+luf19a	Als de drone stilhangt, verdelen de vier rotors het gewicht gelijk.
+1i08hmm	Nieuwe energie om te vliegen
+jsnrty	Kerosine is moeilijk te verslaan
+1neuwvq	Kerosine bevat veel energie in weinig gewicht en weinig ruimte. Onderweg brandt ze ook nog op, dus het vliegtuig wordt lichter en vliegt makkelijker. Maar bij het verbranden komt koolstofdioxide in de lucht, en die warmt de aarde op. Daarom zoeken mensen naar iets anders.
+1nxdm0h	Accu’s: schoon maar zwaar
+cog0x3	Een accu bevat bijna 50 keer minder energie dan hetzelfde gewicht aan kerosine. Elektromotoren verspillen er veel minder van dan straalmotoren, maar het verschil blijft groot. En een lege accu weegt net zoveel als een volle: het vliegtuig draagt hem de hele weg mee.
+upr3uh	Waterstof: licht maar groot
+iq9jj	Een kilogram waterstof bevat bijna drie keer zoveel energie als een kilogram kerosine. Maar zelfs als vloeistof van −253 °C heeft ze ongeveer vier keer zoveel ruimte nodig. De dikke, ronde tanks passen niet in dunne vleugels en zouden dus plaats innemen in de romp.
+zu8u6h	Twee manieren om waterstof te gebruiken
+1hrhzn5	Een aangepaste straalmotor kan ze verbranden. Of een brandstofcel verbindt ze met zuurstof uit de lucht. Dat geeft stroom voor de motoren, en alleen water blijft over. Bij geen van beide komt tijdens de vlucht koolstofdioxide vrij. Hoe schoon het echt is, hangt af van hoe de waterstof is gemaakt.
+1a49jpj	Vliegen op zonlicht
+rrqiz1	Overdag drijven zonnecellen de motoren aan en laden ze de accu’s op. ’s Nachts nemen de accu’s het over. Maar de zon geeft weinig vermogen per vierkante meter. Daarom heeft een zonnevliegtuig enorme vleugels nodig, moet het heel licht zijn, vliegt het langzaam en kan het bijna niets meenemen.
+1z0sh8y	Voor elke reis de juiste energie
+1yuaj81	Accu’s passen bij korte vluchten. Waterstof past misschien ooit bij middellange afstanden. Lange vluchten hebben waarschijnlijk nog vele jaren een vloeibare brandstof nodig. Die hoeft niet uit aardolie te komen: ze kan ook gemaakt worden van afval, of van koolstofdioxide en schone stroom.
+1ozhgva	Gecontroleerd in december 2026
+1w0at7u	Kleine lesvliegtuigen met accu’s. Ze blijven ongeveer 50 minuten in de lucht, plus een reserve.
+vardy7	Zonnevliegtuigen die heel weinig meenemen. In 2025 bleef er een zonder bemanning 67 dagen in de lucht.
+gszt29	Kerosine uit afval of planten, gemengd met gewone kerosine. Het is nog maar een klein deel.
+1amuiu2	Waterstof. In 2023 vloog een klein vliegtuig met mensen aan boord meer dan drie uur op vloeibare waterstof.
+13ebau6	Een groot verkeersvliegtuig dat op waterstof vliegt.
+287a7q	Energie aan boord
+k1ygj	E is m maal e
+1katuey	e is de energie in elke kilogram: 43 MJ voor kerosine, 120 MJ voor waterstof en ongeveer 0,9 MJ voor een goede accu.
+jpdqof	Benodigde ruimte
+1eahsbw	V is m gedeeld door rho
+g40tdv	Een liter kerosine weegt ongeveer 0,8 kg. Een liter vloeibare waterstof weegt maar 0,071 kg.
+1f75dbh	Hoe ver een vliegtuig op accu’s komt
+cgzudm	R is e maal eta maal L gedeeld door D maal m b gedeeld door m, gedeeld door g
+abpyyo	Het gewicht verandert nooit, dus dit is eenvoudiger dan bij brandstof. Een twee keer zo goede accu betekent twee keer zo ver.
+1qfkgkz	Vermogen van de zon
+14yiwc	P is I maal A maal eta
+1skfmpu	Rond het middaguur valt bij heldere hemel ongeveer 1.000 W op elke vierkante meter. Goede zonnecellen maken van iets meer dan een vijfde daarvan stroom.
+6fa7xx	Energie
+17b9zb9	Energie in elke kilogram
+gvh7oo	Massa van de accu
+wg9oz3	Volume
+1q5zigr	Dichtheid
+1pxvrcy	Lift gedeeld door weerstand
+bpb2oz	Zonlicht op elke vierkante meter
+1jbswsy	Oppervlak van de zonnecellen
+1x9sewg	Geen enkele keuze is perfect. Als waterstof verbrandt, ontstaan in de hete vlam nog steeds wat stikstofoxiden, en de waterdamp kan strepen in de lucht vormen die ook voor opwarming zorgen. Accu’s verliezen langzaam capaciteit als ze ouder worden. En vandaag wordt de meeste waterstof uit aardgas gemaakt, waarbij koolstofdioxide vrijkomt. Ze is alleen schoon als ze met schone stroom is gemaakt.
+152hax5	Uitgewerkt voorbeeld: 5 ton kerosine voor een korte vlucht
+154xxwp	Kerosine: 5.000 kg × 43 MJ = 215.000 MJ. Dat vult ongeveer 6,3 m³.
+1aqsfkt	Waterstof met dezelfde energie: 215.000 ÷ 120 = 1.790 kg. Als vloeistof vult ze 1.790 ÷ 71 = 25 m³, vier keer zoveel. De tank zelf weegt ook nog iets.
+1tj0oqa	Stel dat een straalmotor 35% van de energie in nuttig werk omzet: 75.000 MJ. Een elektrische aandrijving haalt ongeveer 85% en heeft dus maar 88.500 MJ nodig.
+vgjoe3	Een accu van 250 Wh/kg bevat 0,9 MJ in elke kilogram. Hij zou 88.500 ÷ 0,9 = 98.000 kg wegen, ofwel 98 ton. Dat is meer dan het hele vliegtuig.
+pkxr26	Zonnecellen op 120 m² vleugel geven rond het middaguur 1.000 × 120 × 0,23 = 28 kW. In kruisvlucht heeft het vliegtuig ongeveer 9.000 kW nodig.
+32r4yy	Een vliegtuig op accu’s, in stilstaande lucht en zonder reserve. Een echte vlucht moet een reserve houden en is dus korter.
+1o2681b	Energie in elke kilogram accu
+12n55e3	Aandeel van de accu in het gewicht
+1hqlh9s	Rendement van accu tot stuwkracht
+qk9ukw	Verste afstand
+422lwz	Tijd bij 300 km/u
+2994ix	Met hetzelfde gewicht aan kerosine komt het minstens {n} km ver.
+pjtcvk	NASA: vliegen op diepgekoelde brandstof, uitdagingen en kansen (2025, Engels)
+sicvdm	energie en dichtheid van waterstof en kerosine, pagina 2
+97hjxw	NASA: turbo-elektrische en hybride aandrijvingen voor vliegtuigen (2018, Engels)
+gqf6cs	elektrische aandrijving en accu’s, pagina 3
+1wt3sv2	Waterstof in de luchtvaart (2024, Engels)
+1754u6v	ruimte die waterstof nodig heeft, pagina 3
+1un88kd	Waarom gebruiken lange vluchten geen accu’s?
+11jrt5b	Ze zouden veel te zwaar zijn.
+3pv0rf	Ze werken alleen op de grond.
+1bjjbgj	Elektromotoren maken te veel lawaai.
+1q5twuu	Ze zouden er in een bocht uit vallen.
+1qgmjgy	Een accu bevat bijna 50 keer minder energie dan hetzelfde gewicht aan kerosine.
+fntti1	Wat is lastig aan waterstof als brandstof?
+eomtfr	Ze heeft veel ruimte nodig, zelfs als heel koude vloeistof.
+vqwmk9	Ze is veel zwaarder dan kerosine.
+1s3qh8p	Ze bevat bijna geen energie.
+1tbci87	Ze laat de vleugels bevriezen.
+8ddnsw	Ze heeft ongeveer vier keer zoveel ruimte nodig als kerosine met dezelfde energie.
+s8o9x	Wat blijft er over in een brandstofcel op waterstof?
+1mt9ry2	Water.
+x1l38u	Koolstofdioxide.
+164iviw	Rook.
+cfsnka	Kerosine.
+1855rax	Waterstof verbindt zich met zuurstof uit de lucht, en dat geeft water en stroom.
+pyf8xg	Waarom is een zonnevliegtuig zo groot en zo licht?
+ktum81	De zon geeft weinig vermogen per vierkante meter.
+1wemd9m	Zodat het meer mensen kan meenemen.
+kgojw	Zodat het sneller kan vliegen dan een straalvliegtuig.
+1max194	Zodat het schaduw geeft.
+1qq3698	Het heeft een groot oppervlak nodig voor zijn cellen en moet het met heel weinig vermogen doen.
+1m1o24u	Waarom vliegt een vliegtuig op kerosine tegen het einde van de vlucht makkelijker?
+15f0rcx	Het heeft brandstof verbrand en is lichter geworden.
+j2uod8	De motoren zijn opgewarmd.
+1eu6l4p	De vleugels zijn gegroeid.
+18uy0qh	De lucht duwt het van achteren.
+roz50q	Een vliegtuig op accu’s heeft dit voordeel niet: een lege accu is even zwaar als een volle.
+nejvrp	Hoe een drone vliegt
+r67bfw	Vier rotors, weinig bewegende delen
+qs54kd	Elke rotor heeft vaste bladen en zit direct op een elektromotor. Er is geen richtingsroer, er zijn geen rolroeren, en de bladen veranderen niet van hoek zoals bij een helikopter. De drone doet alles met één truc: hij verandert hoe snel elke motor draait.
+1apxzgj	Omhoog, omlaag en stilhangen
+cyvyep	Als alle vier de rotors sneller draaien, stijgt de drone. Draaien ze alle vier langzamer, dan daalt hij. Daartussen ligt een snelheid waarbij ze precies het gewicht van de drone omhoogduwen. Dan hangt hij stil en blijft hij op dezelfde hoogte.
+1m2qris	Kantelen om te bewegen
+1u9eguk	Om vooruit te vliegen draaien de achterste rotors even sneller en de voorste langzamer. De drone kantelt, en nu trekt een deel van de stuwkracht hem vooruit. Om te stoppen kantelt hij de andere kant op. Zijwaarts vliegen gaat precies zo.
+hyj5ns	Draaien op de plaats
+1yleyud	Elke rotor probeert de drone een beetje de andere kant op te draaien. Twee rotors draaien met de klok mee en twee ertegenin, dus die effecten heffen elkaar op. Gaat het ene paar sneller en het andere langzamer, dan draait de drone. Samen duwen ze nog even hard omhoog, dus hij blijft op dezelfde hoogte.
+1fwqqi3	Een computer die nooit rust
+1yu1dep	Zo’n drone kan niet uit zichzelf in evenwicht blijven. Piepkleine sensoren voelen elke kanteling. De computer vergelijkt die met wat de piloot wil en stuurt de vier motoren bij, honderden keren per seconde. De piloot zegt alleen waar hij heen moet.
+s111f	Vlieg er veilig mee
+147z7sy	Houd de drone waar je hem kunt zien. Blijf ver weg van luchthavens en vlieg nooit boven mensenmassa’s. In een groot deel van Europa moeten kleine drones onder de 120 m blijven, zodat vliegtuigen met mensen aan boord de lucht daarboven hebben. De regels verschillen per land, dus kijk die van jouw land na voordat je vliegt.
+1xhn599	Drones die filmen, bruggen en hoogspanningslijnen controleren of akkers besproeien.
+k6gw7s	Bezorging van medicijnen en pakjes, op sommige plaatsen.
+1km7kp8	Dagelijkse vluchten ver buiten het zicht van de piloot. In veel landen is daar nog een speciale vergunning voor nodig.
+7azgt5	Stuwkracht van elke rotor bij het hoveren
+1x6w0ko	T is m maal g gedeeld door vier
+1gfng0j	De vier rotors verdelen het gewicht.
+p6hhl	Snelheid van de lucht die omlaag gaat
+102yatj	v is de wortel van vier T gedeeld door twee rho A
+cs6vpx	A is het oppervlak van alle vier de cirkels samen. Grotere rotors verplaatsen meer lucht, maar langzamer.
+1tge9sl	Vermogen om te hoveren
+xbixac	P is m maal g maal v gedeeld door eta
+1vr4joe	In η zitten de verliezen van de rotors, de motoren en de elektronica.
+h66cr8	Trekkracht vooruit bij kantelen
+19w57uv	F is m maal g maal de tangens van theta
+vppvh4	Dit geldt als de drone op dezelfde hoogte blijft. Bij 20° is het iets meer dan een derde van het gewicht.
+11nn790	Stuwkracht van één rotor
+4wevxy	Oppervlak van alle rotors
+drt259	Snelheid van de lucht door de rotors
+1mpoyrw	Kantelhoek
+1xc1m8z	Waarom veranderen helikopters de hoek van hun bladen en niet het toerental? Een grote rotor is zwaar en blijft bijna even snel draaien, dus versnellen duurt te lang. De rotors van een drone zijn klein en licht, en elektromotoren reageren in een fractie van een seconde. Daarom werkt deze eenvoudige manier van sturen het best bij kleine toestellen.
+1mf9iwo	Uitgewerkt voorbeeld: een drone van 1,4 kg met rotors van 24 cm breed
+1c8stnx	Het gewicht is 1,4 × 9,81 = 13,7 N, dus elke rotor duwt met 3,4 N.
+1h8l2rc	De vier cirkels beslaan samen A = 4 × π × 0,12² = 0,18 m².
+1d60wo3	De lucht gaat er met v = √(13,7 ÷ (2 × 1,225 × 0,18)) = 5,6 m/s doorheen omlaag.
+1k0tw0q	Dat kost minstens 13,7 × 5,6 = 76 W. Bij een rendement van 50% is het 153 W.
+1o03q0x	Een accu van 70 Wh, waarvan 85% wordt gebruikt, gaat 70 × 0,85 ÷ 153 = 0,39 uur mee, ofwel ongeveer 23 minuten.
+16vdkqf	Een drone die in stilstaande lucht dicht bij de grond hangt, met een rendement van 50% en 85% van de accu gebruikt.
+xtqh2v	Gewicht van de drone
+1t97yat	Breedte van elke rotor
+1mrh0qy	Aantal rotors
+10mxooe	Accu
+rtv6s9	Stuwkracht van elke rotor
+1h4k5a	Dat is te veel vermogen voor deze accu. Probeer grotere rotors.
+94zg4u	Met twee keer zo brede rotors had hij maar {n} W nodig.
+1qab9lr	EASA: vliegen met een kleine drone (open categorie, Engels)
+ktjx1u	120 m, klassen en waar je mag vliegen
+1xovpdp	Toestandsmodel van een quadcopter (2019, Engels)
+123zpmo	hoe verschillende snelheden de drone draaien, pagina 3
+14x7dty	Hoe draait een drone met vier rotors op de plaats?
+6xq0k6	Eén paar rotors gaat sneller draaien en het andere langzamer.
+2femlw	Hij beweegt zijn richtingsroer.
+19mzzpe	Hij zet één motor stil.
+rnyakf	Hij zet zich af tegen de grond.
+1nd9mvg	Dan heffen de draaiende effecten van de twee paren elkaar niet meer op.
+17ropsr	Waarom draaien twee van de vier rotors van een drone de andere kant op?
+17grv1z	Zodat hun draaiende effecten elkaar opheffen.
+xrmkkf	Zodat ze minder lawaai maken.
+n6rt0u	Om de motoren te koelen.
+10qfigo	Omdat het er mooier uitziet.
+1nnlvfi	Als ze alle vier dezelfde kant op draaiden, zou de drone zelf rondtollen.
+1jblia9	Hoe begint een drone vooruit te bewegen?
+57fl34	De achterste rotors gaan sneller, dus hij kantelt naar voren.
+1utegeq	De voorste rotors gaan sneller.
+18l4any	Een kleine propeller duwt van achteren.
+97wh0c	De bladen veranderen van hoek.
+1ofmf87	Als hij gekanteld is, trekt een deel van de stuwkracht hem vooruit.
+15do0uy	Waarom heeft een drone een computer nodig om te vliegen?
+m8ws63	Hij kan niet uit zichzelf in evenwicht blijven.
+1svur5v	Om zijn accu op te laden.
+12gu0x8	Om zijn motoren sterker te maken.
+3pa0b0	Om zijn vluchten te tellen.
+1typcry	De computer stuurt de motoren honderden keren per seconde bij.
+1cqdcs4	Een drone hangt stil. Dan gaan alle vier de rotors sneller draaien. Wat gebeurt er?
+128k4ws	Hij stijgt.
+i66c2m	Hij draait.
+11u0own	Hij vliegt achteruit.
+1sdaj2y	Hij daalt.
+lniu0o	De rotors duwen nu met meer dan zijn gewicht omhoog.
+1m53mzy	Brandstof in de tanks
+4ojx8h	Vliegtuiggewicht
+1gd8rck	Koolstofdioxide
+1o3mzq6	Dezelfde energie
+k52tf0	1 kg kerosine
+ddflvc	Ongeveer 48 kg accu’s
+1bejg3a	De lading gaat weg
+11jtsia	Het gewicht blijft
+9rc3j4	Kerosine
+16vgigv	Vloeibare waterstof
+sa4bxw	4 keer zoveel ruimte
+ola547	Dikke, ronde tanks
+1ribfjc	Minder stoelen
+dlixjb	−253 °C in de tanks
+1y80d51	Verbranden
+gkp37f	Brandstofcel
+jn8ohh	Waterstof
+fzl7b1	Vooral waterdamp
+15jotdj	Lucht
+1nfo14g	Water
+o87bng	Overdag: vliegen en laden
+6k0gng	’s Nachts: op accu’s
+lgh2bs	Kort: accu’s
+s82qff	Middel: misschien waterstof
+qniyuv	Lang: vloeibare brandstof
+17jh05u	Motor
+1nrg5a0	Computer
+dmz863	Motortoerental
+lgmuqk	Alleen dit verandert
+11nlrlp	Alle vier de rotors
+tv2a4f	Sneller: hij stijgt
+m0pbb5	Goed: hij hangt stil
+y8h9l4	Langzamer: hij daalt
+amsro3	Hij hangt stil
+1xe53pd	Hij kantelt naar voren en versnelt
+c1g75f	Hij kantelt terug en stopt
+1iczv8g	Hoe snel draaien ze?
+xc3rn9	Met de klok mee
+10w0iz1	Tegen de klok in
+1ulydfy	De drone draait
+xy62vl	De hoogte blijft gelijk
+17p2ne3	Windstoot
+t9gk37	Motoren
+1qy8eue	Helling
+12yqi48	Zonder: hij slaat om
+6vg953	Met de computer
+1w3er8s	120 m: de grens in veel landen van Europa
+uscmq5	Houd hem in zicht
+1nlqdn6	Niet boven menigten
+1btu5gc	Niet bij luchthavens
+oa7puq	De toekomst van het vliegen
+1mvf1wz	Waar staan we nu?
+164tceb	Nog een idee
+npgpzh	Wordt getest
+1qbmhtn	Vliegt vandaag
+146ds1t	Energiedichtheid
+8sxiw3	Hoeveel energie iets bevat voor zijn gewicht of voor zijn grootte. Kerosine bevat voor allebei veel. Waterstof bevat veel voor haar gewicht, maar weinig voor haar grootte.
+uiiq5r	Een apparaat dat waterstof zonder vlam verbindt met zuurstof uit de lucht. Het maakt stroom, en alleen water blijft over.
+194h0dq	Waterstof die tot −253 °C is gekoeld, zodat ze vloeibaar wordt en minder ruimte inneemt. Ze moet in dikke, goed geïsoleerde tanks blijven.
+94qwgi	Zonnecel
+g35hi1	Een dunne plaat die van zonlicht stroom maakt.
+1sgbwwn	Duurzame vliegtuigbrandstof
+uri8at	Kerosine die niet uit aardolie komt, maar bijvoorbeeld uit afval of planten, of uit koolstofdioxide en schone stroom. De vliegtuigen van nu kunnen ze gebruiken als ze met gewone kerosine is gemengd.
+9rfzpf	Quadcopter
+1jxcgik	Een drone of ander luchtvaartuig met vier rotors. Je stuurt hem alleen door te veranderen hoe snel elke rotor draait.
+1634byl	Vluchtcomputer
+3nk0ni	De kleine computer in een drone. Hij leest de sensoren uit en stelt de snelheid van elke motor in, honderden keren per seconde.
+1n2n1xe	Gyroscoop
+kshsls	Een sensor die voelt hoe snel iets draait of kantelt. Oudere hebben een draaiend wiel, die in drones zijn piepkleine chips.
+16st9jn	Terug naar huis
+5fqkm7	Wat veel drones vanzelf doen als ze het radiosignaal verliezen of de accu bijna leeg is: ze vliegen terug naar waar ze zijn opgestegen.
+1g5c16h	Vaste bladhoek
