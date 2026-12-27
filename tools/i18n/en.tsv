@@ -3287,6 +3287,7 @@ doa0b6	Airliners
 1x7s54l	Regional and business aircraft
 1sso8u1	Cargo and military aircraft
 5bek7t	Helicopters
+10m82zz	Large drones
 1b2sgbg	Light aircraft and gliders
 1sie38q	Aircraft structure
 wiwy1x	Drawing
@@ -3663,6 +3664,20 @@ ahxjqn	Distributed propulsion
 kshsls	A sensor that feels how fast something turns or tilts. Older ones have a spinning wheel, those in drones are tiny chips.
 16st9jn	Return to home
 5fqkm7	What many drones do by themselves when they lose the radio signal or the battery runs low: they fly back to where they took off.
+1286tha	V-tail
+kh5dyo	A tail with two slanted surfaces instead of a fin and a tailplane. Their hinged parts move together to pitch and in opposite ways to yaw.
+1ftaamr	Ruddervator
+1pp2y5m	A control surface on a V-tail that works as a rudder and an elevator at the same time.
+1p7pcvq	Satellite link
+1l0mf0l	A radio connection that goes up to a satellite and down again, so it also works far beyond the horizon.
+117sk06	Endurance
+hqhizl	How long an aircraft can stay in the air without refuelling. Range is how far it can go.
+3mmenp	Pusher propeller
+1cqfij3	A propeller behind the engine that pushes the aircraft. Most propellers are in front and pull.
+67a9vj	Tail booms
+1cbfuzz	Long, thin beams that carry the tail when the body itself is short.
+h7ohgb	Ground control station
+o32i8e	The room or cabin on the ground with the screens and controls from which a crew flies an aircraft without a pilot on board.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -4573,3 +4588,106 @@ q7vc1z	The main wheels stand wide apart, about 3 m, so the helicopter does not t
 txo0ux	From behind you see how thin the boom is at its end, compared with the cabin in front of it.
 bvgc12	From behind you see that the tail rotor stands well clear of the fin, on its right side.
 j1xpw0	From behind the green light is on the right and the red one on the left, with the white one between them on top of the fin.
+# ship anka
+17k9nik	V-tail drone
+36aev1	V-tail drone: ANKA
+1s5pym7	ANKA is a large drone made in Türkiye by Turkish Aerospace (TUSAŞ), named after a mythical bird, the phoenix. Nobody sits on board: a crew flies it from a ground control station, and it can take off and land by itself. It can stay in the air for more than a day to watch the land and the sea. Armed forces use it, and it can also carry weapons; it is drawn here without them.
+oo1c60	8.6 m
+dsfzj	17.5 m
+s1muna	3.25 m
+9e0yd9	nobody on board; a crew on the ground
+3l0qap	one piston engine, about 170 hp
+1hb9u0n	about 217 km/h
+rp2ajr	up to 30 hours
+oj1pz5	Radio range
+nlpn3s	more than 250 km; more than 2,500 km by satellite
+17lhxc7	1.7 t
+okoq2o	30 December 2010
+1x73c38	Camera turret
+vdglf4	A ball that turns in every direction and stays steady while the aircraft moves. Inside are a daylight camera, a heat camera that also sees in the dark, and a laser that measures how far away something is.
+1uakpob	A small tube that feels the oncoming air. The computers work out the speed from it. It is heated, so ice cannot block it.
+yf3rwl	Flight computers
+11p840s	The computers that fly the aircraft. They read the sensors many times a second and move the control surfaces. There are two sets, so one can take over if the other fails.
+vmn1m1	Satellite antenna
+5n09by	A dish under the bulge of the nose. It turns to keep pointing at a satellite, so the crew on the ground can stay in touch when the aircraft is far beyond the horizon. The skin above it lets radio waves pass.
+tqaz1d	If the generator on the engine stops, these take over and keep the computers, the radio and the controls working, so the aircraft can still come home.
+123064q	Body (fuselage)
+ymon8f	A light shell of carbon fibre. There is no cockpit, no window and no door for people, so all the room is used for fuel and equipment.
+15jg1y	The front wheel, which steers the aircraft on the ground. It folds up after take-off, out of the way of the camera.
+1xjtw6a	Ground radar
+8ptfjm	A radar under a smooth cover. It draws a picture of the ground with radio waves, so it can see through cloud, smoke and darkness.
+bpmf0b	Fuel tank
+torjdv	The fuel sits in the middle of the aircraft, close to the wing, so the balance hardly changes as it is used up. Full, it lasts up to 30 hours.
+19zl0ld	Very long and narrow, like the wing of a glider. It makes the lift with little drag, which is why the aircraft can stay up for so many hours. It is 17.5 m from tip to tip, twice as long as the aircraft itself. Its front edge can be cleared of ice.
+3l8bc8	Green on the right wingtip and red on the left, as on every aircraft. Other pilots can see at night which way it is flying.
+ea2eez	The two wheels that carry most of the weight on the ground and hold the brakes. The legs stand wide apart, so the long wings do not tip to one side. They fold up in flight, which also cuts the drag.
+xyfn11	Data link antennas
+balw2j	Small blades that send the pictures down to the crew on the ground and receive their orders. This radio link works as long as nothing stands in between, up to about 250 km away.
+1bq33gs	An opening on the back, between the two halves of the tail. It leads air to the engine in the tail, to burn the fuel and to cool the engine.
+ny3pw8	A piston engine of about 170 hp that burns diesel or jet fuel. It is a cousin of the engine in a diesel car, and it uses very little fuel. A turbocharger helps it breathe in the thin air high up.
+qsezmp	Three blades at the very back that push the aircraft instead of pulling it. The nose is left free for the cameras and the antennas.
+kis3vm	Two surfaces in the shape of a V do the work of three: the fin and both halves of the tailplane. There is less surface in the air, so there is less drag.
+6mrgbk	Ruddervators
+14gcswo	The hinged back edges of the V-tail. Moved the same way, they raise or lower the nose, like elevators. Moved opposite ways, they swing the nose left or right, like a rudder.
+# ship tb2
+nyoxjr	Twin-boom drone
+i2ya22	Twin-boom drone: Bayraktar TB2
+1ns4f41	Bayraktar TB2 is a drone made in Türkiye by Baykar. It weighs less than a small car, yet its wings are 12 m wide, and it once stayed in the air for 27 hours and 3 minutes. A crew flies it from a ground control station. Armed forces in many countries use it, and it can also carry weapons; it is drawn here without them. After the earthquakes of 2023 in Türkiye, these drones helped the rescue teams to see where help was needed.
+p4yavw	6.4 m
+j1el0p	12 m
+d58ewi	2.2 m
+b5c4dw	one piston engine, about 100 hp
+wpi1bx	about 167 km/h
+5yyd6v	about 204 km/h
+1g6aruv	more than 18 hours
+qp38c4	700 kg
+1lrdvbu	2014
+uhklp7	The computers that fly the aircraft. They read the sensors many times a second and move the control surfaces. There are three, and they check each other: if one gives a different answer, the other two outvote it. They can taxi, take off, land and park without help.
+1byvamd	The front wheel, which steers the aircraft on the ground.
+blgctg	Lithium-ion batteries, the same kind as in a phone or an electric car. Three generators make the electricity; if they stop, the batteries keep the computers and the controls working.
+1cpsuza	The fuel sits in the middle of the aircraft, close to the wing, so the balance hardly changes as it is used up. It is petrol, about 300 litres, in flexible bags inside the body.
+1n9mlyo	Very long and narrow, like the wing of a glider. It makes the lift with little drag, which is why the aircraft can stay up for so many hours. It is 12 m from tip to tip, and it runs smoothly into the body.
+1sscv7a	The two wheels that carry most of the weight on the ground and hold the brakes. The legs stand wide apart, so the long wings do not tip to one side.
+47l4kr	Small blades that send the pictures down to the crew on the ground and receive their orders. This radio link works as long as nothing stands in between.
+97f26r	The hump on the back is part of the cover over the engine. Air goes in here to keep the engine cool.
+12iml1y	A piston engine of about 100 hp, no stronger than the engine of a small car. It burns petrol and sits at the back of the body.
+acjedx	Two blades between the tail booms that push the aircraft forward. The angle of the blades can change, like the gears of a bicycle: one angle for take-off, another for cruising.
+m78lz4	Two thin beams that run back from the wing and carry the tail. They leave room in the middle for the propeller.
+za11qr	Inverted V-tail
+7n23we	Two surfaces that lean together and meet at the top. They do the work of a fin and a tailplane, and they tie the two booms together, which makes the tail stiff.
+68ixz7	The hinged back edges of the tail. Moved together, they raise or lower the nose. Moved opposite ways, they swing the nose left or right.
+2ifu8i	Tail camera
+1r9xdpa	A small heated camera at the top of the tail. It looks forward over the whole aircraft, so the crew on the ground can see what a pilot on board would see.
+# ship akinci
+13vsv8i	Twin-engine drone
+1aix8m0	Twin-engine drone: Bayraktar AKINCI
+klq34v	Bayraktar AKINCI is one of the largest drones made in Türkiye, built by Baykar. Two turboprop engines carry it higher than most airliners fly, and it has reached 13,752 m. A crew flies it from a ground control station, by radio or by satellite link. Armed forces use it, and it can also carry weapons; it is drawn here without them.
+1i1x40p	12.2 m
+wk29i8	20 m
+1twtg2p	4.1 m
+17ssbe3	two turboprops, 450 to 850 hp each
+dhpbxm	about 278 km/h
+1dfuzrt	about 444 km/h
+dx1ago	more than 20 hours
+fh3hzw	about 6,000 km
+qbcf7k	about 12,200 m
+1kq9skt	6 t
+1wdoq8g	6 December 2019
+3qoik6	Nose radar
+34ygh6	A flat radar with hundreds of small antennas behind the nose cone. It steers its beam without moving. It can warn of bad weather ahead and draw a picture of the ground through cloud.
+16d9bdi	The computers that fly the aircraft. They read the sensors many times a second and move the control surfaces. There are three, and they check each other: if one gives a different answer, the other two outvote it.
+1n7jq4s	The front wheel, which steers the aircraft on the ground. It folds into the body after take-off.
+1f1r4vs	Very long and narrow, like the wing of a glider. It makes the lift with little drag, which is why the aircraft can stay up for so many hours. It is 20 m from tip to tip. It rises from the body to the engines, which keeps the propellers clear of the ground.
+1yd2nwm	Upswept wingtips
+kvx6b4	The ends of the wing curve upwards. They weaken the whirl of air that forms at the tips, so less energy is wasted.
+171m1um	The fuel sits in the middle of the aircraft, close to the wing, so the balance hardly changes as it is used up. More fuel is inside the wings. Together they last for more than 20 hours.
+1v9sn9t	Turboprop engines
+jm9mie	Two small gas turbines, one on each wing, each turning a propeller. There are versions with 450, 750 or 850 hp for each engine. If one stops, the other can keep the aircraft flying.
+1l45nsc	Openings under the spinners. The air for the engines goes in here.
+1q0hcpg	The hot gas from each turbine leaves through a short pipe on the side of the engine cover.
+1q90k4v	Five blades on each side that pull the aircraft forward. The computers change the angle of the blades to suit the speed.
+3d3gi6	The two wheels that carry most of the weight on the ground and hold the brakes. The legs stand wide apart, so the long wings do not tip to one side. They fold away in flight.
+132lw57	Small blades that send the pictures down to the crew on the ground and receive their orders. This radio link works as long as nothing stands in between. Beyond the horizon, the satellite antenna takes over.
+dg7hhh	The hinged back part of the fin. It swings the nose left or right, and it keeps the aircraft straight if one engine stops.
+dplwox	The small wing at the tail. It keeps the nose from pitching up and down by itself.
+1ctr09s	Hinged surfaces on the back of the horizontal stabiliser. They move up to raise the nose and down to lower it.

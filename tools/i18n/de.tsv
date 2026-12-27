@@ -4636,3 +4636,118 @@ vfqgyy	Drücke eine beliebige Taste, um ihn zu verbinden. Der linke Stick fliegt
 1c5t7ds	Fliege ein Schulflugzeug, ein Segelflugzeug, ein Wasserflugzeug, ein Verkehrsflugzeug, einen Hubschrauber oder eine Drohne, alles in 3D. Es gibt keine Punkte, also lass dir Zeit.
 14dvk3m	So funktioniert's erklärt das Fliegen in {n} kurzen animierten Lektionen; jede hat einen Teil Tiefer einsteigen mit den Gleichungen, einem Rechenbeispiel und einem Rechner. In Los, wir fliegen! fliegst du ein Schulflugzeug, ein Segelflugzeug, ein Wasserflugzeug, ein Verkehrsflugzeug, einen Hubschrauber oder eine Drohne in 3D, bei verschiedenem Wetter und zu jeder Tageszeit, mit geführten Übungen und ohne Punkte. Es ist ein Lernspiel, kein Flugsimulator für die Pilotenausbildung.
 p748qv	Fliege eine Drohne: Halte sie im Wind still, sieh dir eine Stromleitung aus der Nähe an und komm zurück, bevor die Batterie schwach wird. Es gibt keine Punkte, also lass dir Zeit.
+1286tha	V-Leitwerk
+kh5dyo	Ein Leitwerk mit zwei schrägen Flächen statt Seiten- und Höhenleitwerk. Die beweglichen Teile schlagen zum Nicken gleich und zum Gieren entgegengesetzt aus.
+1ftaamr	V-Leitwerksruder
+1pp2y5m	Eine Steuerfläche am V-Leitwerk, die zugleich als Seitenruder und als Höhenruder wirkt.
+1p7pcvq	Satellitenverbindung
+1l0mf0l	Eine Funkverbindung, die zu einem Satelliten hinauf und wieder hinunter läuft und deshalb auch weit hinter dem Horizont funktioniert.
+117sk06	Flugdauer
+hqhizl	Wie lange ein Flugzeug ohne Nachtanken in der Luft bleiben kann. Die Reichweite ist, wie weit es fliegen kann.
+3mmenp	Druckpropeller
+1cqfij3	Ein Propeller hinter dem Motor, der das Flugzeug schiebt. Die meisten Propeller sitzen vorn und ziehen.
+h7ohgb	Bodenkontrollstation
+o32i8e	Der Raum oder Container am Boden mit den Bildschirmen und Bediengeräten, von dem aus eine Besatzung ein Flugzeug ohne Piloten an Bord steuert.
+17k9nik	V-Leitwerk-Drohne
+36aev1	V-Leitwerk-Drohne: ANKA
+1s5pym7	ANKA ist eine große Drohne, die Turkish Aerospace (TUSAŞ) in der Türkei baut. Sie ist nach einem Vogel aus der Sage benannt, dem Phönix. An Bord sitzt niemand: Eine Besatzung steuert sie von einer Bodenkontrollstation aus, und sie kann selbst starten und landen. Sie kann länger als einen Tag in der Luft bleiben, um Land und Meer zu beobachten. Streitkräfte nutzen sie, und sie kann auch Waffen tragen; hier ist sie ohne Waffen gezeichnet.
+oo1c60	8,6 m
+dsfzj	17,5 m
+s1muna	3,25 m
+p4yavw	6,4 m
+j1el0p	12 m
+d58ewi	2,2 m
+1i1x40p	12,2 m
+wk29i8	20 m
+1twtg2p	4,1 m
+17lhxc7	1,7 t
+qp38c4	700 kg
+1kq9skt	6 t
+1lrdvbu	2014
+9e0yd9	niemand an Bord; eine Besatzung am Boden
+3l0qap	ein Kolbenmotor, etwa 170 PS
+b5c4dw	ein Kolbenmotor, etwa 100 PS
+17ssbe3	zwei Turboprops, je 450 bis 850 PS
+1hb9u0n	etwa 217 km/h
+wpi1bx	etwa 167 km/h
+5yyd6v	etwa 204 km/h
+dhpbxm	etwa 278 km/h
+1dfuzrt	etwa 444 km/h
+rp2ajr	bis zu 30 Stunden
+1g6aruv	mehr als 18 Stunden
+dx1ago	mehr als 20 Stunden
+oj1pz5	Funkreichweite
+nlpn3s	mehr als 250 km; über Satellit mehr als 2.500 km
+okoq2o	30. Dezember 2010
+1wdoq8g	6. Dezember 2019
+fh3hzw	etwa 6.000 km
+qbcf7k	etwa 12.200 m
+1x73c38	Kameraturm
+vdglf4	Eine Kugel, die sich in alle Richtungen dreht und ruhig bleibt, während sich das Flugzeug bewegt. Darin stecken eine Tageslichtkamera, eine Wärmebildkamera, die auch im Dunkeln sieht, und ein Laser, der misst, wie weit etwas entfernt ist.
+1uakpob	Ein kleines Rohr, das die entgegenkommende Luft spürt. Die Computer berechnen daraus die Geschwindigkeit. Es wird beheizt, damit Eis es nicht verstopfen kann.
+yf3rwl	Flugcomputer
+11p840s	Die Computer, die das Flugzeug fliegen. Sie lesen die Sensoren viele Male pro Sekunde aus und bewegen die Steuerflächen. Es gibt zwei Sätze, sodass einer übernehmen kann, wenn der andere ausfällt.
+uhklp7	Die Computer, die das Flugzeug fliegen. Sie lesen die Sensoren viele Male pro Sekunde aus und bewegen die Steuerflächen. Es gibt drei, und sie prüfen sich gegenseitig: Liefert einer ein anderes Ergebnis, zählt das der beiden anderen. Sie können ohne Hilfe rollen, starten, landen und parken.
+16d9bdi	Die Computer, die das Flugzeug fliegen. Sie lesen die Sensoren viele Male pro Sekunde aus und bewegen die Steuerflächen. Es gibt drei, und sie prüfen sich gegenseitig: Liefert einer ein anderes Ergebnis, zählt das der beiden anderen.
+vmn1m1	Satellitenantenne
+5n09by	Eine Schüssel unter der Wölbung der Nase. Sie dreht sich so, dass sie immer auf einen Satelliten zeigt. So hält die Besatzung am Boden Kontakt, wenn das Flugzeug weit hinter dem Horizont ist. Die Haut darüber lässt Funkwellen durch.
+tqaz1d	Fällt der Generator am Motor aus, übernehmen sie. Sie halten die Computer, den Funk und die Steuerung in Betrieb, sodass das Flugzeug trotzdem heimkehren kann.
+123064q	Rumpf (Außenschale)
+ymon8f	Eine leichte Schale aus Kohlefaser. Es gibt kein Cockpit, kein Fenster und keine Tür für Menschen, deshalb ist der ganze Platz für Kraftstoff und Geräte da.
+15jg1y	Das vordere Rad, das das Flugzeug am Boden lenkt. Nach dem Start klappt es ein und steht der Kamera nicht im Weg.
+1byvamd	Das vordere Rad, das das Flugzeug am Boden lenkt.
+1n7jq4s	Das vordere Rad, das das Flugzeug am Boden lenkt. Nach dem Start klappt es in den Rumpf.
+1xjtw6a	Bodenradar
+8ptfjm	Ein Radar unter einer glatten Abdeckung. Es zeichnet mit Funkwellen ein Bild vom Boden und sieht deshalb durch Wolken, Rauch und Dunkelheit.
+bpmf0b	Kraftstofftank
+torjdv	Der Kraftstoff sitzt in der Mitte des Flugzeugs, nah am Flügel. So ändert sich das Gleichgewicht kaum, wenn er verbraucht wird. Voll reicht er bis zu 30 Stunden.
+1cpsuza	Der Kraftstoff sitzt in der Mitte des Flugzeugs, nah am Flügel. So ändert sich das Gleichgewicht kaum, wenn er verbraucht wird. Es ist Benzin, etwa 300 Liter, in flexiblen Beuteln im Rumpf.
+171m1um	Der Kraftstoff sitzt in der Mitte des Flugzeugs, nah am Flügel. So ändert sich das Gleichgewicht kaum, wenn er verbraucht wird. Weiterer Kraftstoff ist in den Flügeln. Zusammen reicht er mehr als 20 Stunden.
+19zl0ld	Sehr lang und schmal, wie der Flügel eines Segelflugzeugs. Er erzeugt den Auftrieb mit wenig Widerstand, deshalb kann das Flugzeug so viele Stunden in der Luft bleiben. Er misst 17,5 m von Spitze zu Spitze, doppelt so viel wie das Flugzeug lang ist. Seine Vorderkante lässt sich von Eis befreien.
+1n9mlyo	Sehr lang und schmal, wie der Flügel eines Segelflugzeugs. Er erzeugt den Auftrieb mit wenig Widerstand, deshalb kann das Flugzeug so viele Stunden in der Luft bleiben. Er misst 12 m von Spitze zu Spitze und geht fließend in den Rumpf über.
+1f1r4vs	Sehr lang und schmal, wie der Flügel eines Segelflugzeugs. Er erzeugt den Auftrieb mit wenig Widerstand, deshalb kann das Flugzeug so viele Stunden in der Luft bleiben. Er misst 20 m von Spitze zu Spitze. Er steigt vom Rumpf zu den Triebwerken an, damit die Propeller genug Abstand zum Boden haben.
+3l8bc8	Grün an der rechten Flügelspitze und rot an der linken, wie bei jedem Flugzeug. Andere Piloten sehen so nachts, in welche Richtung es fliegt.
+ea2eez	Die zwei Räder, die am Boden das meiste Gewicht tragen und die Bremsen haben. Die Beine stehen weit auseinander, damit die langen Flügel nicht zur Seite kippen. Im Flug klappen sie ein, was auch den Widerstand senkt.
+1sscv7a	Die zwei Räder, die am Boden das meiste Gewicht tragen und die Bremsen haben. Die Beine stehen weit auseinander, damit die langen Flügel nicht zur Seite kippen.
+3d3gi6	Die zwei Räder, die am Boden das meiste Gewicht tragen und die Bremsen haben. Die Beine stehen weit auseinander, damit die langen Flügel nicht zur Seite kippen. Im Flug klappen sie weg.
+xyfn11	Datenlink-Antennen
+balw2j	Kleine, schwertförmige Antennen, die die Bilder zur Besatzung am Boden senden und ihre Befehle empfangen. Diese Funkverbindung funktioniert, solange nichts dazwischensteht, bis etwa 250 km weit.
+47l4kr	Kleine, schwertförmige Antennen, die die Bilder zur Besatzung am Boden senden und ihre Befehle empfangen. Diese Funkverbindung funktioniert, solange nichts dazwischensteht.
+132lw57	Kleine, schwertförmige Antennen, die die Bilder zur Besatzung am Boden senden und ihre Befehle empfangen. Diese Funkverbindung funktioniert, solange nichts dazwischensteht. Hinter dem Horizont übernimmt die Satellitenantenne.
+1bq33gs	Eine Öffnung auf dem Rücken, zwischen den beiden Hälften des Leitwerks. Sie führt dem Motor im Heck Luft zu, um den Kraftstoff zu verbrennen und den Motor zu kühlen.
+ny3pw8	Ein Kolbenmotor mit etwa 170 PS, der Diesel oder Kerosin verbrennt. Er ist mit dem Motor eines Dieselautos verwandt und braucht sehr wenig Kraftstoff. Ein Turbolader hilft ihm, in der dünnen Luft weit oben zu atmen.
+qsezmp	Drei Blätter ganz hinten, die das Flugzeug schieben, statt es zu ziehen. Die Nase bleibt frei für die Kameras und die Antennen.
+kis3vm	Zwei Flächen in Form eines V machen die Arbeit von dreien: der Seitenflosse und der beiden Hälften des Höhenleitwerks. Weniger Fläche in der Luft bedeutet weniger Widerstand.
+6mrgbk	V-Leitwerksruder
+14gcswo	Die beweglichen Hinterkanten des V-Leitwerks. Schlagen sie gleich aus, heben oder senken sie die Nase wie Höhenruder. Schlagen sie entgegengesetzt aus, drehen sie die Nase nach links oder rechts wie ein Seitenruder.
+nyoxjr	Drohne mit zwei Leitwerksträgern
+i2ya22	Drohne mit zwei Leitwerksträgern: Bayraktar TB2
+1ns4f41	Bayraktar TB2 ist eine Drohne, die Baykar in der Türkei baut. Sie wiegt weniger als ein Kleinwagen, doch ihre Flügel sind 12 m breit, und einmal blieb sie 27 Stunden und 3 Minuten in der Luft. Eine Besatzung steuert sie von einer Bodenkontrollstation aus. Streitkräfte in vielen Ländern nutzen sie, und sie kann auch Waffen tragen; hier ist sie ohne Waffen gezeichnet. Nach den Erdbeben von 2023 in der Türkei halfen diese Drohnen den Rettungsteams zu sehen, wo Hilfe gebraucht wurde.
+blgctg	Lithium-Ionen-Batterien, dieselbe Art wie im Handy oder im Elektroauto. Drei Generatoren erzeugen den Strom; fallen sie aus, halten die Batterien die Computer und die Steuerung in Betrieb.
+97f26r	Der Buckel auf dem Rücken gehört zur Abdeckung des Motors. Hier strömt Luft ein, die den Motor kühlt.
+12iml1y	Ein Kolbenmotor mit etwa 100 PS, nicht stärker als der Motor eines Kleinwagens. Er verbrennt Benzin und sitzt hinten im Rumpf.
+acjedx	Zwei Blätter zwischen den Leitwerksträgern, die das Flugzeug nach vorn schieben. Der Winkel der Blätter lässt sich ändern wie die Gänge eines Fahrrads: ein Winkel für den Start, ein anderer für den Reiseflug.
+67a9vj	Leitwerksträger
+m78lz4	Zwei dünne Träger, die vom Flügel nach hinten laufen und das Leitwerk halten. In der Mitte lassen sie Platz für den Propeller.
+za11qr	Umgekehrtes V-Leitwerk
+7n23we	Zwei Flächen, die sich aneinanderlehnen und oben treffen. Sie machen die Arbeit von Seiten- und Höhenleitwerk und verbinden die beiden Träger, was das Heck steif macht.
+68ixz7	Die beweglichen Hinterkanten des Leitwerks. Schlagen sie gemeinsam aus, heben oder senken sie die Nase. Schlagen sie entgegengesetzt aus, drehen sie die Nase nach links oder rechts.
+2ifu8i	Heckkamera
+1r9xdpa	Eine kleine beheizte Kamera oben am Leitwerk. Sie blickt über das ganze Flugzeug nach vorn, sodass die Besatzung am Boden sieht, was ein Pilot an Bord sehen würde.
+13vsv8i	Zweimotorige Drohne
+1aix8m0	Zweimotorige Drohne: Bayraktar AKINCI
+klq34v	Bayraktar AKINCI ist eine der größten Drohnen, die in der Türkei gebaut werden, und kommt von Baykar. Zwei Turboprop-Triebwerke bringen sie höher, als die meisten Verkehrsflugzeuge fliegen, und sie hat 13.752 m erreicht. Eine Besatzung steuert sie von einer Bodenkontrollstation aus, über Funk oder über eine Satellitenverbindung. Streitkräfte nutzen sie, und sie kann auch Waffen tragen; hier ist sie ohne Waffen gezeichnet.
+3qoik6	Bugradar
+34ygh6	Ein flaches Radar mit Hunderten kleiner Antennen hinter der Nasenspitze. Es lenkt seinen Strahl, ohne sich zu bewegen. Es kann vor schlechtem Wetter warnen und durch Wolken hindurch ein Bild vom Boden zeichnen.
+1yd2nwm	Hochgezogene Flügelspitzen
+kvx6b4	Die Enden des Flügels biegen sich nach oben. Sie schwächen den Luftwirbel, der an den Spitzen entsteht, sodass weniger Energie verloren geht.
+1v9sn9t	Turboprop-Triebwerke
+jm9mie	Zwei kleine Gasturbinen, eine an jedem Flügel, die je einen Propeller antreiben. Es gibt Versionen mit 450, 750 oder 850 PS pro Triebwerk. Fällt eines aus, kann das andere das Flugzeug in der Luft halten.
+1l45nsc	Öffnungen unter den Propellerhauben. Hier strömt die Luft für die Triebwerke ein.
+1q0hcpg	Das heiße Gas jeder Turbine tritt durch ein kurzes Rohr an der Seite der Triebwerksverkleidung aus.
+1q90k4v	Fünf Blätter auf jeder Seite, die das Flugzeug nach vorn ziehen. Die Computer passen den Winkel der Blätter der Geschwindigkeit an.
+dg7hhh	Der bewegliche hintere Teil der Seitenflosse. Er dreht die Nase nach links oder rechts und hält das Flugzeug gerade, wenn ein Triebwerk ausfällt.
+dplwox	Der kleine Flügel am Heck. Er verhindert, dass die Nase von selbst auf und ab geht.
+1ctr09s	Bewegliche Flächen hinten am Höhenleitwerk. Sie gehen nach oben, um die Nase zu heben, und nach unten, um sie zu senken.
+10m82zz	Große Drohnen
+1cbfuzz	Lange, dünne Träger, die das Leitwerk tragen, wenn der Rumpf selbst kurz ist.

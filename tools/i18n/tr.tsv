@@ -4636,3 +4636,118 @@ vfqgyy	Bağlamak için herhangi bir düğmesine bas. Sol çubuk dronu uçurur; s
 1c5t7ds	Bir eğitim uçağını, planörü, deniz uçağını, yolcu uçağını, helikopteri ya da dronu 3D olarak uçur. Puan yok, acele etme.
 14dvk3m	Nasıl çalışır bölümü uçuşu {n} kısa animasyonlu derste anlatır; her dersin denklemler, çözümlü bir örnek ve bir hesaplayıcı içeren bir Daha derine in kısmı vardır. Haydi uçalım! bölümünde bir eğitim uçağını, planörü, deniz uçağını, yolcu uçağını, helikopteri ya da dronu 3B olarak, farklı hava koşullarında ve günün her saatinde, puan olmadan, yönlendirmeli alıştırmalarla uçurursun. Bu bir öğrenme oyunudur, pilot eğitimi için bir uçuş simülatörü değildir.
 p748qv	Dron uçur: rüzgârda yerinde kal, bir elektrik hattına yakından bak ve batarya azalmadan eve dön. Puan yok, acele etme.
+1286tha	V kuyruk
+kh5dyo	Dikey ve yatay stabilize yerine iki eğik yüzeyi olan kuyruk. Hareketli parçaları yunuslama için birlikte, sapma için ters yönde hareket eder.
+1ftaamr	Ruddervator
+1pp2y5m	V kuyruktaki, aynı anda hem istikamet dümeni hem irtifa dümeni gibi çalışan kumanda yüzeyi.
+1p7pcvq	Uydu bağlantısı
+1l0mf0l	Bir uyduya çıkıp yeniden aşağı inen radyo bağlantısı; bu yüzden ufkun çok ötesinde de çalışır.
+117sk06	Havada kalış süresi
+hqhizl	Bir uçağın yakıt almadan havada ne kadar kalabildiği. Menzil ise ne kadar uzağa gidebildiğidir.
+3mmenp	İtici pervane
+1cqfij3	Motorun arkasında duran ve uçağı iten pervane. Çoğu pervane öndedir ve çeker.
+h7ohgb	Yer kontrol istasyonu
+o32i8e	Bir ekibin, içinde pilot olmayan bir uçağı uçurduğu, ekranların ve kumandaların bulunduğu yerdeki oda veya kabin.
+17k9nik	V kuyruklu dron
+36aev1	V kuyruklu dron: ANKA
+1s5pym7	ANKA, Türk Havacılık ve Uzay Sanayii’nin (TUSAŞ) Türkiye’de yaptığı büyük bir dron. Adını efsanevi bir kuştan, Anka kuşundan alır. İçinde kimse oturmaz: bir ekip onu yer kontrol istasyonundan uçurur, kendi başına kalkıp inebilir. Karayı ve denizi izlemek için bir günden uzun süre havada kalabilir. Silahlı kuvvetler kullanır ve silah da taşıyabilir; burada silahsız çizilmiştir.
+oo1c60	8,6 m
+dsfzj	17,5 m
+s1muna	3,25 m
+p4yavw	6,4 m
+j1el0p	12 m
+d58ewi	2,2 m
+1i1x40p	12,2 m
+wk29i8	20 m
+1twtg2p	4,1 m
+17lhxc7	1,7 t
+qp38c4	700 kg
+1kq9skt	6 t
+1lrdvbu	2014
+9e0yd9	içinde kimse yok; ekip yerde
+3l0qap	bir pistonlu motor, yaklaşık 170 beygir
+b5c4dw	bir pistonlu motor, yaklaşık 100 beygir
+17ssbe3	iki turboprop, her biri 450 ila 850 beygir
+1hb9u0n	yaklaşık 217 km/sa
+wpi1bx	yaklaşık 167 km/sa
+5yyd6v	yaklaşık 204 km/sa
+dhpbxm	yaklaşık 278 km/sa
+1dfuzrt	yaklaşık 444 km/sa
+rp2ajr	30 saate kadar
+1g6aruv	18 saatten fazla
+dx1ago	20 saatten fazla
+oj1pz5	Radyo menzili
+nlpn3s	250 km’den fazla; uyduyla 2.500 km’den fazla
+okoq2o	30 Aralık 2010
+1wdoq8g	6 Aralık 2019
+fh3hzw	yaklaşık 6.000 km
+qbcf7k	yaklaşık 12.200 m
+1x73c38	Kamera tareti
+vdglf4	Her yöne dönen ve uçak hareket ederken sabit kalan bir küre. İçinde bir gündüz kamerası, karanlıkta da gören bir ısı kamerası ve bir şeyin ne kadar uzakta olduğunu ölçen bir lazer vardır.
+1uakpob	Karşıdan gelen havayı ölçen küçük bir boru. Bilgisayarlar hızı bundan hesaplar. Isıtılır; böylece buz onu tıkayamaz.
+yf3rwl	Uçuş bilgisayarları
+11p840s	Uçağı uçuran bilgisayarlar. Sensörleri saniyede birçok kez okur ve kumanda yüzeylerini hareket ettirirler. İki takım vardır; biri bozulursa diğeri görevi devralabilir.
+uhklp7	Uçağı uçuran bilgisayarlar. Sensörleri saniyede birçok kez okur ve kumanda yüzeylerini hareket ettirirler. Üç tanedirler ve birbirlerini denetlerler: biri farklı bir sonuç verirse diğer ikisinin sonucu geçerli olur. Yardım almadan taksi yapabilir, kalkabilir, inebilir ve park edebilirler.
+16d9bdi	Uçağı uçuran bilgisayarlar. Sensörleri saniyede birçok kez okur ve kumanda yüzeylerini hareket ettirirler. Üç tanedirler ve birbirlerini denetlerler: biri farklı bir sonuç verirse diğer ikisinin sonucu geçerli olur.
+vmn1m1	Uydu anteni
+5n09by	Burundaki çıkıntının altında bir çanak. Hep bir uyduya bakacak şekilde döner; böylece uçak ufkun çok ötesindeyken de yerdeki ekip bağlantıda kalır. Üstündeki kaplama radyo dalgalarını geçirir.
+tqaz1d	Motordaki jeneratör durursa bunlar devreye girer; bilgisayarları, radyoyu ve kumandaları çalıştırır. Böylece uçak yine de eve dönebilir.
+123064q	Gövde (dış kabuk)
+ymon8f	Karbon fiberden hafif bir kabuk. İnsanlar için kokpit, pencere ya da kapı yoktur; bütün yer yakıt ve donanım için kullanılır.
+15jg1y	Uçağı yerde yönlendiren ön tekerlek. Kalkıştan sonra katlanır ve kameranın önünden çekilir.
+1byvamd	Uçağı yerde yönlendiren ön tekerlek.
+1n7jq4s	Uçağı yerde yönlendiren ön tekerlek. Kalkıştan sonra gövdenin içine katlanır.
+1xjtw6a	Yer radarı
+8ptfjm	Pürüzsüz bir kapağın altındaki radar. Radyo dalgalarıyla yerin görüntüsünü çıkarır; bu yüzden bulutun, dumanın ve karanlığın içinden görebilir.
+bpmf0b	Yakıt deposu
+torjdv	Yakıt uçağın ortasında, kanada yakın durur; böylece azaldıkça denge neredeyse hiç değişmez. Dolu depo 30 saate kadar yeter.
+1cpsuza	Yakıt uçağın ortasında, kanada yakın durur; böylece azaldıkça denge neredeyse hiç değişmez. Yakıt benzindir: gövdenin içindeki esnek torbalarda yaklaşık 300 litre.
+171m1um	Yakıt uçağın ortasında, kanada yakın durur; böylece azaldıkça denge neredeyse hiç değişmez. Kanatların içinde de yakıt vardır. Hepsi birlikte 20 saatten fazla yeter.
+19zl0ld	Bir planörün kanadı gibi çok uzun ve dar. Kaldırma kuvvetini az sürüklemeyle üretir; uçak bu sayede saatlerce havada kalabilir. Uçtan uca 17,5 metredir, uçağın kendi boyunun iki katı. Ön kenarındaki buz temizlenebilir.
+1n9mlyo	Bir planörün kanadı gibi çok uzun ve dar. Kaldırma kuvvetini az sürüklemeyle üretir; uçak bu sayede saatlerce havada kalabilir. Uçtan uca 12 metredir ve gövdeyle yumuşak bir geçişle birleşir.
+1f1r4vs	Bir planörün kanadı gibi çok uzun ve dar. Kaldırma kuvvetini az sürüklemeyle üretir; uçak bu sayede saatlerce havada kalabilir. Uçtan uca 20 metredir. Gövdeden motorlara doğru yükselir; böylece pervaneler yere değmez.
+3l8bc8	Her uçakta olduğu gibi sağ kanat ucunda yeşil, solda kırmızı. Diğer pilotlar gece uçağın hangi yöne uçtuğunu görebilir.
+ea2eez	Yerde ağırlığın çoğunu taşıyan ve frenlerin bulunduğu iki tekerlek. Bacaklar birbirinden uzak durur; böylece uzun kanatlar bir yana yatmaz. Uçuşta katlanırlar; bu da sürüklemeyi azaltır.
+1sscv7a	Yerde ağırlığın çoğunu taşıyan ve frenlerin bulunduğu iki tekerlek. Bacaklar birbirinden uzak durur; böylece uzun kanatlar bir yana yatmaz.
+3d3gi6	Yerde ağırlığın çoğunu taşıyan ve frenlerin bulunduğu iki tekerlek. Bacaklar birbirinden uzak durur; böylece uzun kanatlar bir yana yatmaz. Uçuşta içeri katlanırlar.
+xyfn11	Veri bağlantısı antenleri
+balw2j	Görüntüleri yerdeki ekibe gönderen ve onların komutlarını alan küçük kanatçık biçimli antenler. Bu radyo bağlantısı, arada bir engel olmadıkça yaklaşık 250 km uzağa kadar çalışır.
+47l4kr	Görüntüleri yerdeki ekibe gönderen ve onların komutlarını alan küçük kanatçık biçimli antenler. Bu radyo bağlantısı, arada bir engel olmadıkça çalışır.
+132lw57	Görüntüleri yerdeki ekibe gönderen ve onların komutlarını alan küçük kanatçık biçimli antenler. Bu radyo bağlantısı, arada bir engel olmadıkça çalışır. Ufkun ötesinde görevi uydu anteni devralır.
+1bq33gs	Sırtta, kuyruğun iki yarısının arasındaki açıklık. Kuyruktaki motora, yakıtı yakmak ve motoru soğutmak için hava taşır.
+ny3pw8	Dizel ya da jet yakıtı yakan, yaklaşık 170 beygirlik pistonlu bir motor. Dizel otomobil motorunun akrabasıdır ve çok az yakıt harcar. Turboşarj, yükseklerdeki seyrek havada nefes almasına yardım eder.
+qsezmp	En arkada, uçağı çekmek yerine iten üç pala. Burun, kameralar ve antenler için boş kalır.
+kis3vm	V biçimindeki iki yüzey üç yüzeyin işini görür: dikey stabilizenin ve yatay stabilizenin iki yarısının. Havada daha az yüzey olduğu için sürükleme de daha azdır.
+6mrgbk	Ruddervatorlar
+14gcswo	V kuyruğun menteşeli arka kenarları. Aynı yönde hareket ettiklerinde irtifa dümeni gibi burnu kaldırır ya da indirirler. Ters yönde hareket ettiklerinde istikamet dümeni gibi burnu sola ya da sağa çevirirler.
+nyoxjr	Çift kuyruk kirişli dron
+i2ya22	Çift kuyruk kirişli dron: Bayraktar TB2
+1ns4f41	Bayraktar TB2, Baykar’ın Türkiye’de yaptığı bir dron. Küçük bir otomobilden hafiftir ama kanatları 12 metre genişliğindedir. Bir keresinde 27 saat 3 dakika havada kalmıştır. Bir ekip onu yer kontrol istasyonundan uçurur. Birçok ülkenin silahlı kuvvetleri kullanır ve silah da taşıyabilir; burada silahsız çizilmiştir. Türkiye’deki 2023 depremlerinden sonra bu dronlar, kurtarma ekiplerinin nerede yardıma ihtiyaç olduğunu görmesine yardım etti.
+blgctg	Telefondaki ya da elektrikli otomobildeki gibi lityum iyon bataryalar. Elektriği üç jeneratör üretir; dururlarsa bilgisayarları ve kumandaları bataryalar çalıştırır.
+97f26r	Sırttaki kambur, motorun üstündeki kapağın bir parçasıdır. Motoru soğutan hava buradan girer.
+12iml1y	Yaklaşık 100 beygirlik pistonlu bir motor; küçük bir otomobilin motorundan güçlü değildir. Benzin yakar ve gövdenin arkasında durur.
+acjedx	Kuyruk kirişlerinin arasında, uçağı ileri iten iki pala. Palaların açısı bisiklet vitesi gibi değişebilir: kalkış için bir açı, düz uçuş için başka bir açı.
+67a9vj	Kuyruk kirişleri
+m78lz4	Kanattan arkaya uzanan ve kuyruğu taşıyan iki ince kiriş. Ortada pervaneye yer bırakırlar.
+za11qr	Ters V kuyruk
+7n23we	Birbirine yaslanan ve tepede birleşen iki yüzey. Dikey ve yatay stabilizenin işini görür, iki kirişi de birbirine bağlarlar; bu, kuyruğu sağlamlaştırır.
+68ixz7	Kuyruğun menteşeli arka kenarları. Birlikte hareket ettiklerinde burnu kaldırır ya da indirirler. Ters yönde hareket ettiklerinde burnu sola ya da sağa çevirirler.
+2ifu8i	Kuyruk kamerası
+1r9xdpa	Kuyruğun tepesinde küçük, ısıtmalı bir kamera. Bütün uçağın üzerinden ileriye bakar; böylece yerdeki ekip, uçakta oturan bir pilotun göreceğini görebilir.
+13vsv8i	Çift motorlu dron
+1aix8m0	Çift motorlu dron: Bayraktar AKINCI
+klq34v	Bayraktar AKINCI, Türkiye’de yapılan en büyük dronlardan biridir; onu Baykar üretir. İki turboprop motor onu çoğu yolcu uçağından daha yükseğe çıkarır; 13.752 metreye ulaşmıştır. Bir ekip onu yer kontrol istasyonundan, radyo ya da uydu bağlantısıyla uçurur. Silahlı kuvvetler kullanır ve silah da taşıyabilir; burada silahsız çizilmiştir.
+3qoik6	Burun radarı
+34ygh6	Burun konisinin arkasında, yüzlerce küçük anteni olan düz bir radar. Işınını, kendisi kıpırdamadan yönlendirir. İlerideki kötü havayı haber verebilir ve bulutun içinden yerin görüntüsünü çıkarabilir.
+1yd2nwm	Yukarı kıvrık kanat uçları
+kvx6b4	Kanadın uçları yukarı kıvrılır. Uçlarda oluşan hava girdabını zayıflatırlar; böylece daha az enerji boşa gider.
+1v9sn9t	Turboprop motorlar
+jm9mie	Her kanatta bir tane olmak üzere iki küçük gaz türbini; her biri bir pervaneyi döndürür. Motor başına 450, 750 ya da 850 beygirlik modelleri vardır. Biri durursa diğeri uçağı uçurmaya devam edebilir.
+1l45nsc	Pervane göbeklerinin altındaki açıklıklar. Motorların havası buradan girer.
+1q0hcpg	Her türbinin sıcak gazı, motor kaplamasının yanındaki kısa bir borudan çıkar.
+1q90k4v	Her iki yanda uçağı ileri çeken beş pala. Bilgisayarlar palaların açısını hıza göre değiştirir.
+dg7hhh	Dikey stabilizenin menteşeli arka bölümü. Burnu sola ya da sağa çevirir ve bir motor durursa uçağı düz tutar.
+dplwox	Kuyruktaki küçük kanat. Burnun kendiliğinden yukarı aşağı oynamasını önler.
+1ctr09s	Yatay stabilizenin arkasındaki menteşeli yüzeyler. Burnu kaldırmak için yukarı, indirmek için aşağı hareket ederler.
+10m82zz	Büyük dronlar
+1cbfuzz	Gövde kısa olduğunda kuyruğu taşıyan uzun, ince kirişler.
