@@ -4313,3 +4313,240 @@ kshsls	Bir şeyin ne kadar hızlı döndüğünü ya da eğildiğini hisseden se
 16st9jn	Eve dönüş
 5fqkm7	Birçok dronun radyo sinyalini kaybettiğinde ya da bataryası azaldığında kendiliğinden yaptığı şey: kalktığı yere geri uçmak.
 1g5c16h	Açısı sabit palalar
+rpqg1n	İki uçağın arası {d} km ve her saniye {v} m yaklaşıyorlar. Karşılaşmalarına ne kadar var?
+nch84n	Mesafeyi yaklaşma hızına böl.
+a6n3m	Bir hava taksisi 200 km/sa hızla seyrediyor ve 150 kW güç istiyor. {d} km için ne kadar enerji harcar?
+1ew77du	Saati bulmak için mesafeyi hıza böl, sonra güçle çarp.
+iwjon8	İçinde pilot olmadan uçmak
+1ytpyfx	İçinde pilot yok ama sorumlu biri var
+7d21oc	Hava aracı, yer istasyonu ve aralarındaki radyo bağlantısı tek bir sistem olarak çalışır. Yerdeki uzaktan pilot uçuşu izler, bazen çok uzaktan. Pilot ve işletmeci, sanki kokpitte biri oturuyormuş gibi sorumlu kalır.
+nunew3	Üç farklı şey
+addfrd	Uzaktan kumandada bir insan yön verir. Otomatik bir hava aracı, otopilot gibi, önceden yapılmış bir planı izler. Otonom olan ise beklenmedik bir şey olduğunda, örneğin yoluna bir fırtına çıktığında, ne yapacağını kendi seçebilir.
+1tq3wbn	Algıla, karar ver, uygula
+cdzojn	Uydular hava aracına nerede olduğunu söyler. Kameralar, radar ve başka sensörler çevresinde ne olduğunu gösterir. Bilgisayar bunların hepsini planla karşılaştırır ve kumandaları hareket ettirir. Sonra yeniden başlar, saniyede defalarca.
+1gq017	Başkalarını görmek
+1fftesy	Bir pilot camdan dışarı bakar ve yol verir. İçinde pilot olmayan bir hava aracına başka bir yol gerekir. Diğer hava araçlarının sinyallerini dinler, sensörleriyle onları arar ve zamanında kenara çekilir.
+7opuqd	Bağlantı koparsa
+xmfdkm	Hava aracı ne yapacağını önceden bilmelidir. Bir süre bekleyebilir, geri uçabilir ya da güvenli bir yere inebilir. Haritada geçmemesi gereken bir çizgisi de vardır. Zayıf bir batarya ya da duran bir motor için de bir plan gerekir.
+lvrzte	Güven kazanılmalıdır
+1bm9is3	Uzun, sıkıcı ya da tehlikeli işler bu araçlara çok uygundur: elektrik hatlarını kontrol etmek, harita çıkarmak, yangınları izlemek, ilaç taşımak. Bir şey ters gittiğinde ne kadar çok insan zarar görebilirse, yetkililer de o kadar çok kanıt ister.
+fbz5t7	Harita çıkarmak, elektrik hatlarını kontrol etmek ve yangınları izlemek. Bu uçuşların çoğu için özel izin gerekir.
+h5223v	Bazı ülkelerde küçük insansız hava araçlarıyla taşınan ilaçlar.
+1k8hyc7	İçinde pilot olmayan yük uçakları.
+nbqix3	Pilotun görüşü dışındaki uzun uçuşların günlük bir şey olması. Bazı ülkelerde bunun kuralları hâlâ hazırlanıyor.
+3vomuh	Yolcu dolu ve pilotsuz yolcu uçakları.
+lnu3th	Karşılaşmalarına kalan süre
+fy1km	t eşittir d bölü v bir artı v iki
+uw50a7	İki uçak birbirine doğru uçtuğunda hızları toplanır.
+r8yiwj	Ne kadar kenara çekilir
+9hhzim	s eşittir bir bölü iki çarpı a çarpı t kare
+1n2vtsg	İki kat süre dört kat mesafe verir. Bu yüzden diğer uçağı erken görmek çok işe yarar.
+hi3unt	Kenara çekilme süresi
+bksge7	t eşittir karekök içinde iki s bölü a
+3e36iu	a, ne kadar sert dönebildiği ya da tırmanabildiğidir. Yumuşak bir dönüşte yaklaşık 2 m/s² olur.
+1jl450b	Uydu üzerinden en kısa gecikme
+11oh2v	t eşittir iki h bölü c
+1no1wfh	Radyo dalgaları ışık hızıyla, saniyede 300.000 km yol alır. Uyduya çıkar ve yeniden aşağı inerler.
+1cacprt	Uçaklar arasındaki mesafe
+15jw0n	İki uçağın hızları
+11wt77i	Yana doğru mesafe
+r28vkm	Yana doğru ivme
+1nlfhxp	Uydunun yüksekliği
+1yron5f	Mühendisler kontrol edilebilen basit kuralları sever. Aynı durumda hep aynı şeyi yapan bir bilgisayarı denemek, örneklerden öğrenmiş bir bilgisayarı denemekten daha kolaydır. Bu yüzden insanları güvende tutan parçalar çoğu zaman basit tutulur. Akıllı yazılımlar ise bir fotoğrafta çatlak bir izolatörü bulmak gibi işlere yardım eder.
+1aogupr	Örnek hesap: 25 m/s hızla uçan bir dron, 60 m/s hızla gelen hafif bir uçakla burun buruna
+1wnafci	Her saniye 25 + 60 = 85 m yaklaşırlar. 2 km uzaktan görülürse geriye 2.000 ÷ 85 = 23,5 s kalır.
+s6n62o	Diğer uçağı bulmak, karar vermek ve dönmeye başlamak diyelim 5 s sürer. Geriye 18,5 s kalır.
+bd587f	2 m/s² ile 150 m kenara çekilmek √(2 × 150 ÷ 2) = 12,2 s sürer. Bu yeterlidir.
+1rf6k1g	Yalnızca 1 km uzaktan görülürse 11,8 s vardır, ilk 5 s geçince de yalnızca 6,8 s kalır. Bu çok az.
+l1hlo2	35.786 km yukarıdaki bir uydu üzerinden bir komut en az 2 × 35.786 ÷ 300.000 = 0,24 s sürer, cevap da bir o kadar. Bu yüzden hava aracı kendini kendisi dengede tutmalıdır.
+sj8p0o	İki uçak dümdüz birbirine doğru uçuyor. 150 m kenara çekilmek bir örnektir, kural değildir.
+1w7u2xw	Dronun hızı
+19dlzku	Diğer uçağın hızı
+p5p2x3	Diğer uçağı gördüğü mesafe
+20llj2	Fark etme ve karar verme süresi
+1t6xl6r	Çekilmek için kalan süre
+19tlxj2	Kenara çekildiği mesafe
+s6kpng	Bu 150 m’den fazla: yeterince yer var.
+1olzy46	Bu 150 m’den az: çok yakın. Daha uzağı görmeli ya da daha hızlı karar vermeli.
+1unespd	NASA: Algıla ve kaçın, insansız hava araçları başkalarının arasında (2018)
+y0bhq9	sensörler pilotun gözlerinin yerini alır
+12pc875	NASA: Bağlantı koptuğunda ne olur (2024)
+nwpv9y	plan hava aracında kayıtlıdır
+190qocq	EASA: izin gerektiren dron uçuşları (özel kategori)
+1gm6ivk	daha çok risk, daha çok kanıt
+uk5aim	Otomatik ile otonom arasındaki fark nedir?
+2bshz	Otonom bir hava aracı, beklenmedik bir şey olduğunda ne yapacağını seçebilir.
+1ugz4nv	Fark yoktur.
+167vlrm	Otomatik hava araçlarında bilgisayar yoktur.
+7d1me3	Otonom hava araçları hep daha büyüktür.
+k3hwbu	Otomatik bir hava aracı yalnızca kendisine verilen planı izler.
+18ht0rx	Radyo bağlantısı koparsa insansız bir hava aracı ne yapmalıdır?
+1hdvscv	Önceden yapılmış bir planı izlemelidir.
+bx3ps3	Motorunu kapatmalıdır.
+1yqwn6z	Biri onu bulana kadar tırmanmalıdır.
+16afqze	Sonsuza kadar uçmalıdır.
+8v6m2c	Bekleyebilir, geri uçabilir ya da güvenli bir yere inebilir.
+o2nps8	İnsansız bir hava aracının başkalarına yol vermesi neden zordur?
+1rb5h6y	İçinde dışarı bakabilecek kimse yoktur.
+qtflcd	Telsiz kullanması yasaktır.
+11l36j6	Hep çok yavaş uçar.
+tvtc22	Diğer hava araçları görünmezdir.
+16p8f82	Diğerlerini sinyallerinden ve kendi sensörleriyle bulmalıdır.
+i3fjvq	İçinde pilot olmayan bir uçuştan kim sorumludur?
+1wbplhk	Uzaktan pilot ve işletmeci.
+6q1zw0	Hiç kimse.
+1n7znwp	Uydu.
+gjngzo	Aşağıdaki insanlar.
+nce28h	Çok uzakta olsa bile her zaman sorumlu biri vardır.
+9ydt4k	Hangi iş insansız bir hava aracına çok uygundur?
+kgtk5j	Uzun elektrik hatlarını kontrol etmek.
+1q454v	Yemek servisi yapmak.
+1tw1ztf	Motor tamir etmek.
+1nq8b4w	Bilet satmak.
+1y0s1ap	En çok uzun, sıkıcı ya da tehlikeli işlere uygundur.
+1msmt7i	Hava taksileri
+h58lxd	Helikopter gibi yukarı
+7yjq0g	Hava taksisine pist gerekmez. Birkaç elektrikli rotor havayı aşağı iter ve onu dümdüz yukarı kaldırır. Bu, uçuşun en çok güç isteyen bölümüdür.
+1sqvhyo	Geçiş
+1plsuim	Bunda rotorlar öne eğilir. Başkalarında ek pervaneler arkadan iter. Araç hızlanır, kanadın üzerinden hava akar ve kanat ağırlığı yavaş yavaş üstlenir.
+ogny7l	Uçak gibi ileri
+1s0omwn	Artık bütün ağırlığı kanat taşır, rotorlar yalnızca ileri çeker. Bu, havada asılı durmaktan çok daha az güç ister, burada üçte birinden az.
+17uvdso	Her dakika önemli
+1b7905s	Batarya yükselmeye, uçmaya ve inmeye yetmelidir. İniş yeri kapalıysa diye bir yedek de tutmalıdır. Geriye havalimanından şehre gitmek gibi kısa yolculuklar kalır.
+m78h41	Çok motor, tek güvenli uçuş
+12ffmeg	Birkaç rotor olunca biri dursa da diğerleri devam eder. Rotorlar ayrıca helikopterdekinden daha yavaş dönebilir. Yavaş pala uçları daha az ses çıkarır, bu da evlerin üzerinde önemlidir.
+1e8hzk4	Bir hava aracından fazlası
+167487x	Hava taksisine iniş yerleri, şarj istasyonları, kalabalık gökyüzünde bir yol ve kurallar da gerekir. Çok kişiye mi yarayacak, yoksa az kişi için pahalı bir yolculuk mu olacak? Bunu henüz kimse bilmiyor.
+2swdns	Birkaç üreticinin deneme uçuşları, bazılarında içinde pilotla.
+gebsf1	Yolcu taşıma izni. Çin pilotsuz, küçük bir türü onayladı. Avrupa ve Amerika Birleşik Devletleri’ndeki yetkililer henüz hiçbirini onaylamadı.
+1uhm33i	Şehir trafiğinin olağan bir parçası olarak hava taksileri.
+1f8opvg	P h eşittir W çarpı karekök içinde W bölü iki rho A, bölü 0,65
+113g8og	A, bütün rotorların toplam alanıdır. Bu örnekte gücün yaklaşık %65’i kaldırmaya dönüşür.
+10ojxgo	Seyir gücü
+1aax5ji	P c eşittir W çarpı V bölü L bölü D çarpı eta
+1so271l	İyi bir kanat, her bir newton sürükleme için birçok newton kaldırma verir.
+ol7vds	Disk yükü
+1p407up	W bölü A
+172qk9n	Büyük rotorlar daha az güçle havada asılı durur ama daha ağırdır ve daha çok yer kaplar.
+pgl5ty	Harcanan enerji
+pbmmdz	E eşittir P çarpı t
+1reqzlx	Havada asılı geçen her dakika, seyirdeki üç dakikadan fazlası kadar enerji harcar.
+ub3ju7	Ağırlık: kütle çarpı 9,81
+1k3nog2	Havada asılı ve seyirde güç
+19bnxfq	Her tasarım bir uzlaşmadır. Eğilen rotorlar iki iş yapar ama eğilen parçalar asla sıkışmamalıdır. Kaldırmak ve itmek için ayrı pervaneler daha basittir ama kaldıranlar seyirde boş yüktür. Bazı küçük hava taksilerinin ise hiç kanadı yoktur: basittirler ama her dakika havada asılı durmak kadar enerji harcar, bu yüzden yalnızca çok kısa yolculuk yapabilirler.
+nstmpa	Örnek hesap: 2.200 kg, 2,8 m çapında altı rotor ve 150 kWh batarya
+hbpz09	Kanatla 60 m/s hızda, 11 süzülme oranı ve %75 verimle 21.600 × 60 ÷ (11 × 0,75) = 157 kW ister. Bu üçte birden azdır.
+15fbhys	İki dakika havada asılı durmak 17 kWh, 50 km seyir 36 kWh, 20 dakikalık yedek 52 kWh harcar. Toplam 105 kWh eder.
+m3n7qy	En büyük pay yedeğindir. Yedek olmasa menzil çok daha iyi görünürdü ama iniş yeri kapalı olsa çıkış yolu kalmazdı.
+yp8p8r	Helikopterdeki gibi 11 m çapında tek bir büyük rotor, yaklaşık 320 kW ile havada asılı dururdu.
+1g0habs	Bir örnek, gerçek bir hava aracı değil. İki dakika havada asılı durma, asılıyken %65, seyirde %75 verim varsayar.
+1kqyen7	İçindekilerle birlikte ağırlık
+od7lrf	Yedek
+75bvec	Yedek olarak ayrılan
+1j4jrnx	Batarya kalkışa, inişe ve yedeğe yetmiyor.
+1n6uma6	Kanadı olmasa bütün yolu asılı uçardı: yalnızca {n} km.
+1m1v3z5	NASA: Hava taksisi tasarım örnekleri (2021)
+s7z390	birkaç tasarımın disk yükü, gücü ve sesi
+9b6145	Hava taksisi en çok gücü ne zaman ister?
+1ipmvtt	Havada asılı dururken ve dik tırmanırken.
+cc880d	Seyirde.
+xw8jfg	Park hâlindeyken.
+wha72a	Süzülürken.
+1s3x43b	O sırada rotorlar bütün ağırlığı kanadın yardımı olmadan taşır.
+12pifwh	Bu hava taksisinin neden kanadı var?
+oaqoo	Ağırlığı çok daha az güçle taşır.
+10f2gft	Bagaj koymak için.
+1jkuuky	Uçağa benzemek için.
+kvnxq1	Suya inmek için.
+1jrru9z	Seyirde, havada asılı durmak için gereken gücün üçte birinden azını ister.
+1rzwauk	Hava taksisi yolculukları neden kısadır?
+13v916x	Batarya bir yedek de tutmalıdır.
+7ueczv	Koltuklar çok serttir.
+18uzyga	Köşeleri dönemez.
+1smlkkz	Rotorlar yorulur.
+1bd20dl	Örneğimizde gereken enerjinin en büyük payı yedeğindir.
+1t68ia8	Çok rotorlu olmanın bir yararı nedir?
+9jvbjb	Biri dursa da diğerleri devam eder.
+10srmch	Güç istemezler.
+cy5sgx	Hiç ses çıkarmazlar.
+hvas4p	Bataryanın yerini alırlar.
+p80qyp	Bozulan tek bir motor uçuşu bitirmemelidir.
+dzswpo	Hava taksisi nasıl daha sessiz yapılabilir?
+1c9m6xn	Daha yavaş pala uçlarıyla.
+kupte1	Daha küçük, daha hızlı rotorlarla.
+10fste0	Sesi daha açık bir telsizle.
+1q8mjjc	Daha alçaktan uçarak.
+1husjpu	Sesin çoğunu hızlı pala uçları çıkarır.
+1v5ktko	İnsansız hava aracı
+qkj8z0	Radyo bağlantısı
+1h1bgom	Yer istasyonu
+5cywth	Uzaktan pilot
+1ey5qzm	Uzaktan kumanda
+r122ro	Otomatik
+1fo7d49	Otonom
+m9epi9	Bir insan yön verir
+10cbj8g	Bir planı izler
+v0rc4e	Yeni bir yol bulur
+1w8a1ob	Uydular
+1s6dmy6	Kamera
+uxjsjd	Algıla
+1ovznep	Karar ver
+13woxt7	Uygula
+v7mhol	Bakar ve dinler
+1qaxieu	Kenara çekilir
+3zdatl	Bu alan boş kalır
+n0mxf2	Ev
+phmdo9	Bağlantı koptu
+7s07fq	Bekler
+1294gs8	Geri uçar
+1f2kdi0	Güvenli iniş yeri
+eeiad5	Bu çizgi geçilmez
+prbui1	Elektrik hatları
+f33jpi	Haritalar
+1b7br85	Yangın izleme
+169xnp9	İlaç
+3ayte6	Gereken kanıt
+1318bg3	Yakında neredeyse kimse yok
+1gfcnxm	Yakında birkaç kişi
+sj4tt	Yakında çok kişi
+1wvt1bz	Rotorlar kaldırır
+92j54r	Pist gerekmez
+dfrz0y	En çok güç
+1o6zpzw	Rotorlar eğilir
+cb1z7m	Rotorların taşıdığı
+1byqakk	Kanadın taşıdığı
+14juosy	Daha az güç
+9lhw1d	Kanat taşır
+11rxli7	Üçte birden az
+iyirol	Havalimanından şehre 50 km
+1kzxxtj	Kalkış ve iniş
+1gvs18a	Artan
+s4bpg6	Bir rotor durur
+3ky32u	Diğerleri daha çok çalışır
+1rhg2m1	Hızlı uçlar: gürültülü
+asqhvb	Yavaş uçlar: daha sessiz
+26sf08	Gökyüzünde bir yol
+1pmov2x	Şarj
+gu2mvj	İniş yeri
+c9ynb9	Çok kişi için mi, az kişi için mi?
+fk3art	İnsansız hava aracı sistemi
+yjwf3x	İçinde pilot olmayan bir hava aracı, yer istasyonu ve aralarındaki bağlantının tümü. İngilizce kısaltması UAS’tır.
+13b2lyx	İçinde pilot olmayan bir hava aracından sorumlu olan, yerdeki kişi.
+31lgjp	Beklenmedik bir şey olduğunda ne yapacağını kendi seçebilen. Otomatik bir sistem yalnızca kendisine verilen planı izler.
+1v288qe	Algıla ve kaçın
+1piee79	İçinde pilot olmayan bir hava aracının başkalarını bulup yollarından çekilme yöntemi. Dışarı bakan pilotun yerini alır.
+xc9v05	Bağlantı kaybı
+1fya3mj	Yer ile insansız hava aracı arasındaki radyo bağlantısının kopması. Hava aracı o zaman önceden yapılmış bir planı izler.
+1oszzc3	Sanal çit
+172pmwq	Haritada, hava aracının bilgisayarında kayıtlı olan ve geçmemesi gereken bir çizgi.
+h5fp8h	eVTOL
+u4sdkg	Dümdüz yukarı kalkıp dümdüz aşağı inen elektrikli bir hava aracı. Hava taksileri bu türdendir.
+1rziz9e	Geçiş uçuşu
+165s18m	Rotorlarla havada asılı durmaktan kanatla uçmaya geçiş ve geri dönüş.
+1hjz3bm	Dikey havalimanı
+1o4v3yy	Dümdüz yukarı kalkıp inen hava araçları için, şarj istasyonları ve bekleme yeri olan bir iniş yeri.
+1he1wql	Bir hava aracının ağırlığının, rotorlarının taradığı alana bölümü. Düşükse havada asılı durmak daha az güç ister.
+ahxjqn	Dağıtılmış tahrik
+1dqg2g1	Bir ya da iki büyük motor yerine hava aracına dağıtılmış birçok küçük motor.
+1xq4m0i	Altı rotor 6 × π × 1,4² = 37 m² alan tarar. Havada asılı durmak yaklaşık 512 kW ister.
+3f08gw	Kanadı olmasa bütün yolu havada asılı uçması gerekirdi ve batarya yedeğe bile yetmezdi.

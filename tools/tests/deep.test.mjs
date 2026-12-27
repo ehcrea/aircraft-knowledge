@@ -286,11 +286,25 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   near(PHYS.hoverp(1.4, 0.48, 4, 0.5).p / r.p, 0.5, 1e-9, 'rotors twice as wide'); near(Math.tan(20 * Math.PI / 180), 0.364, 0.001, 'pull at 20°');
   const s0 = calc('drone'); has(s0.rows[0][1], '3.4 N', 'drone calculator thrust'); has(s0.rows[2][1], '153 W', 'drone calculator power'); has(s0.rows[3][1], '23 min', 'drone calculator time'); has(s0.say, '76', 'drone calculator bigger rotors'); }
 
+// Without a pilot on board: 25 m/s and 60 m/s head on
+{ const r = PHYS.avoid(25, 60, 2000, 5, 2);
+  near(r.t, 23.5, 0.05, 'seconds until they meet'); near(r.left, 18.5, 0.05, 'seconds left to move'); assert.ok(r.s > 150, 'enough room from 2 km'); near(Math.sqrt(2 * 150 / 2), 12.2, 0.05, 'seconds for 150 m aside'); near(2 * 35786 / 300000, 0.24, 0.002, 'delay through a satellite');
+  const q = PHYS.avoid(25, 60, 1000, 5, 2); near(q.t, 11.8, 0.05, 'seconds from 1 km'); near(q.left, 6.8, 0.05, 'seconds left from 1 km'); assert.ok(q.s < 150, 'too close from 1 km'); near(PHYS.avoid(60, 120, 500, 20, 2).s, 0, 1e-9, 'no time left at all'); n += 2;
+  const s0 = calc('autonomy'); has(s0.rows[0][1], '23.5 s', 'avoid calculator time'); has(s0.rows[1][1], '18.5 s', 'avoid calculator time left'); has(s0.say, 'enough', 'avoid calculator words'); }
+
+// Air taxi: 2,200 kg, six rotors 2.8 m across, 150 kWh
+{ const A = 6 * Math.PI * 1.4 ** 2, r = PHYS.taxi(2200, A, 60, 11, 150, 2, 20);
+  near(A, 37, 0.1, 'area of the rotors'); near(r.ph / 1000, 513, 1, 'power to hover'); near(r.pc / 1000, 157, 0.5, 'power in cruise'); assert.ok(r.pc < r.ph / 3, 'under a third'); n++;
+  near(r.eh, 17, 0.2, 'energy for hovering'); near(r.pc / 1000 * 50000 / 60 / 3600, 36, 0.5, 'energy for 50 km'); near(r.er, 52, 0.5, 'reserve'); near(PHYS.taxi(2200, Math.PI * 5.5 ** 2, 60, 11, 150, 2, 20).ph / 1000, 320, 1, 'one large rotor');
+  assert.equal(PHYS.taxi(4000, 8, 60, 4, 30, 2, 45).d, 0, 'never a negative distance'); n++;
+  const s0 = calc('airtaxi'); has(s0.rows[0][1], '512 kW', 'air taxi calculator hover'); has(s0.rows[1][1], '157 kW', 'air taxi calculator cruise'); has(s0.rows[3][1], '111 km', 'air taxi calculator range'); }
+
 // Every lesson with a Go deeper panel has what the panel needs
 LS.filter((l) => l.deep).forEach((l) => {
   const D = l.deep; n++;
   assert.ok(D.eqs.length && D.sym.length && D.ex.length && D.src.length && D.calc.inputs.length, l.id + ': incomplete panel');
-  D.calc.inputs.forEach((i) => { n++; assert.ok(i.min <= i.val && i.val <= i.max, `${l.id}.${i.k}: start value out of range`); });
+  D.calc.inputs.forEach((i) => { n++; assert.ok(i.min <= i.val && i.val <= i.max, `${l.id}.${i.k}: start value out of range`);
+    if (i.unit && i.unit !== 'x' && i.unit !== 'list' && i.unit !== 'ld') { n++; assert.match(U.unit(i.unit, i.val, i), /[^\d.,\s−-]/, `${l.id}.${i.k}: the slider shows no unit`); } });
   D.src.forEach((c) => { if (c[1]) { n++; assert.match(c[1], /^https:\/\//, l.id + ': source link'); } });
 });
 
@@ -325,6 +339,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('glider', 'glide', { h: 900, e: 40 }), '36 km', 'glide from 900 m at 40 to 1');
   has(right('atc', 'Aircraft', { d: 4 }), '120 s', 'time between landings');
   has(right('prop', 'propeller', { d: 1.5 }), '216 km/h', 'speed from metres per turn');
+  assert.equal(right('autonomy', 'meet', { d: 2, v: 80 }), '25 s', 'seconds until two aircraft meet'); assert.equal(right('airtaxi', 'energy', { d: 40 }), '30 kWh', 'energy for 40 km');
   has(right('energy', 'hydrogen', { m: 1 }), '14.1 m³', 'space for a tonne of hydrogen'); assert.equal(right('drone', 'rotors', { m: 1200 }), '300 g', 'weight on each rotor');
   assert.equal(right('backup', 'piston', { k: 3 }), '9 times', 'force and width of a piston');
   assert.equal(right('signs', 'other end', { n: 7 }), '25', 'other end of runway 07'); assert.equal(right('signs', 'yellow', { d: 2400 }), '1,800 m', 'start of the yellow edge lights');

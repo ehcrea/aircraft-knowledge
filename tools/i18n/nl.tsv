@@ -4313,3 +4313,240 @@ kshsls	Een sensor die voelt hoe snel iets draait of kantelt. Oudere hebben een d
 16st9jn	Terug naar huis
 5fqkm7	Wat veel drones vanzelf doen als ze het radiosignaal verliezen of de accu bijna leeg is: ze vliegen terug naar waar ze zijn opgestegen.
 1g5c16h	Vaste bladhoek
+rpqg1n	Twee vliegtuigen zijn {d} km van elkaar en komen elke seconde {v} m dichterbij. Hoelang duurt het tot ze elkaar tegenkomen?
+nch84n	Deel de afstand door de snelheid waarmee ze dichterbij komen.
+a6n3m	Een luchttaxi vliegt 200 km/u en heeft 150 kW nodig. Hoeveel energie gebruikt hij voor {d} km?
+1ew77du	Deel de afstand door de snelheid, dan heb je de uren. Vermenigvuldig die met het vermogen.
+iwjon8	Vliegen zonder piloot aan boord
+1ytpyfx	Geen piloot aan boord, wel iemand die de leiding heeft
+7d21oc	Het vliegtuig, het grondstation en de radioverbinding ertussen werken als één systeem. Op de grond bewaakt een piloot op afstand de vlucht, soms van heel ver weg. De piloot en de exploitant blijven verantwoordelijk, net alsof er iemand in de cockpit zat.
+nunew3	Drie verschillende dingen
+addfrd	Bij afstandsbediening stuurt een mens. Een automatisch vliegtuig volgt een plan dat vooraf is gemaakt, zoals een automatische piloot. Een autonoom vliegtuig kan zelf kiezen wat het doet als er iets onverwachts gebeurt, zoals een onweersbui op zijn weg.
+1tq3wbn	Waarnemen, beslissen, doen
+cdzojn	Satellieten vertellen het vliegtuig waar het is. Camera’s, radar en andere sensoren vertellen wat er om hem heen is. De computer vergelijkt dat alles met het plan en beweegt de stuurvlakken. Dan begint hij opnieuw, vele keren per seconde.
+1gq017	Anderen zien
+1fftesy	Een piloot kijkt uit het raam en geeft voorrang. Een vliegtuig zonder piloot aan boord heeft een andere manier nodig. Het luistert naar de signalen van andere vliegtuigen, zoekt ze met zijn sensoren en wijkt op tijd uit.
+7opuqd	Als de verbinding wegvalt
+xmfdkm	Het vliegtuig moet vooraf weten wat het moet doen. Het kan een tijdje wachten, terugvliegen of op een veilige plek landen. Er is ook een lijn op de kaart waar het niet overheen mag. Voor een bijna lege accu of een kapotte motor is ook een plan nodig.
+lvrzte	Vertrouwen moet je verdienen
+1bm9is3	Lang, saai of gevaarlijk werk past goed bij deze vliegtuigen: hoogspanningslijnen controleren, kaarten maken, branden in de gaten houden, medicijnen brengen. Hoe meer mensen gewond kunnen raken als er iets misgaat, hoe meer bewijs de autoriteiten vragen.
+fbz5t7	Kaarten maken, hoogspanningslijnen controleren en branden in de gaten houden. Voor veel van deze vluchten is een speciale vergunning nodig.
+h5223v	Medicijnen die in sommige landen door kleine onbemande vliegtuigen worden gebracht.
+1k8hyc7	Vrachtvliegtuigen zonder piloot aan boord.
+nbqix3	Lange vluchten buiten het zicht van de piloot als iets gewoons. In verschillende landen worden de regels daarvoor nog gemaakt.
+3vomuh	Verkeersvliegtuigen vol passagiers en zonder piloot.
+lnu3th	Tijd tot ze elkaar tegenkomen
+fy1km	t is d gedeeld door v een plus v twee
+uw50a7	Als twee vliegtuigen naar elkaar toe vliegen, tel je hun snelheden op.
+r8yiwj	Hoe ver het uitwijkt
+9hhzim	s is een half keer a keer t kwadraat
+1n2vtsg	Twee keer zoveel tijd geeft vier keer zoveel afstand. Het helpt dus veel om het andere vliegtuig vroeg te zien.
+hi3unt	Tijd om uit te wijken
+bksge7	t is de wortel uit twee s gedeeld door a
+3e36iu	a is hoe scherp het kan draaien of klimmen. Bij een rustige bocht is dat ongeveer 2 m/s².
+1jl450b	Kortste vertraging via een satelliet
+11oh2v	t is twee h gedeeld door c
+1no1wfh	Radiogolven gaan met de snelheid van het licht, 300.000 km per seconde. Ze gaan omhoog naar de satelliet en weer omlaag.
+1cacprt	Afstand tussen de vliegtuigen
+15jw0n	Snelheden van de twee vliegtuigen
+11wt77i	Afstand opzij
+r28vkm	Versnelling opzij
+1nlfhxp	Hoogte van de satelliet
+1yron5f	Ingenieurs houden van eenvoudige regels die je kunt controleren. Een computer die in dezelfde situatie altijd hetzelfde doet, is makkelijker te testen dan een computer die van voorbeelden heeft geleerd. Daarom blijven de delen die mensen veilig houden vaak eenvoudig. Slimme software helpt bij dingen als het vinden van een gebarsten isolator op een foto.
+1aogupr	Rekenvoorbeeld: een drone met 25 m/s komt een licht vliegtuig met 60 m/s recht tegemoet
+1wnafci	Ze komen elke seconde 25 + 60 = 85 m dichter bij elkaar. Van 2 km afstand gezien blijft er 2.000 ÷ 85 = 23,5 s over.
+s6n62o	Het andere vliegtuig vinden, beslissen en beginnen te draaien duurt bijvoorbeeld 5 s. Dan blijft er 18,5 s over.
+bd587f	150 m opzij gaan met 2 m/s² duurt √(2 × 150 ÷ 2) = 12,2 s. Dat is genoeg.
+1rf6k1g	Van maar 1 km afstand gezien is er 11,8 s, en na de eerste 5 s nog maar 6,8 s. Dat is te weinig.
+l1hlo2	Via een satelliet op 35.786 km hoogte duurt een opdracht minstens 2 × 35.786 ÷ 300.000 = 0,24 s, en het antwoord nog eens zo lang. Het vliegtuig moet zichzelf dus stabiel houden.
+sj8p0o	Twee vliegtuigen vliegen recht op elkaar af. De 150 m opzij is een voorbeeld, geen regel.
+1w7u2xw	Snelheid van de drone
+19dlzku	Snelheid van het andere vliegtuig
+p5p2x3	Het ziet het andere vliegtuig vanaf
+20llj2	Tijd om te merken en te beslissen
+1t6xl6r	Tijd over om uit te wijken
+19tlxj2	Het wijkt uit over
+s6kpng	Dat is meer dan 150 m: genoeg ruimte.
+1olzy46	Dat is minder dan 150 m: te dichtbij. Het moet verder kijken of sneller beslissen.
+1unespd	NASA: Detect and avoid, onbemande vliegtuigen tussen andere (2018)
+y0bhq9	sensoren vervangen de ogen van de piloot
+12pc875	NASA: Wat er gebeurt als de verbinding wegvalt (2024)
+nwpv9y	het plan zit in het vliegtuig opgeslagen
+190qocq	EASA: dronevluchten waarvoor een vergunning nodig is (specifieke categorie)
+1gm6ivk	meer risico, meer bewijs
+uk5aim	Wat is het verschil tussen automatisch en autonoom?
+2bshz	Een autonoom vliegtuig kan kiezen wat het doet als er iets onverwachts gebeurt.
+1ugz4nv	Er is geen verschil.
+167vlrm	Automatische vliegtuigen hebben geen computer.
+7d1me3	Autonome vliegtuigen zijn altijd groter.
+k3hwbu	Een automatisch vliegtuig volgt alleen het plan dat het kreeg.
+18ht0rx	Wat moet een onbemand vliegtuig doen als de radioverbinding wegvalt?
+1hdvscv	Een plan volgen dat vooraf is gemaakt.
+bx3ps3	Zijn motor uitzetten.
+1yqwn6z	Klimmen tot iemand het vindt.
+16afqze	Voor altijd doorvliegen.
+8v6m2c	Het kan wachten, terugvliegen of op een veilige plek landen.
+o2nps8	Waarom is voorrang geven moeilijk voor een onbemand vliegtuig?
+1rb5h6y	Er is niemand aan boord die naar buiten kan kijken.
+qtflcd	Het mag geen radio gebruiken.
+11l36j6	Het vliegt altijd te langzaam.
+tvtc22	Andere vliegtuigen zijn onzichtbaar.
+16p8f82	Het moet de anderen vinden door hun signalen en met zijn eigen sensoren.
+i3fjvq	Wie is verantwoordelijk voor een vlucht zonder piloot aan boord?
+1wbplhk	De piloot op afstand en de exploitant.
+6q1zw0	Niemand.
+1n7znwp	De satelliet.
+gjngzo	De mensen beneden.
+nce28h	Er is altijd iemand die de leiding heeft, ook als die ver weg is.
+9ydt4k	Welk werk past goed bij een onbemand vliegtuig?
+kgtk5j	Lange hoogspanningslijnen controleren.
+1q454v	Maaltijden serveren.
+1tw1ztf	Motoren repareren.
+1nq8b4w	Tickets verkopen.
+1y0s1ap	Lang, saai of gevaarlijk werk past er het best bij.
+1msmt7i	Luchttaxi’s
+h58lxd	Omhoog als een helikopter
+7yjq0g	Een luchttaxi heeft geen startbaan nodig. Verschillende elektrische rotoren duwen lucht omlaag en tillen hem recht omhoog. Dat kost meer vermogen dan elk ander deel van de vlucht.
+1sqvhyo	Overschakelen
+1plsuim	Bij deze kantelen de rotoren naar voren. Bij andere duwen extra propellers van achteren. De luchttaxi gaat sneller, lucht stroomt over de vleugel, en de vleugel neemt het gewicht beetje bij beetje over.
+ogny7l	Vooruit als een vliegtuig
+1s0omwn	Nu draagt de vleugel het hele gewicht en trekken de rotoren alleen vooruit. Dat kost veel minder vermogen dan stil hangen, hier minder dan een derde.
+17uvdso	Elke minuut telt
+1b7905s	De accu moet genoeg zijn om op te stijgen, te vliegen en te landen. Er moet ook een reserve blijven voor als de landingsplaats dicht is. Zo blijven er korte ritten over, zoals van een vliegveld naar de stad.
+m78h41	Veel motoren, één veilige vlucht
+12ffmeg	Met meer rotoren kan er één stoppen terwijl de andere doorgaan. De rotoren kunnen ook langzamer draaien dan bij een helikopter. Langzame bladpunten maken minder geluid, en dat is belangrijk boven huizen.
+1e8hzk4	Meer dan een vliegtuig
+167487x	Een luchttaxi heeft ook landingsplaatsen, laders, een weg door een drukke lucht en regels nodig. Wordt hij nuttig voor veel mensen, of alleen een dure rit voor een paar? Niemand weet het nog.
+2swdns	Testvluchten van verschillende makers, soms met een piloot aan boord.
+gebsf1	Toestemming om passagiers te vervoeren. China heeft één klein type zonder piloot goedgekeurd. De autoriteiten in Europa en de Verenigde Staten hebben er nog geen goedgekeurd.
+1uhm33i	Luchttaxi’s als gewoon deel van het stadsverkeer.
+1f8opvg	P h is W keer de wortel uit W gedeeld door twee rho A, gedeeld door 0,65
+113g8og	A is de oppervlakte van alle rotoren samen. In dit voorbeeld wordt ongeveer 65% van het vermogen lift.
+10ojxgo	Vermogen in kruisvlucht
+1aax5ji	P c is W keer V gedeeld door L over D keer eta
+1so271l	Een goede vleugel geeft vele newtons lift voor elke newton weerstand.
+ol7vds	Schijfbelasting
+1p407up	W gedeeld door A
+172qk9n	Grote rotoren hebben minder vermogen nodig om stil te hangen, maar ze zijn zwaarder en nemen meer ruimte in.
+pgl5ty	Gebruikte energie
+pbmmdz	E is P keer t
+1reqzlx	Elke minuut stil hangen kost net zoveel energie als ruim drie minuten kruisvlucht.
+ub3ju7	Gewicht: massa keer 9,81
+1k3nog2	Vermogen om stil te hangen en in kruisvlucht
+19bnxfq	Elk ontwerp is een compromis. Kantelende rotoren doen twee dingen, maar de kantelende delen mogen nooit vastlopen. Aparte propellers om te tillen en te duwen zijn eenvoudiger, maar die om te tillen zijn in kruisvlucht dood gewicht. En sommige kleine luchttaxi’s hebben helemaal geen vleugel: ze zijn eenvoudig, maar elke minuut kost evenveel als stil hangen, dus ze kunnen alleen heel korte ritten maken.
+nstmpa	Rekenvoorbeeld: 2.200 kg, zes rotoren van 2,8 m en een accu van 150 kWh
+hbpz09	Met 60 m/s op de vleugel, een glijgetal van 11 en een rendement van 75% is 21.600 × 60 ÷ (11 × 0,75) = 157 kW nodig. Dat is minder dan een derde.
+15fbhys	Twee minuten stil hangen kost 17 kWh, 50 km kruisvlucht 36 kWh en een reserve van 20 minuten 52 kWh. Samen is dat 105 kWh.
+m3n7qy	De reserve is het grootste deel. Zonder reserve zou het bereik veel mooier lijken, maar dan was er geen uitweg als de landingsplaats dicht was.
+yp8p8r	Eén grote rotor van 11 m, zoals bij een helikopter, zou met ongeveer 320 kW stil hangen.
+1g0habs	Een voorbeeld, geen echt vliegtuig. Het rekent met twee minuten stil hangen, een rendement van 65% bij stil hangen en 75% in kruisvlucht.
+1kqyen7	Gewicht met mensen aan boord
+od7lrf	Reserve
+75bvec	Als reserve bewaard
+1j4jrnx	De accu is niet genoeg voor opstijgen, landen en de reserve.
+1n6uma6	Zonder vleugel zou hij de hele weg op zijn rotoren hangen: maar {n} km.
+1m1v3z5	NASA: Voorbeeldontwerpen voor luchttaxi’s (2021)
+s7z390	schijfbelasting, vermogen en geluid van verschillende ontwerpen
+9b6145	Wanneer heeft een luchttaxi het meeste vermogen nodig?
+1ipmvtt	Als hij stil hangt en recht omhoog klimt.
+cc880d	In kruisvlucht.
+xw8jfg	Als hij geparkeerd staat.
+wha72a	Als hij glijdt.
+1s3x43b	De rotoren dragen dan het hele gewicht zonder hulp van de vleugel.
+12pifwh	Waarom heeft deze luchttaxi eigenlijk een vleugel?
+oaqoo	Die draagt het gewicht met veel minder vermogen.
+10f2gft	Om bagage in te bewaren.
+1jkuuky	Om op een vliegtuig te lijken.
+kvnxq1	Om op water te landen.
+1jrru9z	In kruisvlucht heeft hij minder dan een derde nodig van het vermogen om stil te hangen.
+1rzwauk	Waarom zijn ritten met een luchttaxi kort?
+13v916x	De accu moet ook een reserve houden.
+7ueczv	De stoelen zijn te hard.
+18uzyga	Hij kan geen bochten maken.
+1smlkkz	De rotoren worden moe.
+1bd20dl	In ons voorbeeld is de reserve het grootste deel van de energie die hij nodig heeft.
+1t68ia8	Wat is een voordeel van veel rotoren?
+9jvbjb	Als er één stopt, gaan de andere door.
+10srmch	Ze hebben geen vermogen nodig.
+cy5sgx	Ze maken helemaal geen geluid.
+hvas4p	Ze vervangen de accu.
+p80qyp	Eén kapotte motor mag de vlucht niet beëindigen.
+dzswpo	Hoe kun je een luchttaxi stiller maken?
+1c9m6xn	Met langzamere bladpunten.
+kupte1	Met kleinere, snellere rotoren.
+10fste0	Met een hardere radio.
+1q8mjjc	Door lager te vliegen.
+1husjpu	Snelle bladpunten maken het meeste geluid.
+1v5ktko	Onbemand vliegtuig
+qkj8z0	Radioverbinding
+1h1bgom	Grondstation
+5cywth	Piloot op afstand
+1ey5qzm	Afstandsbediening
+r122ro	Automatisch
+1fo7d49	Autonoom
+m9epi9	Een mens stuurt
+10cbj8g	Het volgt een plan
+v0rc4e	Het vindt een nieuwe weg
+1w8a1ob	Satellieten
+1s6dmy6	Camera
+uxjsjd	Waarnemen
+1ovznep	Beslissen
+13woxt7	Doen
+v7mhol	Het kijkt en luistert
+1qaxieu	Het wijkt uit
+3zdatl	Deze ruimte blijft vrij
+n0mxf2	Thuis
+phmdo9	Verbinding weg
+7s07fq	Het wacht
+1294gs8	Het vliegt terug
+1f2kdi0	Veilige landingsplek
+eeiad5	Nooit over deze lijn
+prbui1	Stroomkabels
+f33jpi	Kaarten
+1b7br85	Branden bewaken
+169xnp9	Medicijnen
+3ayte6	Bewijs dat nodig is
+1318bg3	Bijna niemand dichtbij
+1gfcnxm	Een paar mensen dichtbij
+sj4tt	Veel mensen dichtbij
+1wvt1bz	De rotoren tillen
+92j54r	Geen startbaan nodig
+dfrz0y	Het meeste
+1o6zpzw	De rotoren kantelen
+cb1z7m	Gedragen door de rotoren
+1byqakk	Gedragen door de vleugel
+14juosy	Minder nodig
+9lhw1d	De vleugel draagt
+11rxli7	Onder een derde
+iyirol	50 km van vliegveld naar stad
+1kzxxtj	Op en neer
+1gvs18a	Over
+s4bpg6	Eén rotor stopt
+3ky32u	De andere werken harder
+1rhg2m1	Snelle punten: luid
+asqhvb	Langzame punten: stiller
+26sf08	Een weg door de lucht
+1pmov2x	Lader
+gu2mvj	Landingsplaats
+c9ynb9	Voor velen of voor een paar?
+fk3art	Onbemand luchtvaartuigsysteem
+yjwf3x	Een vliegtuig zonder piloot aan boord, samen met het grondstation en de verbinding ertussen. Vaak afgekort tot UAS.
+13b2lyx	De persoon op de grond die de leiding heeft over een vliegtuig zonder piloot aan boord.
+31lgjp	In staat om zelf te kiezen wat te doen als er iets onverwachts gebeurt. Een automatisch systeem volgt alleen het plan dat het kreeg.
+1v288qe	Waarnemen en uitwijken
+1piee79	De manier waarop een vliegtuig zonder piloot aan boord anderen vindt en uitwijkt. Het vervangt de piloot die naar buiten kijkt.
+xc9v05	Verbroken verbinding
+1fya3mj	Als de radioverbinding tussen de grond en een onbemand vliegtuig wegvalt. Het vliegtuig volgt dan een plan dat vooraf is gemaakt.
+1oszzc3	Geofence
+172pmwq	Een lijn op de kaart, opgeslagen in de computer van het vliegtuig, waar het niet overheen mag.
+h5fp8h	eVTOL
+u4sdkg	Een elektrisch vliegtuig dat recht omhoog opstijgt en recht omlaag landt. Luchttaxi’s zijn van deze soort.
+1rziz9e	Transitie
+165s18m	De overgang van hangen aan de rotoren naar vliegen op de vleugel, en weer terug.
+1hjz3bm	Vertiport
+1o4v3yy	Een landingsplaats voor vliegtuigen die recht omhoog en omlaag gaan, met laders en een plek om te wachten.
+1he1wql	Het gewicht van een vliegtuig gedeeld door de oppervlakte die de rotoren beslaan. Bij een laag getal kost stil hangen minder vermogen.
+ahxjqn	Verdeelde aandrijving
+1dqg2g1	Veel kleine motoren verspreid over het vliegtuig in plaats van een of twee grote.
+1xq4m0i	De zes rotoren beslaan 6 × π × 1,4² = 37 m². Stil hangen kost ongeveer 512 kW.
+3f08gw	Zonder vleugel zou hij de hele weg moeten hangen, en de accu zou niet eens genoeg zijn voor de reserve.
