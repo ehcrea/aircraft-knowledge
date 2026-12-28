@@ -4751,3 +4751,207 @@ dplwox	Kuyruktaki küçük kanat. Burnun kendiliğinden yukarı aşağı oynamas
 1ctr09s	Yatay stabilizenin arkasındaki menteşeli yüzeyler. Burnu kaldırmak için yukarı, indirmek için aşağı hareket ederler.
 10m82zz	Büyük dronlar
 1cbfuzz	Gövde kısa olduğunda kuyruğu taşıyan uzun, ince kirişler.
+u6zol2	Bir balonun içindeki sıcak hava, her metreküpte dışarıdaki havadan 0,3 kg daha hafif. {v} m³’lük bir balon ne kadar kaldırabilir?
+bcnmk1	Hacmi, bir metreküp için olan farkla çarp. Balonun kendisi de kaldırdığı ağırlığa dahildir.
+1hchtug	Bir uçak yerde {d} metreyi {s} saniyede alıyor. Ortalama hızı ne kadar?
+1i41rbh	Mesafeyi süreye böl.
+80dlmf	Havadan hafif
+zyd8e3	Bir balon neden yükselir?
+mmvfsf	Sıcak hava genleşir, bu yüzden aynı hacme daha az hava sığar. Balon, içindeki sıcak havayla birlikte, kenara ittiği serin havadan daha hafiftir. Suyun bir mantarı kaldırması gibi, serin hava da balonu kaldırır.
+ng6koh	Paris, 1783
+1x3bvga	21 Kasım 1783’te iki kişi, Pilâtre de Rozier ve Marki d’Arlandes, Montgolfier kardeşlerin yaptığı bir balonla Paris’in üzerinde uçtu. Bir ateş havayı sıcak tutuyordu. Yaklaşık 25 dakika sonra sağ salim indiler.
+1a1tu8	Motorlu balonlar
+1kaqvp6	Bir balon ancak rüzgârın götürdüğü yere gider. 1900 dolaylarında büyük hava gemileri kendi yolunu seçebiliyordu. Uzun bir biçimleri, hafif bir gazları, pervaneleri ve bir dümenleri vardı. Hidrojen iyi kaldırır ama kolay yanar. Bugün hava gemileri yanmayan helyumu kullanır.
+15zqyet	Modern bir balonda pilot bir gaz brülörünü yakar. Hava ısınır ve balon yükselir. Alçalmak için pilot bekler ya da tepedeki bir kapağı açar. Balon yavaş tepki verir, bu yüzden pilot önceden düşünmelidir.
+182nxgy	Rüzgârla gitmek
+1xo9v8p	Bir sıcak hava balonu yönlendirilemez. Ama rüzgâr farklı yüksekliklerde çoğu zaman farklı yönlere eser. Bu yüzden pilot, doğru yöne giden bir rüzgâr bulmak için yükselir ya da alçalır.
+16xg8go	Hâlâ uçuyorlar
+1ihiju9	Bugün balonlar insanları keyif için, çoğu zaman gün doğarken, hava serin ve sakinken taşır. Başka balonlar, havayı ölçmek için aletleri bulutların çok üstüne çıkarır. Fikir 1783’tekiyle aynıdır.
+1xq6f94	Havanın yoğunluğu
+1tx8b35	ro eşittir p bölü R T
+xkbwr5	Aynı basınçtaki sıcak hava daha az yoğundur. T, mutlak sıfırdan, yani −273 °C’den başlayarak sayılır.
+pbine8	Bir balonun kaldırabileceği kütle
+4pyego	m eşittir parantez içinde ro dış eksi ro iç, çarpı V
+p2f0mg	Bu her şeye yetmelidir: kubbe, sepet, gaz tüpleri ve insanlar.
+6kocd0	Havanın gaz sabiti: 287
+e962he	Sıcaklık: °C artı 273,15
+1mjyvi0	Balonun hacmi
+13b0kfh	Balonun altı açıktır, bu yüzden içerideki ve dışarıdaki basınç neredeyse aynıdır. Farkı yalnızca sıcaklık yaratır. Yukarıda hava daha seyrektir ve aynı balon daha az kaldırır. Gaz balonu ise kapalıdır: gazı yükseldikçe genleşir, bu yüzden ona yer bırakılmalıdır.
+19guqs8	Çözümlü örnek: deniz seviyesine yakın, 10 °C’de 2.200 m³’lük bir balon
+1jxr3x8	Dışarıdaki serin havanın her metreküpü 101.325 ÷ (287 × 283) = 1,25 kg gelir.
+krncy7	İçeride, 100 °C’de, 101.325 ÷ (287 × 373) = 0,95 kg’dır.
+gbmw87	Aradaki 0,30 kg’lık fark, 2.200 m³ ile çarpılınca toplam yaklaşık 660 kg kaldırır.
+15rx9is	İçerisi 80 °C ise bu yalnızca yaklaşık 540 kg olur.
+pv9uut	Helyumun her metreküpü yaklaşık 1,07 kg kaldırır; bu, buradaki sıcak havanın üç katından fazladır.
+16bjrva	Deniz seviyesine yakın, kuru havada. Kaldırılan kütleye balonun kendisi de dahildir.
+1fd6zze	Dışarıdaki sıcaklık
+n2y7i7	İçerideki sıcaklık
+czn9o4	Dışarıdaki hava
+1hr70xp	İçerideki hava
+1jrummt	Kaldırabileceği kütle
+1dn9edx	İçerideki hava dışarıdakinden daha sıcak değil, bu yüzden balon yerde kalır.
+fxfb79	Aynı balon helyumla dolu olsaydı {n} kg kaldırırdı.
+1igtzow	Hong Kong PolyU Virtual Lab: Hot-air balloon
+142zh42	yoğunluk ve kaldırma denklemleri
+1ypmx35	NASA Glenn: Hot-air balloon
+13mo1rr	sıcak hava neden yükselir; bir yetişkinle yapılacak bir deneyle
+14mjpi9	Sıcak hava bir balonu neden kaldırır?
+1g8z6iq	Aynı hacimdeki serin havadan daha hafiftir.
+e2a4ou	Duman onu yukarı iter.
+14u589t	Sıcak havanın ağırlığı yoktur.
+9slqo0	Ateş bir roket gibi çalışır.
+173tj0k	Dışarıdaki daha ağır serin hava, daha hafif olan balonu yukarı iter.
+5b4ny4	Bir balon pilotu yönünü nasıl seçer?
+1417lrn	Başka bir rüzgâra yükselerek ya da alçalarak.
+r885ye	Bir dümenle.
+178y8l6	Sepetten dışarı sarkarak.
+1q0u41i	Brülörü çevirerek.
+1u73vdl	Rüzgâr farklı yüksekliklerde çoğu zaman farklı yönlere eser.
+1005veo	Balonlar neden çoğu zaman gün doğarken uçar?
+dv8fzf	Hava serin ve sakindir.
+1x5w4be	Güneş daha yakındır.
+8ge6im	Hava daha seyrektir.
+16n5xn8	Kuşlar hâlâ uyuyordur.
+1utfpmg	Serin havada balon daha çok kaldırır, sakin hava da inişi yumuşatır.
+1jm68vs	Bir hava gemisi, balonun yapamadığı neyi yapabilir?
+5owitx	Kendi yolunu seçmek.
+1xujqel	Havaya yükselmek.
+1o0wp1j	İnsan taşımak.
+17723dd	Hareket etmeden havada durmak.
+1y4pr1f	Pervaneler onu iter, bir dümen de yön verir.
+ae3dzs	Hava gemileri bugün neden hidrojen değil de helyum kullanır?
+1jv58du	Helyum yanmaz.
+1hgx8fo	Helyum daha çok kaldırır.
+1p3h41q	Helyum havadan ağırdır.
+1v1wtsx	Helyum daha sıcaktır.
+1ybiye3	Hidrojen biraz daha çok kaldırır ama kolayca alev alır.
+11nixy2	İlk kanatlar
+li7rqu	Hayaller ve efsaneler
+n346s9	İnsanlar uzun süre kuşları taklit etmeye çalıştı. İstanbul’da hâlâ Hezârfen Ahmed Çelebi anlatılır; 1600’lerde Galata Kulesi’nden süzüldüğü söylenir. Bu hikâyeyi yalnızca eski bir kitap anlatır, bu yüzden ne kadarının doğru olduğunu kimse bilmiyor.
+10bk17g	Kanat çırpmayı bırak
+uifa8u	1799’da George Cayley küçük bir gümüş diskin üzerine yeni bir fikir çizdi. Bir makinenin kuş gibi kanat çırpması gerekmez: sabit bir kanat onu kaldırabilir, başka bir şey de itebilir. Uçaklar hâlâ böyle çalışır.
+xv9nsq	Süzülerek öğrenmek
+110pw5c	Otto Lilienthal 1891’den başlayarak kendi yaptığı planörlerle yaklaşık 2.000 uçuş yaptı. Vücudunu hareket ettirerek yön veriyordu. 1896’da planörü perdövitese girdi; düştü ve öldü. Yazdıkları, ondan sonra gelenlere yardımcı oldu.
+pywgmm	Tahmin etmek yerine ölçmek
+1gi8pdx	Orville ve Wilbur Wright kardeşlerin planörleri, hesapladıklarından çok daha az kaldırıyordu. Bu yüzden 1901’de bir rüzgâr tüneli yaptılar ve içinde 200’e yakın küçük kanat denediler. Artık hangi biçimlerin işe yaradığını biliyorlardı.
+1ti6fuh	Eksik parça: kontrol
+1h3yoh6	Başkaları çoğunlukla daha güçlü motorlar arıyordu. Wright kardeşler önce yön vermeyi öğrendi: burun yukarı ve aşağı, kanatlar sola ve sağa, burun sola ve sağa. Uçaklara hâlâ bu üç şekilde kumanda edilir.
+17trber	17 Aralık 1903
+ehjqom	Orville Wright, güçlü bir karşı rüzgâra doğru 12 saniyede 37 metre uçtu. Bu, motorlu ve pilotlu bir uçağın ilk kontrollü uçuşuydu. Birçok yolcu uçağı bundan daha uzundur. Aynı gün daha sonra Wilbur 260 metre uçtu.
+qrw5o9	L eşittir yarım ro v kare S C L
+z26hyf	Karşı rüzgârda hava hızı
+1w0cex8	v eşittir v g artı v w
+1tvki7h	Kanat yalnızca havayı hisseder. Karşı rüzgâr, yere göre hıza eklenir.
+fsuoma	Gereken kaldırma katsayısı
+giu8fu	C L eşittir W bölü yarım ro v kare S
+jnmkrv	Düz uçuşta kaldırma kuvveti ağırlığa eşittir. Basit bir kanat, perdövitese girmeden önce yaklaşık 1,5’e ulaşır.
+4wfca9	Wright kardeşler hesaplarında eski tabloları kullanmıştı. 1901’deki planörleri, bekledikleri kaldırma kuvvetinin yalnızca üçte birini üretti. Rüzgâr tünelinde uzun ve dar kanatların, kısa ve geniş olanlardan daha iyi kaldırdığını buldular. Açı arttıkça kaldırma kuvvetinin de ancak bir noktaya kadar arttığını gördüler. Ondan sonra kanat perdövitese girer.
+kxy24f	Çözümlü örnek: 17 Aralık 1903
+3agwav	Uçak, pilotuyla birlikte yaklaşık 340 kg, yani 3.340 N geliyordu. İki kanadının toplam alanı yaklaşık 47 m² idi.
+izjfc8	İlk uçuş 12 saniyede 36,6 m sürdü. Bu, yere göre yalnızca 3 m/s demektir.
+xdbir6	Ama rüzgâr saatte 27 mil, yani 12 m/s ile esiyordu. Kanatlar havayla yaklaşık 15 m/s hızla karşılaştı.
+3wxiop	1,27 kg/m³’lük soğuk havada kanatlara 3.340 ÷ (½ × 1,27 × 15² × 47) = 0,5 kaldırma katsayısı gerekiyordu. Kavisli bir kanat için bu kolaydır.
+4suwbj	Rüzgâr olmasaydı, 3 m/s’de bu katsayının 12 olması gerekirdi. Hiçbir kanat bunu yapamaz.
+1jrmmht	Yere yakın soğuk havada düz uçuş, 1,27 kg/m³.
+1l6hwe	Pilotla birlikte kütle
+vsitvn	Çok yavaş: hiçbir basit kanat bu kadarını kaldıramaz.
+1avphi1	Yeterince hızlı: kanat ağırlığı taşıyabilir.
+4eeui7	US National Park Service: The first flight
+1qkxnp4	mesafeler, süreler ve rüzgâr
+1xnc24g	NASA Glenn: 1901 wind tunnel tests
+1m7zx11	kardeşler neden tünel yaptı ve ne buldu
+1l5qtim	NASA: Control of the 1902 glider
+1oq2rvn	irtifa dümeni, kanat burma ve istikamet dümeni
+4c3mbo	George Cayley’nin yeni fikri neydi?
+s6n5zv	Sabit bir kanat kaldırır, başka bir şey iter.
+ho29m	Kanatlar kuş kanadı gibi çırpmalıdır.
+1ejdkq	Makineyi sıcak hava kaldırmalıdır.
+ezoliw	Bir makine kanatsız uçabilir.
+p20jv4	İki iş, iki parça. Uçaklar hâlâ böyle çalışır.
+1lg3vw	Otto Lilienthal planörlerine nasıl yön verirdi?
+1s5ko0o	Vücudunu hareket ettirerek.
+cdreik	Bir direksiyonla.
+1ntsp38	Bir motorla.
+b0y3z7	Hiç yön veremezdi.
+2r7lbw	Kanatların altında asılı duruyordu; vücudunu oynatınca ağırlık merkezi de yer değiştiriyordu.
+tl05pd	Wright kardeşler neden bir rüzgâr tüneli yaptı?
+120gvbw	Planörleri, hesapladıklarından daha az kaldırıyordu.
+1en0rft	Motorlarını soğutmak için.
+cekjxu	Kanatlardaki kumaşı kurutmak için.
+4nj0dz	Kalkış için rüzgâr yapmak için.
+vuoxbs	Tünelde küçük kanatları art arda ölçebiliyorlardı.
+u1sdwq	Wright kardeşler motor eklemeden önce ne öğrendi?
+2eu3v3	Yön vermeyi.
+nydsz8	Kanat çırpmayı.
+11w3k77	Çok yüksekten uçmayı.
+9jlscj	Suya inmeyi.
+3dscl0	Üç şekilde yön verebildikleri planörlerle alıştırma yaptılar.
+c2a56m	17 Aralık 1903’te karşı rüzgâr neden işe yaradı?
+18ro33g	Kanatların üzerinden daha çok hava aktı.
+1hb8k16	Uçağı arkadan itti.
+1pqdi2z	Uçağı hafifletti.
+ej6f13	Pervaneleri döndürdü.
+1ikvrwd	Kanat yalnızca havayı hisseder. Karşı rüzgâr, yere göre hıza eklenir.
+1d41p7k	Serin hava
+1ty8u4c	Sıcak hava
+1abskn6	Kalkar
+1vgkejk	Aynı hacim
+11tghxf	bir metreküp hava
+awxe9d	10 °C: 1,25 kg
+9okhfz	100 °C: 0,95 kg
+1ivmk9f	21 Kasım 1783
+o8a04i	Ateş havayı sıcak tutar
+8pafuu	Hafif gaz torbaları
+r97b92	Hava gemisi rüzgâra karşı uçar, balon rüzgârla sürüklenir
+131asff	Yavaş tepki verir
+11hs5ok	İçerideki hava
+1xoh7h6	Yükselir
+oetv0v	Alçalır
+55h6b9	Yukarıda: rüzgâr sola
+4n2yya	Aşağıda: rüzgâr sağa
+1qynrne	Yön değiştirmek için yükseklik değiştir
+4yckao	Gün doğumu: serin, sakin hava
+1yii6nx	Hava durumu için aletler
+1sawk0u	Bugün
+bs53af	1600’ler
+1vkj2ew	Eski bir kitaptan bir hikâye
+1esyhad	Kuş gibi kanat çırpmak
+epogbt	Çok ağır, çok yorucu
+dd08xp	Kanat kaldırır
+1m12ywf	Bu iter
+1ukxlsd	İki iş, iki parça
+1ywjvmr	Yaklaşık 2.000 uçuş
+fdx6ao	Vücuduyla yön verir
+1cah8x6	En çok 250 metre
+1x63j1w	Rüzgârda küçük bir kanat
+7i94h7	200’e yakın biçim
+1894bux	Kaldırmayı gösterir
+pp5bni	Burun yukarı ve aşağı
+1izvix2	irtifa dümeni, önde
+1u0ffvf	Kanatlar sola ve sağa
+14j0pb0	kanat uçları burulur
+1nczeuc	Burun sola ve sağa
+fb0pw7	istikamet dümeni, arkada
+1wgt0rq	Güçlü karşı rüzgâr
+1sulgzh	Bugünün bir yolcu uçağı: 73 m
+zw6jvy	İlk uçuş: 37 m
+ovy2py	Dördüncü uçuş: 260 m
+1qzle8g	Uçuşun hikâyesi
+efo3g3	Kaldırma kuvveti (hava ve su)
+1lai0v9	Havanın ya da suyun, kenara ittiği miktardan daha hafif olan bir şeye verdiği yukarı doğru itiş. Balonları kaldırır, gemileri yüzdürür.
+kbmtmd	Kubbe (balon)
+npkyo7	Bir balonun ya da hava gemisinin, sıcak havayı veya hafif gazı tutan büyük torbası.
+1i6nb0v	Brülör
+w8u0j7	Sıcak hava balonunun sepetinin üstündeki güçlü gaz alevi. İçerideki havayı ısıtır.
+1855la5	Hava gemisi
+45pi4j	Hafif bir gazla dolu, motorları ve dümeni olan uzun bir hava aracı; böylece pilotun istediği yere gidebilir.
+1salllj	Rüzgâr tüneli
+1yhnnzy	Bir modelin üzerine fanla hava üfleyen bir tüp; böylece uçmadan kaldırma ve sürükleme ölçülebilir.
+4scwt2	Çift kanatlı uçak
+1n28xl2	Biri diğerinin üstünde iki kanadı olan uçak. Aralarındaki dikmeler ve teller onları hafif ve sağlam yapar.
+19cy2ng	Kanat burma
+1enmn3n	Esnek bir kanadın uçlarını burarak yön vermek. Sonraki uçaklar bunun yerine kanatçık kullanır.
+1xrkw9z	Yükselmek ve alçalmak
+k6nnxs	Alçalmak için kapağı aç
+ezpjl1	Rüzgârı bu yapar
+1fbnuaa	Kaldırma kuvveti hava hızının karesiyle artar. Kaldırma katsayısı, kanadın biçiminin ve açısının ne kadar iyi iş gördüğünü söyler.

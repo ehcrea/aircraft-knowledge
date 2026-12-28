@@ -292,6 +292,17 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   const q = PHYS.avoid(25, 60, 1000, 5, 2); near(q.t, 11.8, 0.05, 'seconds from 1 km'); near(q.left, 6.8, 0.05, 'seconds left from 1 km'); assert.ok(q.s < 150, 'too close from 1 km'); near(PHYS.avoid(60, 120, 500, 20, 2).s, 0, 1e-9, 'no time left at all'); n += 2;
   const s0 = calc('autonomy'); has(s0.rows[0][1], '23.5 s', 'avoid calculator time'); has(s0.rows[1][1], '18.5 s', 'avoid calculator time left'); has(s0.say, 'enough', 'avoid calculator words'); }
 
+// A balloon of 2,200 m³ at 10 °C outside, 100 °C inside
+{ const r = PHYS.balloon(2200, 10, 100);
+  near(r.out, 1.25, 0.005, 'cool air'); near(r.in, 0.946, 0.005, 'warm air'); near(r.m, 660, 5, 'mass lifted at 100 °C'); near(PHYS.balloon(2200, 10, 80).m, 540, 5, 'mass lifted at 80 °C'); near(r.he / 2200, 1.07, 0.006, 'helium for each cubic metre');
+  assert.ok(r.he > 3 * r.m, 'helium lifts more than three times as much'); assert.ok(PHYS.balloon(2200, 30, 20).m < 0, 'colder inside: nothing lifted'); n += 2;
+  const s0 = calc('balloon'); has(s0.rows[0][1], '1.25 kg/m³', 'balloon calculator air outside'); has(s0.rows[2][1], '661 kg', 'balloon calculator mass'); }
+
+// 17 December 1903: 340 kg, 47 m², 3 m/s over the ground into 12 m/s of wind
+{ near(36.6 / 12, 3, 0.06, 'speed over the ground'); near(27 * 0.44704, 12, 0.1, 'the wind'); near(120 * 0.3048, 36.6, 0.05, 'first flight'); near(852 * 0.3048, 260, 0.5, 'fourth flight'); near(605 * 0.4536 + 66, 340, 1, 'weight with the pilot'); near(510 * 0.0929, 47.4, 0.1, 'wing area');
+  near(PHYS.needcl(340, 47, 15, 1.27), 0.5, 0.01, 'lift coefficient with the wind'); near(PHYS.needcl(340, 47, 3, 1.27), 12, 0.5, 'and without');
+  const s0 = calc('firstwings'); has(s0.rows[0][1], '15 m/s', 'first wings calculator airspeed'); has(s0.rows[1][1], '0.50', 'first wings calculator coefficient'); has(s0.say, 'Fast enough', 'first wings calculator words'); }
+
 // Air taxi: 2,200 kg, six rotors 2.8 m across, 150 kWh
 { const A = 6 * Math.PI * 1.4 ** 2, r = PHYS.taxi(2200, A, 60, 11, 150, 2, 20);
   near(A, 37, 0.1, 'area of the rotors'); near(r.ph / 1000, 513, 1, 'power to hover'); near(r.pc / 1000, 157, 0.5, 'power in cruise'); assert.ok(r.pc < r.ph / 3, 'under a third'); n++;
@@ -341,6 +352,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('prop', 'propeller', { d: 1.5 }), '216 km/h', 'speed from metres per turn');
   assert.equal(right('autonomy', 'meet', { d: 2, v: 80 }), '25 s', 'seconds until two aircraft meet'); assert.equal(right('airtaxi', 'energy', { d: 40 }), '30 kWh', 'energy for 40 km');
   has(right('energy', 'hydrogen', { m: 1 }), '14.1 m³', 'space for a tonne of hydrogen'); assert.equal(right('drone', 'rotors', { m: 1200 }), '300 g', 'weight on each rotor');
+  assert.equal(right('balloon', 'lift', { v: 2000 }), '600 kg', 'mass a balloon lifts'); assert.equal(right('firstwings', 'average', { k: [90, 15] }), '6 m/s', 'average speed');
   assert.equal(right('backup', 'piston', { k: 3 }), '9 times', 'force and width of a piston');
   assert.equal(right('signs', 'other end', { n: 7 }), '25', 'other end of runway 07'); assert.equal(right('signs', 'yellow', { d: 2400 }), '1,800 m', 'start of the yellow edge lights');
   assert.equal(right('tags', 'pin', { n: 3 }), '1', 'pins missed by three checks'); assert.equal(right('tags', 'pin', { n: 2 }), '10', 'pins missed by two checks');

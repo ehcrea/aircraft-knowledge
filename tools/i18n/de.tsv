@@ -4751,3 +4751,207 @@ dplwox	Der kleine Flügel am Heck. Er verhindert, dass die Nase von selbst auf u
 1ctr09s	Bewegliche Flächen hinten am Höhenleitwerk. Sie gehen nach oben, um die Nase zu heben, und nach unten, um sie zu senken.
 10m82zz	Große Drohnen
 1cbfuzz	Lange, dünne Träger, die das Leitwerk tragen, wenn der Rumpf selbst kurz ist.
+u6zol2	Die warme Luft in einem Ballon ist je Kubikmeter 0,3 kg leichter als die Luft draußen. Wie viel kann ein Ballon mit {v} m³ heben?
+bcnmk1	Multipliziere das Volumen mit dem Unterschied für einen Kubikmeter. Der Ballon selbst gehört zu dem, was er hebt.
+1hchtug	Ein Flugzeug legt in {s} Sekunden {d} m über dem Boden zurück. Wie schnell ist es im Durchschnitt?
+1i41rbh	Teile die Strecke durch die Zeit.
+80dlmf	Leichter als Luft
+zyd8e3	Warum ein Ballon steigt
+mmvfsf	Warme Luft dehnt sich aus, deshalb passt weniger davon in denselben Raum. Der Ballon mit seiner warmen Luft wiegt weniger als die kühle Luft, die er verdrängt. Diese kühle Luft hebt ihn, so wie Wasser einen Korken hebt.
+ng6koh	Paris, 1783
+1x3bvga	Am 21. November 1783 flogen zwei Männer, Pilâtre de Rozier und der Marquis d’Arlandes, in einem Ballon der Brüder Montgolfier über Paris. Ein Feuer hielt die Luft warm. Nach etwa 25 Minuten landeten sie sicher.
+1a1tu8	Ballone mit Motoren
+1kaqvp6	Ein Ballon fliegt nur dorthin, wohin der Wind ihn trägt. Um 1900 konnten große Luftschiffe ihren Weg selbst wählen. Sie hatten eine lange Form, ein leichtes Gas, Propeller und ein Ruder. Wasserstoff trägt gut, brennt aber leicht. Heute nutzen Luftschiffe Helium, das nicht brennt.
+15zqyet	In einem modernen Ballon zündet der Pilot einen Gasbrenner. Die Luft wird wärmer und der Ballon steigt. Zum Sinken wartet der Pilot oder öffnet oben eine Klappe. Ein Ballon reagiert langsam, deshalb muss der Pilot vorausdenken.
+182nxgy	Mit dem Wind
+1xo9v8p	Ein Heißluftballon lässt sich nicht lenken. Aber der Wind weht in verschiedenen Höhen oft in verschiedene Richtungen. Also steigt oder sinkt der Pilot, bis er einen Wind in die richtige Richtung findet.
+16xg8go	Sie fliegen noch immer
+1ihiju9	Heute tragen Ballone Menschen zum Vergnügen, oft bei Sonnenaufgang, wenn die Luft kühl und ruhig ist. Andere heben Instrumente hoch über die Wolken, um das Wetter zu messen. Die Idee ist dieselbe wie 1783.
+1xq6f94	Dichte der Luft
+1tx8b35	rho gleich p geteilt durch R T
+xkbwr5	Warme Luft bei gleichem Druck ist weniger dicht. T zählt ab dem absoluten Nullpunkt, −273 °C.
+pbine8	Masse, die ein Ballon heben kann
+4pyego	m gleich rho außen minus rho innen, mal V
+p2f0mg	Das muss für alles reichen: die Hülle, den Korb, die Gasflaschen und die Menschen.
+6kocd0	Gaskonstante der Luft: 287
+e962he	Temperatur: °C plus 273,15
+1mjyvi0	Volumen des Ballons
+13b0kfh	Der Ballon ist unten offen, deshalb ist der Druck innen und außen fast gleich. Nur die Temperatur macht den Unterschied. Weiter oben ist die Luft dünner, und derselbe Ballon hebt weniger. Ein Gasballon ist dagegen geschlossen: Sein Gas dehnt sich beim Steigen aus, also muss dafür Platz sein.
+19guqs8	Rechenbeispiel: ein Ballon mit 2.200 m³ bei 10 °C, nahe Meereshöhe
+1jxr3x8	Die kühle Luft draußen wiegt je Kubikmeter 101.325 ÷ (287 × 283) = 1,25 kg.
+krncy7	Innen, bei 100 °C, sind es 101.325 ÷ (287 × 373) = 0,95 kg.
+gbmw87	Der Unterschied, 0,30 kg, mal 2.200 m³ hebt insgesamt etwa 660 kg.
+15rx9is	Bei 80 °C innen sind es nur etwa 540 kg.
+pv9uut	Helium hebt je Kubikmeter etwa 1,07 kg, mehr als dreimal so viel wie diese warme Luft.
+16bjrva	Nahe Meereshöhe, mit trockener Luft. Die gehobene Masse schließt den Ballon selbst ein.
+1fd6zze	Temperatur außen
+n2y7i7	Temperatur innen
+czn9o4	Luft außen
+1hr70xp	Luft innen
+1jrummt	Masse, die er heben kann
+1dn9edx	Die Luft innen ist nicht wärmer als die Luft außen, also bleibt der Ballon am Boden.
+fxfb79	Derselbe Ballon würde mit Helium {n} kg heben.
+1igtzow	Hong Kong PolyU Virtual Lab: Hot-air balloon
+142zh42	die Formeln für Dichte und Auftrieb
+1ypmx35	NASA Glenn: Hot-air balloon
+13mo1rr	warum warme Luft steigt, mit einem Versuch für Kinder zusammen mit Erwachsenen
+14mjpi9	Warum hebt warme Luft einen Ballon?
+1g8z6iq	Sie wiegt weniger als derselbe Raum voll kühler Luft.
+e2a4ou	Rauch drückt ihn nach oben.
+14u589t	Warme Luft hat kein Gewicht.
+9slqo0	Das Feuer wirkt wie eine Rakete.
+173tj0k	Die schwerere kühle Luft draußen drückt den leichteren Ballon nach oben.
+5b4ny4	Wie wählt ein Ballonpilot die Richtung?
+1417lrn	Indem er in einen anderen Wind steigt oder sinkt.
+r885ye	Mit einem Ruder.
+178y8l6	Indem er sich aus dem Korb lehnt.
+1q0u41i	Indem er den Brenner dreht.
+1u73vdl	Der Wind weht in verschiedenen Höhen oft in verschiedene Richtungen.
+1005veo	Warum fahren Ballone oft bei Sonnenaufgang?
+dv8fzf	Die Luft ist kühl und ruhig.
+1x5w4be	Die Sonne ist näher.
+8ge6im	Die Luft ist dünner.
+16n5xn8	Die Vögel schlafen noch.
+1utfpmg	In kühler Luft hebt der Ballon mehr, und ruhige Luft macht die Landung sanft.
+1jm68vs	Was kann ein Luftschiff, das ein Ballon nicht kann?
+5owitx	Seinen Weg selbst wählen.
+1xujqel	In die Luft steigen.
+1o0wp1j	Menschen tragen.
+17723dd	Schweben, ohne sich zu bewegen.
+1y4pr1f	Propeller schieben es an, und ein Ruder lenkt es.
+ae3dzs	Warum nutzen Luftschiffe heute Helium und keinen Wasserstoff?
+1jv58du	Helium brennt nicht.
+1hgx8fo	Helium hebt mehr.
+1p3h41q	Helium ist schwerer als Luft.
+1v1wtsx	Helium ist wärmer.
+1ybiye3	Wasserstoff hebt etwas mehr, fängt aber leicht Feuer.
+11nixy2	Die ersten Flügel
+li7rqu	Träume und Legenden
+n346s9	Lange versuchten Menschen, Vögel nachzuahmen. In Istanbul erzählt man noch heute von Hezârfen Ahmed Çelebi, der im 17. Jahrhundert vom Galataturm geglitten sein soll. Nur ein einziges altes Buch erzählt die Geschichte, deshalb weiß niemand, wie viel davon wahr ist.
+10bk17g	Schluss mit dem Flattern
+uifa8u	1799 zeichnete George Cayley eine neue Idee auf eine kleine Silberscheibe. Eine Maschine muss nicht wie ein Vogel flattern: Ein fester Flügel kann sie heben, und etwas anderes kann sie antreiben. So funktionieren Flugzeuge noch heute.
+xv9nsq	Lernen durch Gleiten
+110pw5c	Ab 1891 machte Otto Lilienthal etwa 2.000 Flüge mit Gleitern, die er selbst baute. Er steuerte, indem er seinen Körper bewegte. 1896 riss an seinem Gleiter die Strömung ab, und er stürzte zu Tode. Was er aufgeschrieben hatte, half denen, die nach ihm kamen.
+pywgmm	Messen statt raten
+1gi8pdx	Die Gleiter der Brüder Orville und Wilbur Wright trugen viel weniger, als sie berechnet hatten. Deshalb bauten sie 1901 einen Windkanal und testeten darin bis zu 200 kleine Flügel. Nun wussten sie, welche Formen funktionierten.
+1ti6fuh	Das fehlende Stück: die Steuerung
+1h3yoh6	Andere suchten vor allem nach stärkeren Motoren. Die Brüder Wright lernten zuerst das Steuern: Nase hoch und runter, Flügel nach links und rechts, Nase nach links und rechts. Flugzeuge werden noch heute auf diese drei Arten gesteuert.
+17trber	17. Dezember 1903
+ehjqom	Gegen starken Wind flog Orville Wright in 12 Sekunden 37 Meter weit. Es war der erste gesteuerte Flug eines Flugzeugs mit Motor und Pilot. Viele Verkehrsflugzeuge sind länger als das. Später am selben Tag flog Wilbur 260 Meter.
+qrw5o9	L gleich ein halb rho v Quadrat S C L
+z26hyf	Fluggeschwindigkeit bei Gegenwind
+1w0cex8	v gleich v g plus v w
+1tvki7h	Der Flügel spürt nur die Luft. Gegenwind kommt zur Geschwindigkeit über Grund hinzu.
+fsuoma	Nötiger Auftriebsbeiwert
+giu8fu	C L gleich W geteilt durch ein halb rho v Quadrat S
+jnmkrv	Im Horizontalflug ist der Auftrieb gleich dem Gewicht. Ein einfacher Flügel erreicht etwa 1,5, bevor die Strömung abreißt.
+4wfca9	Für ihre Berechnungen hatten die Brüder Wright alte Tabellen benutzt. Ihr Gleiter von 1901 lieferte nur ein Drittel des erwarteten Auftriebs. Im Windkanal fanden sie heraus, dass lange, schmale Flügel besser tragen als kurze, breite. Sie sahen auch, dass ein größerer Winkel nur bis zu einem Punkt mehr Auftrieb bringt. Danach reißt die Strömung ab.
+kxy24f	Rechenbeispiel: 17. Dezember 1903
+3agwav	Mit dem Piloten wog das Flugzeug etwa 340 kg, also 3.340 N. Seine beiden Flügel hatten zusammen etwa 47 m².
+izjfc8	Der erste Flug ging in 12 s über 36,6 m. Das sind nur 3 m/s über Grund.
+xdbir6	Aber der Wind wehte mit 27 Meilen pro Stunde, das sind 12 m/s. Die Flügel trafen mit etwa 15 m/s auf die Luft.
+3wxiop	In kalter Luft mit 1,27 kg/m³ brauchten die Flügel dann einen Auftriebsbeiwert von 3.340 ÷ (½ × 1,27 × 15² × 47) = 0,5. Das ist leicht für einen gewölbten Flügel.
+4suwbj	Bei 3 m/s ohne Wind hätten sie 12 gebraucht. Das schafft kein Flügel.
+1jrmmht	Horizontalflug in kalter Luft in Bodennähe, 1,27 kg/m³.
+1l6hwe	Masse mit Pilot
+vsitvn	Zu langsam: So viel kann kein einfacher Flügel tragen.
+1avphi1	Schnell genug: Der Flügel kann das Gewicht tragen.
+4eeui7	US National Park Service: The first flight
+1qkxnp4	Strecken, Zeiten und Wind
+1xnc24g	NASA Glenn: 1901 wind tunnel tests
+1m7zx11	warum die Brüder einen Windkanal bauten und was sie fanden
+1l5qtim	NASA: Control of the 1902 glider
+1oq2rvn	Höhenruder, Flügelverwindung und Seitenruder
+4c3mbo	Was war George Cayleys neue Idee?
+s6n5zv	Ein fester Flügel hebt, und etwas anderes treibt an.
+ho29m	Flügel müssen flattern wie die eines Vogels.
+1ejdkq	Heiße Luft muss die Maschine heben.
+ezoliw	Eine Maschine kann ohne Flügel fliegen.
+p20jv4	Zwei Aufgaben, zwei Teile. So funktionieren Flugzeuge noch heute.
+1lg3vw	Wie steuerte Otto Lilienthal seine Gleiter?
+1s5ko0o	Indem er seinen Körper bewegte.
+cdreik	Mit einem Lenkrad.
+1ntsp38	Mit einem Motor.
+b0y3z7	Er konnte gar nicht steuern.
+2r7lbw	Er hing unter den Flügeln. Bewegte er seinen Körper, verschob sich der Schwerpunkt.
+tl05pd	Warum bauten die Brüder Wright einen Windkanal?
+120gvbw	Ihre Gleiter trugen weniger, als sie berechnet hatten.
+1en0rft	Um ihren Motor zu kühlen.
+cekjxu	Um den Stoff auf den Flügeln zu trocknen.
+4nj0dz	Um Wind für den Start zu machen.
+vuoxbs	Im Windkanal konnten sie kleine Flügel nacheinander messen.
+u1sdwq	Was lernten die Brüder Wright, bevor sie einen Motor einbauten?
+2eu3v3	Das Steuern.
+nydsz8	Das Schlagen mit den Flügeln.
+11w3k77	Sehr hoch zu fliegen.
+9jlscj	Auf dem Wasser zu landen.
+3dscl0	Sie übten mit Gleitern, die sie auf drei Arten steuern konnten.
+c2a56m	Warum half am 17. Dezember 1903 der Gegenwind?
+18ro33g	Es strömte mehr Luft über die Flügel.
+1hb8k16	Er schob das Flugzeug von hinten.
+1pqdi2z	Er machte das Flugzeug leichter.
+ej6f13	Er drehte die Propeller.
+1ikvrwd	Der Flügel spürt nur die Luft. Der Gegenwind kommt zur Geschwindigkeit über Grund hinzu.
+1d41p7k	Kühle Luft
+1ty8u4c	Warme Luft
+1abskn6	Nach oben
+1vgkejk	Derselbe Raum
+11tghxf	ein Kubikmeter Luft
+awxe9d	10 °C: 1,25 kg
+9okhfz	100 °C: 0,95 kg
+1ivmk9f	21. November 1783
+o8a04i	Ein Feuer hält die Luft warm
+8pafuu	Säcke mit leichtem Gas
+r97b92	Das Luftschiff fliegt gegen den Wind, der Ballon treibt mit
+131asff	Er reagiert langsam
+11hs5ok	Die Luft innen
+1xoh7h6	Er steigt
+oetv0v	Er sinkt
+55h6b9	Oben: Wind nach links
+4n2yya	Unten: Wind nach rechts
+1qynrne	Andere Höhe, andere Richtung
+4yckao	Sonnenaufgang: kühle, ruhige Luft
+1yii6nx	Instrumente für das Wetter
+1sawk0u	Heute
+bs53af	17. Jh.
+1vkj2ew	Eine Geschichte aus einem alten Buch
+1esyhad	Flattern wie ein Vogel
+epogbt	Zu schwer, zu anstrengend
+dd08xp	Der Flügel hebt
+1m12ywf	Das treibt an
+1ukxlsd	Zwei Aufgaben, zwei Teile
+1ywjvmr	Etwa 2.000 Flüge
+fdx6ao	Er steuert mit dem Körper
+1cah8x6	Bis zu 250 Meter
+1x63j1w	Ein kleiner Flügel im Wind
+7i94h7	Bis zu 200 Formen
+1894bux	Das zeigt den Auftrieb
+pp5bni	Nase hoch und runter
+1izvix2	das Höhenruder, vorn
+1u0ffvf	Flügel links und rechts
+14j0pb0	die Flügelspitzen verdrehen sich
+1nczeuc	Nase links und rechts
+fb0pw7	das Seitenruder, hinten
+1wgt0rq	Starker Gegenwind
+1sulgzh	Ein Verkehrsflugzeug von heute: 73 m
+zw6jvy	Erster Flug: 37 m
+ovy2py	Vierter Flug: 260 m
+1qzle8g	Die Geschichte des Fliegens
+efo3g3	Statischer Auftrieb
+1lai0v9	Der Schub nach oben, den Luft oder Wasser etwas gibt, das leichter ist als die verdrängte Menge. Er hebt Ballone und hält Schiffe über Wasser.
+kbmtmd	Hülle (Ballon)
+npkyo7	Der große Sack eines Ballons oder Luftschiffs, der die warme Luft oder das leichte Gas hält.
+1i6nb0v	Brenner
+w8u0j7	Die starke Gasflamme über dem Korb eines Heißluftballons. Sie erwärmt die Luft im Inneren.
+1855la5	Luftschiff
+45pi4j	Ein langes Luftfahrzeug, gefüllt mit leichtem Gas, mit Motoren und Ruder, sodass es dorthin fliegen kann, wohin der Pilot will.
+1salllj	Windkanal
+1yhnnzy	Eine Röhre mit einem Gebläse, das Luft über ein Modell bläst. So kann man Auftrieb und Widerstand messen, ohne zu fliegen.
+4scwt2	Doppeldecker
+1n28xl2	Ein Flugzeug mit zwei Flügeln übereinander. Streben und Drähte dazwischen machen sie leicht und steif.
+19cy2ng	Flügelverwindung
+1enmn3n	Steuern durch Verdrehen der Spitzen eines biegsamen Flügels. Spätere Flugzeuge nutzen stattdessen Querruder.
+1xrkw9z	Steigen und sinken
+k6nnxs	Klappe auf zum Sinken
+ezpjl1	Das macht den Wind
+1fbnuaa	Der Auftrieb wächst mit dem Quadrat der Fluggeschwindigkeit. Der Auftriebsbeiwert sagt, wie gut Form und Winkel des Flügels wirken.

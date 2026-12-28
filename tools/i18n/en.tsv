@@ -64,6 +64,10 @@ rpqg1n	Two aircraft are {d} km apart and come closer by {v} m every second. How 
 nch84n	Divide the distance by the speed at which they come closer.
 a6n3m	An air taxi cruises at 200 km/h and needs 150 kW. How much energy does it use for {d} km?
 1ew77du	Divide the distance by the speed to get the hours, then multiply by the power.
+u6zol2	The warm air in a balloon is 0.3 kg lighter for each cubic metre than the air outside. How much can a balloon of {v} m³ lift?
+bcnmk1	Multiply the volume by the difference for one cubic metre. The balloon itself is part of what it lifts.
+1hchtug	An aircraft covers {d} m over the ground in {s} seconds. How fast is it on average?
+1i41rbh	Divide the distance by the time.
 pilx8p	{n} times
 h4klae	One piston is {k} times as wide as another. The oil pressure is the same. How much harder does it push?
 3zgz6e	The force follows the area, and the area grows with the square of the width.
@@ -1731,6 +1735,146 @@ bt0bui	A bucket on a rope.
 easmv6	To push the scoops down.
 u6wc26	To make bigger waves.
 1bqhe1e	About half a tonne of still water comes aboard every second, and it drags the aircraft back.
+80dlmf	Lighter than air
+zyd8e3	Why a balloon rises
+mmvfsf	Warm air spreads out, so less of it fits into the same space. The balloon with its warm air weighs less than the cool air it pushes aside. That cool air lifts it, just as water lifts a cork.
+ng6koh	Paris, 1783
+1x3bvga	On 21 November 1783 two men, Pilâtre de Rozier and the Marquis d’Arlandes, flew over Paris in a balloon built by the Montgolfier brothers. A fire kept the air warm. They landed safely after about 25 minutes.
+1a1tu8	Balloons with engines
+1kaqvp6	A balloon goes only where the wind takes it. Around 1900 large airships could choose their own way. They had a long shape, a light gas, propellers and a rudder. Hydrogen lifts well but burns easily. Today airships use helium, which doesn’t burn.
+1xrkw9z	Climbing and descending
+15zqyet	In a modern balloon the pilot lights a gas burner. The air gets warmer and the balloon climbs. To come down, the pilot waits, or opens a vent at the top. A balloon answers slowly, so the pilot must think ahead.
+182nxgy	Going with the wind
+1xo9v8p	A hot-air balloon can’t steer. But the wind often blows in different directions at different heights. So the pilot climbs or descends to find a wind that goes the right way.
+16xg8go	Still flying
+1ihiju9	Today balloons carry people for fun, often at sunrise, when the air is cool and calm. Others lift instruments high above the clouds to measure the weather. The idea is the same as in 1783.
+1xq6f94	Density of air
+1tx8b35	rho equals p divided by R T
+xkbwr5	Warm air of the same pressure is less dense. T is counted from absolute zero, −273 °C.
+pbine8	Mass a balloon can lift
+4pyego	m equals rho out minus rho in, times V
+p2f0mg	This has to cover everything: the envelope, the basket, the gas bottles and the people.
+6kocd0	Gas constant of air: 287
+e962he	Temperature: °C plus 273.15
+1mjyvi0	Volume of the balloon
+13b0kfh	The balloon is open at the bottom, so the pressure inside and outside is nearly the same. Only the temperature makes the difference. Higher up the air is thinner, and the same balloon lifts less. A gas balloon is closed instead: its gas expands on the way up, so there must be room for it.
+19guqs8	Worked example: a balloon of 2,200 m³ at 10 °C, near sea level
+1jxr3x8	The cool air outside weighs 101,325 ÷ (287 × 283) = 1.25 kg for each cubic metre.
+krncy7	Inside, at 100 °C, it is 101,325 ÷ (287 × 373) = 0.95 kg.
+gbmw87	The difference, 0.30 kg, times 2,200 m³ lifts about 660 kg in all.
+15rx9is	At 80 °C inside it is only about 540 kg.
+pv9uut	Helium lifts about 1.07 kg for each cubic metre, more than three times as much as this warm air.
+16bjrva	Near sea level, with dry air. The lifted mass includes the balloon itself.
+1fd6zze	Temperature outside
+n2y7i7	Temperature inside
+czn9o4	Air outside
+1hr70xp	Air inside
+1jrummt	Mass it can lift
+1dn9edx	The air inside is not warmer than the air outside, so the balloon stays on the ground.
+fxfb79	The same balloon filled with helium would lift {n} kg.
+1igtzow	Hong Kong PolyU Virtual Lab: Hot-air balloon
+142zh42	the equations for density and lift
+1ypmx35	NASA Glenn: Hot-air balloon
+13mo1rr	why warm air rises, with an experiment to do with an adult
+14mjpi9	Why does warm air lift a balloon?
+1g8z6iq	It weighs less than the same amount of space filled with cool air.
+e2a4ou	Smoke pushes it up.
+14u589t	Warm air has no weight.
+9slqo0	The fire works like a rocket.
+173tj0k	The heavier cool air outside pushes the lighter balloon up.
+5b4ny4	How does a balloon pilot choose a direction?
+1417lrn	By climbing or descending into another wind.
+r885ye	With a rudder.
+178y8l6	By leaning out of the basket.
+1q0u41i	By turning the burner.
+1u73vdl	The wind often blows in different directions at different heights.
+1005veo	Why do balloons often fly at sunrise?
+dv8fzf	The air is cool and calm.
+1x5w4be	The sun is closer.
+8ge6im	The air is thinner.
+16n5xn8	The birds are still asleep.
+1utfpmg	In cool air the balloon lifts more, and calm air makes the landing gentle.
+1jm68vs	What can an airship do that a balloon can’t?
+5owitx	Choose its own way.
+1xujqel	Rise into the air.
+1o0wp1j	Carry people.
+17723dd	Float without moving.
+1y4pr1f	Propellers push it and a rudder steers it.
+ae3dzs	Why do airships use helium today and not hydrogen?
+1jv58du	Helium doesn’t burn.
+1hgx8fo	Helium lifts more.
+1p3h41q	Helium is heavier than air.
+1v1wtsx	Helium is warmer.
+1ybiye3	Hydrogen lifts a little more, but it catches fire easily.
+11nixy2	The first wings
+li7rqu	Dreams and legends
+n346s9	People long tried to copy birds. In Istanbul they still tell of Hezârfen Ahmed Çelebi, who is said to have glided from the Galata Tower in the 1600s. Only one old book tells the story, so nobody knows how much of it is true.
+10bk17g	Stop flapping
+uifa8u	In 1799 George Cayley drew a new idea on a small silver disc. A machine need not flap like a bird: a fixed wing can lift it, and something else can push it. Aeroplanes still work that way.
+xv9nsq	Learning by gliding
+110pw5c	From 1891 Otto Lilienthal made about 2,000 flights in gliders he built himself. He steered by moving his body. In 1896 his glider stalled and he fell to his death. What he had written down helped those who came after him.
+pywgmm	Measuring instead of guessing
+1gi8pdx	The gliders of the brothers Orville and Wilbur Wright lifted much less than they had calculated. So in 1901 they built a wind tunnel and tested up to 200 small wings in it. Now they knew which shapes worked.
+1ti6fuh	The missing piece: control
+1h3yoh6	Others mostly looked for stronger engines. The Wright brothers first learned to steer: nose up and down, wings left and right, nose left and right. Aeroplanes are still steered in these three ways.
+17trber	17 December 1903
+ehjqom	Into a strong headwind Orville Wright flew 37 metres in 12 seconds. It was the first controlled flight of an aeroplane with an engine and a pilot. Many airliners are longer than that. Later that day Wilbur flew 260 metres.
+qrw5o9	L equals one half rho v squared S C L
+1fbnuaa	The lift grows with the square of the airspeed. The lift coefficient tells how well the shape and the angle of the wing work.
+z26hyf	Airspeed with a headwind
+1w0cex8	v equals v g plus v w
+1tvki7h	The wing only feels the air. A headwind is added to the speed over the ground.
+fsuoma	Lift coefficient needed
+giu8fu	C L equals W divided by one half rho v squared S
+jnmkrv	In level flight the lift equals the weight. A simple wing reaches about 1.5 before it stalls.
+ub3ju7	Weight: mass times 9.81
+4wfca9	For their calculations the Wright brothers had used old tables. Their glider of 1901 made only a third of the lift they expected. In the wind tunnel they found that long, narrow wings lift better than short, wide ones. They also found that more angle gives more lift only up to a point. After that the wing stalls.
+kxy24f	Worked example: 17 December 1903
+3agwav	With its pilot the aircraft weighed about 340 kg, or 3,340 N. Its two wings together measured about 47 m².
+izjfc8	The first flight covered 36.6 m in 12 s. That is only 3 m/s over the ground.
+xdbir6	But the wind blew at 27 miles an hour, which is 12 m/s. The wings met the air at about 15 m/s.
+3wxiop	In cold air of 1.27 kg/m³ the wings then needed a lift coefficient of 3,340 ÷ (½ × 1.27 × 15² × 47) = 0.5. That is easy for a curved wing.
+4suwbj	At 3 m/s without wind they would have needed 12. No wing can do that.
+1jrmmht	Level flight in cold air near the ground, 1.27 kg/m³.
+1l6hwe	Mass with the pilot
+vsitvn	Too slow: no simple wing can lift that much.
+1avphi1	Fast enough: the wing can carry the weight.
+4eeui7	US National Park Service: The first flight
+1qkxnp4	distances, times and wind
+1xnc24g	NASA Glenn: 1901 wind tunnel tests
+1m7zx11	why the brothers built a tunnel, and what they found
+1l5qtim	NASA: Control of the 1902 glider
+1oq2rvn	elevator, wing warping and rudder
+4c3mbo	What was George Cayley’s new idea?
+s6n5zv	A fixed wing lifts, and something else pushes.
+ho29m	Wings must flap like a bird’s.
+1ejdkq	Hot air must lift the machine.
+ezoliw	A machine can fly without wings.
+p20jv4	Two jobs, two parts. Aeroplanes still work that way.
+1lg3vw	How did Otto Lilienthal steer his gliders?
+1s5ko0o	By moving his body.
+cdreik	With a steering wheel.
+1ntsp38	With an engine.
+b0y3z7	He couldn’t steer at all.
+2r7lbw	He hung below the wings, so moving his body moved the centre of gravity.
+tl05pd	Why did the Wright brothers build a wind tunnel?
+120gvbw	Their gliders lifted less than they had calculated.
+1en0rft	To cool their engine.
+cekjxu	To dry the cloth on the wings.
+4nj0dz	To make wind for the take-off.
+vuoxbs	In the tunnel they could measure small wings one after another.
+u1sdwq	What did the Wright brothers learn before they added an engine?
+2eu3v3	How to steer.
+nydsz8	How to flap the wings.
+11w3k77	How to fly very high.
+9jlscj	How to land on water.
+3dscl0	They practised with gliders that they could steer in three ways.
+c2a56m	Why did a headwind help on 17 December 1903?
+18ro33g	More air flowed over the wings.
+1hb8k16	It pushed the aircraft from behind.
+1pqdi2z	It made the aircraft lighter.
+ej6f13	It turned the propellers.
+1ikvrwd	The wing only feels the air. The headwind is added to the speed over the ground.
 1i08hmm	New energy for flight
 jsnrty	Jet fuel is hard to beat
 1neuwvq	Jet fuel packs a lot of energy into little weight and little space. It also burns away on the way, so the aircraft gets lighter and flies more easily. But burning it adds carbon dioxide to the air, and that warms the planet. That is why people are looking for something else.
@@ -2015,7 +2159,6 @@ ol7vds	Disc loading
 pgl5ty	Energy used
 pbmmdz	E equals P times t
 1reqzlx	Every minute of hovering costs as much energy as more than three minutes in cruise.
-ub3ju7	Weight: mass times 9.81
 1k3nog2	Power for hovering and in cruise
 19bnxfq	Every design is a compromise. Tilting rotors do two jobs, but the tilting parts must never jam. Separate propellers for lifting and pushing are simpler, but the ones for lifting are dead weight in cruise. And some small air taxis have no wing at all: they are simple, but every minute costs as much as hovering, so they can only fly very short trips.
 nstmpa	Worked example: 2,200 kg, six rotors 2.8 m across and a battery of 150 kWh
@@ -2443,6 +2586,52 @@ q8or69	The scoops
 u3pmih	More power
 1la3omh	Half a tonne more every second
 pn9vj2	The hump
+1d41p7k	Cool air
+1ty8u4c	Warm air
+1abskn6	Lifted up
+1vgkejk	The same space
+11tghxf	one cubic metre of air
+awxe9d	10 °C: 1.25 kg
+9okhfz	100 °C: 0.95 kg
+1ivmk9f	21 November 1783
+o8a04i	A fire keeps the air warm
+8pafuu	Bags of light gas
+r97b92	The airship flies against the wind, the balloon drifts with it
+k6nnxs	Open the vent to descend
+131asff	It answers slowly
+11hs5ok	The air inside
+1xoh7h6	It climbs
+oetv0v	It descends
+55h6b9	High up: wind to the left
+4n2yya	Lower down: wind to the right
+1qynrne	Change height to change direction
+4yckao	Sunrise: cool, calm air
+1yii6nx	Instruments for the weather
+1sawk0u	Today
+bs53af	1600s
+1vkj2ew	A story from an old book
+1esyhad	Flapping like a bird
+epogbt	Too heavy, too tiring
+dd08xp	The wing lifts
+1m12ywf	This pushes
+1ukxlsd	Two jobs, two parts
+1ywjvmr	About 2,000 flights
+fdx6ao	He steers with his body
+1cah8x6	Up to 250 metres
+1x63j1w	A small wing in the wind
+ezpjl1	This makes the wind
+7i94h7	Up to 200 shapes
+1894bux	This shows the lift
+pp5bni	Nose up and down
+1izvix2	the elevator, in front
+1u0ffvf	Wings left and right
+14j0pb0	the wing tips twist
+1nczeuc	Nose left and right
+fb0pw7	the rudder, at the back
+1wgt0rq	Strong headwind
+1sulgzh	An airliner of today: 73 m
+zw6jvy	First flight: 37 m
+ovy2py	Fourth flight: 260 m
 1m53mzy	Fuel in the tanks
 4ojx8h	Weight of the aircraft
 1gd8rck	Carbon dioxide
@@ -2554,6 +2743,7 @@ c9ynb9	For many, or for a few?
 1pv2lvd	The machine
 wqndk	Up in the air
 1gpv7f9	Other ways to fly
+1qzle8g	The story of flight
 oa7puq	The future of flight
 i71d6o	{n} steps
 5cycm0	City bus
@@ -3678,6 +3868,20 @@ hqhizl	How long an aircraft can stay in the air without refuelling. Range is how
 1cbfuzz	Long, thin beams that carry the tail when the body itself is short.
 h7ohgb	Ground control station
 o32i8e	The room or cabin on the ground with the screens and controls from which a crew flies an aircraft without a pilot on board.
+efo3g3	Buoyancy
+1lai0v9	The upward push that air or water gives to something lighter than the amount it pushes aside. It lifts balloons and keeps ships afloat.
+kbmtmd	Envelope
+npkyo7	The large bag of a balloon or airship that holds the warm air or the light gas.
+1i6nb0v	Burner
+w8u0j7	The strong gas flame above the basket of a hot-air balloon. It heats the air inside.
+1855la5	Airship
+45pi4j	A long aircraft filled with a light gas, with engines and a rudder, so it can go where the pilot wants.
+1salllj	Wind tunnel
+1yhnnzy	A tube with a fan that blows air over a model, so people can measure lift and drag without flying.
+4scwt2	Biplane
+1n28xl2	An aeroplane with two wings, one above the other. Struts and wires between them make them light and stiff.
+19cy2ng	Wing warping
+1enmn3n	Steering by twisting the tips of a flexible wing. Later aircraft use ailerons instead.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

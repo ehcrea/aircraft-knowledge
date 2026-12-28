@@ -4751,3 +4751,207 @@ dplwox	De kleine vleugel bij de staart. Hij voorkomt dat de neus vanzelf op en n
 1ctr09s	Scharnierende vlakken achter op het horizontale staartvlak. Ze gaan omhoog om de neus te heffen en omlaag om hem te laten zakken.
 10m82zz	Grote drones
 1cbfuzz	Lange, dunne balken die de staart dragen als de romp zelf kort is.
+u6zol2	De warme lucht in een ballon is per kubieke meter 0,3 kg lichter dan de lucht buiten. Hoeveel kan een ballon van {v} m³ optillen?
+bcnmk1	Vermenigvuldig het volume met het verschil voor één kubieke meter. De ballon zelf hoort bij wat hij optilt.
+1hchtug	Een vliegtuig legt {d} m over de grond af in {s} seconden. Hoe snel gaat het gemiddeld?
+1i41rbh	Deel de afstand door de tijd.
+80dlmf	Lichter dan lucht
+zyd8e3	Waarom een ballon opstijgt
+mmvfsf	Warme lucht zet uit, dus past er minder van in dezelfde ruimte. De ballon met zijn warme lucht weegt minder dan de koele lucht die hij opzijduwt. Die koele lucht tilt hem op, net zoals water een kurk optilt.
+ng6koh	Parijs, 1783
+1x3bvga	Op 21 november 1783 vlogen twee mannen, Pilâtre de Rozier en de markies d’Arlandes, over Parijs in een ballon van de gebroeders Montgolfier. Een vuur hield de lucht warm. Na ongeveer 25 minuten landden ze veilig.
+1a1tu8	Ballonnen met motoren
+1kaqvp6	Een ballon gaat alleen waar de wind hem brengt. Rond 1900 konden grote luchtschepen zelf hun weg kiezen. Ze hadden een lange vorm, een licht gas, propellers en een roer. Waterstof tilt goed, maar brandt gemakkelijk. Nu gebruiken luchtschepen helium, dat niet brandt.
+15zqyet	In een moderne ballon steekt de piloot een gasbrander aan. De lucht wordt warmer en de ballon stijgt. Om te dalen wacht de piloot, of opent bovenin een klep. Een ballon reageert traag, dus de piloot moet vooruitdenken.
+182nxgy	Met de wind mee
+1xo9v8p	Een heteluchtballon kan niet sturen. Maar de wind waait op verschillende hoogten vaak in verschillende richtingen. Dus stijgt of daalt de piloot om een wind te vinden die de goede kant op gaat.
+16xg8go	Ze vliegen nog steeds
+1ihiju9	Nu dragen ballonnen mensen voor hun plezier, vaak bij zonsopgang, als de lucht koel en rustig is. Andere brengen instrumenten tot hoog boven de wolken om het weer te meten. Het idee is hetzelfde als in 1783.
+1xq6f94	Dichtheid van lucht
+1tx8b35	rho is p gedeeld door R T
+xkbwr5	Warme lucht van dezelfde druk is minder dicht. T telt vanaf het absolute nulpunt, −273 °C.
+pbine8	Massa die een ballon kan optillen
+4pyego	m is rho buiten min rho binnen, maal V
+p2f0mg	Dat moet genoeg zijn voor alles: de ballonhuls, de mand, de gasflessen en de mensen.
+6kocd0	Gasconstante van lucht: 287
+e962he	Temperatuur: °C plus 273,15
+1mjyvi0	Volume van de ballon
+13b0kfh	De ballon is van onderen open, dus de druk binnen en buiten is bijna gelijk. Alleen de temperatuur maakt het verschil. Hoger is de lucht ijler en tilt dezelfde ballon minder op. Een gasballon is juist dicht: het gas zet onderweg naar boven uit, dus daar moet ruimte voor zijn.
+19guqs8	Uitgewerkt voorbeeld: een ballon van 2.200 m³ bij 10 °C, dicht bij zeeniveau
+1jxr3x8	De koele lucht buiten weegt per kubieke meter 101.325 ÷ (287 × 283) = 1,25 kg.
+krncy7	Binnen, bij 100 °C, is dat 101.325 ÷ (287 × 373) = 0,95 kg.
+gbmw87	Het verschil, 0,30 kg, maal 2.200 m³ tilt in totaal ongeveer 660 kg op.
+15rx9is	Bij 80 °C binnenin is het maar ongeveer 540 kg.
+pv9uut	Helium tilt per kubieke meter ongeveer 1,07 kg op, meer dan drie keer zoveel als deze warme lucht.
+16bjrva	Dicht bij zeeniveau, met droge lucht. De ballon zelf telt mee in de massa.
+1fd6zze	Temperatuur buiten
+n2y7i7	Temperatuur binnen
+czn9o4	Lucht buiten
+1hr70xp	Lucht binnen
+1jrummt	Massa die hij kan optillen
+1dn9edx	De lucht binnen is niet warmer dan de lucht buiten, dus de ballon blijft op de grond.
+fxfb79	Dezelfde ballon met helium zou {n} kg optillen.
+1igtzow	Hong Kong PolyU Virtual Lab: Hot-air balloon
+142zh42	de formules voor dichtheid en draagkracht
+1ypmx35	NASA Glenn: Hot-air balloon
+13mo1rr	waarom warme lucht opstijgt, met een proef om samen met een volwassene te doen
+14mjpi9	Waarom tilt warme lucht een ballon op?
+1g8z6iq	Ze weegt minder dan dezelfde ruimte vol koele lucht.
+e2a4ou	Rook duwt hem omhoog.
+14u589t	Warme lucht heeft geen gewicht.
+9slqo0	Het vuur werkt als een raket.
+173tj0k	De zwaardere koele lucht buiten duwt de lichtere ballon omhoog.
+5b4ny4	Hoe kiest een ballonvaarder een richting?
+1417lrn	Door naar een andere wind te stijgen of te dalen.
+r885ye	Met een roer.
+178y8l6	Door uit de mand te leunen.
+1q0u41i	Door de brander te draaien.
+1u73vdl	De wind waait op verschillende hoogten vaak in verschillende richtingen.
+1005veo	Waarom vliegen ballonnen vaak bij zonsopgang?
+dv8fzf	De lucht is koel en rustig.
+1x5w4be	De zon is dichterbij.
+8ge6im	De lucht is ijler.
+16n5xn8	De vogels slapen nog.
+1utfpmg	In koele lucht tilt de ballon meer op, en rustige lucht maakt de landing zacht.
+1jm68vs	Wat kan een luchtschip dat een ballon niet kan?
+5owitx	Zelf zijn weg kiezen.
+1xujqel	Opstijgen.
+1o0wp1j	Mensen dragen.
+17723dd	Zweven zonder te bewegen.
+1y4pr1f	Propellers duwen het vooruit en een roer stuurt het.
+ae3dzs	Waarom gebruiken luchtschepen nu helium en geen waterstof?
+1jv58du	Helium brandt niet.
+1hgx8fo	Helium tilt meer op.
+1p3h41q	Helium is zwaarder dan lucht.
+1v1wtsx	Helium is warmer.
+1ybiye3	Waterstof tilt iets meer op, maar vliegt gemakkelijk in brand.
+11nixy2	De eerste vleugels
+li7rqu	Dromen en legenden
+n346s9	Mensen probeerden lange tijd vogels na te doen. In Istanbul vertellen ze nog altijd over Hezârfen Ahmed Çelebi, die in de 17e eeuw vanaf de Galatatoren zou zijn gezweefd. Maar één oud boek vertelt het verhaal, dus niemand weet hoeveel ervan waar is.
+10bk17g	Niet meer fladderen
+uifa8u	In 1799 tekende George Cayley een nieuw idee op een kleine zilveren schijf. Een machine hoeft niet te fladderen als een vogel: een vaste vleugel kan haar optillen en iets anders kan haar voortduwen. Zo werken vliegtuigen nog steeds.
+xv9nsq	Leren door te zweven
+110pw5c	Vanaf 1891 maakte Otto Lilienthal ongeveer 2.000 vluchten met zweeftoestellen die hij zelf bouwde. Hij stuurde door zijn lichaam te bewegen. In 1896 raakte zijn toestel overtrokken en viel hij dood. Wat hij had opgeschreven, hielp de mensen na hem.
+pywgmm	Meten in plaats van gokken
+1gi8pdx	De zweeftoestellen van de broers Orville en Wilbur Wright tilden veel minder op dan ze hadden berekend. Daarom bouwden ze in 1901 een windtunnel en testten daarin tot wel 200 kleine vleugels. Nu wisten ze welke vormen werkten.
+1ti6fuh	Het ontbrekende stuk: besturing
+1h3yoh6	Anderen zochten vooral naar sterkere motoren. De gebroeders Wright leerden eerst sturen: neus omhoog en omlaag, vleugels naar links en rechts, neus naar links en rechts. Vliegtuigen worden nog steeds op deze drie manieren bestuurd.
+17trber	17 december 1903
+ehjqom	Tegen een harde wind in vloog Orville Wright 37 meter in 12 seconden. Het was de eerste bestuurde vlucht van een vliegtuig met een motor en een piloot. Veel verkeersvliegtuigen zijn langer dan dat. Later die dag vloog Wilbur 260 meter.
+qrw5o9	L is een half rho v kwadraat S C L
+z26hyf	Luchtsnelheid met tegenwind
+1w0cex8	v is v g plus v w
+1tvki7h	De vleugel voelt alleen de lucht. Tegenwind komt bij de snelheid over de grond.
+fsuoma	Benodigde liftcoëfficiënt
+giu8fu	C L is W gedeeld door een half rho v kwadraat S
+jnmkrv	In horizontale vlucht is de lift gelijk aan het gewicht. Een eenvoudige vleugel haalt ongeveer 1,5 voordat hij overtrekt.
+4wfca9	Voor hun berekeningen hadden de gebroeders Wright oude tabellen gebruikt. Hun zweeftoestel van 1901 gaf maar een derde van de lift die ze verwachtten. In de windtunnel ontdekten ze dat lange, smalle vleugels beter dragen dan korte, brede. Ook zagen ze dat een grotere hoek maar tot een bepaald punt meer lift geeft. Daarna overtrekt de vleugel.
+kxy24f	Uitgewerkt voorbeeld: 17 december 1903
+3agwav	Met de piloot woog het vliegtuig ongeveer 340 kg, oftewel 3.340 N. De twee vleugels waren samen ongeveer 47 m² groot.
+izjfc8	De eerste vlucht was 36,6 m in 12 s. Dat is maar 3 m/s over de grond.
+xdbir6	Maar de wind blies met 27 mijl per uur, dat is 12 m/s. De vleugels ontmoetten de lucht met ongeveer 15 m/s.
+3wxiop	In koude lucht van 1,27 kg/m³ hadden de vleugels dan een liftcoëfficiënt nodig van 3.340 ÷ (½ × 1,27 × 15² × 47) = 0,5. Dat is makkelijk voor een gewelfde vleugel.
+4suwbj	Bij 3 m/s zonder wind hadden ze 12 nodig gehad. Dat kan geen enkele vleugel.
+1jrmmht	Horizontale vlucht in koude lucht dicht bij de grond, 1,27 kg/m³.
+1l6hwe	Massa met de piloot
+vsitvn	Te langzaam: geen eenvoudige vleugel kan zoveel dragen.
+1avphi1	Snel genoeg: de vleugel kan het gewicht dragen.
+4eeui7	US National Park Service: The first flight
+1qkxnp4	afstanden, tijden en wind
+1xnc24g	NASA Glenn: 1901 wind tunnel tests
+1m7zx11	waarom de broers een tunnel bouwden en wat ze ontdekten
+1l5qtim	NASA: Control of the 1902 glider
+1oq2rvn	hoogteroer, vleugelverdraaiing en richtingsroer
+4c3mbo	Wat was het nieuwe idee van George Cayley?
+s6n5zv	Een vaste vleugel tilt op en iets anders duwt.
+ho29m	Vleugels moeten fladderen als die van een vogel.
+1ejdkq	Hete lucht moet de machine optillen.
+ezoliw	Een machine kan zonder vleugels vliegen.
+p20jv4	Twee taken, twee onderdelen. Zo werken vliegtuigen nog steeds.
+1lg3vw	Hoe stuurde Otto Lilienthal zijn zweeftoestellen?
+1s5ko0o	Door zijn lichaam te bewegen.
+cdreik	Met een stuurwiel.
+1ntsp38	Met een motor.
+b0y3z7	Hij kon helemaal niet sturen.
+2r7lbw	Hij hing onder de vleugels, dus als hij bewoog, verschoof het zwaartepunt.
+tl05pd	Waarom bouwden de gebroeders Wright een windtunnel?
+120gvbw	Hun zweeftoestellen tilden minder op dan ze hadden berekend.
+1en0rft	Om hun motor te koelen.
+cekjxu	Om de stof op de vleugels te drogen.
+4nj0dz	Om wind te maken voor de start.
+vuoxbs	In de tunnel konden ze kleine vleugels na elkaar meten.
+u1sdwq	Wat leerden de gebroeders Wright voordat ze een motor toevoegden?
+2eu3v3	Sturen.
+nydsz8	Met de vleugels fladderen.
+11w3k77	Heel hoog vliegen.
+9jlscj	Op het water landen.
+3dscl0	Ze oefenden met zweeftoestellen die ze op drie manieren konden sturen.
+c2a56m	Waarom hielp tegenwind op 17 december 1903?
+18ro33g	Er stroomde meer lucht over de vleugels.
+1hb8k16	Hij duwde het vliegtuig van achteren.
+1pqdi2z	Hij maakte het vliegtuig lichter.
+ej6f13	Hij draaide de propellers rond.
+1ikvrwd	De vleugel voelt alleen de lucht. De tegenwind komt bij de snelheid over de grond.
+1d41p7k	Koele lucht
+1ty8u4c	Warme lucht
+1abskn6	Omhoog
+1vgkejk	Dezelfde ruimte
+11tghxf	één kubieke meter lucht
+awxe9d	10 °C: 1,25 kg
+9okhfz	100 °C: 0,95 kg
+1ivmk9f	21 november 1783
+o8a04i	Een vuur houdt de lucht warm
+8pafuu	Zakken met licht gas
+r97b92	Het luchtschip vliegt tegen de wind in, de ballon drijft mee
+131asff	Hij reageert traag
+11hs5ok	De lucht binnenin
+1xoh7h6	Hij stijgt
+oetv0v	Hij daalt
+55h6b9	Hoog: wind naar links
+4n2yya	Lager: wind naar rechts
+1qynrne	Andere hoogte, andere richting
+4yckao	Zonsopgang: koele, rustige lucht
+1yii6nx	Instrumenten voor het weer
+1sawk0u	Nu
+bs53af	17e eeuw
+1vkj2ew	Een verhaal uit een oud boek
+1esyhad	Fladderen als een vogel
+epogbt	Te zwaar, te vermoeiend
+dd08xp	De vleugel tilt
+1m12ywf	Dit duwt
+1ukxlsd	Twee taken, twee onderdelen
+1ywjvmr	Ongeveer 2.000 vluchten
+fdx6ao	Hij stuurt met zijn lichaam
+1cah8x6	Tot 250 meter ver
+1x63j1w	Een kleine vleugel in de wind
+7i94h7	Tot wel 200 vormen
+1894bux	Dit toont de lift
+pp5bni	Neus omhoog en omlaag
+1izvix2	het hoogteroer, voorop
+1u0ffvf	Vleugels links en rechts
+14j0pb0	de vleugeltips draaien
+1nczeuc	Neus links en rechts
+fb0pw7	het richtingsroer, achterop
+1wgt0rq	Harde tegenwind
+1sulgzh	Een verkeersvliegtuig van nu: 73 m
+zw6jvy	Eerste vlucht: 37 m
+ovy2py	Vierde vlucht: 260 m
+1qzle8g	Het verhaal van het vliegen
+efo3g3	Opwaartse kracht
+1lai0v9	De duw omhoog die lucht of water geeft aan iets dat lichter is dan de hoeveelheid die het opzijduwt. Ze tilt ballonnen op en houdt schepen drijvend.
+kbmtmd	Ballonhuls
+npkyo7	De grote zak van een ballon of luchtschip die de warme lucht of het lichte gas vasthoudt.
+1i6nb0v	Brander
+w8u0j7	De sterke gasvlam boven de mand van een heteluchtballon. Hij verwarmt de lucht binnenin.
+1855la5	Luchtschip
+45pi4j	Een lang luchtvaartuig gevuld met een licht gas, met motoren en een roer, zodat het kan gaan waar de piloot wil.
+1salllj	Windtunnel
+1yhnnzy	Een buis met een ventilator die lucht over een model blaast, zodat je lift en weerstand kunt meten zonder te vliegen.
+4scwt2	Dubbeldekker
+1n28xl2	Een vliegtuig met twee vleugels boven elkaar. Stijlen en draden ertussen maken ze licht en stijf.
+19cy2ng	Vleugelverdraaiing
+1enmn3n	Sturen door de tips van een buigzame vleugel te verdraaien. Latere vliegtuigen gebruiken rolroeren.
+1xrkw9z	Stijgen en dalen
+k6nnxs	Klep open om te dalen
+ezpjl1	Dit maakt de wind
+1fbnuaa	De lift groeit met het kwadraat van de luchtsnelheid. De liftcoëfficiënt zegt hoe goed de vorm en de hoek van de vleugel werken.
