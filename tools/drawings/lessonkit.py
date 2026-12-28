@@ -19,7 +19,7 @@ sys.path.insert(0, _HERE)
 from narrowbody import gloss_line  # noqa: E402
 
 P = os.path.join(_HERE, '..', '..', 'design', 'project', 'Main.dc.html')
-ORDER = ['lift', 'forces', 'axes', 'flaps', 'instruments', 'tags', 'phases', 'gear', 'backup', 'nav', 'atc', 'signs', 'engines', 'prop', 'sonic', 'press', 'weather', 'heli', 'glider', 'seaplane', 'energy', 'drone', 'autonomy', 'airtaxi']
+ORDER = ['lift', 'forces', 'axes', 'flaps', 'instruments', 'tags', 'phases', 'gear', 'backup', 'nav', 'atc', 'signs', 'engines', 'prop', 'sonic', 'press', 'weather', 'heli', 'glider', 'seaplane', 'balloon', 'firstwings', 'energy', 'drone', 'autonomy', 'airtaxi']
 
 N = '#0B2233'
 SKY, SKY2, CLOUD, GROUND = '#EEF3F5', '#BFD3DF', '#FFFFFF', '#C3CACC'
@@ -178,6 +178,33 @@ def beads_css(sel):
 def wrap_svg(inner, h=440):
     return (f'<svg class="{{{{an.cls}}}}" viewBox="0 0 1000 {h}" role="img" aria-label="{{{{an.title}}}}" style="display: block; width: 100%; height: auto">'
             + inner + '</svg>')
+
+
+# ---- the time strip of the history lessons: under the drawing, y 440 to 510, the same in all of them
+STRIP_H = 510
+MILES = (1783, 1799, 1891, 1903, 1927, 1952, 2026)
+
+
+def when(y):
+    """Where a year stands on the strip. What came before 1780 stands on the dashed part at the left."""
+    return 70 if y < 1780 else round(110 + (y - 1780) / (2026 - 1780) * 840, 1)
+
+
+def strip(sel, steps):
+    """The strip and its CSS. steps: (year, text) for each step; the text is a year, or {{an.l.key}}."""
+    n = len(steps)
+    o = [f'<g class="ts"><rect x="0" y="440" width="1000" height="70" fill="#FBF8F0"></rect><path d="M0,440 H1000" stroke="{N}" stroke-width="2.4"></path>'
+         f'<path d="M34,476 H104" stroke="{GREY}" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"></path><path d="M110,476 H950" stroke="#C9D3DA" stroke-width="6" stroke-linecap="round"></path>'
+         f'<path class="ts-l" d="M110,476 H950" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round" style="transform-origin:110px 0"></path>']
+    o += [f'<path d="M{when(y)},470 V482" stroke="{N}" stroke-width="2"></path><text x="{when(y)}" y="501" text-anchor="middle" class="sm ts-t" data-mx="21">{y}</text>' for y in (1800, 1850, 1900, 1950, 2000)]
+    o += [f'<circle cx="{when(y)}" cy="476" r="5" fill="#FFFFFF" stroke="{N}" stroke-width="2"></circle>' for y in MILES]
+    o.append(f'<g class="ts-m"><circle cx="0" cy="476" r="11" fill="{ORANGE}" stroke="#FFFFFF" stroke-width="3"></circle></g></g>')
+    o += [f'<text x="{when(y)}" y="462" text-anchor="{"end" if when(y) > 900 else "start" if when(y) < 90 else "middle"}" class="o{i + 1} ts-y" style="--d: .5s">{t}</text>' for i, (y, t) in enumerate(steps)]
+    css = (f'{sel} .ts-m{{transition:transform 1.1s ease-in-out;transform:translateX({when(steps[0][0])}px)}}{sel} .ts-l{{transition:transform 1.1s ease-in-out;transform:scaleX(0)}}'
+           + ''.join(f'{sel}.c{i + 1} .ts-m{{transform:translateX({when(y)}px)}}{sel}.c{i + 1} .ts-l{{transform:scaleX({max(.0001, (when(y) - 110) / 840):.4f})}}' for i, (y, t) in enumerate(steps))
+           + f'{sel} .ts-y{{fill:{RUST};stroke:#FBF8F0}}{sel} .ts-t{{fill:#4A6273;stroke:#FBF8F0}}@media (prefers-reduced-motion:reduce){{{sel} .ts-m,{sel} .ts-l{{transition:none}}}}')
+    assert n
+    return ''.join(o), css
 
 
 def _place(s, start, end, lid, block, mark):
