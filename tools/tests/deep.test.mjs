@@ -303,6 +303,16 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
   near(PHYS.needcl(340, 47, 15, 1.27), 0.5, 0.01, 'lift coefficient with the wind'); near(PHYS.needcl(340, 47, 3, 1.27), 12, 0.5, 'and without');
   const s0 = calc('firstwings'); has(s0.rows[0][1], '15 m/s', 'first wings calculator airspeed'); has(s0.rows[1][1], '0.50', 'first wings calculator coefficient'); has(s0.say, 'Fast enough', 'first wings calculator words'); }
 
+// New York to Paris 1927: 173 km/h, 1,700 L, 42 L an hour
+{ near(5810 / 33.5, 173, 0.6, 'average speed'); const r = PHYS.ocean(173, 0, 1700, 42);
+  near(r.t, 40, 0.6, 'hours in the air'); near(r.d, 7000, 20, 'distance'); near(r.d - 5810, 1200, 20, 'to spare'); near(PHYS.ocean(173, 20, 1700, 42).d, 6200, 20, 'with 20 km/h of headwind'); near(PHYS.ocean(173, 40, 1700, 42).d, 5400, 20, 'with 40 km/h');
+  assert.equal(PHYS.ocean(100, 100, 1700, 42).d, 0, 'a headwind as fast as the aircraft'); n++;
+  const s0 = calc('crossings'); has(s0.rows[0][1], '40.5 h', 'ocean calculator hours'); has(s0.rows[2][1], '7,000 km', 'ocean calculator distance'); has(s0.say, '1,190 km', 'ocean calculator words'); }
+
+// The skin of a cabin: 57 kPa, 1.55 m, 0.9 mm, three times as much beside a hole
+{ const r = PHYS.skin(57, 1.55, 0.9, 3); near(r.s, 98, 0.3, 'stress in the skin'); near(r.m, 295, 1, 'stress beside a hole');
+  const s0 = calc('jetage'); has(s0.rows[0][1], '98 MPa', 'skin calculator stress'); has(s0.rows[1][1], '295 MPa', 'skin calculator at the opening'); has(s0.say, 'cracks can grow', 'skin calculator words'); }
+
 // Air taxi: 2,200 kg, six rotors 2.8 m across, 150 kWh
 { const A = 6 * Math.PI * 1.4 ** 2, r = PHYS.taxi(2200, A, 60, 11, 150, 2, 20);
   near(A, 37, 0.1, 'area of the rotors'); near(r.ph / 1000, 513, 1, 'power to hover'); near(r.pc / 1000, 157, 0.5, 'power in cruise'); assert.ok(r.pc < r.ph / 3, 'under a third'); n++;
@@ -352,6 +362,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   has(right('prop', 'propeller', { d: 1.5 }), '216 km/h', 'speed from metres per turn');
   assert.equal(right('autonomy', 'meet', { d: 2, v: 80 }), '25 s', 'seconds until two aircraft meet'); assert.equal(right('airtaxi', 'energy', { d: 40 }), '30 kWh', 'energy for 40 km');
   has(right('energy', 'hydrogen', { m: 1 }), '14.1 m³', 'space for a tonne of hydrogen'); assert.equal(right('drone', 'rotors', { m: 1200 }), '300 g', 'weight on each rotor');
+  assert.equal(right('crossings', 'far', { v: 170, h: 30 }), '5,100 km', 'distance from speed and hours'); assert.equal(right('jetage', 'long', { v: 1400 }), '4 hours', 'hours for 5,600 km');
   assert.equal(right('balloon', 'lift', { v: 2000 }), '600 kg', 'mass a balloon lifts'); assert.equal(right('firstwings', 'average', { k: [90, 15] }), '6 m/s', 'average speed');
   assert.equal(right('backup', 'piston', { k: 3 }), '9 times', 'force and width of a piston');
   assert.equal(right('signs', 'other end', { n: 7 }), '25', 'other end of runway 07'); assert.equal(right('signs', 'yellow', { d: 2400 }), '1,800 m', 'start of the yellow edge lights');

@@ -1,6 +1,8 @@
 # Plan: "The story of flight", four new lessons
 
-Status: session 1 (`balloon`, `firstwings`) built on 2026-12-28, on the branch `story-of-flight`. Session 2 is not started.
+Status: session 1 (`balloon`, `firstwings`) shipped on 2026-12-28 (PR #98). Session 2 (`crossings`, `jetage`) shipped on 2026-12-28, from
+the branch `story-of-flight-2`. In `crossings` the workshop became step 3 and the women pilots step 4, so the years run in order.
+Not built: the link between the HÜRKUŞ page and `crossings` (the site has no such links yet).
 
 Written on 2026-12-28. The site has 24 lessons; this adds 4, for 28 in all, in a seventh group on the lesson overview,
 placed just before "The future of flight": **The story of flight**.
