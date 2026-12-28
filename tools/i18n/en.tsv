@@ -68,6 +68,11 @@ u6zol2	The warm air in a balloon is 0.3 kg lighter for each cubic metre than the
 bcnmk1	Multiply the volume by the difference for one cubic metre. The balloon itself is part of what it lifts.
 1hchtug	An aircraft covers {d} m over the ground in {s} seconds. How fast is it on average?
 1i41rbh	Divide the distance by the time.
+gwm533	An aircraft flies at {v} km/h over the ground for {h} hours. How far does it get?
+6kauus	Multiply the speed by the time.
+1ilzbeo	{n} hours
+fx9w9y	A flight of 5,600 km at {v} km/h. How long does it take?
+dkxpfr	Divide the distance by the speed.
 pilx8p	{n} times
 h4klae	One piston is {k} times as wide as another. The oil pressure is the same. How much harder does it push?
 3zgz6e	The force follows the area, and the area grows with the square of the width.
@@ -1875,6 +1880,144 @@ c2a56m	Why did a headwind help on 17 December 1903?
 1pqdi2z	It made the aircraft lighter.
 ej6f13	It turned the propellers.
 1ikvrwd	The wing only feels the air. The headwind is added to the speed over the ground.
+6pgfqm	Across the oceans
+1i0e4o6	From show to transport
+1p0wd3t	In 1914 a small flying boat began to carry passengers across a bay in Florida, one at a time. The trip took 23 minutes. It was the first airline to fly aeroplanes to a timetable. It lasted only four months.
+1pcydhc	Over the Atlantic
+h5myi8	In 1919 John Alcock and Arthur Brown flew from Newfoundland to Ireland without stopping, in about 16 hours. In 1927 Charles Lindbergh flew alone from New York to Paris in 33 and a half hours. Such aircraft carried mostly fuel. A headwind could make it too little.
+1jz9o66	Built in a workshop
+17gwn3q	Vecihi Hürkuş built his own aircraft in İzmir. Nobody there was qualified to check it, so on 28 January 1925 he flew it without permission. He was punished for it. In 1930 he built the next one in a rented timber workshop in Istanbul.
+hca2ra	Women in the cockpit
+1gj0uwn	In 1910 Raymonde de Laroche was the first woman to receive a pilot’s licence. In 1932 Amelia Earhart was the first woman to fly across the Atlantic alone. In the early 1930s Bedriye Tahir Gökmen learned to fly in Istanbul, at the school of Vecihi Hürkuş.
+1o25y6q	Metal, wheels and radio
+15ht888	In the 1930s smooth metal wings replaced wood and cloth. The wheels folded away, so there was less drag. Radio helped crews to find the way in cloud. Two world wars also made aircraft develop much faster.
+47n915	Above the weather
+11h8x47	In 1940 the first airliner with a pressurised cabin began to carry passengers. High up there is less bad weather, but the air is too thin to breathe. Now passengers could breathe easily up there.
+jz6hcc	Hours in the air
+ohmot4	t equals F divided by f
+azktny	The fuel in the tanks divided by what the engine burns in an hour.
+3ava2q	v g equals v minus w
+v0ci25	A headwind takes speed away. A tailwind adds it.
+91swuq	Distance without stopping
+1v591wd	d equals v g times t
+1digek6	The aircraft must land with some fuel left, so the real distance is shorter.
+1m53mzy	Fuel in the tanks
+e75rdl	Fuel burned in an hour
+eytd4y	At the start a long-range aircraft is heavy with fuel, so it needs more lift and more power. As the fuel burns it gets lighter and needs less. That is why the last hours cost less fuel than the first. The simple sum here uses one average for the whole flight.
+1ovfntn	Worked example: New York to Paris, 1927
+q86s37	The flight covered about 5,810 km in 33.5 hours. That is 173 km/h on average.
+ly10yk	The tanks held about 1,700 L. If the engine burned 42 L an hour, that is enough for about 40 hours.
+bhbq99	At 173 km/h that gives about 7,000 km. So there were almost 1,200 km to spare.
+12hjrja	With 20 km/h more headwind it would have been about 6,200 km.
+1jan3ni	With 40 km/h more headwind only about 5,400 km. Then Paris would have been out of reach.
+1w5vxzh	New York to Paris is about 5,810 km. The 42 L an hour is an example value.
+1fwkv53	The headwind is as fast as the aircraft, so it gets nowhere.
+12r1yr8	Paris is within reach, with {n} km to spare.
+sc0tu0	The fuel runs out {n} km before Paris.
+bp8d9c	IATA: Flying 100 years
+oau8z7	the first airline with a timetable, 1914
+aa11wb	Smithsonian: Spirit of St. Louis
+18ut80g	the aircraft of 1927
+s0kpc7	Wikipedia: Vecihi Hürkuş
+5ppk1h	his aircraft of 1925 and 1930, with sources
+7hr9ys	What did the first aircraft over the Atlantic mostly carry?
+1knbfp5	Fuel.
+p9x84q	Passengers.
+53m7gl	Food.
+1mt9ry2	Water.
+8j98sz	There was nowhere to land and refuel on the way.
+k0lm7m	Why can a headwind be dangerous on a long flight over the sea?
+1dxdf7m	The fuel may run out before land.
+1sswtov	The aircraft gets heavier.
+1hnp5zs	The wings lift less.
+1xqknnq	The aircraft moves more slowly over the ground but burns just as much fuel each hour.
+1p1hphe	Why did Vecihi Hürkuş fly without permission in 1925?
+4kth64	Nobody there was qualified to check his aircraft.
+174awln	He had forgotten to ask.
+1xhxhw0	Flying was forbidden.
+3xyz9x	His aircraft had no engine.
+8x1x92	He trusted his work and flew. He was punished for it, but he went on building aircraft.
+14jylbs	Why do the wheels of fast aircraft fold away?
+hnxkyb	To make less drag.
+1pwjr9k	To keep the tyres warm.
+tmbjr4	Wheels in the airflow hold the aircraft back.
+1dv4wmt	Why does an airliner have a pressurised cabin?
+mx4lzn	So people can breathe easily high up.
+hv8p9a	To keep out the noise.
+1xk3k0a	To carry more fuel.
+10g08px	High up there is less bad weather, but the air is too thin to breathe.
+acvkcg	The jet age
+7f71th	A new kind of engine
+qj8q8u	In the 1930s Frank Whittle in Britain and Hans von Ohain in Germany each worked on a jet engine, without knowing of the other. The first aircraft with a jet engine flew in Germany on 27 August 1939. A British one followed in 1941.
+1j1y1ov	Jets for passengers
+1xlhb5d	On 2 May 1952 the first jet airliner began to carry passengers. It flew higher and faster than aircraft with propellers, above most of the bad weather. It also shook less.
+1u8mx3	A hard lesson
+w90kc4	In 1954 two of these airliners broke up in the air. Investigators put a whole cabin in a tank of water and filled it under pressure again and again. The metal cracked. Stress gathers at the corners of openings, so cabin windows today have round corners.
+kqfjkk	Flying for many more people
+mmca3n	Around 1970 much larger airliners with two aisles arrived. Their new engines were quieter and used less fuel for each passenger. With so many seats, tickets became cheaper.
+16ocv58	Faster than sound, and back
+1e64jae	From 1976 to 2003 passengers could fly at twice the speed of sound. London to New York took about three and a half hours. But it was loud, used a lot of fuel and cost a lot, so few people could fly that way.
+1fdy5qf	Safer by learning
+1m485ew	In 2025 airlines carried almost five billion passengers. From 2021 to 2025 there was one fatal accident in about 5.6 million flights. Ten years earlier it was one in about 3.5 million. Every accident is studied, so that it does not happen again.
+18xb2ci	Stress in a round cabin wall
+1925vf1	sigma equals delta p times r divided by t
+yxzpm6	The air inside pushes the wall apart. A wider cabin or a thinner skin means more stress.
+10z1bwx	Stress at an opening
+awbxej	sigma max equals K times sigma
+l3pga1	Around a round hole K is about 3. At a sharp corner it is higher still.
+1bn40q8	Stress in the skin
+rtlvv6	Radius of the cabin
+6h4sha	Thickness of the skin
+o3zv82	Stress factor at the opening
+18vrdkm	One flight does no harm. But on every flight the skin is stretched and relaxed again, and a tiny crack can grow a little each time. That is metal fatigue. The skin is made thicker around windows and doors. New types are tested on the ground for many more flights than they will ever make, and cabins in service are checked for cracks.
+1mie5vr	Worked example: a cabin wall
+107cq35	The cabin holds 57 kPa more than the air outside. Its radius is 1.55 m and its skin is 0.9 mm thick.
+b4r8hb	The stress in the skin is 57 × 1.55 ÷ 0.9 = 98 MPa.
+y3vcyn	A good aluminium alloy breaks only above 400 MPa, so this looks safe.
+ua86tm	But beside a hole the stress is three times as high: almost 300 MPa. After thousands of flights that can start a crack.
+1383bc7	These are example values, not those of one aircraft.
+mdflax	A round cabin with a thin skin. kPa times m, divided by mm, gives MPa.
+hgzjcl	Stress at the opening
+wcqart	Too much: this could tear on the first flight.
+1t8qdc6	It holds once, but cracks can grow over many flights. The skin must be thicker here.
+1gv8xwj	Low stress: cracks grow very slowly.
+ewmkpt	FAA: Lessons learned from the first jet airliner accidents
+1vovdhg	the water tank and the cause
+cbkhp9	IATA: Safety report 2025
+w91u5l	one fatal accident in 5.6 million flights
+1ozhgva	Checked in December 2026
+kjvpua	Wikipedia: The first jet aircraft
+ry4kzl	27 August 1939, with sources
+gw1u4r	Who invented the jet engine?
+123aur8	Two people, each on his own.
+c20bpa	The Wright brothers.
+wp3fv7	Otto Lilienthal.
+1oqhd9y	An airline.
+1fr4fny	Frank Whittle in Britain and Hans von Ohain in Germany had the same idea.
+teo20y	What broke the first jet airliners?
+1dby13v	Cracks that grew with every flight.
+1i5hgb5	Lightning.
+9d4g9d	Too many passengers.
+ityfg3	Empty fuel tanks.
+jev0gj	Filling the cabin with air stretched the metal again and again.
+1whqlib	Why do cabin windows have round corners?
+teem2i	Stress gathers at sharp corners.
+15jfae6	For a better view.
+1mz0udp	To save glass.
+1auegdy	To keep out the cold.
+l49m95	Round corners spread the stress, so cracks don’t start so easily.
+gff096	What helped to make tickets cheaper around 1970?
+8sw4k5	More seats, and engines that used less fuel.
+1dlbgfv	Flying lower.
+1dq3y7g	Fewer airports.
+10q8yqw	Smaller windows.
+rnuwmh	The cost of a flight was shared by many more people.
+cavjk2	Why did passenger flights faster than sound end?
+rlvh36	They were loud and expensive.
+9due33	They were too slow.
+10dwbmn	The aircraft couldn’t land.
+10o7sww	People didn’t like the colour.
+1c9b8ez	They used a lot of fuel for few passengers.
 1i08hmm	New energy for flight
 jsnrty	Jet fuel is hard to beat
 1neuwvq	Jet fuel packs a lot of energy into little weight and little space. It also burns away on the way, so the aircraft gets lighter and flies more easily. But burning it adds carbon dioxide to the air, and that warms the planet. That is why people are looking for something else.
@@ -1888,7 +2031,6 @@ zu8u6h	Two ways to use hydrogen
 rrqiz1	By day, solar cells drive the motors and charge the batteries. At night the batteries take over. But the sun gives little power for each square metre. So a solar aircraft needs huge wings, must be very light, flies slowly and can carry almost nothing.
 1z0sh8y	The right energy for each journey
 1yuaj81	Batteries suit short hops. Hydrogen may one day suit medium distances. Long flights will probably need a liquid fuel for many years to come. It doesn’t have to come from oil: it can also be made from waste, or from carbon dioxide and clean electricity.
-1ozhgva	Checked in December 2026
 1w0at7u	Small training aircraft with batteries. They stay up for about 50 minutes, plus a reserve.
 vardy7	Solar aircraft that carry very little. In 2025 one without a crew stayed in the air for 67 days.
 gszt29	Jet fuel made from waste or plants, mixed with normal jet fuel. It is still only a small share.
@@ -1947,7 +2089,6 @@ vqwmk9	It is much heavier than jet fuel.
 1tbci87	It makes the wings freeze.
 8ddnsw	It needs about four times the space of jet fuel with the same energy.
 s8o9x	What is left over in a hydrogen fuel cell?
-1mt9ry2	Water.
 x1l38u	Carbon dioxide.
 164iviw	Smoke.
 cfsnka	Jet fuel.
@@ -2632,7 +2773,58 @@ fb0pw7	the rudder, at the back
 1sulgzh	An airliner of today: 73 m
 zw6jvy	First flight: 37 m
 ovy2py	Fourth flight: 260 m
-1m53mzy	Fuel in the tanks
+203r31	1930s
+5zpeev	Across the bay
+20wf1f	23 minutes
+1d5tnq2	One passenger beside the pilot
+zatwy0	New York
+a3y5vk	Paris
+6a6y5g	1919: about 16 hours
+11j4irg	1927: 33 and a half hours
+pcjptr	Mostly fuel
+81ivqo	First licence for a woman
+d7bhxf	Alone over the Atlantic
+1vw9pcu	Early 1930s
+15am5ir	Learned to fly in Istanbul
+1k7yc63	A frame of wood
+xmt493	Covered with cloth
+1j6t8lq	Istanbul, 1930
+lthxn9	Wood and cloth
+c4nc90	Smooth metal
+18mtror	The wheels fold away
+1sdu1ym	Radio shows the way
+13h4chn	High up: calm air
+1kczcha	Air to breathe in the cabin
+5ztpt5	Down here: rain and bumps
+hwry9n	Britain: Frank Whittle
+10xfr8u	Germany: Hans von Ohain
+1hvg7nf	27 August 1939
+1q6m0cu	Air in
+1fafttk	Burn
+1qtdqso	Fast jet out
+sfaj2d	Jet: higher and faster
+tp0wah	Propellers: lower and slower
+do5xlc	A cabin in a water tank
+xtfvwv	Pressure up and down, again and again
+1anx1dj	Sharp corner: a crack grows
+1cuwo8l	Round corner: less stress
+1tnak6n	One aisle
+1utpelx	6 seats in a row
+1yliibe	Two aisles
+mqv2oo	Up to 10 seats in a row
+1n2cmqu	Larger, quieter engines
+1gi54s2	Cheaper tickets
+nikbqj	Twice the speed of sound
+18clviu	About three and a half hours
+4mznqc	Other airliners: seven to eight hours
+1rjqybj	London
+1x30heq	Collect the data
+18exnx2	Find the cause
+1y3eajs	Change the design
+3ccx9o	Train the crews
+x8aix2	Flights for one fatal accident
+46bgsi	2012–2016: 3.5 million
+56pmg1	2021–2025: 5.6 million
 4ojx8h	Weight of the aircraft
 1gd8rck	Carbon dioxide
 1o3mzq6	The same energy
@@ -3882,6 +4074,14 @@ w8u0j7	The strong gas flame above the basket of a hot-air balloon. It heats the 
 1n28xl2	An aeroplane with two wings, one above the other. Struts and wires between them make them light and stiff.
 19cy2ng	Wing warping
 1enmn3n	Steering by twisting the tips of a flexible wing. Later aircraft use ailerons instead.
+1oekonc	Flying boat
+ogqobw	An aeroplane whose body floats like a boat, so it can take off from water and land on it.
+zt0p5o	Monoplane
+7c08aa	An aeroplane with one pair of wings. Almost all aeroplanes today are monoplanes.
+1yenbzm	Turbojet
+neq2cy	The first kind of jet engine. All the air goes through its hot middle, so it is loud and thirsty. Airliners now use turbofans.
+1fendd9	Metal fatigue
+1arz18a	Tiny cracks that grow when metal is stretched again and again, even by a load it can easily carry once.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.

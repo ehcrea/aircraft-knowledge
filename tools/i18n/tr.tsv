@@ -2668,7 +2668,7 @@ zwxh29	V iki eşittir V bir çarpı karekök m iki bölü m bir
 7u17vc	birimsiz
 ulld4y	Havaya göre çökme hızı
 pa4ize	Havanın yukarı doğru hızı
-197fw1h	Baştan rüzgâr
+197fw1h	Karşı rüzgâr
 1gato7z	Polar eğrisi, sözle: her planörün, her hızda ne kadar çabuk alçaldığını gösteren bir eğrisi vardır. En az çökme, perdövites hızının hemen üstündeki düşük bir hızda olur; en iyi süzülüş ise biraz daha yüksek bir hızdadır. Daha hızlı uçulunca sürükleme çabuk artar ve süzülüş dikleşir. Pilotlar ilk hıza yakın daire çizer, ikincisinde ya da daha hızlı yol alır.
 3ogtow	Örnek hesap: iki kişilik bir eğitim planörü, 600 kg, 90 km/sa hızda en iyi süzülme oranı 34
 1c17drm	90 km/sa, 25 m/s eder; planör 25 ÷ 34 ≈ 0,74 m/s ile alçalır. Ağırlığı 5.886 N olduğuna göre sürükleme yalnızca yaklaşık 173 N'dir.
@@ -2677,7 +2677,7 @@ pa4ize	Havanın yukarı doğru hızı
 1jhij1d	30 km/sa rüzgâra karşı, 1 km yükseklikten 34 km değil, yalnızca yaklaşık 23 km gider.
 ev2fn7	1 m/s ile alçalan havada, aynı 90 km/sa yalnızca yaklaşık 14'lük bir süzülme oranı verir.
 s2p8wx	Süzülme oranı sabit alınmıştır; gerçek bir planörde en iyi hızdan uzaklaştıkça düşer. Değerler örnek hesapla başlar.
-1ch86lx	Baştan rüzgâr (sıfırın altı: arkadan rüzgâr)
+1ch86lx	Karşı rüzgâr (sıfırın altı: arkadan rüzgâr)
 1k5r0mk	Yükselen hava (sıfırın altı: alçalan)
 pe1fdo	Tırmanma hızı
 1h568k1	İrtifa kaybetme hızı
@@ -2850,7 +2850,7 @@ na2tzt	Bir hava aracının ne kadar çabuk irtifa kaybettiği, saniyede metre ol
 1qfwnk2	Bir deniz uçağında su sürüklemesinin en yüksek olduğu hız; şamandıralar ya da gövde kaymaya başlamadan hemen önceki hızdır. Aşılınca kalkış kolaylaşır.
 13vzxbi	Suda kayma (planing)
 5kh8i3	Şamandıraların ya da gövdenin ön kısmı üzerinde, akan suyun itişiyle taşınarak bir sürat teknesi gibi suyun üstünde kaymak. Pilotlar buna uçak basamağın üstünde der.
-1vgok50	Baştan rüzgâr yere göre süzülüşü dikleştirir; sıfırın altında yükselen hava sayılan alçalan hava da öyle.
+1vgok50	Karşı rüzgâr yere göre süzülüşü dikleştirir; sıfırın altında yükselen hava sayılan alçalan hava da öyle.
 pjjy28	Fanın arkasında havanın küçük bir kısmı çekirdeğe girer. Dönen kanatçık sıraları onu ileri iter, aralarındaki sabit kanatçık sıraları da akışı düzeltir. Birlikte havayı basıncının yaklaşık 40 katına sıkıştırırlar; bu onu ısıtır da.
 1vy95s4	Yanma odasında memeler sıkıştırılmış havaya yakıt püskürtür. Yakıt, yaklaşık 1.500 °C'de hiç durmadan yanar. Daha serin hava odanın çevresinden akar ve küçük deliklerden içeri girer; böylece metal dayanır.
 118hg98	Sıcak gaz türbinin içinden hızla çıkar ve onu döndürür. İç içe iki mil bu gücü öne, kompresöre ve fana taşır; böylece motor kendini döndürmeyi sürdürür. Gaz, hızlı ve sıcak bir jet olarak çıkar.
@@ -3118,7 +3118,7 @@ eu0v3z	Cevap gelene kadar geçen süre
 3n2o4y	Uçağın yüksekliği
 wo531n	Mesafeler her yerde aynı değildir. Hava sahasına, radara ve ülkenin kurallarına bağlıdır: yolda 5, havalimanlarının yakınında 3 deniz mili yaygındır; radarın olmadığı okyanuslarda çok daha fazlası gerekebilir. İnce havada altimetreler daha az hassas olduğu için 29.000 feet'in üstünde eskiden 2.000 feet yükseklik farkı gerekirdi. Daha iyi altimetreli uçaklar artık 41.000 feet'e kadar 1.000 feet kullanabilir.
 1xq1fd4	Örnek hesap: aralarında 4 deniz mili olan inişler
-n4x8xi	Uçaklar 140 kt hızla, 20 kt baştan rüzgâra karşı uçuyor; yer süratleri 120 kt, yani dakikada 2 deniz mili.
+n4x8xi	Uçaklar 140 kt hızla, 20 kt karşı rüzgârda uçuyor; yer süratleri 120 kt, yani dakikada 2 deniz mili.
 1nd553x	4 ÷ 120 = 0,0333 saat = iki iniş arasında 120 saniye.
 bhwjzi	3600 ÷ 120 = saatte 30 iniş. Rüzgâr olmasa 35 olurdu.
 jweffy	Radar: 100 km uzaktaki bir uçak için sinyalin gidip dönmesi 2 × 100.000 ÷ 300.000.000 ≈ 0,00067 s sürer.
@@ -4955,3 +4955,203 @@ w8u0j7	Sıcak hava balonunun sepetinin üstündeki güçlü gaz alevi. İçeride
 k6nnxs	Alçalmak için kapağı aç
 ezpjl1	Rüzgârı bu yapar
 1fbnuaa	Kaldırma kuvveti hava hızının karesiyle artar. Kaldırma katsayısı, kanadın biçiminin ve açısının ne kadar iyi iş gördüğünü söyler.
+gwm533	Bir uçak yere göre {v} km/sa hızla {h} saat uçuyor. Ne kadar yol alır?
+6kauus	Hızı süreyle çarp.
+1ilzbeo	{n} saat
+fx9w9y	{v} km/sa hızla 5.600 km’lik bir uçuş. Ne kadar sürer?
+dkxpfr	Mesafeyi hıza böl.
+6pgfqm	Okyanusların ötesine
+1i0e4o6	Gösteriden ulaşıma
+1p0wd3t	1914’te küçük bir uçan tekne, Florida’da bir körfezin karşısına yolcu taşımaya başladı; her seferinde bir kişi. Yolculuk 23 dakika sürüyordu. Bu, uçakları tarifeye göre uçuran ilk havayoluydu. Yalnızca dört ay sürdü.
+1pcydhc	Atlantik’in üzerinden
+h5myi8	1919’da John Alcock ve Arthur Brown, Newfoundland’dan İrlanda’ya durmadan yaklaşık 16 saatte uçtu. 1927’de Charles Lindbergh, New York’tan Paris’e tek başına 33 buçuk saatte uçtu. Böyle uçaklar çoğunlukla yakıt taşırdı. Karşı rüzgâr bu yakıtı yetersiz bırakabilirdi.
+1jz9o66	Atölyede yapıldı
+17gwn3q	Vecihi Hürkuş İzmir’de kendi uçağını yaptı. Orada onu denetleyecek yetkin kimse yoktu; bu yüzden 28 Ocak 1925’te izinsiz uçtu. Bunun için ceza aldı. 1930’da bir sonrakini İstanbul’da kiraladığı bir keresteci dükkânında yaptı.
+hca2ra	Kokpitteki kadınlar
+1gj0uwn	1910’da Raymonde de Laroche, pilot lisansı alan ilk kadın oldu. 1932’de Amelia Earhart, Atlantik’i tek başına uçarak geçen ilk kadın oldu. Bedriye Tahir Gökmen 1930’ların başında İstanbul’da, Vecihi Hürkuş’un okulunda uçmayı öğrendi.
+1o25y6q	Metal, tekerlekler ve telsiz
+15ht888	1930’larda pürüzsüz metal kanatlar ahşap ve kumaşın yerini aldı. Tekerlekler içeri katlandı, böylece sürükleme azaldı. Telsiz, mürettebatın bulutta yolunu bulmasına yardım etti. İki dünya savaşı da uçakların çok daha hızlı gelişmesine yol açtı.
+47n915	Kötü havanın üstünde
+11h8x47	1940’ta basınçlı kabini olan ilk yolcu uçağı yolcu taşımaya başladı. Yukarıda kötü hava daha azdır, ama hava solumak için fazla seyrektir. Artık yolcular orada da rahatça nefes alabiliyordu.
+jz6hcc	Havada kalınan süre
+ohmot4	t eşittir F bölü f
+azktny	Depolardaki yakıtın, motorun bir saatte yaktığına bölümü.
+3ava2q	v g eşittir v eksi w
+v0ci25	Karşı rüzgâr hızı azaltır. Arkadan rüzgâr artırır.
+91swuq	Durmadan gidilen mesafe
+1v591wd	d eşittir v g çarpı t
+1digek6	Uçak bir miktar yakıtla inmelidir, bu yüzden gerçek mesafe daha kısadır.
+e75rdl	Bir saatte yakılan yakıt
+eytd4y	Uzun menzilli bir uçak kalkışta yakıtla ağırdır, bu yüzden daha çok kaldırma ve güç ister. Yakıt yandıkça hafifler ve daha azı yeter. Son saatlerin ilk saatlerden daha az yakıt harcaması bundandır. Buradaki basit hesap, bütün uçuş için tek bir ortalama kullanır.
+1ovfntn	Çözümlü örnek: New York’tan Paris’e, 1927
+q86s37	Uçuş 33,5 saatte yaklaşık 5.810 km sürdü. Bu, ortalama 173 km/sa demektir.
+ly10yk	Depolarda yaklaşık 1.700 L yakıt vardı. Motor saatte 42 L yaktıysa, bu yaklaşık 40 saate yeter.
+bhbq99	173 km/sa hızla bu, yaklaşık 7.000 km eder. Yani geriye neredeyse 1.200 km’lik pay kalıyordu.
+12hjrja	Karşı rüzgâr 20 km/sa daha güçlü olsaydı, yaklaşık 6.200 km olurdu.
+1jan3ni	40 km/sa daha güçlü karşı rüzgârla yalnızca yaklaşık 5.400 km olurdu. O zaman Paris’e ulaşılamazdı.
+1w5vxzh	New York ile Paris arası yaklaşık 5.810 km’dir. Saatte 42 L bir örnek değerdir.
+1fwkv53	Karşı rüzgâr uçak kadar hızlı, bu yüzden uçak ilerleyemez.
+12r1yr8	Paris’e ulaşılabilir, geriye {n} km’lik pay kalır.
+sc0tu0	Yakıt Paris’e {n} km kala biter.
+bp8d9c	IATA: Flying 100 years
+oau8z7	tarifeli ilk havayolu, 1914
+aa11wb	Smithsonian: Spirit of St. Louis
+18ut80g	1927’deki uçak
+s0kpc7	Wikipedia: Vecihi Hürkuş
+5ppk1h	1925 ve 1930’daki uçakları, kaynaklarıyla (İngilizce)
+7hr9ys	Atlantik’i geçen ilk uçaklar en çok ne taşıyordu?
+1knbfp5	Yakıt.
+p9x84q	Yolcu.
+53m7gl	Yiyecek.
+8j98sz	Yolda inip yakıt alacak bir yer yoktu.
+k0lm7m	Deniz üzerindeki uzun bir uçuşta karşı rüzgâr neden tehlikeli olabilir?
+1dxdf7m	Yakıt karaya varmadan bitebilir.
+1sswtov	Uçak ağırlaşır.
+1hnp5zs	Kanatlar daha az kaldırır.
+1xqknnq	Uçak yere göre daha yavaş gider ama saatte aynı miktarda yakıt yakar.
+1p1hphe	Vecihi Hürkuş 1925’te neden izinsiz uçtu?
+4kth64	Orada uçağını denetleyecek yetkin kimse yoktu.
+174awln	Sormayı unutmuştu.
+1xhxhw0	Uçmak yasaktı.
+3xyz9x	Uçağının motoru yoktu.
+8x1x92	Yaptığı işe güvendi ve uçtu. Bunun için ceza aldı ama uçak yapmayı sürdürdü.
+14jylbs	Hızlı uçakların tekerlekleri neden içeri katlanır?
+hnxkyb	Sürüklemeyi azaltmak için.
+1pwjr9k	Lastikleri sıcak tutmak için.
+tmbjr4	Hava akımındaki tekerlekler uçağı yavaşlatır.
+1dv4wmt	Bir yolcu uçağının neden basınçlı kabini vardır?
+mx4lzn	İnsanlar yukarıda rahatça nefes alabilsin diye.
+hv8p9a	Gürültüyü dışarıda tutmak için.
+1xk3k0a	Daha çok yakıt taşımak için.
+10g08px	Yukarıda kötü hava daha azdır, ama hava solumak için fazla seyrektir.
+acvkcg	Jet çağı
+7f71th	Yeni bir motor türü
+qj8q8u	1930’larda Britanya’da Frank Whittle ve Almanya’da Hans von Ohain, birbirinden habersiz birer jet motoru üzerinde çalıştı. Jet motorlu ilk uçak 27 Ağustos 1939’da Almanya’da uçtu. 1941’de bir Britanya uçağı onu izledi.
+1j1y1ov	Yolcular için jetler
+1xlhb5d	2 Mayıs 1952’de ilk jet yolcu uçağı yolcu taşımaya başladı. Pervaneli uçaklardan daha yüksekten ve daha hızlı, kötü havanın çoğunun üstünden uçuyordu. Ayrıca daha az sarsılıyordu.
+1u8mx3	Acı bir ders
+w90kc4	1954’te bu yolcu uçaklarından ikisi havada parçalandı. Araştırmacılar bütün bir kabini su tankına koyup basınçla tekrar tekrar doldurdu. Metal çatladı. Gerilme, açıklıkların köşelerinde toplanır; bu yüzden bugün kabin pencerelerinin köşeleri yuvarlaktır.
+kqfjkk	Çok daha fazla insan için uçmak
+mmca3n	1970 dolaylarında iki koridorlu, çok daha büyük yolcu uçakları geldi. Yeni motorları daha sessizdi ve yolcu başına daha az yakıt harcıyordu. Bu kadar çok koltukla biletler ucuzladı.
+16ocv58	Sesten hızlı, sonra geri
+1e64jae	1976’dan 2003’e kadar yolcular ses hızının iki katıyla uçabiliyordu. Londra’dan New York’a yaklaşık üç buçuk saat sürüyordu. Ama gürültülüydü, çok yakıt harcıyordu ve pahalıydı; bu yüzden az kişi böyle uçabildi.
+1fdy5qf	Öğrenerek daha güvenli
+1m485ew	2025’te havayolları neredeyse beş milyar yolcu taşıdı. 2021’den 2025’e kadar yaklaşık 5,6 milyon uçuşta bir ölümlü kaza oldu. On yıl önce bu, yaklaşık 3,5 milyonda birdi. Her kaza, bir daha olmasın diye incelenir.
+18xb2ci	Yuvarlak bir kabin duvarındaki gerilme
+1925vf1	sigma eşittir delta p çarpı r bölü t
+yxzpm6	İçerideki hava duvarı dışa iter. Daha geniş bir kabin ya da daha ince bir kaplama, daha çok gerilme demektir.
+10z1bwx	Bir açıklıktaki gerilme
+awbxej	sigma maks eşittir K çarpı sigma
+l3pga1	Yuvarlak bir deliğin çevresinde K yaklaşık 3’tür. Keskin bir köşede daha da yüksektir.
+1bn40q8	Kaplamadaki gerilme
+rtlvv6	Kabinin yarıçapı
+6h4sha	Kaplamanın kalınlığı
+o3zv82	Açıklıktaki gerilme çarpanı
+18vrdkm	Tek bir uçuş zarar vermez. Ama her uçuşta kaplama gerilir ve gevşer; küçücük bir çatlak her seferinde biraz büyüyebilir. Buna metal yorulması denir. Kaplama, pencere ve kapıların çevresinde daha kalın yapılır. Yeni tipler yerde, yapacaklarından çok daha fazla uçuş için denenir; hizmetteki kabinler de çatlaklara karşı kontrol edilir.
+1mie5vr	Çözümlü örnek: bir kabin duvarı
+107cq35	Kabinde, dışarıdaki havadan 57 kPa fazla basınç var. Yarıçapı 1,55 m, kaplaması 0,9 mm kalınlığında.
+b4r8hb	Kaplamadaki gerilme 57 × 1,55 ÷ 0,9 = 98 MPa’dır.
+y3vcyn	İyi bir alüminyum alaşımı ancak 400 MPa’nın üstünde kopar, bu yüzden güvenli görünür.
+ua86tm	Ama bir deliğin yanında gerilme üç kat fazladır: neredeyse 300 MPa. Binlerce uçuştan sonra bu bir çatlak başlatabilir.
+1383bc7	Bunlar örnek değerlerdir, belirli bir uçağın değerleri değildir.
+mdflax	İnce kaplamalı yuvarlak bir kabin. kPa çarpı m, bölü mm, MPa verir.
+hgzjcl	Açıklıktaki gerilme
+wcqart	Çok fazla: bu, daha ilk uçuşta yırtılabilir.
+1t8qdc6	Bir kez dayanır, ama çatlaklar birçok uçuşta büyüyebilir. Kaplama burada daha kalın olmalı.
+1gv8xwj	Düşük gerilme: çatlaklar çok yavaş büyür.
+ewmkpt	FAA: ilk jet yolcu uçağı kazalarından çıkarılan dersler (İngilizce)
+1vovdhg	su tankı ve neden
+cbkhp9	IATA: Safety report 2025
+w91u5l	5,6 milyon uçuşta bir ölümlü kaza
+kjvpua	Wikipedia: ilk jet uçağı (İngilizce)
+ry4kzl	27 Ağustos 1939, kaynaklarıyla
+gw1u4r	Jet motorunu kim icat etti?
+123aur8	Birbirinden habersiz iki kişi.
+c20bpa	Wright kardeşler.
+wp3fv7	Otto Lilienthal.
+1oqhd9y	Bir havayolu.
+1fr4fny	Britanya’da Frank Whittle ve Almanya’da Hans von Ohain aynı fikri buldu.
+teo20y	İlk jet yolcu uçaklarını ne kırdı?
+1dby13v	Her uçuşta büyüyen çatlaklar.
+1i5hgb5	Yıldırım.
+9d4g9d	Çok fazla yolcu.
+ityfg3	Boş yakıt depoları.
+jev0gj	Kabini havayla doldurmak metali tekrar tekrar gerdi.
+1whqlib	Kabin pencerelerinin köşeleri neden yuvarlaktır?
+teem2i	Gerilme keskin köşelerde toplanır.
+15jfae6	Daha iyi bir manzara için.
+1mz0udp	Camdan tasarruf etmek için.
+1auegdy	Soğuğu dışarıda tutmak için.
+l49m95	Yuvarlak köşeler gerilmeyi dağıtır, böylece çatlaklar kolay başlamaz.
+gff096	1970 dolaylarında biletlerin ucuzlamasına ne yardım etti?
+8sw4k5	Daha çok koltuk ve daha az yakıt harcayan motorlar.
+1dlbgfv	Daha alçaktan uçmak.
+1dq3y7g	Daha az havalimanı.
+10q8yqw	Daha küçük pencereler.
+rnuwmh	Bir uçuşun maliyeti çok daha fazla kişi arasında paylaşıldı.
+cavjk2	Sesten hızlı yolcu uçuşları neden sona erdi?
+rlvh36	Gürültülü ve pahalıydılar.
+9due33	Çok yavaştılar.
+10dwbmn	Uçak inemiyordu.
+10o7sww	İnsanlar rengini beğenmedi.
+1c9b8ez	Az sayıda yolcu için çok yakıt harcıyorlardı.
+203r31	1930’lar
+5zpeev	Körfezin karşısına
+20wf1f	23 dakika
+1d5tnq2	Pilotun yanında tek yolcu
+zatwy0	New York
+a3y5vk	Paris
+6a6y5g	1919: yaklaşık 16 saat
+11j4irg	1927: 33 buçuk saat
+pcjptr	Çoğu yakıt
+81ivqo	Bir kadının ilk lisansı
+d7bhxf	Tek başına Atlantik’te
+1vw9pcu	1930’ların başı
+15am5ir	Uçmayı İstanbul’da öğrendi
+1k7yc63	Ahşap iskelet
+xmt493	Kumaşla kaplı
+1j6t8lq	İstanbul, 1930
+lthxn9	Ahşap ve kumaş
+c4nc90	Pürüzsüz metal
+18mtror	Tekerlekler içeri katlanır
+1sdu1ym	Telsiz yolu gösterir
+13h4chn	Yukarıda: sakin hava
+1kczcha	Kabinde solunacak hava
+5ztpt5	Aşağıda: yağmur ve sarsıntı
+hwry9n	Britanya: Frank Whittle
+10xfr8u	Almanya: Hans von Ohain
+1hvg7nf	27 Ağustos 1939
+1q6m0cu	Hava girer
+1fafttk	Yanma
+1qtdqso	Hızlı jet çıkar
+sfaj2d	Jet: daha yüksek ve hızlı
+tp0wah	Pervane: daha alçak ve yavaş
+do5xlc	Su tankında bir kabin
+xtfvwv	Basınç tekrar tekrar artar ve azalır
+1anx1dj	Keskin köşe: çatlak büyür
+1cuwo8l	Yuvarlak köşe: az gerilme
+1tnak6n	Tek koridor
+1utpelx	Bir sırada 6 koltuk
+1yliibe	İki koridor
+mqv2oo	Bir sırada en çok 10 koltuk
+1n2cmqu	Büyük, sessiz motorlar
+1gi54s2	Daha ucuz biletler
+nikbqj	Ses hızının iki katı
+18clviu	Yaklaşık üç buçuk saat
+4mznqc	Diğer yolcu uçakları: yedi-sekiz saat
+1rjqybj	Londra
+1x30heq	Verileri topla
+18exnx2	Nedeni bul
+1y3eajs	Tasarımı değiştir
+3ccx9o	Ekibi eğit
+x8aix2	Bir ölümlü kazaya düşen uçuş
+46bgsi	2012–2016: 3,5 milyon
+56pmg1	2021–2025: 5,6 milyon
+1oekonc	Uçan tekne
+ogqobw	Gövdesi tekne gibi yüzen uçak; böylece sudan kalkıp suya inebilir.
+zt0p5o	Tek kanatlı uçak
+7c08aa	Bir çift kanadı olan uçak. Bugünkü uçakların neredeyse hepsi böyledir.
+1yenbzm	Turbojet
+neq2cy	İlk jet motoru türü. Havanın tamamı sıcak orta bölümünden geçer, bu yüzden gürültülüdür ve çok yakıt harcar. Yolcu uçakları artık turbofan kullanır.
+1fendd9	Metal yorulması
+1arz18a	Metal, bir kez kolayca taşıyabildiği bir yük altında bile tekrar tekrar gerilince büyüyen küçücük çatlaklar.
