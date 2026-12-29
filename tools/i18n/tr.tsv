@@ -5278,3 +5278,213 @@ n06k6	Balonların, helikopterlerin ve deniz uçaklarının bunu nasıl yaptığ�
 1gur3vr	Baştan başla
 1s03qfe	Bu son duraktı
 7lrbxd	Bütün yolu tamamladın!
+1mdb5zn	Aynı çekme kuvveti için karbon çubuk, alüminyum çubuğun yaklaşık %45'i kadar gelir. Alüminyum çubuk {m} kg. Karbon çubuk kaç kilogram?
+10qgec8	Kütlenin %45'ini al: 0,45 ile çarp.
+1vcfuz5	Bir ekin her metresi için 53 perçin gerekiyor. {l} metrelik ek için kaç perçin gerekir?
+j6t6ns	Bir metredeki perçin sayısını uzunlukla çarp. Bütün bir uçağa binlercesi gerekir.
+sypgqr	Uçaklar neden yapılır?
+idpuq5	Hafif ve sağlam
+pupfr2	Bir uçak her uçuşta kendi ağırlığını da kaldırmak zorundadır. Bu yüzden asıl soru bir malzemenin ne kadar sağlam olduğu değil, ağırlığına göre ne kadar sağlam olduğudur. Bu dört çubuk aynı yükü taşıyabilir, ama birinin ağırlığı bir başkasının yalnızca üçte biridir.
+j2hpjs	Kanat içi boş bir kutudur
+1mges8g	Kiriş denen uzun parçalar gövdeden kanat ucuna uzanır. Kaburgalar onları birleştirir ve kanada biçimini verir. İnce bir kaplama kutuyu kapatır ve yükü taşımaya yardım eder. Çoğu yolcu uçağında içerideki boşlukta yakıt bulunur.
+k1pjmr	İnce ama sert
+ae20ix	İnce bir levhayı uçlarından itersen burkulur. İç taraftaki stringer denen uzun destekler bunu önler; tıpkı katların kartonu sertleştirmesi gibi. Böylece kaplama ince ve hafif kalabilir.
+9gp4yq	Doğru yere doğru metal
+cybzua	Alüminyum hafiftir ve kolay biçim alır; bu yüzden kaplamada ve kaburgalarda kullanılır. İniş takımındaki sert darbeleri sağlam çelik karşılar. Titanyum ise motorların yanındaki sıcak yerlerde de sağlam kalır.
+1slrcd	Kat kat karbon
+1o8ayf0	Karbon lifler çok sağlamdır, ama yalnızca boyları yönünde. Bu yüzden lif ve reçineden ince tabakalar farklı yönlerde üst üste konur. Otoklav denen büyük bir fırında ısı ve basınç onları tek bir sert parçaya dönüştürür.
+1pgzbm9	Her zaman bir karışım
+115r9rq	En yeni büyük yolcu uçaklarında yapının ağırlığının yaklaşık yarısı kompozittir, çoğu da karbon lif. 1990'ların büyük bir yolcu uçağında bu yalnızca onda bir kadardı. Hiçbir malzeme her yerde en iyisi değildir; bu yüzden her uçak bir karışımdır.
+1iy5fwj	Çubuğa gereken alan
+3jjh0a	A eşittir F bölü sigma
+1mah48n	Aynı kuvvet için daha sağlam bir malzemede daha ince bir çubuk yeter.
+bb9r40	Çubuğun kütlesi
+mxvtmh	m eşittir ro çarpı A çarpı L
+k0afnv	Önemli olan, dayanımın yoğunluğa oranıdır: ağır bir malzemenin ince çubuğu yine de ağır olabilir.
+yjdy9b	Çubuktaki kuvvet
+1gdpuq9	Kopma dayanımı
+nfronk	Kesit alanı
+1aacihx	Dayanım işin yalnızca bir yanıdır. Bir parça ayrıca sert olmalı, darbelere, ısıya ve neme dayanmalı, binlerce uçuş boyunca iş görmelidir. Metal hasarını ezik ya da çatlak olarak gösterir. Kompozit ise bir darbeyle dışarıdan sağlam görünürken içeriden zarar görebilir; bu yüzden sesle kontrol edilir. Uçaklarda yaygın kullanılan bir reçine 180 °C'de ve 7 bar basınçta iki saatte sertleştirilir.
+y1ijz0	Çözümlü örnek: 10 ton için bir çubuk
+1f77zb5	1 metrelik bir çubuk ancak 100 kN taşıyacak; bu yaklaşık 10 tonun ağırlığıdır.
+bznarp	Alüminyum yaklaşık 460 MPa'da kopar. Çubuğa 217 mm² gerekir ve kütlesi 0,60 kg olur.
+1nezk1m	Sağlam çelik yaklaşık 990 MPa'da kopar. Çubuk çok daha incedir, 101 mm², ama 0,79 kg gelir.
+1qzk8if	Titanyum, yaklaşık 950 MPa: 105 mm² ve 0,47 kg.
+1h4txch	Lifleri iki yönde uzanan karbon lif, yaklaşık 600 MPa: 167 mm² ve yalnızca 0,27 kg.
+5l1z6d	Gerçek bir parça daha kalın olurdu, çünkü kopmaya hiç yaklaşmamalıdır. Çok daha sağlam çelikler de vardır.
+emd1hb	Yalnızca çekilen düz bir çubuk. Sayılar tipik değerlerdir, tek bir ürüne ait değildir.
+onllxv	Aynı çubuk alüminyumdan
+1cdyue0	Alüminyumdan hafif.
+1emzsqr	Alüminyumdan ağır.
+a7bq40	Yaklaşık alüminyum kadar ağır.
+1lqh6bd	Performance Composites: karbon lif, çelik ve alüminyumun dayanımı (İngilizce)
+1jqyqjq	kopma dayanımları
+wsqyai	Hexcel: bir uçak reçinesinin veri sayfası (İngilizce)
+1psu0tr	180 °C, 7 bar
+193hssf	Wikipedia: modern bir yolcu uçağının malzemeleri (İngilizce)
+1g8m5jx	ağırlıkça yaklaşık yarısı kompozit, kaynaklarıyla
+r7gkqa	Uçak malzemesinde en önemli şey nedir?
+1v860r0	Ağırlığına göre ne kadar sağlam olduğu.
+131kflr	Rengi.
+2sgus1	Olabildiğince ağır olması.
+1fgnkr	Hiç esnememesi.
+x1rmw8	Fazladan her kilogramın her uçuşta kaldırılması gerekir.
+1fsd0mz	Çoğu yolcu uçağı yakıtını nerede taşır?
+1xgc0n9	İçi boş kanatlarda.
+iqa7v6	Koltukların altında.
+1aljni	Burunda.
+14ibhgv	Tekerleklerde.
+1q83dlw	Kirişlerle kaburgalar arasındaki boşluğu kaplama kapatır.
+cj5s7g	İnce kaplamada neden stringerler vardır?
+1n8d9v1	Burkulmasın diye.
+fenb4g	Boyayı tutsun diye.
+rzy4jn	Yakıtı sıcak tutsun diye.
+4udgxi	Daha güzel görünsün diye.
+os51f1	Kartonun katları gibi iş görürler.
+105w8f9	Titanyum en çok nerede işe yarar?
+1q2s9qz	Motorların yanındaki sıcak yerlerde.
+14qfl5z	Koltuklarda.
+w3llei	Pencerelerde.
+haq7x8	Lastiklerde.
+7kem7n	Alüminyumu yumuşatan sıcaklıklarda sağlam kalır.
+13hlnr6	Karbon lif katları neden farklı yönlerde durur?
+fqg8zy	Lifler yalnızca boyları yönünde sağlamdır.
+l2eo0c	Daha hoş görünsün diye.
+1gnt3aa	Reçineden tasarruf etmek için.
+9sfwh1	Yağmur akıp gitsin diye.
+1g0tr35	Yükler birçok yönden gelir; bu yüzden her yöne bakan lifler olmalıdır.
+10e8gsm	Her çubuk ancak 10 ton taşır
+1pimbfq	Alüminyum
+1ea4gpw	Çelik
+tsy0dy	Titanyum
+1mq800w	Karbon lif
+12yasaa	Çubuk: 0,60 kg
+107rnik	Çubuk: 0,79 kg
+1j1bk77	Çubuk: 0,47 kg
+ge9hr1	Çubuk: 0,27 kg
+q7ahmw	10 t
+djtler	Stringerli kaplama
+10lbuxo	Ön kiriş
+w1mokj	Kaburgalar
+1trox01	Aradaki boşlukta yakıt
+1x06xkd	İnce levha burkulur
+i51mex	Stringerlerle düz kalır
+3v6w6l	Kesit: düz
+1wm8afu	Kesit: destekli
+vjao6t	Kaplama, kaburga
+2i3sz0	Sıcak yerler
+rhtd2z	Her kat kendi yönünde
+1l5ghqp	Otoklav, kesilmiş
+1iz0z42	Basınç
+ijlv2e	Isı reçineyi sertleştirir
+pa8emy	En yeni yolcu uçaklarından biri
+1koa4ic	Yaklaşık yarısı kompozit
+qespm0	1990'lardan bir yolcu uçağı
+ikltnt	Yaklaşık onda biri kompozit
+1mcv50b	Saçtan ince, boyları yönünde çok sağlam karbon iplikler. Reçine içinde hafif ve sert bir kompozit oluştururlar.
+1jgvjq5	Çeliğin yarısından biraz ağır, sıcakta da sağlam kalan güçlü bir metal. Pahalıdır ve işlenmesi zordur.
+r6msjx	Otoklav
+1advydy	İçinde basınç da olan büyük bir fırın. Karbon lif ve reçine katları burada tek bir sert parçaya dönüşür.
+xvl1or	Kirişler ve kaburgalar
+kpp8u1	Kanadın iskeleti. Kirişler gövdeden kanat ucuna uzanan uzun parçalardır. Kaburgalar onları enine keser ve kanada biçimini verir.
+1dvx874	Uçaklar nasıl yapılır
+apqnpi	Parçalardan uçağa
+otmqg3	Milyonlarca parça
+1r1ni68	Her perçini sayarsan bir yolcu uçağında milyonlarca parça vardır. Bunları birçok ülkede birçok şirket yapar. Önemli parçaların bir numarası olur; böylece nereden geldikleri her zaman bulunabilir.
+1f05i8m	Önce büyük bölümler
+1p4u24h	Fabrikalar bütün bölümler yapar: burun, orta, kuyruk ve kanatlar. Böylece birçok ekip aynı anda çalışabilir. Bir bölüm kara, deniz ya da hava yoluyla yola çıktığında boruları ve kabloları içinde hazırdır.
+1ku5hn3	Tam doğru yerde tutulur
+13ynw6w	Montaj hangarında, montaj kalıbı ve beşik denen çerçeveler bölümleri sabit tutar. Lazerler tam yerlerini ölçer. Sonra krikolar onları azar azar hareket ettirir, ta ki birbirine oturana kadar.
+iu8cps	Kalıcı olarak birleşir
+1ix75wb	İki parçadan birden delik açılır. Aralarına, hava dışarı çıkmasın ve su içeri girmesin diye sızdırmazlık macunu sürülür. Sonra perçinler onları bir arada tutar: tek bir uçakta binlercesi vardır.
+c0y6kx	Artık bir uçak oluyor
+1b5ekq4	Kuyruk, iniş takımı ve motorlar takılır, ardından içeride kabin hazırlanır. Uçak istasyondan istasyona ilerler ve her birinde her uçağa aynı iş yapılır.
+1ez7lat	Açılır ve kontrol edilir
+1atab6y	Şimdi elektrik verilir; kumandalar, ışıklar ve tekerlekler yerde denenir. Uçak boyanır ve tartılır, çünkü ekibin ağırlığını ve dengesini bilmesi gerekir. Bir havayoluna verilmeden önce onu test pilotları uçurur.
+1h9wylf	Kabin boyunca uzanan ekteki çekme
+xzvlfr	q eşittir delta p çarpı r
+vm9oms	Ekin her metresine düşen kuvvet. Basınçla ve kabinin genişliğiyle artar.
+qvxw9u	Bir perçinin taşıyabildiği
+lw1yey	F eşittir tau çarpı pi çarpı d kare bölü 4
+1ehdc7g	Levhalar perçini ikiye kesmeye çalışır. İki kat kalın bir perçin dört kat fazla taşır.
+1rqephz	Metre başına perçin
+16wtev5	n eşittir 1,5 çarpı q bölü F
+d22fgy	1,5 güvenlik katsayısıdır: ek, yarısı kadar fazlasını da taşımalıdır.
+1warabn	Ekin her metresindeki çekme
+1ryv7jb	Perçinin kesme dayanımı
+cso0z1	Perçinin kalınlığı
+6nes7a	Gerçek eklerde bundan daha çok, birkaç sıra perçin vardır; böylece her biri uçuştan uçuşa daha az zorlanır. Çoğu zaman yapıştırıcı da kullanılır. Kompozit parçalar yapıştırılır ya da cıvatalanır, çünkü perçin çakmak katlara zarar verebilir. Tek parça halinde yapılan büyük parçalarda daha az ek olur; bu hem ağırlıktan hem işten kazandırır.
+v339y3	Çözümlü örnek: kabin boyunca bir ek
+141e0g8	Kabinde dışarıdaki havadan 57 kPa fazla basınç vardır. Yarıçapı 2 m.
+1h4k5q7	Ekin her metresi 57 × 2 = 114 kN ile çekilir; bu yaklaşık 12 tonun ağırlığıdır.
+1om376x	4,8 mm kalınlığında bir alüminyum perçinin alanı 18,1 mm²'dir. 180 MPa'da yaklaşık 3,3 kN taşır.
+x08j8o	114 ÷ 3,26 = metre başına 35 perçin.
+16caay	1,5 güvenlik katsayısıyla bu 53 olur; iki ya da üç sıra halinde.
+qmt1p3	Alüminyum perçinler, 180 MPa, her biri tek yerden kesilir. Burada yalnızca basınç hesaba katılır.
+1nj9rhf	Çok fazla: daha kalın perçinler ya da daha sağlam bir ek daha iyi olurdu.
+qe5t2c	Bunlar iki ya da üç sıraya sığar.
+teulai	Airbus: bir uçak nasıl üretilir (İngilizce)
+172rl4l	milyonlarca parça, beş büyük bölüm
+zku2px	Boeing Distribution: bir uçak perçininin verileri (İngilizce)
+bmpad5	kesme dayanımı 26.000 psi, yaklaşık 180 MPa
+13623wl	Bir yolcu uçağı neden önce büyük bölümler halinde yapılır?
+4jl5ha	Birçok ekip aynı anda çalışabilir.
+17orm9h	Uçağı hafifletir.
+o9ooip	Hangarlar hep küçüktür.
+inaivu	Bölümler oraya kendi kendine uçar.
+155zi2e	Her bölümün boruları ve kabloları, diğerlerine eklenmeden önce takılır.
+1v690dz	Montaj kalıbı ne işe yarar?
+1mllk95	Parçaları tam doğru yerde tutar.
+l64qfh	Boyayı karıştırır.
+fokgxt	Motorları çalıştırır.
+13chn8n	Pilotu kaldırır.
+2ttanf	Delikler ve kenarlar ancak o zaman birbirine oturur.
+1ns6ni	Bir ekte neden sızdırmazlık macunu vardır?
+7y90po	Hava içeride, su dışarıda kalsın diye.
+pseue6	Parlasın diye.
+1l1eu0k	Bükülsün diye.
+1konnpx	Parçaları perçinler bir arada tutar, macun ise aradaki boşluğu kapatır.
+1fnu7qx	Önemli parçaların neden numarası vardır?
+r6vy80	Nereden geldikleri bulunabilsin diye.
+18e8z6t	Yolcuları saymak için.
+24uzkg	Süs olsun diye.
+1hzh0hm	Bilet fiyatını belirlemek için.
+1p8jwp	Bir parçada sorun varsa aynı seriden olan diğerleri bulunabilir.
+1wz237e	Bitmiş bir uçak neden tartılır?
+1dk5qrq	Ekip ağırlığını ve dengesini bilmelidir.
+nx95io	Kiloyla satılır.
+16y9o51	Zemini denemek için.
+xgwslo	Boyayı seçmek için.
+1ejsbf9	Kalkış ve iniş hızları ağırlığa bağlıdır.
+rpcfzw	No. 4718
+ikbnyh	Kolayca izlenir
+mia0r8	Kuyruk hava yoluyla gelir
+4pmuo9	Orta bölüm kara yoluyla
+yw5fbm	Kanatlar deniz yoluyla gelir
+razhsk	Montaj hangarı
+qmaogm	Bu bölüm sabit durur
+qtnmgw	Bu bölüm hareket eder
+z4v0ud	Lazerler ölçer
+rjatjm	Beşikler ve krikolar
+10yy24r	1. Del
+1k61pnm	2. Macunla
+syevus	3. Perçinle
+qagyea	İki levhadan geçen bir delik
+t3aqtq	Hava içeride, su dışarıda kalır
+wpc35s	Ucu bastırılıp yassılaştırılır
+14h4a6b	Kuyruk
+16ub3v8	İstasyondan istasyona
+oeyzo2	Boyanır
+1opte0q	38 t
+1u1mcfr	4 t
+tbgg7c	Tekerleklerden tartılır
+1gnx5yd	Işıklar ve kumandalar denenir
+1ur68rb	Perçin
+1x81le6	İki levhayı kalıcı olarak birleştiren metal pim. Bir ucunda başı vardır; öbür ucu delikten geçirildikten sonra bastırılıp yassılaştırılır.
+m5tmox	Montaj kalıbı
+1q4ynoq	Parçalar birleştirilirken onları tam doğru yerde tutan sağlam bir çerçeve.
+5k7ui1	Sızdırmazlık macunu
+18nvzg	İki parça arasına sürülen yumuşak, yapışkan bir macun. Biraz sertleşir ve havayı, yakıtı ve suyu olması gereken yerde tutar.
+svxvo5	Son montaj
+sncc0c	Uçak yapımının son bölümü: bitmiş bölümler, kanatlar, kuyruk, iniş takımı ve motorlar tek bir hangarda bir araya gelir.
+q6rdu9	Kolay biçim alan ve çelik gibi paslanmayan hafif bir metal. Uçaklarda, sağlamlaşsın diye biraz bakır ya da çinko katılmış alaşımları kullanılır.

@@ -68,6 +68,10 @@ u6zol2	The warm air in a balloon is 0.3 kg lighter for each cubic metre than the
 bcnmk1	Multiply the volume by the difference for one cubic metre. The balloon itself is part of what it lifts.
 1hchtug	An aircraft covers {d} m over the ground in {s} seconds. How fast is it on average?
 1i41rbh	Divide the distance by the time.
+1mdb5zn	For the same pull, a carbon rod weighs about 45% of an aluminium rod. The aluminium rod weighs {m} kg. How heavy is the carbon rod?
+10qgec8	Take 45% of the mass: multiply by 0.45.
+1vcfuz5	A joint needs 53 rivets for each metre. How many rivets does a joint of {l} metres need?
+j6t6ns	Multiply the rivets for each metre by the length. A whole aircraft needs thousands.
 gwm533	An aircraft flies at {v} km/h over the ground for {h} hours. How far does it get?
 6kauus	Multiply the speed by the time.
 1ilzbeo	{n} hours
@@ -2347,6 +2351,146 @@ kupte1	With smaller, faster rotors.
 10fste0	With a louder radio.
 1q8mjjc	By flying lower.
 1husjpu	Fast blade tips make most of the noise.
+sypgqr	What aircraft are made of
+idpuq5	Light and strong
+pupfr2	An aircraft must lift its own weight on every flight. So the question is not only how strong a material is, but how strong it is for its weight. These four rods can all carry the same load, yet one weighs only a third as much as another.
+j2hpjs	A wing is a hollow box
+1mges8g	Long beams called spars run from the body to the tip. Ribs join them and give the wing its shape. A thin skin closes the box and helps to carry the load. In most airliners the space inside holds the fuel.
+k1pjmr	Thin, but stiff
+ae20ix	Push on the ends of a thin sheet and it buckles. Long stiffeners on the inside, called stringers, stop that, just as folds make cardboard stiff. So the skin can stay thin and light.
+9gp4yq	The right metal in the right place
+cybzua	Aluminium is light and easy to shape, so it is used for skin and ribs. Strong steel takes the hard blows in the landing gear. Titanium stays strong where it is hot, near the engines.
+1slrcd	Layers of carbon
+1o8ayf0	Carbon fibres are very strong, but only along their length. So thin sheets of fibre and resin are laid on top of each other in different directions. In an autoclave, a large oven, heat and pressure turn them into one hard piece.
+1pgzbm9	Always a mix
+115r9rq	In the newest large airliners about half of the weight of the structure is composite, mostly carbon fibre. In a large airliner of the 1990s it was only about a tenth. No material is best everywhere, so every aircraft is a mix.
+1iy5fwj	Area the rod needs
+3jjh0a	A equals F divided by sigma
+1mah48n	A stronger material needs a thinner rod for the same force.
+bb9r40	Mass of the rod
+mxvtmh	m equals rho times A times L
+k0afnv	What counts is the strength divided by the density: a thin rod of a heavy material can still be heavy.
+yjdy9b	Force on the rod
+1gdpuq9	Breaking strength
+nfronk	Area of the cross-section
+1kpdcfp	Length
+1aacihx	Strength is only one side. A part must also be stiff, take blows, stand heat and damp, and last for many thousands of flights. Metal shows damage as a dent or a crack. A blow can hurt composite on the inside while the outside looks fine, so it is checked with sound. One common aircraft resin is hardened at 180 °C and 7 bar for two hours.
+y1ijz0	Worked example: a rod for 10 tonnes
+1f77zb5	A rod of 1 metre must just carry 100 kN, about the weight of 10 tonnes.
+bznarp	Aluminium breaks at about 460 MPa. The rod needs 217 mm² and weighs 0.60 kg.
+1nezk1m	Strong steel breaks at about 990 MPa. The rod is much thinner, 101 mm², but weighs 0.79 kg.
+1qzk8if	Titanium, about 950 MPa: 105 mm² and 0.47 kg.
+1h4txch	Carbon fibre with threads in two directions, about 600 MPa: 167 mm² and only 0.27 kg.
+5l1z6d	A real part would be thicker, because it must never come close to breaking. There are also much stronger steels.
+emd1hb	A straight rod that is only pulled. The numbers are typical values, not those of one product.
+onllxv	The same rod in aluminium
+1cdyue0	Lighter than aluminium.
+1emzsqr	Heavier than aluminium.
+a7bq40	About as heavy as aluminium.
+1lqh6bd	Performance Composites: Strength of carbon fibre, steel and aluminium
+1jqyqjq	breaking strengths
+wsqyai	Hexcel: Data sheet of an aircraft resin
+1psu0tr	180 °C, 7 bar
+193hssf	Wikipedia: Materials of a modern airliner
+1g8m5jx	about half composite by weight, with sources
+r7gkqa	What matters most in a material for an aircraft?
+1v860r0	How strong it is for its weight.
+131kflr	Its colour.
+2sgus1	That it is as heavy as possible.
+1fgnkr	That it never bends at all.
+x1rmw8	Every extra kilogram has to be lifted on every flight.
+1fsd0mz	Where do most airliners carry their fuel?
+1xgc0n9	Inside the hollow wings.
+iqa7v6	Under the seats.
+1aljni	In the nose.
+14ibhgv	In the wheels.
+1q83dlw	The space between the spars and ribs is closed by the skin.
+cj5s7g	Why does thin skin have stringers?
+1n8d9v1	So that it does not buckle.
+fenb4g	To hold the paint.
+rzy4jn	To keep the fuel warm.
+4udgxi	To make it look better.
+os51f1	They work like the folds in cardboard.
+105w8f9	Where is titanium most useful?
+1q2s9qz	In hot places near the engines.
+14qfl5z	In the seats.
+w3llei	In the windows.
+haq7x8	In the tyres.
+7kem7n	It stays strong at temperatures that make aluminium soft.
+13hlnr6	Why do the layers of carbon fibre lie in different directions?
+fqg8zy	Fibres are strong only along their length.
+l2eo0c	To look nicer.
+1gnt3aa	To save resin.
+9sfwh1	So that rain runs off.
+1g0tr35	Loads come from many sides, so some fibres must point each way.
+apqnpi	From parts to aircraft
+otmqg3	Millions of parts
+1r1ni68	An airliner has millions of parts, if you count every rivet. Many companies in many countries make them. Important parts carry a number, so that people can always trace where they came from.
+1f05i8m	Large sections first
+1p4u24h	Factories build whole sections: nose, middle, tail and wings. That way many teams can work at the same time. Pipes and wires are already inside when a section leaves by road, by sea or by air.
+1ku5hn3	Held in exactly the right place
+13ynw6w	In the assembly hall, frames called jigs and cradles hold the sections still. Lasers measure exactly where they are. Then jacks move them, a tiny bit at a time, until they fit.
+iu8cps	Joined for good
+1ix75wb	Holes are drilled through both parts. Sealant goes between them, to keep air in and water out. Then rivets hold them together: thousands of them for one aircraft.
+c0y6kx	It becomes an aircraft
+1b5ekq4	The tail, the landing gear and the engines are fitted, then the cabin inside. The aircraft moves from station to station, and at each one the same work is done on every aircraft.
+1ez7lat	Switched on and checked
+1atab6y	Now the power goes on, and controls, lights and wheels are tried on the ground. The aircraft is painted and weighed, because the crew must know its weight and balance. Test pilots fly it before an airline gets it.
+1h9wylf	Pull on a joint along the cabin
+xzvlfr	q equals delta p times r
+vm9oms	The force for each metre of the joint. It grows with the pressure and with the width of the cabin.
+qvxw9u	What one rivet can carry
+lw1yey	F equals tau times pi times d squared divided by 4
+1ehdc7g	The sheets try to cut the rivet in two. A rivet twice as thick carries four times as much.
+1rqephz	Rivets for each metre
+16wtev5	n equals 1.5 times q divided by F
+d22fgy	1.5 is the safety factor: the joint must hold half as much again.
+1warabn	Pull on each metre of the joint
+1ryv7jb	Shear strength of the rivet
+cso0z1	Thickness of the rivet
+6nes7a	Real joints have more rivets than this, in several rows, so that each one works less hard flight after flight. Glue is often used as well. Composite parts are bonded or bolted, because hammering a rivet could damage the layers. Large pieces made in one go need fewer joints, and that saves both weight and work.
+v339y3	Worked example: a joint along the cabin
+141e0g8	The cabin holds 57 kPa more than the air outside. Its radius is 2 m.
+1h4k5q7	Each metre of the joint is pulled with 57 × 2 = 114 kN, about the weight of 12 tonnes.
+1om376x	An aluminium rivet 4.8 mm thick has an area of 18.1 mm². At 180 MPa it carries about 3.3 kN.
+x08j8o	114 ÷ 3.26 = 35 rivets for each metre.
+16caay	With the safety factor of 1.5 that is 53, in two or three rows.
+qmt1p3	Aluminium rivets, 180 MPa, each cut in one place. Only the pressure counts here.
+1nj9rhf	Very many: thicker rivets or a stronger joint would be better.
+qe5t2c	These fit in two or three rows.
+teulai	Airbus: How an aircraft is produced
+172rl4l	millions of pieces, five large sections
+zku2px	Boeing Distribution: Data of an aircraft rivet
+bmpad5	shear strength 26,000 psi, about 180 MPa
+13623wl	Why is an airliner built in large sections first?
+4jl5ha	Many teams can work at the same time.
+17orm9h	It makes the aircraft lighter.
+o9ooip	Halls are always small.
+inaivu	The sections fly there on their own.
+155zi2e	Each section gets its pipes and wires before it is joined to the others.
+1v690dz	What does a jig do?
+1mllk95	It holds parts in exactly the right place.
+l64qfh	It mixes the paint.
+fokgxt	It starts the engines.
+13chn8n	It lifts the pilot.
+2ttanf	Only then do the holes and edges fit together.
+1ns6ni	Why is there sealant in a joint?
+7y90po	To keep air in and water out.
+pseue6	To make it shine.
+1l1eu0k	To make it bend.
+1konnpx	Rivets hold the parts together, and sealant closes the gap between them.
+1fnu7qx	Why do important parts have a number?
+r6vy80	So that people can trace them.
+18e8z6t	To count the passengers.
+24uzkg	For decoration.
+1hzh0hm	To set the ticket price.
+1p8jwp	If something is wrong with one part, others from the same batch can be found.
+1wz237e	Why is a finished aircraft weighed?
+1dk5qrq	The crew must know its weight and balance.
+nx95io	It is sold by the kilogram.
+16y9o51	To test the floor.
+xgwslo	To choose the paint.
+1ejsbf9	Speeds for take-off and landing depend on the weight.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -2930,6 +3074,60 @@ asqhvb	Slow tips: quieter
 1pmov2x	Charger
 gu2mvj	Landing place
 c9ynb9	For many, or for a few?
+10e8gsm	Each rod can just carry 10 tonnes
+1pimbfq	Aluminium
+1ea4gpw	Steel
+tsy0dy	Titanium
+1mq800w	Carbon fibre
+12yasaa	Rod: 0.60 kg
+107rnik	Rod: 0.79 kg
+1j1bk77	Rod: 0.47 kg
+ge9hr1	Rod: 0.27 kg
+q7ahmw	10 t
+djtler	Skin with stringers
+10lbuxo	Front spar
+w1mokj	Ribs
+1trox01	Fuel in the space between
+1x06xkd	A thin sheet buckles
+i51mex	With stringers it stays straight
+3v6w6l	Cut across: flat
+1wm8afu	Cut across: stiffened
+vjao6t	Skin and ribs
+2i3sz0	Hot places
+80dwzb	Landing gear
+rhtd2z	Each layer in its own direction
+1l5ghqp	Autoclave, cut open
+1iz0z42	Pressure
+ijlv2e	Heat hardens the resin
+pa8emy	One of the newest airliners
+1koa4ic	About half composite
+qespm0	An airliner of the 1990s
+ikltnt	About a tenth composite
+rpcfzw	No. 4718
+ikbnyh	Easy to trace
+mia0r8	The tail comes by air
+4pmuo9	The middle comes by road
+yw5fbm	The wings come by sea
+razhsk	Assembly hall
+qmaogm	This section stays still
+qtnmgw	This one is moved
+z4v0ud	Lasers measure
+rjatjm	Cradles and jacks
+10yy24r	1. Drill
+1k61pnm	2. Seal
+syevus	3. Rivet
+qagyea	A hole through both sheets
+t3aqtq	Keeps air in and water out
+wpc35s	The end is pressed flat
+14h4a6b	Tail
+1ovbg4b	Engine
+16ub3v8	Station by station
+oeyzo2	Painted
+1opte0q	38 t
+1u1mcfr	4 t
+tbgg7c	Weighed at the wheels
+1gnx5yd	Lights and controls tried
+1pxd9wp	First flight
 1iwvk82	How does a heavy aeroplane stay up?
 1o0fqmn	The wings do the work.
 w8loyv	As the aeroplane races forward, each wing bends the air down. When you push air down, the air pushes you up.
@@ -3057,6 +3255,7 @@ h6sd5h	All stops
 1ch7ihv	Start here
 10qh56k	At the airport
 1pv2lvd	The machine
+1dvx874	How aircraft are made
 wqndk	Up in the air
 1gpv7f9	Other ways to fly
 1qzle8g	The story of flight
@@ -3497,7 +3696,6 @@ oervz8	Rear view
 1m0iuq7	{n} aircraft drawn from the side, from above, and from the front and rear. Tap any part to see what it is and what it does, then test yourself in the quiz.
 x2tdd7	An aircraft drawn from the side, from above, and from the front and rear. Hover over any part to see what it is and what it does, then test yourself in the quiz.
 c499ck	{n} aircraft drawn from the side, from above, and from the front and rear. Hover over any part to see what it is and what it does, then test yourself in the quiz.
-1kpdcfp	Length
 1j0itop	Search
 gtv2os	Let's fly!
 onrqou	About
@@ -3891,7 +4089,6 @@ i0imbz	How much of the air from the fan flows round the core of a turbofan for e
 q9g34j	APU
 f4w0ko	Auxiliary power unit: a small gas turbine in the tail that powers the aircraft on the ground and starts the main engines.
 g2vowt	Systems
-80dwzb	Landing gear
 saj72v	The wheels, legs, brakes and shock absorbers that the aircraft stands on. After take-off it folds into bays in the belly to cut drag.
 39w5t8	Pressurisation
 bfxmrv	Air is pumped into the cabin so the pressure inside stays like on a mountain about 2,400 m high, while at 11,000 m the air outside is far too thin to breathe.
@@ -4203,6 +4400,21 @@ zt0p5o	Monoplane
 neq2cy	The first kind of jet engine. All the air goes through its hot middle, so it is loud and thirsty. Airliners now use turbofans.
 1fendd9	Metal fatigue
 1arz18a	Tiny cracks that grow when metal is stretched again and again, even by a load it can easily carry once.
+q6rdu9	A light metal that is easy to shape and does not rust like steel. Aircraft use alloys, mixed with a little copper or zinc to make them stronger.
+1jgvjq5	A strong metal that weighs little more than half as much as steel and stays strong when it is hot. It is expensive and hard to work with.
+1mcv50b	Threads of carbon, thinner than a hair and very strong along their length. Set in resin they make a light, stiff composite.
+r6msjx	Autoclave
+1advydy	A large oven that also works under pressure. In it, layers of carbon fibre and resin become one hard piece.
+xvl1or	Spars and ribs
+kpp8u1	The skeleton of a wing. Spars are the long beams from the body to the tip. Ribs run across them and give the wing its shape.
+1ur68rb	Rivet
+1x81le6	A metal pin that joins two sheets for good. One end has a head; the other end is pressed flat once it is in the hole.
+m5tmox	Jig
+1q4ynoq	A strong frame that holds parts in exactly the right place while they are joined.
+5k7ui1	Sealant
+18nvzg	A soft, sticky paste between two parts. It hardens a little and keeps air, fuel and water where they belong.
+svxvo5	Final assembly
+sncc0c	The last part of building an aircraft: the finished sections, wings, tail, landing gear and engines come together in one hall.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
@@ -4394,7 +4606,6 @@ t9tx76	From ahead you see all four engines, two under each wing. The inner ones 
 1sxnotd	about 2.5 to 2.8 m
 13srswx	Seats
 1dswsju	two, side by side
-1ovbg4b	Engine
 odrnas	one piston engine, about 80 to 130 kW
 1hjijfd	about 180 to 220 km/h
 1nentj5	about 700 to 1,000 km
@@ -4960,7 +5171,6 @@ ykgi6k	Fighter jet: KAAN
 1n0km2u	Turns at up to
 1bzhiip	9 g
 d3aivs	34.75 t
-1pxd9wp	First flight
 bfjl3e	21 February 2024
 9x4lqa	The nose cone over the radar. Its own radar waves pass through it. On a stealthy jet it has flat sides that meet in a sharp edge, so that the waves of someone else's radar glance off to the side.
 6igjtb	A powerful radar in the nose that finds other aircraft far ahead, even through cloud and at night, and shows them to the pilot. Modern ones steer their beam electronically, without moving.
