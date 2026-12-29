@@ -313,6 +313,15 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
 { const r = PHYS.skin(57, 1.55, 0.9, 3); near(r.s, 98, 0.3, 'stress in the skin'); near(r.m, 295, 1, 'stress beside a hole');
   const s0 = calc('jetage'); has(s0.rows[0][1], '98 MPa', 'skin calculator stress'); has(s0.rows[1][1], '295 MPa', 'skin calculator at the opening'); has(s0.say, 'cracks can grow', 'skin calculator words'); }
 
+// Rods that just carry 100 kN over 1 m: aluminium, steel, titanium, carbon fibre
+{ [[460, 2780, 217, 0.60], [990, 7850, 101, 0.79], [950, 4430, 105, 0.47], [600, 1600, 167, 0.27]].forEach(([s, d, a, m]) => { const r = PHYS.rod(100, 1, s, d); near(r.a, a, 0.6, 'area of a rod'); near(r.m, m, 0.006, 'mass of a rod'); });
+  near(PHYS.rod(100, 1, 600, 1600).m / PHYS.rod(100, 1, 460, 2780).m, 0.45, 0.01, 'carbon against aluminium');
+  const s0 = calc('materials'); has(s0.rows[0][1], '167 mm²', 'rod calculator area'); has(s0.rows[1][1], '0.27 kg', 'rod calculator mass'); has(s0.rows[2][1], '0.60 kg', 'rod calculator aluminium'); has(s0.say, 'Lighter', 'rod calculator words'); }
+
+// Rivets along a cabin: 57 kPa, 2 m, rivets 4.8 mm thick
+{ const r = PHYS.rivet(57, 2, 4.8); near(r.q, 114, 0.01, 'pull on the joint'); near(114000 / 9.81 / 1000, 11.6, 0.1, 'in tonnes'); near(Math.PI * 4.8 ** 2 / 4, 18.1, 0.05, 'area of a rivet'); near(r.one, 3.26, 0.01, 'what one rivet carries'); near(r.n, 35, 0.1, 'rivets for each metre'); assert.equal(Math.ceil(r.n15), 53, 'with the safety factor'); n++;
+  const s0 = calc('assembly'); has(s0.rows[0][1], '114 kN', 'rivet calculator pull'); has(s0.rows[1][1], '3.3 kN', 'rivet calculator strength'); has(s0.rows[2][1], '53', 'rivet calculator count'); has(s0.say, 'two or three rows', 'rivet calculator words'); }
+
 // Air taxi: 2,200 kg, six rotors 2.8 m across, 150 kWh
 { const A = 6 * Math.PI * 1.4 ** 2, r = PHYS.taxi(2200, A, 60, 11, 150, 2, 20);
   near(A, 37, 0.1, 'area of the rotors'); near(r.ph / 1000, 513, 1, 'power to hover'); near(r.pc / 1000, 157, 0.5, 'power in cruise'); assert.ok(r.pc < r.ph / 3, 'under a third'); n++;
@@ -363,6 +372,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   assert.equal(right('autonomy', 'meet', { d: 2, v: 80 }), '25 s', 'seconds until two aircraft meet'); assert.equal(right('airtaxi', 'energy', { d: 40 }), '30 kWh', 'energy for 40 km');
   has(right('energy', 'hydrogen', { m: 1 }), '14.1 m³', 'space for a tonne of hydrogen'); assert.equal(right('drone', 'rotors', { m: 1200 }), '300 g', 'weight on each rotor');
   assert.equal(right('crossings', 'far', { v: 170, h: 30 }), '5,100 km', 'distance from speed and hours'); assert.equal(right('jetage', 'long', { v: 1400 }), '4 hours', 'hours for 5,600 km');
+  assert.equal(right('materials', 'carbon', { m: 4 }), '1.8 kg', 'mass of the carbon rod'); assert.equal(right('assembly', 'rivets', { l: 6 }), '318', 'rivets in a joint');
   assert.equal(right('balloon', 'lift', { v: 2000 }), '600 kg', 'mass a balloon lifts'); assert.equal(right('firstwings', 'average', { k: [90, 15] }), '6 m/s', 'average speed');
   assert.equal(right('backup', 'piston', { k: 3 }), '9 times', 'force and width of a piston');
   assert.equal(right('signs', 'other end', { n: 7 }), '25', 'other end of runway 07'); assert.equal(right('signs', 'yellow', { d: 2400 }), '1,800 m', 'start of the yellow edge lights');

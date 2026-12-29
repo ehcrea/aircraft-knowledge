@@ -5278,3 +5278,213 @@ n06k6	Du weißt auch, wie Ballons, Hubschrauber und Wasserflugzeuge das machen.
 1gur3vr	Noch eine Runde
 1s03qfe	Das war die letzte Station
 7lrbxd	Du hast die ganze Runde geschafft!
+1mdb5zn	Bei gleicher Zugkraft wiegt ein Kohlefaserstab etwa 45 % eines Aluminiumstabs. Der Aluminiumstab wiegt {m} kg. Wie schwer ist der Kohlefaserstab?
+10qgec8	Nimm 45 % der Masse: mal 0,45.
+1vcfuz5	Eine Naht braucht 53 Niete pro Meter. Wie viele Niete braucht eine Naht von {l} Metern?
+j6t6ns	Multipliziere die Niete pro Meter mit der Länge. Ein ganzes Flugzeug braucht Tausende.
+sypgqr	Woraus Flugzeuge bestehen
+idpuq5	Leicht und stark
+pupfr2	Ein Flugzeug muss bei jedem Flug sein eigenes Gewicht heben. Die Frage ist also nicht nur, wie stark ein Material ist, sondern wie stark es für sein Gewicht ist. Diese vier Stäbe können dieselbe Last tragen, aber einer wiegt nur ein Drittel eines anderen.
+j2hpjs	Ein Flügel ist ein hohler Kasten
+1mges8g	Lange Balken, die Holme, reichen vom Rumpf bis zur Flügelspitze. Rippen verbinden sie und geben dem Flügel seine Form. Eine dünne Haut schließt den Kasten und trägt die Last mit. Bei den meisten Verkehrsflugzeugen ist im Raum dazwischen der Treibstoff.
+k1pjmr	Dünn, aber steif
+ae20ix	Drück auf die Enden eines dünnen Blechs, und es knickt ein. Lange Versteifungen auf der Innenseite, die Stringer, verhindern das, so wie Falten Pappe steif machen. So kann die Haut dünn und leicht bleiben.
+9gp4yq	Das richtige Metall am richtigen Platz
+cybzua	Aluminium ist leicht und gut zu formen, deshalb nimmt man es für Haut und Rippen. Starker Stahl fängt die harten Stöße im Fahrwerk auf. Titan bleibt auch dort stark, wo es heiß ist, nahe an den Triebwerken.
+1slrcd	Schicht für Schicht Kohlefaser
+1o8ayf0	Kohlefasern sind sehr stark, aber nur in ihrer Längsrichtung. Deshalb legt man dünne Schichten aus Fasern und Harz in verschiedenen Richtungen übereinander. In einem Autoklav, einem großen Ofen, werden sie durch Hitze und Druck zu einem harten Teil.
+1pgzbm9	Immer eine Mischung
+115r9rq	Bei den neuesten großen Verkehrsflugzeugen besteht etwa die Hälfte des Strukturgewichts aus Verbundwerkstoff, meist Kohlefaser. Bei einem großen Verkehrsflugzeug der 1990er-Jahre war es nur etwa ein Zehntel. Kein Material ist überall das beste, deshalb ist jedes Flugzeug eine Mischung.
+1iy5fwj	Nötige Fläche des Stabs
+3jjh0a	A gleich F geteilt durch Sigma
+1mah48n	Ein stärkeres Material braucht für dieselbe Kraft einen dünneren Stab.
+bb9r40	Masse des Stabs
+mxvtmh	m gleich Rho mal A mal L
+k0afnv	Es zählt die Festigkeit geteilt durch die Dichte: Ein dünner Stab aus schwerem Material kann trotzdem schwer sein.
+yjdy9b	Kraft am Stab
+1gdpuq9	Bruchfestigkeit
+nfronk	Querschnittsfläche
+1aacihx	Festigkeit ist nur eine Seite. Ein Teil muss auch steif sein, Stöße, Hitze und Feuchtigkeit aushalten und viele Tausend Flüge überstehen. Metall zeigt Schäden als Beule oder Riss. Verbundwerkstoff kann nach einem Stoß innen beschädigt sein, während er außen gut aussieht; deshalb prüft man ihn mit Schall. Ein häufig verwendetes Flugzeugharz härtet bei 180 °C und 7 bar in zwei Stunden aus.
+y1ijz0	Rechenbeispiel: ein Stab für 10 Tonnen
+1f77zb5	Ein Stab von 1 Meter soll gerade 100 kN tragen, etwa das Gewicht von 10 Tonnen.
+bznarp	Aluminium bricht bei etwa 460 MPa. Der Stab braucht 217 mm² und wiegt 0,60 kg.
+1nezk1m	Starker Stahl bricht bei etwa 990 MPa. Der Stab ist viel dünner, 101 mm², wiegt aber 0,79 kg.
+1qzk8if	Titan, etwa 950 MPa: 105 mm² und 0,47 kg.
+1h4txch	Kohlefaser mit Fäden in zwei Richtungen, etwa 600 MPa: 167 mm² und nur 0,27 kg.
+5l1z6d	Ein echtes Teil wäre dicker, denn es darf dem Bruch nie nahe kommen. Es gibt auch viel stärkere Stähle.
+emd1hb	Ein gerader Stab, an dem nur gezogen wird. Die Zahlen sind typische Werte, nicht die eines einzelnen Produkts.
+onllxv	Derselbe Stab aus Aluminium
+1cdyue0	Leichter als Aluminium.
+1emzsqr	Schwerer als Aluminium.
+a7bq40	Etwa so schwer wie Aluminium.
+1lqh6bd	Performance Composites: Festigkeit von Kohlefaser, Stahl und Aluminium (Englisch)
+1jqyqjq	Bruchfestigkeiten
+wsqyai	Hexcel: Datenblatt eines Flugzeugharzes (Englisch)
+1psu0tr	180 °C, 7 bar
+193hssf	Wikipedia: Materialien eines modernen Verkehrsflugzeugs (Englisch)
+1g8m5jx	etwa die Hälfte des Gewichts Verbundwerkstoff, mit Quellen
+r7gkqa	Was ist bei einem Material für Flugzeuge am wichtigsten?
+1v860r0	Wie stark es für sein Gewicht ist.
+131kflr	Die Farbe.
+2sgus1	Dass es möglichst schwer ist.
+1fgnkr	Dass es sich nie biegt.
+x1rmw8	Jedes zusätzliche Kilogramm muss bei jedem Flug gehoben werden.
+1fsd0mz	Wo haben die meisten Verkehrsflugzeuge ihren Treibstoff?
+1xgc0n9	In den hohlen Flügeln.
+iqa7v6	Unter den Sitzen.
+1aljni	In der Nase.
+14ibhgv	In den Rädern.
+1q83dlw	Der Raum zwischen Holmen und Rippen wird von der Haut geschlossen.
+cj5s7g	Warum hat dünne Haut Stringer?
+1n8d9v1	Damit sie nicht einknickt.
+fenb4g	Damit die Farbe hält.
+rzy4jn	Damit der Treibstoff warm bleibt.
+4udgxi	Damit es schöner aussieht.
+os51f1	Sie wirken wie die Falten in Pappe.
+105w8f9	Wo ist Titan am nützlichsten?
+1q2s9qz	An heißen Stellen nahe den Triebwerken.
+14qfl5z	In den Sitzen.
+w3llei	In den Fenstern.
+haq7x8	In den Reifen.
+7kem7n	Es bleibt bei Temperaturen stark, bei denen Aluminium weich wird.
+13hlnr6	Warum liegen die Kohlefaserschichten in verschiedenen Richtungen?
+fqg8zy	Fasern sind nur in ihrer Längsrichtung stark.
+l2eo0c	Damit es hübscher aussieht.
+1gnt3aa	Um Harz zu sparen.
+9sfwh1	Damit Regen abläuft.
+1g0tr35	Lasten kommen von vielen Seiten, deshalb müssen Fasern in jede Richtung zeigen.
+10e8gsm	Jeder Stab trägt gerade 10 Tonnen
+1pimbfq	Aluminium
+1ea4gpw	Stahl
+tsy0dy	Titan
+1mq800w	Kohlefaser
+12yasaa	Stab: 0,60 kg
+107rnik	Stab: 0,79 kg
+1j1bk77	Stab: 0,47 kg
+ge9hr1	Stab: 0,27 kg
+q7ahmw	10 t
+djtler	Haut mit Stringern
+10lbuxo	Vorderer Holm
+w1mokj	Rippen
+1trox01	Treibstoff im Raum dazwischen
+1x06xkd	Ein dünnes Blech knickt ein
+i51mex	Mit Stringern bleibt es gerade
+3v6w6l	Querschnitt: flach
+1wm8afu	Querschnitt: versteift
+vjao6t	Haut und Rippen
+2i3sz0	Heiße Stellen
+rhtd2z	Jede Schicht in eigener Richtung
+1l5ghqp	Autoklav, aufgeschnitten
+1iz0z42	Druck
+ijlv2e	Hitze härtet das Harz
+pa8emy	Eines der neuesten Flugzeuge
+1koa4ic	Etwa die Hälfte Verbundwerkstoff
+qespm0	Ein Flugzeug der 1990er-Jahre
+ikltnt	Etwa ein Zehntel Verbundwerkstoff
+1mcv50b	Fäden aus Kohlenstoff, dünner als ein Haar und in Längsrichtung sehr stark. In Harz bilden sie einen leichten, steifen Verbundwerkstoff.
+1jgvjq5	Ein starkes Metall, etwas mehr als halb so schwer wie Stahl, das auch bei Hitze stark bleibt. Es ist teuer und schwer zu bearbeiten.
+r6msjx	Autoklav
+1advydy	Ein großer Ofen, der auch mit Druck arbeitet. Darin werden Schichten aus Kohlefaser und Harz zu einem harten Teil.
+xvl1or	Holme und Rippen
+kpp8u1	Das Skelett eines Flügels. Holme sind die langen Balken vom Rumpf bis zur Spitze. Rippen verlaufen quer dazu und geben dem Flügel seine Form.
+1dvx874	Wie Flugzeuge gebaut werden
+apqnpi	Vom Einzelteil zum Flugzeug
+otmqg3	Millionen Teile
+1r1ni68	Ein Verkehrsflugzeug hat Millionen Teile, wenn du jeden Niet mitzählst. Viele Firmen in vielen Ländern stellen sie her. Wichtige Teile tragen eine Nummer, damit man immer herausfinden kann, woher sie kommen.
+1f05i8m	Zuerst die großen Teile
+1p4u24h	Fabriken bauen ganze Abschnitte: Nase, Mitte, Heck und Flügel. So können viele Teams gleichzeitig arbeiten. Rohre und Kabel sind schon drin, wenn ein Abschnitt auf der Straße, auf dem Meer oder in der Luft auf die Reise geht.
+1ku5hn3	Genau am richtigen Platz gehalten
+13ynw6w	In der Montagehalle halten Gestelle, sogenannte Montagevorrichtungen und Wiegen, die Abschnitte fest. Laser messen genau, wo sie sind. Dann bewegen Heber sie Stück für Stück, bis sie passen.
+iu8cps	Für immer verbunden
+1ix75wb	Durch beide Teile werden Löcher gebohrt. Dazwischen kommt Dichtmasse, damit Luft drinnen und Wasser draußen bleibt. Dann halten Niete sie zusammen: Tausende für ein einziges Flugzeug.
+c0y6kx	Es wird ein Flugzeug
+1b5ekq4	Heck, Fahrwerk und Triebwerke werden eingebaut, danach innen die Kabine. Das Flugzeug wandert von Station zu Station, und an jeder wird bei jedem Flugzeug die gleiche Arbeit gemacht.
+1ez7lat	Eingeschaltet und geprüft
+1atab6y	Jetzt wird der Strom eingeschaltet, und Steuerung, Lichter und Räder werden am Boden getestet. Das Flugzeug wird lackiert und gewogen, denn die Crew muss Gewicht und Schwerpunkt kennen. Testpiloten fliegen es, bevor eine Fluggesellschaft es bekommt.
+1h9wylf	Zug an einer Naht entlang der Kabine
+xzvlfr	q gleich Delta p mal r
+vm9oms	Die Kraft auf jeden Meter der Naht. Sie wächst mit dem Druck und mit der Breite der Kabine.
+qvxw9u	Was ein Niet tragen kann
+lw1yey	F gleich Tau mal Pi mal d Quadrat geteilt durch 4
+1ehdc7g	Die Bleche versuchen, den Niet durchzuschneiden. Ein doppelt so dicker Niet trägt viermal so viel.
+1rqephz	Niete pro Meter
+16wtev5	n gleich 1,5 mal q geteilt durch F
+d22fgy	1,5 ist der Sicherheitsfaktor: Die Naht muss anderthalbmal so viel aushalten.
+1warabn	Zug an jedem Meter der Naht
+1ryv7jb	Scherfestigkeit des Niets
+cso0z1	Dicke des Niets
+6nes7a	Echte Nähte haben mehr Niete als hier, in mehreren Reihen, damit jeder Flug für Flug weniger belastet wird. Oft wird auch geklebt. Teile aus Verbundwerkstoff werden geklebt oder verschraubt, denn das Hämmern eines Niets könnte die Schichten beschädigen. Große Stücke aus einem Guss brauchen weniger Nähte, und das spart Gewicht und Arbeit.
+v339y3	Rechenbeispiel: eine Naht entlang der Kabine
+141e0g8	In der Kabine ist der Druck 57 kPa höher als draußen. Ihr Radius ist 2 m.
+1h4k5q7	An jedem Meter der Naht ziehen 57 × 2 = 114 kN, etwa das Gewicht von 12 Tonnen.
+1om376x	Ein 4,8 mm dicker Aluminiumniet hat eine Fläche von 18,1 mm². Bei 180 MPa trägt er etwa 3,3 kN.
+x08j8o	114 ÷ 3,26 = 35 Niete pro Meter.
+16caay	Mit dem Sicherheitsfaktor 1,5 sind es 53, in zwei oder drei Reihen.
+qmt1p3	Aluminiumniete, 180 MPa, jeder an einer Stelle auf Abscheren belastet. Hier zählt nur der Druck.
+1nj9rhf	Sehr viele: Dickere Niete oder eine stärkere Naht wären besser.
+qe5t2c	Diese passen in zwei oder drei Reihen.
+teulai	Airbus: Wie ein Flugzeug hergestellt wird (Englisch)
+172rl4l	Millionen Teile, fünf große Abschnitte
+zku2px	Boeing Distribution: Daten eines Flugzeugniets (Englisch)
+bmpad5	Scherfestigkeit 26.000 psi, etwa 180 MPa
+13623wl	Warum baut man ein Verkehrsflugzeug zuerst in großen Abschnitten?
+4jl5ha	Viele Teams können gleichzeitig arbeiten.
+17orm9h	Es macht das Flugzeug leichter.
+o9ooip	Hallen sind immer klein.
+inaivu	Die Abschnitte fliegen von selbst dorthin.
+155zi2e	Jeder Abschnitt bekommt seine Rohre und Kabel, bevor er mit den anderen verbunden wird.
+1v690dz	Was macht eine Montagevorrichtung?
+1mllk95	Sie hält Teile genau am richtigen Platz.
+l64qfh	Sie mischt die Farbe.
+fokgxt	Sie startet die Triebwerke.
+13chn8n	Sie hebt den Piloten hoch.
+2ttanf	Nur dann passen Löcher und Kanten zusammen.
+1ns6ni	Warum ist Dichtmasse in einer Naht?
+7y90po	Damit Luft drinnen und Wasser draußen bleibt.
+pseue6	Damit es glänzt.
+1l1eu0k	Damit es sich biegt.
+1konnpx	Niete halten die Teile zusammen, und Dichtmasse schließt den Spalt dazwischen.
+1fnu7qx	Warum haben wichtige Teile eine Nummer?
+r6vy80	Damit man ihre Herkunft findet.
+18e8z6t	Um die Passagiere zu zählen.
+24uzkg	Als Verzierung.
+1hzh0hm	Um den Ticketpreis festzulegen.
+1p8jwp	Wenn mit einem Teil etwas nicht stimmt, kann man andere aus derselben Serie finden.
+1wz237e	Warum wird ein fertiges Flugzeug gewogen?
+1dk5qrq	Die Crew muss Gewicht und Schwerpunkt kennen.
+nx95io	Es wird nach Kilogramm verkauft.
+16y9o51	Um den Boden zu testen.
+xgwslo	Um die Farbe auszusuchen.
+1ejsbf9	Die Geschwindigkeiten für Start und Landung hängen vom Gewicht ab.
+rpcfzw	Nr. 4718
+ikbnyh	Rückverfolgbar
+mia0r8	Das Heck kommt per Flugzeug
+4pmuo9	Die Mitte kommt per Lkw
+yw5fbm	Die Flügel kommen per Schiff
+razhsk	Montagehalle
+qmaogm	Dieser Abschnitt bleibt stehen
+qtnmgw	Dieser wird bewegt
+z4v0ud	Laser messen
+rjatjm	Wiegen und Heber
+10yy24r	1. Bohren
+1k61pnm	2. Abdichten
+syevus	3. Nieten
+qagyea	Ein Loch durch beide Bleche
+t3aqtq	Luft drinnen, Wasser draußen
+wpc35s	Das Ende wird flach gedrückt
+14h4a6b	Heck
+16ub3v8	Station für Station
+oeyzo2	Lackiert
+1opte0q	38 t
+1u1mcfr	4 t
+tbgg7c	An den Rädern gewogen
+1gnx5yd	Licht und Steuerung getestet
+1ur68rb	Niet
+1x81le6	Ein Metallstift, der zwei Bleche für immer verbindet. Ein Ende hat einen Kopf; das andere wird flach gedrückt, sobald er im Loch sitzt.
+m5tmox	Montagevorrichtung
+1q4ynoq	Ein stabiles Gestell, das Teile genau am richtigen Platz hält, während sie verbunden werden.
+5k7ui1	Dichtmasse
+18nvzg	Eine weiche, klebrige Masse zwischen zwei Teilen. Sie härtet etwas aus und hält Luft, Treibstoff und Wasser dort, wo sie hingehören.
+svxvo5	Endmontage
+sncc0c	Der letzte Teil des Flugzeugbaus: Die fertigen Abschnitte, Flügel, Heck, Fahrwerk und Triebwerke kommen in einer Halle zusammen.
+q6rdu9	Ein leichtes Metall, das gut zu formen ist und nicht rostet wie Stahl. Flugzeuge nutzen Legierungen mit etwas Kupfer oder Zink, die es stärker machen.
