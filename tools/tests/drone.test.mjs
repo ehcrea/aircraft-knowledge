@@ -103,7 +103,7 @@ for (const [x, y, z] of [[3, 2, 1], [60, 5, 20], [-300, 40, 380], [30, 6, -300],
 // the arrow in the pilot's view: 0 when the nose points away, half a turn when it points at the pilot, a quarter to the right
 { const S = F.newState('air'), eye = [S.p[0], 1.65, S.p[2] + 50], at = (h) => { S.q = F.qaxis([0, 1, 0], (90 - h) * Math.PI / 180); return Math.round(deg(F.markAt(S, { eye }, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1e5], 1).a) + 720) % 360; }; ok(at(0) === 0 && at(90) === 90 && at(180) === 180 && at(270) === 270, 'the arrow: ' + [0, 90, 180, 270].map(at)); }
 // its sound, and hidden until it is ready
-{ const S = F.newState('air'); fly(S, {}, 1); const a = F.hear(S, {}, 0).quad; ok(a.g > 0 && new Set(a.hz.map((v) => v.toFixed(2))).size === 4, 'four different notes'); fly(S, { thr: 1 }, 0.3); ok(F.hear(S, {}, 0).quad.hz[0] > a.hz[0], 'the hum rises with the rotors'); ok(FL.planes().includes('drone') && FL.planes().length === 6, 'one of the six to choose from'); ok(F.approach(S) === null && F.buffet(S) === 0, 'no runway guidance, no stall'); }
+{ const S = F.newState('air'); fly(S, {}, 1); const a = F.hear(S, {}, 0).quad; ok(a.g > 0 && new Set(a.hz.map((v) => v.toFixed(2))).size === 4, 'four different notes'); fly(S, { thr: 1 }, 0.3); ok(F.hear(S, {}, 0).quad.hz[0] > a.hz[0], 'the hum rises with the rotors'); ok(FL.planes().includes('drone') && FL.planes().length === 7, 'one of the seven to choose from'); ok(F.approach(S) === null && F.buffet(S) === 0, 'no runway guidance, no stall'); }
 // "Show me": the autopilot flies each exercise, at 30 and 60 pictures a second, in the exercise's own wind and in others
 for (const e of P.ex) for (const [hz, wind] of [[60, e.wind || null], [30, e.wind || null], [60, { from: 180, kt: 14, gust: 6 }], [60, { from: 90, kt: 16, gust: 10 }]]) {
   const S = F.newState(e.start, wind), X = F.exNew(e.id), C = { thr: S.lever, flaps: 0, pitch: 0, roll: 0, yaw: 0, auto: true, brake: false }; let t = 0, near = 99;
@@ -118,5 +118,5 @@ for (const e of P.ex) for (const [hz, wind] of [[60, e.wind || null], [30, e.win
 // every hint and every reason to stop has a sentence of its own
 { const src = fs.readFileSync(new URL('../game/fly.js', import.meta.url), 'utf8'), own = src.slice(src.indexOf("Object.assign(L, { rudder: t('Turn')"), src.indexOf('an aircraft without an engine has words of its own'));
   for (const k of ['qstill', 'qempty', 'qhere', 'qauto', 'qhome', 'qlow', 'qtop', 'qedge', 'qnear', 'qfar', 'qup', 'qdown', 'qgo', 'qwind', 'qdrift', 'qhover', 'mast', 'wire', 'barn', 'tree', 'van', 'person', 'wet', 'hard', 'tip', 'blade']) ok(new RegExp('\\b' + k + ': ').test(own), 'words for ' + k);
-  for (const m of new Set((src.slice(src.indexOf('quadSays'), src.indexOf('quadSays') + 2500).match(/'q[a-z]{2,6}'/g) || []))) ok(new RegExp('\\b' + m.slice(1, -1) + ': ').test(own), 'words for ' + m); }
+  for (const m of new Set((src.slice(src.indexOf('quadSays'), src.indexOf('quadSays') + 2700).match(/'q[a-z]{2,6}'/g) || []))) ok(new RegExp('\\b' + m.slice(1, -1) + ': ').test(own), 'words for ' + m); }
 console.log(`drone: ${n} checks passed`);

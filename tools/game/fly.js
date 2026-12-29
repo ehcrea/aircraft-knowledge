@@ -162,6 +162,23 @@ const FLY = ((t) => {
     cam: { eye: [0.16, -0.03, 0], eye2: [0.16, -0.03, 0], back: 3, up: 1, side: 4, far: 7, farUp: 2.5, V: 12 },
     move: [0, 0, 0, 0],
   };
+  // the hot-air balloon: the one of the lesson "Lighter than air", 2,200 m³ on a 10 °C morning, 560 kg with its basket, gas and people. It has
+  // no wing and no way to steer: see stepBalloon and balloonHelp below.
+  PLANES.balloon = {
+    id: 'balloon',
+    m: 560, S: 1, b: 16.2, e: 1, cd0: 0, a: 0, cl0: [0, 0, 0], as: [1, 1, 1], cdf: [0, 0, 0], aneg: -1, pow: 1, ts: 1,
+    // its volume (m³), widest radius and height (m), its area seen from above (m²) and drag; the flame's heat that stays inside (W) and the gas it
+    // burns (kg/s, on board: kg); the heat lost through the cloth (W for each m² and degree) and its area; the hot air the open vent lets out (m³/s);
+    // and the air inside (°C): when to warn, and where the burner stops
+    balloon: { V: 2200, R: 8.1, top: 21.3, A: 206, cd: 0.5, heat: 1.5e6, burn: 2e6 / 46.4e6, gas: 60, loss: 3.5, cloth: 824, vent: 60, warn: 110, hot: 120 },
+    go: { up: 4.5, down: 2.5, top: 900 }, hard: 3, side: 6, // (flight manuals limit climb and descent to 5 m/s)
+    at: [-1340, 4320], map: 2200, hdg: 330, edge: 4000, sky: ['clear', 'few'], // where it lifts off, the way one looks, how far is far, and the weather for it
+    cg: 0.6, rate: { stick: 5, flaps: 1, thr: 2 },
+    start: { first: 'pad', V: 0, app: 0, air: 200, final: 150, high: 400, mist: 150, low: 150 },
+    kts: { taxi: 20, rotate: 20 }, sound: { air: 20, rpm: 100 }, strike: [],
+    cam: { eye: [0, 1.1, 0], eye2: [0, 1.1, 0], back: 38, up: 9, side: 38, far: 60, farUp: 130, V: 5 },
+    move: [0, 0, 0, 0],
+  };
   let P = PLANES.trainer;
   const derive = (Q) => { Q.W = Q.m * G; Q.AR = Q.b * Q.b / Q.S; Q.k2 = 1 / (Math.PI * Q.e * Q.AR); return Q; };
   derive(P);
@@ -195,8 +212,18 @@ const FLY = ((t) => {
     const side = g * 0.35 * Math.sin(0.81 * t + 0.7), vert = g * 0.12 * Math.sin(1.13 * t + 1.9) * Math.min(1, Math.max(0, h) / 30);
     return [d[0] * along + x[0] * side, vert, d[2] * along + x[2] * side];
   }
+  // the balloon's morning: calm cool air drains down the valley one way, and higher up the wind turns round to another. Each layer: its height
+  // above the lake (m), the direction the air goes TO (degrees, counted on past 360 as it turns), and its speed (m/s). In between they blend
+  const LAYER = [[0, 330, 2], [60, 332, 3.9], [220, 335, 5.9], [330, 440, 6.5], [460, 550, 8.4], [700, 560, 9.1]];
+  function layerAt(y) {
+    let i = 0; while (i < LAYER.length - 2 && y > LAYER[i + 1][0]) i++; const a = LAYER[i], b = LAYER[i + 1], u = clamp((y - a[0]) / (b[0] - a[0]), 0, 1);
+    return { to: a[1] + (b[1] - a[1]) * u, v: a[2] + (b[2] - a[2]) * u };
+  }
+  // the air's velocity at y metres above the lake and h above the ground, which slows the air close to it
+  function morning(y, h) { const q = layerAt(y), a = q.to * Math.PI / 180, v = q.v * (0.4 + 0.6 * smooth(h / 60)); return [Math.sin(a) * v, 0, -Math.cos(a) * v]; }
   // a changed wind (S.wold to S.wind, from time S.wt0) blends over 8 s
   function windAt(S, h) {
+    if (P.balloon) return morning(S.p[1], h);
     const a = windVec(S.wind, S.t, h), b = windVec(S.wold, S.t, h); if (!a && !b) return [0, 0, 0];
     const up = clamp((S.t - S.wt0) / 8, 0, 1), z = [0, 0, 0];
     return up >= 1 ? a || z : add(mul(a || z, up), mul(b || z, 1 - up));
@@ -264,7 +291,7 @@ const FLY = ((t) => {
       if (d < BANK) { const t = padTop(A); return d <= 0 ? t : Math.max(ground(x, z), t + (ground(x, z) - t) * d / BANK); } }
     return null;
   }
-  const firm = (x, z) => { const h = padH(x, z); return h == null ? ground(x, z) : h; }, land = (x, z) => { if (P.quad) return meadowH(x, z); const h = P.rotor ? padH(x, z) : null; return h == null ? surf(x, z) : h; };
+  const firm = (x, z) => { const h = padH(x, z); return h == null ? ground(x, z) : h; }, land = (x, z) => { if (P.quad) return meadowH(x, z); if (P.balloon) return grass(x, z); const h = P.rotor ? padH(x, z) : null; return h == null ? surf(x, z) : h; };
   // the jetty to the left of its start (the river leaves the lake on the right), in metres along that line (u) and to the right of it (v); at: where a floatplane is tied up.
   // Afloat, a wing, the nose or a float that comes into the space around the two stops the flight.
   const JETTY = { u0: -29, u1: 22, v0: -57.9, v1: -55.1, at: [6, -53.1] };
@@ -398,6 +425,7 @@ const FLY = ((t) => {
       al: 0, be: 0, V: 0, wheels: 0, stall: false, n: 1, acc: 0, wind: wind && (wind.kt > 0 || wind.gust > 0) ? Object.assign({ gust: 0 }, wind) : null, wt0: -99, wv: [0, 0, 0] };
     if (P.rotor) return rotorState(S, where);
     if (P.quad) return quadState(S, where);
+    if (P.balloon) return balloonState(S, where);
     if (where === 'air' || where === 'final' || where === 'high' || where === 'mist') {
       const app = where === 'final' || where === 'mist', B = P.start, h = B[where], fa = B.appFl == null ? 2 : B.appFl;
       const x = B.x ? B.x[where] : where === 'final' ? -2700 : where === 'mist' ? -4200 : -1500;
@@ -472,6 +500,7 @@ const FLY = ((t) => {
     if (S.mode !== 'fly') return S;
     if (P.rotor) return stepRotor(S, C);
     if (P.quad) return stepQuad(S, C);
+    if (P.balloon) return stepBalloon(S, C);
     // the control surfaces follow the controls quickly but not at once; the flaps take about four seconds
     const toward = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
     S.el = toward(S.el, clamp(C.pitch || 0, -1, 1), Q.stick); S.ai = toward(S.ai, clamp(C.roll || 0, -1, 1), Q.stick);
@@ -709,6 +738,106 @@ const FLY = ((t) => {
     if (Math.abs(sy) > 0.05) { k.h0 = hd - S.w[1] * 0.12; H.yaw = sy; } else { if (k.h0 == null) k.h0 = hd; H.yaw = clamp(-1.8 * Math.asin(Math.sin(hd - k.h0)), -1, 1); }
     H.lift = clamp(lift / Math.max(0.7, rot(S.q, [0, 1, 0])[1]), 0.15, 1.9); return H;
   }
+  // ---------------- the balloon. Its warm air is lighter than the cool air it pushes aside, and the difference carries it, by the lesson's own
+  // formula. All of it, the air inside and some of the air around it must be moved: over four tonnes, so it answers slowly.
+  const GAS = 287.05, coolT = (y) => 283.15 - 0.0065 * y, coolP = (y) => 101325 * Math.pow(1 - 0.0065 * y / 283.15, 5.2559);
+  // the ground as drawn, and the lake's water; the river; and the mass (kg) the warm air carries at T (K), y metres above the lake
+  const grass = (x, z) => onLake(x, z) ? 0 : meshH(x, z), inRiver = (x, z) => distPoly(x, z, scenery().river) < 12;
+  const carries = (T, y) => coolP(y) * P.balloon.V / GAS * (1 / coolT(y) - 1 / T);
+  // the temperature that carries a mass
+  const levelT = (y, m) => 1 / (1 / coolT(y) - m * GAS / (coolP(y) * P.balloon.V));
+  const massOf = (S) => P.m - (P.balloon.gas - S.gas);
+  // one step of heat and height, for o = { T, v, y, m }: the flame (0 to 1), the vent, and any push of the ground (N)
+  function heatStep(o, flame, vent, dt, push = 0) {
+    const N = P.balloon, a = coolT(o.y), p = coolP(o.y), d = p / (GAS * a), M = p * N.V / (GAS * o.T);
+    o.v += ((carries(o.T, o.y) - o.m) * G - 0.5 * d * N.A * N.cd * o.v * Math.abs(o.v) + push) / (o.m + M + 0.5 * d * N.V) * dt; o.y += o.v * dt;
+    // the flame warms the air, the cloth and the vent lose warmth, and air that rises cools a little as it spreads out
+    o.T += ((flame * N.heat - N.loss * N.cloth * (o.T - a)) / (M * 1005) - G / 1005 * o.v - vent * N.vent / N.V * (o.T - a)) * dt; return o;
+  }
+  // the height it is on its way to if nothing more is done: where the climb ends, or where it stops going down (the ground, mostly)
+  function headed(S) {
+    const o = { T: S.T, v: S.v[1], y: S.p[1], m: massOf(S) }, g = grass(S.p[0], S.p[2]) + P.cg, up = o.v > 0.05 || carries(o.T, o.y) > o.m + 2; let top = o.y;
+    for (let i = 0; i < 720; i++) { heatStep(o, 0, 0, 0.25); if (o.y <= g) return up ? Math.max(top, g) : g; if (up) { if (o.y < top - 0.01 && o.v < 0) return top; top = Math.max(top, o.y); } else if (o.v >= 0) return o.y; }
+    return up ? top : o.y;
+  }
+  function balloonState(S, where) {
+    const B = P.start, up = where in B && where !== 'first' && where !== 'V' && where !== 'app' ? B[where] : 0, [x, z] = P.at;
+    S.p = [x, grass(x, z) + P.cg + up, z]; S.yaw = (90 - P.hdg) * Math.PI / 180; S.q = qaxis([0, 1, 0], S.yaw); S.wind = null; S.gas = P.balloon.gas; S.flame = 0; S.open = 0; S.tip = [0, 0];
+    S.T = levelT(S.p[1], P.m) - (up ? 0 : 3); S.flown = !!up; S.landed = false; S.wheels = up ? 0 : 1; S.near = null; if (up) S.v = [...(S.wv = windAt(S, up))]; return S;
+  }
+  // how wide it is at u metres above the basket's floor: the basket and the burner's frame, then the cloth from its mouth to its top
+  function girth(u) { const N = P.balloon; return u < 0 || u > N.top ? 0 : u < 4.2 ? 0.9 : u < 13.4 ? 1.9 + (N.R - 1.9) * Math.pow(Math.sin((u - 4.2) / 9.2 * Math.PI / 2), 0.9) : N.R * Math.sqrt(Math.max(0, 1 - Math.pow((u - 13.4) / (N.top - 13.4), 2))); }
+  // the field it lifts off from: the crew's van with its trailer behind it, the fan that blew the cloth full of air, and a small windsock
+  const LAWN = (() => { const c = PLANES.balloon.at, at = (a, d) => [c[0] + d * Math.sin(a * Math.PI / 180), c[1] - d * Math.cos(a * Math.PI / 180)]; return { c, y: meshH(...c), van: at(238, 17), a: 0.5, fan: at(200, 13.5), crew: [at(222, 12.6), at(207, 12.4)], sock: at(80, 21) }; })();
+  // the houses it may not come down on: the village's, its church, and the farm's two
+  let HOMES = null;
+  const homes = () => HOMES || (HOMES = [...scenery().houses, { x: VILLAGE.c[0] + 12, z: VILLAGE.c[1] - 24, a: 0, w: 22, d: 12, h: 20 }, ...[[0, -14, 12, 8, 4.6], [10, 14, 24, 11, 5]].map(([u, v, w, d, h]) => { const [x, z] = local(FARM, u, v); return { x, z, a: FARM.a, w, d, h }; }), { x: LAWN.van[0] - 1.6 * Math.cos(LAWN.a), z: LAWN.van[1] - 1.6 * Math.sin(LAWN.a), a: LAWN.a, w: 8.6, d: 2.2, h: 2.1 }].map((h) => Object.assign({ y: meshH(h.x, h.z) }, h)));
+  // what it touches, with its basket or its cloth: 'tree', 'built', or null. Only what stands close by is looked at, found again every 15 m
+  function brush(S) {
+    const [x, y, z] = S.p, b = y - P.cg;
+    if (!S.near || Math.hypot(x - S.near.x, z - S.near.z) > 15) S.near = { x, z, t: trees().filter((q) => Math.hypot(q.x - x, q.z - z) < 32), h: homes().filter((q) => Math.hypot(q.x - x, q.z - z) < 45) };
+    for (const q of S.near.t) { const H = (q.round ? 9.2 : 11.5) * q.s * q.ys, d = Math.hypot(q.x - x, q.z - z); if (b > q.y + H) continue;
+      for (let k = 2; k <= 10; k++) { const u = k / 10, w = 3 * q.s * (q.round ? Math.sin(Math.PI * clamp(u, 0.15, 0.97)) : 1.1 - u), g = girth(q.y + H * u - b); if (g && d < g + 0.6 * w) return 'tree'; } }
+    for (const q of S.near.h) { const c = Math.cos(q.a), s = Math.sin(q.a), dx = x - q.x, dz = z - q.z; if (b < q.y + q.h + 2.5 && Math.abs(dx * c + dz * s) < q.w / 2 + 0.9 && Math.abs(dz * c - dx * s) < q.d / 2 + 0.9) return 'built'; }
+    for (const L of built()) if (b < L.top && Math.hypot(x - L.c[0], z - L.c[1]) < L.r + 12) for (let u = 0; u < P.balloon.top; u += 2.6) { const g = girth(u); for (let k = 0; k < 12; k++) if (solid([x + g * Math.cos(k * Math.PI / 6), b + u, z + g * Math.sin(k * Math.PI / 6)])) return 'built'; }
+    return null;
+  }
+  function stepBalloon(S, C) {
+    const dt = STEP, N = P.balloon, h = S.p[1] - P.cg - grass(S.p[0], S.p[2]), wv = S.wv = windAt(S, Math.max(0, h) + 10), hot = S.T - 273.15;
+    const fire = C.burn && S.gas > 0 && hot < N.hot && !C.vent ? 1 : 0; S.flame = clamp(S.flame + (fire - S.flame) * 9 * dt, 0, 1); S.open = clamp(S.open + clamp((C.vent ? 1 : 0) - S.open, -2 * dt, 2 * dt), 0, 1); S.gas = Math.max(0, S.gas - S.flame * N.burn * dt);
+    // the air carries it along: strongly when it moves differently, gently when almost the same
+    const m = massOf(S), M = coolP(S.p[1]) * N.V / (GAS * S.T), all = m + M + 0.6 * N.V, rx = wv[0] - S.v[0], rz = wv[2] - S.v[2], rel = Math.hypot(rx, rz), kd = 0.6 * N.A * N.cd * Math.max(rel, 2);
+    let fx = rx * kd, fz = rz * kd, push = 0, held = false;
+    // the basket on the ground: soft wicker and bent knees, and grass that holds it
+    if (h < 0) {
+      const vh = Math.hypot(S.v[0], S.v[2]);
+      if (!S.wheels) {
+        if (onLake(S.p[0], S.p[2]) || inRiver(S.p[0], S.p[2])) { stop(S, 'wet'); return S; }
+        if (S.v[1] < -P.hard) { stop(S, 'hard'); return S; } if (vh > P.side) { stop(S, 'tip'); return S; }
+        if (S.flown && S.air > 1) { S.touch = (S.touch || 0) + 1; S.touchV = 3; S.down = -S.v[1]; }
+      }
+      push = Math.max(0, -h * 4e5 - S.v[1] * 7.5e4); S.wheels = 1; S.air = 0; held = !S.flown || vh < 0.1 && Math.hypot(fx, fz) < 0.55 * push; // (before the flight the helpers hold it)
+      const g = Math.min(9000 * vh, 0.55 * push); if (vh > 1e-6) { fx -= S.v[0] / vh * g; fz -= S.v[2] / vh * g; }
+    } else { S.air = (S.air || 0) + dt; if (h > 0.04) S.wheels = 0; }
+    const o = heatStep({ T: S.T, v: S.v[1], y: S.p[1], m }, S.flame, S.open, dt, push); S.T = o.T;
+    const vx = held ? 0 : S.v[0] + fx / all * dt, vz = held ? 0 : S.v[2] + fz / all * dt; S.v = [vx, o.v, vz]; S.p = [S.p[0] + vx * dt, o.y, S.p[2] + vz * dt];
+    // sliding over the grass, the basket leans the way it goes; in the air it hangs straight
+    { const w = S.wheels ? Math.min(0.09, 0.16 / Math.max(0.1, Math.hypot(vx, vz))) : 0, e = 1 - Math.exp(-3 * dt); S.tip = [S.tip[0] + (vx * w - S.tip[0]) * e, S.tip[1] + (vz * w - S.tip[1]) * e]; const l = Math.hypot(...S.tip), y = qaxis([0, 1, 0], S.yaw); S.q = l > 1e-4 ? qmul(qaxis([S.tip[1] / l, 0, -S.tip[0] / l], l), y) : y; }
+    S.w = [0, 0, 0]; S.V = Math.hypot(rx, o.v, rz); S.thr = S.flame; S.al = 0; S.be = 0; S.stall = false; S.n = 1; if (h > 1.5) S.flown = true;
+    S.landed = !!(S.wheels && S.flown && Math.hypot(vx, o.v, vz) < 0.15);
+    if (h < 30 || S.p[1] < 260 && S.p[1] - P.cg < 200) { S.bk = (S.bk || 0) + 1; if (S.bk % 6 === 0) { const why = brush(S); if (why) stop(S, why); } }
+    return S;
+  }
+  // The height help: Burn and Vent do what they say; let go, and short burns by themselves keep the height it was on its way to, as a pilot
+  // would. It also stays clear of the hills ahead, comes down slower near the ground, and lets the air out after the landing. Without it (C.raw)
+  // every burn is the pilot's own.
+  function balloonHelp(S, C) {
+    const H = Object.assign(HELP, C), N = P.balloon, k = S.hp || (S.hp = { hh: null, on: false, out: false }); H.burn = !!C.burn; H.vent = !!C.vent; if (S.mode !== 'fly' || C.raw) { k.hh = null; return H; }
+    const m = massOf(S), y = S.p[1], g = grass(S.p[0], S.p[2]), h = y - P.cg - g, hot = S.T - 273.15;
+    // short burns and pulls at the vent that bring the warmth to what a climb of w needs
+    const follow = (w) => {
+      const d = coolP(y) / (GAS * coolT(y)), need = m + (0.5 * d * N.A * N.cd * w * Math.abs(w) + (w - S.v[1]) * 0.12 * (m + 1.3 * d * N.V)) / G, e = levelT(y, need) - S.T, z = h < 40 ? 0.35 : 1;
+      k.on = k.on ? e > -1.1 * z : e > 1.3 * z; k.out = k.out ? e < -0.5 : e < -3 * z; H.burn = k.on && hot < N.warn; H.vent = k.out && !k.on;
+    };
+    if (S.wheels && !C.burn) { k.hh = null; const T0 = levelT(y, S.flown ? 0.78 * m : m) - 3; k.on = !S.flown && (k.on ? S.T < T0 + 0.5 : S.T < T0 - 1.5); H.burn = k.on; H.vent = S.flown && S.T > T0; return H; }
+    if (C.burn) { k.hh = null; H.vent = false; if (y + 60 * Math.max(0, S.v[1]) > P.go.top) { follow(clamp((P.go.top - y) * 0.05, -1.8, 2.5)); return H; } H.burn = S.v[1] < P.go.up && hot < N.warn; return H; }
+    if (C.vent) { k.hh = null; follow(-Math.min(P.go.down, 0.45 + 0.035 * h)); return H; }
+    if (k.hh == null) k.hh = S.v[1] < -0.1 ? y + S.v[1] * 8 : Math.min(Math.max(y, headed(S)), P.go.top);
+    let top = g; for (let i = 1; i <= 8; i++) top = Math.max(top, grass(S.p[0] + S.v[0] * i * 7, S.p[2] + S.v[2] * i * 7)); k.hh = Math.max(k.hh, top + (h < 25 && top < g + 3 ? 10 : 32));
+    follow(clamp((k.hh - y) * 0.06, -1.8, 2.5)); return H;
+  }
+  // quicker time: three times as fast while nothing is close, neither the ground nor a place still to find
+  const calm = (S, X) => S.mode === 'fly' && !S.wheels && S.p[1] - P.cg - grass(S.p[0], S.p[2]) > 60 && S.T - 273.15 < P.balloon.warn && cardOf(X, S) < 0 && !(X && X.def.spots && !X.done && atRing(S) < 250) && !(X && X.found && !X.done && X.def.trip.some((q, j) => !q.land && !X.found.includes(j) && farTo(S, q) < (q.near || X.def.near) + 120));
+  // what is happening, for the balloon
+  function balloonSays(S, C, r) {
+    const N = P.balloon, h = r.h - P.cg, hot = S.T - 273.15, a = P.at;
+    if (r.ground) return S.landed ? 'bdown' : S.flown ? 'bslide' : C.burn ? 'bwarm' : 'bstill';
+    if (hot > N.warn - 1) return 'bhot'; if (S.gas < 12) return 'bgas'; if (r.vs > 4.2) return 'bfast'; if (r.vs < -2.7) return 'bdrop';
+    if (h < 25 && r.vs < -0.3) return 'bland';
+    if (C.vent) return r.vs > 0.2 ? 'bventup' : 'bvent'; if (C.burn) return r.vs < 0.8 ? 'bslow' : 'bburn';
+    if (Math.hypot(S.p[0] - a[0], S.p[2] - a[1]) > P.edge) return 'bfar';
+    return r.vs > 0.6 ? 'bclimb' : r.vs < -0.6 ? 'bsink' : 'bdrift';
+  }
   // ---------------- the rotor. The lever sets the angle of all the blades, the stick leans the helicopter, and the pedals turn it.
   // The blades throw air down (vi, the speed of that air through the rotor): the faster it already goes down, the less a blade at the
   // same angle lifts, which is why it settles at a steady climb or sink. Flying forward brings fresh air, and the ground holds the
@@ -857,6 +986,7 @@ const FLY = ((t) => {
   function steady(S, C) {
     if (P.rotor) return hoverHelp(S, C);
     if (P.quad) return quadHelp(S, C);
+    if (P.balloon) return balloonHelp(S, C);
     if (P.fbw) return flyByWire(S, C);
     if (S.wheels || S.mode !== 'fly' || S.V < 12) return C;
     const up = clamp(1 - Math.abs(C.pitch || 0) * 2.5, 0, 1), ro = clamp(1 - Math.abs(C.roll || 0) * 4, 0, 1); const z = rot(S.q, [0, 0, 1])[1], bank = Math.asin(clamp(-z, -1, 1)), ab = Math.abs(bank);
@@ -894,7 +1024,7 @@ const FLY = ((t) => {
   }
   // how hard the plane shakes near the stall, 0 to 1: the air breaking away from the wing beats on the tail
   function buffet(S) {
-    if (P.rotor || P.quad || S.wheels || S.mode !== 'fly' || S.V < 12) return 0;
+    if (P.rotor || P.quad || P.balloon || S.wheels || S.mode !== 'fly' || S.V < 12) return 0;
     const as = coef(S.al, S.fl).as, u = clamp((S.al - as + 0.05) / 0.08, 0, 1); return u * u * (3 - 2 * u);
   }
   // what one hears, as levels (0 to about 1) and pitches: the engine, the air rushing past (louder and brighter with
@@ -902,6 +1032,8 @@ const FLY = ((t) => {
   function hear(S, rain, off) {
     const V = S.V || 0, a = clamp(V / P.sound.air, 0, 1.2), gs = S.wheels ? Math.hypot(S.v[0], S.v[2]) : 0, slip = V > 12 ? Math.min(1, Math.abs(S.be || 0) * 4) : 0;
     if (P.rotor) return rotorHear(S, rain, off, V, gs);
+    // the balloon: almost silent, as it moves with the air; then the roar of the burner, and the hiss of the open vent
+    if (P.balloon) { const f = S.flame || 0; return { rpm: 0, eng: 0, wind: 0.015 + 0.02 * Math.min(1, V) + 0.42 * f + 0.05 * (S.open || 0), body: 300 + 420 * f, air: 700 + 500 * f, hiss: 0.1 + 0.5 * f + 0.3 * (S.open || 0), shake: 0.1 * f, tyre: 0, tyreF: 90, rain: 0, horn: 0, beep: null }; }
     if (P.quad) { const n = Math.sqrt(clamp(S.n || 0, 0, 2.2)); return { rpm: 0, eng: 0, wind: 0.12 * a * a, body: 500, air: 1400, hiss: 0.1 * a, shake: 0, tyre: 0, tyreF: 90, rain: 0.05 * (rain || 0), horn: 0, beep: null, quad: { g: off || S.off ? 0 : 0.05 * Math.min(1, n * n) + 0.012 * Math.min(1, n * 4), hz: S.f.map((f, i) => [1, 1.012, 0.991, 1.021][i] * 196 * Math.sqrt(Math.max(0.01, f * 4 / P.W))) } }; }
     return { rpm: clamp(0.25 + 0.6 * S.thr + 0.15 * V / P.sound.rpm, 0, 1.2), eng: !P.ts ? 0 : off ? 0.006 : 0.03 + 0.05 * Math.max(S.thr, 0.8 * (S.rev || 0)),
       wind: 0.34 * Math.pow(a, 1.6) * (1 + 0.5 * slip) + (P.spool ? 0.2 * Math.max(S.thr, 0.8 * (S.rev || 0)) : 0), // (jet engines roar)
@@ -921,6 +1053,7 @@ const FLY = ((t) => {
     if (S.mode !== 'fly') return null;
     if (P.rotor) return rotorSays(S, C, r);
     if (P.quad) return quadSays(S, C, r);
+    if (P.balloon) return balloonSays(S, C, r);
     // on the water: floating, pushing up to the hump, skimming, or slowing down after a landing
     if (r.ground && P.float) {
       const U = S.hy ? S.hy.U : gv, deg = r.pitch * 180 / Math.PI;
@@ -996,7 +1129,7 @@ const FLY = ((t) => {
     return { d, lat, ang: Math.atan2(u[1], d) * 180 / Math.PI }; };
   function approach(S) {
     const r = read(S); let best = null;
-    if (S.mode !== 'fly' || P.rotor || P.quad || r.ground || r.h < 15 || r.vs > 1.5) return null;
+    if (S.mode !== 'fly' || P.rotor || P.quad || P.balloon || r.ground || r.h < 15 || r.vs > 1.5) return null;
     // (a floatplane is guided to the lake instead, from the south, where the shore is low)
     for (const E of P.float ? [{ id: '', hdg: LANE.hdg, dir: LANE.dir, right: LANE.right, w: 80, aim: add(LANE.T, mul(LANE.dir, AIM)), in: AIM }] : ends()) {
       if (P.home && !E.big) continue; // the small fields are too short for the airliner
@@ -1122,6 +1255,10 @@ const FLY = ((t) => {
   const cardOf = (X, S) => X && X.card && S.t - X.card.t < CARD_S ? X.card.k : -1;
   // a trip starts in the air, already pointing at its first place; after a stop it goes on from above the place found last, pointing at the next
   function tripStart(S, X) {
+    if (P.balloon) { // it lifts off from its own field; after a stop it goes on 200 m above the place found last
+      S.trip = true; if (!X.found.length) return S; const [x, z] = X.def.trip[X.found[X.found.length - 1]].p;
+      S.p = [x, surf(x, z) + P.cg + 200, z]; S.T = levelT(S.p[1], massOf(S)); S.v = [...(S.wv = windAt(S, 200))]; S.wheels = 0; S.flown = true; S.near = null; return S;
+    }
     const k = nextPlace(X); if (k == null) return S; const to = X.def.trip[k].p, last = X.found.length ? X.def.trip[X.found[X.found.length - 1]].p : null, at = X.def.trip[k].from || last || X.def.from;
     const a = Math.atan2(to[0] - at[0], at[1] - to[1]), dir = [Math.sin(a), 0, -Math.cos(a)];
     let up = S.p[1]; for (let d = 0; d <= P.clear[0] * 1.2; d += 100) up = Math.max(up, surf(at[0] + dir[0] * d, at[1] + dir[2] * d) + P.clear[1] + 30);
@@ -1135,7 +1272,7 @@ const FLY = ((t) => {
     X.hdg = r.hdg;
     if (X.found) {
       if (X.card && S.t - X.card.t < 6) return false; // time to read the last card before the next one comes
-      let k = -1; X.def.trip.forEach((q, j) => { const d = farTo(S, q); if (!X.found.includes(j) && (q.after == null || X.found.includes(q.after)) && d < (q.near || X.def.near) && (!q.low || r.h < q.low) && (k < 0 || d < farTo(S, X.def.trip[k]))) k = j; }); if (k < 0) return false;
+      let k = -1; X.def.trip.forEach((q, j) => { const d = farTo(S, q); if (q.land) { if (S.landed && X.found.length === X.def.trip.length - 1) k = j; return; } if (!X.found.includes(j) && (q.after == null || X.found.includes(q.after)) && d < (q.near || X.def.near) && (!q.low || r.h < q.low) && (k < 0 || d < farTo(S, X.def.trip[k]))) k = j; }); if (k < 0) return false;
       X.found.push(k); X.card = { k, t: S.t }; X.i = X.found.length; X.done = X.i >= X.def.trip.length; return true;
     }
     if (!X.def.steps[X.i](S, C, r, X.m)) return false;
@@ -1144,7 +1281,7 @@ const FLY = ((t) => {
   }
   // ---------------- "Show me": a pilot that flies each exercise through the same controls as the user. fly() moves the
   // controls C towards what pilot() wants, no faster than the keys do, so one can follow what the hands are doing.
-  const pilot = (S, X) => (X.found ? (P.rotor ? tripHeli : P.fbw ? tripJet : tripPilot)(S, X) : P.pilot(S, X));
+  const pilot = (S, X) => (X.found && !P.balloon ? (P.rotor ? tripHeli : P.fbw ? tripJet : tripPilot)(S, X) : P.pilot(S, X));
   const wayTo = (S, r, q) => adiff(Math.atan2(q[0] - S.p[0], S.p[2] - q[1]) * 180 / Math.PI, r.hdg);
   // the airliner's: 900 m up, wide turns, and a wide circle at the end
   function tripJet(S, X) {
@@ -1252,7 +1389,7 @@ const FLY = ((t) => {
   function fly(S, X, C, dt) {
     const go = (v, to, k) => v + clamp(to - v, -k * dt, k * dt), W = S.t < 1.5 ? { thr: S.lever != null ? S.lever : S.thr, pitch: S.wheels ? 0 : pilot(S, X).pitch, flaps: C.flaps } : pilot(S, X);
     C.pitch = go(C.pitch || 0, W.pitch || 0, 2.5); C.roll = go(C.roll || 0, W.roll || 0, 4); C.yaw = go(C.yaw || 0, W.yaw || 0, 3);
-    C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; if (W.gear != null) C.gear = W.gear; C.brake = !!W.brake; if (P.quad) C.home = !!W.home; return C;
+    C.thr = go(C.thr || 0, W.thr || 0, 0.7); if (W.flaps != null) C.flaps = W.flaps; if (W.gear != null) C.gear = W.gear; C.brake = !!W.brake; if (P.quad) C.home = !!W.home; if (P.balloon) { C.burn = !!W.burn; C.vent = !!W.vent; } return C;
   }
   // ---- the floatplane's exercises: over the hump and off the water, landing on the lake, and a circuit that joins the two
   const laneOf = (S) => { const x = S.p[0] - LANE.T[0], z = S.p[2] - LANE.T[2]; return [x * LANE.dir[0] + z * LANE.dir[2], x * LANE.right[0] + z * LANE.right[2]]; };
@@ -1333,7 +1470,7 @@ const FLY = ((t) => {
   };
   // ---- the drone's exercises: holding its place in the wind, a look at the power line's mast from two sides, and coming home in time.
   // spots: for each step the place to be, as metres east and south of the mat and above it, with the direction to look in; or null
-  const spotOf = (X, i = X ? X.i : 0) => { const q = X && !X.done && X.def.spots && X.def.spots[i]; return q ? { p: [MEADOW.c[0] + q[0], meadowH(...MEADOW.c) + q[1], MEADOW.c[1] + q[2]], r: 2.5 } : null; };
+  const spotOf = (X, i = X ? X.i : 0) => { const q = X && !X.done && X.def.spots && X.def.spots[i]; return q && P.balloon ? { p: q, r: 110 } : q ? { p: [MEADOW.c[0] + q[0], meadowH(...MEADOW.c) + q[1], MEADOW.c[1] + q[2]], r: 2.5 } : null; };
   const offMat = (S) => Math.hypot(S.p[0] - MEADOW.c[0], S.p[2] - MEADOW.c[1]), onMat = (S, r) => r.ground && r.gs < 0.5 && !!S.landed && offMat(S) < MEADOW.R;
   // at a spot, nearly still, with the camera on the mast's top
   const looks = (S, r, X) => { const q = spotOf(X), A = MEADOW.masts[3]; return !!q && len(sub(S.p, q.p)) < q.r && len(S.v) < 1.2 && Math.abs(adiff(Math.atan2(A[0] - S.p[0], S.p[2] - A[1]) * 180 / Math.PI, r.hdg)) < 25; };
@@ -1364,7 +1501,43 @@ const FLY = ((t) => {
     if (X.id === 'mast') { if (i === 2) return { thr: 0.5, home: !S.rth && !S.wheels }; const q = spotOf(X), A = MEADOW.masts[3]; if (i === 0 && h < 12) return { thr: 0.85 }; return to(q.p, 7, Math.atan2(A[0] - S.p[0], S.p[2] - A[1]) * 180 / Math.PI); }
     return i === 0 ? { thr: S.t < 4 ? 0.7 : 0.5, pitch: S.t < 2 ? 0 : -0.75 } : { thr: 0.5, home: i === 1 && len(S.v) < 3 };
   };
-  const sim = { nextPlace, placeAt, tripStart, cardOf, get trips() { return tripsOf(P); }, tripLow, crash, exOf, CASTLE, MILL, FARM, BR0, bridge, built, solid, TOWERS, sailMesh, VILLAGE, spotOf, MEADOW, meadowH, inWay, wireH, onPond, fromPilot, meadowMesh, trees, markAt, quadPower, homeCost, ROTORS, padWay, RWYS, PADS, padTop, padH, PAD_R, flyByWire, surf, onLake, LANE, JETTY, laneOf, LAKE, wave, between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
+  // ---- the balloon's exercises: up and level, finding the wind that goes the right way, and a gentle landing; and its trip
+  const agl = (S) => S.p[1] - P.cg - grass(S.p[0], S.p[2]), course = (v) => Math.atan2(v[0], -v[2]) * 180 / Math.PI, toward = (S, x, z) => Math.atan2(x - S.p[0], S.p[2] - z) * 180 / Math.PI;
+  const RING = [-160, 345, 4090], AIR_RING = [RING, RING, RING], atRing = (S) => Math.hypot(S.p[0] - RING[0], S.p[2] - RING[2]);
+  PLANES.balloon.ex = [
+    { id: 'float', start: 'pad', link: ['balloon', 4], steps: [
+      (S) => agl(S) > 10,
+      (S, C, r, m) => { const ok = held(m, 'f', agl(S) > 80 && agl(S) < 120 && Math.abs(S.v[1]) < 0.4, S.t, 2); if (ok) m.y = S.p[1]; return ok; },
+      (S, C, r, m) => { if (Math.abs(S.p[1] - m.y) > 25) m.y = S.p[1]; return held(m, 'g', Math.abs(S.p[1] - m.y) < 15 && Math.abs(S.v[1]) < 1, S.t, 30); }] },
+    { id: 'layers', start: 'air', look: 75, spots: AIR_RING, link: ['balloon', 5], steps: [
+      (S) => Math.abs(adiff(toward(S, RING[0], RING[2]), course(S.v))) < 15,
+      (S, C, r, m) => held(m, 'l', Math.abs(adiff(toward(S, RING[0], RING[2]), course(S.v))) < 25 && Math.abs(S.v[1]) < 1, S.t, 10),
+      (S) => atRing(S) < 110] },
+    { id: 'touch', start: 'low', link: ['balloon', 4], steps: [
+      (S) => agl(S) < 60 && S.v[1] < -0.3 && S.v[1] > -2.6,
+      (S) => agl(S) < 12 && S.v[1] > -1.5,
+      (S) => S.landed && S.down < 1.5] },
+  ];
+  // its trip ends with a landing on any field, once the other places are found
+  PLANES.balloon.trips = [
+    { id: 'morning', start: 'pad', from: PLANES.balloon.at, near: 400, wx: 'few', tod: 'dawn', link: ['balloon', 5], trip: [
+      { id: 'castle', p: CASTLE.c, h: 40 }, { id: 'lake', p: LAKE.c, h: 15, near: 430 }, { id: 'farm', p: FARM.c, h: 18 }, { id: 'field', land: true, p: FARM.c, h: 0 }] },
+  ];
+  PLANES.balloon.clear = [300, 170];
+  // the height (above the lake) where the wind goes most nearly towards a bearing
+  function layerFor(b, lo = 150, hi = 640) { let y = lo, e = 1e9; for (let h = lo; h <= hi; h += 10) { const d = Math.abs(adiff(layerAt(h).to, b)); if (d < e - 0.01) { e = d; y = h; } } return y; }
+  // the hands: twice a second they compare the height it will reach with the one they want, and burn, vent or wait
+  PLANES.balloon.pilot = function (S, X) {
+    const m = X.p || (X.p = {}), i = X.i, k = nextPlace(X), foot = grass(S.p[0], S.p[2]) + P.cg; if (X.done) return {};
+    if (m.t != null && S.t - m.t < 0.5) return m.c; m.t = S.t;
+    const to = (y, up = 12, down = 25) => { const h = S.v[1] > 0.1 ? headed(S) : S.p[1]; return h < y - up ? { burn: true } : S.p[1] > y + down ? { vent: true } : {}; };
+    const drift = (x, z) => { const far = Math.hypot(x - S.p[0], z - S.p[2]); if (m.y == null || far > 250 && S.t - (m.yt || 0) > 6) { m.y = layerFor(toward(S, x, z)); m.yt = S.t; } let top = foot; for (let q = 0; q < 6; q++) top = Math.max(top, grass(S.p[0] + S.v[0] * q * 12, S.p[2] + S.v[2] * q * 12)); return to(Math.max(m.y, top + 60)); };
+    if (X.found) { const q = X.def.trip[k]; if (q.land) return (m.c = { vent: true }); if (m.k !== k) { m.k = k; m.y = null; } return (m.c = drift(...q.p)); }
+    if (X.id === 'float') return (m.c = i < 2 ? to((m.h0 == null ? (m.h0 = foot) : m.h0) + 98, 4) : {});
+    if (X.id === 'layers') return (m.c = drift(RING[0], RING[2]));
+    return (m.c = { vent: true });
+  };
+  const sim = { layerFor, agl, course, toward, get LAWN() { return LAWN; }, fieldMesh: () => fieldMesh(), calls, PARA_R: () => PARA, nextPlace, placeAt, tripStart, cardOf, get trips() { return tripsOf(P); }, tripLow, crash, exOf, CASTLE, MILL, FARM, BR0, bridge, built, solid, TOWERS, sailMesh, VILLAGE, spotOf, MEADOW, meadowH, inWay, wireH, onPond, fromPilot, meadowMesh, trees, markAt, quadPower, homeCost, ROTORS, LAYER, layerAt, carries, levelT, headed, girth, brush, homes, calm, grass, inRiver, massOf, padWay, RWYS, PADS, padTop, padH, PAD_R, flyByWire, surf, onLake, LANE, JETTY, laneOf, LAKE, wave, between, steady, pilot, fly, woods: (x, z) => woods(x, z), buffet, hear, approach, papiWhite, todLight: (id) => todLight(id), get P() { return P; }, G, KT, STEP, what, windAt, rising, thermals, beep, adiff, get EX() { return P.ex; }, exNew, exCheck, rho, coef, clmax, thrust, vstall, ground, newState, trimAlpha, trimThrottle, step, advance, read, rot, unrot, qaxis };
 
   // ---------------- drawing (WebGL, browser only)
   // The sun, and the sky's colours: the fog fades far things into the same haze as the sky at the horizon, warmer
@@ -1420,7 +1593,7 @@ const FLY = ((t) => {
   // clouds (kind 8) lit softly, as light scatters inside them; and on the ground (kind 6, grass; 7, the mown runway) a soft pattern of grass and fields, faded out with distance,
   // and only where the device has the precision for it (det).
   const FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
-    + 'varying vec3 vn,vco,vci,vw;varying float vk;uniform vec3 eye,sun,lld;uniform vec4 fixc,ll,cp;uniform sampler2D cs;uniform float spec,det;' + SKY
+    + 'varying vec3 vn,vco,vci,vw;varying float vk;uniform vec3 eye,sun,lld;uniform vec4 fixc,ll,cp,fl;uniform vec3 mi;uniform sampler2D cs;uniform float spec,det;' + SKY
     + 'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'
     + 'float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+1.),f.x),f.y);}'
     // the farmland (kind 6, away from the airfields): fields in rows with bent edges, each its own colour, some with
@@ -1436,7 +1609,7 @@ const FLY = ((t) => {
     + 'float e=1.5+vd*.0022;f=mix(f,vec3(.3,.4,.25),(1.-smoothstep(e,e+3.+vd*.002,ed))*.75*(1.-smoothstep(1500.,4500.,vd)));'
     + 'float nz=ns(w.xz*.009);f=mix(f,mix(vec3(.55,.61,.4),vec3(.65,.61,.43),nz),max(smoothstep(75.,125.,w.y+40.*(nz-.5)),smoothstep(.975,.94,up)));'
     + 'float cn=ns(w.xz*.12)*.6+ns(w.xz*.31+5.)*.4;f=mix(f,mix(vec3(.2,.31,.19),vec3(.42,.52,.3),cn),smoothstep(.76,.84,wd(w.xz)+(cn-.5)*.06)*.94);return mix(c,f,m);}'
-    + 'uniform vec3 at;void main(){vec3 d=vw-eye,c;float al=1.,vd=length(d);d/=vd;'
+    + 'uniform vec3 at;uniform vec2 mc;void main(){vec3 d=vw-eye,c;float al=1.,vd=length(d);d/=vd;'
     + 'if(fixc.a>0.){c=fixc.rgb;al=fixc.a;}else{bool f=gl_FrontFacing;vec3 nn=vk>11.5&&vk<12.5?vec3(0.,1.,0.):normalize(f?vn:-vn);c=f?vco:vci;'
     + 'if(vk>5.5&&vk<6.5){if(det>0.)c=land(c,vw,nn.y,vd);nn=normalize(nn*vec3(1.7,1.,1.7));}'
     + 'if(vk>5.5&&vk<8.5&&det>0.){float fd=1.-smoothstep(250.,1400.,vd);vec2 q=vw.xz;c*=1.+((ns(q*.11)*.6+ns(q*.55)*.4)-.5)*.2*fd+(ns(q*.012)-.5)*.12;float nr=1.-smoothstep(25.,190.,vd);if(nr>0.)c*=1.+((ns(q*2.3)-.5)*.2+(ns(q*vec2(6.,5.))-.5)*.16)*nr;'
@@ -1450,7 +1623,7 @@ const FLY = ((t) => {
     + 'float n1=1.-smoothstep(80.,420.,vd);c*=1.-.14*n1*(1.-smoothstep(.04,.16,abs(fract(v/7.5+.5)-.5)*7.5));c*=1.+.07*(ns(vec2(vci.x*.02,v*.13))-.5);}'
     + 'if(vk>10.15&&vk<10.3&&det>0.){vec2 g=vci.xy/7.5,j=(.5-abs(fract(g)-.5))*7.5;float n2=1.-smoothstep(90.,520.,vd);c*=1.+(hs(floor(g))-.5)*.09*n2;c*=1.-.13*n2*(1.-smoothstep(.05,.18+vd*.0012,min(j.x,j.y)));c*=1.-.12*smoothstep(.62,.85,ns(vci.xy*.045));}'
     // the drone's meadow (13): grass seen from a few metres, fading into the fields round it; and leaves (14)
-    + 'if(vk>12.5&&vk<13.5){vec2 q=vw.xz,l=q-vec2(' + MEADOW.c.map((v) => v.toFixed(1)).join(',') + ');float rl=length(l);al=1.-smoothstep(120.,170.,rl+(det>0.?50.*(ns(q*.03)-.5):0.));c=vec3(.6,.69,.43);if(det>0.){'
+    + 'if(vk>12.5&&vk<13.5){vec2 q=vw.xz,l=q-mc;float rl=length(l);al=1.-smoothstep(120.,170.,rl+(det>0.?50.*(ns(q*.03)-.5):0.));c=vec3(.6,.69,.43);if(det>0.){'
     + 'c=mix(c,vec3(.68,.72,.47),ns(q*.045));c=mix(c,vec3(.75,.72,.49),.5*smoothstep(.5,.8,ns(q*.13+4.)));c=mix(c,vec3(.54,.65,.4),.45*smoothstep(.55,.8,ns(q*.21+9.)));c=mix(c,vec3(.68,.76,.5),.6*(1.-smoothstep(4.2,5.,rl)));'
     + 'float k1=1.-smoothstep(12.,90.,vd),k2=1.-smoothstep(3.,16.,vd);c*=1.+((ns(l*1.9)-.5)*.2+(ns(l*vec2(6.5,5.5))-.5)*.28)*k1+((ns(l*vec2(31.,19.))-.5)*.4+(ns(l*vec2(17.,43.))-.5)*.36)*k2;}}'
     + 'if(vk>13.5&&vk<14.5&&det>0.){float k3=1.-smoothstep(20.,160.,vd);c*=1.+((ns(vw.xz*3.+vw.y*2.6)-.5)*.5+(ns(vec2(mod(vw.x+vw.z,100.),vw.y)*7.)-.5)*.6)*k3;}'
@@ -1459,18 +1632,23 @@ const FLY = ((t) => {
     // under cloud the sunlight fades and the light from the sky grows flatter: brighter all round, darker on clouds
     // the clouds' shadows, from a small picture of the sky's clouds (cs): cp is how far they have drifted, how dark the
     // shadows are, and the clouds' height
-    + 'float l=max(dot(nn,sun),0.)*wx.y;if(cp.z>0.&&vw.y<cp.w&&(vk<7.5||vk>8.5))l*=1.-cp.z*texture2D(cs,(vw.xz+sun.xz/max(sun.y,.22)*(cp.w-vw.y)-cp.xy)/9000.).r;c*=vk>7.5&&vk<8.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)*at*mix(.72,1.,wx.y)+vec3(.08,.07,.05)*sc*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)*at*mix(1.3,1.,wx.y)+vec3(1.,.96,.88)*sc*.45*l;'
+    + 'float l=max(dot(nn,sun),0.)*wx.y;if(cp.z>0.&&vw.y<cp.w&&(vk<7.5||vk>8.5))l*=1.-cp.z*texture2D(cs,(vw.xz+sun.xz/max(sun.y,.22)*(cp.w-vw.y)-cp.xy)/9000.).r;if(vk>14.5)l=max(l,.6*max(-dot(nn,sun),0.)*wx.y);c*=vk>7.5&&vk<8.5?mix(vec3(.8,.83,.88),vec3(.97,.98,1.),.5+.5*nn.y)*at*mix(.72,1.,wx.y)+vec3(.08,.07,.05)*sc*l:mix(vec3(.47,.46,.41),vec3(.55,.58,.62),.5+.5*nn.y)*at*mix(1.3,1.,wx.y)+vec3(1.,.96,.88)*sc*.45*l;'
     // water (kind 11): small waves bend its surface; it mirrors the sky, more at a low angle, and the sun glints on it
     + 'if(vk>10.5&&vk<11.5){vec2 q=vw.xz*(det>0.?1.:.25);float wf=1.-smoothstep(150.,1200.,vd);vec3 wn=normalize(vec3(((ns(q*.35)-.5)*.14+(ns(q*1.3)-.5)*.05)*wf,1.,((ns(q*.29+7.)-.5)*.14+(ns(q*1.1+3.)-.5)*.05)*wf));'
     + 'float fr=.08+.92*pow(1.-max(dot(-d,wn),0.),5.);c=mix(vec3(.09,.23,.31)*at,sky(reflect(d,wn)),clamp(fr*(1.-.4*wx.w)+.24,0.,1.))+sc*wx.y*.9*pow(max(dot(wn,normalize(sun-d)),0.),180.);}'
     // the plane's paint, and more so its windows, reflect the sky, most at a glancing angle; less in rain
-    + 'if(spec>0.){float fr=pow(1.-max(dot(-d,nn),0.),4.);c=mix(c,haze(reflect(d,nn)),(vk>8.5?.3+.6*fr:.12*fr)*(1.-.5*wx.w));}'
-    + 'if(spec>0.&&l>0.)c+=spec*wx.y*(sc.r+sc.g+sc.b)/3.*pow(max(dot(nn,normalize(sun-d)),0.),40.);'
+    + 'if(spec>0.&&vk<14.5){float fr=pow(1.-max(dot(-d,nn),0.),4.);c=mix(c,haze(reflect(d,nn)),(vk>8.5?.3+.6*fr:.12*fr)*(1.-.5*wx.w));}'
+    + 'if(spec>0.&&l>0.&&vk<14.5)c+=spec*wx.y*(sc.r+sc.g+sc.b)/3.*pow(max(dot(nn,normalize(sun-d)),0.),40.);'
     // the landing light: a cone of light ahead of the plane, fading with distance
     + 'if(ll.w>0.&&(vk<7.5||vk>9.5)){vec3 lv=ll.xyz-vw;float dd=length(lv);lv/=dd;c+=b0*vec3(1.,.95,.85)*ll.w*smoothstep(.93,.985,dot(-lv,lld))*max(dot(nn,lv),0.)/(1.+dd*dd/2500.);}'
+    // the balloon's flame: it lights what faces it, and the cloth from both sides
+    + 'if(fl.w>0.){vec3 lv=fl.xyz-vw;float dd=length(lv);lv/=dd;c+=b0*vec3(1.,.63,.3)*fl.w*(vk>14.5?1.:.6*max(dot(nn,lv),0.))/(1.+dd*dd/45.);}'
     // a wet runway shines with the sky, most when seen at a low angle
     + 'if((vk>6.5&&vk<7.5||vk>9.5&&vk<10.5)&&wx.w>0.)c+=haze(reflect(d,nn))*(vk>9.5?.6:.35)*wx.w*pow(1.-max(dot(-d,nn),0.),3.);}'
-    + 'float k=1.-exp(-pow(vd/wx.z,2.));gl_FragColor=vec4(mix(c,haze(d),k)+dt(),al);}';
+    + 'float k=1.-exp(-pow(vd/wx.z,2.));'
+    // mist that lies low (mi: how thick, the height it lies at, how fast it thins out above): all of it along the line of sight
+    + 'if(mi.x>0.){float a=exp(-max(eye.y-mi.y,0.)/mi.z),b=exp(-max(vw.y-mi.y,0.)/mi.z),h=eye.y-vw.y,m=abs(h)<.5?.5*(a+b):(b-a)*mi.z/h;k=1.-(1.-k)*exp(-mi.x*vd*clamp(m,0.,1.));}'
+    + 'gl_FragColor=vec4(mix(c,haze(d),k)+dt(),al);}';
   // the sky: one triangle over the whole picture, each pixel looking along its own ray
   const SVS = 'attribute vec2 a;uniform vec3 R,U,F;varying vec3 d;void main(){gl_Position=vec4(a,1.,1.);d=F+a.x*R+a.y*U;}';
   // at night, stars: one in a few hundred little cells of the sky holds one, fainter low down and behind cloud
@@ -2344,15 +2522,34 @@ const FLY = ((t) => {
   }
   function sockMesh() { const T = []; for (let k = 0; k < 5; k++) boxInto(T, k * 0.9, 1 + k * 0.9, -0.8 - k * 0.07, -k * 0.04, -0.4 + k * 0.07, 0.4 - k * 0.07, k % 2 ? '#FFFFFF' : '#E07B2A'); return T; }
   const SOCK = [300, 6, -40];
+  // the fields' own triangles round a place once more, so that a patch of real grass (kind 13) lies exactly on them
+  function grassPatch(c) {
+    const out = []; const seen = new Set(), up = (x, z) => norm([ground(x - 60, z) - ground(x + 60, z), 120, ground(x, z - 60) - ground(x, z + 60)]);
+      for (let a = -200; a <= 200; a += 50) for (let b = -200; b <= 200; b += 50) { const x = c[0] + a, z = c[1] + b, inn = x >= -3700 && x < 4300 && z >= -4000 && z < 4000, D = inn ? 125 : 250, x0 = inn ? -3700 : 300 - WORLD / 2, z0 = inn ? -4000 : -WORLD / 2, cx = x0 + Math.floor((x - x0) / D) * D, cz = z0 + Math.floor((z - z0) / D) * D, k = cx + ',' + cz;
+        if (seen.has(k)) continue; seen.add(k); const Q = [[cx, cz], [cx + D, cz], [cx + D, cz + D], [cx, cz + D]].map(([u, v]) => [[u, ground(u, v), v], up(u, v)]);
+        for (const i of [0, 3, 2, 0, 2, 1]) out.push(...Q[i][0], ...Q[i][1], 140, 165, 95, 140, 165, 95, 13, 0, 0, 0, 0, 0, 0); }
+    return out;
+  }
+  function bloomMesh() {
+    const PI = Math.PI; const bloom = []; { const pt = (p, col) => bloom.push(...p, 0, 1, 0, ...col, ...col, 12, 0, 0, 0, 0, 0, 0), h = 0.24; for (let k = 0; k < 6; k++) { const a = k / 3 * PI; for (const d of [0, 0.75]) pt(d ? [Math.cos(a + (d - 0.37)) * 0.042, h + 0.008, Math.sin(a + (d - 0.37)) * 0.042] : [0, h, 0], [250, 250, 246]); pt([Math.cos(a - 0.37) * 0.042, h + 0.008, Math.sin(a - 0.37) * 0.042], [250, 250, 246]); } for (const s of [0, 1]) { pt([0, h, 0], [120, 160, 90]); pt([s ? 0.004 : 0, 0, s ? 0 : 0.004], [120, 160, 90]); pt([s ? -0.004 : 0, 0, s ? 0 : -0.004], [120, 160, 90]); } } return bloom;
+  }
+  // a van: a rounded body, windows, wheels, lamps (x ahead, on its wheels)
+  function vanMesh() {
+    const V = MEADOW.van, PI = Math.PI, l = V.l / 2 - 0.05, w = V.w / 2 - 0.02, prof = [[-l, 0.45, 1.9], [-l + 0.06, 0.36, 2.0], [-l + 0.3, 0.34, 2.06], [0.4, 0.34, 2.08], [0.9, 0.34, 2.02], [1.18, 0.34, 1.86], [1.62, 0.34, 1.32], [1.72, 0.34, 1.2], [l - 0.25, 0.36, 1.04], [l - 0.06, 0.4, 0.9], [l, 0.48, 0.74]], sec = (x) => { let i = 1; while (i < prof.length - 1 && prof[i][0] < x) i++; const a = prof[i - 1], b = prof[i], u = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }, wide = (y) => w * (y > 1.15 ? 1 - 0.13 * (y - 1.15) / 0.9 : 1);
+      return airPart(({ grid, cap, box, bar, wheel, T }) => { const e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.22), ring = (x) => { const [b, t] = sec(x), q = Math.min(1, 0.9 + (l - Math.abs(x)) * 0.8); return Array.from({ length: 36 }, (_, k) => { const a = k / 18 * PI, y = (t + b) / 2 + (t - b) / 2 * e(Math.sin(a)); return [x, y, wide(y) * q * e(Math.cos(a))]; }); };
+        const X = [...new Set([...prof.map((p) => p[0]), ...Array.from({ length: 24 }, (_, i) => -l + 2 * l * i / 23)])].sort((a, b) => a - b), G = X.map(ring); grid(G, (p) => p[1] < 0.55 ? '#4A555D' : '#E9ECEA', undefined, true, (i) => { const [b, t] = sec(X[i]); return [X[i], (b + t) / 2, 0]; }); cap(G[0], '#E9ECEA', [-1, 0, 0]); cap(G[G.length - 1], '#D5DADB', [1, 0, 0]);
+        const pane = (P0) => { const c = norm(cross(sub(P0[1], P0[0]), sub(P0[2], P0[0]))), o = dot(c, sub(P0[0], [0, 1.1, 0])) < 0 ? mul(c, -1) : c, Q = P0.map((p) => add(p, mul(o, 0.012))); grid([[Q[0], Q[1]], [Q[3], Q[2]]], '#2E4250', undefined, false, () => [0, 1.1, 0]); };
+        { const y0 = sec(1.24)[1], y1 = sec(1.58)[1]; pane([[1.24, y0, -0.72], [1.24, y0, 0.72], [1.58, y1, 0.8], [1.58, y1, -0.8]]); }
+        for (const s of [1, -1]) { const z = (y) => s * (wide(y) + 0.004); pane([[0.1, 1.22, z(1.22)], [1.42, 1.22, z(1.22)], [1.02, 1.74, z(1.74)], [0.1, 1.74, z(1.74)]]); for (const x of [0.02, -1.25]) bar([[x, 0.62, z(0.62)], [x, 1.8, z(1.8)]], 0.007, '#9AA5AC', 4); bar([[-2.1, 1.0, z(1)], [1.5, 1.0, z(1)]], 0.008, '#C9CFD1', 4); box(l - 0.1, l + 0.01, 0.68, 0.82, s > 0 ? 0.52 : -0.78, s > 0 ? 0.78 : -0.52, '#F6F1D8'); box(-l - 0.012, -l + 0.05, 0.9, 1.25, s > 0 ? 0.68 : -0.82, s > 0 ? 0.82 : -0.68, '#B8402F'); }
+        pane([[-l - 0.004, 1.25, -0.6], [-l - 0.004, 1.25, 0.6], [-l - 0.004, 1.72, 0.56], [-l - 0.004, 1.72, -0.56]]);
+        for (const x of [-1.45, 1.4]) for (const s of [1, -1]) { const i0 = T.length; wheel(x, 0.33, 0.33, 0.2); for (let i = i0; i < T.length; i += NF) T[i + 2] += s * (w - 0.06); } });
+  }
   // ---------------- the drone's meadow, made the first time the drone is flown: its ground, and what stands on it. ground: the fields' own
   // triangles once more, so that the grass lies exactly on them; things: all that stands still; cast: the same for the shadows; wires;
   // grass and flowers: tufts, more of them near the mat; man: the pilot, drawn turned towards the drone
   function meadowMesh() {
     const M = MEADOW, ground2 = [], things = [], cast = [], wires = [];
-    { const seen = new Set(), up = (x, z) => norm([ground(x - 60, z) - ground(x + 60, z), 120, ground(x, z - 60) - ground(x, z + 60)]);
-      for (let a = -200; a <= 200; a += 50) for (let b = -200; b <= 200; b += 50) { const x = M.c[0] + a, z = M.c[1] + b, inn = x >= -3700 && x < 4300 && z >= -4000 && z < 4000, D = inn ? 125 : 250, x0 = inn ? -3700 : 300 - WORLD / 2, z0 = inn ? -4000 : -WORLD / 2, cx = x0 + Math.floor((x - x0) / D) * D, cz = z0 + Math.floor((z - z0) / D) * D, k = cx + ',' + cz;
-        if (seen.has(k)) continue; seen.add(k); const Q = [[cx, cz], [cx + D, cz], [cx + D, cz + D], [cx, cz + D]].map(([u, v]) => [[u, ground(u, v), v], up(u, v)]);
-        for (const i of [0, 3, 2, 0, 2, 1]) ground2.push(...Q[i][0], ...Q[i][1], 140, 165, 95, 140, 165, 95, 13, 0, 0, 0, 0, 0, 0); } }
+    ground2.push(...grassPatch(M.c));
     // put a part, built round its own foot (x ahead), on the meadow: turned by a, casting a shadow
     const put = (T, x, z, a = 0, y = meshH(x, z), shade = true) => { const c = Math.cos(a), s = Math.sin(a); for (let i = 0; i < T.length; i += NF) { const v = T.slice(i, i + NF), t = (o) => { const p = v[o], q = v[o + 2]; v[o] = c * p - s * q; v[o + 2] = s * p + c * q; }; t(0); t(3); v[0] += x; v[1] += y; v[2] += z; things.push(...v); if (shade) { const w = v.slice(); w[12] = 0; w[14] = y; cast.push(...w); } } };
     let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, PI = Math.PI;
@@ -2395,14 +2592,7 @@ const FLY = ((t) => {
     { const H = M.hedge, L = H.b[0] - H.a[0], n = 90, row = (u) => Array.from({ length: 14 }, (_, k) => { const a = k / 14 * 2 * PI, q = 0.8 + 0.2 * lump(u * L * 0.9, a, 2), end = Math.min(1, 6 * Math.min(u, 1 - u) + 0.05), x = u * L, y0 = meshH(H.a[0] + x, H.a[1]), e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.7); return [x, y0 + H.h * 0.45 + H.h * 0.55 * q * end * e(Math.sin(a)), H.w * q * end * e(Math.cos(a))]; });
       put(leafy(Array.from({ length: n + 1 }, (_, i) => row(i / n)), 0, H.h, '#BAD690'), H.a[0], H.a[1], 0, 0); }
     // the pilot's van: a rounded body, windows, wheels, lamps
-    { const V = M.van, l = V.l / 2 - 0.05, w = V.w / 2 - 0.02, prof = [[-l, 0.45, 1.9], [-l + 0.06, 0.36, 2.0], [-l + 0.3, 0.34, 2.06], [0.4, 0.34, 2.08], [0.9, 0.34, 2.02], [1.18, 0.34, 1.86], [1.62, 0.34, 1.32], [1.72, 0.34, 1.2], [l - 0.25, 0.36, 1.04], [l - 0.06, 0.4, 0.9], [l, 0.48, 0.74]], sec = (x) => { let i = 1; while (i < prof.length - 1 && prof[i][0] < x) i++; const a = prof[i - 1], b = prof[i], u = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }, wide = (y) => w * (y > 1.15 ? 1 - 0.13 * (y - 1.15) / 0.9 : 1);
-      put(airPart(({ grid, cap, box, bar, wheel, T }) => { const e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.22), ring = (x) => { const [b, t] = sec(x), q = Math.min(1, 0.9 + (l - Math.abs(x)) * 0.8); return Array.from({ length: 36 }, (_, k) => { const a = k / 18 * PI, y = (t + b) / 2 + (t - b) / 2 * e(Math.sin(a)); return [x, y, wide(y) * q * e(Math.cos(a))]; }); };
-        const X = [...new Set([...prof.map((p) => p[0]), ...Array.from({ length: 24 }, (_, i) => -l + 2 * l * i / 23)])].sort((a, b) => a - b), G = X.map(ring); grid(G, (p) => p[1] < 0.55 ? '#4A555D' : '#E9ECEA', undefined, true, (i) => { const [b, t] = sec(X[i]); return [X[i], (b + t) / 2, 0]; }); cap(G[0], '#E9ECEA', [-1, 0, 0]); cap(G[G.length - 1], '#D5DADB', [1, 0, 0]);
-        const pane = (P0) => { const c = norm(cross(sub(P0[1], P0[0]), sub(P0[2], P0[0]))), o = dot(c, sub(P0[0], [0, 1.1, 0])) < 0 ? mul(c, -1) : c, Q = P0.map((p) => add(p, mul(o, 0.012))); grid([[Q[0], Q[1]], [Q[3], Q[2]]], '#2E4250', undefined, false, () => [0, 1.1, 0]); };
-        { const y0 = sec(1.24)[1], y1 = sec(1.58)[1]; pane([[1.24, y0, -0.72], [1.24, y0, 0.72], [1.58, y1, 0.8], [1.58, y1, -0.8]]); }
-        for (const s of [1, -1]) { const z = (y) => s * (wide(y) + 0.004); pane([[0.1, 1.22, z(1.22)], [1.42, 1.22, z(1.22)], [1.02, 1.74, z(1.74)], [0.1, 1.74, z(1.74)]]); for (const x of [0.02, -1.25]) bar([[x, 0.62, z(0.62)], [x, 1.8, z(1.8)]], 0.007, '#9AA5AC', 4); bar([[-2.1, 1.0, z(1)], [1.5, 1.0, z(1)]], 0.008, '#C9CFD1', 4); box(l - 0.1, l + 0.01, 0.68, 0.82, s > 0 ? 0.52 : -0.78, s > 0 ? 0.78 : -0.52, '#F6F1D8'); box(-l - 0.012, -l + 0.05, 0.9, 1.25, s > 0 ? 0.68 : -0.82, s > 0 ? 0.82 : -0.68, '#B8402F'); }
-        pane([[-l - 0.004, 1.25, -0.6], [-l - 0.004, 1.25, 0.6], [-l - 0.004, 1.72, 0.56], [-l - 0.004, 1.72, -0.56]]);
-        for (const x of [-1.45, 1.4]) for (const s of [1, -1]) { const i0 = T.length; wheel(x, 0.33, 0.33, 0.2); for (let i = i0; i < T.length; i += NF) T[i + 2] += s * (w - 0.06); } }), V.c[0], V.c[1], PI / 2 * 3); }
+    put(vanMesh(), M.van.c[0], M.van.c[1], PI / 2 * 3);
     // the windsock's pole, and the van's tracks to the barn
     put(airPart(({ bar }) => bar([[0, -0.3, 0], [0, 3, 0]], [0.035, 0.025], '#C9CFD1', 8)), M.sock[0], M.sock[1]);
     // the tufts: place and size, tint and height; none on the mat, in the pond or under the barn
@@ -2410,19 +2600,20 @@ const FLY = ((t) => {
     for (let i = 0; i < 15000; i++) { const r = 90 * Math.pow(rnd(), 0.75), a = rnd() * 2 * PI, x = M.c[0] + r * Math.cos(a), z = M.c[1] + r * Math.sin(a); if (!free(x, z, 0.35)) continue; const g = 0.8 + rnd() * 0.3, cut = r < 5 ? 0.3 : 1; grass.push(x, meshH(x, z), z, 0.5 + rnd() * 0.32, g * 0.96, g * 0.97, g * 0.96, (0.6 + rnd() * 0.8) * cut); }
     for (let i = 0; i < 1500; i++) { const c = i % 12, a0 = Math.sin(c * 91.7) * 9, r0 = 9 + 45 * Math.abs(Math.sin(c * 37.1)), a = rnd() * 2 * PI, r = 7 * Math.sqrt(rnd()), x = M.c[0] + r0 * Math.cos(a0) + r * Math.cos(a), z = M.c[1] + r0 * Math.sin(a0) + r * Math.sin(a); if (!free(x, z, 3.5)) continue; const t = [[1, 1, 1], [1, 0.86, 0.3], [0.86, 0.42, 0.42]][c % 3]; flower.push(x, meshH(x, z), z, 0.7 + rnd() * 0.5, ...t, 1); }
     // a flower: six pale petals round a yellow heart, on a stalk (its tint gives the kind)
-    const bloom = []; { const pt = (p, col) => bloom.push(...p, 0, 1, 0, ...col, ...col, 12, 0, 0, 0, 0, 0, 0), h = 0.24; for (let k = 0; k < 6; k++) { const a = k / 3 * PI; for (const d of [0, 0.75]) pt(d ? [Math.cos(a + (d - 0.37)) * 0.042, h + 0.008, Math.sin(a + (d - 0.37)) * 0.042] : [0, h, 0], [250, 250, 246]); pt([Math.cos(a - 0.37) * 0.042, h + 0.008, Math.sin(a - 0.37) * 0.042], [250, 250, 246]); } for (const s of [0, 1]) { pt([0, h, 0], [120, 160, 90]); pt([s ? 0.004 : 0, 0, s ? 0 : 0.004], [120, 160, 90]); pt([s ? -0.004 : 0, 0, s ? 0 : -0.004], [120, 160, 90]); } }
+    const bloom = bloomMesh();
     return { ground: ground2, things, cast, wires, grass, flower, bloom, man: pilotMesh() };
   }
   // the pilot, standing (feet at 0, looking along x), with the controller in both hands
-  function pilotMesh() {
-    return airPart(({ grid, cap, bar, box }) => { const PI = Math.PI, SKIN = '#D9A27E', TROU = '#3E5263', COAT = '#E07B2A', el = (y, rx, rz, x = 0) => Array.from({ length: 20 }, (_, k) => [x + rx * Math.cos(k / 10 * PI), y, rz * Math.sin(k / 10 * PI)]);
+  function pilotMesh(COAT = '#E07B2A', arms = null, CAP = '#2E3B45') {
+    return airPart(({ grid, cap, bar, box }) => { const PI = Math.PI, SKIN = '#D9A27E', TROU = '#3E5263', el = (y, rx, rz, x = 0) => Array.from({ length: 20 }, (_, k) => [x + rx * Math.cos(k / 10 * PI), y, rz * Math.sin(k / 10 * PI)]);
       const T0 = [el(0.84, 0.1, 0.155), el(0.95, 0.115, 0.17), el(1.1, 0.115, 0.165), el(1.28, 0.125, 0.19), el(1.4, 0.115, 0.195), el(1.46, 0.085, 0.14), el(1.49, 0.055, 0.065)]; grid(T0, COAT, undefined, true, (i) => [0, T0[i][0][1], 0]); cap(T0[0], TROU, [0, -1, 0]); cap(T0[6], COAT, [0, 1, 0]);
       bar([[0, 1.46, 0], [0.012, 1.56, 0]], 0.05, SKIN, 14);
-      const HD = Array.from({ length: 13 }, (_, i) => { const a = -PI / 2 + i / 12 * PI; return Array.from({ length: 20 }, (_, k) => [0.02 + 0.098 * Math.cos(a) * Math.cos(k / 10 * PI) + 0.004, 1.655 + 0.125 * Math.sin(a), 0.08 * Math.cos(a) * Math.sin(k / 10 * PI)]); }); grid(HD, (p) => p[1] > 1.7 || p[0] < -0.02 && p[1] > 1.6 ? '#2E3B45' : SKIN, undefined, true, () => [0.02, 1.655, 0]);
-      grid([[-0.07, 0], [0.07, 0]].map(([z]) => [[0.08, 1.712, z], [0.19, 1.695, z * 0.9]]), '#2E3B45', undefined, false, 1); // the cap's peak
+      const HD = Array.from({ length: 13 }, (_, i) => { const a = -PI / 2 + i / 12 * PI; return Array.from({ length: 20 }, (_, k) => [0.02 + 0.098 * Math.cos(a) * Math.cos(k / 10 * PI) + 0.004, 1.655 + 0.125 * Math.sin(a), 0.08 * Math.cos(a) * Math.sin(k / 10 * PI)]); }); grid(HD, (p) => p[1] > 1.7 || p[0] < -0.02 && p[1] > 1.6 ? CAP : SKIN, undefined, true, () => [0.02, 1.655, 0]);
+      grid([[-0.07, 0], [0.07, 0]].map(([z]) => [[0.08, 1.712, z], [0.19, 1.695, z * 0.9]]), CAP, undefined, false, 1); // the cap's peak
       for (const s of [1, -1]) { bar([[0, 0.9, s * 0.085], [0.015, 0.5, s * 0.1], [-0.01, 0.09, s * 0.11]], [0.088, 0.062, 0.05], TROU, 14); bar([[-0.07, 0.045, s * 0.11], [0.02, 0.05, s * 0.112], [0.15, 0.035, s * 0.118], [0.175, 0.03, s * 0.118]], [0.035, 0.048, 0.036, 0.016], '#2B3338', 12);
-        bar([[0, 1.4, s * 0.185], [0.0, 1.26, s * 0.235], [0.04, 1.12, s * 0.24], [0.15, 1.09, s * 0.18], [0.24, 1.1, s * 0.115]], [0.052, 0.05, 0.043, 0.038, 0.032], COAT, 12); bar([[0.24, 1.1, s * 0.115], [0.275, 1.105, s * 0.1], [0.3, 1.11, s * 0.088]], [0.028, 0.034, 0.02], SKIN, 10); }
-      box(0.265, 0.335, 1.1, 1.135, -0.085, 0.085, '#23292E'); box(0.27, 0.33, 1.135, 1.138, -0.045, 0.045, '#7FB4D6'); for (const s of [1, -1]) { bar([[0.3, 1.135, s * 0.065], [0.3, 1.155, s * 0.065]], 0.006, '#C9CFD1', 6); bar([[0.33, 1.12, s * 0.05], [0.37, 1.18, s * 0.06]], 0.005, '#23292E', 6); } });
+        if (arms) { const A = arms[s > 0 ? 1 : 0], q = A[2], d = norm(sub(q, A[1])); bar([[0, 1.4, s * 0.17], ...A.slice(0, 2), q], [0.052, 0.05, 0.042, 0.034], COAT, 12); bar([q, add(q, mul(d, 0.06)), add(q, mul(d, 0.1))], [0.028, 0.034, 0.016], SKIN, 10); } else {
+        bar([[0, 1.4, s * 0.185], [0.0, 1.26, s * 0.235], [0.04, 1.12, s * 0.24], [0.15, 1.09, s * 0.18], [0.24, 1.1, s * 0.115]], [0.052, 0.05, 0.043, 0.038, 0.032], COAT, 12); bar([[0.24, 1.1, s * 0.115], [0.275, 1.105, s * 0.1], [0.3, 1.11, s * 0.088]], [0.028, 0.034, 0.02], SKIN, 10); } }
+      if (arms) return; box(0.265, 0.335, 1.1, 1.135, -0.085, 0.085, '#23292E'); box(0.27, 0.33, 1.135, 1.138, -0.045, 0.045, '#7FB4D6'); for (const s of [1, -1]) { bar([[0.3, 1.135, s * 0.065], [0.3, 1.155, s * 0.065]], 0.006, '#C9CFD1', 6); bar([[0.33, 1.12, s * 0.05], [0.37, 1.18, s * 0.06]], 0.005, '#23292E', 6); } });
   }
   // round each pad: twelve lights, and the windsock's place at two of them
   const padLights = [-1, -0.34, 0.34, 1].flatMap((a) => [[a, 1], [a, -1], [1, a], [-1, a]]).filter(([a, b], i, L) => L.findIndex(([c, d]) => c === a && d === b) === i).map(([a, b]) => [a * (PAD_R - 0.3), b * (PAD_R - 0.3)]);
@@ -2439,7 +2630,7 @@ const FLY = ((t) => {
   const G0 = { cv: null, ui: null, gl: null, S: null, keys: {}, ctl: { pitch: 0, roll: 0, yaw: 0, thr: 0, flaps: 0, brake: false, auto: true }, cam: 0, eye: null, run: false, paused: false, t0: 0, buf: null, start: 'runway',
     touch: false, qual: 'auto', A: { lvl: COARSE0() ? 1 : 2, low: 1, slow: 0, fast: 0, up: false, ft: 0 }, dpr: 1, ft: 0, slow: 0, stick: null, tb: false, tr: 0, invert: false, intro: true, what: { key: null, cand: null, since: 0 }, el: {},
     cdr: [0, 0], shimmer: true, wx: 'few', tod: 'midday', TL: null, ic: null, drops: [], ex: null, exDone: (P.done = new Set()), demo: false, mineT: -1e9, pad: null, padB: {}, exText: null, onEx: null, engineOff: false, sound: false, au: null, said: { msg: '', t: -99 } };
-  const cams = () => P.quad ? 3 : 4; // behind, cockpit, side, high; for the drone: behind, its camera, the pilot's eyes
+  const cams = () => P.quad || P.balloon ? 3 : 4; // behind, cockpit, side, high; for the drone: behind, its camera, the pilot's eyes; for the balloon: outside, its basket, from above
   function COARSE0() { return !!(typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: coarse)').matches); }
   // ?flywebgl1 in the address forces the WebGL 1 path, and ?flydebug shows the frame time and quality (both for testing)
   const QS = typeof location !== 'undefined' ? location.search : '';
@@ -2465,7 +2656,7 @@ const FLY = ((t) => {
     // the final pass, WebGL 2 only
     const pp = two && prog(PVS, PFS), post = pp && { p: pp, a: gl.getAttribLocation(pp, 'a'), tx: gl.getUniformLocation(pp, 'tx'), vg: gl.getUniformLocation(pp, 'vg'), w: 0, h: 0, n: -1,
       max: gl.getParameter(gl.MAX_SAMPLES) || 0 };
-    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'pb', 'eye', 'shd', 'gw', 'gr', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld', 'cp', 'cs']) un[u] = gl.getUniformLocation(pr, u);
+    const un = {}; for (const u of ['VP', 'Mo', 'Nm', 'df', 'pa', 'pb', 'eye', 'shd', 'gw', 'gr', 'sun', 'fixc', 'spec', 'det', 'wx', 'tod', 'sc', 'zt', 'ht', 'at', 'll', 'lld', 'cp', 'cs', 'fl', 'mi', 'mc']) un[u] = gl.getUniformLocation(pr, u);
     // the ground pattern needs full precision in the fragment shader: some phones only have medium
     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT), high = !!(hp && hp.precision > 0);
     const mk = (arr) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return [b, arr.length / NF]; };
@@ -2537,6 +2728,9 @@ const FLY = ((t) => {
       if (!ends.L || q[2] < ends.L[2]) ends.L = q; if (!ends.R || q[2] > ends.R[2]) ends.R = q;
       if (!ends.T || q[0] < ends.T[0]) ends.T = q; if (!ends.B || q[1] > ends.B[1]) ends.B = q;
     }
+    if (P.balloon && !R.fd) { const D = fieldMesh(), inst = (mesh, L) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L), gl.STATIC_DRAW); return { mesh: R.mk(mesh), ib: b, n: L.length / 8 }; };
+      R.fd = { ground: R.mk(D.ground), things: R.mk(D.things), cast: R.mk(D.cast), grass: R.inst && inst(grassMesh(), D.grass), flower: R.inst && inst(bloomMesh(), D.flower) }; }
+    R.para = pm.para ? mk(pm.para) : null; R.crew = pm.crew ? mk(pm.crew) : null;
     if (P.quad && !R.md) { const D = meadowMesh(), inst = (mesh, L) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L), gl.STATIC_DRAW); return { mesh: R.mk(mesh), ib: b, n: L.length / 8 }; };
       R.md = { ground: R.mk(D.ground), things: R.mk(D.things), cast: R.mk(D.cast), wires: R.mk(D.wires), man: R.mk(D.man), grass: R.inst && inst(grassMesh(), D.grass), flower: R.inst && inst(D.bloom, D.flower) }; }
     R.plane = trainer ? R.park : mk(pm.tri); R.lines = mk(pm.lines); R.disc = mk(disc); R.ends = ends; R.id = P.id; R.gate = P.home ? mk(airHD({ far: true }).tri) : null;
@@ -3060,6 +3254,70 @@ const FLY = ((t) => {
   }
   PLANES.drone.model = droneHD;
   PLANES.drone.cockpit = () => ({ ext: [], cabin: [] });
+  // the balloon, in metres round its middle (its own origin, 0.6 m above the basket's floor): 24 panels of cloth that bulge between their seams,
+  // a round vent at the top that is held shut by the warm air, wires, the burner in its frame, and a woven basket with gas bottles
+  const PARA = { r: 2.3, n: 24 }, FLAME = { y: 2.86, x: 0.2 }; // (the flame's foot above the basket's floor; two burners side by side)
+  function balloonHD() {
+    const K = kit(), { grid, box, bar, cap } = K, PI = Math.PI, N = PLANES.balloon.balloon, y0 = -PLANES.balloon.cg, CREAM = '#F6F1E2', OR = '#E9772B', NAVY = '#1D4163', ST = '#AEB8BD', DARK = '#2B363E', CL = [15, [0, 0, 0], [0, 0, 0]];
+    const rad = (u) => { const w = P; P = PLANES.balloon; const g = girth(u); P = w; return g; };
+    // the cloth, panel by panel; its seams lie a little deeper than the panels' middles. In colour: a navy foot and crown, and bands that climb round it
+    const t1 = Math.acos(PARA.r / N.R), U = [...Array.from({ length: 17 }, (_, i) => 4.2 + 9.2 * i / 16), ...Array.from({ length: 18 }, (_, i) => 13.4 + (N.top - 13.4) * Math.sin(t1 * (i + 1) / 18))], IN = U.length - 1, deep = (i) => 0.05 * Math.sin(PI * Math.min(1, (i + 1) / 12)) * (i < 12 ? 1 : 1 - 0.75 * (i - 11) / (IN - 11));
+    for (let g = 0; g < 24; g++) grid(U.map((u, i) => Array.from({ length: 5 }, (_, j) => { const a = (g + j / 4) / 24 * 2 * PI, q = rad(u) * (1 - deep(i) * (1 - Math.sin(PI * j / 4))); return [q * Math.cos(a), y0 + u, q * Math.sin(a)]; })), (p, i) => i < 3 || i > IN - 3 ? NAVY : (() => { const k = ((g - Math.floor((i - 3) / 3)) % 8 + 8) % 8; return k < 2 ? OR : k === 4 ? NAVY : CREAM; })(), CL, false, (i) => [0, y0 + U[i], 0]);
+    // the vent: a round piece of cloth a little larger than the hole, just under its edge; it comes down when the line is pulled
+    const V = kit(); { const R0 = [2.62, 2.3, 1.7, 1, 0.35, 0.01], G = R0.map((q) => Array.from({ length: 48 }, (_, k) => { const a = k / 24 * PI, h = 13.4 + (N.top - 13.4) * Math.sqrt(1 - Math.pow(q / N.R, 2)) - 0.07; return [q * Math.cos(a), y0 + h, q * Math.sin(a)]; })); V.grid(G, (p, i, j) => i > 2 ? CREAM : OR, CL, true, () => [0, 0, 0]); }
+    // rounded squares: w and d half the size, r the corners
+    const M = 40, ring = (w, d, c, y) => Array.from({ length: M }, (_, k) => { const a = (k + 0.5) / M * 2 * PI, x = Math.cos(a), z = Math.sin(a), e = 0.32, sx = Math.sign(x) * Math.pow(Math.abs(x), e), sz = Math.sign(z) * Math.pow(Math.abs(z), e); return [w * sx + c * x, y, d * sz + c * z]; });
+    const hoop = (P0, q, col, m = 8, h) => { const n = P0.length, c = mul(P0.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / n), G = Array.from({ length: n + 1 }, (_, i) => { const p = P0[i % n], d = norm(sub(P0[(i + 1) % n], P0[(i + n - 1) % n])), v = [0, 1, 0], o = norm(cross(d, v)); return Array.from({ length: m }, (_, k) => add(p, add(mul(o, q * Math.cos(k / m * 2 * PI)), mul(v, q * Math.sin(k / m * 2 * PI))))); }); grid(G, col, h, true, (i) => P0[i % n]); };
+    // the basket: woven willow outside, plain inside, a floor on two runners, a leather foot, and a padded edge
+    const BW = 0.78, BD = 0.62, WV = ['#C39A66', '#8F6638', '#A47A48'], rows = 17, by = (i) => y0 + 0.12 + 0.92 * i / rows;
+    grid(Array.from({ length: rows + 1 }, (_, i) => ring(BW - 0.02, BD - 0.02, 0.02, by(i)).map((p, j) => { const o = (i + Math.floor(j / 1)) % 2 ? 1.012 : 0.996; return [p[0] * o, p[1], p[2] * o]; })), (p, i, j) => i < 2 ? '#6B4A2E' : (i + j) % 2 ? WV[0] : WV[1 + (i % 2)], undefined, true, (i) => [0, by(i), 0]);
+    grid([ring(BW - 0.07, BD - 0.07, 0.02, y0 + 0.14), ring(BW - 0.07, BD - 0.07, 0.02, by(rows))], '#9C7142', undefined, true, () => [0, 0, 0]);
+    cap(ring(BW - 0.07, BD - 0.07, 0.02, y0 + 0.14), '#7A5735', [0, 1, 0]); cap(ring(BW - 0.02, BD - 0.02, 0.02, y0 + 0.12), '#6B4A2E', [0, -1, 0]); for (const z of [-0.36, 0.36]) box(-0.66, 0.66, y0, y0 + 0.119, z - 0.045, z + 0.045, '#5E4229');
+    hoop(ring(BW - 0.045, BD - 0.045, 0.02, by(rows) + 0.035), 0.055, NAVY, 10);
+    for (const s of [1, -1]) for (const x of [-0.34, 0.34]) bar(Array.from({ length: 9 }, (_, i) => { const u = i / 8; return [x - 0.12 + 0.24 * u, y0 + 0.72 - 0.075 * Math.sin(PI * u), s * (BD + 0.012 + 0.045 * Math.sin(PI * u))]; }), 0.012, '#E8DDBF', 6);
+    // four gas bottles in the corners, each with a strap and its valve
+    for (const x of [-0.55, 0.55]) for (const z of [-0.39, 0.39]) { const pr = [[0.07, 0.15], [0.115, 0.17], [0.128, 0.24], [0.128, 0.78], [0.112, 0.86], [0.06, 0.9]], G = pr.map(([q, y]) => Array.from({ length: 16 }, (_, k) => [x + q * Math.cos(k / 8 * PI), y0 + y, z + q * Math.sin(k / 8 * PI)])); grid(G, ST, undefined, true, (i) => [x, y0 + pr[i][1], z]); cap(G[5], ST, [0, 1, 0]); bar([[x, y0 + 0.9, z], [x, y0 + 0.955, z]], 0.022, '#C8A24A', 8);
+      hoop(Array.from({ length: 18 }, (_, k) => [x + 0.13 * Math.cos(k / 9 * PI), y0 + 0.55, z + 0.13 * Math.sin(k / 9 * PI)]), 0.008, NAVY, 4);
+      // the padded uprights from the basket's corners to the frame; the gas goes up along them
+      const sx = Math.sign(x), sz = Math.sign(z); bar([[sx * 0.665, y0 + 1.06, sz * 0.51], [sx * 0.6, y0 + 1.7, sz * 0.47], [sx * 0.52, y0 + 2.3, sz * 0.42]], [0.034, 0.034, 0.028], NAVY, 8); }
+    // the burner's frame, and in it two burners: a block with its handle, then a can with a coil of pipe that warms the gas
+    hoop(ring(0.53, 0.43, 0.02, y0 + 2.32), 0.026, ST, 10); for (const z of [-0.12, 0.12]) bar([[-0.545, y0 + 2.32, z], [0.545, y0 + 2.32, z]], 0.016, ST, 8);
+    for (const x of [-FLAME.x, FLAME.x]) { box(x - 0.07, x + 0.07, y0 + 2.337, y0 + 2.45, -0.1, 0.1, DARK); bar([[x, y0 + 2.3, 0.0], [x, y0 + 2.17, 0.0]], 0.012, '#C24A32', 8);
+      const can = (q, a, b, col) => { const G = [a, b].map((y) => Array.from({ length: 20 }, (_, k) => [x + q * Math.cos(k / 10 * PI), y0 + y, q * Math.sin(k / 10 * PI)])); grid(G, col, undefined, true, (i) => [x, y0 + [a, b][i], 0]); cap(G[0], col, [0, -1, 0]); }; can(0.128, 2.46, 2.84, '#8F9AA0');
+      for (let i = 0; i < 5; i++) hoop(Array.from({ length: 14 }, (_, k) => [x + 0.15 * Math.cos(k / 7 * PI), y0 + 2.51 + i * 0.072, 0.15 * Math.sin(k / 7 * PI)]), 0.021, i % 2 ? '#C9D0D4' : ST, 5); }
+    // the wires from the frame's corners to the cloth's mouth, and the ring of strong tape round it
+    for (let k = 0; k < 24; k += 2) { const a = k / 24 * 2 * PI, c = Math.cos(a), d = Math.sin(a), g = 1.9 * 0.985; bar([[(c > 0 ? 1 : -1) * 0.54, y0 + 2.34, (d >= 0 ? 1 : -1) * 0.44], [g * c, y0 + 4.21, g * d]], 0.0065, '#5B666D', 4); }
+    hoop(Array.from({ length: 36 }, (_, k) => [1.885 * Math.cos(k / 18 * PI), y0 + 4.2, 1.885 * Math.sin(k / 18 * PI)]), 0.03, NAVY, 5);
+    // the pilot, one hand on the burner's handle, and a passenger; left out in the view from the basket
+    const crew = [], stand = (T, x, z) => { for (let i = 0; i < T.length; i += NF) { const v = T.slice(i, i + NF); v[0] += x; v[1] += y0 + 0.145; v[2] += z; crew.push(...v); } };
+    stand(pilotMesh(OR, [[[0, 1.24, -0.235], [0.03, 1.06, -0.24], [0.07, 0.9, -0.225]], [[0.02, 1.56, 0.24], [0.04, 1.75, 0.22], [0.06, 1.93, 0.2]]]), -0.24, -0.17); stand(pilotMesh('#3B79A8', [[[0, 1.24, -0.23], [0.04, 1.07, -0.235], [0.12, 1.0, -0.2]], [[0, 1.24, 0.23], [0.04, 1.07, 0.235], [0.12, 1.0, 0.2]]], '#E9E4D6'), 0.17, 0.19);
+    return { tri: K.T, lines: [], prop: null, para: V.T, crew };
+  }
+  // the field it lifts off from (see LAWN): what stands there, once more for the shadows, and the tufts and flowers
+  function fieldMesh() {
+    const things = [], cast = [], PI = Math.PI, Q = LAWN; let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const put = (T, x, z, a = 0) => { const c = Math.cos(a), s = Math.sin(a), y = meshH(x, z); for (let i = 0; i < T.length; i += NF) { const v = T.slice(i, i + NF), t = (o) => { const p = v[o], q = v[o + 2]; v[o] = c * p - s * q; v[o + 2] = s * p + c * q; }; t(0); t(3); v[0] += x; v[1] += y; v[2] += z; things.push(...v); const w = v.slice(); w[12] = 0; w[14] = y; cast.push(...w); } };
+    const along = (d) => [Q.van[0] + d * Math.cos(Q.a), Q.van[1] + d * Math.sin(Q.a)];
+    put(vanMesh(), ...Q.van, Q.a);
+    // the trailer: a low bed with a rail round it, on two wheels, with the balloon's folded bag on it
+    put(airPart(({ box, bar, wheel, grid, cap, T }) => { box(-1.25, 1.25, 0.5, 0.62, -0.82, 0.82, '#7D8F9B'); bar([[1.25, 0.56, 0], [1.95, 0.5, 0]], 0.04, '#3A4147', 8); bar([[1.55, 0.49, 0.12], [1.55, 0.05, 0.12]], 0.025, '#3A4147', 8);
+      for (const z of [-0.78, 0.78]) { bar([[-1.2, 0.95, z], [1.2, 0.95, z]], 0.022, '#A9B3B9', 8); for (const x of [-1.2, -0.4, 0.4, 1.2]) bar([[x, 0.62, z], [x, 0.94, z]], 0.018, '#A9B3B9', 6); }
+      for (const s of [1, -1]) { const i0 = T.length; wheel(-0.15, 0.3, 0.3, 0.17); for (let i = i0; i < T.length; i += NF) T[i + 2] += s * 0.95; box(-0.5, 0.2, 0.625, 0.655, s > 0 ? 0.82 : -1.05, s > 0 ? 1.05 : -0.82, '#3A4147'); }
+      const B = Array.from({ length: 13 }, (_, i) => { const u = i / 12, q = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u - 1), 3)), 0.5) * 0.3 + 0.04; return Array.from({ length: 20 }, (_, k) => [-0.75 + 1.1 * u, 0.63 + q + q * Math.sin(k / 10 * PI), q * 1.3 * Math.cos(k / 10 * PI)]); }); grid(B, '#1D4163', undefined, true, (i) => [-0.75 + 1.1 * i / 12, 0.95, 0]); cap(B[0], '#1D4163', [-1, 0, 0]); cap(B[12], '#1D4163', [1, 0, 0]); }), ...along(-4.25), Q.a);
+    // the fan: a cage round its blades, on a frame with a small motor
+    put(airPart(({ bar, box, grid }) => { const loop = (q, x) => bar(Array.from({ length: 33 }, (_, k) => [x, 0.72 + q * Math.cos(k / 16 * PI), q * Math.sin(k / 16 * PI)]), 0.014, '#C24A32', 6); for (const x of [-0.12, 0.12]) { loop(0.56, x); loop(0.32, x); for (let k = 0; k < 8; k++) bar([[x, 0.72, 0], [x, 0.72 + 0.56 * Math.cos(k / 4 * PI), 0.56 * Math.sin(k / 4 * PI)]], 0.007, '#C24A32', 4); } for (let k = 0; k < 8; k++) bar([[-0.12, 0.72 + 0.56 * Math.cos(k / 4 * PI), 0.56 * Math.sin(k / 4 * PI)], [0.12, 0.72 + 0.56 * Math.cos(k / 4 * PI), 0.56 * Math.sin(k / 4 * PI)]], 0.01, '#C24A32', 4);
+      for (let k = 0; k < 4; k++) { const a = k / 2 * PI + 0.4, c = Math.cos(a), d = Math.sin(a); grid([0.07, 0.3, 0.5].map((q) => [-0.055, 0.055].map((e) => [e * 0.7, 0.72 + q * c - e * d, q * d + e * c])), '#8A5E36', undefined, false, 1); }
+      bar([[-0.05, 0.72, 0], [0.05, 0.72, 0]], 0.07, '#3A4147', 12); box(-0.42, -0.14, 0.5, 0.78, -0.15, 0.15, '#3A4147'); for (const z of [-0.36, 0.36]) { bar([[-0.45, 0.03, z], [0.35, 0.03, z]], 0.02, '#3A4147', 6); bar([[0, 0.04, z], [0, 0.32, z * 1.1]], 0.02, '#3A4147', 6); } }), ...Q.fan, 0.9);
+    const rest = [[[0, 1.24, -0.235], [0.03, 1.04, -0.25], [0.07, 0.86, -0.235]], [[0, 1.24, 0.235], [0.03, 1.04, 0.25], [0.07, 0.86, 0.235]]], wave = [rest[0], [[0.02, 1.52, 0.27], [0.05, 1.7, 0.33], [0.06, 1.9, 0.3]]];
+    Q.crew.forEach((q, i) => put(pilotMesh(['#3E8A5F', '#C24A32'][i], [rest, wave][i], ['#E9E4D6', '#2E3B45'][i]), ...q, Math.atan2(Q.c[1] - q[1], Q.c[0] - q[0])));
+    put(airPart(({ bar }) => bar([[0, -0.3, 0], [0, 3, 0]], [0.03, 0.02], '#C9CFD1', 8)), ...Q.sock);
+    // the tufts, short where the balloon stood and nowhere under a wheel
+    const grass = [], flower = [], free = (x, z, d) => { const c = Math.cos(Q.a), s = Math.sin(Q.a), u = (x - Q.van[0]) * c + (z - Q.van[1]) * s, v = (z - Q.van[1]) * c - (x - Q.van[0]) * s; return !(u > -5.8 && u < 2.5 && Math.abs(v) < 1.1) && Math.hypot(x - Q.fan[0], z - Q.fan[1]) > 0.7 && Math.hypot(x - Q.c[0], z - Q.c[1]) > 0.95 + d; };
+    for (let i = 0; i < 11000; i++) { const q = 80 * Math.pow(rnd(), 0.75), a = rnd() * 2 * PI, x = Q.c[0] + q * Math.cos(a), z = Q.c[1] + q * Math.sin(a); if (!free(x, z, 0)) continue; const g = 0.8 + rnd() * 0.3, cut = q < 7 ? 0.45 : 1; grass.push(x, meshH(x, z), z, 0.5 + rnd() * 0.32, g * 0.96, g * 0.97, g * 0.96, (0.6 + rnd() * 0.8) * cut); }
+    for (let i = 0; i < 1100; i++) { const c = i % 11, a0 = Math.sin(c * 57.3) * 9, r0 = 11 + 40 * Math.abs(Math.sin(c * 23.9)), a = rnd() * 2 * PI, q = 7 * Math.sqrt(rnd()), x = Q.c[0] + r0 * Math.cos(a0) + q * Math.cos(a), z = Q.c[1] + r0 * Math.sin(a0) + q * Math.sin(a); if (!free(x, z, 4)) continue; flower.push(x, meshH(x, z), z, 0.7 + rnd() * 0.5, ...[[1, 1, 1], [1, 0.86, 0.3], [0.66, 0.6, 0.95]][c % 3], 1); }
+    return { ground: grassPatch(Q.c), things, cast, grass, flower };
+  }
+  PLANES.balloon.model = balloonHD; PLANES.balloon.cockpit = () => ({ ext: [], cabin: [] });
   PLANES.airliner.cockpit = () => ({ ext: [], cabin: airCabin(), stick: airStick(), thr: airThr(), lever: airLever(), gear: airGear() });
   PLANES.airliner.hands = (S) => {
     const a = (S.el || 0) * 0.35, b = (S.ai || 0) * 0.35, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), at = (x, y, z) => add(AO, [x, y, z]), M = [ca, sa, 0, -sa * cb, ca * cb, sb, sa * sb, -ca * sb, cb];
@@ -3356,7 +3614,16 @@ const FLY = ((t) => {
   // how far each layer of the world is pushed back in depth, in the buffer's smallest steps: the ground a little, what lies flat on it a little forward
   const LAYERS = [24, -20, -20, -20, -20, 1];
   const ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], ID3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  // the balloon turns for nobody, so left and right turn the view instead: round it, from its basket, or from high above
+  function balloonCam(S) {
+    const N = P.cam, a = P.hdg * Math.PI / 180 + (G0.turn || 0), fh = [Math.sin(a), 0, -Math.cos(a)], low = (e) => { e[1] = Math.max(e[1], land(e[0], e[2]) + 2); return e; }; G0.eye = null;
+    if (G0.look) return { eye: add(S.p, G0.look), at: add(S.p, G0.look.length > 3 ? G0.look.slice(3) : [0, 9, 0]), up: [0, 1, 0], close: G0.look.length > 6 }; // (for testing)
+    if (G0.cam === 1) { const eye = add(S.p, add(N.eye, mul(fh, -0.3))), b = clamp(G0.tilt == null ? -0.3 : G0.tilt, -1.1, 1.35); return { eye, at: add(eye, add(mul(fh, 10 * Math.cos(b)), [0, 10 * Math.sin(b), 0])), up: [0, 1, 0], close: true, wide: 0.1 }; }
+    if (G0.cam === 2) return { eye: add(S.p, add(mul(fh, -N.far), [0, N.farUp, 0])), at: add(S.p, mul(fh, 20)), up: [0, 1, 0] };
+    return { eye: low(add(S.p, add(mul(fh, -N.back), [0, N.up, 0]))), at: add(S.p, [0, 7.5, 0]), up: [0, 1, 0] };
+  }
   function camera(S, dt) {
+    if (P.balloon) return balloonCam(S);
     const f = rot(S.q, [1, 0, 0]), fh = norm([f[0], 0, f[2]]), side = cross(fh, [0, 1, 0]);
     const N = P.cam; let want, at;
     if (P.quad && G0.cam > 0 && !G0.look) {
@@ -3414,7 +3681,7 @@ const FLY = ((t) => {
   }
   // a trip's next place in the picture: a small pointer over it with its name and distance; out of the picture, an arrow at the edge nearest to it
   function drawPlace(c, W, H, S, small) {
-    const M = G0.place, X = G0.ex, T = G0.exText, k = nextPlace(X); if (!M || k == null || !T || !T.names || S.mode !== 'fly' || G0.intro) return;
+    const M = G0.place, X = G0.ex, T = G0.exText, k = nextPlace(X); if (!M || k == null || X.def.trip[k].land || !T || !T.names || S.mode !== 'fly' || G0.intro) return;
     const top = G0.touch, lo = Math.max((G0.exB || 0) + 26, top ? hudH(W, H) + 26 : 44), hi = Math.max(lo + 10, H - (top ? 150 : hudH(W, H) + 46)), m = 26, L = G0.L;
     const d = farTo(S, X.def.trip[k]), say = T.names[k] + ' · ' + (d < 1000 ? Math.round(d / 50) * 50 + ' m' : (d / 1000).toFixed(1).replace('.', L.dec) + ' km');
     const xl = 66, xr = W - (G0.rm || 12) - 14, out = M.off || M.x * W < xl || M.x * W > xr, x = out ? (M.side > 0 ? xr : xl) : M.x * W, y = clamp(out ? H * 0.4 : M.y * H, lo, hi);
@@ -3453,6 +3720,8 @@ const FLY = ((t) => {
   }
   // resolve the samples and draw the picture onto the canvas through the final pass
   function finish(R, w, h) {
+    // (without the final pass the canvas itself must end up solid, or the page would shine through the shadows)
+    if (!R.post && R.sky) { const { gl } = R; gl.colorMask(false, false, false, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.colorMask(true, true, true, true); }
     const { gl } = R, P = R.post; if (!P || !P.ok) return;
     if (P.fr) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, P.fb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.fr); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_STENCIL_ATTACHMENT]); }
     else gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.DEPTH_STENCIL_ATTACHMENT]);
@@ -3494,12 +3763,13 @@ const FLY = ((t) => {
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 0xff); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
     gl.uniform4fv(un.fixc, [0.06, 0.11, 0.14, k]); bind(R, R.cast); gl.drawArrays(gl.TRIANGLES, 0, R.cast[1]); if (G0.A.lvl === 2) drawTrees(R);
     if (P.quad && R.md) { gl.uniform4fv(un.shd, [2, SUNd[0], Math.max(SUNd[1], 0.22), SUNd[2]]); bind(R, R.md.cast); gl.drawArrays(gl.TRIANGLES, 0, R.md.cast[1]); }
+    if (P.balloon && R.fd) { gl.uniform4fv(un.shd, [2, SUNd[0], Math.max(SUNd[1], 0.22), SUNd[2]]); bind(R, R.fd.cast); gl.drawArrays(gl.TRIANGLES, 0, R.fd.cast[1]); }
     gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.shd, [0, 0, 0, 0]);
   }
   // the drone's meadow: the grass laid over the fields, then all that stands on it, and its tufts (fewer at lower quality), which the drone's
   // own wind bends when it is low
   function drawMeadow(R, S, eye, L) {
-    const D = R.md; if (!D || !P.quad) return; const { gl, un } = R;
+    const D = R.md; if (P.balloon) { drawField(R, S, eye); return; } if (!D || !P.quad) return; const { gl, un } = R; gl.uniform2fv(un.mc, MEADOW.c);
     gl.polygonOffset(1, -20); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); bind(R, D.ground); gl.drawArrays(gl.TRIANGLES, 0, D.ground[1]); gl.depthMask(true); gl.disable(gl.BLEND); gl.polygonOffset(1, 1);
     bind(R, D.things); gl.drawArrays(gl.TRIANGLES, 0, D.things[1]);
     if (L.lines) { gl.enable(gl.BLEND); gl.uniform4fv(un.fixc, [0.2, 0.23, 0.26, 0.55]); bind(R, D.wires); gl.drawArrays(gl.LINES, 0, D.wires[1]); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.disable(gl.BLEND); }
@@ -3507,6 +3777,13 @@ const FLY = ((t) => {
     if (D.grass && Math.hypot(eye[0] - MEADOW.c[0], eye[2] - MEADOW.c[1]) < 260 && eye[1] < 70) {
       const k = [0.12, 0.45, 1][G0.A.lvl], h = S.p[1] - meadowH(S.p[0], S.p[2]), low = STILL || S.mode !== 'fly' ? 0 : clamp(1.2 - h / 1.6, 0, 1) * clamp(S.n || 0, 0, 1);
       sway(R, S); gl.uniform4fv(un.df, [S.p[0], S.p[2], 9 * low, 217]); for (const T of [D.grass, D.flower]) instAt(R, T.mesh, T.ib, 0, Math.round(T.n * k)); gl.uniform4fv(un.gw, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); }
+  }
+  // where the balloon lifts off: the grass, the crew's van and trailer, the fan, and the crew
+  function drawField(R, S, eye) {
+    const D = R.fd; if (!D || Math.hypot(eye[0] - LAWN.c[0], eye[2] - LAWN.c[1]) > 2600) return; const { gl, un } = R; gl.uniform2fv(un.mc, LAWN.c);
+    gl.polygonOffset(1, -20); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); bind(R, D.ground); gl.drawArrays(gl.TRIANGLES, 0, D.ground[1]); gl.depthMask(true); gl.disable(gl.BLEND); gl.polygonOffset(1, 1);
+    bind(R, D.things); gl.drawArrays(gl.TRIANGLES, 0, D.things[1]);
+    if (D.grass && Math.hypot(eye[0] - LAWN.c[0], eye[2] - LAWN.c[1]) < 200 && eye[1] < LAWN.y + 60) { sway(R, S); gl.uniform4fv(un.df, [0, 0, 0, 217]); for (const T of [D.grass, D.flower]) instAt(R, T.mesh, T.ib, 0, Math.round(T.n * [0.12, 0.45, 1][G0.A.lvl])); gl.uniform4fv(un.gw, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); }
   }
   // grass tufts beside the runways (High), swaying in the wind
   function drawGrass(R, S) {
@@ -3659,6 +3936,30 @@ const FLY = ((t) => {
     }
     softly(R, B, o, VP, P.rotor && !X.wet ? foamCol(TL).map((v, i) => v * [0.86, 0.82, 0.68][i]) : foamCol(TL));
   }
+  // the flame's strength as a light, with a gentle flicker (even for readers who ask for less motion)
+  const lick = (S, k = 0) => STILL ? 1 : 1 + 0.07 * Math.sin(S.t * 23 + k) + 0.05 * Math.sin(S.t * 37 + 2 * k + 1), glow = (S) => 1.15 * (S.flame || 0) * lick(S);
+  // round soft patches that face the camera: [place, size, how solid]
+  function patches(R, eye, VP, L, col) {
+    const K = R.shim; if (!K || !L.length) return; const N = L.length * 36; if (!K.data || K.data.length < N) K.data = new Float32Array(N); const B = K.data; let o = 0;
+    for (const [c, w, a] of L) { const z = norm(sub(eye, c)), x = norm(cross(Math.abs(z[1]) > 0.98 ? [1, 0, 0] : [0, 1, 0], z)), y = cross(z, x); for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { for (let i = 0; i < 3; i++) B[o++] = c[i] + (x[i] * p + y[i] * q) * w; B[o++] = a; B[o++] = p; B[o++] = q; } }
+    softly(R, B, o, VP, col);
+  }
+  // the burner's flame: blue at its foot, then orange with a bright heart, up into the cloth; between burns only the two small pilot lights
+  function drawFlame(R, S, C, VP) {
+    const f = S.flame || 0, up = rot(S.q, [0, 1, 0]), at = (x, y) => add(S.p, add(rot(S.q, [x, 0, 0]), mul(up, FLAME.y - P.cg + y))), out = [], heart = [], blue = [];
+    [-FLAME.x, FLAME.x].forEach((x, k) => {
+      blue.push([at(x, 0.03), 0.05, 0.8]); if (f < 0.03) return; const l = 3.9 * f * lick(S, k * 2.1);
+      for (let i = 0; i < 16; i++) { const u = i / 15, w = (0.14 + 0.44 * Math.sin(Math.PI * Math.min(1, 0.05 + 0.75 * u))) * (0.5 + 0.5 * f), s = STILL ? 0 : 0.05 * u * Math.sin(S.t * 19 + i * 0.7 + k * 2); out.push([at(x * (1 - 0.5 * u) + s, 0.05 + u * l), w * (1 - 0.45 * u * u), 0.5 * f * (1 - 0.8 * u)]); if (u < 0.75) heart.push([at(x * (1 - 0.4 * u) + s * 0.6, 0.08 + u * l), w * 0.52, 0.6 * f * (1 - 1.1 * u)]); }
+      for (let i = 0; i < 4; i++) blue.push([at(x, 0.04 + i * 0.07), 0.14, 0.5 * f]);
+    });
+    patches(R, C.eye, VP, blue, [0.32, 0.56, 1]); patches(R, C.eye, VP, out, [1, 0.5, 0.14]); patches(R, C.eye, VP, heart, [1, 0.88, 0.6]);
+  }
+  // seen from above: a line of dots on the ground, where the wind at this height takes it in the next minute and a half
+  function drawDrift(R, S, eye, VP) {
+    const w = windAt(S, S.p[1] - grass(S.p[0], S.p[2]) + 10), L = []; if (Math.hypot(w[0], w[2]) < 0.5) return;
+    for (let k = 0; k <= 18; k++) { const x = S.p[0] + w[0] * k * 5, z = S.p[2] + w[2] * k * 5, y = grass(x, z) + 2.5, d = len(sub([x, y, z], eye)); L.push([[x, y, z], d * (k ? 0.009 : 0.014), 0.95 * (1 - k / 24)]); }
+    patches(R, eye, VP, L, [1, 0.97, 0.88]);
+  }
   // The clouds, after the sky and from far to near, each a picture turned to the camera. The 9 km square of clouds
   // repeats in every direction; the clouds fade in at SEE metres, and fade out just before the camera flies through one.
   const SEE = 8000;
@@ -3697,12 +3998,13 @@ const FLY = ((t) => {
   }
   // the windsock: it swings to point where the wind blows, and hangs down as the wind drops (straight out at 15 kt)
   function drawSock(R, S) {
-    const { gl, un } = R, w = S.wind || S.wold ? windAt(S, 6) : [0, 0, 0], sp = Math.hypot(w[0], w[2]);
+    const { gl, un } = R, w = P.balloon ? morning(LAWN.y + 3, 3) : S.wind || S.wold ? windAt(S, 6) : [0, 0, 0], sp = Math.hypot(w[0], w[2]);
     const th = sp > 0.05 ? Math.atan2(-w[2], w[0]) : 0, fl = STILL ? 0 : Math.sin(S.t * 7.3) * 0.04 * Math.min(1, sp / 4);
     const ph = (1 - Math.min(1, sp / (15 * KT))) * 1.3 + fl, c = Math.cos(th), s2 = Math.sin(th), cp = Math.cos(ph), sn = Math.sin(ph);
     const X = [cp * c, -sn, -cp * s2], Y = [sn * c, cp, -sn * s2], Z = [s2, 0, c];
     gl.uniformMatrix3fv(un.Nm, false, [...X, ...Y, ...Z]); bind(R, R.sock);
     for (const q of socks()) { gl.uniformMatrix4fv(un.Mo, false, [...X, 0, ...Y, 0, ...Z, 0, ...q, 1]); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]); }
+    if (P.balloon) { const k = 0.3, m = (v) => mul(v, k), q = LAWN.sock; gl.uniformMatrix4fv(un.Mo, false, [...m(X), 0, ...m(Y), 0, ...m(Z), 0, q[0], meshH(...q) + 3.05, q[1], 1]); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]); }
     if (P.quad) { const k = 0.4, m = (v) => mul(v, k); gl.uniformMatrix4fv(un.Mo, false, [...m(X), 0, ...m(Y), 0, ...m(Z), 0, MEADOW.sock[0], meshH(...MEADOW.sock) + 3.05, MEADOW.sock[1], 1]); gl.drawArrays(gl.TRIANGLES, 0, R.sock[1]); }
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
   }
@@ -3828,7 +4130,7 @@ const FLY = ((t) => {
     if (R.post) { target(R, w, h, w * h > 2.6e6 ? Math.min(2, L.msaa) : L.msaa); gl.bindFramebuffer(gl.FRAMEBUFFER, R.post.ok ? R.post.fb : null); }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     const W = WX[G0.wx], TL = G0.TL && G0.TL.id === G0.tod ? G0.TL : (G0.TL = Object.assign({ id: G0.tod }, todLight(G0.tod))), SUNd = TL.sun;
-    G0.ck3 = G0.cam === 1 && !P.quad && G0.A.lvl > 0 && !!R.ck;
+    G0.ck3 = G0.cam === 1 && !P.quad && !P.balloon && G0.A.lvl > 0 && !!R.ck;
     // the rate of turn, in degrees a second, for the turn coordinator
     { const f = rot(S.q, [1, 0, 0]), hd = Math.atan2(f[0], -f[2]) * 180 / Math.PI;
       if (G0.ph != null && dt > 0) G0.trate = (G0.trate || 0) * 0.9 + 0.1 * ((((hd - G0.ph) % 360) + 540) % 360 - 180) / dt; G0.ph = hd; }
@@ -3837,7 +4139,7 @@ const FLY = ((t) => {
     // in cloud the picture fades to grey over half a second
     G0.eyeNow = C.eye; const ic = inCloud(C.eye, W); G0.ic = G0.ic == null ? ic : G0.ic + (ic - G0.ic) * Math.min(1, (dt || 0) * 4);
     const WXU = [W.ov + (1 - W.ov) * G0.ic, W.sun * (1 - 0.7 * G0.ic), W.fog / (1 + 40 * G0.ic), W.rain];
-    const fov = C.cockpit ? (G0.ck3 ? 1.12 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : P.quad ? 0.12 : 1, 15000), look(C.eye, C.at, C.up));
+    const fov = C.cockpit ? (G0.ck3 ? 1.12 : 1.2) : 1.05 + (C.wide || 0), asp = w / Math.max(1, h), VP = mm(persp(fov, asp, C.cockpit ? (G0.ck3 ? 0.08 : 0.3) : P.quad || C.close ? 0.12 : 1, 15000), look(C.eye, C.at, C.up));
     G0.mark = C.watch ? markAt(S, C, VP, fov) : null; { const q = spotOf(G0.ex); G0.spot = q ? spotAt(q, C, VP, fov, asp) : null; }
     { const k = nextPlace(G0.ex); if (k == null) G0.place = null; else { const p = placeAt(G0.ex, k), d = sub(p, C.eye), side = norm(cross(sub(C.at, C.eye), [0, 1, 0])); G0.place = Object.assign(spotAt({ p, r: 1 }, C, VP, fov), { side: dot(d, side) }); } }
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
@@ -3848,6 +4150,8 @@ const FLY = ((t) => {
     gl.uniform4fv(un.ll, [...add(S.p, rot(S.q, [0.4, 0.75, -1.4])), lk * 1.5]); if (P.quad) gl.uniform4fv(un.ll, [...add(S.p, rot(S.q, [0.13, -0.05, 0])), lk * 0.5]); gl.uniform3fv(un.lld, rot(S.q, norm([1, -0.1, 0])));
     gl.uniform4fv(un.fixc, [0, 0, 0, 0]); gl.uniform4fv(un.df, [0, 0, 0, 0]); gl.uniform2f(un.gr, 0, 0); gl.uniform1f(un.pa, 0); gl.uniform1f(un.spec, 0); gl.uniform1f(un.det, R.high && L.det ? 1 : 0); gl.uniform4fv(un.wx, WXU);
     cloudsFor(R, W); gl.uniform4fv(un.cp, [300 + G0.cdr[0], G0.cdr[1], R.cl && W.n ? 0.6 * (TL.sunK || 0) : 0, W.base + W.spread * 0.4]);
+    // the balloon's flame lights its cloth, and mist lies in the valley early in the day
+    { const f = P.balloon ? glow(S) : 0, q = P.balloon ? add(S.p, [0, 4.6 - P.cg, 0]) : [0, 0, 0]; gl.uniform4fv(un.fl, [...q, f]); gl.uniform3fv(un.mi, P.balloon && G0.wx !== 'mist' ? [{ dawn: 0.0034, morning: 0.0009 }[G0.tod] || 0, LAWN.y - 6, 16] : [0, 0, 1]); }
     // the world
     gl.uniformMatrix4fv(un.Mo, false, ID); gl.uniformMatrix3fv(un.Nm, false, ID3);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
@@ -3904,6 +4208,8 @@ const FLY = ((t) => {
     if (C.cockpit) { if (G0.ck3) drawCockpit(R, S, Mx, VP, TL); gl.disable(gl.POLYGON_OFFSET_FILL); if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], false); drawPapi(R, S, VP, C.eye, WXU[2]); drawRain(R, S, C.eye, W, G0.A.lvl, dt); finish(R, w, h); panel(true, R); return; }
     gl.uniformMatrix4fv(un.Mo, false, Mx.M); gl.uniformMatrix3fv(un.Nm, false, Mx.N); gl.uniform1f(un.spec, 0.35);
     if (!C.lens) { bind(R, R.plane); gl.drawArrays(gl.TRIANGLES, 0, R.plane[1]); }
+    if (R.crew && !C.close) { bind(R, R.crew); gl.drawArrays(gl.TRIANGLES, 0, R.crew[1]); }
+    if (R.para) { gl.uniformMatrix4fv(un.Mo, false, mm(Mx.M, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -1.5 * smooth(S.open || 0), 0, 1])); bind(R, R.para); gl.drawArrays(gl.TRIANGLES, 0, R.para[1]); }
     gl.uniform1f(un.spec, 0); gl.disable(gl.POLYGON_OFFSET_FILL);
     // at higher power the blades blur into a faint disc
     if (R.disc[1] && !C.lens && (P.rotor ? S.rr > 0.25 : S.thr > 0.15)) {
@@ -3912,7 +4218,8 @@ const FLY = ((t) => {
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]);
     }
     if (R.lines[1] && L.lines) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform4fv(un.fixc, [0.043, 0.133, 0.2, 0.35]); bind(R, R.lines); gl.drawArrays(gl.LINES, 0, R.lines[1]); gl.disable(gl.BLEND); gl.uniform4fv(un.fixc, [0, 0, 0, 0]); }
-    if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], !C.lens); drawPapi(R, S, VP, C.eye, WXU[2]);
+    if (P.balloon) { drawFlame(R, S, C, VP); if (G0.cam === 2 && !G0.look) drawDrift(R, S, C.eye, VP); }
+    if (FX) drawSpray(R, S, C.eye, VP, TL, FX); drawLamps(R, S, VP, C.eye, WXU[2], TL.tod[3], !C.lens && !P.balloon); drawPapi(R, S, VP, C.eye, WXU[2]);
     drawRain(R, S, C.eye, W, G0.A.lvl, dt);
     finish(R, w, h); panel(false, R);
   }
@@ -3948,25 +4255,28 @@ const FLY = ((t) => {
       dot(M.pond.c, Math.max(2.5, M.pond.r * k), 'rgba(110,160,190,.95)'); { const b = mp(...M.barn.c); c.fillStyle = '#C4705A'; c.fillRect(b[0] - 2.5, b[1] - 3, 5, 6); }
       c.strokeStyle = 'rgba(233,226,211,.8)'; c.lineWidth = 1; c.beginPath(); M.masts.forEach((q, i) => { const a = mp(...q); if (i) c.lineTo(...a); else c.moveTo(...a); }); c.stroke(); for (const q of M.masts) dot(q, 1.8, '#E9E2D3');
       { const a = mp(...M.c); c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.5; c.beginPath(); c.arc(a[0], a[1], 5, 0, 7); c.stroke(); } const q = spotOf(G0.ex); if (q) dot([q.p[0], q.p[2]], 4, '#F29BEA'); }
+    if (P.balloon) { // the field it lifted off from, the ring to find, and the way the wind takes it at this height in the next three minutes
+      const dot = (q, R, col) => { c.fillStyle = col; c.beginPath(); c.arc(q[0], q[1], R, 0, 7); c.fill(); }, a = mp(...P.at), R = spotOf(G0.ex); c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.5; c.beginPath(); c.arc(a[0], a[1], 4.5, 0, 7); c.stroke();
+      if (R) dot(mp(R.p[0], R.p[2]), 4.5, '#F29BEA'); const w = windAt(S, S.p[1] - grass(S.p[0], S.p[2]) + 10); for (let i = 1; i <= 9; i++) dot(mp(S.p[0] + w[0] * i * 20, S.p[2] + w[2] * i * 20), 1.5, 'rgba(255,255,255,' + (1 - i * 0.08) + ')'); }
     if (P.rotor) for (const A of PADS) { const q = mp(A.c[0], A.c[1]); c.strokeStyle = '#F5A04A'; c.lineWidth = 1.5; c.beginPath(); c.arc(q[0], q[1], 5.5, 0, 2 * Math.PI); c.stroke(); c.fillStyle = '#F5A04A'; c.font = '700 8px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('H', q[0], q[1] + 0.5); }
     // a trip's places: found ones green, the next one filled, the others as rings
-    if (G0.ex && G0.ex.found) { const X = G0.ex, nx = nextPlace(X); X.def.trip.forEach((q, k) => { const a = mp(...q.p), ok = X.found.includes(k); c.beginPath(); c.arc(a[0], a[1], k === nx ? 5 : 4, 0, 7); c.lineWidth = 1.5; if (ok || k === nx) { c.fillStyle = ok ? '#5BD27C' : '#FFB547'; c.fill(); c.strokeStyle = 'rgba(8,20,30,.8)'; } else c.strokeStyle = '#FFB547'; c.stroke(); }); }
+    if (G0.ex && G0.ex.found) { const X = G0.ex, nx = nextPlace(X); X.def.trip.forEach((q, k) => { if (q.land) return; const a = mp(...q.p), ok = X.found.includes(k); c.beginPath(); c.arc(a[0], a[1], k === nx ? 5 : 4, 0, 7); c.lineWidth = 1.5; if (ok || k === nx) { c.fillStyle = ok ? '#5BD27C' : '#FFB547'; c.fill(); c.strokeStyle = 'rgba(8,20,30,.8)'; } else c.strokeStyle = '#FFB547'; c.stroke(); }); }
     const hg = mp(140, -140); c.fillStyle = '#A9B8C3'; c.fillRect(hg[0], hg[1], Math.max(2, 100 * k), Math.max(2, 40 * k));
     c.fillStyle = '#A9B8C3'; c.font = '700 11px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('N', cx, y0 + 14);
     // each runway's middle: off the map, an arrow on the edge points to it, with its number; the nearest counts below
     let d = 1e9, near = RWYS[0]; const put = []; // (a number that would land on another is left out)
-    if (!P.quad) for (const RW of RWYS) {
+    if (!P.quad && !P.balloon) for (const RW of RWYS) {
       const dx = RW.c[0] - S.p[0], dz = RW.c[1] - S.p[2], dd = Math.hypot(dx, dz); if (dd < d && (!P.home || RW.big)) { d = dd; near = RW; }
       if (dd * k > R0 - 10) { const an = Math.atan2(dz, dx), ax = cx + Math.cos(an) * (R0 - 10), ay = cy + Math.sin(an) * (R0 - 10);
         c.save(); c.translate(ax, ay); c.rotate(an); c.fillStyle = '#E9E2D3'; c.beginPath(); c.moveTo(7, 0); c.lineTo(-5, -5); c.lineTo(-5, 5); c.closePath(); c.fill(); c.restore();
         c.fillStyle = '#E9E2D3'; c.font = '600 9px ' + FONT; c.textAlign = 'center'; const lx = ax - Math.cos(an) * 16, ly = ay - Math.sin(an) * 12 + 3; if (!put.some((q) => Math.abs(q[0] - lx) < 30 && Math.abs(q[1] - ly) < 11)) { put.push([lx, ly]); c.fillText(RW.ids.join('/'), lx, ly); } }
     }
-    c.save(); c.translate(cx, cy); c.rotate(r.hdg * Math.PI / 180); c.fillStyle = '#F5A04A'; c.strokeStyle = '#0B2233'; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(0, -9); c.lineTo(6, 7); c.lineTo(0, 3.5); c.lineTo(-6, 7); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.save(); c.translate(cx, cy); c.rotate(P.balloon ? 0 : r.hdg * Math.PI / 180); c.fillStyle = '#F5A04A'; c.strokeStyle = '#0B2233'; c.lineWidth = 1.5;
+    c.beginPath(); if (P.balloon) c.arc(0, 0, 6, 0, 7); else { c.moveTo(0, -9); c.lineTo(6, 7); c.lineTo(0, 3.5); c.lineTo(-6, 7); } c.closePath(); c.fill(); c.stroke(); c.restore();
     c.fillStyle = '#F3F0E8'; c.font = '600 11px ' + FONT; c.textBaseline = 'alphabetic';
     c.textAlign = 'center'; if (P.float) d = Math.hypot(LAKE.c[0] - S.p[0], LAKE.c[1] - S.p[2]);
     if (P.quad) { const s = L.away + ' ' + Math.round(fromPilot(S).d) + ' m', w = Math.min(sz - 8, c.measureText(s).width + 12); c.fillStyle = 'rgba(8,20,30,.85)'; rr(c, cx - w / 2, y0 + sz - 18, w, 16, 5); c.fill(); c.fillStyle = '#FFFFFF'; }
-    if (P.quad) c.fillText(L.away + ' ' + Math.round(fromPilot(S).d) + ' m', cx, y0 + sz - 8, sz - 12); else c.fillText((P.float ? L.lake : L.rwy + ' ' + near.ids.join('/')) + ' ' + (d / 1000).toFixed(1).replace('.', L.dec) + ' km', cx, y0 + sz - 8, sz - 12);
+    if (P.quad) c.fillText(L.away + ' ' + Math.round(fromPilot(S).d) + ' m', cx, y0 + sz - 8, sz - 12); else if (P.balloon) c.fillText(L.away + ' ' + (Math.hypot(S.p[0] - P.at[0], S.p[2] - P.at[1]) / 1000).toFixed(1).replace('.', L.dec) + ' km', cx, y0 + sz - 8, sz - 12); else c.fillText((P.float ? L.lake : L.rwy + ' ' + near.ids.join('/')) + ' ' + (d / 1000).toFixed(1).replace('.', L.dec) + ' km', cx, y0 + sz - 8, sz - 12);
     c.restore();
   }
   function wrap(c, text, maxW) {
@@ -3987,6 +4297,7 @@ const FLY = ((t) => {
   // as the user's own would (up for nose up, or the other way in pilot style).
   const DEMO_W = 100, DEMO_H = 132;
   function drawHands(c, x, y, L, FONT) {
+    if (P.balloon) return; // (the Burn and Vent buttons light up instead)
     const C = G0.ctl, sg = P.rotor || P.quad || G0.invert ? -1 : 1, R = 36, cx = x + DEMO_W / 2, cy = y + 46, ry = y + 106;
     c.fillStyle = 'rgba(8,20,30,.84)'; rr(c, x, y, DEMO_W, DEMO_H, 12); c.fill();
     c.strokeStyle = 'rgba(255,253,248,.55)'; c.lineWidth = 1.5; rr(c, cx - R, cy - R, 2 * R, 2 * R, 10); c.stroke();
@@ -4024,6 +4335,7 @@ const FLY = ((t) => {
     const readout = (x, w, v, unit) => { rr(c, x, my - 11, w, 22, 4); c.fillStyle = '#05090D'; c.fill(); c.strokeStyle = FD.am; c.lineWidth = 1.5; c.stroke();
       c.font = '500 9px ' + FONT; const u = c.measureText(unit).width; txt(unit, x + w - 4, my + 2, 9, FD.dim, 'right', 500); txt(v, x + w - 7 - u, my + 0.5, 16, FD.wh, 'right', 700, w - 11 - u); };
     const head = (x, w, a, b) => { txt(a, x + w / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, w - 4); txt(b, x + w / 2, y0 + h - hd / 2, 10, '#DDE4E8', 'center', 600, w - 4); };
+    if (P.balloon) { balloonDisplay({ c, W, S, r, L, FONT, txt, seg, box, clip, tape, readout, head, signed, three, top, nar, low, row, pw, px, py, ph, x0, y0, h, ws, wa, wv, wc, g, hd, ty, th, my, sy }); return; }
     // the speed: red below the stall, amber close to it, green for normal flight, yellow for smooth air only; the drone's in km/h over the ground
     if (P.quad) { const v = r.gs * 1.852; tape(x0, ws, v, 5, 10, 1.6, false, [[0, P.go.V * 3.6 + 1, FD.gr], [P.go.V * 3.6 + 1, 999, '#F2DB4A']]); readout(x0 + 1, ws - 6, String(Math.round(v)), L.kmh); head(x0, ws, L.speed, (v / 3.6).toFixed(1).replace('.', L.dec) + ' m/s'); }
     else { const big = P.id === 'airliner', lim = big ? [320, 350] : P.soar ? [97, 140] : [(P.arcs || [0, 0, 0, 110])[3], 150], vs = vstall(Math.round(S.fl), S.p[1]) / KT;
@@ -4108,6 +4420,59 @@ const FLY = ((t) => {
     if (P.quad) { put(['far'], 1); put(['bat'], -1); } else if (P.rotor) { put(['rot', 'nav'], 1); put(['pwr'], -1); } else { put(['aoa', 'nav'], 1); put(['cfg', 'pow'], -1); }
     G0.hudL = left;
   }
+  // the balloon's display: how warm it is inside, the wind ladder, the height with the climb beside it, the gas, and how fast it drifts.
+  // The ladder has a rung for every 100 m above the ground: an arrow for the way the wind goes there, seen from where one looks, and its speed.
+  // The balloon stands on it at its own height, and a rung that leads towards the next place or the ring is lit
+  const viewHdg = () => ((P.hdg + (G0.turn || 0) * 180 / Math.PI) % 360 + 360) % 360;
+  const goalOf = (X) => { const k = nextPlace(X), q = k == null ? null : X.def.trip[k], R = spotOf(X); return q && !q.land ? q.p : R ? [R.p[0], R.p[2]] : null; };
+  function balloonDisplay(E) {
+    const { c, W, S, r, L, FONT, txt, seg, box, clip, tape, readout, head, signed, three, top, nar, low, row, pw, px, py, ph, x0, y0, h, ws, wa, wv, wc, g, hd, ty, th, my, sy } = E, D = Math.PI / 180;
+    const hot = S.T - 273.15, need = levelT(S.p[1], massOf(S)) - 273.15, up = Math.max(0, agl(S)), look = viewHdg(), aim = goalOf(G0.ex), to = aim && toward(S, aim[0], aim[1]), kmh = Math.hypot(S.v[0], S.v[2]) * 3.6;
+    const arrow = (x, y, R, a, col) => { c.save(); c.translate(x, y); c.rotate(a * D); c.fillStyle = col; c.beginPath(); c.moveTo(0, -R); c.lineTo(R * 0.72, R * 0.2); c.lineTo(R * 0.24, R * 0.08); c.lineTo(R * 0.24, R); c.lineTo(-R * 0.24, R); c.lineTo(-R * 0.24, R * 0.08); c.lineTo(-R * 0.72, R * 0.2); c.closePath(); c.fill(); c.restore(); };
+    // inside: green, amber when the burner should rest, red where it stops; the blue mark is the warmth that keeps the height
+    { const k = th / 62; tape(x0, ws, hot, 5, 20, k, false, [[0, 100, FD.gr], [100, 110, FD.am], [110, 200, FD.red]]);
+      clip(x0, ty, ws, th, () => { const y = clamp(my - (need - hot) * k, ty + 4, ty + th - 4); c.fillStyle = FD.cy; c.beginPath(); c.moveTo(x0 + ws - 4, y); c.lineTo(x0 + ws - 13, y - 5); c.lineTo(x0 + ws - 13, y + 5); c.closePath(); c.fill(); c.fillRect(x0 + ws - 4, y - 1, 4, 2); });
+      readout(x0 + 1, ws - 15, String(Math.round(hot)), '°C'); head(x0, ws, L.inside, L.outside + ' ' + Math.round(coolT(S.p[1]) - 273.15) + '°'); }
+    // the ladder, and the compass strip below it for the way one looks
+    const cx0 = x0 + ws + g, hh = low ? 15 : 19, ah = h - hh - 2, ax = cx0 + wc / 2, yb = y0 + ah, span = low ? 330 : 520, k = (ah - 12) / span, base = clamp(up - span * 0.45, 0, 900), Y = (q) => yb - 6 - (q - base) * k, gy = S.p[1] - P.cg - up;
+    clip(cx0, y0, wc, ah, () => {
+      const sk = c.createLinearGradient(0, y0, 0, yb); sk.addColorStop(0, '#1F4D7E'); sk.addColorStop(1, '#4F93C6'); c.fillStyle = sk; c.fillRect(cx0, y0, wc, ah);
+      if (Y(0) < yb) { c.fillStyle = '#5E7A3E'; c.fillRect(cx0, Y(0), wc, yb - Y(0)); }
+      const yh = Y(up); c.fillStyle = 'rgba(5,9,13,.45)'; c.fillRect(cx0, yh - 0.75, wc, 1.5);
+      for (let q = Math.max(100, Math.ceil(base / 100) * 100); q <= base + span; q += 100) {
+        const y = Y(q), w = morning(gy + P.cg + q, q + 10), a = course(w), lit = to != null && farGoal(S, aim) && Math.abs(adiff(to, a)) < 20;
+        if (y < y0 + 5 || y > yb - 3) continue; if (lit) { c.fillStyle = 'rgba(255,181,71,.95)'; rr(c, cx0 + 5, y - 6, wc - 62, 12, 6); c.fill(); }
+        const col = lit ? '#0B2233' : FD.wh; txt(q + ' m', cx0 + 44, y + 0.5, 10, col, 'right', 700); arrow(cx0 + 60, y, 5.8, a - look, col); txt(Math.round(Math.hypot(w[0], w[2]) * 3.6) + ' ' + L.kmh, cx0 + 74, y + 0.5, 10, col, 'left', 700, wc - 62 - 74);
+      }
+      // the balloon itself, at its height
+      const bx = cx0 + wc - 28, by = clamp(yh, y0 + 13, yb - 9), R = 9; c.lineWidth = 1.4; c.strokeStyle = '#0B2233'; c.fillStyle = '#F6E9D2'; c.beginPath(); c.arc(bx, by - 3, R, Math.PI * 0.86, Math.PI * 2.14); c.quadraticCurveTo(bx + 6, by + 4, bx + 2.5, by + 7); c.lineTo(bx - 2.5, by + 7); c.quadraticCurveTo(bx - 6, by + 4, bx - R * 0.9, by); c.closePath(); c.fill();
+      c.save(); c.clip(); c.fillStyle = '#E0702A'; c.fillRect(bx - 2.6, by - 14, 5.2, 24); c.restore(); c.stroke(); c.fillStyle = S.flame > 0.4 ? '#FFD27A' : '#7A4E22'; c.fillRect(bx - 2.5, by + 8, 5, 4);
+      if (G0.demo) { c.fillStyle = 'rgba(5,9,13,.75)'; rr(c, cx0 + wc - 27, yb - 17, 24, 14, 4); c.fill(); txt('AP', cx0 + wc - 15, yb - 9.5, 10, FD.gr); }
+    });
+    { const yh = y0 + h - hh, q = 2.4; c.fillStyle = FD.tape; c.fillRect(cx0, yh, wc, hh);
+      clip(cx0, yh, wc, hh, () => { for (let d = Math.ceil((look - wc / 2 / q) / 10) * 10; d <= look + wc / 2 / q; d += 10) { const x = ax + (d - look) * q, a = ((d % 360) + 360) % 360; seg(x, yh, x, yh + (d % 30 ? 4 : 6), FD.wh, 1.2); if (d % 30 === 0 && Math.abs(x - ax) > 29 && Math.abs(x - ax) < wc / 2 - 5) txt({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' }[a] || String(a / 10), x, yh + hh / 2 + 2.5, 10, a % 90 ? '#DDE4E8' : FD.am); } });
+      if (to != null) { const x = ax + clamp(adiff(to, look) * q, 6 - wc / 2, wc / 2 - 6); c.fillStyle = FD.am; c.strokeStyle = '#0B2233'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, yh + 1); c.lineTo(x - 6, yh - 8); c.lineTo(x + 6, yh - 8); c.closePath(); c.fill(); c.stroke(); }
+      rr(c, ax - 21, yh + 0.5, 42, hh - 1, 4); c.fillStyle = '#05090D'; c.fill(); c.strokeStyle = FD.am; c.lineWidth = 1.2; c.stroke(); txt(three(look), ax + 1, yh + hh / 2 + 0.5, low ? 11 : 13); }
+    // the height above the ground, in metres, and the climb or descent
+    { const x = cx0 + wc + g, xv = x + wa + g, R = th / 2 - 7, v = S.wheels ? 0 : r.vs, y = my - clamp(v / 5, -1, 1) * R, col = v < 0 ? FD.cy : FD.gr;
+      tape(x, wa, up, 20, 100, 0.36, true); readout(x + 5, wa - 6, String(Math.round(up)), 'm'); head(x, wa, L.height, Math.round(up * 3.281 / 10) * 10 + ' ft');
+      c.fillStyle = FD.tape; c.fillRect(xv, ty, wv, th); for (const q of [-1, -0.5, 0, 0.5, 1]) seg(xv + 5, my - q * R, xv + (q % 1 ? 10 : 13), my - q * R, FD.wh, 1.2);
+      c.fillStyle = col; c.fillRect(xv + 16, Math.min(y, my), 7, Math.max(1.5, Math.abs(y - my))); c.beginPath(); c.moveTo(xv + 25, y); c.lineTo(xv + 34, y - 5); c.lineTo(xv + 34, y + 5); c.closePath(); c.fill();
+      txt('m/s', xv + wv / 2, y0 + hd / 2, 10, FD.dim, 'center', 600, wv - 2); txt(signed(Math.abs(v) < 0.05 ? 0 : v, 1), xv + wv / 2, y0 + h - hd / 2, 12, FD.wh, 'center', 700, wv - 2); }
+    c.restore();
+    // the gas on board, and how fast and which way it drifts: beside the display, or on a line under it
+    const G9 = P.balloon.gas, gk = clamp(S.gas / G9, 0, 1), gc = S.gas < 12 ? FD.red : S.gas < 20 ? FD.am : FD.gr, gs = Math.round(kmh) + ' ' + L.kmh, way = course(S.v) - look;
+    const bar = (x, y, w) => { c.fillStyle = 'rgba(255,255,255,.2)'; rr(c, x, y - 4, w, 8, 4); c.fill(); c.fillStyle = gc; rr(c, x, y - 4, Math.max(8, w * gk), 8, 4); c.fill(); };
+    if (row) { const y = sy + ph + row / 2 - 2; txt(L.gas, 8, y, 11, FD.dim, 'left', 600, 60); bar(74, y, Math.min(80, W * 0.2)); txt(Math.round(S.gas) + ' kg', 82 + Math.min(80, W * 0.2), y, 12, FD.wh, 'left');
+      txt(gs, W - 8, y, 12, FD.wh, 'right'); c.font = '700 12px ' + FONT; const w = c.measureText(gs).width; if (kmh > 0.5) arrow(W - 20 - w, y, 7.5, way, FD.cy); txt(L.drift, W - 34 - w, y, 11, FD.dim, 'right', 600, Math.max(30, W - w - 34 - 140 - Math.min(80, W * 0.2))); }
+    let left = px;
+    if (!nar) { const room = (W - pw) / 2 - 12, cap = (x, w, a) => txt(a, x + w / 2, py + (low ? 11 : 14), 11, FD.dim, 'center', 600, w - 12);
+      if (room > 100) { left = px - 108; if (!top) box(left, py, 100, ph, 12); cap(left, 100, L.gas); txt(Math.round(S.gas) + ' kg', left + 50, py + ph * 0.5, low ? 14 : 17); bar(left + 14, py + ph * 0.77, 72); }
+      if (room > 104 + (!top && W >= 1100 ? 130 : 0)) { const x = px + pw + 8; if (!top) box(x, py, 104, ph, 12); cap(x, 104, L.drift); if (kmh > 0.5) arrow(x + 52, py + ph * 0.48, low ? 9 : 13, way, FD.cy); txt(gs, x + 52, py + ph * 0.8, low ? 12 : 14); } }
+    G0.hudL = left;
+  }
+  // (over the place itself its direction swings about, so there no rung is lit)
+  const farGoal = (S, q) => Math.hypot(q[0] - S.p[0], q[1] - S.p[2]) > 180;
   // the instruments are drawn 30 times a second: they read the same, and a large 2D picture costs the device nearly as
   // much to renew as the world behind it
   function panel(cockpit, R) {
@@ -4121,7 +4486,7 @@ const FLY = ((t) => {
     const c = ui.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
     const r = read(S), W = ui.clientWidth, H = ui.clientHeight, L = G0.L, small = W < 620, top = G0.touch;
     const SH = hudH(W, H), sy = top ? 0 : H - SH, FONT = 'Inter, system-ui, sans-serif';
-    if (P.quad) drawSpot(c, W, H, S); drawMark(c, W, H); drawPlace(c, W, H, S, small);
+    if (P.quad || P.balloon) drawSpot(c, W, H, S); drawMark(c, W, H); drawPlace(c, W, H, S, small);
     // in the cockpit: the dark top of the instrument panel (the glareshield) along the bottom of the windscreen
     if (cockpit) {
       const gy = H - (top ? 70 : SH + 26);
@@ -4197,7 +4562,8 @@ const FLY = ((t) => {
       if (ap && !(ap.say === 'on' && /^xa/.test(k))) k = 'ap:' + ap.say;
       if (G0.demo && k === 'hup') k = 'climb'; if (G0.demo && k === 'hdown') k = 'descend'; // (the autopilot has no keys to let go of)
       if (X && X.def.to && !X.done && k && !r.ground && !/^(hmax|hspin|hauto|hflare)$/.test(k)) { const w = padWay(S, X.def.to); if (w.d > 250 && (r.gs > 45 || Math.abs(w.turn) > 25)) k = 'to' + (Math.abs(w.turn) < 12 ? 'A' : w.turn < 0 ? 'L' : 'R'); }
-      if (X && X.found && !/^(slow|steep|fast|zoom)$/.test(k || '')) k = null; // on a trip the picture stays clear: only what needs doing now
+      if (X && k === 'bdrift') k = null; // (nothing to say: the steps have the room)
+      if (X && X.found && !/^(slow|steep|fast|zoom|bstill|bwarm|bhot|bgas|bdrop|bfast|bland|bslide)$/.test(k || '')) k = null; // on a trip the picture stays clear: only what needs doing now
       if (ap) G0.ap = ap; G0.apOn = !!ap;
       if (k !== Wd.cand) { Wd.cand = k; Wd.since = S.t; }
       if (Wd.key !== Wd.cand && (S.t - Wd.since > 0.8 || Wd.key == null)) Wd.key = Wd.cand;
@@ -4348,6 +4714,19 @@ const FLY = ((t) => {
         qgo: t('Leaning, so part of the thrust pulls it along. Let go of the stick to stop'), qwind: t('Holding its place: it leans into the wind to stay where it is'),
         qdrift: t('Drifting: without position hold the wind and its own speed carry it along'), qhover: t('Hovering: the rotors push up with exactly the drone’s weight') });
     }
+    if (P.balloon) {
+      const re = (a, b) => tp ? a : b, no = (s) => s + ' ' + re(t('Tap the round arrow to try again'), t('Press R to try again'));
+      Object.assign(L, { burn: t('Burner'), vent: t('Vent'), quick: t('Quicker time'), inside: t('Inside'), outside: t('Outside'), gas: t('Gas'), drift: t('Drift'), away: t('Distance'),
+        hard: no(t('Hard landing: the basket hit the ground too fast.')), tip: no(t('The basket was sliding too fast when it touched the ground, and tipped over.')),
+        wet: no(t('The balloon came down in the water.')), tree: no(t('The balloon touched a tree.')) });
+      Object.assign(L.w, { bstill: re(t('On the ground: hold Burner to warm the air. It lifts off after about half a minute'), t('On the ground: hold the up arrow to warm the air. It lifts off after about half a minute')),
+        bwarm: t('Warming the air: keep burning until the balloon lifts off'), bslow: t('Burning: the balloon and its air weigh tonnes, so it takes a few seconds to answer'),
+        bburn: t('Burning: the balloon climbs. Let go before you reach your height'), bfast: t('Climbing fast: stop burning for a moment'), bclimb: t('Still climbing: the warm air goes on lifting for a while'),
+        bvent: t('The vent is open: warm air escapes and the balloon descends'), bventup: t('The vent is open: first the climb must stop, then the balloon descends'), bsink: t('Descending: the air inside has cooled a little'),
+        bdrop: t('Descending fast: burn now. It takes some seconds to slow down'), bland: t('Close to the ground: come down slowly. A short burn makes it gentler'), bslide: t('On the ground: keep the vent open to let the warm air out'),
+        bdown: t('Landed. Burn to lift off again, or start again'), bhot: t('The air inside is very hot: stop burning, to protect the cloth'), bgas: t('Little gas left: look for a field to land on'),
+        bdrift: t('Drifting with the air: in the basket you feel almost no wind'), bfar: t('Far from where you started. Land on any field, or start again') });
+    }
     // an aircraft without an engine has words of its own
     if (!P.ts) {
       Object.assign(L, { flaps: t('Airbrakes'), up: t('In'), to: t('Half'), land: t('Out'), vs: t('Variometer') });
@@ -4395,7 +4774,7 @@ const FLY = ((t) => {
     if (hit(8)) restart();
     if (hit(3)) G0.cam = (G0.cam + 1) % cams();
     if (hit(2) && G0.ex) showMe(!G0.demo);
-    if (!G0.paused && hit(1)) { if (GEAR()) gearTap(); else if (ROTOR()) engines(); else if (QUAD()) homeTap(); }
+    if (!G0.paused && hit(1)) { if (GEAR()) gearTap(); else if (ROTOR()) engines(); else if (QUAD()) homeTap(); else if (STILLS()) quickTap(); }
     if (!G0.paused && !STILLS() && (dn || up)) { mine(); G0.ctl.flaps = clamp(G0.ctl.flaps + (dn ? 1 : -1), 0, 2); }
     P.on = !!(P.x || P.y || P.r || P.t || P.b);
   }
@@ -4403,7 +4782,7 @@ const FLY = ((t) => {
   // the wheels fold away or come down; on the ground they stay out
   function gearTap() { mine(); begin(); if (!G0.S.wheels) G0.ctl.gear = G0.ctl.gear === false; }
   function onKey(e, down) {
-    const k = KEYS[e.code];
+    const k = P.balloon && e.code === 'Space' ? 'up' : KEYS[e.code];
     // with Cmd, Ctrl or Alt held, the key is the browser's (reload, find, close): let it through and let go of all keys
     if (e.metaKey || e.ctrlKey || e.altKey) { G0.keys = {}; return; }
     if (k) { G0.keys[k] = down; if (down) begin(); e.preventDefault(); }
@@ -4412,6 +4791,7 @@ const FLY = ((t) => {
     if (/^Digit\d$/.test(e.code)) { mine(); begin(); G0.ctl.thr = +e.code[5] / 9; e.preventDefault(); }
     else if (P.rotor && /^Key[FGO]$/.test(e.code)) { if (e.code === 'KeyO' && !e.repeat) engines(); e.preventDefault(); }
     else if (P.quad && /^Key[FGO]$/.test(e.code)) { if (e.code === 'KeyO' && !e.repeat) homeTap(); e.preventDefault(); }
+    else if (P.balloon && /^Key[FGO]$/.test(e.code)) { if (e.code === 'KeyO' && !e.repeat) quickTap(); e.preventDefault(); }
     else if (e.code === 'KeyF') { mine(); G0.ctl.flaps = Math.min(2, G0.ctl.flaps + 1); e.preventDefault(); }
     else if (e.code === 'KeyG') { mine(); G0.ctl.flaps = Math.max(0, G0.ctl.flaps - 1); e.preventDefault(); }
     else if (e.code === 'KeyL' && P.gear && !e.repeat) { gearTap(); e.preventDefault(); }
@@ -4423,17 +4803,27 @@ const FLY = ((t) => {
     else if (e.code === 'KeyC') { G0.cam = (G0.cam + 1) % cams(); e.preventDefault(); }
   }
   // the keys move the controls smoothly, so a tap gives a little and holding gives full
-  const ROTOR = () => !!P.rotor, QUAD = () => !!P.quad, STILLS = () => !!(P.rotor || P.quad); // (STILLS: the aircraft that can stand still in the air)
+  const planeNow = () => P, ROTOR = () => !!P.rotor, QUAD = () => !!P.quad, STILLS = () => !!(P.rotor || P.quad || P.balloon); // (STILLS: the aircraft that can stand still in the air)
   // the helicopter's engines, off and on again
   function engines() { mine(); begin(); const S = G0.S; if (S.off) { S.cut = null; G0.engineOff = false; } else G0.engineOff = true; }
   // the drone: come home, or stay where it is
   function homeTap() { mine(); begin(); const S = G0.S; if (S.wheels) return; if (S.rth) { S.rth = null; G0.goHome = false; } else { if (S.hp) S.hp.home = false; G0.goHome = true; } }
+  // the balloon's quicker time: on where nothing is close, and off again at a touch
+  function quickTap() { begin(); if (G0.demo) G0.slow = G0.quick; G0.quick = !G0.quick && calm(G0.S, G0.ex); }
+  const pace = () => { if (P.balloon && G0.demo && !G0.slow && G0.S.t > 12 && calm(G0.S, G0.ex)) G0.quick = true;  if (G0.quick && !(P.balloon && calm(G0.S, G0.ex))) G0.quick = false; return G0.quick ? 3 : 1; };
   function controls(dt) {
     const K = G0.keys, c = G0.ctl, go = (v, to, r) => v + clamp(to - v, -r * dt, r * dt);
     const st = G0.stick, sg = STILLS() ? -1 : G0.invert ? -1 : 1, P = G0.pad, S = G0.S; c.off = ROTOR() && G0.engineOff; c.raw = STILLS() && G0.raw && !G0.demo; c.home = QUAD() && !!G0.goHome; if (c.home && (S.wheels || S.hp && S.hp.home && !S.rth)) c.home = G0.goHome = false; // (landed, or the stick took over) // (in the helicopter, the stick away from you flies forward)
     if (G0.demo) {
       if (Object.keys(K).some((k) => K[k]) || st && Math.hypot(st.dx, st.dy) > 0.2 || G0.tr || G0.tb || P && P.on) mine();
       else { fly(G0.S, G0.ex, c, dt); if (G0.engineOff && !ROTOR()) c.thr = 0; return; }
+    }
+    // the balloon: burn, vent, and look round; nothing else
+    if (PLANES.balloon === planeNow()) {
+      const up = K.up || K.more || G0.tb1 || P && (P.t > 0.1 || P.b), dn = K.down || K.less || K.brake || G0.tb2 || P && P.t < -0.1;
+      { const v = st && Math.abs(st.dy) > 0.2 ? -st.dy : P && P.y ? P.y : (K.yr ? 1 : 0) - (K.yl ? 1 : 0); if (v) G0.tilt = clamp((G0.tilt == null ? -0.3 : G0.tilt) + v * 1.1 * dt, -1.1, 1.35); }
+      c.burn = !!up && !dn; c.vent = !!dn; c.thr = 0; c.pitch = c.yaw = 0; if (up || dn) { begin(); G0.quick = false; }
+      c.roll = go(c.roll, st ? (Math.abs(st.dx) > 0.2 ? st.dx : 0) : P && P.x ? P.x : (K.right ? 1 : 0) - (K.left ? 1 : 0), 6); G0.turn = (G0.turn || 0) + c.roll * 1.1 * dt; return;
     }
     if (st) { c.pitch = go(c.pitch, -st.dy * sg, 6); c.roll = go(c.roll, st.dx, 8); }
     else if (P && (P.x || P.y)) { c.pitch = go(c.pitch, -P.y * sg, 6); c.roll = go(c.roll, P.x, 8); }
@@ -4464,7 +4854,7 @@ const FLY = ((t) => {
     to(A.out.gain, on ? 0.8 : 0, 0.06); if (!S) return;
     // a chirp and a soft thump as the tyres spin up at touchdown
     if (A.S !== S) { A.S = S; A.touch = S.touch || 0; }
-    if ((S.touch || 0) > A.touch) { A.touch = S.touch; if (on) chirp(A, clamp(S.touchV / 30, 0.3, 1), P.float); }
+    if ((S.touch || 0) > A.touch) { A.touch = S.touch; if (on) P.balloon ? chirp(A, 0.3, 'soft') : chirp(A, clamp(S.touchV / 30, 0.3, 1), P.float); }
     if (!on) return;
     const h = hear(S, WX[G0.wx].rain, G0.engineOff);
     const pt = P.sound.pitch || 1; to(A.e1.frequency, (32 + 60 * h.rpm) * pt, 0.1); to(A.e2.frequency, (16 + 30 * h.rpm) * pt, 0.1); to(A.eg.gain, h.eng / pt, 0.08);
@@ -4473,9 +4863,23 @@ const FLY = ((t) => {
     { const b = h.beat || { g: 0, hz: 27, low: 200 }, w = h.whine || { g: 0, hz: 1300 }; to(A.bg.gain, b.g, 0.08); to(A.bo.frequency, b.hz, 0.1); to(A.bl.frequency, b.low, 0.1); to(A.tw.gain, w.g, 0.15); to(A.to.frequency, w.hz, 0.3); to(A.t2.frequency, w.hz * 1.507, 0.3); }
     // the drone: a note from each rotor; heard from where the pilot stands, it fades with the distance
     { const q = h.quad, far = G0.cam === 2 && G0.eyeNow ? len(sub(S.p, G0.eyeNow)) : 3; to(A.qg.gain, q ? q.g * Math.min(1.4, 4 / Math.max(1, far)) : 0, 0.05); to(A.ql.frequency, q ? 700 + 1500 / (1 + far / 25) : 900, 0.1); if (q) q.hz.forEach((f, i) => to(A.qo[i].frequency, f, 0.04)); }
+    if (P.balloon) quiet(A, S, now);
     // the variometer: each beep sounds for the first half of its turn, and the next one starts at the pitch of the moment
     const b = h.beep || { hz: 480, rate: 0, on: 0 }, was = A.vp; A.vp = b.rate ? (A.vp + b.rate * Math.min(0.1, now - (A.vt || now))) % 1 : 0; A.vt = now;
     if (!b.rate || A.vp < was) to(A.vo.frequency, b.hz, 0.01); to(A.vg.gain, 0.05 * b.on * (A.vp < 0.5 ? 1 : 0), b.rate ? 0.008 : 0.15);
+  }
+  // between two burns it is so quiet that one hears the ground: a bird, a dog at the farm, and the creak of the basket
+  function calls(S, rnd) {
+    const h = S.p[1] - grass(S.p[0], S.p[2]), d = Math.hypot(S.p[0] - FARM.c[0], S.p[2] - FARM.c[1], h), L = [['creak', 0.5]]; if (h < 260) L.push(['bird', 1.4 * (1 - h / 300)]); if (d < 900) L.push(['dog', 1.6 * (1 - d / 1000)]);
+    let q = rnd() * L.reduce((s, l) => s + l[1], 0); for (const [k, w] of L) { q -= w; if (q <= 0) return { k, g: k === 'dog' ? 0.2 * (1 - d / 950) : k === 'bird' ? 0.05 * (1 - h / 330) : 0.05 }; } return { k: 'creak', g: 0.05 };
+  }
+  function quiet(A, S, now) {
+    if (S.flame > 0.05 || S.open > 0.3) { A.next = now + 2.5; return; } if (!A.next || A.next > now + 20) A.next = now + 3; if (now < A.next) return; A.next = now + 4 + Math.random() * 7;
+    const { ctx } = A, c = calls(S, Math.random), tone = (type, f, at, len, g0) => { const t = now + 0.03 + at, o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = c.k === 'dog' ? 900 : 6000; o.type = type; o.frequency.setValueAtTime(f[0], t); f.slice(1).forEach((v, i) => o.frequency.exponentialRampToValueAtTime(v, t + len * (i + 1) / (f.length - 1)));
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(g0, t + Math.min(0.03, len * 0.3)); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(l); l.connect(g); g.connect(A.out); o.start(t); o.stop(t + len + 0.02); };
+    if (c.k === 'bird') { const b = 2600 + Math.random() * 1400, n = 2 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) tone('sine', i % 2 ? [b * 1.15, b * 0.9] : [b, b * 1.3, b * 1.05], i * 0.16, 0.12, c.g); }
+    else if (c.k === 'dog') for (let i = 0; i < 2 + Math.floor(Math.random() * 2); i++) tone('sawtooth', [260, 420, 210], i * 0.42, 0.17, c.g);
+    else for (let i = 0; i < 3; i++) tone('triangle', [150 + 25 * i, 210 + 30 * i], i * 0.11, 0.1, c.g);
   }
   // a place found: two soft notes going up, and a third after the last place
   function chime(last) {
@@ -4488,6 +4892,7 @@ const FLY = ((t) => {
       const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = buf; f.type = type; f.Q.value = type === 'bandpass' ? 6 : 0.7;
       f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(g0, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
       n.connect(f); f.connect(g); g.connect(A.out); n.start(t, Math.random()); n.stop(t + len + 0.02); };
+    if (wet === 'soft') { one(A.pink, 'lowpass', 180, 70, 1.6 * k, 0.4); return; } // a basket on grass
     if (wet) { one(A.white, 'lowpass', 2600, 380, 0.8 * k, 0.75); one(A.pink, 'lowpass', 220, 80, 0.9 * k, 0.3); return; } // a splash
     one(A.white, 'bandpass', 1500, 850, 1.4 * k, 0.16); one(A.pink, 'lowpass', 160, 70, 0.9 * k, 0.22);
   }
@@ -4535,14 +4940,33 @@ const FLY = ((t) => {
     if (el.textContent === a + b && el.children.length === 2) return; el.textContent = ''; el.setAttribute('aria-label', text);
     for (const [q, st] of [[a, 'display:block;font-size:11px;font-weight:600;color:#A9B8C3;line-height:1.25'], [b, 'display:block;font-size:14px;line-height:1.25']]) { const e = document.createElement('span'); e.style.cssText = st; e.textContent = q; el.appendChild(e); }
   }
+  // the balloon's own three: two large ones to hold, Burn and Vent, and Quicker time to tap
+  function burnUi(E, bot, set) {
+    if (!P.balloon) { if (E.bb) set(E.bb, 'display', 'none'); return; }
+    if (!E.bb || !E.bb.isConnected) {
+      const mk = (style) => { const b = document.createElement('button'); b.type = 'button'; b.style.cssText = 'min-height:46px;padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(8,20,30,.62);color:#FFFDF8;font:700 15px Inter,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;pointer-events:auto;' + style; return b; };
+      const D = E.bb = document.createElement('div'); D.style.cssText = 'position:absolute;right:12px;display:flex;flex-direction:column;gap:10px;align-items:stretch;width:112px;pointer-events:none';
+      D.append(E.bq = mk(''), E.b1 = mk('min-height:76px;background:rgba(178,84,20,.88)'), E.b2 = mk('min-height:76px')); E.box.appendChild(D);
+      const hold = (b, k) => { const on = (e) => { mine(); begin(); G0[k] = true; if (e.pointerId != null) try { b.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ } e.preventDefault(); }, off = () => { G0[k] = false; };
+        b.addEventListener('pointerdown', on); for (const v of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) b.addEventListener(v, off); b.addEventListener('contextmenu', (e) => e.preventDefault());
+        b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') on(e); }); b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') off(); }); };
+      hold(E.b1, 'tb1'); hold(E.b2, 'tb2'); E.bq.addEventListener('click', quickTap);
+    }
+    const say2 = (b, w) => { if (b.textContent !== w) b.textContent = w; }; say2(E.b1, G0.L.burn); say2(E.b2, G0.L.vent); say2(E.bq, G0.quick ? '3×' : G0.L.quick);
+    set(E.bb, 'display', 'flex'); set(E.bb, 'bottom', bot);
+    // on a phone Quicker time stands beside the other two, clear of the hint; on a short picture those stand side by side, clear of the icons
+    { const room = G0.ui.clientHeight - parseInt(bot, 10) - (G0.icB || 0), low = room < 162, by = G0.touch || room < 222; set(E.bb, 'flexDirection', low ? 'row' : 'column'); set(E.bb, 'width', low ? '224px' : '112px'); for (const b of [E.b1, E.b2]) set(b, 'flex', low ? '1 1 0' : 'none');
+      set(E.bq, 'position', by ? 'absolute' : 'static'); set(E.bq, 'bottom', by ? '0px' : 'auto'); set(E.bq, 'right', by ? (low ? '234px' : '122px') : 'auto'); set(E.bq, 'width', by ? '104px' : 'auto'); } set(E.bq, 'opacity', G0.quick || calm(G0.S, G0.ex) ? '1' : '0.45');
+    set(E.b1, 'outline', G0.S.flame > 0.5 ? '3px solid #FFD27A' : 'none'); set(E.b2, 'outline', G0.S.open > 0.5 ? '3px solid #9BD3E6' : 'none');
+  }
   function touchUi() {
     const E = G0.el; if (!E.box) return;
     { const d = G0.intro ? 'none' : ''; if (E.box.style.display !== d) E.box.style.display = d; } // (nothing shows through the start card)
     const desk = !G0.touch, Wd = G0.ui ? G0.ui.clientWidth : 800, SH = hudH(Wd, G0.ui ? G0.ui.clientHeight : 500), bot = desk && Wd < 1100 ? SH + 12 + 'px' : '12px', set = (el, k, v) => { if (el && el.style[k] !== v) el.style[k] = v; };
     set(E.stick, 'display', desk ? 'none' : ''); const thin = P.gear && G0.demo && Wd < 480; // (no room for four rows while the autopilot flies: its hands show the brakes and the rudder)
-    set(E.brk, 'display', P.float || P.quad || thin ? 'none' : ''); set(E.gear, 'display', P.gear ? '' : 'none');
+    set(E.brk, 'display', P.float || P.quad || P.balloon || thin ? 'none' : ''); set(E.gear, 'display', P.gear ? '' : 'none');
     if (E.gear && P.gear) { two(E.gear, G0.ctl.gear === false ? G0.L.wIn : G0.L.wOut); }
-    set(E.rud, 'display', desk || thin ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
+    set(E.rud, 'display', desk || thin || P.balloon ? 'none' : 'flex'); set(E.col, 'bottom', bot); set(E.thr, 'bottom', bot);
     if (E.qm) set(E.qm, 'top', (G0.touch ? SH + 10 : 10) + 'px');
     // the five buttons at the top left shrink a little on a picture too short for them
     if (E.qm && G0.ui) { const bs = E.qm.querySelectorAll(':scope > div > button'), n = bs.length, av = G0.ui.clientHeight - (G0.touch ? SH + 10 : 10) - 10, fit = n * 54 - 8 <= av, z = (fit ? 46 : Math.max(38, Math.floor((av - 5 * (n - 1)) / n))) + 'px';
@@ -4555,7 +4979,7 @@ const FLY = ((t) => {
     if (ic.length) {
       const room = (rows) => G0.ui.clientHeight - parseInt(bot, 10) - (t0 + rows * 54), rows = [ic.length, 2, 1].find((n) => room(n) >= 110) || 1, cols = Math.ceil(ic.length / rows);
       ic.forEach((el, k) => { set(el, 'top', t0 + (k % rows) * 54 + 'px'); set(el, 'right', 10 + Math.floor(k / rows) * 54 + 'px'); });
-      set(E.thr, 'maxHeight', room(rows) + 'px'); G0.rm = 12 + cols * 54; if (E.qm) set(E.qm, 'right', 10 + (cols - 1) * 54 + 'px');
+      set(E.thr, 'maxHeight', room(rows) + 'px'); G0.icB = t0 + rows * 54; G0.rm = 12 + cols * 54; if (E.qm) set(E.qm, 'right', 10 + (cols - 1) * 54 + 'px');
     }
     // the buttons stand in a column; where that would reach up into the icons and the step box, they go in two rows
     if (E.col) {
@@ -4563,7 +4987,7 @@ const FLY = ((t) => {
       set(E.col, 'flexDirection', two ? 'row' : 'column'); set(E.col, 'flexWrap', two ? 'wrap' : 'nowrap'); set(E.col, 'alignItems', two ? 'center' : 'flex-end');
       set(E.col, 'justifyContent', two ? 'flex-end' : 'flex-start'); set(E.col, 'maxWidth', two ? '300px' : 'none');
     }
-    set(E.thr, 'display', P.ts ? '' : 'none'); set(E.col, 'right', P.ts ? '78px' : '12px');
+    burnUi(E, bot, set); set(E.thr, 'display', P.ts && !P.balloon ? '' : 'none'); set(E.flaps, 'display', P.balloon ? 'none' : ''); set(E.col, 'right', P.ts ? '78px' : '12px');
     const p = Math.round(G0.ctl.thr * 100);
     if (E.thr && E.thr.getAttribute('aria-valuenow') !== String(p)) { E.thr.setAttribute('aria-valuenow', String(p)); E.thr.setAttribute('aria-valuetext', p + ' %'); if (E.fill) E.fill.style.height = p + '%'; }
     set(E.pct, 'bottom', p < 40 ? 'calc(' + Math.max(8, p) + '% + 5px)' : '6px'); // (clear of the handle)
@@ -4668,7 +5092,7 @@ const FLY = ((t) => {
   }
   function restart(anew) {
     const was = !anew && G0.S && G0.S.mode === 'stopped' && G0.ex && G0.ex.found && !G0.ex.done && G0.ex.i ? G0.ex : null; // a stopped trip goes on with the places it has
-    G0.tick = 0; G0.demo = false; G0.mineT = -1e9; G0.thK = 0; G0.goHome = false; if (P.rotor || P.quad) G0.engineOff = false;
+    G0.tick = 0; G0.demo = false; G0.mineT = -1e9; G0.thK = 0; G0.goHome = false; G0.quick = G0.slow = false; G0.turn = P.balloon && G0.ex && G0.ex.def.look != null ? adiff(G0.ex.def.look, P.hdg) * Math.PI / 180 : 0; G0.tilt = null; if (P.rotor || P.quad || P.balloon) G0.engineOff = false;
     if (G0.ex) { G0.ex = exNew(G0.ex.id); if (was) Object.assign(G0.ex, { found: was.found, i: was.i, shown: was.shown }); if (G0.onEx) G0.onEx(); }
     if (P.soar && G0.start === 'high') nearCloud();
     G0.S = newState(G0.start, windNow()); if (G0.ex && G0.ex.found) tripStart(G0.S, G0.ex); G0.ctl = Object.assign(G0.ctl, { pitch: 0, roll: 0, yaw: 0, thr: G0.S.lever != null ? G0.S.lever : G0.S.thr, flaps: G0.S.fl, gear: G0.S.gear !== 0 }); G0.eye = null; G0.paused = false; G0.what = { key: null, cand: null, since: 0 }; }
@@ -4682,6 +5106,7 @@ const FLY = ((t) => {
   // another aircraft: its numbers, models and exercises take over, and a new flight starts
   function choose(id) {
     const Q = PLANES[id]; if (!Q || Q === P) return false;
+    if (Q.sky) { G0.kept = { wx: G0.wx, tod: G0.tod }; if (!Q.sky.includes(G0.wx)) G0.wx = 'few'; G0.tod = 'dawn'; } else if (G0.kept) { Object.assign(G0, G0.kept); G0.kept = null; }
     P = Q.W ? Q : derive(Q); leave(); G0.exDone = P.done || (P.done = new Set()); G0.start = P.start.first || 'runway'; G0.wide = 0; G0.gaze = null; if (G0.cam >= cams() || P.quad && G0.cam > 0) G0.cam = 0;
     if (G0.gl) loadPlane(G0.gl); G0.L = labels(); restart(); if (G0.onEx) G0.onEx(); return true;
   }
@@ -4707,7 +5132,7 @@ const FLY = ((t) => {
     const dt = Math.min(0.1, Math.max(0, (t - G0.t0) / 1000)); G0.t0 = t;
     pad(dt);
     if (!G0.paused) {
-      controls(dt); if (G0.intro && (P.quad ? G0.ctl.thr > 0.6 : G0.ctl.thr > 0.05)) begin(); advance(G0.S, G0.demo && !STILLS() ? G0.ctl : (s) => steady(s, G0.ctl), dt);
+      controls(dt); if (G0.intro && (P.quad ? G0.ctl.thr > 0.6 : G0.ctl.thr > 0.05)) begin(); advance(G0.S, G0.demo && !STILLS() ? G0.ctl : (s) => steady(s, G0.ctl), dt * pace());
       const X = G0.ex;
       if (X && exCheck(X, G0.S, G0.ctl)) {
         G0.tick = performance.now(); if (X.found) chime(X.done);
@@ -4729,6 +5154,9 @@ const FLY = ((t) => {
     G0.intro = !G0.ex && !(G0.S && G0.S.t > 3 && G0.S.mode === 'fly'); if (!G0.S || G0.intro) restart();
     cv.addEventListener('keydown', (e) => onKey(e, true)); cv.addEventListener('keyup', (e) => onKey(e, false));
     cv.addEventListener('blur', () => { G0.keys = {}; });
+    // in the balloon, dragging the picture looks round
+    { let last = null; const end = () => { last = null; }; cv.addEventListener('pointerdown', (e) => { if (P.balloon && e.pointerType === 'mouse') { last = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ } } });
+      cv.addEventListener('pointermove', (e) => { if (!last || !P.balloon) return; G0.turn = (G0.turn || 0) - (e.clientX - last[0]) * 0.005; if (G0.cam === 1) G0.tilt = clamp((G0.tilt == null ? -0.3 : G0.tilt) + (e.clientY - last[1]) * 0.004, -1.1, 1.35); last = [e.clientX, e.clientY]; }); for (const v of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(v, end); }
     cv.addEventListener('pointerdown', (e) => { cv.focus(); if (e.pointerType === 'touch') setTouch(true); });
     if (COARSE) setTouch(true);
     // the live region sits outside the app's markup, so the app's re-renders leave its words alone
@@ -4769,6 +5197,7 @@ const FLY = ((t) => {
     camera() { G0.cam = (G0.cam + 1) % cams(); },
     view: () => G0.cam,
     invert(on) { G0.invert = !!on; },
+    quicker: quickTap, quickNow: () => !!G0.quick, // the balloon's quicker time
     // the helicopter's hover help: on unless switched off
     hoverHelp(on) { G0.raw = !on; if (G0.S) G0.S.hp = null; }, hoverHelpNow: () => !G0.raw,
     touch(on) { setTouch(!!on); }, isTouch: () => !!G0.touch,
@@ -4778,12 +5207,13 @@ const FLY = ((t) => {
     autoQ, LEVELS, // for tests
     // the weather: one of the presets; the wind changes over 8 s in flight (an exercise keeps its own wind)
     weather(id) {
-      if (!WX[id]) return; G0.wx = id; const S = G0.S;
+      if (!WX[id] || P.sky && !P.sky.includes(id)) return; G0.wx = id; if (P.balloon) return; // (its own morning wind stays)
+      const S = G0.S;
       if (S && !(G0.ex && G0.ex.def.wind)) { const W = WX[id].wind; S.wold = S.wind; S.wind = W ? Object.assign({ gust: 0 }, W) : null; S.wt0 = S.t; }
     },
     // the streaks that show the rising air: on or off, and whether they are on
     shimmer(on) { G0.shimmer = !!on; }, shimmerNow: () => G0.shimmer,
-    weatherNow: () => G0.wx, WX, WX_IDS,
+    weatherNow: () => G0.wx, WX, WX_IDS, skies: () => WX_IDS.filter((id) => !P.sky || P.sky.includes(id)),
     look(v) { G0.look = /flydebug/.test(QS) && v ? v : null; },
     // the time of day: one of TOD_IDS
     timeOfDay(id) { if (TOD[id]) G0.tod = id; }, todNow: () => G0.tod, TOD_IDS, todLight,
