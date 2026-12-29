@@ -82,7 +82,10 @@ def plain(lang, d):
     for les in d["lessons"]:
         o.append(f'<article><h3><a href="#learn/{e(les["id"])}">{e(les["title"])}</a></h3><ol>'
                  + "".join(f'<li><strong>{e(a)}.</strong> {e(b)}</li>' for a, b in les["steps"]) + '</ol></article>')
-    o.append(('</section>' if d["lessons"] else '') + '<section id="sk-gloss"><h2>' + e(h["gloss"]) + '</h2><dl>')
+    y = d["young"]
+    o.append(('</section>' if d["lessons"] else '') + f'<section id="sk-young"><h2><a href="#young">{e(y["h"])}</a></h2><p>{e(y["p"])}</p>'
+             + "".join(f'<h3><a href="#young/{i + 1}">{e(q)}</a></h3><p>{e(p)}</p>' for i, (q, p) in enumerate(y["stops"])) + '</section>')
+    o.append('<section id="sk-gloss"><h2>' + e(h["gloss"]) + '</h2><dl>')
     for g in d["gloss"]:
         o.append(f'<dt><a href="#glossary/{e(g["id"])}">{e(g["term"])}</a></dt><dd>{e(g["def"])}</dd>')
     o.append('</dl></section><p><a href="#quiz">' + e(h["quiz"]) + '</a></p></div></main></div>')
