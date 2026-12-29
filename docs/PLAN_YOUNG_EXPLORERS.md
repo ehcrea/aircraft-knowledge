@@ -150,7 +150,7 @@ Both sessions go out together, so nobody meets half a path. One pull request at 
 
 ## Later, only if wanted
 
-- One page to print with all six experiments.
+- Sheets to print: built 2026-12-29. `#young/print` has all six, `#young/print/2` the one of stop 2. One page each, on A4 and US Letter, plus a spiral and three paper helicopters to cut out. They use the texts and drawings of the stops, so nothing has to be kept in step.
 - Discovery flights in Let's fly!: calm trips with things to find. The last page would link to them.
 - More stops: how a pilot finds the way, what happens at the airport, how people learned to fly.
 

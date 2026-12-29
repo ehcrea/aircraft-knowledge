@@ -77,6 +77,17 @@ ok(make('en', {}).youngView({ ...S, yans: 1 }, { state: S }, look, (x) => x).opt
 // ---- the last page, and the ways in
 const end = make('en', {}); end.v = new Function('flyArt', 't', 'tf', 'LANG', 'CALM', 'artUrl', 'window', code + '; return youngView({ view: "young", ystop: YOUNG_N + 1, yans: null }, {}, null, null);')(() => 'x', (x) => x, (x) => x, 'en', false, () => 'x', {});
 ok(end.v.end && !end.v.stop && !end.v.start && end.v.fly.length === 3 && end.v.fly.every((f) => f.href.startsWith('#fly/')), 'last page');
+// the sheets to print
+for (const l of ['en', 'tr', 'nl', 'de']) {
+  const P = (k) => new Function('t', 'tf', 'LANG', 'CALM', 'artUrl', 'window', code + '; return youngView({ view: "young", ystop: YOUNG_PRINT + ' + k + ', yans: null }, {}, null, null);')((x) => x, (x, v) => x.replace(/\{(\w+)\}/g, (m, a) => v[a]), l, false, (key, make) => key.startsWith('YC') ? make() : key, { print(){} });
+  const A = P(0), ex = A.sheets.filter((x) => x.isEx), cuts = A.sheets.filter((x) => x.isCut);
+  ok(A.print && !A.end && !A.stop && !A.start, l + ': the print page is not another page as well');
+  ok(ex.length === 6 && cuts.length === 2, l + ': six sheets and two to cut out');
+  all.forEach((y, i) => { const e = ex[i]; ok(e.q === y.q && e.see === y.see && e.need === y.need && e.grown === y.grown && e.note === y.note && e.steps.map((x) => x.x).join() === y.steps.join(), l + ' sheet ' + (i + 1) + ': same texts as the stop');
+    const O = P(i + 1); ok(O.sheets.filter((x) => x.isEx).length === 1 && O.sheets[0].q === y.q && O.backHref === '#young/' + (i + 1) && O.picks.filter((c) => c.cls === 'on').length === 1, l + ' sheet ' + (i + 1) + ': alone'); });
+  cuts.forEach((c) => ok(c.img.startsWith('<svg') && !/NaN|undefined/.test(c.img), l + ': shape drawn'));
+}
+ok(html.includes('href="#young/print"') && html.includes('href="{{yg.printHref}}"'), 'ways to the print page');
 ok(html.split('<a class="yg-band" href="#young">').length === 3, 'a way in on the home page and above the lessons');
 for (const l of ['', 'tr/', 'nl/', 'de/']) ok(all.every((y, i) => file(l + 'index.html').includes('<a href="#young/' + (i + 1) + '">')), l + ': stops in the plain page');
 
