@@ -5488,3 +5488,203 @@ m5tmox	Montagevorrichtung
 svxvo5	Endmontage
 sncc0c	Der letzte Teil des Flugzeugbaus: Die fertigen Abschnitte, Flügel, Heck, Fahrwerk und Triebwerke kommen in einer Halle zusammen.
 q6rdu9	Ein leichtes Metall, das gut zu formen ist und nicht rostet wie Stahl. Flugzeuge nutzen Legierungen mit etwas Kupfer oder Zink, die es stärker machen.
+o7z361	Ein Verkehrsflugzeug wiegt {m} Tonnen. Im Test müssen die Flügel das 2,5-Fache tragen und danach noch die Hälfte mehr. Wie viele Tonnen sind das?
+uzrxam	2,5 mal 1,5 ist das 3,75-Fache des Gewichts.
+yoslhl	Schall legt in Aluminium in einer Millionstelsekunde 6,3 mm zurück. Ein Echo kommt nach {n} Millionsteln zurück. Wie tief liegt der Riss?
+nshqk	Der Schall läuft hin und zurück, also nimm den halben Weg.
+xxqled	Bis an die Grenze getestet
+1wuohcq	Erst am Computer, dann klein
+1frlogb	Ingenieure berechnen jedes Teil und testen kleine Modelle im Windkanal. Dann ziehen, drücken und biegen sie Probestücke, danach immer größere Teile. Ein Fehler, den man früh findet, ist leicht zu beheben.
+10d3ioc	Den Flügel biegen
+bv2gw1	In einer Testhalle ziehen Heber die Flügel so stark nach oben wie im schlimmsten Moment, den man im Betrieb erwartet. Dann legen sie noch die Hälfte drauf. Der Flügel muss das mindestens drei Sekunden aushalten.
+f5ulah	Ein ganzes Leben in wenigen Jahren
+18y75vo	Eine andere Zelle fliegt nie. Maschinen drücken und ziehen an ihr und füllen sie mit Luft, als würde sie immer wieder starten und landen. So sieht man, wo Risse entstehen könnten, lange bevor das bei einem Flugzeug mit Passagieren geschieht.
+1x0u9cf	Hitze, Frost, Vögel und Wasser
+1elos19	Testflugzeuge stehen in großer Hitze und strengem Frost. Sie rasen durch ein Wasserbecken auf der Bahn, um zu zeigen, dass die Triebwerke in der Gischt weiterlaufen. Und nach einem Zusammenstoß mit einem Vogel muss ein Verkehrsflugzeug noch sicher landen können.
+1ox8xt9	Alle raus in 90 Sekunden
+1uebn9v	Ein volles Verkehrsflugzeug muss in 90 Sekunden leer sein, im Dunkeln und mit nur der Hälfte der Ausgänge, denn in einem echten Notfall können einige blockiert sein. Niemand an Bord weiß vorher, welche sich öffnen.
+zd37oy	Dann in der Luft
+yg588x	Testpiloten beginnen behutsam und gehen jedes Mal etwas weiter: schneller, höher, langsamer. Erst wenn die Luftfahrtbehörde zufrieden ist, bekommt der Typ seine Zulassung. Dann dürfen Fluggesellschaften damit Passagiere befördern.
+8b243k	Sichere Last
+1fcrle2	Bruchlast
+1bwii0i	F gleich m mal g mal n
+gsetlj	F Bruch gleich 1,5 mal F
+1e65s6q	n ist das Lastvielfache: wie oft der Flügel das Gewicht tragen muss. Für große Verkehrsflugzeuge verlangen die Regeln mindestens 2,5.
+1hsfm7t	Noch die Hälfte mehr, für alles, woran niemand gedacht hat: ein etwas schwächeres Teil, eine stärkere Böe, ein kleiner Fehler.
+itgvqy	Diese Zahlen stammen aus den Regeln für große Verkehrsflugzeuge; für kleine Flugzeuge gelten andere. Ein Faktor von 1,5 ist klein: Viele Brücken und Aufzüge haben mehr. Bei einem Flugzeug geht das nicht, denn jedes zusätzliche Kilogramm muss gehoben werden. Dafür kennt man seine Lasten sehr genau, prüft jedes Teil und inspiziert das Flugzeug sein Leben lang. Der Vogel in den Regeln wiegt 1,8 kg, für das Leitwerk 3,6 kg.
+fkez3r	Rechenbeispiel: ein Verkehrsflugzeug von 70 Tonnen
+8vmv95	Im Horizontalflug tragen die Flügel das Gewicht: 70 × 9,81 = 687 kN.
+1kpvg5i	Beim härtesten Hochziehen in den Regeln ist es das 2,5-Fache: 1.717 kN. Das ist die sichere Last.
+7wtpnj	Mal 1,5 ergibt die Bruchlast: 2.575 kN.
+fqjo5c	Das ist, als trügen die Flügel 263 Tonnen, fast vier dieser Flugzeuge.
+17u3it0	Auf einem normalen Flug bleibt die Last nahe beim einfachen Gewicht, es ist also viel Reserve da.
+1ddqjit	Die Last auf beiden Flügeln zusammen, ohne das Gewicht der Flügel selbst.
+q1jsva	Sicherheitsfaktor
+9t5ebs	Gewicht im Horizontalflug
+5iaac8	Als würde es so viel wiegen
+100u7lf	Weniger, als die Regeln für Verkehrsflugzeuge verlangen.
+pcbpno	Große Verkehrsflugzeuge müssen mindestens das 2,5-Fache ihres Gewichts tragen können.
+ldixab	Genug für die Regeln für große Verkehrsflugzeuge.
+4i5552	US-Regeln: Festigkeit und die drei Sekunden (Englisch)
+bhsrpg	US-Regeln: Sicherheitsfaktor 1,5 (Englisch)
+1gun7gf	US-Regeln: Lastvielfaches von mindestens 2,5 (Englisch)
+1lhk4as	US-Regeln: Ermüdung und Vögel (Englisch)
+cvd72u	US-Regeln: Wie die 90 Sekunden getestet werden (Englisch)
+1dajfv7	im Dunkeln, ein Ausgang von jedem Paar
+9f7kgd	Wie viel mehr als die größte erwartete Last muss ein Flügel im Test aushalten?
+1ap9r59	Noch die Hälfte mehr.
+1w6ths3	Nichts mehr.
+mg7px7	Zehnmal so viel.
+1fkwq6v	Hundertmal so viel.
+tioorr	Das ist der Sicherheitsfaktor 1,5, und er muss mindestens drei Sekunden halten.
+1fiufc8	Warum macht eine Zelle so viele Flüge in einer Halle?
+1so1hkr	Um zu finden, wo Risse entstehen könnten.
+wznpfy	Um die Piloten zu schulen.
+fybs9z	Um alte Teile aufzubrauchen.
+5v8w2g	Um die Halle warm zu halten.
+rl60fp	Dann kann man diese Stellen verstärken oder rechtzeitig prüfen.
+1siqrwb	Warum rast ein Testflugzeug durch Wasser?
+1nzg8ik	Um zu sehen, dass die Triebwerke weiterlaufen.
+1ejf2hi	Um es zu waschen.
+kcpk64	Um zu sehen, ob es schwimmt.
+8jck9h	Um die Reifen zu kühlen.
+1xo6s87	Auf nasser Bahn wirbeln die Räder viel Wasser auf.
+45zhrj	Warum nutzt der 90-Sekunden-Test nur die Hälfte der Ausgänge?
+1sut8ac	Im Notfall können einige blockiert sein.
+1syewum	Um Rutschen zu sparen.
+12jalvg	Die anderen sind frisch gestrichen.
+7hd6qd	Damit es mehr Spaß macht.
+rshv96	Auf einer Seite kann es Feuer, Wasser oder Schäden geben.
+1ykgh5q	Wie erproben Testpiloten ein neues Flugzeug?
+1roih2a	Jedes Mal etwas weiter.
+1ltr580	Mit Höchstgeschwindigkeit am ersten Tag.
+1v9ji68	Nur nachts.
+1qc68tn	Mit Passagieren an Bord.
+2dl3k3	Nach jedem Flug wertet man die Messungen aus, bevor es weitergeht.
+j5j31t	Berechnet
+zcsn9g	Gezogen, bis es bricht
+ygrboc	Von klein nach groß
+48fmv4	Größte erwartete Last
+1op52rg	Last am Flügel
+gg23h4	3 Sekunden halten
+8nm01y	Heber ziehen
+1lamcua	Dieses fliegt nie
+1td65bf	Luft rein und raus
+4jc4lp	Ein Leben, zwei, drei
+t7j1ah	Gedrückt und gezogen
+w65zzo	Große Hitze
+sdftni	Strenger Frost
+bibicz	Vogeltest mit runder Kugel
+oxf1b	Durch das Wasserbecken auf der Bahn
+yynd7	Im Dunkeln
+1wnw1ix	90 Sekunden
+vcxi3d	Hälfte der Ausgänge
+b7htfj	Zu
+16po5ms	Schneller
+k0hmjy	Höher
+1mizkzc	Jedes Mal etwas weiter
+6yl2t2	Musterzulassung
+h96xq1	Prototyp
+ybc8sw	Das erste Flugzeug eines neuen Typs. Es wird zum Testen gebaut, nicht für Passagiere.
+12lwtwp	Die größte Last, die ein Flugzeug in all seinen Dienstjahren erwarten muss. Es muss sie ohne bleibenden Schaden tragen.
+h7core	Die sichere Last und noch die Hälfte mehr. Im Test muss das Flugzeug sie mindestens drei Sekunden aushalten.
+lli7m5	Wie viel stärker etwas gebaut ist, als es eigentlich sein müsste. Bei Flugzeugen meist 1,5.
+5oi8qi	Das Dokument, mit dem eine Behörde bestätigt, dass ein neuer Flugzeugtyp die Sicherheitsregeln erfüllt.
+53fewg	Ein Leben lang gepflegt
+1u77f35	Vor jedem Flug
+376bh2	Jemand geht einmal ganz um das Flugzeug herum und schaut sich Reifen, Flügel und Triebwerke an, auch ob etwas ausläuft. Alles, was nicht stimmt, wird aufgeschrieben und geklärt, bevor das Flugzeug abfliegt.
+hn5sif	Kleine und große Checks
+1yvufpi	Alle paar Hundert Flugstunden gibt es einen kleinen Check, oft nachts. Etwa alle zwei Jahre kommt das Flugzeug für Tage oder Wochen in eine Halle. Stunden, Flüge und Zeit bestimmen, wann ein Check fällig ist.
+92e299	Geöffnet
+cjm2xz	Nach einigen Jahren kommt der größte Check. Sitze, Verkleidungen und Böden kommen heraus, damit man Stellen ansehen kann, die sonst niemand sieht. Gesucht wird nach Rissen und Korrosion.
+xf39tj	Ins Metall hineinsehen
+1veuszx	Ein Prüfkopf schickt Schall ins Metall. Er kommt von der anderen Seite als Echo zurück. Kommt ein Echo zu früh, ist innen etwas verborgen, vielleicht ein Riss. Nichts muss aufgeschnitten werden.
+3fi81n	Gemeinsam lernen
+o1m9mh	Taucht in einem Flugzeug ein gefährlicher Fehler auf, warnen Hersteller und Behörde alle, die diesen Typ fliegen. Sie sagen, was geprüft oder geändert werden muss und bis wann.
+1ujzo2x	Und am Ende
+n3j4do	Passagierflugzeuge gehen meist nach etwa 25 Jahren in Rente. Triebwerke und andere gute Teile können nach einer Prüfung in anderen Flugzeugen weiterfliegen. Das meiste Metall wird geschmolzen und wiederverwendet.
+1x66z59	Tiefe des Echos
+lfekoy	d gleich v mal t geteilt durch 2
+viypcz	Der Schall läuft hin und zurück, für die Tiefe zählt also nur die halbe Zeit.
+jaxh52	Flüge in einem Leben
+nytc93	N gleich n mal 365 mal Y
+1655ydj	Bei jedem Flug wird die Kabine einmal aufgepumpt und wieder entleert. Deshalb zählt man neben den Stunden auch die Flüge.
+1lu11u2	Tiefe
+stvqg1	Schallgeschwindigkeit im Metall
+65s6zo	Zeit bis zum Echo
+1mnffsh	Flüge pro Tag
+1vlvahj	Dienstjahre
+1151ww8	Schall braucht guten Kontakt, deshalb ist unter dem Prüfkopf eine dünne Schicht Gel. Er findet Risse am besten, die quer zu seinem Weg liegen; einen Riss, der genau auf den Prüfkopf zeigt, übersieht man leicht. Deshalb nutzt man auch andere Methoden: farbige Flüssigkeit, die in Risse kriecht, Magnetismus bei Stahl, elektrische Ströme nahe der Oberfläche und Röntgenstrahlen. Keine Methode findet allein alles.
+xi7k0b	Rechenbeispiel: mit Schall einen Riss suchen
+pp7wkd	In Aluminium läuft Schall mit etwa 6.300 m/s, mehr als 18-mal so schnell wie in Luft.
+1g7qrh5	Die Platte ist 25 mm dick. Das Echo der anderen Seite kommt nach 2 × 25 mm ÷ 6.300 m/s = 7,9 µs zurück, also nach 7,9 Millionstelsekunden.
+1gtlpmn	Aber schon nach 4 µs ist ein anderes Echo da. In dieser Zeit hat der Schall 25,2 mm zurückgelegt, hin und zurück.
+croofg	Also ist 12,6 mm unter der Oberfläche etwas verborgen, ungefähr auf halber Tiefe.
+bfsz09	Schallgeschwindigkeit: etwa 6.300 m/s in Aluminium, 6.100 in Titan und 5.900 in Stahl.
+qtfqq9	Echo einer 25-mm-Platte
+1qhsbvy	Tiefer als eine Platte von 25 mm.
+g3bbr2	In einer 25-mm-Platte ist das einfach die andere Seite.
+gns6mf	In einer 25-mm-Platte ist vor der anderen Seite etwas verborgen.
+o1sdc0	PolyU: Risse finden, ohne zu schneiden (Englisch)
+1apk0s2	Schall, elektrische Ströme und andere Methoden
+13d2y1h	SKYbrary: Der größte Check (Englisch)
+1qpd9x0	bis zu mehreren Wochen
+12les9g	EASA: Was mit alten Flugzeugen geschieht (Englisch)
+1t2wm8m	25 bis 30 Jahre bei Passagierflugzeugen, Teile und Recycling
+2qibu	Was bestimmt, wann ein Flugzeug geprüft wird?
+1wicdxz	Stunden, Flüge und Zeit.
+bbjsmq	Das Wetter.
+1r2uzmz	Die Zahl der Passagiere.
+1qsf5lm	Die Farbe des Flugzeugs.
+1uios84	Ein Flugzeug, das viel fliegt, wird öfter geprüft.
+1u4mlug	Warum kommen beim größten Check Sitze, Verkleidungen und Böden heraus?
+eq7htq	Um verborgene Stellen anzusehen.
+193qq6s	Um sie zu verkaufen.
+1ja0em8	Um in der Kabine Musik zu machen.
+1cmwxd0	Risse und Korrosion beginnen oft dort, wo sonst niemand hinsieht.
+1yg4yq8	Was bedeutet ein Echo, das zu früh zurückkommt?
+1qkxjks	Im Metall ist etwas verborgen.
+11wwfhk	Das Metall ist zu dick.
+68fka6	Der Prüfkopf ist kalt.
+rqt9dq	Alles ist in Ordnung.
+1jt4ss9	Der Schall kehrte um, bevor er die andere Seite erreichte.
+2aj24p	Was passiert, wenn in einem Flugzeug ein gefährlicher Fehler gefunden wird?
+1deqhc7	Alle, die diesen Typ fliegen, erfahren es.
+1h9zzxa	Er wird geheim gehalten.
+txxdw0	Alle Flugzeuge werden verschrottet.
+1dhekrw	So macht eine Entdeckung Tausende Flüge sicherer.
+jbudu4	Was passiert mit guten Teilen eines alten Flugzeugs?
+jckl76	Sie können in anderen Flugzeugen weiterfliegen.
+briki8	Sie werden vergraben.
+f8zw1d	Sie werden ins Meer geworfen.
+b9nxkw	Passagiere bekommen sie geschenkt.
+8wei3z	Sie werden zuerst geprüft und müssen ihre Papiere dabeihaben.
+3ddvb0	Die Liste
+1gbe3dl	Die Jahre vergehen
+jwmg6	Viele kleine Checks
+13h9vce	Wenige große
+dprpon	Sitze raus
+4wjy1m	Platten ab
+1kxby3i	Ein versteckter Riss
+1exny08	Metall, aufgeschnitten
+1k0lqf5	Riss
+69hyja	Was der Bildschirm zeigt
+1yfwss1	Zu früh!
+1tem9vu	Der Prüfkopf sendet Schall
+1mcqz70	Ein Fehler gefunden
+pc0ngr	Hersteller und Behörde
+o04vaj	Alle Flugzeuge dieses Typs geprüft
+pwoydb	Nach etwa 25 Jahren
+tntqas	Das Triebwerk fliegt weiter
+ilpkke	Geschmolzen
+1sxjugm	Neues Metall
+17jw1pv	Inspektion
+w0wpn7	Ein Teil sorgfältig ansehen, mit den Augen oder mit Geräten, um zu prüfen, ob es noch gut ist.
+p5m5dk	Wartungscheck
+1b9mol4	Eine feste Liste von Arbeiten am Flugzeug. Kleine Checks kommen oft, große dauern Wochen.
+jka4tt	Korrosion
+1g08itn	Metall, das Wasser, Salz und Luft langsam zerfressen. Bei Stahl heißt es Rost; Aluminium bekommt ein weißes Pulver.
+cxvmmr	Ultraschallprüfung
+1lzyp8s	In ein Teil hineinsehen, mit Schall, der zu hoch zum Hören ist. Ein Echo zeigt, wo etwas verborgen ist.
+1ax7e97	Lufttüchtigkeit
+l4tmbe	Ein Flugzeug ist lufttüchtig, wenn es noch seinem zugelassenen Entwurf entspricht und sicher fliegen kann.

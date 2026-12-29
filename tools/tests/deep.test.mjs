@@ -322,6 +322,15 @@ n++; assert.ok(calc('weather', {}).warn && !calc('weather', { c: 5 }).warn, 'ice
 { const r = PHYS.rivet(57, 2, 4.8); near(r.q, 114, 0.01, 'pull on the joint'); near(114000 / 9.81 / 1000, 11.6, 0.1, 'in tonnes'); near(Math.PI * 4.8 ** 2 / 4, 18.1, 0.05, 'area of a rivet'); near(r.one, 3.26, 0.01, 'what one rivet carries'); near(r.n, 35, 0.1, 'rivets for each metre'); assert.equal(Math.ceil(r.n15), 53, 'with the safety factor'); n++;
   const s0 = calc('assembly'); has(s0.rows[0][1], '114 kN', 'rivet calculator pull'); has(s0.rows[1][1], '3.3 kN', 'rivet calculator strength'); has(s0.rows[2][1], '53', 'rivet calculator count'); has(s0.say, 'two or three rows', 'rivet calculator words'); }
 
+// The wing test: 70 t, 2.5 and 1.5
+{ const r = PHYS.ultimate(70, 2.5, 1.5); near(r.w, 687, 0.5, 'weight of 70 t'); near(r.lim, 1717, 0.5, 'limit load'); near(r.ult, 2575, 0.5, 'ultimate load'); near(r.t, 262.5, 0.01, 'as a mass'); near(r.t / 70, 3.75, 0.001, 'almost four aircraft');
+  near(4 * 0.4536, 1.8, 0.02, 'the bird'); near(8 * 0.4536, 3.6, 0.03, 'the bird for the tail');
+  const s0 = calc('testing'); has(s0.rows[1][1], '1,717 kN', 'test calculator limit'); has(s0.rows[2][1], '2,575 kN', 'test calculator ultimate'); has(s0.rows[3][1], '263 t', 'test calculator mass'); has(s0.say, 'Enough', 'test calculator words'); }
+
+// Sound in metal: 6,300 m/s, 25 mm, an echo after 4 µs
+{ near(PHYS.echo(6300, 4), 12.6, 0.001, 'depth of the echo'); near(6300 * 4e-3, 25.2, 0.001, 'there and back'); near(50 / 6300 * 1000, 7.9, 0.05, 'echo from the far side'); near(PHYS.echo(6300, 50 / 6300 * 1000), 25, 0.001, 'the far side is at 25 mm'); assert.ok(6300 / 343 > 18, 'faster than in air'); n++;
+  const s0 = calc('care'); has(s0.rows[0][1], '12.6 mm', 'echo calculator depth'); has(s0.rows[1][1], '7.9 µs', 'echo calculator plate'); has(s0.rows[2][1], '45,625', 'flights in a life'); has(s0.say, 'hidden', 'echo calculator words'); }
+
 // Air taxi: 2,200 kg, six rotors 2.8 m across, 150 kWh
 { const A = 6 * Math.PI * 1.4 ** 2, r = PHYS.taxi(2200, A, 60, 11, 150, 2, 20);
   near(A, 37, 0.1, 'area of the rotors'); near(r.ph / 1000, 513, 1, 'power to hover'); near(r.pc / 1000, 157, 0.5, 'power in cruise'); assert.ok(r.pc < r.ph / 3, 'under a third'); n++;
@@ -372,6 +381,7 @@ const inLang = (lang) => new Function('LANG', 't', 'tf', code + '; return { numQ
   assert.equal(right('autonomy', 'meet', { d: 2, v: 80 }), '25 s', 'seconds until two aircraft meet'); assert.equal(right('airtaxi', 'energy', { d: 40 }), '30 kWh', 'energy for 40 km');
   has(right('energy', 'hydrogen', { m: 1 }), '14.1 m³', 'space for a tonne of hydrogen'); assert.equal(right('drone', 'rotors', { m: 1200 }), '300 g', 'weight on each rotor');
   assert.equal(right('crossings', 'far', { v: 170, h: 30 }), '5,100 km', 'distance from speed and hours'); assert.equal(right('jetage', 'long', { v: 1400 }), '4 hours', 'hours for 5,600 km');
+  assert.equal(right('testing', 'wings', { m: 80 }), '300 t', 'load in the wing test'); assert.equal(right('care', 'echo', { u: 4 }), '12.6 mm', 'depth of a crack');
   assert.equal(right('materials', 'carbon', { m: 4 }), '1.8 kg', 'mass of the carbon rod'); assert.equal(right('assembly', 'rivets', { l: 6 }), '318', 'rivets in a joint');
   assert.equal(right('balloon', 'lift', { v: 2000 }), '600 kg', 'mass a balloon lifts'); assert.equal(right('firstwings', 'average', { k: [90, 15] }), '6 m/s', 'average speed');
   assert.equal(right('backup', 'piston', { k: 3 }), '9 times', 'force and width of a piston');

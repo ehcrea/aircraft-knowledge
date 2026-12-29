@@ -72,6 +72,10 @@ bcnmk1	Multiply the volume by the difference for one cubic metre. The balloon it
 10qgec8	Take 45% of the mass: multiply by 0.45.
 1vcfuz5	A joint needs 53 rivets for each metre. How many rivets does a joint of {l} metres need?
 j6t6ns	Multiply the rivets for each metre by the length. A whole aircraft needs thousands.
+o7z361	An airliner weighs {m} tonnes. In the test its wings must hold 2.5 times that, and then half as much again. How many tonnes is that?
+uzrxam	2.5 times 1.5 is 3.75 times the weight.
+yoslhl	Sound travels 6.3 mm through aluminium in a millionth of a second. An echo comes back after {n} millionths. How deep is the crack?
+nshqk	The sound goes there and back, so take half of the way.
 gwm533	An aircraft flies at {v} km/h over the ground for {h} hours. How far does it get?
 6kauus	Multiply the speed by the time.
 1ilzbeo	{n} hours
@@ -2491,6 +2495,144 @@ nx95io	It is sold by the kilogram.
 16y9o51	To test the floor.
 xgwslo	To choose the paint.
 1ejsbf9	Speeds for take-off and landing depend on the weight.
+xxqled	Tested to the limit
+1wuohcq	First on a computer, then small
+1frlogb	Engineers calculate every part and try small models in a wind tunnel. Then they pull, press and bend test pieces, then larger and larger parts. A mistake that is found early is easy to put right.
+10d3ioc	Bending the wing
+bv2gw1	In a test hall, jacks pull the wings up as hard as the worst moment expected in service. Then they add half as much again. The wing must hold that for at least three seconds.
+f5ulah	A lifetime in a few years
+18y75vo	Another airframe never flies. Machines push and pull it and fill it with air, as if it took off and landed again and again. That shows where cracks could begin, long before they do in an aircraft with passengers.
+1x0u9cf	Heat, frost, birds and water
+1elos19	Test aircraft stand in great heat and hard frost. They race through a pool on the runway, to see that the engines keep running in the spray. And after hitting a bird, an airliner must still be able to land safely.
+1ox8xt9	Everybody out in 90 seconds
+1uebn9v	A full airliner must be empty within 90 seconds, in the dark and with only half of the exits, because in a real emergency some may be blocked. Nobody on board knows beforehand which ones will open.
+zd37oy	Then in the air
+yg588x	Test pilots begin gently and go a little further each time: faster, higher, slower. Only when the authority is satisfied does the type get its certificate. Then airlines may carry passengers with it.
+8b243k	Limit load
+1bwii0i	F equals m times g times n
+1e65s6q	n is the load factor: how many times its own weight the wing must carry. For large airliners the rules ask for at least 2.5.
+1fcrle2	Ultimate load
+gsetlj	F ultimate equals 1.5 times F
+1hsfm7t	Half as much again, for whatever nobody has thought of: a slightly weaker piece, a stronger gust, a small error.
+itgvqy	These numbers are from the rules for large airliners; small aircraft have other rules. A factor of 1.5 is small: many bridges and lifts use more. An aircraft cannot, because every extra kilogram must be lifted. Instead, its loads are known very well, every piece is checked and the aircraft is inspected all its life. The bird in the rules weighs 1.8 kg, and 3.6 kg for the tail.
+fkez3r	Worked example: an airliner of 70 tonnes
+8vmv95	In level flight the wings carry its weight: 70 × 9.81 = 687 kN.
+1kpvg5i	In the hardest pull-up in the rules it is 2.5 times that: 1,717 kN. This is the limit load.
+7wtpnj	Times 1.5 is the ultimate load: 2,575 kN.
+fqjo5c	That is as if the wings carried 263 tonnes, almost four of these aircraft.
+17u3it0	On an ordinary flight the load stays close to once the weight, so there is much to spare.
+1ddqjit	The load on both wings together, without the weight of the wings themselves.
+q1jsva	Safety factor
+9t5ebs	Weight in level flight
+5iaac8	As if it weighed
+100u7lf	Less than the rules for airliners ask for.
+pcbpno	Large airliners must be able to carry at least 2.5 times their weight.
+ldixab	Enough for the rules for large airliners.
+4i5552	US rules: Strength and the three seconds
+bhsrpg	US rules: Safety factor of 1.5
+1gun7gf	US rules: Load factor of at least 2.5
+1lhk4as	US rules: Fatigue and birds
+cvd72u	US rules: How the 90 seconds are tested
+1dajfv7	in the dark, one exit of each pair
+9f7kgd	How much more than the worst expected load must a wing hold in the test?
+1ap9r59	Half as much again.
+1w6ths3	Nothing more.
+mg7px7	Ten times as much.
+1fkwq6v	A hundred times as much.
+tioorr	That is the safety factor of 1.5, and it must hold for at least three seconds.
+1fiufc8	Why does one airframe go through so many flights in a hall?
+1so1hkr	To find where cracks could begin.
+wznpfy	To train the pilots.
+fybs9z	To use up old parts.
+5v8w2g	To keep the hall warm.
+rl60fp	Then those places can be made stronger or checked in time.
+1siqrwb	Why does a test aircraft race through water?
+1nzg8ik	To see that the engines keep running.
+1ejf2hi	To wash it.
+kcpk64	To see if it floats.
+8jck9h	To cool the tyres.
+1xo6s87	On a wet runway the wheels throw up a lot of water.
+45zhrj	Why does the 90-second test use only half of the exits?
+1sut8ac	In an emergency some may be blocked.
+1syewum	To save the slides.
+12jalvg	The others have just been painted.
+7hd6qd	To make it more fun.
+rshv96	There may be fire, water or damage on one side.
+1ykgh5q	How do test pilots try out a new aircraft?
+1roih2a	A little further each time.
+1ltr580	At top speed on the first day.
+1v9ji68	Only at night.
+1qc68tn	With passengers on board.
+2dl3k3	After each flight people study what was measured before they go on.
+53fewg	Looked after for life
+1u77f35	Before every flight
+376bh2	Somebody walks all the way around the aircraft and looks at the tyres, the wings and the engines, and for leaks. Anything that is wrong is written down and dealt with before the aircraft leaves.
+hn5sif	Small and large checks
+1yvufpi	Every few hundred flight hours there is a small check, often at night. Every two years or so the aircraft goes into a hangar for days or weeks. Hours, flights and time decide when a check is due.
+92e299	Opened up
+cjm2xz	After some years comes the largest check. Seats, panels and floors come out, so that people can look at places nobody normally sees. They search for cracks and for corrosion.
+xf39tj	Seeing inside metal
+1veuszx	A probe sends sound into the metal. It comes back from the far side as an echo. If an echo comes back too early, something is hidden inside, perhaps a crack. Nothing has to be cut open.
+3fi81n	Learning together
+o1m9mh	If a dangerous fault turns up in one aircraft, the maker and the authority warn everyone who flies that type. They say what must be checked or changed, and by when.
+1ujzo2x	And at the end
+n3j4do	Passenger aircraft usually retire after about 25 years. Engines and other good parts can fly on in other aircraft, once they have been checked. Most of the metal is melted and used again.
+1x66z59	Depth of the echo
+lfekoy	d equals v times t divided by 2
+viypcz	The sound travels there and back, so only half of the time counts for the depth.
+jaxh52	Flights in a life
+nytc93	N equals n times 365 times Y
+1655ydj	Every flight fills the cabin with air once and empties it again. That is why flights are counted as well as hours.
+1lu11u2	Depth
+stvqg1	Speed of sound in the metal
+65s6zo	Time until the echo
+1mnffsh	Flights a day
+1vlvahj	Years in service
+1151ww8	Sound needs smooth contact, so there is a thin layer of gel under the probe. It finds cracks that lie across its path best; one that points straight at the probe is easy to miss. That is why other methods are used as well: coloured liquid that creeps into cracks, magnetism for steel, electric currents near the surface, and X-rays. No single method finds everything.
+xi7k0b	Worked example: looking for a crack with sound
+pp7wkd	In aluminium, sound travels at about 6,300 m/s, over 18 times as fast as in air.
+1g7qrh5	The plate is 25 mm thick. The echo from the far side comes back after 2 × 25 mm ÷ 6,300 m/s = 7.9 µs, or 7.9 millionths of a second.
+1gtlpmn	But another echo is there after only 4 µs. In that time the sound has travelled 25.2 mm, there and back.
+croofg	So something is hidden 12.6 mm below the surface, about halfway down.
+bfsz09	Speed of sound: about 6,300 m/s in aluminium, 6,100 in titanium and 5,900 in steel.
+qtfqq9	Echo from a plate of 25 mm
+1qhsbvy	Deeper than a plate of 25 mm.
+g3bbr2	In a plate of 25 mm this is simply the far side.
+gns6mf	In a plate of 25 mm something is hidden before the far side.
+o1sdc0	PolyU: Finding cracks without cutting
+1apk0s2	sound, electric currents and other methods
+13d2y1h	SKYbrary: The largest check
+1qpd9x0	up to several weeks
+12les9g	EASA: What happens to old aircraft
+1t2wm8m	25 to 30 years for passenger aircraft, parts and recycling
+2qibu	What decides when an aircraft check is due?
+1wicdxz	Hours, flights and time.
+bbjsmq	The weather.
+1r2uzmz	The number of passengers.
+1qsf5lm	The colour of the aircraft.
+1uios84	An aircraft that flies a lot is checked more often.
+1u4mlug	Why are seats, panels and floors taken out in the largest check?
+eq7htq	To look at hidden places.
+193qq6s	To sell them.
+1ja0em8	To play music in the cabin.
+1cmwxd0	Cracks and corrosion often begin where nobody normally looks.
+1yg4yq8	What does an echo mean that comes back too early?
+1qkxjks	Something is hidden in the metal.
+11wwfhk	The metal is too thick.
+68fka6	The probe is cold.
+rqt9dq	All is well.
+1jt4ss9	The sound turned back before it reached the far side.
+2aj24p	What happens when a dangerous fault is found in one aircraft?
+1deqhc7	Everyone who flies that type is told.
+1h9zzxa	It is kept secret.
+txxdw0	All aircraft are scrapped.
+1dhekrw	In this way one discovery makes thousands of flights safer.
+jbudu4	What happens to good parts of an old aircraft?
+jckl76	They can fly on in other aircraft.
+briki8	They are buried.
+f8zw1d	They are thrown into the sea.
+b9nxkw	They are given to passengers.
+8wei3z	They are checked first and must come with their papers.
 1aeulxy	Leading edge
 1i8a3e2	Trailing edge
 14m65bd	Air flowing past the wing
@@ -3128,6 +3270,49 @@ oeyzo2	Painted
 tbgg7c	Weighed at the wheels
 1gnx5yd	Lights and controls tried
 1pxd9wp	First flight
+j5j31t	Calculated
+1salllj	Wind tunnel
+zcsn9g	Pulled until it breaks
+ygrboc	From small to large
+48fmv4	Worst load expected
+1op52rg	Load on the wing
+gg23h4	Hold 3 seconds
+8nm01y	Jacks pull the wings up
+1lamcua	This one never flies
+1td65bf	Air in and out
+4jc4lp	One life, two, three
+t7j1ah	Pushed and pulled
+w65zzo	Great heat
+sdftni	Hard frost
+bibicz	Bird test, with a round body
+oxf1b	Through a pool on the runway
+yynd7	In the dark
+1wnw1ix	90 seconds
+vcxi3d	Half of the exits open
+b7htfj	Shut
+16po5ms	Faster
+k0hmjy	Higher
+1mizkzc	A little further each time
+6yl2t2	Type certificate
+3ddvb0	The list
+1gbe3dl	The years go by
+jwmg6	Many small checks
+13h9vce	A few large ones
+dprpon	Seats come out
+4wjy1m	Panels are taken off
+1kxby3i	A hidden crack
+1exny08	Metal, cut open
+1k0lqf5	Crack
+69hyja	What the screen shows
+1yfwss1	Too early!
+1tem9vu	The probe sends sound
+1mcqz70	A fault is found
+pc0ngr	Maker and authority
+o04vaj	All aircraft of that type are checked
+pwoydb	After about 25 years
+tntqas	The engine flies on
+ilpkke	Melted
+1sxjugm	New metal
 1iwvk82	How does a heavy aeroplane stay up?
 1o0fqmn	The wings do the work.
 w8loyv	As the aeroplane races forward, each wing bends the air down. When you push air down, the air pushes you up.
@@ -4386,7 +4571,6 @@ npkyo7	The large bag of a balloon or airship that holds the warm air or the ligh
 w8u0j7	The strong gas flame above the basket of a hot-air balloon. It heats the air inside.
 1855la5	Airship
 45pi4j	A long aircraft filled with a light gas, with engines and a rudder, so it can go where the pilot wants.
-1salllj	Wind tunnel
 1yhnnzy	A tube with a fan that blows air over a model, so people can measure lift and drag without flying.
 4scwt2	Biplane
 1n28xl2	An aeroplane with two wings, one above the other. Struts and wires between them make them light and stiff.
@@ -4415,6 +4599,22 @@ m5tmox	Jig
 18nvzg	A soft, sticky paste between two parts. It hardens a little and keeps air, fuel and water where they belong.
 svxvo5	Final assembly
 sncc0c	The last part of building an aircraft: the finished sections, wings, tail, landing gear and engines come together in one hall.
+h96xq1	Prototype
+ybc8sw	The first aircraft of a new type. It is built to be tested, not to carry passengers.
+12lwtwp	The greatest load an aircraft is expected to meet in all its years of service. It must carry it without lasting damage.
+h7core	The limit load and half as much again. In a test the aircraft must hold it for at least three seconds.
+lli7m5	How much stronger something is made than it strictly needs to be. For aircraft it is usually 1.5.
+5oi8qi	The paper with which an authority says that a new type of aircraft meets the safety rules.
+17jw1pv	Inspection
+w0wpn7	Looking carefully at a part, with the eyes or with instruments, to see whether it is still good.
+p5m5dk	Maintenance check
+1b9mol4	A fixed list of work on an aircraft. Small checks come often, large ones take weeks.
+jka4tt	Corrosion
+1g08itn	Metal that is slowly eaten away by water, salt and air. On steel it is called rust; aluminium gets a white powder.
+cxvmmr	Ultrasonic testing
+1lzyp8s	Looking inside a part with sound that is too high to hear. An echo shows where something is hidden.
+1ax7e97	Airworthiness
+l4tmbe	An aircraft is airworthy when it still matches its approved design and is safe to fly.
 # ship narrowbody
 1vox4p7	Narrow-body airliner
 132kxft	The workhorse of short and medium-haul routes: a jet with two engines under its wings and a single aisle down the cabin. It carries about 150 to 240 passengers and their bags on flights of up to about six hours.
