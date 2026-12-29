@@ -5488,3 +5488,203 @@ m5tmox	Montaj kalıbı
 svxvo5	Son montaj
 sncc0c	Uçak yapımının son bölümü: bitmiş bölümler, kanatlar, kuyruk, iniş takımı ve motorlar tek bir hangarda bir araya gelir.
 q6rdu9	Kolay biçim alan ve çelik gibi paslanmayan hafif bir metal. Uçaklarda, sağlamlaşsın diye biraz bakır ya da çinko katılmış alaşımları kullanılır.
+o7z361	Bir yolcu uçağı {m} ton. Testte kanatları bunun 2,5 katını, sonra da yarısı kadar fazlasını taşımalı. Bu kaç ton eder?
+uzrxam	2,5 kere 1,5, ağırlığın 3,75 katı eder.
+yoslhl	Ses alüminyumda saniyenin milyonda birinde 6,3 mm yol alır. Bir yankı {n} milyonda bir saniye sonra döner. Çatlak ne kadar derinde?
+nshqk	Ses gider ve döner; bu yüzden yolun yarısını al.
+xxqled	Sınıra kadar test
+1wuohcq	Önce bilgisayarda, sonra küçük
+1frlogb	Mühendisler her parçayı hesaplar ve rüzgâr tünelinde küçük modeller dener. Sonra deneme parçalarını çeker, bastırır ve bükerler; ardından gitgide daha büyük parçaları. Erken bulunan bir hatayı düzeltmek kolaydır.
+10d3ioc	Kanadı bükmek
+bv2gw1	Bir test hangarında krikolar kanatları, serviste beklenen en zorlu andaki kadar kuvvetle yukarı çeker. Sonra bunun yarısı kadar daha eklerler. Kanat buna en az üç saniye dayanmalıdır.
+f5ulah	Birkaç yılda bir ömür
+18y75vo	Bir başka gövde hiç uçmaz. Makineler, sanki durmadan kalkıp iniyormuş gibi onu iter, çeker ve içine hava doldurur. Böylece çatlakların nerede başlayabileceği, yolcu taşıyan bir uçakta görülmeden çok önce anlaşılır.
+1x0u9cf	Sıcak, don, kuşlar ve su
+1elos19	Test uçakları kavurucu sıcakta ve sert donda bekletilir. Pistteki bir su birikintisinden hızla geçerler; böylece motorların su püskürürken de çalıştığı görülür. Bir yolcu uçağı, kuşa çarptıktan sonra da güvenle inebilmelidir.
+1ox8xt9	90 saniyede herkes dışarı
+1uebn9v	Dolu bir yolcu uçağı, karanlıkta ve çıkışların yalnızca yarısıyla 90 saniye içinde boşalmalıdır; çünkü gerçek bir acil durumda bazı çıkışlar kapalı kalabilir. Uçaktakilerin hiçbiri hangilerinin açılacağını önceden bilmez.
+zd37oy	Sonra havada
+yg588x	Test pilotları yavaş yavaş başlar ve her seferinde biraz ileri gider: daha hızlı, daha yüksek, daha yavaş. Tip, sertifikasını ancak havacılık otoritesi ikna olunca alır. Ondan sonra havayolları onunla yolcu taşıyabilir.
+8b243k	Limit yük
+1fcrle2	Nihai yük
+1bwii0i	F eşittir m çarpı g çarpı n
+gsetlj	F nihai eşittir 1,5 çarpı F
+1e65s6q	n yük faktörüdür: kanadın, uçağın ağırlığının kaç katını taşıması gerektiği. Büyük yolcu uçakları için kurallar en az 2,5 ister.
+1hsfm7t	Kimsenin aklına gelmeyenler için yarısı kadar fazlası: biraz daha zayıf bir parça, daha sert bir rüzgâr, küçük bir hata.
+itgvqy	Bu sayılar büyük yolcu uçaklarının kurallarındandır; küçük uçakların kuralları başkadır. 1,5 küçük bir katsayıdır: birçok köprüde ve asansörde daha büyüğü kullanılır. Uçakta bu olmaz, çünkü fazladan her kilogramın kaldırılması gerekir. Bunun yerine uçağın yükleri çok iyi bilinir, her parça kontrol edilir ve uçak ömrü boyunca muayene edilir. Kurallardaki kuş 1,8 kg, kuyruk için 3,6 kg gelir.
+fkez3r	Çözümlü örnek: 70 tonluk bir yolcu uçağı
+8vmv95	Düz uçuşta kanatlar uçağın ağırlığını taşır: 70 × 9,81 = 687 kN.
+1kpvg5i	Kurallardaki en sert yukarı çekişte bu 2,5 katına çıkar: 1.717 kN. Bu limit yüktür.
+7wtpnj	1,5 ile çarpınca nihai yük çıkar: 2.575 kN.
+fqjo5c	Bu, kanatların 263 ton taşıması gibidir; bu uçaktan neredeyse dört tane.
+17u3it0	Olağan bir uçuşta yük, ağırlığın bir katına yakın kalır; yani geriye çok pay kalır.
+1ddqjit	İki kanattaki toplam yük; kanatların kendi ağırlığı hesaba katılmaz.
+q1jsva	Güvenlik katsayısı
+9t5ebs	Düz uçuşta ağırlık
+5iaac8	Sanki ağırlığı
+100u7lf	Yolcu uçakları için kuralların istediğinden az.
+pcbpno	Büyük yolcu uçakları ağırlıklarının en az 2,5 katını taşıyabilmelidir.
+ldixab	Büyük yolcu uçaklarının kuralları için yeterli.
+4i5552	ABD kuralları: dayanım ve üç saniye (İngilizce)
+bhsrpg	ABD kuralları: 1,5 güvenlik katsayısı (İngilizce)
+1gun7gf	ABD kuralları: en az 2,5 yük faktörü (İngilizce)
+1lhk4as	ABD kuralları: yorulma ve kuşlar (İngilizce)
+cvd72u	ABD kuralları: 90 saniye nasıl denenir (İngilizce)
+1dajfv7	karanlıkta, her çiftten bir çıkış
+9f7kgd	Bir kanat testte, beklenen en büyük yükten ne kadar fazlasını taşımalıdır?
+1ap9r59	Yarısı kadar fazlasını.
+1w6ths3	Hiç fazlasını.
+mg7px7	On katını.
+1fkwq6v	Yüz katını.
+tioorr	Bu 1,5 güvenlik katsayısıdır ve kanat en az üç saniye dayanmalıdır.
+1fiufc8	Bir gövde neden hangarda bu kadar çok uçuş yaşar?
+1so1hkr	Çatlakların nerede başlayabileceğini bulmak için.
+wznpfy	Pilotları eğitmek için.
+fybs9z	Eski parçaları tüketmek için.
+5v8w2g	Hangarı sıcak tutmak için.
+rl60fp	Böylece o yerler güçlendirilebilir ya da zamanında kontrol edilebilir.
+1siqrwb	Bir test uçağı neden suyun içinden hızla geçer?
+1nzg8ik	Motorların çalışmaya devam ettiğini görmek için.
+1ejf2hi	Yıkamak için.
+kcpk64	Yüzüp yüzmediğini görmek için.
+8jck9h	Lastikleri soğutmak için.
+1xo6s87	Islak pistte tekerlekler çok su sıçratır.
+45zhrj	90 saniye testinde neden çıkışların yalnızca yarısı kullanılır?
+1sut8ac	Acil durumda bazıları kapalı kalabilir.
+1syewum	Kaydıraklardan tasarruf etmek için.
+12jalvg	Diğerleri yeni boyanmıştır.
+7hd6qd	Daha eğlenceli olsun diye.
+rshv96	Bir tarafta yangın, su ya da hasar olabilir.
+1ykgh5q	Test pilotları yeni bir uçağı nasıl dener?
+1roih2a	Her seferinde biraz daha ileri giderek.
+1ltr580	İlk gün en yüksek hızda.
+1v9ji68	Yalnızca gece.
+1qc68tn	Uçakta yolcularla.
+2dl3k3	Her uçuştan sonra, devam etmeden önce ölçülenler incelenir.
+j5j31t	Hesaplanır
+zcsn9g	Kopana kadar çekilir
+ygrboc	Küçükten büyüğe
+48fmv4	Beklenen en büyük yük
+1op52rg	Kanattaki yük
+gg23h4	3 saniye dayan
+8nm01y	Krikolar çeker
+1lamcua	Bu hiç uçmaz
+1td65bf	Hava girer, çıkar
+4jc4lp	Bir ömür, iki, üç
+t7j1ah	İtilir ve çekilir
+w65zzo	Kavurucu sıcak
+sdftni	Sert don
+bibicz	Kuş testi, yuvarlak cisimle
+oxf1b	Pistteki sudan geçerken
+yynd7	Karanlıkta
+1wnw1ix	90 saniye
+vcxi3d	Çıkışların yarısı açık
+b7htfj	Kapalı
+16po5ms	Daha hızlı
+k0hmjy	Daha yüksek
+1mizkzc	Her seferinde biraz ileri
+6yl2t2	Tip sertifikası
+h96xq1	Prototip
+ybc8sw	Yeni bir tipin ilk uçağı. Yolcu taşımak için değil, denenmek için yapılır.
+12lwtwp	Bir uçağın bütün hizmet yılları boyunca karşılaşması beklenen en büyük yük. Bunu kalıcı hasar görmeden taşımalıdır.
+h7core	Limit yük ve onun yarısı kadar fazlası. Testte uçak buna en az üç saniye dayanmalıdır.
+lli7m5	Bir şeyin, gerekenden ne kadar daha sağlam yapıldığı. Uçaklarda genellikle 1,5'tir.
+5oi8qi	Bir havacılık otoritesinin, yeni bir uçak tipinin güvenlik kurallarına uyduğunu bildirdiği belge.
+53fewg	Ömür boyu bakım
+1u77f35	Her uçuştan önce
+376bh2	Biri uçağın çevresini baştan sona dolaşır; lastiklere, kanatlara ve motorlara bakar, sızıntı var mı diye kontrol eder. Yanlış giden her şey yazılır ve uçak kalkmadan önce halledilir.
+hn5sif	Küçük ve büyük bakımlar
+1yvufpi	Birkaç yüz uçuş saatinde bir, çoğu zaman geceleyin küçük bir bakım yapılır. Yaklaşık iki yılda bir uçak günlerce ya da haftalarca hangara girer. Bir bakımın zamanını saatler, uçuşlar ve geçen süre belirler.
+92e299	Açılıyor
+cjm2xz	Birkaç yıl sonra sıra en büyük bakıma gelir. Koltuklar, paneller ve döşemeler sökülür; böylece normalde kimsenin görmediği yerlere bakılabilir. Çatlak ve korozyon aranır.
+xf39tj	Metalin içini görmek
+1veuszx	Bir prob metalin içine ses gönderir. Ses öbür yüzden yankı olarak döner. Yankı çok erken gelirse içeride gizli bir şey, belki bir çatlak vardır. Hiçbir şeyi kesip açmak gerekmez.
+3fi81n	Birlikte öğrenmek
+o1m9mh	Bir uçakta tehlikeli bir arıza çıkarsa üretici ve havacılık otoritesi, o tipi uçuran herkesi uyarır. Neyin kontrol edileceğini ya da değiştirileceğini ve son tarihini bildirirler.
+1ujzo2x	Ve sonunda
+n3j4do	Yolcu uçakları genellikle yaklaşık 25 yıl sonra emekliye ayrılır. Motorlar ve başka sağlam parçalar, kontrol edildikten sonra başka uçaklarda uçmaya devam edebilir. Metalin çoğu eritilip yeniden kullanılır.
+1x66z59	Yankının derinliği
+lfekoy	d eşittir v çarpı t bölü 2
+viypcz	Ses gidip geri döner; bu yüzden derinlik için sürenin yalnızca yarısı sayılır.
+jaxh52	Bir ömürdeki uçuşlar
+nytc93	N eşittir n çarpı 365 çarpı Y
+1655ydj	Her uçuşta kabin bir kez havayla dolar ve yeniden boşalır. Bu yüzden saatlerin yanında uçuşlar da sayılır.
+1lu11u2	Derinlik
+stvqg1	Metaldeki ses hızı
+65s6zo	Yankıya kadar geçen süre
+1mnffsh	Günlük uçuş
+1vlvahj	Hizmet yılı
+1151ww8	Sesin düzgün bir temasa ihtiyacı vardır; bu yüzden probun altında ince bir jel tabakası olur. Yolunu kesen çatlakları en iyi bulur; ucu proba dönük olan bir çatlak kolayca kaçabilir. Bu yüzden başka yöntemler de kullanılır: çatlaklara sızan renkli sıvı, çelik için manyetizma, yüzeye yakın elektrik akımları ve röntgen. Hiçbir yöntem tek başına her şeyi bulamaz.
+xi7k0b	Çözümlü örnek: sesle çatlak aramak
+pp7wkd	Ses alüminyumda yaklaşık 6.300 m/s hızla ilerler; havadakinin 18 katından fazla.
+1g7qrh5	Levha 25 mm kalınlığındadır. Öbür yüzün yankısı 2 × 25 mm ÷ 6.300 m/s = 7,9 µs, yani saniyenin milyonda 7,9'u sonra döner.
+1gtlpmn	Ama yalnızca 4 µs sonra bir yankı daha gelir. Ses bu sürede gidiş dönüş 25,2 mm yol almıştır.
+croofg	Demek ki yüzeyin 12,6 mm altında, yaklaşık yarı yolda bir şey gizli.
+bfsz09	Ses hızı: alüminyumda yaklaşık 6.300 m/s, titanyumda 6.100, çelikte 5.900.
+qtfqq9	25 mm levhanın yankısı
+1qhsbvy	25 mm levhadan daha derin.
+g3bbr2	25 mm levhada bu yalnızca öbür yüzdür.
+gns6mf	25 mm levhada, öbür yüzden önce gizli bir şey var.
+o1sdc0	PolyU: kesmeden çatlak bulmak (İngilizce)
+1apk0s2	ses, elektrik akımları ve başka yöntemler
+13d2y1h	SKYbrary: en büyük bakım (İngilizce)
+1qpd9x0	birkaç haftaya kadar
+12les9g	EASA: eski uçaklara ne olur (İngilizce)
+1t2wm8m	yolcu uçakları için 25-30 yıl, parçalar ve geri dönüşüm
+2qibu	Bir uçağın bakım zamanını ne belirler?
+1wicdxz	Saatler, uçuşlar ve geçen süre.
+bbjsmq	Hava durumu.
+1r2uzmz	Yolcu sayısı.
+1qsf5lm	Uçağın rengi.
+1uios84	Çok uçan bir uçak daha sık kontrol edilir.
+1u4mlug	En büyük bakımda koltuklar, paneller ve döşemeler neden sökülür?
+eq7htq	Gizli yerlere bakmak için.
+193qq6s	Satmak için.
+1ja0em8	Kabinde müzik çalmak için.
+1cmwxd0	Çatlaklar ve korozyon çoğu zaman kimsenin bakmadığı yerde başlar.
+1yg4yq8	Çok erken dönen bir yankı ne anlama gelir?
+1qkxjks	Metalin içinde gizli bir şey var.
+11wwfhk	Metal çok kalın.
+68fka6	Prob soğuk.
+rqt9dq	Her şey yolunda.
+1jt4ss9	Ses öbür yüze varmadan geri dönmüştür.
+2aj24p	Bir uçakta tehlikeli bir arıza bulununca ne olur?
+1deqhc7	O tipi uçuran herkese haber verilir.
+1h9zzxa	Gizli tutulur.
+txxdw0	Bütün uçaklar hurdaya çıkarılır.
+1dhekrw	Böylece tek bir bulgu binlerce uçuşu daha güvenli yapar.
+jbudu4	Eski bir uçağın sağlam parçalarına ne olur?
+jckl76	Başka uçaklarda uçmaya devam edebilirler.
+briki8	Gömülürler.
+f8zw1d	Denize atılırlar.
+b9nxkw	Yolculara verilirler.
+8wei3z	Önce kontrol edilirler ve belgeleri de yanlarında olmalıdır.
+3ddvb0	Liste
+1gbe3dl	Yıllar geçer
+jwmg6	Çok sayıda küçük bakım
+13h9vce	Birkaç büyük bakım
+dprpon	Koltuklar çıkar
+4wjy1m	Paneller sökülür
+1kxby3i	Gizli bir çatlak
+1exny08	Metal, kesilmiş
+1k0lqf5	Çatlak
+69hyja	Ekranda görünen
+1yfwss1	Çok erken!
+1tem9vu	Prob ses gönderir
+1mcqz70	Arıza bulunur
+pc0ngr	Üretici ve otorite
+o04vaj	O tipin bütün uçakları kontrol edilir
+pwoydb	Yaklaşık 25 yıl sonra
+tntqas	Motor uçmaya devam eder
+ilpkke	Eritilir
+1sxjugm	Yeni metal
+17jw1pv	Muayene
+w0wpn7	Bir parçanın hâlâ sağlam olup olmadığını anlamak için gözle ya da aletlerle dikkatle bakmak.
+p5m5dk	Bakım kontrolü
+1b9mol4	Uçakta yapılacak işlerin belirli bir listesi. Küçük bakımlar sık yapılır, büyükleri haftalar sürer.
+jka4tt	Korozyon
+1g08itn	Metalin su, tuz ve hava yüzünden yavaş yavaş aşınması. Çelikte buna pas denir; alüminyumda beyaz bir toz oluşur.
+cxvmmr	Ultrasonik muayene
+1lzyp8s	Bir parçanın içine, duyulamayacak kadar tiz bir sesle bakmak. Yankı, gizli bir şeyin nerede olduğunu gösterir.
+1ax7e97	Uçuşa elverişlilik
+l4tmbe	Bir uçak, onaylı tasarımına hâlâ uyuyorsa ve uçması güvenliyse uçuşa elverişlidir.

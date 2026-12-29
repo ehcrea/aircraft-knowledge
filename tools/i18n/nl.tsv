@@ -5488,3 +5488,203 @@ m5tmox	Montagemal
 svxvo5	Eindassemblage
 sncc0c	Het laatste deel van de bouw: de afgewerkte delen, vleugels, staart, landingsgestel en motoren komen samen in één hal.
 q6rdu9	Een licht metaal dat makkelijk te vormen is en niet roest zoals staal. Vliegtuigen gebruiken legeringen, met wat koper of zink erbij om ze sterker te maken.
+o7z361	Een verkeersvliegtuig weegt {m} ton. In de test moeten de vleugels 2,5 keer zoveel dragen, en daarna nog de helft meer. Hoeveel ton is dat?
+uzrxam	2,5 keer 1,5 is 3,75 keer het gewicht.
+yoslhl	Geluid gaat in een miljoenste seconde 6,3 mm door aluminium. Een echo komt na {n} miljoensten terug. Hoe diep zit de scheur?
+nshqk	Het geluid gaat heen en terug, dus neem de helft van de weg.
+xxqled	Getest tot het uiterste
+1wuohcq	Eerst op de computer, dan klein
+1frlogb	Ingenieurs berekenen elk onderdeel en proberen kleine modellen in een windtunnel. Daarna trekken, drukken en buigen ze proefstukken, en dan steeds grotere delen. Een fout die vroeg gevonden wordt, is makkelijk te herstellen.
+10d3ioc	De vleugel buigen
+bv2gw1	In een testhal trekken vijzels de vleugels zo hard omhoog als op het zwaarste moment dat ooit verwacht wordt. Daarna doen ze er nog de helft bij. De vleugel moet dat minstens drie seconden houden.
+f5ulah	Een heel leven in een paar jaar
+18y75vo	Een ander casco vliegt nooit. Machines duwen en trekken eraan en vullen het met lucht, alsof het telkens weer opstijgt en landt. Zo zie je waar scheuren kunnen beginnen, lang voordat dat bij een vliegtuig met passagiers gebeurt.
+1x0u9cf	Hitte, vorst, vogels en water
+1elos19	Testvliegtuigen staan in grote hitte en strenge vorst. Ze razen door een bak water op de baan, om te zien of de motoren in het opspattende water blijven draaien. En na een botsing met een vogel moet een verkeersvliegtuig nog veilig kunnen landen.
+1ox8xt9	Iedereen eruit in 90 seconden
+1uebn9v	Een vol verkeersvliegtuig moet binnen 90 seconden leeg zijn, in het donker en met maar de helft van de uitgangen, want in een echt noodgeval kunnen er een paar geblokkeerd zijn. Niemand aan boord weet vooraf welke opengaan.
+zd37oy	En dan de lucht in
+yg588x	Testpiloten beginnen rustig en gaan elke keer iets verder: sneller, hoger, langzamer. Pas als de luchtvaartautoriteit tevreden is, krijgt het type zijn certificaat. Dan mogen maatschappijen er passagiers mee vervoeren.
+8b243k	Limietbelasting
+1fcrle2	Bezwijkbelasting
+1bwii0i	F is m maal g maal n
+gsetlj	F bezwijk is 1,5 maal F
+1e65s6q	n is de belastingsfactor: hoeveel keer het gewicht de vleugel moet dragen. Voor grote verkeersvliegtuigen vragen de regels minstens 2,5.
+1hsfm7t	De helft extra, voor alles waar niemand aan gedacht heeft: een iets zwakker onderdeel, een hardere windvlaag, een kleine fout.
+itgvqy	Deze getallen komen uit de regels voor grote verkeersvliegtuigen; kleine vliegtuigen hebben andere regels. Een factor van 1,5 is klein: veel bruggen en liften gebruiken meer. Bij een vliegtuig kan dat niet, want elke extra kilo moet worden opgetild. In plaats daarvan zijn de belastingen heel goed bekend, wordt elk onderdeel gecontroleerd en wordt het vliegtuig zijn hele leven geïnspecteerd. De vogel in de regels weegt 1,8 kg, en 3,6 kg voor de staart.
+fkez3r	Uitgewerkt voorbeeld: een verkeersvliegtuig van 70 ton
+8vmv95	In een horizontale vlucht dragen de vleugels het gewicht: 70 × 9,81 = 687 kN.
+1kpvg5i	Bij de hardste optrekmanoeuvre in de regels is het 2,5 keer zoveel: 1.717 kN. Dat is de limietbelasting.
+7wtpnj	Maal 1,5 is de bezwijkbelasting: 2.575 kN.
+fqjo5c	Dat is alsof de vleugels 263 ton dragen, bijna vier van deze vliegtuigen.
+17u3it0	Op een gewone vlucht blijft de belasting dicht bij één keer het gewicht, dus er is veel over.
+1ddqjit	De belasting op beide vleugels samen, zonder het gewicht van de vleugels zelf.
+q1jsva	Veiligheidsfactor
+9t5ebs	Gewicht in horizontale vlucht
+5iaac8	Alsof het zoveel woog
+100u7lf	Minder dan de regels voor verkeersvliegtuigen vragen.
+pcbpno	Grote verkeersvliegtuigen moeten minstens 2,5 keer hun gewicht kunnen dragen.
+ldixab	Genoeg voor de regels voor grote verkeersvliegtuigen.
+4i5552	Amerikaanse regels: sterkte en de drie seconden (Engels)
+bhsrpg	Amerikaanse regels: veiligheidsfactor van 1,5 (Engels)
+1gun7gf	Amerikaanse regels: belastingsfactor van minstens 2,5 (Engels)
+1lhk4as	Amerikaanse regels: vermoeiing en vogels (Engels)
+cvd72u	Amerikaanse regels: hoe de 90 seconden getest worden (Engels)
+1dajfv7	in het donker, één uitgang van elk paar
+9f7kgd	Hoeveel meer dan de zwaarste verwachte belasting moet een vleugel in de test houden?
+1ap9r59	De helft meer.
+1w6ths3	Niets meer.
+mg7px7	Tien keer zoveel.
+1fkwq6v	Honderd keer zoveel.
+tioorr	Dat is de veiligheidsfactor van 1,5, en hij moet het minstens drie seconden houden.
+1fiufc8	Waarom maakt één casco zoveel vluchten in een hal?
+1so1hkr	Om te vinden waar scheuren kunnen beginnen.
+wznpfy	Om de piloten te trainen.
+fybs9z	Om oude onderdelen op te maken.
+5v8w2g	Om de hal warm te houden.
+rl60fp	Dan kunnen die plekken sterker gemaakt of op tijd gecontroleerd worden.
+1siqrwb	Waarom raast een testvliegtuig door water?
+1nzg8ik	Om te zien of de motoren blijven draaien.
+1ejf2hi	Om het te wassen.
+kcpk64	Om te zien of het drijft.
+8jck9h	Om de banden te koelen.
+1xo6s87	Op een natte baan gooien de wielen veel water op.
+45zhrj	Waarom gebruikt de test van 90 seconden maar de helft van de uitgangen?
+1sut8ac	In een noodgeval kunnen er een paar geblokkeerd zijn.
+1syewum	Om glijbanen te besparen.
+12jalvg	De andere zijn net geverfd.
+7hd6qd	Om het leuker te maken.
+rshv96	Aan één kant kan brand, water of schade zijn.
+1ykgh5q	Hoe proberen testpiloten een nieuw vliegtuig uit?
+1roih2a	Elke keer iets verder.
+1ltr580	Op topsnelheid op de eerste dag.
+1v9ji68	Alleen 's nachts.
+1qc68tn	Met passagiers aan boord.
+2dl3k3	Na elke vlucht bekijken mensen eerst wat er gemeten is voordat ze verdergaan.
+j5j31t	Berekend
+zcsn9g	Getrokken tot hij breekt
+ygrboc	Van klein naar groot
+48fmv4	Zwaarste verwachte belasting
+1op52rg	Belasting op de vleugel
+gg23h4	3 seconden houden
+8nm01y	Vijzels trekken
+1lamcua	Deze vliegt nooit
+1td65bf	Lucht erin en eruit
+4jc4lp	Eén leven, twee, drie
+t7j1ah	Geduwd en getrokken
+w65zzo	Grote hitte
+sdftni	Strenge vorst
+bibicz	Vogeltest met ronde prop
+oxf1b	Door het water op de baan
+yynd7	In het donker
+1wnw1ix	90 seconden
+vcxi3d	Helft van de uitgangen
+b7htfj	Dicht
+16po5ms	Sneller
+k0hmjy	Hoger
+1mizkzc	Elke keer iets verder
+6yl2t2	Typecertificaat
+h96xq1	Prototype
+ybc8sw	Het eerste vliegtuig van een nieuw type. Het is gebouwd om te testen, niet om passagiers te vervoeren.
+12lwtwp	De grootste belasting die een vliegtuig in al zijn dienstjaren naar verwachting krijgt. Het moet die zonder blijvende schade dragen.
+h7core	De limietbelasting en nog de helft meer. In een test moet het vliegtuig die minstens drie seconden houden.
+lli7m5	Hoeveel sterker iets gemaakt is dan strikt nodig. Bij vliegtuigen is het meestal 1,5.
+5oi8qi	Het document waarmee een luchtvaartautoriteit zegt dat een nieuw vliegtuigtype aan de veiligheidsregels voldoet.
+53fewg	Een leven lang verzorgd
+1u77f35	Voor elke vlucht
+376bh2	Iemand loopt helemaal om het vliegtuig heen en kijkt naar de banden, de vleugels en de motoren, en of er iets lekt. Alles wat niet klopt wordt opgeschreven en aangepakt voordat het vliegtuig vertrekt.
+hn5sif	Kleine en grote beurten
+1yvufpi	Om de paar honderd vlieguren is er een kleine beurt, vaak 's nachts. Ongeveer om de twee jaar gaat het vliegtuig dagen of weken de hangar in. Uren, vluchten en tijd bepalen wanneer een beurt nodig is.
+92e299	Opengemaakt
+cjm2xz	Na enkele jaren komt de grootste beurt. Stoelen, panelen en vloeren gaan eruit, zodat mensen plekken kunnen bekijken die niemand normaal ziet. Ze zoeken naar scheuren en corrosie.
+xf39tj	In metaal kijken
+1veuszx	Een sonde stuurt geluid het metaal in. Het komt van de andere kant terug als echo. Komt een echo te vroeg terug, dan zit er iets verborgen, misschien een scheur. Er hoeft niets opengesneden te worden.
+3fi81n	Samen leren
+o1m9mh	Als er in één vliegtuig een gevaarlijke fout opduikt, waarschuwen de fabrikant en de luchtvaartautoriteit iedereen die met dat type vliegt. Ze zeggen wat er gecontroleerd of veranderd moet worden, en wanneer het klaar moet zijn.
+1ujzo2x	En aan het einde
+n3j4do	Passagiersvliegtuigen gaan meestal na zo'n 25 jaar met pensioen. Motoren en andere goede onderdelen kunnen na controle verder vliegen in andere vliegtuigen. Het meeste metaal wordt gesmolten en opnieuw gebruikt.
+1x66z59	Diepte van de echo
+lfekoy	d is v maal t gedeeld door 2
+viypcz	Het geluid gaat heen en terug, dus voor de diepte telt maar de helft van de tijd.
+jaxh52	Vluchten in een leven
+nytc93	N is n maal 365 maal Y
+1655ydj	Bij elke vlucht wordt de cabine één keer opgepompt en loopt weer leeg. Daarom worden naast uren ook vluchten geteld.
+1lu11u2	Diepte
+stvqg1	Geluidssnelheid in het metaal
+65s6zo	Tijd tot de echo
+1mnffsh	Vluchten per dag
+1vlvahj	Dienstjaren
+1151ww8	Geluid heeft goed contact nodig, dus er zit een dun laagje gel onder de sonde. Het vindt scheuren die dwars op zijn weg liggen het best; een scheur die recht naar de sonde wijst, mis je makkelijk. Daarom worden ook andere methoden gebruikt: gekleurde vloeistof die in scheuren kruipt, magnetisme voor staal, elektrische stromen vlak onder het oppervlak en röntgenstraling. Geen enkele methode vindt alles.
+xi7k0b	Uitgewerkt voorbeeld: met geluid een scheur zoeken
+pp7wkd	In aluminium gaat geluid ongeveer 6.300 m/s, ruim 18 keer zo snel als in lucht.
+1g7qrh5	De plaat is 25 mm dik. De echo van de andere kant komt terug na 2 × 25 mm ÷ 6.300 m/s = 7,9 µs, oftewel 7,9 miljoensten van een seconde.
+1gtlpmn	Maar er is al een andere echo na maar 4 µs. In die tijd heeft het geluid 25,2 mm afgelegd, heen en terug.
+croofg	Dus er zit iets verborgen op 12,6 mm onder het oppervlak, ongeveer halverwege.
+bfsz09	Geluidssnelheid: ongeveer 6.300 m/s in aluminium, 6.100 in titanium en 5.900 in staal.
+qtfqq9	Echo van een plaat van 25 mm
+1qhsbvy	Dieper dan een plaat van 25 mm.
+g3bbr2	In een plaat van 25 mm is dit gewoon de andere kant.
+gns6mf	In een plaat van 25 mm zit iets verborgen vóór de andere kant.
+o1sdc0	PolyU: scheuren vinden zonder te snijden (Engels)
+1apk0s2	geluid, elektrische stromen en andere methoden
+13d2y1h	SKYbrary: de grootste beurt (Engels)
+1qpd9x0	tot enkele weken
+12les9g	EASA: wat er met oude vliegtuigen gebeurt (Engels)
+1t2wm8m	25 tot 30 jaar voor passagiersvliegtuigen, onderdelen en recycling
+2qibu	Wat bepaalt wanneer een vliegtuig een beurt krijgt?
+1wicdxz	Uren, vluchten en tijd.
+bbjsmq	Het weer.
+1r2uzmz	Het aantal passagiers.
+1qsf5lm	De kleur van het vliegtuig.
+1uios84	Een vliegtuig dat veel vliegt, wordt vaker gecontroleerd.
+1u4mlug	Waarom gaan stoelen, panelen en vloeren eruit bij de grootste beurt?
+eq7htq	Om verborgen plekken te bekijken.
+193qq6s	Om ze te verkopen.
+1ja0em8	Om muziek te maken in de cabine.
+1cmwxd0	Scheuren en corrosie beginnen vaak waar niemand normaal kijkt.
+1yg4yq8	Wat betekent een echo die te vroeg terugkomt?
+1qkxjks	Er zit iets verborgen in het metaal.
+11wwfhk	Het metaal is te dik.
+68fka6	De sonde is koud.
+rqt9dq	Alles is in orde.
+1jt4ss9	Het geluid keerde om voordat het de andere kant bereikte.
+2aj24p	Wat gebeurt er als in één vliegtuig een gevaarlijke fout wordt gevonden?
+1deqhc7	Iedereen die met dat type vliegt, hoort het.
+1h9zzxa	Het blijft geheim.
+txxdw0	Alle vliegtuigen gaan naar de sloop.
+1dhekrw	Zo maakt één ontdekking duizenden vluchten veiliger.
+jbudu4	Wat gebeurt er met goede onderdelen van een oud vliegtuig?
+jckl76	Ze kunnen verder vliegen in andere vliegtuigen.
+briki8	Ze worden begraven.
+f8zw1d	Ze worden in zee gegooid.
+b9nxkw	Passagiers krijgen ze mee.
+8wei3z	Ze worden eerst gecontroleerd en moeten hun papieren bij zich hebben.
+3ddvb0	De lijst
+1gbe3dl	De jaren gaan voorbij
+jwmg6	Veel kleine beurten
+13h9vce	Een paar grote
+dprpon	Stoelen eruit
+4wjy1m	Panelen eraf
+1kxby3i	Een verborgen scheur
+1exny08	Metaal, opengesneden
+1k0lqf5	Scheur
+69hyja	Wat het scherm toont
+1yfwss1	Te vroeg!
+1tem9vu	De sonde stuurt geluid
+1mcqz70	Een fout gevonden
+pc0ngr	Fabrikant en autoriteit
+o04vaj	Alle toestellen van dat type gecontroleerd
+pwoydb	Na ongeveer 25 jaar
+tntqas	De motor vliegt verder
+ilpkke	Gesmolten
+1sxjugm	Nieuw metaal
+17jw1pv	Inspectie
+w0wpn7	Een onderdeel zorgvuldig bekijken, met de ogen of met instrumenten, om te zien of het nog goed is.
+p5m5dk	Onderhoudsbeurt
+1b9mol4	Een vaste lijst werk aan een vliegtuig. Kleine beurten zijn er vaak, grote duren weken.
+jka4tt	Corrosie
+1g08itn	Metaal dat langzaam wordt aangetast door water, zout en lucht. Bij staal heet het roest; aluminium krijgt een wit poeder.
+cxvmmr	Ultrasoon onderzoek
+1lzyp8s	In een onderdeel kijken met geluid dat te hoog is om te horen. Een echo laat zien waar iets verborgen zit.
+1ax7e97	Luchtwaardigheid
+l4tmbe	Een vliegtuig is luchtwaardig als het nog overeenkomt met zijn goedgekeurde ontwerp en veilig kan vliegen.

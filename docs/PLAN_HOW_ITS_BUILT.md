@@ -1,6 +1,6 @@
 # Plan: "How aircraft are made", four new lessons
 
-Status: written on 2026-12-29. Session 1 (`materials`, `assembly`) built on 2026-12-29; session 2 not started.
+Status: written on 2026-12-29. Session 1 (`materials`, `assembly`) built on 2026-12-29; session 2 (`testing`, `care`) built on 2026-12-29. Both sessions done.
 
 Changed while building: the rods use breaking strengths, not yield strengths, so the masses differ from the ones below: aluminium 460 MPa 0.60 kg, steel 990 MPa 0.79 kg, titanium 950 MPa 0.47 kg, carbon fibre 600 MPa 0.27 kg. The text says "thousands" of rivets, because no source for an exact number could be opened.
 
