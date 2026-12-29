@@ -75,7 +75,7 @@ ok(make('en', {}).youngView(S, { state: S }, look, (x) => x).opts.every((o) => o
 ok(make('en', {}).youngView({ ...S, yans: 1 }, { state: S }, look, (x) => x).opts[1].mark === 'RIGHT', 'right answer marked');
 
 // ---- the last page, and the ways in
-const end = make('en', {}); end.v = new Function('flyArt', 't', 'tf', 'LANG', 'CALM', 'artUrl', 'window', code + '; return youngView({ view: "young", ystop: YOUNG_N + 1, yans: null }, {}, null, null);')(() => 'x', (x) => x, (x) => x, 'en', false, () => 'x', {});
+const end = make('en', {}); end.v = new Function('flyTrips', 'flyArt', 't', 'tf', 'LANG', 'CALM', 'artUrl', 'window', code + '; return youngView({ view: "young", ystop: YOUNG_N + 1, yans: null }, {}, null, null);')(() => ['castle', 'windmill', 'airport'].map((id) => ({ label: id, href: '#fly/' + id, img: 'x' })), () => 'x', (x) => x, (x) => x, 'en', false, () => 'x', {});
 ok(end.v.end && !end.v.stop && !end.v.start && end.v.fly.length === 3 && end.v.fly.every((f) => f.href.startsWith('#fly/')), 'last page');
 // the sheets to print
 for (const l of ['en', 'tr', 'nl', 'de']) {
