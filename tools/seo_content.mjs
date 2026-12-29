@@ -15,7 +15,7 @@ const ctx = {
 };
 ctx.window = ctx;
 vm.createContext(ctx);
-vm.runInContext(logic + '\n;globalThis.__sk = { SHIPS, GLOSS, LANGS, lessonsData, seoText, t, setLang: (l) => { LANG = l; } };', ctx);
+vm.runInContext(logic + '\n;globalThis.__sk = { SHIPS, GLOSS, LANGS, lessonsData, YOUNG, seoText, t, setLang: (l) => { LANG = l; } };', ctx);
 const K = ctx.__sk;
 
 const out = {};
@@ -27,6 +27,7 @@ for (const [lang] of K.LANGS) {
     h: { ships: t('Aircraft'), learn: t('How it works'), gloss: t('Glossary'), quiz: t('Quiz'), site: t('Aircraft Knowledge') },
     ships: K.SHIPS.map((s) => ({ id: s.id, title: t(s.title), intro: t(s.intro), parts: (s.list || []).map((p) => t(p)) })),
     lessons: K.lessonsData().map((l) => ({ id: l.id, title: l.title, steps: l.steps.map(([h, p]) => [h, p]) })),
+    young: { h: t('Young explorers'), p: t('Big questions about flying. At each stop you watch, read and try something yourself.'), stops: K.YOUNG().map((y) => [y.q, y.p.join(' ')]) },
     gloss: K.GLOSS.map((g) => ({ id: g.id, cat: t(g.cat), term: t(g.term), def: t(g.def) })),
   };
 }
