@@ -3422,9 +3422,6 @@ s4nrjt	Each one has a picture, a few short sentences, something to try and one q
 n06k6	You also know how balloons, helicopters and floatplanes do it.
 1gie8n6	Now fly one yourself!
 1gur3vr	Go round again
-dmg1p1	Airliner
-18jcrv4	Helicopter
-eipxkl	Floatplane
 p8gtbb	About {n} minutes
 1jhwf	Print this experiment
 1ynk2yd	Stop reading
@@ -3648,27 +3645,86 @@ bau0vp	On final approach at 150 m (500 ft), a little high, with the airbrakes ha
 17baev5	Hold about 55 kt with the nose, and set the height with the airbrakes: F for more if you are high, G for less if you are low
 15qghr6	Close to the ground, raise the nose gently to round out
 o2hmrt	A glider glides so well that it would float past the runway. Airbrakes spoil the lift and add drag, so the pilot can choose how steeply to come down. That is how gliders land where they want without an engine.
+1xrkhdd	To the castle
+92di5u	You are in the air near the home airfield, and the plane points at the lake.
+rp1tbz	The lake
+1a51fej	Fly to the lake
+1vy9l86	Look at the water. When the wind blows, you can see ripples on it.
+ix2068	The castle
+y68rj6	Fly to the old castle on the hill
+1e6uhnk	People built castles on hills to see far. From up here, you see even further.
+p4kfxm	The stone bridge
+1awz52h	Follow the river to the stone bridge
+3rnlws	Pilots look for bridges, rivers and roads to know where they are.
+1ygwpvw	The jetty
+1p4wftg	Fly back to the jetty on the lake
+1au8at3	Floatplanes are tied up here, like boats.
+1icjjy5	The home airfield
+3xi53j	Fly home to the airfield
+ygluc8	Can you see the long strip of grass? That is the runway.
+nxi7hq	You found your way by looking out of the window. Pilots of small planes do the same: they compare what they see with their map.
+a4v2f1	To the windmill
+1qcwvs5	You are in the air near the home airfield, and the helicopter points at the landing pad on the hill.
+1k92pof	The landing pad on the hill
+7l84j7	Fly to the landing pad on the hill
+121fhwm	A helicopter needs only a small flat place to land.
+12n0l64	The windmill
+83twm0	Fly to the windmill
+df003f	The wind turns the sails. Like wings, they work with moving air.
+fsv210	The village
+q8wrbi	Fly to the village with the church
+12kdz1f	From above, you can see how the streets meet at the church.
+y3jttq	The landing pad in the village
+1ik1ib8	Slow down, fly low over the landing pad beside the church, and let go
+wma9zg	Now you are hovering. A helicopter can stand still in the air.
+1r28z2c	A helicopter can fly forward like a plane, and it can also stand still in the air. So it can land where there is no runway.
+qtumn2	To the big airport
+ct1yq8	You are high in the air, and the airliner points at the home airfield of the small planes.
+1ggeah	Fly to the small airfield
+1umw7fx	Small planes use this short runway. An airliner needs a much longer one.
+1gzc9xh	Turn right and fly to the lake
+t0b37o	From high up, everything looks small. This lake is almost a kilometre wide!
+xdgj1k	The high hills
+11s4d6d	Turn left and fly to the high hills
+1su59v2	When wind blows against a hill, the air is pushed up. Gliders use that to climb.
+t1kf8t	The big airport
+1vvggw9	Fly to the big airport
+hblozi	Can you see the tall tower? From there, controllers watch over the aircraft.
+1mlj7p0	An airliner needs a long runway, and people in the tower who tell it when to take off and land.
+yj8ddu	Trainer
+18jcrv4	Helicopter
+dmg1p1	Airliner
+1tdwwcv	{n} of {m} found
+v1elxw	You found them all! Fly on as long as you like.
+3ib3kk	Autopilot
+1n1yp83	Next trip
+143qms3	What you learned
+1bnqc3	The autopilot is flying this trip. Move any control to take over.
+1spzobj	Found:
+1pxwswn	Now:
+ttfa6y	In the lesson: {l}, step {n}: {s}
+1dim5il	Now you try
+3ywr4q	Show me
+m8jq5c	Start this trip again
+jauscm	Close the card
+nqqy1f	Fly freely
 at2lwx	done
 qf8mgo	Exercises
 qh01u0	Short guided flights, one idea each. A step ticks itself when you have done it, and Show me lets the autopilot fly it first. There are no scores or timers, and you can leave at any time.
-nqqy1f	Fly freely
+qdei0b	Go exploring
+186cb78	Calm flights with places to find. Follow the orange mark, and read what each place tells you.
 1vqtjrz	Step {n} of {m}
 2ruyf8	Done. Next:
 1iyb2m6	Exercise done. What you learned is under the picture.
-3ib3kk	Autopilot
 1an5bk1	That is the whole exercise. Now you try!
 1u4dagh	Done:
-1pxwswn	Now:
-143qms3	What you learned
 19lq45d	You glided {a} m forward for each metre of height.
 13aqo59	You climbed from {a} m to {b} m without an engine.
 1394fnr	Into the wind: {a} kt airspeed, {b} kt over the ground. With the wind behind: {c} kt airspeed, {d} kt over the ground.
 wmuuui	The stall warning came at {a} kt with the flaps up, and at {b} kt with them down.
-ttfa6y	In the lesson: {l}, step {n}: {s}
 1p4w5ce	The autopilot is flying this exercise. Move any control to take over.
-1dim5il	Now you try
-3ywr4q	Show me
 1fku9zp	Start this exercise again
+1hkk1tr	Fly on
 982hh6	Try again
 43tabe	Next exercise
 19wqc9v	You have control
@@ -3685,7 +3741,6 @@ ikr0w0	Up
 lxcwys	Wheels: in
 zd85v5	Wheels: out
 1rnrw1l	Stall! Lower the nose to get the air flowing over the wing again
-1hkk1tr	Fly on
 1fuolaq	Paused. Tap the play button to fly on
 scohbx	Paused. Press P to fly on
 1wdasqc	Hard landing: the wheels hit the ground too fast. Tap the round arrow to try again
@@ -3697,6 +3752,8 @@ n01a9i	The propeller touched the ground. Tap the round arrow to try again
 msg1sc	The propeller touched the ground. Press R to try again
 1j9e1it	The plane touched the ground. Tap the round arrow to try again
 wdbwm7	The plane touched the ground. Press R to try again
+z374zo	You touched a building. Tap the round arrow to try again
+gibcke	You touched a building. Press R to try again
 kzsxr0	The plane came down in the water. Tap the round arrow to try again
 qyj01i	The plane came down in the water. Press R to try again
 pumj76	Runway {r}, {d} km: on the 3° glide path
@@ -3964,8 +4021,8 @@ iqcoqe	The glider in flight, seen from behind. Click or tap here, then fly with 
 1v3c6g	The airliner, seen from behind. Click or tap here, then fly with the keys listed below.
 lqpyh6	The trainer in flight, seen from behind. Click or tap here, then fly with the keys listed below.
 886chb	Choose your aircraft
-yj8ddu	Trainer
 1crijk	Glider
+eipxkl	Floatplane
 1ldr641	Drone
 12c46iu	Two seats, one propeller
 xp10uu	No engine, long wings
