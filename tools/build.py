@@ -224,6 +224,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (req.mode === 'navigate' && u.origin === location.origin) { e.respondWith(page(req)); return; }
+  // Recordings are played in pieces, which a saved copy can't answer: straight from the site.
+  if (u.origin === location.origin && u.pathname.includes('/voice/')) return;
   if (u.origin === location.origin) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));

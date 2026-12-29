@@ -1,0 +1,7 @@
+{
+  "model": "eleven_multilingual_v2",
+  "models": { "en": "eleven_v4", "tr": "eleven_v4", "nl": "eleven_v4", "de": "eleven_v4" },
+  "format": "mp3_44100_64",
+  "voices": { "en": "NoOVOzCQFLOvtsMoNcdT", "tr": "SBqwqJrrVooSHZ6ofGmf", "nl": "jHohq0kt5W8MRWuIdNJ4", "de": "I592VybgtSQDGgm2P1db" },
+  "settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "speed": 0.92 }
+}

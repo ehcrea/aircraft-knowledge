@@ -9,7 +9,8 @@ let n = 0; const ok = (x, what) => { n++; assert.ok(x, what); };
 const code = cut('/*young*/', '/*end young*/'), tpl = cut('<!--young-->', '<!--end young-->');
 
 // ---- the stops
-const make = (LANG, win) => new Function('LANG', 't', 'tf', 'CALM', 'artUrl', 'window', 'SpeechSynthesisUtterance', code + '; return { YOUNG, YOUNG_N, READ, youngTexts, youngView };')(LANG, (x) => x, (x, v) => x.replace(/\{(\w+)\}/g, (m, k) => v[k]), false, () => 'x', win, function (x) { this.text = x; });
+const hkey = new Function(/function hkey\(str\)\{.*\}/.exec(html)[0] + '; return hkey;')();
+const make = (LANG, win, rec) => new Function('LANG', 't', 'tf', 'CALM', 'artUrl', 'window', 'SpeechSynthesisUtterance', 'hkey', (rec ? code.replace(/\/\*voice\*\/.*?\/\*end voice\*\//, JSON.stringify(rec)) : code) + '; return { YOUNG, YOUNG_N, READ, youngTexts, youngView };')(LANG, (x) => x, (x, v) => x.replace(/\{(\w+)\}/g, (m, k) => v[k]), false, () => 'x', win, function (x) { this.text = x; }, hkey);
 const { YOUNG, YOUNG_N, READ } = make('en', {}), all = YOUNG();
 ok(all.length === YOUNG_N && YOUNG_N === 6, 'number of stops');
 const lessons = /const LESSON_N = \{(.*?)\};/.exec(html)[1];
@@ -55,6 +56,18 @@ ok(!said.some((u) => u.text === all[1].see || all[1].ans.includes(u.text)), 'kee
 said.at(-1).onend(); said.at(-1).onend(); ok(ends === 1, 'ends once');
 const from = said.length; M.READ.say(M.youngTexts(all[1], true), () => { ends++; }); M.READ.stop(); said.at(-1).onend();
 ok(ends === 1 && gone === 3 && said.slice(from).some((u) => u.text === all[1].see), 'stopped by hand: no late ending; explanation read once opened');
+
+// ---- recordings: only when the whole page has them; the device voice takes over when one fails
+{ const T = M.youngTexts(all[1], true), P = []; function Au(){ P.push(this); this.srcs = []; } Au.prototype = { set src(x){ this.srcs.push(x); }, play(){ this.on = true; }, pause(){ this.on = false; } };
+  const win = { SK_BASE: '/', Audio: Au, speechSynthesis: { getVoices: () => list, speak: (u) => talk.push(u), cancel(){} } }, talk = []; let done = 0;
+  const R = make('en', win, { en: T.filter(Boolean).map(hkey) }).READ;
+  ok(R.clips(T, 'en').length === T.filter(Boolean).length && R.clips(T, 'tr') === null && R.clips(T.concat('Something new.'), 'en') === null, 'whole page or nothing');
+  R.play(T, () => { done++; }); ok(P.length === 1 && P[0].on && P[0].srcs[0] === '/voice/en/' + hkey(all[1].q) + '.mp3' && !talk.length, 'plays the recording');
+  P[0].onended(); await new Promise((r) => setTimeout(r, 650)); ok(P.length === 1 && P[0].srcs.length === 2, 'one player for all clips');
+  P[0].onerror(); P[0].onerror(); ok(talk.length === T.filter(Boolean).length - 1 && talk[0].text === all[1].p[0], 'goes on with the device voice'); talk.at(-1).onend(); ok(done === 1, 'and ends once');
+  R.play(T, () => { done++; }); R.stop(); P[0].onended(); P[0].onerror(); ok(done === 1 && !P[0].on, 'stopped by hand'); }
+{ const list = JSON.parse(/\/\*voice\*\/(.*?)\/\*end voice\*\//.exec(html)[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"')), base = new URL('../../voice/', import.meta.url);
+  for (const l of Object.keys(list)) for (const k of list[l]) ok(fs.existsSync(new URL(l + '/' + k + '.mp3', base)), 'recording is there: ' + l + ' ' + k); }
 
 // ---- a wrong answer never shows which one is right
 const S = { view: 'young', ystop: 1, yans: 0, ysee: false, yread: false, yvoice: true, yplay: true }, look = (a, right, chosen) => a && right ? ['', 'RIGHT'] : a && chosen ? ['', 'YOURS'] : ['', ''];
